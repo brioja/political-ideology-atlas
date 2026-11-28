@@ -1,7 +1,7 @@
 # Statement pass for a new ideology
 
 Repo: `/home/brioja/work/political_ideology_test`. You do one ideology, given at the end. This is
-**not** an audit: you do not answer the bank. A Sonnet audit runs later, reads the same downloads and
+**not** an audit: you do not answer the bank. An audit runs later, reads the same downloads and
 answers every statement, including the ones you propose here. Your job is to (1) build the
 ideology's local source library and (2) propose the defining statements the bank is missing.
 
@@ -105,7 +105,7 @@ Write `scratchpad/statement-pass/<id>.json` (and nothing else outside `scratchpa
       "otherSides": "Which other ideologies or movements would answer the other way (from what you know; the audits will check)."
     }
   ],
-  "notes": "Anything the later Sonnet audit should know: blocked sources, which files matter most."
+  "notes": "Anything the later audit should know: blocked sources, which files matter most."
 }
 ```
 

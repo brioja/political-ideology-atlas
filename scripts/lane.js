@@ -1,8 +1,8 @@
-// Audit lane driver: runs Codex or Claude (Sonnet) headless, one subject per session, and integrates each finished
+// Audit lane driver: runs Codex or Claude (Haiku) headless, one subject per session, and integrates each finished
 // audit itself, so tokens go to research only (Brandon, 2026-11-18: the Codex driver got through a lot with few tokens;
 // the same for Sonnet). Several lanes can run at once in this checkout, e.g. one per engine or per kind.
 //   node scripts/lane.js --engine codex|claude [--kind people|ideologies] [--lane <name>] [--until HH:MM] [--resumes 6] [--dry]
-//                        [--model haiku|opus|<codex model>] [--subjects id --compare <git rev>]
+//                        [--model sonnet|opus|<codex model>] [--subjects id --compare <git rev>]
 //                        [--subjects id,id --gap-exception "<why> (<maintainer>, <date>)"]
 // --subjects audits only these, in this order, then stops (a test of a change); --gap-exception marks each pass it
 // integrates as exempt from the re-audit gap (validate.js), for a maintainer-approved early pass.
@@ -53,11 +53,11 @@ const tmuxWindow = () => {
   const r = spawnSync("tmux", ["display-message", "-p", "-t", process.env.TMUX_PANE, "#I"], { encoding: "utf8" });
   return r.status === 0 && /^\d+$/.test(r.stdout.trim()) ? r.stdout.trim() : null;
 };
-// The model a pass ran on, recorded as its auditor by the driver (Brandon, 2026-11-26). Claude runs the latest Sonnet
-// (the "sonnet" alias), and each session's output names the model it resolved to, kept here; Codex runs the model its
-// config sets, read here and passed explicitly. --model picks another (Brandon, 2026-11-27: a Haiku lane, to compare
-// cost per answer): a Claude alias (haiku, opus) or a Codex model name.
-const CLAUDE_MODEL = arg("--model", "sonnet");
+// The model a pass ran on, recorded as its auditor by the driver (Brandon, 2026-11-26). Claude runs the latest Haiku
+// (the "haiku" alias; Brandon, 2026-11-28, for its cost per answer), and each session's output names the model it
+// resolved to, kept here; Codex runs the model its config sets, read here and passed explicitly. --model picks another:
+// a Claude alias (sonnet, opus) or a Codex model name.
+const CLAUDE_MODEL = arg("--model", "haiku");
 let MODEL = arg("--engine") === "codex"
   ? arg("--model") || ((() => { try { return /^model\s*=\s*"([^"]+)"/m.exec(fs.readFileSync(path.join(require("os").homedir(), ".codex", "config.toml"), "utf8"))[1]; } catch { return null; } })())
   : null;
