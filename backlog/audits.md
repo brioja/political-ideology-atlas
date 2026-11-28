@@ -139,7 +139,9 @@ Vermeule: its defining source never names them), Irish nationalism (no defining 
     military organisation.
 
   Haiku's own quiz answers on all three show it understood the statements, so the errors were in reading the
-  sources. The feature: a pass (Sonnet or Opus) that reads each known answer's rationale against the cited text and
-  nulls the ones the text doesn't settle. Unlike the re-check after a rule change (decided-against.md), this is about
-  answers misreading their sources under the current rules, which a re-audit never revisits. What decides it: how
+  sources. The feature: a pass (Sonnet or Opus) that reads each known answer's rationale against the cited text and,
+  where they don't match, fixes the rationale and the answer from the sources (civilizing-tutelage's value stands on a
+  stronger passage; the two head-of-state answers rest on point 10). Unlike the re-check after a rule change
+  (decided-against.md), this is about answers misreading their sources under the current rules, which a re-audit
+  never revisits. What decides it: how
   often answers misread their sources, measured on a sample across models before building it.
