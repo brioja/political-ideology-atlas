@@ -128,3 +128,18 @@ Vermeule: its defining source never names them), Irish nationalism (no defining 
     books on the ideology itself (scholarly monographs, edited volumes) before the pass, not only ones the
     audit asked for.
   - Also lighter: Republicanism (Federalist No. 51 untied), Neoconservatism (no scholarly literature used).
+- **Check answers** (2026-11-28). Nothing re-reads an answer once it passes validate.js. A later pass sets it
+  aside (`hideSettled`), and no check compares a rationale with what its source says. So an answer that misreads
+  its source stays through every later pass, whichever model runs it. Found in the Haiku pass of Nazism
+  (2026-11-28): of the 14 answers written that pass whose rationale admitted a gap ("not stated", "does not name …
+  directly"), 11 held up on a stronger passage of the same sources. Three misread the passage:
+  - elective-rulers +2 and direct-election-head-of-state +1 took the party's internal elections (Mein Kampf, point
+    9) for the state's head of state, where point 10 calls the state's "crowning" "not of basic importance";
+  - military-organisation-revolutionary-party +1 took the 1935 speech's comparison of Party and Army recruitment for
+    military organisation.
+
+  Haiku's own quiz answers on all three show it understood the statements, so the errors were in reading the
+  sources. The feature: a pass (Sonnet or Opus) that reads each known answer's rationale against the cited text and
+  nulls the ones the text doesn't settle. Unlike the re-check after a rule change (decided-against.md), this is about
+  answers misreading their sources under the current rules, which a re-audit never revisits. What decides it: how
+  often answers misread their sources, measured on a sample across models before building it.
