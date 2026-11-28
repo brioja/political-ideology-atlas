@@ -285,10 +285,12 @@ try {
   fails("ideology rationale denies an inference", E(base(), (a) => { a.answers[A].rationale = "The manifesto states it, rather than an inference from its aims."; }), /mentions inference/);
   // An audit under an older rules version says so, with the date its later pass may carry.
   warns("old rules version", E(base(), (a) => { a.rules = 3; a.auditedAt = "2026-10-30"; }), /^old audit: written under rules 3 \(current \d+\), so later rules aren.t checked here$/);
-  // The current version is the one the prompts tell audits to write.
-  for (const f of ["audits/AUDIT_RULES.md", "audits/PROMPT_IDEOLOGIES.md", "audits/PROMPT_PEOPLE.md"]) {
-    const v = [...fs.readFileSync(path.join(lib.ROOT, f), "utf8").matchAll(/"rules": (\d+)/g)].map((m) => +m[1]);
-    assert(v.length && v.every((x) => x === CURRENT_RULES), `${f} writes "rules" ${v.join(", ")}; validate.js CURRENT_RULES is ${CURRENT_RULES}`); n++;
+  // The current version is the one AUDIT_RULES.md describes. The driver writes it (scripts/lane.js), so the prompts'
+  // templates carry none (Brandon, 2026-11-28: the session doesn't see "rules").
+  const v = [...fs.readFileSync(path.join(lib.ROOT, "audits/AUDIT_RULES.md"), "utf8").matchAll(/"rules": (\d+)/g)].map((m) => +m[1]);
+  assert(v.length && v.every((x) => x === CURRENT_RULES), `audits/AUDIT_RULES.md names "rules" ${v.join(", ")}; validate.js CURRENT_RULES is ${CURRENT_RULES}`); n++;
+  for (const f of ["audits/PROMPT_IDEOLOGIES.md", "audits/PROMPT_PEOPLE.md"]) {
+    assert(!/"rules":/.test(fs.readFileSync(path.join(lib.ROOT, f), "utf8")), `${f} has "rules" in a template: the driver writes it`); n++;
   }
 } finally {
   setCommittedForTests(null);
