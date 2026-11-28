@@ -21,7 +21,8 @@ a later pass's draft is not a copy of it.
   - a request for its color (`COLOR`);
   - the validate.js problems no script fixed (`prepNote`).
 - **Later messages:**
-  - `RESUME` ("go on where you left off");
+  - `RESUME` ("go on where you left off"), also to the same session after a usage-limit wait or a driver restart
+    (`<id>.session`), and the message a usage limit cut off, sent again in that session;
   - `FIX`, with the validate.js errors left once the session marks the draft done.
 - **Its draft**, `scratchpad/lane-out/<lane>/<id>.json`:
   - the audit's sources, aliases, key figure and key works;

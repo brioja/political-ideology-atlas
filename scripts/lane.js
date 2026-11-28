@@ -298,6 +298,9 @@ function otherNames(id) {
 // sees each statement's text alone (writeStatements), never the site's agree/disagree explanations and notes.
 const LANE_ENV = { AUDIT_LANE: "1" };
 const doneMark = (id) => path.join(OUT, `${id}.done`);
+// The session working on a subject ("<engine> <session id>"), kept until the subject is integrated or left for review.
+const sessionFile = (id) => path.join(OUT, `${id}.session`);
+const savedThread = (id) => { try { const [e, t] = fs.readFileSync(sessionFile(id), "utf8").trim().split(/\s+/); return e === ENGINE && t ? t : null; } catch { return null; } };
 // A session is told only its task: the statements to answer, the file, where to search and how it ends; never what
 // another session did or will do, or that other answers exist (Brandon, 2026-11-26: "earlier phases have been
 // searched" let sessions quit before the end, and "if it has been worked on already, carry on from it" had them repair
@@ -504,7 +507,36 @@ const ISOLATED = { CLAUDE_CODE_DISABLE_AUTO_MEMORY: "1", CLAUDE_CODE_DISABLE_CLA
 // "quick and cheap" or "several times the cost". At high effort without the reminder, web sessions still stopped after a
 // few searches (Brandon, 2026-11-26).
 const SYSTEM_PROMPT = path.join(__dirname, "lane-system-prompt.md");
+// A session that hits the account's usage limit ("You've hit your 5-hour limit · resets 2pm (America/New_York)") is
+// resumed once the limit resets, in the same session and with the same message; the wait doesn't count as one of the
+// RESUMES. Before, every resume failed at once on the limit and the subject was left for a restart by hand, which
+// began a new session (Brandon, 2026-11-28). The reset time is read as local time, plus a minute; with none to read,
+// the driver tries again every 15 minutes. A stop (Ctrl-C, STOP, --until) during the wait ends it: the draft and the
+// session are kept, and the next start resumes that session (<id>.session).
+const USAGE_LIMIT = /hit your .*limit|usage limit/i;
+let limitHalt = false; // a stop ended a usage-limit wait: leave the subject for the next start
+function limitReset(msg) {
+  const m = /resets\s+(?:at\s+)?(\d{1,2})(?::(\d{2}))?\s*([ap]m)/i.exec(msg);
+  if (!m) return Date.now() + 15 * 60000;
+  const d = new Date();
+  d.setHours((+m[1] % 12) + (/p/i.test(m[3]) ? 12 : 0), +(m[2] || 0), 0, 0);
+  if (d.getTime() < Date.now() - 5 * 60000) d.setDate(d.getDate() + 1);
+  return Math.max(d.getTime() + 60000, Date.now() + 60000);
+}
 async function session(prompt, thread, env = {}) {
+  for (;;) {
+    const { id, error } = await sessionOnce(prompt, thread, env);
+    if (!error || !USAGE_LIMIT.test(error)) return id;
+    const until = limitReset(error);
+    log(`usage limit: waiting until ${new Date(until).toTimeString().slice(0, 5)}, then ${id ? `resuming session ${id}` : "starting the session again"}`);
+    while (Date.now() < until) {
+      if (stopRequested() || !timeLeft()) { limitHalt = true; log("stopped during the usage-limit wait; draft and session kept for the next start"); return id; }
+      await new Promise((res) => setTimeout(res, Math.min(30000, until - Date.now())));
+    }
+    thread = id;
+  }
+}
+async function sessionOnce(prompt, thread, env = {}) {
   let r, id = thread;
   env = { ...ISOLATED, ...env };
   if (ENGINE === "codex") {
@@ -522,8 +554,9 @@ async function session(prompt, thread, env = {}) {
       if (out.total_cost_usd != null) log(`session cost $${out.total_cost_usd.toFixed(2)} (${MODEL || CLAUDE_MODEL}, ${out.num_turns || "?"} turns, ${Math.round((out.duration_ms || 0) / 60000)} min; tokens in ${k(u.input_tokens)}, cache read ${k(u.cache_read_input_tokens)}, cache write ${k(u.cache_creation_input_tokens)}, out ${k(u.output_tokens)})`);
     } catch {}
   }
-  if (r.status) log(`${ENGINE} exited ${r.status}: ${failure(r.stderr, 1) || stdoutError(r.stdout)}`);
-  return id;
+  const error = r.status ? failure(r.stderr, 1) || stdoutError(r.stdout) : "";
+  if (r.status) log(`${ENGINE} exited ${r.status}: ${error}`);
+  return { id, error };
 }
 // The error a session reported on stdout: `claude -p --output-format json` puts it in the result there, and stderr
 // stays empty, so failures were logged as a bare "claude exited 1:" (2026-11-24); codex --json emits error events.
@@ -692,7 +725,7 @@ function integrate(id) {
     }
     const why = buildAndCommit(PEOPLE ? "Rebuild people data" : "Rebuild site data");
     if (why) log(`${id}: ${why}; audit committed, generated files left for the next build`);
-    for (const f of [draft(id), colorFile, path.join(OUT, `${id}.claim`), doneMark(id), earlierFile(id)]) if (fs.existsSync(f)) fs.unlinkSync(f);
+    for (const f of [draft(id), colorFile, path.join(OUT, `${id}.claim`), doneMark(id), earlierFile(id), sessionFile(id)]) if (fs.existsSync(f)) fs.unlinkSync(f);
     return name;
   });
 }
@@ -754,7 +787,11 @@ while (timeLeft()) {
   if (stopRequested()) { log("stopping before the next subject"); break; }
   fs.writeFileSync(path.join(OUT, `${id}.claim`), `${new Date().toISOString()}\n`);
   log(`start ${id}`);
-  let thread = null;
+  // A session a stopped run left (<id>.session) is resumed rather than replaced by a new one.
+  let thread = savedThread(id);
+  limitHalt = false;
+  const turn = async (prompt) => { thread = await session(prompt, thread, LANE_ENV); if (thread) fs.writeFileSync(sessionFile(id), `${ENGINE} ${thread}\n`); };
+  const dropSession = () => { if (fs.existsSync(sessionFile(id))) fs.unlinkSync(sessionFile(id)); };
   const done = () => doneIds().has(id);
   if (!done()) {
     seedLaterPass(id);
@@ -764,11 +801,14 @@ while (timeLeft()) {
     if (gap) { restoreSettled(id); log(`${id}: the re-audit gap doesn't allow this pass yet; stopped, draft kept:\n${gap}`); tried.add(id); continue; }
     // The session marks its work done with <id>.done; the driver turns it into the subject's DONE.txt line.
     const marked = () => fs.existsSync(doneMark(id));
-    if (!marked()) thread = await session(START(id), null, LANE_ENV);
-    for (let n = 1; !marked() && n <= RESUMES && timeLeft(); n++) {
-      if (!thread) { log(`${id}: no session id; starting a new session`); thread = await session(START(id), null, LANE_ENV); continue; }
+    if (!marked()) {
+      if (thread) { log(`${id}: resuming the earlier session ${thread}`); await turn(RESUME(id)); }
+      else await turn(START(id));
+    }
+    for (let n = 1; !marked() && n <= RESUMES && timeLeft() && !limitHalt; n++) {
+      if (!thread) { log(`${id}: no session id; starting a new session`); await turn(START(id)); continue; }
       log(`resume ${id} (${n})`);
-      thread = await session(RESUME(id), thread, LANE_ENV);
+      await turn(RESUME(id));
     }
     restoreSettled(id);
     if (marked()) { fs.appendFileSync(DONE, `${id}\n`); fs.unlinkSync(doneMark(id)); }
@@ -779,13 +819,15 @@ while (timeLeft()) {
   exceptGap(id);
   nullFailing(id, " after the session,");
   let errors = errorsIn(["--dir", path.relative(ROOT, OUT)], id), rounds = 0;
-  if (GAP_ERROR.test(errors)) { log(`${id}: the re-audit gap doesn't allow this pass yet; no fix rounds, draft left for review`); fs.renameSync(draft(id), path.join(OUT, `${id}.invalid.json`)); continue; }
-  for (let n = 1; errors && n <= FIX_ROUNDS; n++) { log(`${id}: validator errors, fix round ${n}`); hidePass(id); thread = await session(FIX(id, errors), thread, LANE_ENV); exceptGap(id); errors = errorsIn(["--dir", path.relative(ROOT, OUT)], id); rounds = n; }
-  if (errors) { log(`${id}: still invalid after ${FIX_ROUNDS} rounds; draft left for review`); fs.renameSync(draft(id), path.join(OUT, `${id}.invalid.json`)); continue; }
+  if (GAP_ERROR.test(errors)) { log(`${id}: the re-audit gap doesn't allow this pass yet; no fix rounds, draft left for review`); fs.renameSync(draft(id), path.join(OUT, `${id}.invalid.json`)); dropSession(); continue; }
+  for (let n = 1; errors && n <= FIX_ROUNDS && !limitHalt; n++) { log(`${id}: validator errors, fix round ${n}`); hidePass(id); await turn(FIX(id, errors)); exceptGap(id); errors = errorsIn(["--dir", path.relative(ROOT, OUT)], id); rounds = n; }
+  if (errors && limitHalt) { log(`${id}: fix rounds cut short by the stop; left for the next start`); tried.add(id); continue; }
+  if (errors) { log(`${id}: still invalid after ${FIX_ROUNDS} rounds; draft left for review`); fs.renameSync(draft(id), path.join(OUT, `${id}.invalid.json`)); dropSession(); continue; }
   // The DONE line is only the session's "finished" mark: the driver counts the answers and the placement itself.
   const lines = fs.readFileSync(DONE, "utf8").split("\n"), line = lines.find((l) => lineId(l) === id);
   if (COMPARE) {
     fs.renameSync(draft(id), path.join(OUT, `${id}.compare.json`));
+    dropSession();
     fs.writeFileSync(DONE, lines.filter((l) => l !== line).join("\n"));
     log(`${id}: compare run, not integrated: ${id}.compare.json${rounds ? ` [${rounds} fix round${rounds > 1 ? "s" : ""}]` : ""}`);
     tried.add(id); continue;
