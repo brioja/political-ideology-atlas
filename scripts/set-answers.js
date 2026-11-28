@@ -13,7 +13,7 @@
 // In a lane session (a .settled/<id>.json beside the draft), each answer written goes there with the answers kept
 // aside before the session, not into the draft, and the sources it cites join .settled/<id>.sources.json (Brandon,
 // 2026-11-28): it leaves the draft and keeps its sources, even if the session removes one later. The session can still write the
-// statement again (a second source that conflicts, say), which replaces its answer; the ids it wrote are listed in
+// statement again (a second source that conflicts, say), which replaces its answer and prints the one replaced (to merge the two, if it wants); the ids it wrote are listed in
 // .settled/<id>.written.json. A statement set aside before the session isn't the session's to write and is refused.
 // The driver puts them all back when the session ends (lane.js restoreSettled).
 const fs = require("fs");
@@ -61,8 +61,10 @@ for (const e of entries) {
 }
 if (errors.length) { console.error(`nothing written; fix these and run again:\n${errors.join("\n")}`); process.exit(1); }
 if (!entries.length) { console.error("no answers in the input"); process.exit(1); }
+const replaced = [], before = settled ? JSON.parse(JSON.stringify(settled)) : {};
 if (settled) {
   // Set aside: out of the draft, into .settled, with the sources the answers cite.
+  for (const sid of Object.keys(answers)) if (settled[sid]) replaced.push(sid);
   for (const sid of Object.keys(answers)) if (draft.answers) delete draft.answers[sid];
   fs.writeFileSync(settledPath, JSON.stringify({ ...settled, ...answers }, null, 2) + "\n");
   fs.writeFileSync(writtenPath, JSON.stringify([...new Set([...written, ...Object.keys(answers)])], null, 0) + "\n");
@@ -84,4 +86,7 @@ if (listFile !== draftPath && fs.existsSync(listFile)) {
   fs.writeFileSync(listFile, kept.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd() + "\n");
   left = `; ${n} left to search in ${require("path").basename(listFile)}`;
 }
-console.log(`set ${entries.length} answer(s) (${Object.values(answers).filter((a) => a.value !== null).length} known)${settled ? ", set aside: they no longer show in the draft; writing one again replaces it" : ""}${left}`);
+// A replaced answer is printed in full: it is out of the draft, and the session may want to merge it into the new one.
+const show = (a) => `${a.value === null ? "null" : a.value}\t${(a.sources || []).join(",")}\t${a.rationale || ""}`;
+const was = replaced.map((sid) => `\n${sid} replaced; it was:\n  ${show(before[sid])}\nnow:\n  ${show(answers[sid])}`).join("");
+console.log(`set ${entries.length} answer(s) (${Object.values(answers).filter((a) => a.value !== null).length} known)${settled ? ", set aside: they no longer show in the draft; writing one again replaces it" : ""}${left}${was}${replaced.length ? "\nTo merge the two, write it once more with both sources, one value and one rationale." : ""}`);
