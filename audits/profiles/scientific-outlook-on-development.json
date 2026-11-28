@@ -1,28 +1,12 @@
 {
   "id": "scientific-outlook-on-development",
   "name": "Scientific Outlook on Development",
-  "auditedAt": "2026-10-19",
-  "auditor": "claude-sonnet-5-5",
-  "summary": "The Scientific Outlook on Development is the Chinese Communist Party's guiding doctrine of the Hu Jintao era (2002-2012). It treats development as the Party's first task but redefines it as people-centred, comprehensive, coordinated and sustainable, balancing growth with social equity, regional and rural-urban gaps, and resource and environmental limits, while keeping one-party leadership, public-ownership dominance and a socialist market economy. It was written into the Party constitution in 2007.",
-  "scope": "The official CCP doctrine as set out in Hu Jintao's 2003 formulation and his report to the 17th Party Congress (2007), including its harmonious-society corollary. It builds on Deng Xiaoping Theory and the Three Represents, which have their own profiles, and excludes Xi Jinping Thought. It is a governing doctrine on development and not a full social philosophy, so many answers on social, cultural and foreign-policy issues are inferred from the 2007 report and Party practice and are low confidence.",
-  "wikipedia": "https://en.wikipedia.org/wiki/Scientific_Outlook_on_Development",
-  "furtherReading": [
-    {
-      "title": "Scientific Outlook on Development (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Scientific_Outlook_on_Development",
-      "note": "Overview of the doctrine, its origin under Hu Jintao and its place among CCP theories."
-    },
-    {
-      "title": "Hu Jintao's report to the 17th Party Congress (USC US-China Institute)",
-      "url": "https://china.usc.edu/node/20380",
-      "note": "Full text of the 2007 report that wrote the doctrine into the Party constitution."
-    },
-    {
-      "title": "Remaking the CCP's Ideology: Determinants, Progress, and Limits under Hu Jintao",
-      "url": "https://journals.sub.uni-hamburg.de/giga/jcca/article/view/60.html",
-      "note": "Open-access scholarly article on why the Party renewed its ideology under Hu."
-    }
+  "auditedAt": "2026-11-28",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
   ],
+  "wikipedia": "https://en.wikipedia.org/wiki/Scientific_Outlook_on_Development",
   "sources": [
     {
       "id": "s1",
@@ -33,20 +17,44 @@
       "usedFor": "The doctrine's definition and its positions on ownership, Party leadership, rule of law, welfare, environment, family planning, the army, Taiwan and foreign policy."
     },
     {
-      "id": "s2",
-      "kind": "reference",
-      "title": "Scientific Outlook on Development",
-      "author": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Scientific_Outlook_on_Development",
-      "usedFor": "Origin under Hu Jintao, components, official framing as Marxist and place in CCP theory (introduction section only was readable)."
-    },
-    {
       "id": "s3",
       "kind": "scholarly",
       "title": "Remaking the CCP's Ideology: Determinants, Progress, and Limits under Hu Jintao",
       "author": "Heike Holbig, Journal of Current Chinese Affairs",
-      "url": "https://journals.sub.uni-hamburg.de/giga/jcca/article/view/60.html",
-      "usedFor": "Abstract: ideological renewal under Hu as a response to the Party's legitimacy challenge."
+      "url": "https://journals.sub.uni-hamburg.de/giga/jcca/article/download/60/60-60-1-PB.pdf",
+      "usedFor": "Origin of the doctrine under Hu (pp.15–16), its five coordinations and people-centred outlook (pp.16–17), the Four Cardinal Principles (pp.12–13), and the 2007 report (pp.20–21)."
+    },
+    {
+      "id": "s4",
+      "kind": "scholarly",
+      "title": "Chinese Politics since Hu Jintao and the Origin of Xi Jinping’s Strongman Rule: A New Hypothesis",
+      "author": "Lin Le, The Scholar (TNSR, vol. 6, issue 4, 2023)",
+      "url": "https://tnsr.org/wp-content/uploads/2023/09/TNSR-Journal-Vol-6-Issue-4-Le_FINAL.pdf",
+      "usedFor": "Context on the Hu-era party ideology, which the article calls Hu's signature party ideology, and on the debate over human-centredness."
+    },
+    {
+      "id": "s5",
+      "kind": "scholarly",
+      "title": "Canonising Xi Jinping Thought – Ideological Engineering and Its Real-world Relevance (book chapter)",
+      "author": "Heike Holbig, CPC Futures (NUS Press)",
+      "url": "https://epress.nus.edu.sg/cpcfutures/9789811852060-5.pdf",
+      "usedFor": "Statement that Hu's contribution was granted to party theory under the Scientific Outlook on Development name after a decade in power."
+    },
+    {
+      "id": "s6",
+      "kind": "secondary",
+      "title": "CPC Constitution enshrines Scientific Outlook on Development as part of action guide",
+      "author": "China Daily (read from a Wayback Machine copy, archived 2025-10-08)",
+      "url": "https://covid-19.chinadaily.com.cn/china/2012cpc/2012-11/14/content_15927560.htm",
+      "usedFor": "The 2012 amendment placing the doctrine alongside Marxism-Leninism, Mao Zedong Thought and Deng Xiaoping Theory."
+    },
+    {
+      "id": "s7",
+      "kind": "secondary",
+      "title": "THE 'SCIENTIFIC OUTLOOK ON DEVELOPMENT': Hu Jintao's Speech to the 17th Communist Party of China Congress (Paper No. 2)",
+      "author": "Johan Galtung, TRANSCEND Research Initiative",
+      "url": "https://www.transcend.org/tri/downloads/The_Scientific_Outlook_on_Development.pdf",
+      "usedFor": "Title of the 2007 speech tying it to the doctrine (key work evidence); the commentary is further reading only."
     }
   ],
   "answers": {
@@ -54,37 +62,48 @@
     "abolish-central-banks": {"value":-2,"rationale":"The report endorses macro-control and financial reform under state direction, incompatible with abolishing central banks.","sources":["s1"]},
     "abolish-division-of-labor": {"value":-1,"rationale":"The report promotes specialisation and vocational training; abolition is only a distant communist ideal.","sources":["s1"]},
     "abolish-hereditary-privilege": {"value":1,"rationale":"Marxist republicanism and the equal-protection language of the report oppose hereditary titles, which China abolished; the report does not discuss it.","sources":["s1"]},
+    "abolish-income-tax": {"value":null,"rationale":"","sources":[]},
     "abolish-ip": {"value":-2,"rationale":"The 2007 report calls for an intellectual property strategy and stronger protection to drive innovation.","sources":["s1"]},
     "abolish-legal-marriage": {"value":-2,"rationale":"The report's family policy and law treat marriage as a legal institution with state-recognised benefits.","sources":["s1"]},
     "abolish-money-wages": {"value":-1,"rationale":"The report is about a primary stage of socialism with a market economy where wages and money remain, and abolition is a distant ideal.","sources":["s1"]},
     "abolish-police-prisons": {"value":-2,"rationale":"The report calls for strengthening public security and social management, which excludes abolishing police and prisons.","sources":["s1"]},
     "abolish-rental-housing": {"value":-2,"rationale":"The report calls for expanding affordable rental housing for low-income families.","sources":["s1"]},
+    "abolish-wage-labour": {"value":null,"rationale":"","sources":[]},
     "abortion-legal": {"value":null,"rationale":"","sources":[]},
     "accelerate-technology": {"value":1,"rationale":"Independent innovation and an innovative country are national strategy, but the report stresses orderly, coordinated change.","sources":["s1"]},
     "ageing-research-funding": {"value":null,"rationale":"","sources":[]},
     "algorithmic-government": {"value":null,"rationale":"","sources":[]},
     "alienated-labor": {"value":null,"rationale":"","sources":[]},
+    "all-land-state-owned": {"value":null,"rationale":"","sources":[]},
+    "allow-dual-citizenship": {"value":null,"rationale":"","sources":[]},
     "animal-suffering-matters": {"value":null,"rationale":"","sources":[]},
     "animal-use-humane": {"value":null,"rationale":"","sources":[]},
     "annexed-territory-occupation": {"value":null,"rationale":"","sources":[]},
     "anonymous-payments": {"value":-2,"rationale":"The Party-state seeks supervision of finance and social order; untraceable payments beyond state control are contrary to its governing practice.","sources":["s1","s3"]},
     "antifascism-founding-value": {"value":null,"rationale":"","sources":[]},
+    "apologise-for-past-wrongs": {"value":null,"rationale":"","sources":[]},
     "apostasy-punishable": {"value":-2,"rationale":"The Party's policy protects freedom of religious belief, so punishing apostasy is contrary.","sources":["s1"]},
+    "arbitrator-settles-disputes": {"value":null,"rationale":"","sources":[]},
     "arm-foreign-insurgents": {"value":-2,"rationale":"The report opposes hegemonism and power politics and stresses non-interference, which excludes arming insurgents abroad.","sources":["s1"]},
     "armed-group-creates-revolution": {"value":-1,"rationale":"The report stresses stability and peaceful development; the Party's own revolutionary history involved armed struggle but that is not offered as a current model.","sources":["s1"]},
+    "armed-resistance-to-occupation": {"value":null,"rationale":"","sources":[]},
     "arms-reduction": {"value":null,"rationale":"","sources":[]},
     "assimilate-immigrants": {"value":null,"rationale":"","sources":[]},
     "assisted-dying": {"value":null,"rationale":"","sources":[]},
     "automate-paid-work": {"value":null,"rationale":"","sources":[]},
+    "automation-leaves-most-without-work": {"value":null,"rationale":"","sources":[]},
     "avoid-deficit-stimulus": {"value":null,"rationale":"","sources":[]},
     "ban-cartels": {"value":1,"rationale":"The report calls for protecting fair competition and regulating monopolies in the market.","sources":["s1"]},
     "ban-cattle-slaughter": {"value":null,"rationale":"","sources":[]},
     "ban-extremist-parties": {"value":null,"rationale":"","sources":[]},
     "ban-interest": {"value":-2,"rationale":"The report builds a modern financial system and market economy, which is incompatible with banning interest.","sources":["s1"]},
+    "ban-patents-on-life": {"value":null,"rationale":"","sources":[]},
+    "ban-spanking": {"value":null,"rationale":"","sources":[]},
     "basic-income": {"value":null,"rationale":"","sources":[]},
     "bound-labor": {"value":-2,"rationale":"Binding peasants to land contradicts the doctrine's people-first and equality principles, and the migrant-worker equal-access policy.","sources":["s1"]},
     "boycott-minority-shops": {"value":-2,"rationale":"The report requires harmony and equality among ethnic and religious groups, so boycotts are rejected.","sources":["s1"]},
     "budget-needs-parliament": {"value":1,"rationale":"The NPC reviews and approves the budget under the Constitution.","sources":["s1"]},
+    "build-apartments-freely": {"value":null,"rationale":"","sources":[]},
     "bypass-parties-groups": {"value":-2,"rationale":"The report insists on the Party's leadership as the core of the political system, so the Party is not to be bypassed.","sources":["s1"]},
     "capital-controls": {"value":null,"rationale":"","sources":[]},
     "capitalism-adapts": {"value":0,"rationale":"Official doctrine admits capitalism's capacity to develop but expects its eventual replacement.","sources":["s1"]},
@@ -93,11 +112,15 @@
     "censor-art-for-virtue": {"value":null,"rationale":"","sources":[]},
     "central-bank-independence": {"value":-1,"rationale":"The macro-control framework keeps the central bank under the State Council, not independent.","sources":["s1"]},
     "central-planning": {"value":-1,"rationale":"The doctrine upholds a socialist market economy with macro-control, not a centrally planned one.","sources":["s1"]},
+    "change-traditions-that-no-longer-suit": {"value":null,"rationale":"","sources":[]},
     "character-from-environment": {"value":null,"rationale":"","sources":[]},
     "charity-over-state-aid": {"value":null,"rationale":"","sources":[]},
     "church-by-bishops": {"value":null,"rationale":"","sources":[]},
     "citizens-assembly": {"value":null,"rationale":"","sources":[]},
     "citizenship-by-descent": {"value":null,"rationale":"","sources":[]},
+    "civil-disobedience-accept-penalty": {"value":null,"rationale":"","sources":[]},
+    "civil-marriage": {"value":null,"rationale":"","sources":[]},
+    "civilians-legitimate-targets": {"value":null,"rationale":"","sources":[]},
     "civilizational-union": {"value":null,"rationale":"","sources":[]},
     "civilizing-tutelage": {"value":-2,"rationale":"The report opposes hegemonism and power politics and declares China will never seek hegemony, which excludes tutelage over less advanced societies.","sources":["s1"]},
     "class-collaboration": {"value":1,"rationale":"The harmonious society idea casts relations between employers and workers as cooperation, with tripartite coordination.","sources":["s1"]},
@@ -110,6 +133,7 @@
     "collective-defense": {"value":-1,"rationale":"China avoids alliances and mutual defense obligations in this period.","sources":["s1"]},
     "collective-farming": {"value":-1,"rationale":"The report affirms the household contract responsibility system as basic rural policy, not collective farming.","sources":["s1"]},
     "colonial-reparations": {"value":null,"rationale":"","sources":[]},
+    "colonial-socialism-democratic-stage": {"value":null,"rationale":"","sources":[]},
     "colonial-treaties-void": {"value":null,"rationale":"","sources":[]},
     "colonies-serve-metropole": {"value":-2,"rationale":"The report condemns hegemonism and power politics and favours an equitable international order, which excludes colonial exploitation.","sources":["s1"]},
     "common-currency": {"value":null,"rationale":"","sources":[]},
@@ -119,13 +143,17 @@
     "conscription": {"value":1,"rationale":"China's law provides conscription and the report calls for national defense and reserve building.","sources":["s1"]},
     "consent-of-governed": {"value":null,"rationale":"","sources":[]},
     "constituent-assembly": {"value":null,"rationale":"","sources":[]},
+    "constitution-recognises-indigenous-nations": {"value":null,"rationale":"","sources":[]},
+    "constitutional-jury-trial": {"value":null,"rationale":"","sources":[]},
     "consumerism-harmful": {"value":0,"rationale":"The report seeks higher consumption in GDP but also a resource-conserving society.","sources":["s1"]},
     "cooperative-communities": {"value":-1,"rationale":"The doctrine builds on large-scale modernisation and urbanisation.","sources":["s1"]},
     "corporate-influence": {"value":null,"rationale":"","sources":[]},
     "corporatist-bargaining": {"value":null,"rationale":"","sources":[]},
     "correct-racial-injustice": {"value":null,"rationale":"","sources":[]},
+    "country-wealth-only-from-land": {"value":null,"rationale":"","sources":[]},
     "courts-bound-by-majority": {"value":null,"rationale":"","sources":[]},
     "creationism-in-schools": {"value":-2,"rationale":"A scientific outlook with atheist Marxism rejects creationism in schools.","sources":["s1"]},
+    "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
     "culture-before-state": {"value":null,"rationale":"","sources":[]},
     "cultures-equal-different": {"value":null,"rationale":"","sources":[]},
@@ -140,10 +168,13 @@
     "defensive-jihad-duty": {"value":null,"rationale":"","sources":[]},
     "deference-to-leading-power": {"value":-2,"rationale":"The report states that China opposes hegemonism and holds that all countries are equal in the international order.","sources":["s1"]},
     "delink-world-market": {"value":-2,"rationale":"The report commits to opening up and integrating into the world economy.","sources":["s1"]},
+    "democracy-becomes-oligarchy": {"value":null,"rationale":"","sources":[]},
     "democracy-best": {"value":0,"rationale":"The report calls democracy the lifeblood of socialism yet specifies people's democracy under Party leadership, not voters' unconstrained choice.","sources":["s1"]},
     "democracy-is-procedure": {"value":-1,"rationale":"The 17th Congress report promotes 'socialist democracy' and the people's democratic dictatorship under Party leadership, rejecting democracy defined only by competitive elections.","sources":["s1"]},
+    "democracy-needs-political-clash": {"value":null,"rationale":"","sources":[]},
     "democratic-peace": {"value":null,"rationale":"","sources":[]},
     "dense-cities": {"value":null,"rationale":"","sources":[]},
+    "destroy-worshipped-objects": {"value":null,"rationale":"","sources":[]},
     "diaspora-return-right": {"value":null,"rationale":"","sources":[]},
     "dictatorship-of-proletariat": {"value":null,"rationale":"","sources":[]},
     "direct-action": {"value":-2,"rationale":"The Party-state rejects direct action outside institutions and stresses stability.","sources":["s1"]},
@@ -157,6 +188,7 @@
     "distribution-by-process": {"value":1,"rationale":"The doctrine asks for fairer income distribution and narrower gaps as part of people-centred, harmonious development, so outcome patterns matter to it as well as process.","sources":["s1"]},
     "diversity-weakens-cohesion": {"value":-1,"rationale":"The report holds that ethnic diversity within a harmonious multi-ethnic nation is compatible with unity.","sources":["s1"]},
     "divine-source-of-authority": {"value":-2,"rationale":"The report says all power belongs to the people and the Party is atheist, which excludes divine sources of authority.","sources":["s1"]},
+    "divinely-chosen-superior-people": {"value":null,"rationale":"","sources":[]},
     "domestic-violence-symmetry": {"value":null,"rationale":"","sources":[]},
     "dominated-front": {"value":null,"rationale":"","sources":[]},
     "domination-women-nature": {"value":null,"rationale":"","sources":[]},
@@ -181,6 +213,10 @@
     "equal-outcomes": {"value":0,"rationale":"The report seeks narrowing income gaps and common prosperity gradually but accepts distribution by work and differing incomes at the primary stage.","sources":["s1"]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
     "ethnic-nation": {"value":-2,"rationale":"The report affirms the multi-ethnic state with equality among nationalities and regional ethnic autonomy.","sources":["s1"]},
+    "ethnicity-statistics": {"value":null,"rationale":"","sources":[]},
+    "every-country-ready-for-democracy": {"value":null,"rationale":"","sources":[]},
+    "evolved-behavioural-sex-differences": {"value":null,"rationale":"","sources":[]},
+    "exclude-trans-women-women-only-spaces": {"value":null,"rationale":"","sources":[]},
     "existential-risk-priority": {"value":null,"rationale":"","sources":[]},
     "exit-over-voice": {"value":null,"rationale":"","sources":[]},
     "expand-fossil-fuels": {"value":-1,"rationale":"The report seeks a higher share of renewables and energy conservation, though coal remained central in practice.","sources":["s1"]},
@@ -189,6 +225,7 @@
     "extrajudicial-killing": {"value":null,"rationale":"","sources":[]},
     "family-wage": {"value":null,"rationale":"","sources":[]},
     "farm-price-support": {"value":1,"rationale":"The 2007 report promises stronger agricultural support, higher grain purchase prices and rural credit as part of coordinating urban and rural development.","sources":["s1"]},
+    "femininity-compatible-with-feminism": {"value":null,"rationale":"","sources":[]},
     "filial-duty": {"value":null,"rationale":"","sources":[]},
     "financial-transactions-tax": {"value":null,"rationale":"","sources":[]},
     "fiscal-rules-binding": {"value":null,"rationale":"","sources":[]},
@@ -197,25 +234,35 @@
     "force-without-un": {"value":-1,"rationale":"The report urges upholding the UN Charter and opposes hegemonism and power politics.","sources":["s1"]},
     "foreign-land-ownership": {"value":1,"rationale":"Land is state or collectively owned so foreign land ownership is excluded.","sources":["s1"]},
     "foreign-partition-plot": {"value":null,"rationale":"","sources":[]},
+    "foreign-policy-non-interference": {"value":2,"rationale":"The report states \"We will never interfere in the internal affairs of other countries or impose our own will on them,\" which supports non-interference as the default.","sources":["s1"]},
     "foreign-residents-local-vote": {"value":null,"rationale":"","sources":[]},
     "foreign-takeover-block": {"value":null,"rationale":"","sources":[]},
-    "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[],"auditor":"claude-sonnet-5-5"},
+    "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[]},
+    "four-day-week": {"value":null,"rationale":"","sources":[]},
+    "free-basic-services-for-all": {"value":null,"rationale":"","sources":[]},
     "free-economic-experiment": {"value":null,"rationale":"","sources":[]},
     "free-public-college": {"value":null,"rationale":"","sources":[]},
     "free-trade": {"value":null,"rationale":"","sources":[]},
+    "free-trade-promotes-peace": {"value":null,"rationale":"","sources":[]},
     "freedom-as-non-domination": {"value":null,"rationale":"","sources":[]},
+    "freedom-is-self-government-of-desire": {"value":null,"rationale":"","sources":[]},
     "freedom-to-discriminate": {"value":null,"rationale":"","sources":[]},
-    "future-generations": {"value":2,"rationale":"Sustainable development is a core component of the doctrine, including harmony between people and nature across generations.","sources":["s1","s2"]},
+    "future-generations": {"value":null,"rationale":"","sources":[]},
     "gender-equality-agencies": {"value":null,"rationale":"","sources":[]},
     "gender-identity-recognition": {"value":null,"rationale":"","sources":[]},
     "gender-parity-bodies": {"value":null,"rationale":"","sources":[]},
     "gender-social-construct": {"value":null,"rationale":"","sources":[]},
     "gendered-self-government": {"value":null,"rationale":"","sources":[]},
+    "generational-constitutional-review": {"value":null,"rationale":"","sources":[]},
     "gm-crops": {"value":null,"rationale":"","sources":[]},
     "god-not-male": {"value":null,"rationale":"","sources":[]},
+    "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
+    "government-nudges": {"value":null,"rationale":"","sources":[]},
     "gradual-change": {"value":1,"rationale":"The doctrine stresses stability, coordination and steady reform within established Party leadership rather than abrupt change.","sources":["s1"]},
+    "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":-1,"rationale":"Rights are exercised under law and socialist values with collective interests above, not limited only to harm.","sources":["s1"]},
     "head-commands-forces": {"value":-1,"rationale":"The army is under the Party and its Central Military Commission, not a head of state alone.","sources":["s1"]},
+    "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
     "hereditarian-race": {"value":-2,"rationale":"Official Marxist doctrine and the equality of nationalities in the report reject genetic hierarchies among races.","sources":["s1"]},
     "heritable-defect-limits": {"value":null,"rationale":"","sources":[]},
     "historical-land-claim": {"value":null,"rationale":"","sources":[]},
@@ -224,13 +271,18 @@
     "homeland-cultural-centre": {"value":null,"rationale":"","sources":[]},
     "homeland-spiritual-bond": {"value":null,"rationale":"","sources":[]},
     "homestead-ownership": {"value":null,"rationale":"","sources":[]},
+    "human-caused-global-warming": {"value":null,"rationale":"","sources":[]},
+    "human-decline-since-golden-age": {"value":null,"rationale":"","sources":[]},
     "human-enhancement": {"value":null,"rationale":"","sources":[]},
+    "humans-entitled-to-use-animals": {"value":null,"rationale":"","sources":[]},
     "immigrants-learn-language": {"value":null,"rationale":"","sources":[]},
+    "immigration-favours-shared-culture": {"value":null,"rationale":"","sources":[]},
     "in-work-tax-credits": {"value":null,"rationale":"","sources":[]},
     "income-for-work-not-ownership": {"value":1,"rationale":"The report says distribution according to work remains primary while allowing other modes, and urges a higher labor share of income.","sources":["s1"]},
     "independence-needs-economic-change": {"value":null,"rationale":"","sources":[]},
     "independent-nuclear-deterrent": {"value":1,"rationale":"China maintains its own nuclear arsenal as part of national defense.","sources":["s1"]},
     "independent-unions": {"value":-2,"rationale":"The doctrine keeps Party leadership over every sphere; trade unions are mass organisations led by the Party, so independence from the ruling party is not its position.","sources":["s1"]},
+    "indigenous-internal-justice": {"value":null,"rationale":"","sources":[]},
     "indigenous-land-authority": {"value":null,"rationale":"","sources":[]},
     "indigenous-political-leadership": {"value":null,"rationale":"","sources":[]},
     "indirect-election": {"value":2,"rationale":"The 2007 report upholds the people's congress system, in which higher congresses are elected by lower-level congresses rather than directly by the public.","sources":["s1"]},
@@ -239,6 +291,7 @@
     "industrial-civilization-disaster": {"value":-2,"rationale":"The doctrine builds on industrialisation and modernisation, treating pollution as a problem to be managed rather than rejecting industry.","sources":["s1"]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":-2,"rationale":"Leninist Party doctrine, which the report affirms, relies on formal disciplined organisations with democratic centralism.","sources":["s1"]},
+    "initiating-nondefensive-force-unjustified": {"value":null,"rationale":"","sources":[]},
     "institutions-fit-civilization": {"value":2,"rationale":"The report says socialism with Chinese characteristics follows China's own conditions, not Western models.","sources":["s1"]},
     "interest-free-mutual-credit": {"value":-2,"rationale":"The report builds a modern state-led commercial banking system with interest, with no mutualist credit.","sources":["s1"]},
     "interfaith-marriage-restriction": {"value":-2,"rationale":"Freedom of marriage is law and the report affirms equality among believers and non-believers, so restrictions have no support.","sources":["s1"]},
@@ -252,9 +305,11 @@
     "job-guarantee": {"value":0,"rationale":"The report adopts a proactive employment policy but not a guarantee.","sources":["s1"]},
     "keep-colonial-borders": {"value":null,"rationale":"","sources":[]},
     "keep-nuclear-weapons": {"value":null,"rationale":"","sources":[]},
+    "keep-public-institutions-small": {"value":null,"rationale":"","sources":[]},
     "kin-peoples-union": {"value":-1,"rationale":"The report opposes bloc politics and upholds multi-ethnic unity in the nation.","sources":["s1"]},
     "labor-aristocracy": {"value":null,"rationale":"","sources":[]},
-    "labour-theory-of-value": {"value":1,"rationale":"As official Marxism the doctrine keeps labour as the source of value, while allowing other factors a share in distribution.","sources":["s1","s2"]},
+    "labour-priority-over-capital": {"value":null,"rationale":"","sources":[]},
+    "labour-theory-of-value": {"value":null,"rationale":"","sources":[]},
     "land-redistribution": {"value":-1,"rationale":"The report continues the household contract system and protects farmers' land rights, rather than new expropriation.","sources":["s1"]},
     "land-use-tenure": {"value":1,"rationale":"In China land belongs to the state or collectives with individuals holding use rights.","sources":["s1"]},
     "land-value-tax": {"value":null,"rationale":"","sources":[]},
@@ -262,26 +317,35 @@
     "laws-from-scripture": {"value":-2,"rationale":"The report calls for socialist rule of law with the Constitution as basis, an atheist Party; scripture as law is incompatible.","sources":["s1"]},
     "leader-cult": {"value":-1,"rationale":"The Hu era stressed collective leadership and intra-Party democracy, and reformers since Deng criticised personality cults.","sources":["s1"]},
     "left-right-obsolete": {"value":null,"rationale":"","sources":[]},
+    "legal-duty-to-work": {"value":null,"rationale":"","sources":[]},
     "legalize-drugs": {"value":null,"rationale":"","sources":[]},
     "legalize-sex-work": {"value":null,"rationale":"","sources":[]},
+    "limit-campaign-donations": {"value":null,"rationale":"","sources":[]},
     "limit-growth": {"value":-2,"rationale":"The doctrine puts development as its essence and wants sustained growth, though balanced; it explicitly rejects limiting growth.","sources":["s1"]},
     "limit-guns": {"value":null,"rationale":"","sources":[]},
     "limit-population": {"value":2,"rationale":"The 17th Congress report keeps family planning as a basic state policy aimed at holding the birthrate at a low level.","sources":["s1"]},
     "local-essentials-public": {"value":null,"rationale":"","sources":[]},
     "local-production": {"value":null,"rationale":"","sources":[]},
+    "local-veto-new-housing": {"value":null,"rationale":"","sources":[]},
     "long-naturalization-wait": {"value":null,"rationale":"","sources":[]},
     "majority-settlement": {"value":null,"rationale":"","sources":[]},
     "male-disadvantage-attention": {"value":null,"rationale":"","sources":[]},
+    "mandatory-environmental-reporting": {"value":null,"rationale":"","sources":[]},
     "mandatory-sentences": {"value":null,"rationale":"","sources":[]},
-    "market-under-party-rule": {"value":2,"rationale":"The socialist market economy under Communist Party leadership is the doctrine's explicit framework.","sources":["s1","s2"]},
+    "market-under-party-rule": {"value":2,"rationale":"The 2012 report says the Party must \"develop the socialist market economy\" under the leadership of the CPC, so a market economy under party rule is stated as compatible with socialism.","sources":["s1"]},
     "markets-allocate-better": {"value":-1,"rationale":"The doctrine keeps public ownership dominant and stresses macro-control and balance, so it treats markets as useful but not superior to government.","sources":["s1"]},
     "martyrs-honoured": {"value":null,"rationale":"","sources":[]},
     "mass-culture-pacifies": {"value":-1,"rationale":"The report values culture as supporting socialist values; the critique is Western Marxist.","sources":["s1"]},
-    "material-conditions-drive-history": {"value":1,"rationale":"Hu's doctrine rests on historical materialism: official statements quoted on Wikipedia say the concept embodies the Marxist worldview.","sources":["s2"]},
+    "material-conditions-drive-history": {"value":null,"rationale":"","sources":[]},
     "material-over-identity": {"value":null,"rationale":"","sources":[]},
+    "maximum-personal-income": {"value":null,"rationale":"","sources":[]},
     "means-match-ends": {"value":null,"rationale":"","sources":[]},
     "media-academia-power": {"value":null,"rationale":"","sources":[]},
+    "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
+    "military-force-beyond-defence": {"value":-2,"rationale":"The report says China follows \"a national defense policy that is defensive in nature\" and \"does not engage in arms race or pose a military threat to any other country\", which limits force to defence.","sources":["s1"]},
+    "military-force-for-human-rights": {"value":null,"rationale":"","sources":[]},
     "military-guardian-role": {"value":-1,"rationale":"The army is under the Party and does not hold an independent guardian role.","sources":["s1"]},
+    "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
     "military-superiority": {"value":1,"rationale":"The report calls for strengthening the army and a revolution in military affairs, while pledging never to seek hegemony.","sources":["s1"]},
     "minority-conspiracy": {"value":-2,"rationale":"The report affirms equality, unity and harmony among ethnic groups, rejecting conspiracy theories about minorities.","sources":["s1"]},
     "minority-language-support": {"value":1,"rationale":"The report upholds regional ethnic autonomy, including minority languages in law-based self-government.","sources":["s1"]},
@@ -290,10 +354,14 @@
     "mixed-constitution": {"value":null,"rationale":"","sources":[]},
     "mixed-public-service-providers": {"value":1,"rationale":"The report encourages social forces to run services alongside the public sector, with public-welfare core.","sources":["s1"]},
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
+    "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":-1,"rationale":"The report limits religion to a positive role in economic and social development under the Party's basic religious policy, not a larger public role.","sources":["s1"]},
     "multipolar-world": {"value":2,"rationale":"The report calls for a democratic international order and a multipolar world with China as a peaceful-development partner.","sources":["s1"]},
+    "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":-2,"rationale":"The doctrine upholds public ownership as dominant with diverse forms alongside, meaning state and private ownership; community ownership as the main form is not part of it.","sources":["s1"]},
+    "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
     "nation-first": {"value":null,"rationale":"","sources":[]},
     "national-church-status": {"value":null,"rationale":"","sources":[]},
     "national-cultural-autonomy": {"value":1,"rationale":"The report upholds regional ethnic autonomy and cultural development of minorities.","sources":["s1"]},
@@ -312,6 +380,7 @@
     "night-watchman-state": {"value":-2,"rationale":"The report calls for an expanded public-service role of government in welfare, education and health.","sources":["s1"]},
     "no-bailouts": {"value":null,"rationale":"","sources":[]},
     "no-business-privileges": {"value":null,"rationale":"","sources":[]},
+    "no-central-bank": {"value":null,"rationale":"","sources":[]},
     "no-denominational-politics": {"value":null,"rationale":"","sources":[]},
     "no-duty-to-obey": {"value":-2,"rationale":"The report presents rule of law and discipline as fundamental and the Party sees obeying law as a civic duty.","sources":["s1"]},
     "no-fault-divorce": {"value":null,"rationale":"","sources":[]},
@@ -320,19 +389,25 @@
     "no-land-for-peace": {"value":1,"rationale":"The report holds firmly to territorial integrity and sovereignty claims.","sources":["s1"]},
     "no-nuclear-weapons-on-territory": {"value":null,"rationale":"","sources":[]},
     "no-religion-state-schools": {"value":1,"rationale":"The Party's religious policy keeps religion out of the state education system.","sources":["s1"]},
+    "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":-1,"rationale":"The head of state is also the Party's general secretary, so stands inside the Party.","sources":["s1"]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":1,"rationale":"The report calls for selecting cadres by merit, including civil service examination.","sources":["s1"]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":2,"rationale":"The report states the Party must stay the firm core of leadership for socialism with Chinese characteristics and allows multiparty cooperation only under CPC leadership.","sources":["s1"]},
+    "one-spouse-at-a-time": {"value":null,"rationale":"","sources":[]},
     "online-anonymity": {"value":null,"rationale":"","sources":[]},
     "online-participation": {"value":null,"rationale":"","sources":[]},
     "open-borders": {"value":-2,"rationale":"Sovereignty and territorial integrity are firm principles and the report speaks of managing the floating population, so open borders are rejected.","sources":["s1"]},
     "open-government-data": {"value":1,"rationale":"The report calls for greater openness of government affairs and for citizens' right to know and participate, though with limits.","sources":["s1"]},
     "open-lgbt-military-service": {"value":null,"rationale":"","sources":[]},
+    "opposition-only-legal-channels": {"value":null,"rationale":"","sources":[]},
     "organic-representation": {"value":-1,"rationale":"Representation runs through people's congresses, the CPPCC and Party-led bodies, which differ from family and guild organic representation.","sources":["s1"]},
     "paid-care-work": {"value":null,"rationale":"","sources":[]},
+    "parents-choose-intersex-surgery": {"value":null,"rationale":"","sources":[]},
     "parliament-supreme": {"value":0,"rationale":"The NPC is constitutionally the highest organ of state power, but under Party leadership.","sources":["s1"]},
+    "parliamentary-road-socialism": {"value":null,"rationale":"","sources":[]},
     "participatory-democracy": {"value":1,"rationale":"The report promotes grassroots self-governance and expanding citizens' orderly participation.","sources":["s1"]},
     "party-commands-army": {"value":2,"rationale":"The report names as a fundamental principle that the Party exercises absolute leadership over the armed forces.","sources":["s1"]},
     "party-controls-media": {"value":1,"rationale":"The report calls for guiding public opinion and managing Internet culture under Party leadership.","sources":["s1"]},
@@ -341,18 +416,25 @@
     "patriarchy-structural": {"value":null,"rationale":"","sources":[]},
     "patriotic-education": {"value":2,"rationale":"The report calls for strengthening patriotism-centered national spirit.","sources":["s1"]},
     "patriotism-serves-workers": {"value":1,"rationale":"The report ties patriotism to the Party's service of the people and the workers, peasants and intellectuals.","sources":["s1"]},
+    "pay-for-effort": {"value":null,"rationale":"","sources":[]},
+    "pay-off-national-debt": {"value":null,"rationale":"","sources":[]},
     "people-in-arms": {"value":-1,"rationale":"The report keeps a modern professional army and reserve forces.","sources":["s1"]},
     "person-over-state": {"value":null,"rationale":"","sources":[]},
     "personal-loyalty-rule": {"value":-2,"rationale":"Governance is framed as rule of law and institutionalised Party leadership, not personal oaths.","sources":["s1"]},
     "personal-possessions-private": {"value":1,"rationale":"Socialist doctrine keeps personal property while public ownership dominates production.","sources":["s1"]},
+    "physical-labour-duty": {"value":null,"rationale":"","sources":[]},
+    "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
+    "political-decisions-consensus": {"value":null,"rationale":"","sources":[]},
     "political-elite-corrupt": {"value":0,"rationale":"The report admits corruption remains serious but defends the Party leadership itself, so it rejects the framing of elites out of touch.","sources":["s1"]},
+    "political-violence-legitimate": {"value":null,"rationale":"","sources":[]},
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
-    "pollution-taxes": {"value":1,"rationale":"The report calls for resource-conserving, environment-friendly development with price and tax reform of resources and environment.","sources":["s1","s2"]},
+    "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
     "pool-sovereignty": {"value":-1,"rationale":"The report defends sovereignty and does not envisage pooling it in a supranational union.","sources":["s1"]},
     "population-causes-poverty": {"value":null,"rationale":"","sources":[]},
     "population-transfer": {"value":-2,"rationale":"The report affirms ethnic equality and harmony; coerced transfer is contrary to its stated position.","sources":["s1"]},
     "positive-liberty": {"value":1,"rationale":"The people-oriented principle holds that development should secure material means such as education, health and employment for all.","sources":["s1"]},
+    "power-shapes-accepted-knowledge": {"value":null,"rationale":"","sources":[]},
     "power-sharing-divided-societies": {"value":null,"rationale":"","sources":[]},
     "precautionary-principle": {"value":1,"rationale":"The report seeks resource conservation and environmental protection with prevention as a principle.","sources":["s1"]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
@@ -360,14 +442,20 @@
     "preserve-national-culture": {"value":1,"rationale":"The report promotes patriotism-centered national spirit and cultural development, including inheriting Chinese culture.","sources":["s1"]},
     "press-owned-by-wealth": {"value":null,"rationale":"","sources":[]},
     "price-controls-essentials": {"value":null,"rationale":"","sources":[]},
+    "price-controls-fight-inflation": {"value":null,"rationale":"","sources":[]},
+    "price-stability-first": {"value":null,"rationale":"","sources":[]},
     "priority-to-poor": {"value":1,"rationale":"The people-first principle and plans to eliminate absolute poverty and support low incomes give priority to the poor.","sources":["s1"]},
     "private-courts-defense": {"value":-2,"rationale":"The report puts courts, police and defense under the state with Party leadership; privatisation is rejected.","sources":["s1"]},
     "production-for-use": {"value":null,"rationale":"","sources":[]},
     "profit-exploitation": {"value":-1,"rationale":"Since the Three Represents, the Party treats entrepreneurs as builders of socialism, so profit is not framed as exploitation.","sources":["s1"]},
+    "prohibit-child-medical-transition": {"value":null,"rationale":"","sources":[]},
+    "promote-democracy-abroad": {"value":-2,"rationale":"The report says the Party will \"never interfere in the internal affairs of other countries or impose our own will on them\" and affirms \"the right of the people of all countries to independently choose their own development path\", which rejects imposing liberal democracy abroad.","sources":["s1"]},
+    "promote-ethnic-return-migration": {"value":null,"rationale":"","sources":[]},
     "promulgated-standing-laws": {"value":1,"rationale":"The report calls rule of law a fundamental principle of governance, with legislation made public and applied by courts and procuratorates.","sources":["s1"]},
     "pronatalist-incentives": {"value":-1,"rationale":"The report keeps family planning as a basic state policy to hold the birthrate low, the opposite of incentives to have more children.","sources":["s1"]},
     "property-franchise": {"value":-2,"rationale":"The people's congress electoral system is universal for adult citizens.","sources":["s1"]},
     "property-fundamental": {"value":-1,"rationale":"The report promises equal legal protection of property rights for all sectors, yet the state remains able to override them for public goals, so private property is not treated as fundamental.","sources":["s1"]},
+    "property-sabotage-justified": {"value":null,"rationale":"","sources":[]},
     "property-serves-common-good": {"value":1,"rationale":"Property rights are protected equally, while public interest and balanced development may override them.","sources":["s1"]},
     "proportional-representation": {"value":null,"rationale":"","sources":[]},
     "protect-kin-minorities": {"value":null,"rationale":"","sources":[]},
@@ -375,11 +463,15 @@
     "public-money-creation": {"value":null,"rationale":"","sources":[]},
     "public-ownership": {"value":1,"rationale":"The report states that public ownership remains dominant with different sectors developing side by side, which supports public control of core industries.","sources":["s1"]},
     "public-service-media": {"value":-1,"rationale":"The report keeps media under Party guidance and public opinion channelling, so independent media free of government control is rejected.","sources":["s1"]},
+    "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
     "punish-blasphemy": {"value":null,"rationale":"","sources":[]},
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
+    "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
     "race-social-construct": {"value":null,"rationale":"","sources":[]},
+    "racial-community-economic-control": {"value":null,"rationale":"","sources":[]},
     "racial-franchise": {"value":-2,"rationale":"The report affirms equality among all ethnic groups and universal participation through the people's congress system.","sources":["s1"]},
     "racial-group-interests": {"value":-2,"rationale":"The doctrine and the Party's official stance reject organising politics along racial lines; it promotes unity of all ethnic groups under Party leadership.","sources":["s1"]},
+    "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
     "racial-pride": {"value":null,"rationale":"","sources":[]},
     "racial-segregation-law": {"value":-2,"rationale":"The report affirms equal, united and harmonious relations among ethnic groups.","sources":["s1"]},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
@@ -388,16 +480,20 @@
     "recall-officials": {"value":null,"rationale":"","sources":[]},
     "recallable-delegates": {"value":null,"rationale":"","sources":[]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
+    "recognize-territorial-claims-from-conquest": {"value":null,"rationale":"","sources":[]},
     "reduce-immigration": {"value":null,"rationale":"","sources":[]},
     "refugee-return": {"value":null,"rationale":"","sources":[]},
     "refuse-lender-austerity": {"value":null,"rationale":"","sources":[]},
+    "refuse-to-join-illegitimate-government": {"value":null,"rationale":"","sources":[]},
     "region-keeps-system": {"value":2,"rationale":"The report calls one country, two systems perfectly correct and full of vigor for Hong Kong, Macao and Taiwan.","sources":["s1"]},
     "regional-powers-revocable": {"value":2,"rationale":"China is a unitary state in which regional autonomy is granted by the centre; the doctrine keeps central authority supreme and regional powers revocable.","sources":["s1"]},
+    "regional-resource-ownership": {"value":null,"rationale":"","sources":[]},
     "regional-revenue-retention": {"value":-1,"rationale":"The report calls for coordinated regional development and fiscal transfers to western regions.","sources":["s1"]},
     "regulate-corporations": {"value":null,"rationale":"","sources":[]},
     "rehabilitation": {"value":null,"rationale":"","sources":[]},
     "reification": {"value":null,"rationale":"","sources":[]},
     "reinterpret-religion": {"value":null,"rationale":"","sources":[]},
+    "religion-from-peoples-character": {"value":null,"rationale":"","sources":[]},
     "religion-illusion": {"value":0,"rationale":"Marxism's view of religion is atheist, but the report stresses accommodating believers.","sources":["s1"]},
     "religion-oppresses-women": {"value":null,"rationale":"","sources":[]},
     "religions-one-truth": {"value":null,"rationale":"","sources":[]},
@@ -405,10 +501,16 @@
     "religious-equal-recognition": {"value":null,"rationale":"","sources":[]},
     "religious-exemptions": {"value":null,"rationale":"","sources":[]},
     "religious-nation": {"value":-2,"rationale":"The report defines the nation as multi-ethnic and religion as a private matter under state administration, led by an atheist Party.","sources":["s1"]},
+    "religious-offensive-war": {"value":null,"rationale":"","sources":[]},
+    "remove-indigenous-peoples": {"value":null,"rationale":"","sources":[]},
+    "remove-other-ethnic-groups-from-country": {"value":null,"rationale":"","sources":[]},
     "rent-control": {"value":null,"rationale":"","sources":[]},
+    "replace-appointed-officials": {"value":null,"rationale":"","sources":[]},
     "representatives-worker-pay": {"value":null,"rationale":"","sources":[]},
+    "reserved-seats-excluded-groups": {"value":null,"rationale":"","sources":[]},
     "residents-only-property": {"value":null,"rationale":"","sources":[]},
     "resist-lawless-ruler": {"value":-1,"rationale":"Doctrine requires obeying Party leadership, with discipline mechanisms internal.","sources":["s1"]},
+    "resist-oppression-despite-death": {"value":null,"rationale":"","sources":[]},
     "resources-common-ownership": {"value":null,"rationale":"","sources":[]},
     "restore-past-order": {"value":-2,"rationale":"The doctrine is future-oriented toward modernisation, though it draws on Chinese tradition.","sources":["s1"]},
     "restrict-conversion": {"value":null,"rationale":"","sources":[]},
@@ -418,12 +520,15 @@
     "restrict-indigenous-settlement": {"value":null,"rationale":"","sources":[]},
     "restrict-private-adult-pornography-access": {"value":null,"rationale":"","sources":[]},
     "restrict-strikes-picketing": {"value":null,"rationale":"","sources":[]},
+    "restrict-technology-exports-to-rivals": {"value":null,"rationale":"","sources":[]},
     "restructure-world-economy": {"value":1,"rationale":"The report calls for a more just and rational international economic order that takes developing countries' interests into account.","sources":["s1"]},
     "results-over-ideology": {"value":0,"rationale":"The doctrine cites seeking truth from facts, yet insists on ideological guidance of Marxism and the Party line.","sources":["s1"]},
     "return-lost-territory": {"value":1,"rationale":"The report holds Taiwan and territorial integrity as non-negotiable.","sources":["s1"]},
     "return-to-foraging": {"value":-2,"rationale":"The doctrine is about development and modernisation; this is flatly opposite.","sources":["s1"]},
+    "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
     "reunify-divided-nation": {"value":1,"rationale":"The report commits to peaceful reunification with Taiwan under one country, two systems, but Taiwan's separation came from the civil war rather than a border drawn by an outside power.","sources":["s1"]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
+    "revolution-legitimate": {"value":null,"rationale":"","sources":[]},
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":1,"rationale":"The report credits letting some regions get rich first with rapid growth, but the doctrine was a corrective that now stresses balanced development and sharing gains.","sources":["s1"]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
@@ -436,6 +541,7 @@
     "sacred-ruler": {"value":-2,"rationale":"An atheist Marxist-Leninist party cannot ascribe divinity to a head of state; Hu-era collective leadership avoided even a personal cult.","sources":["s1"]},
     "sacrifice-heritage": {"value":-2,"rationale":"The report calls for protecting and passing on cultural heritage.","sources":["s1"]},
     "same-sex-marriage": {"value":null,"rationale":"","sources":[]},
+    "say-in-proportion-to-effect": {"value":null,"rationale":"","sources":[]},
     "school-vouchers": {"value":-1,"rationale":"The report treats education as public, with balanced compulsory schooling and public investment, not vouchers.","sources":["s1"]},
     "scripture-inerrant": {"value":null,"rationale":"","sources":[]},
     "scripture-judged-by-women": {"value":null,"rationale":"","sources":[]},
@@ -451,13 +557,18 @@
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
+    "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":1,"rationale":"The doctrine seeks a harmonious society pursuing the fundamental interests of the overwhelming majority under overall planning.","sources":["s1"]},
     "single-official-language": {"value":0,"rationale":"Putonghua is promoted as the common language while the report upholds autonomous areas exercising their own language rights.","sources":["s1"]},
     "single-unit-for-people": {"value":null,"rationale":"","sources":[]},
     "slavery-not-civil-war-cause": {"value":null,"rationale":"","sources":[]},
+    "slavery-reparations": {"value":null,"rationale":"","sources":[]},
+    "small-step-social-reform": {"value":null,"rationale":"","sources":[]},
     "smash-state-machine": {"value":-2,"rationale":"The report commits to upholding Party leadership and improving the existing socialist state and system, not replacing them.","sources":["s1"]},
     "social-market-economy": {"value":1,"rationale":"The report combines a socialist market economy with social security and fair competition.","sources":["s1"]},
+    "socialism-needs-revolutionary-war": {"value":null,"rationale":"","sources":[]},
     "socialism-needs-workers-power": {"value":null,"rationale":"","sources":[]},
     "socialism-one-country": {"value":-2,"rationale":"The whole doctrine, from socialism with Chinese characteristics onward, holds that socialism is built in China on its own path.","sources":["s1"]},
     "socialized-care": {"value":null,"rationale":"","sources":[]},
@@ -472,43 +583,57 @@
     "state-as-business": {"value":null,"rationale":"","sources":[]},
     "state-class-instrument": {"value":0,"rationale":"Classical Marxism sees the state as class rule, and the constitution speaks of the people's democratic dictatorship, but the Hu-era report emphasises serving all.","sources":["s1"]},
     "state-directs-investment": {"value":null,"rationale":"","sources":[]},
+    "state-finances-worker-businesses": {"value":null,"rationale":"","sources":[]},
     "state-harmful": {"value":-2,"rationale":"The report treats the Party-state as the firm core of leadership and calls for improving state capacity, the opposite of calling it harmful.","sources":["s1"]},
+    "state-laws-apply-online": {"value":null,"rationale":"","sources":[]},
     "state-promotes-atheism": {"value":0,"rationale":"Party members must be atheists, but the report stresses freedom of belief.","sources":["s1"]},
     "state-strengthens-encirclement": {"value":0,"rationale":"The doctrine pairs Party strengthening with a peaceful external environment rather than encirclement language.","sources":["s1"]},
+    "state-supports-good-ways-of-life": {"value":null,"rationale":"","sources":[]},
     "stay-neutral-between-blocs": {"value":1,"rationale":"The report states an independent foreign policy of peace and opposes bloc politics, matching non-alignment.","sources":["s1"]},
     "strong-leader": {"value":null,"rationale":"","sources":[]},
     "student-debt-relief": {"value":null,"rationale":"","sources":[]},
+    "students-direct-own-learning": {"value":null,"rationale":"","sources":[]},
     "subordinate-church-to-state": {"value":1,"rationale":"Religious affairs are administered by the state under the Party's principle.","sources":["s1"]},
     "suppress-opposition": {"value":1,"rationale":"The report allows no competing parties and opposes separatist activities.","sources":["s1"]},
     "surveillance-ok": {"value":null,"rationale":"","sources":[]},
-    "targeted-social-spending": {"value":null,"rationale":"","sources":[]},
+    "targeted-social-spending": {"value":-2,"rationale":"The report says \"A basic system of social security will cover both urban and rural residents so that everyone is assured of basic living standards\", which describes universal rather than poorest-only programmes.","sources":["s1"]},
     "tariffs-protect-industry": {"value":null,"rationale":"","sources":[]},
+    "tax-holding-cash": {"value":null,"rationale":"","sources":[]},
     "tax-inheritance": {"value":null,"rationale":"","sources":[]},
     "tax-the-wealthy": {"value":null,"rationale":"","sources":[]},
     "taxation-theft": {"value":-2,"rationale":"The report views taxes as the state's funding of public goods and reform of the fiscal system; this is opposite.","sources":["s1"]},
     "tech-solves-problems": {"value":1,"rationale":"The report makes independent innovation the core of national strategy and sees science as the basis for solving development problems.","sources":["s1"]},
     "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
+    "technology-design-reflects-political-interests": {"value":null,"rationale":"","sources":[]},
     "term-limits": {"value":null,"rationale":"","sources":[]},
     "territorial-expansion": {"value":-2,"rationale":"The report says China opposes all forms of hegemonism and power politics and will never seek hegemony or engage in expansion.","sources":["s1"]},
+    "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
     "total-state": {"value":-1,"rationale":"The report allows a market economy, private sectors and private life, though the Party leads in all areas; not total direction.","sources":["s1"]},
     "totalitarianisms-equivalent": {"value":-2,"rationale":"The report presents the Communist Party as the leader of the nation and the doctrine holds socialism as a progressive system, rejecting equivalence with fascism.","sources":["s1"]},
     "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
     "traditional-family": {"value":null,"rationale":"","sources":[]},
     "treaties-binding": {"value":null,"rationale":"","sources":[]},
+    "troops-home-from-abroad": {"value":null,"rationale":"","sources":[]},
+    "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
     "unbreakable-encryption": {"value":null,"rationale":"","sources":[]},
-    "unbroken-national-continuity": {"value":1,"rationale":"Official CCP doctrine frames the Chinese nation as a continuous civilization of five thousand years working toward national rejuvenation.","sources":["s1","s2"]},
+    "unbroken-national-continuity": {"value":null,"rationale":"","sources":[]},
     "uniform-civil-code": {"value":null,"rationale":"","sources":[]},
     "uniformed-youth": {"value":null,"rationale":"","sources":[]},
     "unions-good": {"value":null,"rationale":"","sources":[]},
+    "unions-run-economy": {"value":null,"rationale":"","sources":[]},
     "universal-healthcare": {"value":1,"rationale":"The 2007 report keeps public medical services public-welfare in nature and promises basic security for urban and rural residents, though through a mixed insurance system rather than a single national service.","sources":["s1"]},
     "universal-morality": {"value":null,"rationale":"","sources":[]},
     "unjust-law-not-binding": {"value":-1,"rationale":"The report champions rule of law under Party leadership with socialist characteristics, which treats duly enacted law as binding.","sources":["s1"]},
     "unlimited-reelection": {"value":null,"rationale":"","sources":[]},
+    "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
     "unreligious-rulers-fought": {"value":-2,"rationale":"The Party is atheist and treats religion as under state administration, so removing rulers for not following religious law is rejected.","sources":["s1"]},
-    "vanguard-party": {"value":null,"rationale":"","sources":[]},
+    "vanguard-party": {"value":2,"rationale":"The report calls for the Party to \"maintain and develop its vanguard nature\" and says the Party \"exercises self-discipline\", which supports a disciplined leading party.","sources":["s1"]},
+    "voluntary-union-payments-at-work": {"value":null,"rationale":"","sources":[]},
+    "vote-at-sixteen": {"value":null,"rationale":"","sources":[]},
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
     "voter-id": {"value":null,"rationale":"","sources":[]},
+    "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
     "war-builds-character": {"value":-2,"rationale":"The report pledges peaceful development and opposes hegemonism, so glorifying war is rejected.","sources":["s1"]},
     "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
     "welfare-for-citizens": {"value":null,"rationale":"","sources":[]},
@@ -519,46 +644,22 @@
     "women-equality-needs-economic-change": {"value":null,"rationale":"","sources":[]},
     "women-in-religious-leadership": {"value":null,"rationale":"","sources":[]},
     "women-must-cover": {"value":null,"rationale":"","sources":[]},
+    "women-organise-apart-from-men": {"value":null,"rationale":"","sources":[]},
     "women-property-inheritance": {"value":1,"rationale":"The report commits to gender equality as a basic national policy and to protecting women's legitimate rights and interests.","sources":["s1"]},
     "women-suffrage": {"value":null,"rationale":"","sources":[]},
+    "work-centre-of-life": {"value":null,"rationale":"","sources":[]},
     "work-for-welfare": {"value":null,"rationale":"","sources":[]},
+    "worker-farmer-alliance": {"value":null,"rationale":"","sources":[]},
     "worker-ownership": {"value":null,"rationale":"","sources":[]},
+    "workers-anti-imperialist-capitalist-alliance": {"value":null,"rationale":"","sources":[]},
     "workers-councils": {"value":-1,"rationale":"The report relies on the people's congress system and workers' conferences at the enterprise level, not councils as the basis of power.","sources":["s1"]},
     "workers-nation": {"value":null,"rationale":"","sources":[]},
     "workers-own-party": {"value":-2,"rationale":"The doctrine insists on the Party's sole leadership and the Party-led trade union; an independent workers' party contradicts one-party rule.","sources":["s1"]},
+    "workers-parties-campaign-reforms": {"value":null,"rationale":"","sources":[]},
     "workplace-democracy": {"value":0,"rationale":"The report names workers' conferences as the basic form of democratic management in enterprises, a limited form of workplace participation.","sources":["s1"]},
-    "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]}
+    "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
+    "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "missingStatements": [
-    {
-      "text": "A country's development should be measured by people's quality of life, not by economic output alone.",
-      "value": 2,
-      "rationale": "The report makes people first the core of development and says the goal is better quality of life rather than expanding production as such.",
-      "sources": [
-        "s1"
-      ],
-      "declined": "Near-consensus aim that almost every ideology would accept; not contested."
-    },
-    {
-      "text": "Economic development should be balanced between regions, between city and countryside, and between the economy and society.",
-      "value": 2,
-      "rationale": "Comprehensive, balanced and sustainable development with overall consideration is the doctrine's basic requirement and method.",
-      "sources": [
-        "s1"
-      ],
-      "declined": "Near-consensus aim; the contested trade-off is already asked by rich-first, which this audit answers separately."
-    },
-    {
-      "text": "A society should be organised around conserving resources and protecting the environment while still growing.",
-      "value": 2,
-      "rationale": "The report sets the goal of a resource-conserving, environment-friendly society with a circular economy and renewable energy.",
-      "sources": [
-        "s1"
-      ],
-      "declined": "Near-consensus goal that adds little beyond limit-growth, drastic-climate-action and precautionary-principle."
-    }
-  ],
-  "notes": "Only the introduction of the Wikipedia article and the 17th Congress report were fully read; the doctrine is silent on most social and cultural statements, so over half of answers are low confidence and many neutral. Hu-era formulations were later folded into Xi Jinping Thought, which answers more forcefully on Party control.",
   "reviews": [
     {
       "kind": "silence",
@@ -596,5 +697,161 @@
       "reviewedAt": "2026-11-12",
       "nulled": 1
     }
-  ]
+  ],
+  "passes": [
+    {
+      "auditor": "claude-sonnet-5-5",
+      "auditedAt": "2026-10-19"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-11-28"
+    }
+  ],
+  "rules": 8,
+  "summary": "Scientific Outlook on Development (科学发展观) is the doctrine Hu Jintao presented in his report to the 17th Party Congress in 2007; it puts people first, with comprehensive, balanced and sustainable development as its basic requirement (s1). Holbig reads it as a renewal of party ideology under Hu, meant to answer growing income disparities and social ills (s3), and the 2012 amendment to the Party constitution placed it beside Marxism-Leninism, Mao Zedong Thought and Deng Xiaoping Theory (s6). The doctrine keeps the Party as the core of leadership, a socialist market economy with public ownership dominant, and no interference in other countries' internal affairs (s1).",
+  "scope": "The Scientific Outlook on Development as the CCP's official doctrine under Hu Jintao (2002–2012): its definition and positions in the 17th Party Congress report of 2007 (s1), the Party-constitution amendment of 2012 (s6), and scholarly accounts of its origin and place in party theory (s3, s4, s5). Excludes the Xi Jinping-era doctrine and critics' accounts, which the statement answers do not draw on.",
+  "aliases": [],
+  "keyFigures": [
+    {
+      "first": "Hu",
+      "last": "Jintao",
+      "role": "General Secretary of the CCP (2002–2012); his 2007 report to the 17th Party Congress set out the doctrine",
+      "wikipedia": "https://en.wikipedia.org/wiki/Hu_Jintao",
+      "evidence": [
+        {
+          "source": "s5",
+          "quote": "Jiang Zemin and Hu Jintao were merely granted contributions to party theory that did not bear their name— the Important Thought of “Three Represents” and the Scientific Outlook on Development, respectively"
+        },
+        {
+          "source": "s7",
+          "quote": "THE \"SCIENTIFIC OUTLOOK ON DEVELOPMENT\": Hu Jintao's Speech to the 17th Communist Party of China Congress By Johan Galtung"
+        }
+      ]
+    }
+  ],
+  "keyWorks": [
+    {
+      "title": "Hu Jintao's Speech to the 17th Communist Party of China Congress",
+      "work": "s1",
+      "evidence": [
+        {
+          "source": "s7",
+          "quote": "THE \"SCIENTIFIC OUTLOOK ON DEVELOPMENT\": Hu Jintao's Speech to the 17th Communist Party of China Congress"
+        },
+        {
+          "source": "s7",
+          "quote": "THE \"SCIENTIFIC OUTLOOK ON DEVELOPMENT\": Hu Jintao's Speech to the 17th Communist Party of China Congress By Johan Galtung"
+        }
+      ]
+    }
+  ],
+  "furtherReading": [
+    {
+      "title": "Remaking the CCP's Ideology: Determinants, Progress, and Limits under Hu Jintao (Journal of Current Chinese Affairs, 2009)",
+      "url": "https://journals.sub.uni-hamburg.de/giga/jcca/article/download/60/60-60-1-PB.pdf",
+      "note": "Scholarly account of the doctrine's origin and the Party's motives for renewing its ideology under Hu."
+    },
+    {
+      "title": "Chinese Politics since Hu Jintao and the Origin of Xi Jinping’s Strongman Rule: A New Hypothesis (The Scholar, 2023)",
+      "url": "https://tnsr.org/wp-content/uploads/2023/09/TNSR-Journal-Vol-6-Issue-4-Le_FINAL.pdf",
+      "note": "Places the doctrine within the Hu-era party debates that led to Xi's rule."
+    },
+    {
+      "title": "THE 'SCIENTIFIC OUTLOOK ON DEVELOPMENT': Hu Jintao's Speech to the 17th Communist Party of China Congress (Paper No. 2)",
+      "url": "https://www.transcend.org/tri/downloads/The_Scientific_Outlook_on_Development.pdf",
+      "note": "Critical commentary by Johan Galtung on the 2007 speech; a secondary, non-Party reading."
+    }
+  ],
+  "notFound": [
+    {
+      "work": "Full text of the 2012 CCP constitution as amended to name the doctrine",
+      "tried": [
+        {
+          "where": "cecc.gov constitution page (constitution-of-the-chinese-communist-party)",
+          "how": "Opened; the text is the pre-2007 constitution and does not mention the doctrine."
+        },
+        {
+          "where": "covid-19.chinadaily.com.cn 2012 page content_15947761",
+          "how": "Opened; the page holds only 153 words, not the constitution text."
+        },
+        {
+          "where": "Wayback copy of chinadaily content_15927560 (s6)",
+          "how": "Opened; a news report quoting the amendment's wording, not the full constitution."
+        }
+      ]
+    }
+  ],
+  "missingStatements": [
+    {
+      "text": "A country's development should be measured by people's quality of life, not by economic output alone.",
+      "value": 2,
+      "rationale": "The report makes people first the core of development and says the goal is better quality of life rather than expanding production as such.",
+      "sources": [
+        "s1"
+      ],
+      "declined": "Near-consensus aim that almost every ideology would accept; not contested."
+    },
+    {
+      "text": "Economic development should be balanced between regions, between city and countryside, and between the economy and society.",
+      "value": 2,
+      "rationale": "Comprehensive, balanced and sustainable development with overall consideration is the doctrine's basic requirement and method.",
+      "sources": [
+        "s1"
+      ],
+      "declined": "Near-consensus aim; the contested trade-off is already asked by rich-first, which this audit answers separately."
+    },
+    {
+      "text": "A society should be organised around conserving resources and protecting the environment while still growing.",
+      "value": 2,
+      "rationale": "The report sets the goal of a resource-conserving, environment-friendly society with a circular economy and renewable energy.",
+      "sources": [
+        "s1"
+      ],
+      "declined": "Near-consensus goal that adds little beyond limit-growth, drastic-climate-action and precautionary-principle."
+    },
+    {
+      "text": "A single party should hold the leading role in the state.",
+      "value": 2,
+      "rationale": "The report calls the Party 'the firm core of leadership' for the cause, and Holbig lists 'the leadership of the Communist Party' among the Four Cardinal Principles the doctrine is held within; a state without that leading role would contradict both.",
+      "sources": [
+        "s1",
+        "s3"
+      ],
+      "quotes": [
+        {
+          "text": "stay as the firm core of leadership for this cause",
+          "source": "s1",
+          "where": "line 213"
+        },
+        {
+          "text": "the leadership of the Communist Party",
+          "source": "s3",
+          "where": "pp.12–13"
+        }
+      ]
+    },
+    {
+      "text": "Government should redistribute income from the wealthy to the poor.",
+      "value": 2,
+      "rationale": "The report puts 'particular emphasis on equity in redistribution', and Holbig describes the Party as arranging redistribution between the privileged and the underprivileged in response to growing disparities.",
+      "sources": [
+        "s1",
+        "s3"
+      ],
+      "quotes": [
+        {
+          "text": "with particular emphasis on equity in redistribution",
+          "source": "s1",
+          "where": "line 184"
+        },
+        {
+          "text": "would actively arrange for redistribution between the socio-economically privileged and the underprivileged",
+          "source": "s3",
+          "where": "pp.16–17"
+        }
+      ]
+    }
+  ],
+  "notes": "Strict reading of §4: the doctrine settles a statement only where the statement contradicts it or is the doctrine's own claim, so most of the 390 statements are null. Six non-null answers: market under party rule, non-interference, vanguard party, promoting democracy abroad, force beyond defence, and targeted-only social spending. Two missing statements, each with two verbatim passages from two places. A third candidate (public ownership dominant) was dropped: the only second passage was the pre-2007 Party constitution, which does not name the doctrine, so it could not be tied. The 2012 constitution's full text was not found (see notFound). Wikipedia is used only as a finder; the wikipedia fields are links, not citations, and s2 (Wikipedia) was removed. The Gale catalogue page was opened but not cited. Recall (line 171) and tenure (line 217) were considered and left null: they concern intra-Party accountability and Party congress delegates, not voters or elected office in general."
 }
