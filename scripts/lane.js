@@ -208,8 +208,8 @@ function seedLaterPass(id) {
   // The pass's own fields are the driver's, not the session's (Brandon, 2026-11-26: the first seeded pass, of
   // Anarcha-feminism, was carried on as earlier work and kept its old date, no "rules" and no "passes"): today's
   // rules, so every check judges the draft by them; today's date; the earlier passes listed (an audit with one pass
-  // lists it from its "auditor" and "auditedAt"). Today's entry and the model in "auditor" go in once a session has run
-  // (exceptGap), when the model is known.
+  // lists it from its "auditor" and "auditedAt"). Today's entry goes in with exceptGap, naming the engine until a
+  // session has run and the model after; the model joins "auditor" once known.
   const today = new Date().toISOString().slice(0, 10);
   if (!Array.isArray(a.passes) || !a.passes.length) a.passes = [{ auditor: [].concat(a.auditor || [])[0], auditedAt: a.auditedAt }];
   a.rules = require("./validate").CURRENT_RULES;
@@ -510,15 +510,16 @@ function exceptGap(id) {
     }
     // A first audit's draft names the engine until a session has run (prepare); then the model.
     if (MODEL && a.auditor === ENGINE) { a.auditor = MODEL; changed = true; }
+    // Today's pass entry is the driver's. Before the first session a Claude lane doesn't know the model yet, so the
+    // entry names the engine, and the model replaces it once a session has run. It never takes the earlier pass's
+    // auditor (Brandon, 2026-11-28: a Haiku pass of Nazism was recorded as claude-sonnet-5-5, the auditor before it).
     const passes = Array.isArray(a.passes) ? a.passes : null;
-    if (passes && a.auditedAt === today && !passes.some((p) => p.auditedAt === today)) {
-      const auditor = MODEL || [].concat(a.auditor || []).pop();
-      if (auditor) {
-        passes.push({ auditor, auditedAt: today });
-        const auditors = [].concat(a.auditor || []);
-        if (!auditors.includes(auditor)) { auditors.push(auditor); a.auditor = auditors.length === 1 ? auditors[0] : auditors; }
-        changed = true;
-      }
+    if (passes && a.auditedAt === today) {
+      let entry = passes.find((p) => p && p.auditedAt === today);
+      if (!entry) { entry = { auditor: MODEL || ENGINE, auditedAt: today }; passes.push(entry); changed = true; }
+      if (MODEL && entry.auditor !== MODEL) { entry.auditor = MODEL; changed = true; }
+      const auditors = [].concat(a.auditor || []);
+      if (MODEL && !auditors.includes(MODEL)) { auditors.push(MODEL); a.auditor = auditors.length === 1 ? auditors[0] : auditors; changed = true; }
     }
     const last = passes && [...passes].sort((x, y) => String(x.auditedAt).localeCompare(String(y.auditedAt))).pop();
     if (GAP_EXCEPTION && last && !last.gapException && last.auditedAt === today) {
