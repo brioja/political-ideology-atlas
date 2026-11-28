@@ -12,7 +12,7 @@
 // draft to see which statements were still open).
 // In a lane session (a .settled/<id>.json beside the draft), each answer written goes there with the answers kept
 // aside before the session, not into the draft, and the sources it cites join .settled/<id>.sources.json (Brandon,
-// 2026-11-28): it leaves the draft, and set-fields.js won't remove a source it cites. The session can still write the
+// 2026-11-28): it leaves the draft and keeps its sources, even if the session removes one later. The session can still write the
 // statement again (a second source that conflicts, say), which replaces its answer; the ids it wrote are listed in
 // .settled/<id>.written.json. A statement set aside before the session isn't the session's to write and is refused.
 // The driver puts them all back when the session ends (lane.js restoreSettled).

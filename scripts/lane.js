@@ -322,18 +322,21 @@ function nullFailing(id, when) {
 // feed only the unanswered statements). restoreSettled puts them back (they win over the draft's) before anything
 // validates, merges or drops unused sources: cleanup.js would otherwise drop the sources only they cite.
 // The sources the settled answers cite are kept aside with them (.settled/<id>.sources.json) and put back if the session
-// removed one (Brandon, 2026-11-28): set-fields.js refuses that, but a draft edited directly could still lose one, and
-// the settled answers citing it would then be nulled. A source the session gave another URL under the same id is logged.
+// removed one (Brandon, 2026-11-28): the session may remove a source from the draft (set-fields.js), but the settled
+// answers citing it keep it; otherwise they would be nulled. A source the session gave another URL under the same id is logged.
 const settledFile = (id) => path.join(OUT, ".settled", `${id}.json`);
 const settledSourcesFile = (id) => path.join(OUT, ".settled", `${id}.sources.json`);
 function restoreSettled(id) {
   if (!fs.existsSync(settledFile(id))) return;
   if (fs.existsSync(draft(id))) {
     const a = JSON.parse(fs.readFileSync(draft(id), "utf8"));
-    a.answers = { ...(a.answers || {}), ...JSON.parse(fs.readFileSync(settledFile(id), "utf8")) };
+    const settled = JSON.parse(fs.readFileSync(settledFile(id), "utf8"));
+    a.answers = { ...(a.answers || {}), ...settled };
     if (fs.existsSync(settledSourcesFile(id))) {
       const list = Array.isArray(a.sources) ? a.sources : [], back = [];
-      for (const s of JSON.parse(fs.readFileSync(settledSourcesFile(id), "utf8"))) {
+      // Only the sources the settled answers still cite: an answer written again may have dropped one.
+      const cited = new Set(Object.values(settled).flatMap((x) => (x && x.sources) || []));
+      for (const s of JSON.parse(fs.readFileSync(settledSourcesFile(id), "utf8")).filter((s) => cited.has(s.id))) {
         const now = list.find((x) => x.id === s.id);
         if (!now) { list.push(s); back.push(s.id); }
         else if (now.url !== s.url) log(`${id}: ${s.id}, cited by settled answers, now points to ${now.url} (was ${s.url})`);

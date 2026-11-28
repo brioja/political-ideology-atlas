@@ -40,8 +40,8 @@ a later pass's draft is not a copy of it.
   does. A fault validate.js has no check for passes through every later pass unchanged.
 - **Its own answers, once written.** `set-answers.js` puts each answer the session writes with those kept aside, so
   it leaves the draft; writing the statement again replaces it. The sources the kept-aside answers cite are
-  kept aside too (`.settled/<id>.sources.json`): `set-fields.js` refuses removing one, and the driver puts back any
-  the session removed another way.
+  kept aside too (`.settled/<id>.sources.json`): the session can remove one from the draft, and the driver puts it
+  back for the kept-aside answers that cite it.
 - **From the published audit, in a later pass** (`seedLaterPass`):
   - its scope, notes and the reasons for its nulls, which are deleted;
   - answers citing Wikipedia, which are nulled (`cleanup.js dropWikipedia`).
