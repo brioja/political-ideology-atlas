@@ -15,7 +15,8 @@
 // <engine>-<kind> (Brandon, 2026-11-19 and 11-25); --until stops new subjects and resumes after that local time (default: run until
 // the queue is empty or the driver is stopped; a stop mid-subject keeps the draft, which the next start carries on).
 // Graceful stop: Ctrl-C or Ctrl-D in the driver's terminal, or `touch scratchpad/lane-out/<lane>/STOP` (or
-// scratchpad/lane-out/STOP for all lanes), ends the run after the current subject, with the final signal step and push;
+// scratchpad/lane-out/STOP for all lanes), ends the run after the current subject (waiting out a usage limit if the
+// session hits one), with the final signal step and push;
 // the file needs no cleanup. A second Ctrl-C quits at once, stopping the session; its draft is kept for the next start.
 // Children run in their own process groups, so the terminal's Ctrl-C reaches only the driver.
 //
@@ -511,10 +512,12 @@ const SYSTEM_PROMPT = path.join(__dirname, "lane-system-prompt.md");
 // resumed once the limit resets, in the same session and with the same message; the wait doesn't count as one of the
 // RESUMES. Before, every resume failed at once on the limit and the subject was left for a restart by hand, which
 // began a new session (Brandon, 2026-11-28). The reset time is read as local time, plus a minute; with none to read,
-// the driver tries again every 15 minutes. A stop (Ctrl-C, STOP, --until) during the wait ends it: the draft and the
-// session are kept, and the next start resumes that session (<id>.session).
+// the driver tries again every 15 minutes. A graceful stop (Ctrl-C, Ctrl-D, STOP) doesn't end the wait: it finishes the
+// current subject, so the driver waits for the reset and resumes (Brandon, 2026-11-28: a STOP sent to end the run after
+// the current subjects ended every lane's wait instead). --until or a second Ctrl-C ends it: the draft and the session
+// are kept, and the next start resumes that session (<id>.session).
 const USAGE_LIMIT = /hit your .*limit|usage limit/i;
-let limitHalt = false; // a stop ended a usage-limit wait: leave the subject for the next start
+let limitHalt = false; // --until ended a usage-limit wait: leave the subject for the next start
 function limitReset(msg) {
   const m = /resets\s+(?:at\s+)?(\d{1,2})(?::(\d{2}))?\s*([ap]m)/i.exec(msg);
   if (!m) return Date.now() + 15 * 60000;
@@ -530,7 +533,7 @@ async function session(prompt, thread, env = {}) {
     const until = limitReset(error);
     log(`usage limit: waiting until ${new Date(until).toTimeString().slice(0, 5)}, then ${id ? `resuming session ${id}` : "starting the session again"}`);
     while (Date.now() < until) {
-      if (stopRequested() || !timeLeft()) { limitHalt = true; log("stopped during the usage-limit wait; draft and session kept for the next start"); return id; }
+      if (!timeLeft()) { limitHalt = true; log("--until reached during the usage-limit wait; draft and session kept for the next start"); return id; }
       await new Promise((res) => setTimeout(res, Math.min(30000, until - Date.now())));
     }
     thread = id;
