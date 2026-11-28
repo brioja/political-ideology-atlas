@@ -755,13 +755,17 @@ function signal() {
   }
   try { signalStep(); } finally { try { if (+fs.readFileSync(SIGNAL_MARK, "utf8") === process.pid) fs.unlinkSync(SIGNAL_MARK); } catch {} }
 }
+// Skipped when the local HEAD is already a signal commit: no audit landed since, so the step would only re-run on the
+// same audits (Brandon, 2026-11-28: two signal commits in a row, 3d151586c on fc156f9f9). Local HEAD, not origin's.
+const SIGNAL_SUBJECT = "Statements: promote/demote by signal on the real lines";
 function signalStep() {
   locked(() => {
+    if ((git("log", "-1", "--format=%s").stdout || "").trim() === SIGNAL_SUBJECT) { log("signal: skipped; the last commit is already a signal step"); return; }
     const r = run("node", ["scripts/statement-signal.js", "--apply"]);
     const tail = (r.stdout || "").trim().split("\n").filter((l) => /^(Promoted|Demoted)/.test(l));
     log(`signal: ${r.status ? `failed: ${failure(r.stdout + r.stderr)}` : tail.join("; ") || (r.stderr || "").trim().split("\n").pop()}`);
     if (git("diff", "--quiet", "--", "statements.json").status) {
-      const why = buildAndCommit(`Statements: promote/demote by signal on the real lines\n\n${tail.join("\n")}`, ["statements.json"]);
+      const why = buildAndCommit(`${SIGNAL_SUBJECT}\n\n${tail.join("\n")}`, ["statements.json"]);
       if (why) { git("checkout", "--", "statements.json"); log(`signal: ${why}; statements.json restored`); }
     }
   });
