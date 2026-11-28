@@ -2,7 +2,7 @@
 // audit itself, so tokens go to research only (Brandon, 2026-11-18: the Codex driver got through a lot with few tokens;
 // the same for Sonnet). Several lanes can run at once in this checkout, e.g. one per engine or per kind.
 //   node scripts/lane.js --engine codex|claude [--kind people|ideologies] [--lane <name>] [--until HH:MM] [--resumes 6] [--dry]
-//                        [--model sonnet|opus|<codex model>] [--subjects id --compare <git rev>]
+//                        [--model sonnet|opus|<codex model>] [--effort high] [--subjects id --compare <git rev>]
 //                        [--subjects id,id --gap-exception "<why> (<maintainer>, <date>)"]
 // --subjects audits only these, in this order, then stops (a test of a change); --gap-exception marks each pass it
 // integrates as exempt from the re-audit gap (validate.js), for a maintainer-approved early pass.
@@ -60,6 +60,10 @@ const tmuxWindow = () => {
 // resolved to, kept here; Codex runs the model its config sets, read here and passed explicitly. --model picks another:
 // a Claude alias (sonnet, opus) or a Codex model name.
 const CLAUDE_MODEL = arg("--model", "haiku");
+// Both engines run at high effort unless --effort names another level. Codex took the maintainer's global
+// model_reasoning_effort ("low"): its Tom Homan session grepped the statement list for a few topics and was done in 3.5
+// minutes with 8 answers of 601 (Brandon, 2026-11-28), as Claude's medium-effort sessions did before.
+const EFFORT = arg("--effort", "high");
 let MODEL = arg("--engine") === "codex"
   ? arg("--model") || ((() => { try { return /^model\s*=\s*"([^"]+)"/m.exec(fs.readFileSync(path.join(require("os").homedir(), ".codex", "config.toml"), "utf8"))[1]; } catch { return null; } })())
   : null;
@@ -71,7 +75,7 @@ const COMPARE = arg("--compare");
 // back to the default kind and started a people lane).
 const HELP = () => { const l = fs.readFileSync(__filename, "utf8").split("\n"); return l.slice(0, l.findIndex((x) => x.startsWith("// Per subject:"))).map((x) => x.replace(/^\/\/ ?/, "")).join("\n"); };
 {
-  const VALUED = ["--engine", "--kind", "--lane", "--until", "--resumes", "--subjects", "--gap-exception", "--model", "--compare"], a = process.argv.slice(2), bad = [];
+  const VALUED = ["--engine", "--kind", "--lane", "--until", "--resumes", "--subjects", "--gap-exception", "--model", "--effort", "--compare"], a = process.argv.slice(2), bad = [];
   for (let i = 0; i < a.length; i++) {
     if (VALUED.includes(a[i])) { if (a[i + 1] === undefined || a[i + 1].startsWith("--")) bad.push(`${a[i]} needs a value`); else i++; }
     else if (!["--dry", "--help", "-h"].includes(a[i])) bad.push(`unknown argument "${a[i]}"`);
@@ -544,11 +548,11 @@ async function sessionOnce(prompt, thread, env = {}) {
   let r, id = thread;
   env = { ...ISOLATED, ...env };
   if (ENGINE === "codex") {
-    const common = ["--json", "--skip-git-repo-check", "--dangerously-bypass-approvals-and-sandbox", "-c", "project_doc_max_bytes=0", "-c", "features.memories=false", ...(MODEL ? ["-m", MODEL] : [])];
+    const common = ["--json", "--skip-git-repo-check", "--dangerously-bypass-approvals-and-sandbox", "-c", "project_doc_max_bytes=0", "-c", "features.memories=false", "-c", `model_reasoning_effort="${EFFORT}"`, ...(MODEL ? ["-m", MODEL] : [])];
     r = await runAsync("codex", thread ? ["exec", "resume", ...common, thread, prompt] : ["exec", ...common, "-C", ROOT, prompt], env);
     for (const line of (r.stdout || "").split("\n")) { try { const e = JSON.parse(line); if (e.type === "thread.started") id = e.thread_id; } catch {} }
   } else {
-    r = await runAsync("claude", ["-p", prompt, "--model", CLAUDE_MODEL, "--effort", "high", "--system-prompt-file", SYSTEM_PROMPT, "--output-format", "json", "--dangerously-skip-permissions", ...(thread ? ["--resume", thread] : [])], env);
+    r = await runAsync("claude", ["-p", prompt, "--model", CLAUDE_MODEL, "--effort", EFFORT, "--system-prompt-file", SYSTEM_PROMPT, "--output-format", "json", "--dangerously-skip-permissions", ...(thread ? ["--resume", thread] : [])], env);
     try {
       const out = JSON.parse(r.stdout);
       id = out.session_id || id;
@@ -842,7 +846,7 @@ const settle = () => new Promise((r) => setTimeout(r, 100));
 if (DRY) { console.log(nextSubject()); process.exit(0); }
 (async () => {
 let count = 0;
-log(`lane ${LANE} (${ENGINE}, ${ENGINE === "claude" ? CLAUDE_MODEL : MODEL || "codex default"}, ${KIND}) started${UNTIL ? `, until ${UNTIL}` : ""}`);
+log(`lane ${LANE} (${ENGINE}, ${ENGINE === "claude" ? CLAUDE_MODEL : MODEL || "codex default"}, ${EFFORT} effort, ${KIND}) started${UNTIL ? `, until ${UNTIL}` : ""}`);
 maybePush();
 if (PEOPLE) books();
 while (timeLeft()) {
