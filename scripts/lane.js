@@ -321,15 +321,30 @@ function nullFailing(id, when) {
 // The answers a session doesn't work on are kept aside in OUT/.settled/<id>.json while it runs (Brandon, 2026-11-26:
 // feed only the unanswered statements). restoreSettled puts them back (they win over the draft's) before anything
 // validates, merges or drops unused sources: cleanup.js would otherwise drop the sources only they cite.
+// The sources the settled answers cite are kept aside with them (.settled/<id>.sources.json) and put back if the session
+// removed one (Brandon, 2026-11-28): set-fields.js refuses that, but a draft edited directly could still lose one, and
+// the settled answers citing it would then be nulled. A source the session gave another URL under the same id is logged.
 const settledFile = (id) => path.join(OUT, ".settled", `${id}.json`);
+const settledSourcesFile = (id) => path.join(OUT, ".settled", `${id}.sources.json`);
 function restoreSettled(id) {
   if (!fs.existsSync(settledFile(id))) return;
   if (fs.existsSync(draft(id))) {
     const a = JSON.parse(fs.readFileSync(draft(id), "utf8"));
     a.answers = { ...(a.answers || {}), ...JSON.parse(fs.readFileSync(settledFile(id), "utf8")) };
+    if (fs.existsSync(settledSourcesFile(id))) {
+      const list = Array.isArray(a.sources) ? a.sources : [], back = [];
+      for (const s of JSON.parse(fs.readFileSync(settledSourcesFile(id), "utf8"))) {
+        const now = list.find((x) => x.id === s.id);
+        if (!now) { list.push(s); back.push(s.id); }
+        else if (now.url !== s.url) log(`${id}: ${s.id}, cited by settled answers, now points to ${now.url} (was ${s.url})`);
+      }
+      a.sources = list.sort((x, y) => +x.id.slice(1) - +y.id.slice(1));
+      if (back.length) log(`${id}: source(s) ${back.join(", ")} removed in the session but cited by settled answers: put back`);
+    }
     fs.writeFileSync(draft(id), require("./lib").formatAudit(a));
   }
   fs.unlinkSync(settledFile(id));
+  if (fs.existsSync(settledSourcesFile(id))) fs.unlinkSync(settledSourcesFile(id));
 }
 // The open statements: no answer yet, and for a person an answer that cites no action source (words only): a record
 // found replaces their words (audits/AUDIT_RULES.md, "Record over words").
@@ -350,6 +365,8 @@ function hideSettled(id) {
   a.answers = answers;
   fs.mkdirSync(path.dirname(settledFile(id)), { recursive: true });
   fs.writeFileSync(settledFile(id), JSON.stringify(settled, null, 2) + "\n");
+  const cited = new Set(Object.values(settled).flatMap((x) => (x && x.sources) || []));
+  fs.writeFileSync(settledSourcesFile(id), JSON.stringify((a.sources || []).filter((s) => cited.has(s.id)), null, 2) + "\n");
   fs.writeFileSync(draft(id), require("./lib").formatAudit(a));
   writeStatements(id, ids);
   return ids;
