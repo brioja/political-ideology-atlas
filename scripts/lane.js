@@ -209,7 +209,7 @@ function seedLaterPass(id) {
   // Anarcha-feminism, was carried on as earlier work and kept its old date, no "rules" and no "passes"): today's
   // rules, so every check judges the draft by them; today's date; the earlier passes listed (an audit with one pass
   // lists it from its "auditor" and "auditedAt"). Today's entry goes in with exceptGap, naming the engine until a
-  // session has run and the model after; the model joins "auditor" once known.
+  // session has run and the model after; the model joins "auditor" once known. The session sees neither field (hidePass).
   const today = new Date().toISOString().slice(0, 10);
   if (!Array.isArray(a.passes) || !a.passes.length) a.passes = [{ auditor: [].concat(a.auditor || [])[0], auditedAt: a.auditedAt }];
   a.rules = require("./validate").CURRENT_RULES;
@@ -326,7 +326,34 @@ function nullFailing(id, when) {
 // answers citing it keep it; otherwise they would be nulled. A source the session gave another URL under the same id is logged.
 const settledFile = (id) => path.join(OUT, ".settled", `${id}.json`);
 const settledSourcesFile = (id) => path.join(OUT, ".settled", `${id}.sources.json`);
+// The pass's model fields, "auditor" and "passes", are kept aside in .settled/<id>.pass.json while a session runs, and
+// the driver puts them back after (Brandon, 2026-11-28: the session doesn't see which models did earlier passes, or
+// its own; the driver records them). Whatever the session wrote under those keys gives way to them. validate.js
+// accepts a --dir draft that carries neither.
+const passFile = (id) => path.join(OUT, ".settled", `${id}.pass.json`);
+function hidePass(id) {
+  if (!fs.existsSync(draft(id)) || fs.existsSync(passFile(id))) return;
+  const a = JSON.parse(fs.readFileSync(draft(id), "utf8")), kept = {};
+  for (const k of ["auditor", "passes"]) if (k in a) { kept[k] = a[k]; delete a[k]; }
+  kept.order = Object.keys(JSON.parse(fs.readFileSync(draft(id), "utf8"))); // to put them back where they were
+  fs.mkdirSync(path.dirname(passFile(id)), { recursive: true });
+  fs.writeFileSync(passFile(id), JSON.stringify(kept, null, 2) + "\n");
+  fs.writeFileSync(draft(id), require("./lib").formatAudit(a));
+}
+function restorePass(id) {
+  if (!fs.existsSync(passFile(id))) return;
+  if (fs.existsSync(draft(id))) {
+    const a = JSON.parse(fs.readFileSync(draft(id), "utf8")), kept = JSON.parse(fs.readFileSync(passFile(id), "utf8"));
+    const wrote = ["auditor", "passes"].filter((k) => k in a);
+    if (wrote.length) log(`${id}: the session wrote ${wrote.map((k) => `"${k}"`).join(" and ")}; replaced by the driver's`);
+    for (const k of ["auditor", "passes"]) { if (k in kept) a[k] = kept[k]; else delete a[k]; }
+    const order = [...(kept.order || []).filter((k) => k in a), ...Object.keys(a).filter((k) => !(kept.order || []).includes(k))];
+    fs.writeFileSync(draft(id), require("./lib").formatAudit(Object.fromEntries(order.map((k) => [k, a[k]]))));
+  }
+  fs.unlinkSync(passFile(id));
+}
 function restoreSettled(id) {
+  restorePass(id);
   if (!fs.existsSync(settledFile(id))) return;
   if (fs.existsSync(draft(id))) {
     const a = JSON.parse(fs.readFileSync(draft(id), "utf8"));
@@ -373,6 +400,7 @@ function hideSettled(id) {
   const cited = new Set(Object.values(settled).flatMap((x) => (x && x.sources) || []));
   fs.writeFileSync(settledSourcesFile(id), JSON.stringify((a.sources || []).filter((s) => cited.has(s.id)), null, 2) + "\n");
   fs.writeFileSync(draft(id), require("./lib").formatAudit(a));
+  hidePass(id);
   writeStatements(id, ids);
   return ids;
 }
@@ -495,6 +523,7 @@ function stdoutError(out) {
 // put back from the committed audit and a draft dated on or before the last of them is dated today.
 // Then --gap-exception: the newest entry gets the maintainer's exception (validate.js), unless it has one.
 function exceptGap(id) {
+  restorePass(id);
   if (!fs.existsSync(draft(id))) return;
   try {
     const a = JSON.parse(fs.readFileSync(draft(id), "utf8")), today = new Date().toISOString().slice(0, 10);
@@ -509,6 +538,7 @@ function exceptGap(id) {
       if (!a.auditedAt || a.auditedAt <= prev) { log(`${id}: draft dated ${a.auditedAt || "(none)"}, not after the last pass (${prev}); driver dated it ${today}`); a.auditedAt = today; changed = true; }
     }
     // A first audit's draft names the engine until a session has run (prepare); then the model.
+    if (a.auditor === undefined) { a.auditor = MODEL || ENGINE; changed = true; }
     if (MODEL && a.auditor === ENGINE) { a.auditor = MODEL; changed = true; }
     // Today's pass entry is the driver's. Before the first session a Claude lane doesn't know the model yet, so the
     // entry names the engine, and the model replaces it once a session has run. It never takes the earlier pass's
@@ -726,7 +756,7 @@ while (timeLeft()) {
   nullFailing(id, " after the session,");
   let errors = errorsIn(["--dir", path.relative(ROOT, OUT)], id), rounds = 0;
   if (GAP_ERROR.test(errors)) { log(`${id}: the re-audit gap doesn't allow this pass yet; no fix rounds, draft left for review`); fs.renameSync(draft(id), path.join(OUT, `${id}.invalid.json`)); continue; }
-  for (let n = 1; errors && n <= FIX_ROUNDS; n++) { log(`${id}: validator errors, fix round ${n}`); thread = await session(FIX(id, errors), thread, LANE_ENV); exceptGap(id); errors = errorsIn(["--dir", path.relative(ROOT, OUT)], id); rounds = n; }
+  for (let n = 1; errors && n <= FIX_ROUNDS; n++) { log(`${id}: validator errors, fix round ${n}`); hidePass(id); thread = await session(FIX(id, errors), thread, LANE_ENV); exceptGap(id); errors = errorsIn(["--dir", path.relative(ROOT, OUT)], id); rounds = n; }
   if (errors) { log(`${id}: still invalid after ${FIX_ROUNDS} rounds; draft left for review`); fs.renameSync(draft(id), path.join(OUT, `${id}.invalid.json`)); continue; }
   // The DONE line is only the session's "finished" mark: the driver counts the answers and the placement itself.
   const lines = fs.readFileSync(DONE, "utf8").split("\n"), line = lines.find((l) => lineId(l) === id);

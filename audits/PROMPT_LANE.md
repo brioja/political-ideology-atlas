@@ -14,7 +14,7 @@ Audit the id the driver gives you, person or ideology.
 1. Follow `audits/AUDIT_RULES.md` and `audits/PROMPT_IDEOLOGIES.md` (ideology) or `audits/PROMPT_PEOPLE.md`
    (person) exactly, with `{{id}}`, `{{name}}` and the other fields taken from the next.js output
    or the catalog. Answer the statements the driver's message lists, from the texts it names.
-2. `rules`, `auditedAt`, `auditor` and `passes` are the driver's: leave them as they are.
+2. `rules` and `auditedAt` are the driver's: leave them as they are. The driver adds the model fields after the session.
 3. Sources go in `scratchpad/sources/<id>/`; helper scripts in `scratchpad/helpers-<id>/`.
 4. Write to the file the driver's message names; the driver moves the audit into `audits/` once it
    validates, and sends back what to fix. A source you can't tie to the subject leaves the audit

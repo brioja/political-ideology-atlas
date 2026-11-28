@@ -42,6 +42,9 @@ a later pass's draft is not a copy of it.
   it leaves the draft; writing the statement again replaces it. The sources the kept-aside answers cite are
   kept aside too (`.settled/<id>.sources.json`): the session can remove one from the draft, and the driver puts it
   back for the kept-aside answers that cite it.
+- **Which models audited the subject, itself included.** `auditor` and `passes` are kept aside in
+  `.settled/<id>.pass.json` while it runs, fix rounds included, and put back by the driver, which records the
+  session's model (`hidePass`, `restorePass`, `exceptGap`). validate.js accepts a lane draft without them.
 - **From the published audit, in a later pass** (`seedLaterPass`):
   - its scope, notes and the reasons for its nulls, which are deleted;
   - answers citing Wikipedia, which are nulled (`cleanup.js dropWikipedia`).

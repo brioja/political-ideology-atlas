@@ -122,7 +122,6 @@ read.
   "id": "{{id}}",
   "name": "{{name}}",
   "auditedAt": "YYYY-MM-DD",
-  "auditor": "<full exact model id, e.g. claude-sonnet-5-5 or gpt-6.1-sol, not just gpt-6>",
   "rules": 8,
   "living": true,
   "role": "Short description, e.g. 'German chancellor (2005–2021)'",

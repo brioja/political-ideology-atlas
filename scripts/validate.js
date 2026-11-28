@@ -239,12 +239,15 @@ function validate(id) {
   }
   // A merged audit (two models researched independently) lists every model id.
   const isId = (s) => typeof s === "string" && !!s.trim();
-  if (!(isId(a.auditor) || (Array.isArray(a.auditor) && a.auditor.length && a.auditor.every(isId)))) {
+  // A lane draft (--dir) carries neither while its session runs: the driver keeps them aside and puts them back after
+  // (scripts/lane.js hidePass; Brandon, 2026-11-28), and validates the draft with them before it's integrated.
+  const passFieldsAside = DIR && a.auditor === undefined && a.passes === undefined;
+  if (!passFieldsAside && !(isId(a.auditor) || (Array.isArray(a.auditor) && a.auditor.length && a.auditor.every(isId)))) {
     errors.push('"auditor" must be a model id or a non-empty list of model ids');
   }
   // A merged audit also lists each independent pass, so a model that already audited someone isn't
   // sent to audit them again (one model can appear twice, e.g. a redo of a search-starved pass).
-  if (Array.isArray(a.auditor) || a.passes !== undefined) {
+  if (!passFieldsAside && (Array.isArray(a.auditor) || a.passes !== undefined)) {
     const passes = Array.isArray(a.passes) ? a.passes : [];
     if (!passes.length || passes.some((p) => !isId(p.auditor) || !/^\d{4}-\d{2}-\d{2}$/.test(p.auditedAt || ""))) {
       errors.push('"passes" must list every audit pass as { "auditor": model id, "auditedAt": "YYYY-MM-DD" }');
