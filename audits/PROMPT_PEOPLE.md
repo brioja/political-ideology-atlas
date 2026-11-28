@@ -121,8 +121,6 @@ read.
 {
   "id": "{{id}}",
   "name": "{{name}}",
-  "auditedAt": "YYYY-MM-DD",
-  "rules": 8,
   "living": true,
   "role": "Short description, e.g. 'German chancellor (2005–2021)'",
   "summary": "Two or three neutral sentences on their political outlook, in your own words.",

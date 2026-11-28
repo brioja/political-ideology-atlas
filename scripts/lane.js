@@ -200,6 +200,17 @@ function committedAudit(id) {
   const r = require("child_process").spawnSync("git", ["show", `${COMPARE}:${path.relative(ROOT, file)}`], { cwd: ROOT, encoding: "utf8", maxBuffer: 1 << 28 });
   return r.status === 0 ? JSON.parse(r.stdout) : null;
 }
+const earlierFile = (id) => path.join(OUT, ".settled", `${id}.missing-statements.json`);
+// The earlier passes' missing statements, kept aside by seedLaterPass, go back into the draft ahead of this pass's own;
+// one this pass asked for again with the same text is kept once.
+function earlierRequests(id) {
+  if (!fs.existsSync(earlierFile(id))) return;
+  const a = JSON.parse(fs.readFileSync(draft(id), "utf8")), earlier = JSON.parse(fs.readFileSync(earlierFile(id), "utf8"));
+  const norm = (m) => String((m && m.text) || "").trim().toLowerCase(), own = Array.isArray(a.missingStatements) ? a.missingStatements : [];
+  const seen = new Set(earlier.map(norm));
+  a.missingStatements = [...earlier, ...own.filter((m) => !seen.has(norm(m)))];
+  fs.writeFileSync(draft(id), require("./lib").formatAudit(a));
+}
 function seedLaterPass(id) {
   if (fs.existsSync(draft(id))) return;
   const a = committedAudit(id);
@@ -221,6 +232,16 @@ function seedLaterPass(id) {
   // nothing; each pass writes it afresh from the defining sources.
   delete a.notes;
   delete a.scope;
+  // So do the summary and further reading (Brandon, 2026-11-28): the same kind of text as the scope, the earlier
+  // model's account of what the subject holds. The earlier missing statements stay requests (statements-check.js
+  // counts them), so the driver keeps them aside and adds them back when it integrates the pass (earlierRequests).
+  delete a.summary;
+  delete a.furtherReading;
+  if (Array.isArray(a.missingStatements) && a.missingStatements.length) {
+    fs.mkdirSync(path.dirname(earlierFile(id)), { recursive: true });
+    fs.writeFileSync(earlierFile(id), JSON.stringify(a.missingStatements, null, 2) + "\n");
+  }
+  delete a.missingStatements;
   // A null carries no reason (Brandon, 2026-11-26; validate.js): one written before that rule goes here.
   for (const [sid, ans] of Object.entries(a.answers || {})) if (!ans || ans.value === null || ans.value === undefined) a.answers[sid] = { value: null, sources: [], rationale: "" };
   fs.writeFileSync(draft(id), require("./lib").formatAudit(a));
@@ -326,15 +347,17 @@ function nullFailing(id, when) {
 // answers citing it keep it; otherwise they would be nulled. A source the session gave another URL under the same id is logged.
 const settledFile = (id) => path.join(OUT, ".settled", `${id}.json`);
 const settledSourcesFile = (id) => path.join(OUT, ".settled", `${id}.sources.json`);
-// The pass's model fields, "auditor" and "passes", are kept aside in .settled/<id>.pass.json while a session runs, and
-// the driver puts them back after (Brandon, 2026-11-28: the session doesn't see which models did earlier passes, or
-// its own; the driver records them). Whatever the session wrote under those keys gives way to them. validate.js
-// accepts a --dir draft that carries neither.
+// The driver's fields are kept aside in .settled/<id>.pass.json while a session runs, and the driver puts them back
+// after (Brandon, 2026-11-28): the model fields, "auditor" and "passes" (the session doesn't see which models did
+// earlier passes, or its own; the driver records them); "rules" and "auditedAt"; and "reviews", the record of the
+// nulling sweeps run on the audit (a count of answers nulled could read as leave to null). Whatever the session wrote
+// under those keys gives way to them. validate.js accepts a --dir draft that carries none of them.
 const passFile = (id) => path.join(OUT, ".settled", `${id}.pass.json`);
+const DRIVER_FIELDS = ["auditor", "passes", "rules", "auditedAt", "reviews"];
 function hidePass(id) {
   if (!fs.existsSync(draft(id)) || fs.existsSync(passFile(id))) return;
   const a = JSON.parse(fs.readFileSync(draft(id), "utf8")), kept = {};
-  for (const k of ["auditor", "passes"]) if (k in a) { kept[k] = a[k]; delete a[k]; }
+  for (const k of DRIVER_FIELDS) if (k in a) { kept[k] = a[k]; delete a[k]; }
   kept.order = Object.keys(JSON.parse(fs.readFileSync(draft(id), "utf8"))); // to put them back where they were
   fs.mkdirSync(path.dirname(passFile(id)), { recursive: true });
   fs.writeFileSync(passFile(id), JSON.stringify(kept, null, 2) + "\n");
@@ -344,9 +367,9 @@ function restorePass(id) {
   if (!fs.existsSync(passFile(id))) return;
   if (fs.existsSync(draft(id))) {
     const a = JSON.parse(fs.readFileSync(draft(id), "utf8")), kept = JSON.parse(fs.readFileSync(passFile(id), "utf8"));
-    const wrote = ["auditor", "passes"].filter((k) => k in a);
+    const wrote = DRIVER_FIELDS.filter((k) => k in a);
     if (wrote.length) log(`${id}: the session wrote ${wrote.map((k) => `"${k}"`).join(" and ")}; replaced by the driver's`);
-    for (const k of ["auditor", "passes"]) { if (k in kept) a[k] = kept[k]; else delete a[k]; }
+    for (const k of DRIVER_FIELDS) { if (k in kept) a[k] = kept[k]; else delete a[k]; }
     const order = [...(kept.order || []).filter((k) => k in a), ...Object.keys(a).filter((k) => !(kept.order || []).includes(k))];
     fs.writeFileSync(draft(id), require("./lib").formatAudit(Object.fromEntries(order.map((k) => [k, a[k]]))));
   }
@@ -629,6 +652,7 @@ function integrate(id) {
     const target = path.join(ROOT, "audits", PEOPLE ? "people" : "profiles", `${id}.json`);
     const name = JSON.parse(fs.readFileSync(draft(id), "utf8")).name || id;
     const claimsFile = require("./coatrack-check").CLAIMS_FILE;
+    earlierRequests(id);
     const before = new Map([target, path.join(ROOT, "audits", "ideology-colors.json"), claimsFile].map((f) => [f, fs.existsSync(f) ? fs.readFileSync(f) : null]));
     // Fixes that need no judgment and sources the audit never uses go by script, not by a fix round (scripts/cleanup.js).
     try {
@@ -668,7 +692,7 @@ function integrate(id) {
     }
     const why = buildAndCommit(PEOPLE ? "Rebuild people data" : "Rebuild site data");
     if (why) log(`${id}: ${why}; audit committed, generated files left for the next build`);
-    for (const f of [draft(id), colorFile, path.join(OUT, `${id}.claim`), doneMark(id)]) if (fs.existsSync(f)) fs.unlinkSync(f);
+    for (const f of [draft(id), colorFile, path.join(OUT, `${id}.claim`), doneMark(id), earlierFile(id)]) if (fs.existsSync(f)) fs.unlinkSync(f);
     return name;
   });
 }

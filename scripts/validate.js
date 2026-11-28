@@ -204,6 +204,9 @@ function validate(id) {
   let a;
   try { a = readJson(p); } catch (e) { return { errors: [`invalid JSON: ${e.message}`], warnings, excluded, coatrack: coatrackErrors }; }
   if (AS_CURRENT) a = { ...a, rules: CURRENT_RULES };
+  // A lane draft (--dir) carries no "rules" or "auditedAt" while its session runs: they are the driver's, kept aside
+  // with the model fields (scripts/lane.js hidePass; Brandon, 2026-11-28). It is checked as today's pass under today's rules.
+  if (DIR && a.rules === undefined && a.auditedAt === undefined) a = { ...a, rules: CURRENT_RULES, auditedAt: new Date().toISOString().slice(0, 10) };
 
   const entry = catalog().find((c) => c.id === id);
   if (!entry) errors.push(`id '${id}' is not in audits/catalog.json`);

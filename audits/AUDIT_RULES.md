@@ -4,8 +4,8 @@ These rules apply to every audit: ideologies (`audits/PROMPT_IDEOLOGIES.md`) and
 Those prompts add only what is specific to their subject and never loosen a rule here. A change to
 how evidence is judged goes in this file, so both kinds of audit get it.
 
-"The subject" below is the ideology or the person being audited. Write `"rules": 8` in the audit
-file, to record that it follows these rules. (Rules 2 allowed marked inferences; rules 3 has none;
+"The subject" below is the ideology or the person being audited. The audit file records that it follows these rules
+with `"rules": 8` (the driver writes it). (Rules 2 allowed marked inferences; rules 3 has none;
 rules 4 tags every source as actions or words; rules 5 accounts for every one of a person's own books
 in the local library; rules 6 accounts for every text known to exist by a person and lists every source
 not found, with two places tried; rules 7: a 0 is a split within actions or within words, never words against

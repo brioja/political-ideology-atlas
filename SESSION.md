@@ -42,11 +42,15 @@ a later pass's draft is not a copy of it.
   it leaves the draft; writing the statement again replaces it. The sources the kept-aside answers cite are
   kept aside too (`.settled/<id>.sources.json`): the session can remove one from the draft, and the driver puts it
   back for the kept-aside answers that cite it.
-- **Which models audited the subject, itself included.** `auditor` and `passes` are kept aside in
-  `.settled/<id>.pass.json` while it runs, fix rounds included, and put back by the driver, which records the
-  session's model (`hidePass`, `restorePass`, `exceptGap`). validate.js accepts a lane draft without them.
+- **The driver's fields.** `auditor` and `passes` (which models audited the subject, itself included), `rules`,
+  `auditedAt` and `reviews` (the nulling sweeps run on the audit) are kept aside in `.settled/<id>.pass.json` while
+  it runs, fix rounds included, and put back by the driver, which records the session's model (`hidePass`,
+  `restorePass`, `exceptGap`). validate.js accepts a lane draft without them, checking it as today's pass under
+  today's rules.
 - **From the published audit, in a later pass** (`seedLaterPass`):
-  - its scope, notes and the reasons for its nulls, which are deleted;
+  - its scope, notes, summary, further reading and the reasons for its nulls, which are deleted;
+  - its missing statements, kept aside in `.settled/<id>.missing-statements.json` and added back ahead of the
+    session's own when the driver integrates the pass (`earlierRequests`);
   - answers citing Wikipedia, which are nulled (`cleanup.js dropWikipedia`).
 - **Answers that fail a check before the session** (`prepare`). Each is nulled, so it reaches the session as an open
   statement:

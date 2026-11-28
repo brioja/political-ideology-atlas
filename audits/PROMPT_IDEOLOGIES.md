@@ -38,8 +38,6 @@ Then write only this to `audits/profiles/{{id}}.json` and stop (the validator ac
 {
   "id": "{{id}}",
   "name": "{{name}}",
-  "auditedAt": "YYYY-MM-DD",
-  "rules": 8,
   "notIdeasOfWhatSocietyShouldBe": { "reason": "PERSON | PARTY | ORGANIZATION | STATES | GOVERNMENT_BODY | EVENT | DOES_NOT_INCLUDE_IDEAS", "explanation": "One or two sentences on why." },
   "sources": [{ "id": "s1", "kind": "reference", "title": "…", "url": "https://… (a page you opened)" }]
 }
@@ -207,8 +205,6 @@ captures, even loosely. List only those; often there are none, and the list is e
 {
   "id": "{{id}}",
   "name": "{{name}}",
-  "auditedAt": "YYYY-MM-DD",
-  "rules": 8,
   "summary": "Two to four sentences, in your own words, on what the ideology holds.",
   "notFound": [{ "work": "<a source looked for and not found>", "tried": [{ "where": "<place 1>", "how": "<what you searched>" }, { "where": "<place 2>", "how": "…" }] }],
   "scope": "Which strand, period, thinkers and texts this profile represents, and what it excludes.",
