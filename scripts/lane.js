@@ -36,8 +36,9 @@
 //       creates <id>.done, which the driver turns into the subject's DONE.txt line. The answers kept aside go back,
 //       and validate.js errors go back to the same session to fix (FIX).
 //  3. Integrate (under a lock shared by all lanes): validate (errors go back to the
-//     session to fix), drop sources the audit never uses (scripts/cleanup.js), move the draft into audits/, merge an ideology's color, build, test, commit with no attribution
-//     line. Pushes go out at most every PUSH_MINUTES across all lanes, and when a driver starts or stops.
+//     session to fix), drop sources the audit never uses (scripts/cleanup.js), move the draft into audits/, merge an ideology's color, commit with no attribution
+//     line. Site data is rebuilt (build, test, commit) only before a push; pushes go out at most every PUSH_MINUTES
+//     across all lanes, and when the last running driver stops.
 // Between subjects: for people, prefetch-books.js and triage.js every
 // BOOKS_EVERY people; for ideologies, statement-signal.js --apply once, when the lane stops (Brandon, 2026-11-20: it takes
 // about 9 minutes inside the integrate lock, so running it every 5 ideologies slowed both lanes by about a fifth; since
@@ -640,13 +641,39 @@ function errorsIn(dirArgs, id) {
 }
 // About one Pages deploy in seven fails (deploy-pages can't find the artifact it was just given, 2026-11-21..23), and
 // each failure emails Brandon, so pushes are rare: every PUSH_MINUTES at most, timed across lanes by .last-push's
-// mtime, plus one when a driver starts (commits a hard quit left unpushed) and one when it stops. Brandon, 2026-11-23.
+// mtime, and one when the last running driver stops. Brandon, 2026-11-23.
 // Unpushed = any local commit not on origin/main, whichever lane made it.
+// Whether a push is due is checked before taking the integrate lock, so a lane with nothing to push doesn't queue for it
+// (Brandon, 2026-11-28: with dozens of lanes, a start waited up to an hour for the lock only to find nothing due). A
+// stopping driver pushes at once only when no other driver is running; the others push on the interval or when they stop.
 const LAST_PUSH = path.join(LANES, ".last-push");
 const sinceLastPush = () => { try { return Date.now() - fs.statSync(LAST_PUSH).mtimeMs; } catch { return Infinity; } };
 const unpushed = () => git("rev-list", "--count", "origin/main..HEAD").stdout.trim() !== "0";
+const pushDue = (force) => unpushed() && (force || sinceLastPush() >= PUSH_MINUTES * 60000);
+const maybePush = () => { if (pushDue(false)) locked(() => push(false)); };
+const otherDrivers = () => fs.readdirSync("/proc").some((p) => {
+  if (!/^\d+$/.test(p) || +p === process.pid) return false;
+  try { const a = fs.readFileSync(`/proc/${p}/cmdline`, "utf8").split("\0"); return /(^|\/)node$/.test(a[0]) && /(^|\/)scripts\/lane\.js$/.test(a[1] || "") && !a.includes("--dry"); } catch { return false; }
+});
+// Site data is rebuilt once before each push, not after every audit (Brandon, 2026-11-28: build and test took about 100
+// seconds inside the lock per audit, which capped all lanes together at about 36 audits an hour; data.js running up to
+// an hour behind the audits is fine). A kind is rebuilt when its inputs changed since its last build (.last-build-*).
+const BUILT = (kind) => path.join(LANES, `.last-build-${kind}`);
+const INPUTS = { ideologies: ["audits/profiles", "audits/ideology-colors.json", "audits/key-figure-claims.json", "statements.json"], people: ["audits/people"] };
+const changedSince = (kind) => {
+  let base = ""; try { base = fs.readFileSync(BUILT(kind), "utf8").trim(); } catch {}
+  if (!base || git("cat-file", "-e", `${base}^{commit}`).status) base = git("log", "-1", "--format=%H", "--", kind === "people" ? "people.js" : "data.js").stdout.trim();
+  return !base || git("rev-list", "--count", `${base}..HEAD`, "--", ...INPUTS[kind]).stdout.trim() !== "0";
+};
+function rebuild() {
+  const full = changedSince("ideologies"), people = changedSince("people");
+  if (!full && !people) return;
+  const why = buildAndCommit(full ? "Rebuild site data" : "Rebuild people data", [], !full, people);
+  if (why) log(`build before push: ${why}; audits pushed, generated files left for the next build`);
+}
 function push(force) {
-  if (!unpushed() || (!force && sinceLastPush() < PUSH_MINUTES * 60000)) return;
+  if (!pushDue(force)) return;
+  rebuild();
   git("fetch", "-q", "origin");
   // --autostash: someone else's uncommitted edits in this checkout (the integrator recording books, 2026-11-20) are
   // set aside for the rebase and put back, instead of failing every push. If putting them back conflicts, git keeps
@@ -659,15 +686,20 @@ function push(force) {
   fs.writeFileSync(LAST_PUSH, `${new Date().toISOString()}\n`); log("pushed");
 }
 const GENERATED = ["data.js", "people.js", "img", "audits/lines.json", "audits/statements/texts.json", "audits/share-slots.json", "audits/people-catalog.json", "audits/catalog.json"];
-function buildAndCommit(message, extra = []) {
-  const build = PEOPLE ? [["scripts/images.js"], ["scripts/build.js", "--people"]] : [["scripts/build.js"]];
+// people: only people.js; images: also fetch thumbnails first (scripts/images.js, both kinds), as people lanes always have.
+function buildAndCommit(message, extra = [], people = PEOPLE, images = PEOPLE) {
+  const build = [...(images ? [["scripts/images.js"]] : []), people ? ["scripts/build.js", "--people"] : ["scripts/build.js"]];
   for (const b of build) { const r = run("node", b); if (r.status) return `build failed: ${failure(r.stderr || r.stdout)}`; }
-  const t = run("node", ["test.js", ...(PEOPLE ? ["--people"] : [])]);
+  const t = run("node", ["test.js", ...(people ? ["--people"] : [])]);
   if (t.status) { git("checkout", "--", ...GENERATED.filter((f) => fs.existsSync(path.join(ROOT, f)))); return `tests failed: ${failure(t.stdout + t.stderr)}`; }
-  return commit(message, [...extra, ...GENERATED.filter((f) => fs.existsSync(path.join(ROOT, f)))]);
+  const why = commit(message, [...extra, ...GENERATED.filter((f) => fs.existsSync(path.join(ROOT, f)))]);
+  // A full build rewrites people.js too.
+  if (!why) { const head = git("rev-parse", "HEAD").stdout.trim(); for (const k of people ? ["people"] : ["ideologies", "people"]) fs.writeFileSync(BUILT(k), `${head}\n`); }
+  return why;
 }
 // Whether the site shows the integrated audit (the uncertainty rule), for the log only: sessions aren't told, they go as
-// far as the record allows (Brandon, 2026-11-24). A child process, so it reads the data.js this integration just built.
+// far as the record allows (Brandon, 2026-11-24). A child process, so it reads the data.js on disk, which is
+// rebuilt only before a push and may not include this audit yet.
 function placement(id) {
   const code = `const lib = require("./scripts/lib"), id = ${JSON.stringify(id)};
     const a = lib.readJson(${PEOPLE} ? lib.personPath(id) : lib.profilePath(id));
@@ -726,8 +758,6 @@ function integrate(id) {
       log(`${id}: ${failed}; draft kept, integrated again at the next start`);
       return null;
     }
-    const why = buildAndCommit(PEOPLE ? "Rebuild people data" : "Rebuild site data");
-    if (why) log(`${id}: ${why}; audit committed, generated files left for the next build`);
     for (const f of [draft(id), colorFile, path.join(OUT, `${id}.claim`), doneMark(id), earlierFile(id), sessionFile(id)]) if (fs.existsSync(f)) fs.unlinkSync(f);
     return name;
   });
@@ -781,7 +811,7 @@ if (DRY) { console.log(nextSubject()); process.exit(0); }
 (async () => {
 let count = 0;
 log(`lane ${LANE} (${ENGINE}, ${ENGINE === "claude" ? CLAUDE_MODEL : MODEL || "codex default"}, ${KIND}) started${UNTIL ? `, until ${UNTIL}` : ""}`);
-locked(() => push(true));
+maybePush();
 if (PEOPLE) books();
 while (timeLeft()) {
   // The steps between subjects are synchronous, so a Ctrl-C waits in the event loop until something awaits: yield
@@ -848,10 +878,11 @@ while (timeLeft()) {
   log(`done ${id} (${name}): ${result}${rounds ? ` [${rounds} fix round${rounds > 1 ? "s" : ""}]` : ""}`);
   count++;
   if (PEOPLE && count % BOOKS_EVERY === 0) books();
-  locked(() => push(false));
+  maybePush();
 }
 if (!PEOPLE && count) signal();
-locked(() => push(true));
+// The last driver to stop pushes everything; one that stops while others run leaves it to them.
+if (pushDue(true)) locked(() => push(!otherDrivers()));
 log("driver finished");
 process.exit(0);
 })();
