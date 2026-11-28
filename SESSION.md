@@ -39,7 +39,7 @@ a later pass's draft is not a copy of it.
   back afterwards (`hideSettled`, `restoreSettled`). The session neither reads nor rechecks them; only validate.js
   does. A fault validate.js has no check for passes through every later pass unchanged.
 - **Its own answers, once written.** `set-answers.js` puts each answer the session writes with those kept aside, so
-  it leaves the draft and can't be changed again until the fix rounds. The sources the kept-aside answers cite are
+  it leaves the draft; writing the statement again replaces it. The sources the kept-aside answers cite are
   kept aside too (`.settled/<id>.sources.json`): `set-fields.js` refuses removing one, and the driver puts back any
   the session removed another way.
 - **From the published audit, in a later pass** (`seedLaterPass`):

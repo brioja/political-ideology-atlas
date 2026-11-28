@@ -345,6 +345,8 @@ function restoreSettled(id) {
   }
   fs.unlinkSync(settledFile(id));
   if (fs.existsSync(settledSourcesFile(id))) fs.unlinkSync(settledSourcesFile(id));
+  const written = path.join(OUT, ".settled", `${id}.written.json`);
+  if (fs.existsSync(written)) fs.unlinkSync(written);
 }
 // The open statements: no answer yet, and for a person an answer that cites no action source (words only): a record
 // found replaces their words (audits/AUDIT_RULES.md, "Record over words").
