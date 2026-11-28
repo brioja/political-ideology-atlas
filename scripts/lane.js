@@ -621,15 +621,47 @@ function exceptGap(id) {
 }
 
 // ---- integration ----
+// A lock is a directory holding an `owner` file with the driver's pid. It is broken only when that driver is gone (a
+// driver killed inside it, or quit by a second Ctrl-C), not by age: an age check let waiting lanes delete each other's
+// fresh locks, so two lanes integrated at once, one's tests saw the other's audit (lines.json stale) and its release
+// crashed on the lock the other had removed (2026-11-28, lane 85). A lock without an owner file (an agent's manual
+// `mkdir`) still counts as left behind after 30 minutes. Breaking goes through a second lock (<lock>.break) and
+// re-checks inside it, so two waiters can't both judge the same dead lock and one remove the other's new one.
+const ownerOf = (lock) => { try { return +fs.readFileSync(path.join(lock, "owner"), "utf8").trim() || 0; } catch { return null; } };
+const driverAlive = (pid) => { try { return /(^|\/)scripts\/lane\.js$/.test(fs.readFileSync(`/proc/${pid}/cmdline`, "utf8").split("\0")[1] || ""); } catch { return false; } };
+function leftBehind(lock) {
+  const owner = ownerOf(lock);
+  if (owner) return !driverAlive(owner);
+  try { return Date.now() - fs.statSync(lock).mtimeMs > 30 * 60000; } catch { return false; }
+}
+function breakIfLeft(lock) {
+  const brk = `${lock}.break`;
+  try { fs.mkdirSync(brk); } catch {
+    // The break step takes milliseconds: one older than a minute is from a driver killed during it.
+    try { if (Date.now() - fs.statSync(brk).mtimeMs > 60000) fs.rmdirSync(brk); } catch {}
+    return;
+  }
+  try {
+    if (!leftBehind(lock)) return;
+    const owner = ownerOf(lock);
+    fs.rmSync(lock, { recursive: true, force: true });
+    log(`lock ${path.basename(lock)}: removed, left behind by ${owner ? `driver ${owner}, no longer running` : "someone 30+ minutes ago"}`);
+  } finally { try { fs.rmdirSync(brk); } catch {} }
+}
 function locked(fn, lock = LOCK) {
-  for (let i = 0; ; i++) {
+  for (;;) {
     try { fs.mkdirSync(lock); break; } catch {
-      // A lock older than 30 minutes is left from a killed driver.
-      try { if (Date.now() - fs.statSync(lock).mtimeMs > 30 * 60000) { fs.rmdirSync(lock); continue; } } catch {}
+      if (leftBehind(lock)) { breakIfLeft(lock); continue; }
       execFileSync("sleep", ["5"], { detached: true });
     }
   }
-  try { return fn(); } finally { fs.rmdirSync(lock); }
+  fs.writeFileSync(path.join(lock, "owner"), `${process.pid}\n`);
+  try { return fn(); } finally {
+    // Released only while it is still this driver's; a missing or taken lock is logged, not thrown over the result.
+    const owner = ownerOf(lock);
+    if (owner === process.pid) fs.rmSync(lock, { recursive: true, force: true });
+    else log(`lock ${path.basename(lock)}: not released; ${owner == null ? "it was already gone" : `driver ${owner} holds it`}`);
+  }
 }
 // Validator errors, or "" when there are none: exit 0 (valid) or 2 (valid, excluded from the site
 // as not ideas of what society should be).
