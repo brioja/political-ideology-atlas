@@ -10,6 +10,10 @@
 // Each statement written, null included (searched, nothing found), leaves the lane's statements file beside the draft
 // (<id>.statements.txt), so that file always lists what is left to search (Brandon, 2026-11-27: sessions printed the
 // draft to see which statements were still open).
+// In a lane session (a .settled/<id>.json beside the draft), each answer written goes there with the answers kept
+// aside before the session, not into the draft, and the sources it cites join .settled/<id>.sources.json (Brandon,
+// 2026-11-28): the session can't see or change it again, and set-fields.js won't remove a source it cites. A statement
+// already set aside is refused. The driver puts them all back when the session ends (lane.js restoreSettled).
 const fs = require("fs");
 const lib = require("./lib");
 const [draftPath, input] = process.argv.slice(2);
@@ -29,6 +33,8 @@ if (/^\s*\{/.test(raw)) {
   });
 }
 
+const settledPath = require("path").join(require("path").dirname(draftPath), ".settled", require("path").basename(draftPath));
+const settled = fs.existsSync(settledPath) ? JSON.parse(fs.readFileSync(settledPath, "utf8")) : null;
 const errors = [], answers = {};
 for (const e of entries) {
   const value = e.value === "null" || e.value === null || e.value === "" ? null : Number(e.value);
@@ -45,12 +51,22 @@ for (const e of entries) {
     if (rationale.length < 20) bad.push("rationale missing or under 20 characters");
   }
   if (answers[e.sid]) bad.push(`"${e.sid}" given twice`);
+  if (settled && settled[e.sid]) bad.push(`"${e.sid}" is already answered and set aside; it can't be changed in this session`);
   if (bad.length) errors.push(`${e.where}: ${bad.join("; ")}`);
   else answers[e.sid] = { value, rationale, sources };
 }
 if (errors.length) { console.error(`nothing written; fix these and run again:\n${errors.join("\n")}`); process.exit(1); }
 if (!entries.length) { console.error("no answers in the input"); process.exit(1); }
-draft.answers = { ...(draft.answers || {}), ...answers };
+if (settled) {
+  // Set aside: out of the draft, into .settled, with the sources the answers cite.
+  for (const sid of Object.keys(answers)) if (draft.answers) delete draft.answers[sid];
+  fs.writeFileSync(settledPath, JSON.stringify({ ...settled, ...answers }, null, 2) + "\n");
+  const srcPath = settledPath.replace(/\.json$/, ".sources.json");
+  const kept = fs.existsSync(srcPath) ? JSON.parse(fs.readFileSync(srcPath, "utf8")) : [];
+  const cited = new Set(Object.values(answers).flatMap((a) => a.sources));
+  for (const src of draft.sources || []) if (cited.has(src.id) && !kept.some((k) => k.id === src.id)) kept.push(src);
+  fs.writeFileSync(srcPath, JSON.stringify(kept, null, 2) + "\n");
+} else draft.answers = { ...(draft.answers || {}), ...answers };
 fs.writeFileSync(draftPath, lib.formatAudit(draft));
 const listFile = draftPath.replace(/\.json$/, ".statements.txt");
 let left = "";
@@ -63,4 +79,4 @@ if (listFile !== draftPath && fs.existsSync(listFile)) {
   fs.writeFileSync(listFile, kept.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd() + "\n");
   left = `; ${n} left to search in ${require("path").basename(listFile)}`;
 }
-console.log(`set ${entries.length} answer(s) (${Object.values(answers).filter((a) => a.value !== null).length} known)${left}`);
+console.log(`set ${entries.length} answer(s) (${Object.values(answers).filter((a) => a.value !== null).length} known)${settled ? ", set aside: they no longer show in the draft and can't be changed" : ""}${left}`);

@@ -41,6 +41,8 @@ Audit the id the driver gives you, person or ideology.
 - `node scripts/set-answers.js <draft> <file | ->` writes answers into the draft, one per line:
   `id<TAB>value<TAB>s1,s2<TAB>rationale` (value -2..2 or null). It checks each line and writes nothing if one fails.
   Each statement it writes, null included, leaves the statements file, so that file lists what is left to search.
+  The answers it writes are set aside, as the ones from earlier passes are: they leave the draft and can't be changed
+  again in this session, and a source they cite can't be removed. Write an answer once you are sure of it.
 
 An `excluded:` line or a `notIdeasOfWhatSocietyShouldBe` record from validate.js is a result, not an
 error. The `DONE.txt` files in `scratchpad/lane-out/` are the driver's: don't write to them.
