@@ -96,15 +96,17 @@ if (!PEOPLE_ONLY) {
     ? !shown.has(id) && !related.has(id) : shown.has(id)).map(({ id }) => id);
   assert(!misjudged.length, `the shown ideologies don't match the uncertainty judge (run a full build): ${misjudged.join(", ")}`);
 }
-// Every dividing line the page draws has a name from audits/line-labels.json. A line whose anchor statements are no longer among its strongest loses
-// its name (build.js warns); that must be renamed deliberately, not shipped nameless.
+// Every dividing line the page draws should have a name from audits/line-labels.json. A line whose anchor statements are no
+// longer among its strongest loses its name (build.js warns); it is renamed deliberately. Until then it is a warning, not a
+// failure (Brandon, 2026-11-29: "don't let this block a push to the site"): a failing test.js kept the lanes' audits off
+// the site.
 {
   const { MODEL } = require("./data.js");
   const { STABLE_LINES, matchLines, modelFromParts } = require("./pca.js");
   const real = matchLines(modelFromParts([], MODEL));
   const drawn = Math.min(STABLE_LINES, MODEL.components.length, Math.max(2, real));
   const unnamed = Array.from({ length: drawn }, (_, i) => i).filter((i) => !(MODEL.labels || [])[i]).map((i) => i + 1);
-  assert(!unnamed.length, `dividing line${unnamed.length > 1 ? "s" : ""} ${unnamed.join(", ")} ha${unnamed.length > 1 ? "ve" : "s"} no name: add or update its anchors in audits/line-labels.json`);
+  if (unnamed.length) console.warn(`warning: dividing line${unnamed.length > 1 ? "s" : ""} ${unnamed.join(", ")} ha${unnamed.length > 1 ? "ve" : "s"} no name: add or update its anchors in audits/line-labels.json`);
 }
 // "What it stands for" comes from strongly held stated positions only: no inference, silence or leaning.
 {
