@@ -119,6 +119,8 @@ if (LINES) {
   if (!m || !target) { console.error(USAGE); process.exit(1); }
   const f = resolve(target)[0];
   if (!fs.existsSync(f)) { console.error(`no file ${f}`); process.exit(1); }
+  // "." taken as the pattern lands here as a folder (a session's `<id> "." --in s1 --lines a-b`, 2026-11-29).
+  if (!fs.statSync(f).isFile()) { console.error(`--lines reads one source or file, without a pattern: node scripts/passages.js ${argv[0]} --lines ${LINES} <s4 | file>`); process.exit(1); }
   const lines = fs.readFileSync(f, "utf8").split("\n"), a = Math.max(1, +m[1]), b = Math.min(lines.length, +m[2]);
   const marks = pageMarks(lines), out = [];
   let size = 0, i = a - 1;
