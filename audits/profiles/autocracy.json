@@ -1,53 +1,45 @@
 {
   "id": "autocracy",
   "name": "Autocracy",
-  "auditedAt": "2026-11-06",
-  "auditor": "claude-sonnet-5-5",
-  "rules": 3,
-  "summary": "Autocracy is a form of government in which one person, or a small group, holds total power that no law, assembly or electorate limits. Tullock groups dictatorships and hereditary kingdoms and empires under the word, and sets it apart from governments that proceed by voting and from feudal ones. The defining sources say who holds power and how it is held, and say nothing on economics, society or foreign policy.",
-  "scope": "The general form of government the name stands for: rule by one person (autocrat, dictator, hereditary king or emperor) or a small group with unlimited power, as defined by two dictionaries and by Tullock's study Autocracy. It is audited as a family; answers come only from those definitions. Russian tsarist autocracy, absolutism and totalitarianism are separate entries and their texts are not used.",
-  "wikipedia": "https://en.wikipedia.org/wiki/Autocracy",
-  "furtherReading": [
-    {
-      "title": "Autocracy (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Autocracy",
-      "note": "Overview of the term, its structure, types and history."
-    },
-    {
-      "title": "Autocracy (Cambridge Dictionary)",
-      "url": "https://dictionary.cambridge.org/dictionary/english/autocracy",
-      "note": "A short plain definition."
-    },
-    {
-      "title": "Gordon Tullock, Autocracy (full scan on the Internet Archive)",
-      "url": "https://archive.org/details/tullockautocracy",
-      "note": "A public-choice study of how dictators, kings and emperors hold power."
-    }
+  "auditedAt": "2026-11-29",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
   ],
+  "rules": 8,
+  "wikipedia": "https://en.wikipedia.org/wiki/Autocracy",
   "sources": [
     {
       "id": "s1",
       "kind": "reference",
-      "title": "autocracy",
-      "author": "Cambridge Advanced Learner's Dictionary & Thesaurus",
+      "title": "autocracy (Cambridge Dictionary, meaning in English)",
+      "author": "Cambridge University Press",
       "url": "https://dictionary.cambridge.org/dictionary/english/autocracy",
-      "usedFor": "Definition: government by a single person or small group with unlimited power or authority."
+      "usedFor": "Definition: government by a single person or small group that has unlimited power or authority."
     },
     {
       "id": "s2",
       "kind": "reference",
-      "title": "autocracy",
+      "title": "Autocracy Definition & Meaning (Britannica Dictionary)",
       "author": "Britannica Dictionary",
-      "url": "https://dev-ld.m-w.com/definition/autocracy",
+      "url": "https://www.britannica.com/dictionary/autocracy",
       "usedFor": "Definition: a form of government in which a country is ruled by a person or group with total power."
     },
     {
       "id": "s3",
       "kind": "scholarly",
-      "title": "Autocracy",
+      "title": "Autocracy (Springer, 1987), archive.org full text",
       "author": "Gordon Tullock",
       "url": "https://archive.org/details/tullockautocracy",
-      "usedFor": "Scope of the term (dictatorships, kingdoms and empires; not electoral or feudal governments) and the contrast with electoral systems."
+      "usedFor": "Analysis of autocracy as a form of government and of how a dictator stays in power. Its advice to a ruler is tactical, not a stated position on any statement."
+    },
+    {
+      "id": "s4",
+      "kind": "reference",
+      "title": "Autocracy, 1911 Encyclopædia Britannica (Wikisource transcription)",
+      "author": "Encyclopædia Britannica, 1911 edition",
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Autocracy",
+      "usedFor": "Definition: the form of government that is absolute or irresponsible, vested in one single person; the term from Greek 'absolute power'."
     }
   ],
   "answers": {
@@ -91,10 +83,12 @@
     "ban-extremist-parties": {"value":null,"rationale":"","sources":[]},
     "ban-interest": {"value":null,"rationale":"","sources":[]},
     "ban-patents-on-life": {"value":null,"rationale":"","sources":[]},
+    "ban-spanking": {"value":null,"rationale":"","sources":[]},
     "basic-income": {"value":null,"rationale":"","sources":[]},
     "bound-labor": {"value":null,"rationale":"","sources":[]},
     "boycott-minority-shops": {"value":null,"rationale":"","sources":[]},
     "budget-needs-parliament": {"value":-2,"rationale":"An autocrat with total power needs no assembly's approval to spend; Tullock separates autocracy from governments that depend on voting.","sources":["s2","s3"]},
+    "build-apartments-freely": {"value":null,"rationale":"","sources":[]},
     "bypass-parties-groups": {"value":null,"rationale":"","sources":[]},
     "capital-controls": {"value":null,"rationale":"","sources":[]},
     "capitalism-adapts": {"value":null,"rationale":"","sources":[]},
@@ -144,12 +138,14 @@
     "country-wealth-only-from-land": {"value":null,"rationale":"","sources":[]},
     "courts-bound-by-majority": {"value":null,"rationale":"","sources":[]},
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
+    "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
     "culture-before-state": {"value":null,"rationale":"","sources":[]},
     "cultures-equal-different": {"value":null,"rationale":"","sources":[]},
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
+    "decent-living-guarantee": {"value":null,"rationale":"","sources":[]},
     "decide-locally": {"value":null,"rationale":"","sources":[]},
     "defeat-communism": {"value":null,"rationale":"","sources":[]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
@@ -202,6 +198,7 @@
     "equal-outcomes": {"value":null,"rationale":"","sources":[]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
     "ethnic-nation": {"value":null,"rationale":"","sources":[]},
+    "ethnicity-statistics": {"value":null,"rationale":"","sources":[]},
     "every-country-ready-for-democracy": {"value":null,"rationale":"","sources":[]},
     "evolved-behavioural-sex-differences": {"value":null,"rationale":"","sources":[]},
     "exclude-trans-women-women-only-spaces": {"value":null,"rationale":"","sources":[]},
@@ -222,8 +219,10 @@
     "force-without-un": {"value":null,"rationale":"","sources":[]},
     "foreign-land-ownership": {"value":null,"rationale":"","sources":[]},
     "foreign-partition-plot": {"value":null,"rationale":"","sources":[]},
+    "foreign-policy-non-interference": {"value":null,"rationale":"","sources":[]},
     "foreign-residents-local-vote": {"value":null,"rationale":"","sources":[]},
     "foreign-takeover-block": {"value":null,"rationale":"","sources":[]},
+    "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[]},
     "four-day-week": {"value":null,"rationale":"","sources":[]},
     "free-basic-services-for-all": {"value":null,"rationale":"","sources":[]},
     "free-economic-experiment": {"value":null,"rationale":"","sources":[]},
@@ -245,6 +244,7 @@
     "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
     "gradual-change": {"value":null,"rationale":"","sources":[]},
+    "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":null,"rationale":"","sources":[]},
     "head-commands-forces": {"value":2,"rationale":"Where all power sits in one ruler, he commands the armed forces and picks the government with no legislature to share it, as the definitions of unlimited authority and Tullock's dictators and kings describe.","sources":["s1","s3"]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
@@ -276,6 +276,7 @@
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
+    "initiating-nondefensive-force-unjustified": {"value":null,"rationale":"","sources":[]},
     "institutions-fit-civilization": {"value":null,"rationale":"","sources":[]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":null,"rationale":"","sources":[]},
@@ -326,6 +327,8 @@
     "means-match-ends": {"value":null,"rationale":"","sources":[]},
     "media-academia-power": {"value":null,"rationale":"","sources":[]},
     "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
+    "military-force-beyond-defence": {"value":null,"rationale":"","sources":[]},
+    "military-force-for-human-rights": {"value":null,"rationale":"","sources":[]},
     "military-guardian-role": {"value":null,"rationale":"","sources":[]},
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
     "military-superiority": {"value":null,"rationale":"","sources":[]},
@@ -338,10 +341,12 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":null,"rationale":"","sources":[]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
+    "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
     "nation-first": {"value":null,"rationale":"","sources":[]},
     "national-church-status": {"value":null,"rationale":"","sources":[]},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
@@ -372,6 +377,7 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
@@ -405,6 +411,7 @@
     "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
     "political-decisions-consensus": {"value":null,"rationale":"","sources":[]},
     "political-elite-corrupt": {"value":null,"rationale":"","sources":[]},
+    "political-violence-legitimate": {"value":null,"rationale":"","sources":[]},
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
@@ -412,6 +419,7 @@
     "population-causes-poverty": {"value":null,"rationale":"","sources":[]},
     "population-transfer": {"value":null,"rationale":"","sources":[]},
     "positive-liberty": {"value":null,"rationale":"","sources":[]},
+    "power-shapes-accepted-knowledge": {"value":null,"rationale":"","sources":[]},
     "power-sharing-divided-societies": {"value":null,"rationale":"","sources":[]},
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
@@ -440,6 +448,7 @@
     "public-money-creation": {"value":null,"rationale":"","sources":[]},
     "public-ownership": {"value":null,"rationale":"","sources":[]},
     "public-service-media": {"value":null,"rationale":"","sources":[]},
+    "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
     "punish-blasphemy": {"value":null,"rationale":"","sources":[]},
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
     "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
@@ -456,6 +465,7 @@
     "recall-officials": {"value":null,"rationale":"","sources":[]},
     "recallable-delegates": {"value":null,"rationale":"","sources":[]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
+    "recognize-territorial-claims-from-conquest": {"value":null,"rationale":"","sources":[]},
     "reduce-immigration": {"value":null,"rationale":"","sources":[]},
     "refugee-return": {"value":null,"rationale":"","sources":[]},
     "refuse-lender-austerity": {"value":null,"rationale":"","sources":[]},
@@ -503,6 +513,7 @@
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
     "reunify-divided-nation": {"value":null,"rationale":"","sources":[]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
+    "revolution-legitimate": {"value":null,"rationale":"","sources":[]},
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
@@ -531,6 +542,7 @@
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
@@ -577,14 +589,18 @@
     "taxation-theft": {"value":null,"rationale":"","sources":[]},
     "tech-solves-problems": {"value":null,"rationale":"","sources":[]},
     "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
+    "technology-design-reflects-political-interests": {"value":null,"rationale":"","sources":[]},
     "term-limits": {"value":null,"rationale":"","sources":[]},
     "territorial-expansion": {"value":null,"rationale":"","sources":[]},
+    "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
     "total-state": {"value":null,"rationale":"","sources":[]},
     "totalitarianisms-equivalent": {"value":null,"rationale":"","sources":[]},
     "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
     "traditional-family": {"value":null,"rationale":"","sources":[]},
     "treaties-binding": {"value":null,"rationale":"","sources":[]},
+    "troops-home-from-abroad": {"value":null,"rationale":"","sources":[]},
+    "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
     "unbreakable-encryption": {"value":null,"rationale":"","sources":[]},
     "unbroken-national-continuity": {"value":null,"rationale":"","sources":[]},
     "uniform-civil-code": {"value":null,"rationale":"","sources":[]},
@@ -598,6 +614,7 @@
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
     "unreligious-rulers-fought": {"value":null,"rationale":"","sources":[]},
     "vanguard-party": {"value":null,"rationale":"","sources":[]},
+    "voluntary-union-payments-at-work": {"value":null,"rationale":"","sources":[]},
     "vote-at-sixteen": {"value":null,"rationale":"","sources":[]},
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
     "voter-id": {"value":null,"rationale":"","sources":[]},
@@ -628,8 +645,31 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "missingStatements": [],
-  "notes": "Themes searched: reference definitions (Cambridge, Britannica Dictionary), Tullock's full text (introduction and definitions of electoral and autocratic systems), and Russian autocracy texts (Pobedonostsev, the 1906 Fundamental Laws), which were set aside because the defining sources do not tie them to the general form. Encyclopedia Britannica, Merriam-Webster main site, Oxford Research Encyclopedia and Collins blocked access. The record states who holds power and nothing on most themes, so most answers are null; an exit code 2 on the uncertainty rule is the honest result.",
   "aliases": [],
-  "keyFigures": []
+  "keyFigures": [],
+  "passes": [
+    {
+      "auditor": "claude-sonnet-5-5",
+      "auditedAt": "2026-11-06"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-11-29"
+    }
+  ],
+  "summary": "Autocracy names government by one person or a small group with unlimited or total power. The dictionary and encyclopedia definitions and Tullock's study describe that form of government and how a ruler holds power; none of the defining sources states a view on what society should be, so every statement is left null.",
+  "scope": "Autocracy as a form of government: government by one person or a small group with unlimited power, as the definitions in s1, s2 and s4 give it, and as Tullock (s3) analyses it. The profile records only what these defining sources state. It excludes doctrines written in defence of absolute rule and their authors (Pobedonostsev's Reflections, the 1906 Fundamental Laws, in the library; Bodin, Filmer and Hobbes, named in the Wikipedia article), which are sources for other entries or for the ideology of a particular state, not for this one.",
+  "notes": "No statement is answered. The sources state no position on what autocracy holds, so each answer is null with no rationale (rules 3: silence is null). Tullock's 'should' and 'must' statements are advice to a ruler on holding power (for example, that a dictator must prevent subversive coalitions); they are tactics, not the ideology's view that opposition should be suppressed, so they settle nothing on the list. Critics were checked and not used: Geiser's 1918 Democracy versus Autocracy (archive.org download, opened this session) compares governments in the First World War and states no autocratic doctrine. Wikipedia was used only to find leads. Tullock's copy was saved by an earlier pass on 2026-11-06 and was not re-downloaded this session (the get.js run found it already in the library). The Britannica dictionary text was saved this session from britannica.com; the earlier copy came from dev-ld.m-w.com. DOES_NOT_INCLUDE_IDEAS was considered and not recorded: validate.js blocks it because the Wikipedia article's references contain the journal title 'History of European Ideas', which its word match counts as talk about ideas; the maintainer should check that false positive. Ten answers set aside from an earlier pass (in .settled) were not rewritten: they rest on inferences from the definitions (for example strong-leader, sovereign-above-law), not on a stated position, and are for the maintainer to decide.",
+  "furtherReading": [
+    {
+      "title": "Autocracy (Tullock, 1987), full text on archive.org",
+      "url": "https://archive.org/details/tullockautocracy",
+      "note": "A short study of autocracy as a form of government and of how dictators keep power."
+    },
+    {
+      "title": "Autocracy, 1911 Encyclopædia Britannica (Wikisource)",
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Autocracy",
+      "note": "An older encyclopedia entry defining autocracy as absolute power vested in one person."
+    }
+  ]
 }
