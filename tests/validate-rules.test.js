@@ -136,7 +136,6 @@ fails("source title missing", E(base(), (a) => { delete a.sources[2].title; }), 
   ok("Wikipedia as primary, made a reference by cleanup.js", a); }
 ok("no primary-source requirement (one rule for every subject, 2026-11-08)", E(base(), (a) => { for (const x of a.sources) x.kind = "reference"; }));
 ok("no scholarly or reference source needed (people have no scope, 2026-11-26)", E(base(), (a) => { for (const x of a.sources) x.kind = "primary"; }));
-fails("only Wikipedia sources", E(base(), (a) => { a.sources.forEach((x, i) => { x.kind = "reference"; x.url = `https://en.wikipedia.org/wiki/Page_${i}`; }); }), /Wikipedia cannot be the only kind of source/);
 // Answers.
 fails("active statement unanswered", E(base(), (a) => { delete a.answers[D]; }), new RegExp(`no answer for '${D}'`));
 { const C = lib.allStatements().find(lib.isCandidate)?.id; // a candidate is answered too: promotion never decides that
@@ -262,7 +261,11 @@ fails("answer resting only on OnTheIssues", E(base(), (a) => { a.sources.push({ 
   assert(!r.errors.some((e) => /Wikipedia article/.test(e)) && r.warnings.some((x) => /cites s6, a Wikipedia article/.test(x)), "an older audit citing Wikipedia only warns"); n++;
   const listed = base(); listed.rules = 7;
   listed.sources.push({ id: "s6", kind: "reference", evidence: "words", title: "Its Wikipedia article", url: "https://en.wikipedia.org/wiki/Fixture" });
-  assert(!errorsFor(listed).some((e) => /Wikipedia article/.test(e)), "a Wikipedia source listed but cited by no answer is fine"); n++;
+  // Wikipedia is no source at all (Brandon, 2026-11-29): listed, it is an error in a draft (--dir or --as-current,
+  // so scripts/cleanup.js dropWikipedia removes it before a lane session) and a warning on a published audit, as here.
+  fs.writeFileSync(tmp, JSON.stringify(listed, null, 2)); setCommittedForTests(() => null);
+  const l = validate(subject.id);
+  assert(!l.errors.some((e) => /Wikipedia/.test(e)) && l.warnings.some((x) => /^source s6: a Wikipedia article: Wikipedia is never a source/.test(x)), "a Wikipedia source listed warns on a published audit"); n++;
 }
 
 // A rationale naming a source the answer doesn't cite (Brandon, 2026-11-27): an error in a draft (--dir or --as-current,

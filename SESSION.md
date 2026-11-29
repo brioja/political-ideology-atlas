@@ -63,7 +63,7 @@ a later pass's draft is not a copy of it.
   - its scope, notes, summary, further reading and the reasons for its nulls, which are deleted;
   - its missing statements, kept aside in `.settled/<id>.missing-statements.json` and added back ahead of the
     session's own when the driver integrates the pass (`earlierRequests`);
-  - answers citing Wikipedia, which are nulled (`cleanup.js dropWikipedia`).
+  - answers citing Wikipedia, which are nulled, and the Wikipedia sources themselves (`cleanup.js dropWikipedia`).
 - **Answers that fail a check before the session** (`prepare`). Each is nulled, so it reaches the session as an open
   statement:
   - an answer citing a source validate.js can't tie to the subject, whatever else it cites (`cleanup.js dropFailing`,

@@ -344,6 +344,7 @@ function dropFailing(id, when, keepUnused = false) {
     const f = require("./cleanup").dropFailing(OUT, id, PEOPLE, keepUnused), w = f.wikipedia.nulled + f.wikipedia.requests;
     if (f.untied.length) log(`${id}:${when} untied source(s) ${f.untied.join(", ")} taken out of the answers`);
     if (f.wikipedia.nulled) log(`${id}:${when} ${f.wikipedia.nulled} answer(s) citing Wikipedia nulled`);
+    if (f.wikipedia.sources) log(`${id}:${when} ${f.wikipedia.sources} Wikipedia source(s) removed${f.wikipedia.entries ? `, with ${f.wikipedia.entries} alias, key figure or key work reference(s) to them` : ""}`);
   } catch (e) { log(`${id}:${when} dropping failing sources failed: ${e.message.split("\n")[0]}`); }
 }
 // Answers validate.js fails under today's rules are nulled, to be answered afresh (scripts/cleanup.js nullFailing).

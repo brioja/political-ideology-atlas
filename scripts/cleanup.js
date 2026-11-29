@@ -121,7 +121,10 @@ const known = (ans) => ans && ans.value !== null && ans.value !== undefined;
 // (Brandon, 2026-11-27: kept on its other sources, its value and rationale stayed, and nothing checked that those
 // sources alone carry it). Missing statements are treated the same way (Brandon, 2026-11-26), since a request added to
 // the candidate bank seeds that statement's answer: a request citing Wikipedia is dropped.
-// The source entries stay (an alias or a key figure may cite them); the final cleanup drops unused ones.
+// Wikipedia is no source at all (Brandon, 2026-11-29: "wikipedia can't be a source at all"), so the entries go too: a
+// TRANSLATION alias citing one loses its "source" (validate.js checks it against Wikipedia's language links, and it
+// needs no quote), and a key figure's or key work's evidence quoting one loses that quote (validate.js then asks for
+// quotes from the defining sources).
 const isWikipedia = (u) => { try { return /(^|\.)wikipedia\.org$/.test(new URL(u).host); } catch { return false; } };
 function dropWikipedia(audit) {
   const wiki = new Set((audit.sources || []).filter((s) => isWikipedia(s.url)).map((s) => s.id));
@@ -137,7 +140,16 @@ function dropWikipedia(audit) {
       requests++; return false;
     });
   }
-  return { nulled, requests };
+  let entries = 0;
+  for (const k of ["aliases", "keyFigures", "keyWorks"]) for (const e of Array.isArray(audit[k]) ? audit[k] : []) {
+    if (!e || typeof e !== "object") continue;
+    if (wiki.has(e.source)) { delete e.source; delete e.quote; entries++; }
+    if (wiki.has(e.work)) { delete e.work; entries++; }
+    if (Array.isArray(e.evidence)) { const n = e.evidence.length; e.evidence = e.evidence.filter((v) => !(v && wiki.has(v.source))); entries += n - e.evidence.length; }
+  }
+  const sources = (audit.sources || []).length;
+  if (Array.isArray(audit.sources)) audit.sources = audit.sources.filter((s) => !wiki.has(s && s.id));
+  return { nulled, requests, entries, sources: sources - (audit.sources || []).length };
 }
 
 // Takes out of the answers the sources validate.js fails and only a new source could fix (Brandon, 2026-11-26):
@@ -154,9 +166,9 @@ function dropFailing(dir, id, people = false, keepUnused = false) {
   for (const sid of untied) {
     execFileSync("node", [path.join(__dirname, "drop-source.js"), id, sid, "--dir", dir, "--none-fit", "--null-all", ...(people ? ["--people"] : [])], { stdio: "ignore" });
   }
-  let wikipedia = { nulled: 0, requests: 0 };
-  if (/, a Wikipedia article: Wikipedia is a tertiary source/.test(errs)) {
-    const file = path.join(dir, `${id}.json`), a = JSON.parse(fs.readFileSync(file, "utf8"));
+  let wikipedia = { nulled: 0, requests: 0, entries: 0, sources: 0 };
+  const file = path.join(dir, `${id}.json`), a = JSON.parse(fs.readFileSync(file, "utf8"));
+  if ((a.sources || []).some((s) => s && isWikipedia(s.url))) {
     wikipedia = dropWikipedia(a);
     fs.writeFileSync(file, lib.formatAudit(a));
   }
@@ -195,7 +207,7 @@ if (require.main === module) {
   for (const id of ids) {
     if (args.includes("--failing")) {
       const f = dropFailing(dir, id, people);
-      if (f.untied.length || f.wikipedia.nulled + f.wikipedia.requests) console.log(`${id}: untied sources out of the answers: ${f.untied.join(", ") || "none"}; Wikipedia citations dropped: ${f.wikipedia.nulled} answer(s) nulled, ${f.wikipedia.requests} missing statement(s) dropped`);
+      if (f.untied.length || f.wikipedia.sources) console.log(`${id}: untied sources out of the answers: ${f.untied.join(", ") || "none"}; Wikipedia: ${f.wikipedia.sources} source(s) removed, ${f.wikipedia.nulled} answer(s) nulled, ${f.wikipedia.requests} missing statement(s) dropped, ${f.wikipedia.entries} alias/key figure/key work reference(s) removed`);
     }
     const { tidied, dropped, kept } = clean(dir, id, people);
     total += dropped.length;

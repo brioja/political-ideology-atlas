@@ -316,7 +316,10 @@ function validate(id) {
   // An ideology's scope rests on a defining source (PROMPT_IDEOLOGIES.md sections 1 and 2). People have no scope: each answer
   // rests on its own sources (Brandon, 2026-11-26).
   if (!PEOPLE && !sources.some((s) => ["scholarly", "reference", "secondary"].includes(s.kind))) errors.push("needs at least one scholarly, reference or secondary source");
-  if (sources.length && sources.every((s) => /wikipedia\.org/.test(s.url || ""))) errors.push("Wikipedia cannot be the only kind of source");
+  // Wikipedia is no source at all (Brandon, 2026-11-29): a tertiary source finds evidence and is never evidence, for an
+  // answer, an alias, a key figure or a key work. An error for a pass (scripts/cleanup.js dropWikipedia removes them
+  // before the session), a warning on a published audit until its next pass.
+  for (const s of sources) if (isWikipediaUrl(s.url)) (AS_CURRENT || DIR ? errors : warnings).push(`source ${s.id}: a Wikipedia article: Wikipedia is never a source; cite the sources it cites, and take it out of "sources"`);
 
   const answers = a.answers || {};
   const statements = allStatements();
