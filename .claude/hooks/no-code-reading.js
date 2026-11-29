@@ -19,6 +19,10 @@ const NAMES = new Set([...SCRIPTS, ...TOOLS, ...list(path.join(ROOT, ".claude", 
 const RUN = /\bnode\s+[^\s;&|]*?(?:scripts|tools)\/[\w.-]+\.js\b(?:[ \t]+(?:"(?:[^"\\]|\\.)*"|'[^']*'|[^\s;&|<>]+))*/g;
 const HEREDOC = /<<-?\s*(['"]?)(\w+)\1([^\n]*)\n[\s\S]*?\n[ \t]*\2[ \t]*(?=\n|$)/g;
 const DIR_NAMED = /(?:^|[^\w.-])(?:scripts|\.claude|tools)\/|(?:^|[\s"'=])(?:\.\/)?(?:scripts|\.claude)(?=[\s"';|&)]|$)/;
+// Claude Code saves a long tool output to ~/.claude/projects/<session>/tool-results/ and tells the session to read it there:
+// that is the session's own output, not code, so it passes (Brandon, 2026-11-29: "a session should be able to read the
+// full output"; DIR_NAMED's .claude/ had refused it).
+const OWN_OUTPUT = /(?:(?:\/home\/[^\/\s"']+|~|\$HOME|\$\{HOME\})\/)?\.claude\/projects\/[^\s"';|&)]*?\/tool-results\/[^\s"';|&)]*/g;
 const inDirs = (p) => { const r = path.resolve(ROOT, p.replace(/^~(?=\/)/, os.homedir())); return DIRS.some((d) => r === d || r.startsWith(d + path.sep)); };
 const named = (s) => (s.match(/[\w.-]+\.(?:js|mjs|cjs|py|sh|ts)\b/g) || []).find((n) => NAMES.has(n));
 
@@ -28,11 +32,11 @@ process.stdin.on("data", (d) => (input += d)).on("end", () => {
   const t = j.tool_input || {};
   let hit = null;
   if (j.tool_name === "Bash") {
-    const rest = String(t.command || "").replace(HEREDOC, (_, q, w, after) => after).replace(RUN, "");
+    const rest = String(t.command || "").replace(HEREDOC, (_, q, w, after) => after).replace(RUN, "").replace(OWN_OUTPUT, "");
     hit = DIR_NAMED.test(rest) ? (named(rest) || true) : named(rest);
   } else if (["Read", "Grep", "Glob"].includes(j.tool_name)) {
     // Grep's "pattern" is the text searched for, not a path.
-    const paths = [t.file_path, t.path, t.glob, j.tool_name === "Glob" ? t.pattern : null].filter(Boolean).map(String);
+    const paths = [t.file_path, t.path, t.glob, j.tool_name === "Glob" ? t.pattern : null].filter(Boolean).map(String).map((p) => p.replace(OWN_OUTPUT, "")).filter(Boolean);
     hit = paths.some(inDirs) || paths.some((p) => DIR_NAMED.test(p)) ? (named(paths.join(" ")) || true) : named(paths.join(" "));
   }
   if (!hit) return;
