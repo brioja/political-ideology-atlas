@@ -472,7 +472,7 @@ function check(id, full, { strict = false, pass = false } = {}) {
     // the party, and "the Tea Party movement" never says "Tea Party" is another name, while "the Tea Party movement, or
     // the Tea Party" does (Brandon, 2026-11-20: a supported name has to be supported).
     if ((reason === "SUPPORTED" || reason === undefined) && typeof x.quote === "string" && !separately(norm(x.quote), [norm(al)], ideologyNames.map(norm)))
-      problems.push(`alias "${al}": its quote doesn't name "${plainName(audit.name)}" and the alias as separate phrases, so it doesn't show the source equating them`);
+      problems.push(`alias "${al}": its quote doesn't name the ideology and the alias as separate phrases, so it doesn't show the source equating them; the ideology may be named ${ideologyNames.length > 1 ? `by any of ${[...new Set(ideologyNames.map(plainName))].map((n) => `"${n}"`).join(", ")} (its Wikipedia names, other languages included)` : `"${plainName(audit.name)}"`}`);
     if (isSupported(x) || isSpellingAlias(x)) { const pr = aliasPageProblem(id, al); if (pr) problems.push(pr); }
   }
   // One key figure at most, counting a claim: the ideology's most influential or primary thinker; others' texts go
