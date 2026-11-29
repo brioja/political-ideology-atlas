@@ -534,7 +534,7 @@ function failure(out, n = 3) {
 // Nor do they inherit the maintainer's effort level (~/.claude/settings.json, "medium"), and Claude Code's "The user
 // hasn't heard from you in a while" reminder is off: no one waits on a lane. Sessions at medium effort, nudged after
 // about five tool calls, answered the statements a main text states outright and stopped (Brandon, 2026-11-26).
-const ISOLATED = { CLAUDE_CODE_DISABLE_AUTO_MEMORY: "1", CLAUDE_CODE_DISABLE_CLAUDE_MDS: "1", CLAUDE_CODE_SILENT_TURN_REMINDER: "0" };
+const ISOLATED = { ENABLE_CLAUDEAI_MCP_SERVERS: "false", CLAUDE_CODE_DISABLE_AUTO_MEMORY: "1", CLAUDE_CODE_DISABLE_CLAUDE_MDS: "1", CLAUDE_CODE_SILENT_TURN_REMINDER: "0" };
 // Claude sessions get scripts/lane-system-prompt.md in place of Claude Code's default system prompt, which is written for
 // an interactive coding assistant: "When you have enough information to act, act", confirm before acting, searches as
 // "quick and cheap" or "several times the cost". At high effort without the reminder, web sessions still stopped after a
@@ -571,8 +571,11 @@ async function session(prompt, thread, env = {}) {
     thread = id;
   }
 }
-// Every tool that starts or talks to another agent: subagents, workflows, cloud runs, skills (some run in a subagent).
-const NO_AGENTS = "Agent,Task,Workflow,SendMessage,ListAgents,TaskOutput,TaskStop,RemoteTrigger,Skill";
+// The tools an audit uses, and no others (Brandon, 2026-11-29: "block sub agents, entirely"). Lane sessions had launched
+// Sonnet agents (the Agent hooks' "add model sonnet" refusal steered them), and the audit recorded only the lane's model;
+// they also had the claude.ai connectors (Slack, Gmail, Docs: --strict-mcp-config and ENABLE_CLAUDEAI_MCP_SERVERS keep
+// them out) and tools that reach the maintainer (push notifications, scheduled runs). ToolSearch loads deferred ones.
+const LANE_TOOLS = "Bash,Read,Write,Edit,Grep,Glob,WebSearch,WebFetch,ToolSearch";
 async function sessionOnce(prompt, thread, env = {}) {
   let r, id = thread;
   env = { ...ISOLATED, ...env };
@@ -581,9 +584,7 @@ async function sessionOnce(prompt, thread, env = {}) {
     r = await runAsync("codex", thread ? ["exec", "resume", ...common, thread, prompt] : ["exec", ...common, "-C", ROOT, prompt], env);
     for (const line of (r.stdout || "").split("\n")) { try { const e = JSON.parse(line); if (e.type === "thread.started") id = e.thread_id; } catch {} }
   } else {
-    // No subagents (Brandon, 2026-11-29): the session does the audit itself, on its own model. Lane sessions had launched
-    // Sonnet agents (the Agent hooks' "add model sonnet" refusal steered them), and the audit recorded only the lane's model.
-    r = await runAsync("claude", ["-p", prompt, "--model", CLAUDE_MODEL, "--effort", EFFORT, "--system-prompt-file", SYSTEM_PROMPT, "--output-format", "json", "--dangerously-skip-permissions", "--disallowedTools", NO_AGENTS, ...(thread ? ["--resume", thread] : [])], env);
+    r = await runAsync("claude", ["-p", prompt, "--model", CLAUDE_MODEL, "--effort", EFFORT, "--system-prompt-file", SYSTEM_PROMPT, "--output-format", "json", "--dangerously-skip-permissions", "--tools", LANE_TOOLS, "--strict-mcp-config", ...(thread ? ["--resume", thread] : [])], env);
     try {
       const out = JSON.parse(r.stdout);
       id = out.session_id || id;

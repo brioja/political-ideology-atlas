@@ -80,8 +80,9 @@ a later pass's draft is not a copy of it.
 - **Anything about other sessions:** what they did or will do, or that other answers exist.
 - **The tools' code** (Claude only): `.claude/hooks/no-code-reading.js` refuses reading `scripts/`, `.claude/` and
   the corpus tools, pointing to the tool's `--help` (the corpus tools print their header comment, `tools/help.js`).
-- **Other agents** (Claude only): the driver runs it with `--disallowedTools` naming every tool that starts or talks to
-  another agent (subagents, workflows, cloud runs, skills; `NO_AGENTS`), and `.claude/hooks/no-subagents.js` refuses
-  running the `claude` or `codex` CLI from Bash, so it does the whole audit itself, on its own model.
+- **Tools beyond the audit's** (Claude only): the driver runs it with only Bash, Read, Write, Edit, Grep, Glob,
+  WebSearch, WebFetch and ToolSearch (`LANE_TOOLS`), with no MCP servers or claude.ai connectors (`--strict-mcp-config`,
+  `ENABLE_CLAUDEAI_MCP_SERVERS`), and `.claude/hooks/no-subagents.js` refuses running the `claude` or `codex` CLI from
+  Bash: no subagents, so it does the whole audit itself, on its own model.
 - **What it can't search, and the tools particular sites need.** `get.js` and the fetch hook print the tool to use
   when a session reaches for such a site.
