@@ -571,6 +571,8 @@ async function session(prompt, thread, env = {}) {
     thread = id;
   }
 }
+// Every tool that starts or talks to another agent: subagents, workflows, cloud runs, skills (some run in a subagent).
+const NO_AGENTS = "Agent,Task,Workflow,SendMessage,ListAgents,TaskOutput,TaskStop,RemoteTrigger,Skill";
 async function sessionOnce(prompt, thread, env = {}) {
   let r, id = thread;
   env = { ...ISOLATED, ...env };
@@ -579,7 +581,9 @@ async function sessionOnce(prompt, thread, env = {}) {
     r = await runAsync("codex", thread ? ["exec", "resume", ...common, thread, prompt] : ["exec", ...common, "-C", ROOT, prompt], env);
     for (const line of (r.stdout || "").split("\n")) { try { const e = JSON.parse(line); if (e.type === "thread.started") id = e.thread_id; } catch {} }
   } else {
-    r = await runAsync("claude", ["-p", prompt, "--model", CLAUDE_MODEL, "--effort", EFFORT, "--system-prompt-file", SYSTEM_PROMPT, "--output-format", "json", "--dangerously-skip-permissions", ...(thread ? ["--resume", thread] : [])], env);
+    // No subagents (Brandon, 2026-11-29): the session does the audit itself, on its own model. Lane sessions had launched
+    // Sonnet agents (the Agent hooks' "add model sonnet" refusal steered them), and the audit recorded only the lane's model.
+    r = await runAsync("claude", ["-p", prompt, "--model", CLAUDE_MODEL, "--effort", EFFORT, "--system-prompt-file", SYSTEM_PROMPT, "--output-format", "json", "--dangerously-skip-permissions", "--disallowedTools", NO_AGENTS, ...(thread ? ["--resume", thread] : [])], env);
     try {
       const out = JSON.parse(r.stdout);
       id = out.session_id || id;
