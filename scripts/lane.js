@@ -944,7 +944,7 @@ while (timeLeft()) {
   for (let n = 1; errors && n <= FIX_ROUNDS && !limitHalt; n++) { log(`${id}: validator errors, fix round ${n}`); hidePass(id); await turn(FIX(id, errors)); exceptGap(id); errors = errorsIn(["--dir", path.relative(ROOT, OUT)], id); rounds = n; }
   if (errors && limitHalt) { log(`${id}: fix rounds cut short by the stop; left for the next start`); tried.add(id); continue; }
   // What the fix rounds couldn't support is removed and the rest published (scripts/cleanup.js stripFailing); a draft
-  // only goes for review when that still leaves it invalid (no defining source, say).
+  // only goes for review when that still leaves it invalid.
   if (errors) {
     try {
       const s = require("./cleanup").stripFailing(OUT, id, PEOPLE);

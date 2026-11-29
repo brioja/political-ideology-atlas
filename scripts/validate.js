@@ -311,9 +311,8 @@ function validate(id) {
     else if (BANNED_HOSTS.some((h) => new URL(s.url).host.includes(h))) errors.push(`source ${s.id}: political-quiz sites are not allowed`);
     if (!s.title) errors.push(`source ${s.id}: missing title`);
   }
-  // An ideology's scope rests on a defining source (PROMPT_IDEOLOGIES.md sections 1 and 2). People have no scope: each answer
-  // rests on its own sources (Brandon, 2026-11-26).
-  if (!PEOPLE && !sources.some((s) => ["scholarly", "reference", "secondary"].includes(s.kind))) errors.push("needs at least one scholarly, reference or secondary source");
+  // An audit with no defining source is no error (Brandon, 2026-11-29: "remove the check that prevents an audit from going
+  // to the site just because it can't find sources"): it publishes with the answers its sources support, if any.
   // Wikipedia is no source at all (Brandon, 2026-11-29), and a listed one is no error here: scripts/cleanup.js removes it
   // (dropWikipedia) before and after a lane session and when an audit is integrated.
 

@@ -215,7 +215,7 @@ function nullFailing(dir, id, people = false) {
 // not set aside): an alias, key figure or key work validate.js names in an error is removed, then sources not tied to
 // the subject with the answers citing them (dropFailing) and failing answers (nullFailing), until nothing changes.
 // scripts/lane.js runs it on a draft still invalid after its fix rounds. Returns { entries: [...], untied: [...],
-// nulled } with what it removed; whatever validate.js still fails (no defining source left, say) stays for review.
+// nulled } with what it removed; whatever validate.js still fails stays for review.
 function stripFailing(dir, id, people = false) {
   const { entryName } = require("./coatrack-check");
   const file = path.join(dir, `${id}.json`), out = { entries: [], untied: [], nulled: 0 };
