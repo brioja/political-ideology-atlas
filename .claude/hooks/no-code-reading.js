@@ -47,5 +47,6 @@ process.stdin.on("data", (d) => (input += d)).on("end", () => {
     : "`node scripts/<tool>.js --help` (the corpus tools: `node ~/.cache/political-ideology-atlas/corpora/tools/<tool>.js --help`)";
   process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: "PreToolUse", permissionDecision: "deny",
     permissionDecisionReason: `The tools' code isn't part of the audit: each one explains itself. Run ${tool} ` +
-      `for what it does and takes; audits/PROMPT_LANE.md, Tools, lists them.` } }));
+      `for what it does and takes; audits/PROMPT_LANE.md, Tools, lists them.` +
+      (j.tool_name === "Bash" ? " Nothing in this command ran: send the rest of it again without the part naming the code." : "") } }));
 });
