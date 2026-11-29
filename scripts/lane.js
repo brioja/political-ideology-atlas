@@ -943,6 +943,15 @@ while (timeLeft()) {
   if (GAP_ERROR.test(errors)) { log(`${id}: the re-audit gap doesn't allow this pass yet; no fix rounds, draft left for review`); fs.renameSync(draft(id), path.join(OUT, `${id}.invalid.json`)); dropSession(); dropWrote(id); continue; }
   for (let n = 1; errors && n <= FIX_ROUNDS && !limitHalt; n++) { log(`${id}: validator errors, fix round ${n}`); hidePass(id); await turn(FIX(id, errors)); exceptGap(id); errors = errorsIn(["--dir", path.relative(ROOT, OUT)], id); rounds = n; }
   if (errors && limitHalt) { log(`${id}: fix rounds cut short by the stop; left for the next start`); tried.add(id); continue; }
+  // What the fix rounds couldn't support is removed and the rest published (scripts/cleanup.js stripFailing); a draft
+  // only goes for review when that still leaves it invalid (no defining source, say).
+  if (errors) {
+    try {
+      const s = require("./cleanup").stripFailing(OUT, id, PEOPLE);
+      if (s.entries.length || s.untied.length || s.nulled) log(`${id}: still invalid after ${FIX_ROUNDS} rounds; removed what no source supports: ${[...s.entries, ...(s.untied.length ? [`untied source(s) ${[...new Set(s.untied)].join(", ")}`] : []), ...(s.nulled ? [`${s.nulled} answer(s) nulled`] : [])].join("; ")}`);
+    } catch (e) { log(`${id}: removing what failed failed: ${e.message.split("\n")[0]}`); }
+    errors = errorsIn(["--dir", path.relative(ROOT, OUT)], id);
+  }
   if (errors) { log(`${id}: still invalid after ${FIX_ROUNDS} rounds; draft left for review`); fs.renameSync(draft(id), path.join(OUT, `${id}.invalid.json`)); dropSession(); dropWrote(id); continue; }
   // The DONE line is only the session's "finished" mark: the driver counts the answers and the placement itself.
   const lines = fs.readFileSync(DONE, "utf8").split("\n"), line = lines.find((l) => lineId(l) === id);

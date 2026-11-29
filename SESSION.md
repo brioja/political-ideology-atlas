@@ -28,7 +28,8 @@ a later pass's draft is not a copy of it.
     (`<id>.session`), and the message a usage limit cut off, sent again in that session. A resumed session that
     writes nothing (draft, statements file and answers unchanged) is dropped once for a new one, which gets the
     first message (`written`);
-  - `FIX`, with the validate.js errors left once the session marks the draft done.
+  - `FIX`, with the validate.js errors left once the session marks the draft done. What still fails after the last
+    fix round the driver removes itself, unseen by the session (`cleanup.js stripFailing`).
 - **Its draft**, `scratchpad/lane-out/<lane>/<id>.json`, only through scripts: `set-fields.js --show` prints its
   fields, set-fields.js sets them and set-answers.js writes answers. `.claude/hooks/draft-via-scripts.js` refuses any
   other tool call naming the draft or `.settled/` (Claude only; the driver passes the path as `AUDIT_DRAFT`). It holds:

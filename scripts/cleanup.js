@@ -211,7 +211,43 @@ function nullFailing(dir, id, people = false) {
   return nulled;
 }
 
-module.exports = { unusedSources, emptyNullReasons, tidy, describe, clean, dropWikipedia, dropFailing, nullFailing };
+// What fix rounds couldn't support goes, and the rest is published (Brandon, 2026-11-29: a draft needing research is
+// not set aside): an alias, key figure or key work validate.js names in an error is removed, then sources not tied to
+// the subject with the answers citing them (dropFailing) and failing answers (nullFailing), until nothing changes.
+// scripts/lane.js runs it on a draft still invalid after its fix rounds. Returns { entries: [...], untied: [...],
+// nulled } with what it removed; whatever validate.js still fails (no defining source left, say) stays for review.
+function stripFailing(dir, id, people = false) {
+  const { entryName } = require("./coatrack-check");
+  const file = path.join(dir, `${id}.json`), out = { entries: [], untied: [], nulled: 0 };
+  const ENTRY = /^error:\s*sources: (alias|key figure|key work) "([^"]+)"/, FIELD = { alias: "aliases", "key figure": "keyFigures", "key work": "keyWorks" };
+  for (let pass = 0; pass < 5; pass++) {
+    const failing = new Map();
+    for (const line of errors(dir, id, people, true)) {
+      const m = ENTRY.exec(line);
+      if (m) (failing.get(FIELD[m[1]]) || failing.set(FIELD[m[1]], new Set()).get(FIELD[m[1]])).add(m[2]);
+    }
+    let changed = 0;
+    if (failing.size) {
+      const a = JSON.parse(fs.readFileSync(file, "utf8"));
+      for (const [k, names] of failing) {
+        if (!Array.isArray(a[k])) continue;
+        const keep = a[k].filter((e) => ![entryName(e)].flat().some((n) => names.has(n)));
+        for (const e of a[k]) if (!keep.includes(e)) out.entries.push(`${k === "aliases" ? "alias" : k === "keyFigures" ? "key figure" : "key work"} "${[entryName(e)].flat().join(" / ")}"`);
+        changed += a[k].length - keep.length;
+        a[k] = keep;
+      }
+      if (changed) fs.writeFileSync(file, lib.formatAudit(a));
+    }
+    const d = dropFailing(dir, id, people, true);
+    out.untied.push(...d.untied);
+    const n = nullFailing(dir, id, people);
+    out.nulled += n.length;
+    if (!changed && !d.untied.length && !n.length) break;
+  }
+  return out;
+}
+
+module.exports = { unusedSources, emptyNullReasons, tidy, describe, clean, dropWikipedia, dropFailing, nullFailing, stripFailing };
 
 if (require.main === module) {
   const args = process.argv.slice(2), people = args.includes("--people");
