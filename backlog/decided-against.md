@@ -93,6 +93,9 @@ On 2026-11-25 lines 9-11 got names after all (they come back the same in at leas
 resamples; 12 and up don't), still undrawn and in the same collapsed section.
 The same day they were drawn like 1-8 everywhere except the share images (results, Compare, ideology and
 person pages, map axes, About chart); the share card and og image keep 8 rows, as 11 wouldn't fit.
+On 2026-11-29 line 11 went back to the unnamed lines (10 named and drawn): it wasn't stable after all. Its
+military-alliances end drifted out of its strongest statements within days, and the name that fit what was
+left (Popular sovereignty / Third Position) was too hard to understand (Brandon).
 
 - **Rewording the active bank's "rather than" statements into priority form** (2026-11-04): 62
   active statements use "X rather than Y"; turning them into "X should matter more than Y" would
