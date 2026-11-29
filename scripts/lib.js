@@ -80,6 +80,11 @@ const fetchArticle = async (e) => { const t = articleTitle(e); return t ? htmlOf
 const aliasEntries = (aliases) => (Array.isArray(aliases) ? aliases : []).flatMap((x) =>
   x && typeof x === "object" && Array.isArray(x.name) ? x.name.map((n) => ({ ...x, name: n })) : [x]);
 const aliasNames = (aliases) => aliasEntries(aliases).map((x) => (typeof x === "string" ? x : x && x.name)).filter((n) => typeof n === "string" && n.trim());
+// Wikipedia and the sites built from it: mirrors and AI rewrites (Brandon, 2026-11-29: "wikipedia or a wikipedia
+// derivative like grokipedia"). None is a source; set-fields.js refuses them, cleanup.js removes them.
+const WIKIPEDIA_HOSTS = ["wikipedia.org", "grokipedia.com", "wikiwand.com", "wikimili.com", "wiki2.org", "wikizero.com", "wikiless.org",
+  "infogalactic.com", "justapedia.org", "everipedia.org", "iq.wiki", "dbpedia.org", "en-academic.com", "encyclopedia.thefreedictionary.com"];
+const isWikipediaUrl = (u) => { let h; try { h = new URL(String(u)).host.toLowerCase().replace(/:\d+$/, ""); } catch { return false; } return WIKIPEDIA_HOSTS.some((d) => h === d || h.endsWith("." + d)); };
 const wikipediaOtherNames = (id) => { const a = wikipediaArticles()[id]; return (a && a.otherNames) || []; };
 // Its names in other languages: the article's language links and the names its lead tags with a language (resolve-articles.js).
 const wikipediaTranslations = (id) => { const a = wikipediaArticles()[id]; return (a && a.translations) || []; };
@@ -399,6 +404,6 @@ function formatAudit(a) {
   return JSON.stringify({ ...a, answers: mark }, null, 2).replace(JSON.stringify(mark), () => body) + "\n";
 }
 
-module.exports = { cli, sameUrl, aliasEntries, aliasNames, saturation, onlyNeutralColors, slug, restatedParts, answersTo, quizOrder, restateSimilarity, RESTATE_LIMITS, wikipediaOtherNames, wikipediaTranslations, cachedJson, articleTitle, articleHtml, articleText, fetchArticle, duplicateOf, articleKey, notable, personViews, WORDING, COMPARATIVES, WORDING_REASONS, wordingReason, wordingRe, wordingMarks, viewsPeriod, awaitingReaudit, linesKey, ROOT, PROFILES_DIR, readJson, allStatements, activeStatements, isCandidate, TEXTS, retiredIds, retiredRe, unanswered, catalog, profilePath,
+module.exports = { cli, sameUrl, WIKIPEDIA_HOSTS, isWikipediaUrl, aliasEntries, aliasNames, saturation, onlyNeutralColors, slug, restatedParts, answersTo, quizOrder, restateSimilarity, RESTATE_LIMITS, wikipediaOtherNames, wikipediaTranslations, cachedJson, articleTitle, articleHtml, articleText, fetchArticle, duplicateOf, articleKey, notable, personViews, WORDING, COMPARATIVES, WORDING_REASONS, wordingReason, wordingRe, wordingMarks, viewsPeriod, awaitingReaudit, linesKey, ROOT, PROFILES_DIR, readJson, allStatements, activeStatements, isCandidate, TEXTS, retiredIds, retiredRe, unanswered, catalog, profilePath,
   PEOPLE_DIR, peopleCatalog, personPath, thumbPath, shippedImage, CONTROLS_DIR, controlsCatalog, controlPath, personUncertainty, ideologyUncertainty,
   RULES, formatAudit, statedPositions, ideologyProfile, judgeParts, judgeFrom, completeIdeologies };

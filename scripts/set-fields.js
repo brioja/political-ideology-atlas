@@ -13,7 +13,7 @@
 const HELP = `- \`node scripts/set-fields.js <draft> --show\` prints the draft's fields (sources, scope, aliases and the rest).
 - \`node scripts/set-fields.js <draft> <file | ->\` sets the draft's other fields from a JSON object: \`scope\`,
   \`aliases\`, \`keyFigures\`, \`keyWorks\` and the like replace the draft's; \`sources\` entries are added or replaced by id
-  (\`{"id": "s4", "remove": true}\` removes one). It runs validate.js on the result and writes nothing if that shows an
+  (\`{"id": "s4", "remove": true}\` removes one; Wikipedia and sites built from it, such as Grokipedia, are refused). It runs validate.js on the result and writes nothing if that shows an
   error the draft didn't have; unanswered statements aren't its errors, only their count is shown. Add \`--people\` for a person's draft.\n`;
 require("./lib").cli(HELP, ["--show", "--people"]);
 const fs = require("fs"), path = require("path"), os = require("os");
@@ -49,6 +49,8 @@ for (const [k, v] of Object.entries(patch)) {
       else if (i >= 0) list.splice(i, 1);
       continue;
     }
+    // Wikipedia and the sites built from it are never a source (lib.isWikipediaUrl; Brandon, 2026-11-29).
+    if (lib.isWikipediaUrl(s.url)) { problems.push(`${s.id}: ${new URL(s.url).host} is Wikipedia or built from it, never a source: cite the sources it cites`); continue; }
     if (i >= 0) list[i] = s; else list.push(s);
   }
   next.sources = list.sort((a, b) => +a.id.slice(1) - +b.id.slice(1));

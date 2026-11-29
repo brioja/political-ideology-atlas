@@ -125,7 +125,7 @@ const known = (ans) => ans && ans.value !== null && ans.value !== undefined;
 // Wikipedia is no source at all (Brandon, 2026-11-29: "wikipedia can't be a source at all"), so the entries go too: an
 // alias citing one loses its "source" and "quote" (validate.js then asks for a quote from another), and a key figure's
 // or key work's evidence quoting one loses that quote (validate.js then asks for quotes from the defining sources).
-const isWikipedia = (u) => { try { return /(^|\.)wikipedia\.org$/.test(new URL(u).host); } catch { return false; } };
+const isWikipedia = lib.isWikipediaUrl; // Wikipedia and its derivatives (grokipedia.com, wikiwand.com, ...)
 function dropWikipedia(audit) {
   const wiki = new Set((audit.sources || []).filter((s) => isWikipedia(s.url)).map((s) => s.id));
   let nulled = 0;

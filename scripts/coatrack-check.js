@@ -107,7 +107,7 @@ const namesLeft = (rationale, dropped, cited) => {
   return sourceNames(dropped).filter((n) => r.includes(n) && !kept.includes(n)).map((n) => n.trim());
 };
 // Wikipedia never defines an ideology (audits/AUDIT_RULES.md section 2): it can't be a defining source.
-const isWikipedia = (s) => /(^|\.)wikipedia\.org$/.test((() => { try { return new URL(s.url).host; } catch { return ""; } })());
+const isWikipedia = (s) => !!s && lib.isWikipediaUrl(s.url);
 // An alias is a name, not an everyday word: several words, an acronym of the name, an -ism/-ist/-ian form, the eponym an
 // "-ism" is named after ("Fortuyn" for "Fortuynism", "Mao" for "Maoism"), or a spelling variant of the
 // name or a translation sharing its first four letters ("communisation" for "communization",

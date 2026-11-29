@@ -34,7 +34,7 @@ const PROJECT_START = "2026-10-14", REAUDIT_FROM = "2026-11-08";
 const days = (a, b) => (Date.parse(b) - Date.parse(a)) / 864e5;
 const reauditGap = (date) => Math.ceil(days(PROJECT_START, date) / 2);
 // The earliest date a later pass on this audit may carry ("" when there is no earlier pass).
-const isWikipediaUrl = (u) => { try { return /(^|\.)wikipedia\.org$/.test(new URL(u).host); } catch { return false; } };
+const isWikipediaUrl = require("./lib").isWikipediaUrl; // Wikipedia and its derivatives (grokipedia.com, wikiwand.com, ...)
 // The date of an audit's latest pass ("auditedAt" holds the same date).
 const lastPassDate = (a) => (Array.isArray(a.passes) && a.passes.length ? a.passes.map((p) => p.auditedAt) : [a.auditedAt]).filter(Boolean).sort().pop() || "";
 const nextPassFrom = (a) => { const d = lastPassDate(a); // gap >= (next - start) / 2  <=>  next >= d + (d - start): the earliest next pass waits as long as the project was old at d.
