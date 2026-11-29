@@ -24,8 +24,9 @@ const args = process.argv.slice(2), PEOPLE = args.includes("--people");
 const [draftPath, input] = args.filter((a) => !a.startsWith("--"));
 if (draftPath && args.includes("--show")) {
   const { answers, ...fields } = JSON.parse(fs.readFileSync(draftPath, "utf8"));
-  console.log(JSON.stringify(fields, null, 2));
-  process.exit(0);
+  // Exit once stdout is written, so a piped copy isn't cut short (as validate.js's was, 2026-11-29).
+  process.stdout.write(JSON.stringify(fields, null, 2) + "\n", () => process.exit(0));
+  return;
 }
 if (!draftPath || !input) { console.error("usage: node scripts/set-fields.js <draft.json> <patch.json | -> [--people]"); process.exit(1); }
 const draft = JSON.parse(fs.readFileSync(draftPath, "utf8"));

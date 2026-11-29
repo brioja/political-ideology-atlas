@@ -591,7 +591,10 @@ async function main() {
   }
   console.log(`\n${ids.length - failed}/${ids.length} audits valid${excluded ? ` (${excluded} excluded from the site)` : ""}.`);
   // Exit 1 when any audit has errors; 2 when none has but some are excluded (not ideas of what society should be); 0 otherwise.
-  process.exit(failed ? 1 : excluded ? 2 : 0);
+  // Exit once stdout is written: process.exit() at once cut a piped report short (set-fields.js read the shachtmanism
+  // draft's last 108 "no answer" errors as new and refused a patch, 2026-11-29).
+  const code = failed ? 1 : excluded ? 2 : 0;
+  process.stdout.write("", () => process.exit(code));
 }
 
 if (require.main === module) main();
