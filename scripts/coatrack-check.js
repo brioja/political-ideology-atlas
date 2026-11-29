@@ -280,7 +280,7 @@ function setClaimsForTests(c) { claimsForTests = c; }
 //                Not a name Wikipedia files under another topic (aliasPage below).
 //   SPELLING     the same name spelled differently: s/z, case, accents, spacing and hyphens aside, at most two letters
 //                differ and the ending is the same ("Austro-Marxism", "communisation"), or the same words reordered
-//                ("Jihadi-Salafism"). Not a name Wikipedia files under another topic (aliasPage below): "modern liberalism"
+//                ("Jihadi-Salafism", "Romanian national communism" for "National communism in Romania"). Not a name Wikipedia files under another topic (aliasPage below): "modern liberalism"
 //                is two letters off "Modern U.S. liberalism" but a disambiguation page. A word form ("Bolshevik", "Gaullist") or another name is a Wikipedia redirect, or SUPPORTED.
 //   EPONYM       the person the "-ism" is named after ("Fortuyn" for Fortuynism).
 // An entry's "name" may be a list of names with that reason and quote (lib.aliasEntries checks each name alone).
@@ -344,7 +344,14 @@ const isSpelling = (al, name) => {
   if (lev(a, n) <= 2 && a.slice(-3) === n.slice(-3)) return true;
   // Reordered: the same letters, and the same word starts ("jihadi salafism" / "salafi jihadism").
   const sorted = (t) => [...t].sort().join(""), starts = (t) => norm(t).trim().split(" ").map((w) => w.slice(0, 4)).sort().join(" ");
-  return sorted(a) === sorted(n) && starts(al) === starts(name);
+  if (sorted(a) === sorted(n) && starts(al) === starts(name)) return true;
+  // The same words in another order, "in", "of" and "the" aside, each within two letters and the "-ism" word unchanged
+  // ("Romanian national communism" / "National communism in Romania"; Brandon, 2026-11-29: easier for the sessions).
+  const words = (t) => norm(t).trim().split(" ").filter((w) => w && !["in", "of", "the"].includes(w)).map((w) => w.replace(/z/g, "s"));
+  const wa = words(al), wn = words(name);
+  if (wa.length < 2 || wa.length !== wn.length) return false;
+  const left = [...wn], ism = (w) => /(ism|isme|ismo|ismus)$/.test(w);
+  return wa.every((w) => { const i = left.findIndex((v) => (ism(w) || ism(v) ? v === w : lev(w, v) <= 2)); return i >= 0 && left.splice(i, 1); });
 };
 // An EPONYM alias is a proper name (its words capitalised, none an "-ism" form: not "Burkean conservatism") that the
 // ideology's one-word name is built from ("Strasser" for Strasserism).
@@ -465,7 +472,7 @@ function check(id, full, { strict = false, pass = false } = {}) {
     if (reason === undefined && strict) problems.push(`alias "${al}" needs a "reason": one of ${ALIAS_REASONS.join(", ")}`);
     problems.push(...evidence(id, audit, "alias", x, strict, (q) => mentions(q, [norm(al)])));
     if (reason === "SPELLING" && !ideologyNames.some((n) => isSpelling(al, n)))
-      problems.push(`alias "${al}": not a spelling of "${audit.name}" (more than two letters differ); give a source saying they are the same (SUPPORTED)`);
+      problems.push(`alias "${al}": not a spelling of "${audit.name}" (more than two letters differ, or other words than its own in another order); give a source saying they are the same (SUPPORTED)`);
     if (reason === "EPONYM" && !isEponymAlias(al, plainName(audit.name))) {
       problems.push(`alias "${al}": "${audit.name}" isn't named after it (EPONYM is for the person an "-ism" is named after)`); }
     // The quote names the alias and the ideology as separate phrases: "Keywords: Brazilian Integralist Action" names only
