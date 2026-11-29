@@ -12,7 +12,7 @@
 // reminder, and don't block the write.
 const HELP = `- \`node scripts/set-fields.js <draft> --show\` prints the draft's fields (sources, scope, aliases and the rest).
 - \`node scripts/set-fields.js <draft> <file | ->\` sets the draft's other fields from a JSON object: \`scope\`,
-  \`aliases\`, \`keyFigures\`, \`keyWorks\` and the like replace the draft's; \`sources\` entries are added or replaced by id
+  \`aliases\`, \`keyFigures\`, \`keyWorks\` and the like replace the draft's (\`null\` removes one, such as \`notIdeasOfWhatSocietyShouldBe\`); \`sources\` entries are added or replaced by id
   (\`{"id": "s4", "remove": true}\` removes one; Wikipedia and sites built from it, such as Grokipedia, are refused). It checks the result as the driver will and writes nothing if that shows an
   error the draft didn't have; unanswered statements aren't its errors, only their count is shown. Add \`--people\` for a person's draft.\n`;
 require("./lib").cli(HELP, ["--show", "--people"]);
@@ -37,7 +37,8 @@ if ("answers" in patch) { console.error('"answers" is set with scripts/set-answe
 
 const next = JSON.parse(JSON.stringify(draft)), problems = [];
 for (const [k, v] of Object.entries(patch)) {
-  if (k !== "sources") { next[k] = v; continue; }
+  // null removes a field (analytical-feminism, 2026-11-29: a refused notIdeasOfWhatSocietyShouldBe record had no way out).
+  if (k !== "sources") { if (v === null) delete next[k]; else next[k] = v; continue; }
   if (!Array.isArray(v)) { problems.push('"sources" must be a list'); continue; }
   const list = Array.isArray(next.sources) ? next.sources : [];
   for (const s of v) {
@@ -102,7 +103,10 @@ const after = afterAll.filter((e) => !NO_ANSWER.test(e)).map((e) => UNTIED.test(
 const listFile = draftPath.replace(/\.json$/, ".statements.txt");
 const open = listFile !== draftPath && fs.existsSync(listFile)
   ? fs.readFileSync(listFile, "utf8").split("\n").filter((l) => /^[\w-]+: /.test(l)).length : afterAll.length - after.length;
-const added = after.filter((e) => !before.has(e)), still = after.filter((e) => before.has(e));
+// A notIdeasOfWhatSocietyShouldBe record stops the checks on everything else; removing it brings their errors back,
+// which are the draft's, not the patch's: it's written, and they're listed as errors still to fix.
+const unmasked = patch.notIdeasOfWhatSocietyShouldBe === null && draft.notIdeasOfWhatSocietyShouldBe;
+const added = unmasked ? [] : after.filter((e) => !before.has(e)), still = unmasked ? after : after.filter((e) => before.has(e));
 if (added.length) {
   added.forEach((e) => console.log(`BAD ${e}`));
   ties.forEach((t) => console.log(t));

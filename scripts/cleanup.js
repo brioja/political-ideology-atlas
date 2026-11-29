@@ -63,12 +63,19 @@ function emptyNullReasons(a) {
 // - confidence, reviewHistory: fields answers no longer have (no confidence: it changed no result; no history: git keeps it).
 // - strays: answers to statements no longer in the bank (as scripts/drop-answers.js does across the repo).
 // - wikipedia: Wikipedia sources removed, with the answers, requests and entries citing them (dropWikipedia below).
-// - translations: TRANSLATION aliases removed: Wikipedia's names in other languages count by themselves
-//   (coatrack-check.js countedTranslations; Brandon, 2026-11-29), as REDIRECT ones went on 11-27.
+// - translations: REDIRECT and TRANSLATION aliases removed: Wikipedia's redirects (11-27) and names in other languages
+//   (coatrack-check.js countedTranslations; Brandon, 2026-11-29) count by themselves (dropListedWikipediaNames).
+// Aliases listed for a name Wikipedia gives, which counts by itself; validate.js refuses them. Returns how many went.
+function dropListedWikipediaNames(a) {
+  if (!Array.isArray(a.aliases)) return 0;
+  const n = a.aliases.length;
+  a.aliases = a.aliases.filter((x) => !(x && typeof x === "object" && (x.reason === "TRANSLATION" || x.reason === "REDIRECT")));
+  return n - a.aliases.length;
+}
 function tidy(a, people = false) {
   const w = dropWikipedia(a);
   const t = { reasons: emptyNullReasons(a), nullSources: 0, confidence: 0, reviewHistory: 0, strays: 0, wikipedia: w.sources, wikiNulled: w.nulled, translations: 0 };
-  if (Array.isArray(a.aliases)) a.aliases = a.aliases.filter((x) => !(x && typeof x === "object" && x.reason === "TRANSLATION" && ++t.translations));
+  t.translations = dropListedWikipediaNames(a);
   const answers = a.answers && typeof a.answers === "object" ? a.answers : {};
   const inBank = new Set(lib.allStatements().map((s) => s.id));
   for (const k of Object.keys(answers)) if (!inBank.has(k)) { delete answers[k]; t.strays++; }
@@ -86,7 +93,7 @@ function tidy(a, people = false) {
 function describe(t) {
   const parts = [[t.reasons, "null reason(s) emptied"], [t.nullSources, "null(s) cleared of sources"], [t.confidence, "confidence field(s) removed"],
     [t.reviewHistory, "reviewHistory field(s) removed"], [t.strays, "answer(s) to statements not in the bank removed"],
-    [t.wikipedia, "Wikipedia source(s) removed"], [t.wikiNulled, "answer(s) citing Wikipedia nulled"], [t.translations, "TRANSLATION alias entr(y/ies) removed"]].filter(([n]) => n).map(([n, what]) => `${n} ${what}`);
+    [t.wikipedia, "Wikipedia source(s) removed"], [t.wikiNulled, "answer(s) citing Wikipedia nulled"], [t.translations, "REDIRECT or TRANSLATION alias entr(y/ies) removed"]].filter(([n]) => n).map(([n, what]) => `${n} ${what}`);
   return parts.join("; ");
 }
 
@@ -180,8 +187,11 @@ function dropFailing(dir, id, people = false, keepUnused = false) {
 function nullFailing(dir, id, people = false) {
   // Wikipedia sources go first (dropWikipedia; Brandon, 2026-11-29: "drop all wikipedia sources in cleanup", not in
   // validate.js), so one a session added is removed after it rather than sent back as an error.
+  // So do aliases listed for Wikipedia's own names (dropListedWikipediaNames): removing them is mechanical, and the
+  // error sent monarchism-in-brazil's fix rounds (2026-11-29) after a name the session had no say in.
   const wfile = path.join(dir, `${id}.json`), wa = JSON.parse(fs.readFileSync(wfile, "utf8")), wikipedia = dropWikipedia(wa);
-  if (wikipedia.sources) fs.writeFileSync(wfile, lib.formatAudit(wa));
+  const wikiNames = dropListedWikipediaNames(wa);
+  if (wikipedia.sources || wikiNames) fs.writeFileSync(wfile, lib.formatAudit(wa));
   const bank = new Set(lib.allStatements().map((s) => s.id)), failing = new Map();
   for (const line of errors(dir, id, people, true)) {
     const m = /^error:\s*([^:\s][^:]*):/.exec(line);
@@ -192,6 +202,7 @@ function nullFailing(dir, id, people = false) {
   // The validator's error for each nulled answer is kept as nulled.reasons, so the log says why.
   nulled.reasons = {};
   nulled.wikipedia = wikipedia;
+  nulled.wikiNames = wikiNames;
   for (const [sid, why] of failing) {
     const ans = (a.answers || {})[sid];
     if (ans && ans.value !== null && ans.value !== undefined) { a.answers[sid] = { value: null, sources: [], rationale: "" }; nulled.push(sid); nulled.reasons[sid] = why; }

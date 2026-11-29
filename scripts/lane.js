@@ -352,6 +352,7 @@ function nullFailing(id, when) {
   try {
     const n = require("./cleanup").nullFailing(OUT, id, PEOPLE), w = n.wikipedia || {};
     if (w.sources) log(`${id}:${when} ${w.sources} Wikipedia source(s) removed${w.nulled ? `, ${w.nulled} answer(s) citing them nulled` : ""}${w.entries ? `, ${w.entries} alias, key figure or key work reference(s) to them dropped` : ""}`);
+    if (n.wikiNames) log(`${id}:${when} ${n.wikiNames} alias(es) listed for Wikipedia's own names (REDIRECT, TRANSLATION) removed`);
     if (n.length) log(`${id}:${when} nulled ${n.length} failing answer(s):\n${[...new Set(n.map((s) => n.reasons[s]))].map((r) => `  ${r}`).join("\n")}`);
   } catch (e) { log(`${id}:${when} nulling failing answers failed: ${e.message.split("\n")[0]}`); }
 }
