@@ -30,13 +30,19 @@ Audit the id the driver gives you, person or ideology.
   per file. `--lines 120-180 <s4 | file>` reads a stretch of a text. Use these instead of reading whole texts.
   In `.jsonl` records (speech dumps) `--from`/`--to YYYY` keep a date range. `--counts <file>` takes one
   `label: regex` per line (one per statement, say) and prints how often each matches, to choose what to search first.
+  `--context N` (lines either side, default 4) and `--chars N` (default 1,200) size a passage; the regex is
+  case-insensitive unless `--case`.
 - `node scripts/check-quotes.js <draft> <file | ->` checks quotes, one per line `s4<TAB>quote`, against the saved
   copies the way validate.js does, and says where a quote that fails stops matching.
 - `node scripts/set-fields.js <draft> --show` prints the draft's fields (sources, scope, aliases and the rest).
 - `node scripts/set-fields.js <draft> <file | ->` sets the draft's other fields from a JSON object: `scope`,
   `aliases`, `keyFigures`, `keyWorks` and the like replace the draft's; `sources` entries are added or replaced by id
   (`{"id": "s4", "remove": true}` removes one). It runs validate.js on the result and writes nothing if that shows an
-  error the draft didn't have.
+  error the draft didn't have. Add `--people` for a person's draft.
+- `node scripts/wiki.js "<title or URL>"` prints a Wikipedia article as plain text, from the project's cache.
+  `--html` gives the rendered HTML, `--links` its "See also" links and infobox "Ideology" rows, `--info
+  "<title>|<title>"` canonical titles and infobox types, `--search "<words>"` matching titles, `--wikidata Q123` a
+  Wikidata item, `--commons "File:<name>"` a Commons file's redirects and log.
 - `node scripts/wiki.js --redirects "<article>"` lists the redirects to an article with their categories
   (alternative name, subtopic and so on).
 - `node scripts/set-answers.js <draft> <file | ->` writes answers into the draft, one per line:

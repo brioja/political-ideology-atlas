@@ -34,6 +34,8 @@ a later pass's draft is not a copy of it.
 - **`<id>.statements.txt`**: each open statement's id and text, by theme (`writeStatements`).
 - **The files its messages point to**: `audits/PROMPT_LANE.md`, `audits/AUDIT_RULES.md`,
   `audits/PROMPT_IDEOLOGIES.md` or `audits/PROMPT_PEOPLE.md`.
+- **Each tool's `--help`** (`lib.cli`): the tool's usage, the only copy of it. The Tools section of PROMPT_LANE.md is
+  written from it (`scripts/tool-help.js`, checked by test.js).
 - **For Claude only:**
   - `scripts/lane-system-prompt.md`, in place of Claude Code's own system prompt;
   - the hooks in `.claude/hooks/`, which refuse some actions and add notes (the tool to use, a local corpus to

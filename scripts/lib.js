@@ -6,6 +6,20 @@ const ROOT = path.join(__dirname, "..");
 const PROFILES_DIR = path.join(ROOT, "audits", "profiles");
 
 const readJson = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
+// Command-line front of the tools audit sessions run (Brandon, 2026-11-29: sessions that lost a tool's usage to
+// compaction read its source instead). Each tool passes its help text and the options it takes: --help or -h prints
+// the help and exits before the tool does anything, and an option not listed stops it with the help, so every option
+// a tool reads is listed and tool-help.js can check the help names each one. The help is written for the session
+// (no names or dates) and is the only copy: tool-help.js writes the Tools section of audits/PROMPT_LANE.md from it.
+// An option ending in "=" takes its value joined (--agents=curl).
+function cli(help, options = []) {
+  const args = process.argv.slice(2);
+  if (args.includes("--help") || args.includes("-h")) { process.stdout.write(help.replace(/\n?$/, "\n")); process.exit(0); }
+  const known = (a) => options.some((o) => o.endsWith("=") ? a.startsWith(o) : a === o);
+  const bad = args.filter((a) => /^--[a-z]/.test(a) && !known(a));
+  if (bad.length) { process.stderr.write(`unknown option ${bad.join(", ")}\n\n${help.replace(/\n?$/, "\n")}`); process.exit(1); }
+  return args;
+}
 // English Wikipedia views are summed over 12 full months ending in an odd-numbered month (Jan, Mar,
 // ... Nov), so the period moves every two months, not monthly: a new period refetches views for
 // everyone (hours for the people candidates), and a month's shift barely changes anyone's rank.
@@ -376,6 +390,6 @@ function formatAudit(a) {
   return JSON.stringify({ ...a, answers: mark }, null, 2).replace(JSON.stringify(mark), () => body) + "\n";
 }
 
-module.exports = { aliasEntries, aliasNames, saturation, onlyNeutralColors, slug, restatedParts, answersTo, quizOrder, restateSimilarity, RESTATE_LIMITS, wikipediaOtherNames, cachedJson, articleTitle, articleHtml, articleText, fetchArticle, duplicateOf, articleKey, notable, personViews, WORDING, COMPARATIVES, WORDING_REASONS, wordingReason, wordingRe, wordingMarks, viewsPeriod, awaitingReaudit, linesKey, ROOT, PROFILES_DIR, readJson, allStatements, activeStatements, isCandidate, TEXTS, retiredIds, retiredRe, unanswered, catalog, profilePath,
+module.exports = { cli, aliasEntries, aliasNames, saturation, onlyNeutralColors, slug, restatedParts, answersTo, quizOrder, restateSimilarity, RESTATE_LIMITS, wikipediaOtherNames, cachedJson, articleTitle, articleHtml, articleText, fetchArticle, duplicateOf, articleKey, notable, personViews, WORDING, COMPARATIVES, WORDING_REASONS, wordingReason, wordingRe, wordingMarks, viewsPeriod, awaitingReaudit, linesKey, ROOT, PROFILES_DIR, readJson, allStatements, activeStatements, isCandidate, TEXTS, retiredIds, retiredRe, unanswered, catalog, profilePath,
   PEOPLE_DIR, peopleCatalog, personPath, thumbPath, shippedImage, CONTROLS_DIR, controlsCatalog, controlPath, personUncertainty, ideologyUncertainty,
   RULES, formatAudit, statedPositions, ideologyProfile, judgeParts, judgeFrom, completeIdeologies };

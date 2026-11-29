@@ -5,6 +5,10 @@
 // direct yt-dlp and WebFetch to YouTube.
 //   node scripts/yt.js "<video URL or id>"            the English captions as plain text (speaker labels are absent)
 //   node scripts/yt.js --search "<words>" [N]         up to N (default 15) results: id, title, channel, duration
+const HELP = `- \`node scripts/yt.js "<video URL or id>"\` prints a YouTube video's English captions as plain text (speakers aren't
+  labelled), cached and paced.
+- \`node scripts/yt.js --search "<words>" [N]\` lists up to N (default 15) videos: id, title, channel, length.\n`;
+require("./lib").cli(HELP, ["--search"]);
 "use strict";
 const fs = require("fs");
 const path = require("path");

@@ -5,6 +5,11 @@
 //   node scripts/gutenberg.js --search "<author or title words>"   matching English books: id, author, title, local or not
 //   node scripts/gutenberg.js <id>                                 the local text file's path (fetched from the mirror if
 //                                                                  missing); search it with grep -n
+const HELP = `- \`node scripts/gutenberg.js --search "<author or title words>"\` lists matching English Project Gutenberg books: id,
+  author, title, local or not.
+- \`node scripts/gutenberg.js <id>\` prints the book's local text file path, fetched from the mirror if missing; search it
+  with \`passages.js --in <file>\`. \`--grep "<keyword>"\` also prints the passages with the keyword.\n`;
+require("./lib").cli(HELP, ["--search", "--grep"]);
 "use strict";
 const fs = require("fs");
 const path = require("path");

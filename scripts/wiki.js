@@ -27,6 +27,12 @@
 //                           for missing pages. It follows normalization and redirect chains, asks 50 titles at a
 //                           time and follows "continue" (long template lists otherwise drop pages' later fields).
 //                           boxes: infobox types from the article's Infobox templates ("political party", "person").
+const HELP = `- \`node scripts/wiki.js "<title or URL>"\` prints a Wikipedia article as plain text, from the project's cache.
+  \`--html\` gives the rendered HTML, \`--links\` its "See also" links and infobox "Ideology" rows, \`--info
+  "<title>|<title>"\` canonical titles and infobox types, \`--search "<words>"\` matching titles, \`--wikidata Q123\` a
+  Wikidata item, \`--commons "File:<name>"\` a Commons file's redirects and log.
+- \`node scripts/wiki.js --redirects "<article>"\` lists the redirects to an article with their categories
+  (alternative name, subtopic and so on).\n`;
 "use strict";
 const lib = require("./lib");
 
@@ -85,6 +91,7 @@ async function pageInfo(titles) {
 module.exports = { apiUrl, titleOf, articleHtml, htmlToText, linkTitles, seeAlso, infoboxRow, pageInfo };
 
 async function main() {
+  require("./lib").cli(HELP, ["--html", "--links", "--info", "--search", "--wikidata", "--commons", "--redirects"]);
   const [flag, arg] = process.argv[2] && process.argv[2].startsWith("--") ? [process.argv[2], process.argv[3]] : [null, process.argv[2]];
   if (!arg) { console.error("usage: node scripts/wiki.js [--html | --links | --info | --redirects | --wikidata | --search | --commons] <title, URL, Q-id, words or File:name>"); process.exit(1); }
   if (flag === "--commons") {

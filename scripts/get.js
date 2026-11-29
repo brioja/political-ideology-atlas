@@ -22,6 +22,11 @@
 // and the capture's address in `archived`. --no-wayback skips this.
 // Wikipedia/Wikidata, YouTube, Gutenberg and marxists.org are refused here: they have their own cached tools (marxists.org
 // pages go into the local corpus).
+const HELP = `- \`node scripts/get.js <id> <url>\` saves a page or document into the subject's source library
+  (\`scratchpad/sources/<id>/\`, plain text and original), trying each download agent in turn, and a Wayback Machine
+  capture when none gets a good copy (\`--no-wayback\` skips that). \`--short-ok\` accepts a page under 300 words,
+  \`--refresh\` fetches again, \`--agents=curl,wget\` tries only those, \`--grep "<keyword>" [--context N]\` also prints the
+  passages with the keyword, \`--print\` the whole text.\n`;
 "use strict";
 const fs = require("fs");
 const os = require("os");
@@ -265,6 +270,7 @@ async function get(id, url, { shortOk = false, refresh = false, addedBy, only = 
 module.exports = { get, judge, save, toText };
 
 if (require.main === module) {
+  require("./lib").cli(HELP, ["--no-wayback", "--short-ok", "--refresh", "--agents=", "--grep", "--context", "--print"]);
   const args = process.argv.slice(2);
   const [id, url] = args.filter((a, i) => !a.startsWith("--") && !["--grep", "--context"].includes(args[i - 1]));
   if (!id || !/^[a-z0-9-]+$/.test(id) || !/^https?:\/\//.test(url || "")) {

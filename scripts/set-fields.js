@@ -10,6 +10,12 @@
 // writes those). The patched draft is checked with validate.js, in a copy: if it shows an error the draft didn't have
 // already, nothing is written and the new errors are printed. Errors the draft already had are listed after, as a
 // reminder, and don't block the write.
+const HELP = `- \`node scripts/set-fields.js <draft> --show\` prints the draft's fields (sources, scope, aliases and the rest).
+- \`node scripts/set-fields.js <draft> <file | ->\` sets the draft's other fields from a JSON object: \`scope\`,
+  \`aliases\`, \`keyFigures\`, \`keyWorks\` and the like replace the draft's; \`sources\` entries are added or replaced by id
+  (\`{"id": "s4", "remove": true}\` removes one). It runs validate.js on the result and writes nothing if that shows an
+  error the draft didn't have. Add \`--people\` for a person's draft.\n`;
+require("./lib").cli(HELP, ["--show", "--people"]);
 const fs = require("fs"), path = require("path"), os = require("os");
 const { execFileSync } = require("child_process");
 const lib = require("./lib");

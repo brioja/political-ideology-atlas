@@ -5,6 +5,9 @@
 // its words, case, accents and punctuation aside, appear in that order in the source's saved copy
 // (scratchpad/sources/<id>/, coatrack-check.js sourceText). Prints OK or BAD per line; for a quote not found, how many
 // of its first words were found, so the break is easy to see. Exits 1 if any line is BAD.
+const HELP = `- \`node scripts/check-quotes.js <draft> <file | ->\` checks quotes, one per line \`s4<TAB>quote\`, against the saved
+  copies the way validate.js does, and says where a quote that fails stops matching.\n`;
+require("./lib").cli(HELP, []);
 const fs = require("fs"), path = require("path");
 const { norm, sourceText } = require("./coatrack-check");
 

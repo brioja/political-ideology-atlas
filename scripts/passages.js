@@ -24,6 +24,16 @@
 // records and the files with most, to choose which statements to search first.
 // --lines prints lines a to b of a source (by id) or file, paragraphs joined, each headed by its first line number,
 // up to about 8,000 characters (it says where to go on from).
+const HELP = `- \`node scripts/passages.js <id> <regex> [--in <dir | file | s2,s5>]\` prints the paragraphs that match in the
+  subject's saved sources and downloaded books (and in each \`--in\` path, such as a corpus folder), with source id or
+  file, line and, in a book, the page; a page of output at a time (\`--page 2\`). \`--in s2,s5\` or \`--in <file>\` searches
+  only those. \`--brief\` gives one line per match, five per file (\`--brief 20\` for more); \`--files\` counts matches
+  per file. \`--lines 120-180 <s4 | file>\` reads a stretch of a text. Use these instead of reading whole texts.
+  In \`.jsonl\` records (speech dumps) \`--from\`/\`--to YYYY\` keep a date range. \`--counts <file>\` takes one
+  \`label: regex\` per line (one per statement, say) and prints how often each matches, to choose what to search first.
+  \`--context N\` (lines either side, default 4) and \`--chars N\` (default 1,200) size a passage; the regex is
+  case-insensitive unless \`--case\`.\n`;
+require("./lib").cli(HELP, ["--in", "--page", "--brief", "--files", "--lines", "--from", "--to", "--counts", "--context", "--chars", "--case"]);
 const fs = require("fs"), path = require("path"), os = require("os");
 const ROOT = path.join(__dirname, "..");
 const PAGE_BYTES = 8000;
