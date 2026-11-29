@@ -141,7 +141,6 @@ function commit(message, paths) {
 const draft = (id) => path.join(OUT, `${id}.json`);
 // validate.js's re-audit gap error (scripts/validate.js "passes").
 const GAP_ERROR = /"passes": a later pass comes at least \d+ days/;
-const flag = PEOPLE ? "--people " : "";
 
 // ---- picking ----
 const tried = new Set(); // subjects this run already gave up on (not done after every resume)
@@ -505,7 +504,7 @@ function prepare(id, when) {
   if (gap.length) return gap.join("\n");
   const lines = all.map((l) => `- ${l.replace(/^error:\s*/, "")}`);
   const ids = hideSettled(id);
-  prepNotes.set(id, lines.length ? `\n\n\`node scripts/validate.js ${flag}--dir scratchpad/lane-out/${LANE} ${id}\` reports these problems in the file; fix each:\n${lines.join("\n")}` : "");
+  prepNotes.set(id, lines.length ? `\n\nvalidate.js reports these problems in scratchpad/lane-out/${LANE}/${id}.json; fix each:\n${lines.join("\n")}` : "");
   log(`${id}:${when} ${ids.length} statement(s) to answer${lines.length ? `, ${lines.length} other problem(s) for the session to fix` : ""}`);
   return "";
 }
@@ -516,7 +515,9 @@ function prepNote(id) {
 }
 // Validator errors but for statements without an answer (the session answers those).
 const otherErrors = (id) => errorsIn(["--dir", path.relative(ROOT, OUT)], id).split("\n").filter((l) => l.trim() && !/no answer for '|statements? ha(s|ve) no answer yet/.test(l)).join("\n");
-const FIX = (id, errors) => `validate.js reports these errors in scratchpad/lane-out/${LANE}/${id}.json:\n${errors}\nFix them, validate again with \`node scripts/validate.js ${flag}--dir scratchpad/lane-out/${LANE} ${id}\`, and reply.`;
+// No validate.js command in it: a hook refuses that in a session, and monarchism-in-brazil's three fix rounds
+// (2026-11-29) were spent asking to run it.
+const FIX = (id, errors) => `validate.js reports these errors in scratchpad/lane-out/${LANE}/${id}.json:\n${errors}\nFix them with the tools in audits/PROMPT_LANE.md, Tools, and reply; the driver validates the file again.`;
 
 // Why a child process failed, for the log: an uncaught error's message and where it was thrown, not the last lines of
 // its stack trace (2026-11-22: six audits logged "tests failed: } /  / Node.js v24.14.0" for a test.js assertion);
