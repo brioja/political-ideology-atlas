@@ -12,8 +12,8 @@ const ROOT = path.join(__dirname, "..");
 const PROMPT = path.join(ROOT, "audits", "PROMPT_LANE.md");
 // In the order the Tools section lists them.
 const IN_TOOLS = ["passages", "check-quotes", "set-fields", "wiki", "set-answers"];
-// Named in other session-facing files (AUDIT_RULES.md, the hooks' notes).
-const OTHER = ["get", "yt", "gutenberg"];
+// Named in other session-facing files (AUDIT_RULES.md, the hooks' notes, validate.js messages).
+const OTHER = ["get", "yt", "gutenberg", "tie-source", "drop-source"];
 const TOOLS = [...IN_TOOLS, ...OTHER];
 // Named to sessions, but not theirs to learn from --help: validate.js and lane.js are the driver's (a lane refuses
 // validate.js, .claude/hooks/no-validate-in-lane.js).

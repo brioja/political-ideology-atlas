@@ -20,13 +20,20 @@ const path = require("path");
 const lib = require("./lib");
 const { namesLeft } = require("./coatrack-check");
 
-const args = process.argv.slice(2);
+const HELP = `- \`node scripts/drop-source.js <id> <source id> [--dir <folder>] [--people] [--none-fit] [--null-all]\` takes a
+  source that can't be tied to the subject out of the audit's answers. It runs tie-source.js first and stops if that
+  finds anything; \`--none-fit\` goes on once you've read what it found and none of it ties the source. An answer with
+  other sources keeps its value and rationale; one the source alone supported is nulled. It lists every rationale that
+  still names the source, to rewrite from the sources the answer cites. \`--dir\` reads and writes the audit in that
+  folder (a lane's drafts: \`--dir scratchpad/lane-out/<lane>\`), \`--people\` a person's audit. \`--null-all\` nulls every
+  answer citing it, other sources or not (the driver's cleanup).\n`;
+const args = lib.cli(HELP, ["--dir", "--people", "--none-fit", "--null-all"]);
 const opt = (k) => { const i = args.indexOf(k); return i > -1 ? args.splice(i, 2)[1] : null; };
 const DIR = opt("--dir");
 const PEOPLE = args.includes("--people");
 const NONE_FIT = args.includes("--none-fit"), NULL_ALL = args.includes("--null-all");
 const [id, sid] = args.filter((a) => !["--people", "--none-fit", "--null-all"].includes(a));
-if (!id || !sid) { console.error("usage: node scripts/drop-source.js <id> <source id> [--people] [--dir <folder>] [--none-fit] [--null-all]"); process.exit(1); }
+if (!id || !sid) { process.stderr.write(HELP); process.exit(1); }
 const file = DIR ? path.resolve(DIR, `${id}.json`) : (PEOPLE ? lib.personPath : lib.profilePath)(id);
 const text = fs.readFileSync(file, "utf8"), a = JSON.parse(text);
 const src = (a.sources || []).find((s) => s.id === sid);

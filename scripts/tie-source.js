@@ -157,11 +157,17 @@ function report(r, sid) {
 
 module.exports = { findTies, candidates, report };
 
+const HELP = `- \`node scripts/tie-source.js <id> <source id> [--dir <folder>] [--people]\` looks for a way to tie a source to the
+  subject (validate.js's "isn't tied to the ideology" error): where its saved copy names the subject, passages in the
+  saved pages and local corpora that name it near a name of the subject, and how often the defining sources name it by
+  title. It lists what it finds, with quotes; whether one really ties the source is yours to judge. \`--dir\` reads the
+  audit from that folder (a lane's drafts: \`--dir scratchpad/lane-out/<lane>\`), \`--people\` a person's audit.\n`;
+
 if (require.main === module) {
-  const args = process.argv.slice(2);
+  const args = lib.cli(HELP, ["--dir", "--people"]);
   const opt = (k) => { const i = args.indexOf(k); return i > -1 ? args.splice(i, 2)[1] : null; };
   const dir = opt("--dir"), people = args.includes("--people");
   const [id, sid] = args.filter((x) => x !== "--people");
-  if (!id || !sid) { console.error("usage: node scripts/tie-source.js <id> <source id> [--people] [--dir <folder>]"); process.exit(1); }
+  if (!id || !sid) { process.stderr.write(HELP); process.exit(1); }
   console.log(report(findTies(id, sid, { people, dir }), sid));
 }

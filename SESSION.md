@@ -76,5 +76,7 @@ a later pass's draft is not a copy of it.
   - Claude Code's default system prompt, and the "hasn't heard from you" reminder;
   - the maintainer's effort level (sessions run at high).
 - **Anything about other sessions:** what they did or will do, or that other answers exist.
+- **The tools' code** (Claude only): `.claude/hooks/no-code-reading.js` refuses reading `scripts/`, `.claude/` and
+  the corpus tools, pointing to the tool's `--help` (the corpus tools print their header comment, `tools/help.js`).
 - **What it can't search, and the tools particular sites need.** `get.js` and the fetch hook print the tool to use
   when a session reaches for such a site.

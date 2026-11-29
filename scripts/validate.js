@@ -292,7 +292,10 @@ function validate(id) {
     // Evidence for aliases, the key figure and key works is required from 2026-11-06 on (older audits get it at their next pass).
     const coatrack = require("./coatrack-check").check(id, a, { strict: AS_CURRENT || recentPass, pass: AS_CURRENT || !!DIR });
     const { problems, unchecked } = coatrack;
-    const found = problems.map((pr) => `sources: ${pr}`);
+    // A lane draft's commands name its folder: without --dir, tie-source.js and drop-source.js read (and drop-source.js
+    // writes) the published audit (Brandon, 2026-11-29).
+    const withDir = (pr) => DIR ? pr.replace(/`(node scripts\/(?:tie|drop)-source\.js [^`]*)`/g, (_, c) => `\`${c} --dir ${require("path").relative(lib.ROOT, require("path").resolve(DIR))}\``) : pr;
+    const found = problems.map((pr) => `sources: ${withDir(pr)}`);
     if (unchecked.length) found.push(`sources: ${unchecked.join(", ")} have no saved copy in scratchpad/sources/${id}/ to check (save every source you cite)`);
     (strict ? coatrackErrors : warnings).push(...found);
     if (strict) errors.push(...found);
