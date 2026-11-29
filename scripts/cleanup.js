@@ -62,9 +62,10 @@ function emptyNullReasons(a) {
 //   null citing a person's action is left to validate.js, since the action usually answers the statement.
 // - confidence, reviewHistory: fields answers no longer have (no confidence: it changed no result; no history: git keeps it).
 // - strays: answers to statements no longer in the bank (as scripts/drop-answers.js does across the repo).
-// - wikiKind: a Wikipedia article listed as "primary" or "program" made "reference": it is about a document, never the document.
+// - wikipedia: Wikipedia sources removed, with the answers, requests and entries citing them (dropWikipedia below).
 function tidy(a, people = false) {
-  const t = { reasons: emptyNullReasons(a), nullSources: 0, confidence: 0, reviewHistory: 0, strays: 0, wikiKind: 0 };
+  const w = dropWikipedia(a);
+  const t = { reasons: emptyNullReasons(a), nullSources: 0, confidence: 0, reviewHistory: 0, strays: 0, wikipedia: w.sources, wikiNulled: w.nulled };
   const answers = a.answers && typeof a.answers === "object" ? a.answers : {};
   const inBank = new Set(lib.allStatements().map((s) => s.id));
   for (const k of Object.keys(answers)) if (!inBank.has(k)) { delete answers[k]; t.strays++; }
@@ -75,9 +76,6 @@ function tidy(a, people = false) {
     if ("reviewHistory" in ans) { delete ans.reviewHistory; t.reviewHistory++; }
     if (ans.value === null && Array.isArray(ans.sources) && ans.sources.length && !ans.sources.some((sid) => action.has(sid))) { ans.sources = []; t.nullSources++; }
   }
-  for (const s of Array.isArray(a.sources) ? a.sources : []) {
-    if (s && (s.kind === "primary" || s.kind === "program") && /wikipedia\.org/i.test(s.url || "")) { s.kind = "reference"; t.wikiKind++; }
-  }
   return t;
 }
 
@@ -85,7 +83,7 @@ function tidy(a, people = false) {
 function describe(t) {
   const parts = [[t.reasons, "null reason(s) emptied"], [t.nullSources, "null(s) cleared of sources"], [t.confidence, "confidence field(s) removed"],
     [t.reviewHistory, "reviewHistory field(s) removed"], [t.strays, "answer(s) to statements not in the bank removed"],
-    [t.wikiKind, "Wikipedia source(s) made \"reference\""]].filter(([n]) => n).map(([n, what]) => `${n} ${what}`);
+    [t.wikipedia, "Wikipedia source(s) removed"], [t.wikiNulled, "answer(s) citing Wikipedia nulled"]].filter(([n]) => n).map(([n, what]) => `${n} ${what}`);
   return parts.join("; ");
 }
 
@@ -178,6 +176,10 @@ function dropFailing(dir, id, people = false, keepUnused = false) {
 // Nulls every answer validate.js fails under today's rules (an error line that starts with its statement id), so
 // the next session answers it afresh rather than repairing it (Brandon, 2026-11-26). Returns the ids nulled.
 function nullFailing(dir, id, people = false) {
+  // Wikipedia sources go first (dropWikipedia; Brandon, 2026-11-29: "drop all wikipedia sources in cleanup", not in
+  // validate.js), so one a session added is removed after it rather than sent back as an error.
+  const wfile = path.join(dir, `${id}.json`), wa = JSON.parse(fs.readFileSync(wfile, "utf8")), wikipedia = dropWikipedia(wa);
+  if (wikipedia.sources) fs.writeFileSync(wfile, lib.formatAudit(wa));
   const bank = new Set(lib.allStatements().map((s) => s.id)), failing = new Map();
   for (const line of errors(dir, id, people, true)) {
     const m = /^error:\s*([^:\s][^:]*):/.exec(line);
@@ -187,6 +189,7 @@ function nullFailing(dir, id, people = false) {
   const file = path.join(dir, `${id}.json`), a = JSON.parse(fs.readFileSync(file, "utf8")), nulled = [];
   // The validator's error for each nulled answer is kept as nulled.reasons, so the log says why.
   nulled.reasons = {};
+  nulled.wikipedia = wikipedia;
   for (const [sid, why] of failing) {
     const ans = (a.answers || {})[sid];
     if (ans && ans.value !== null && ans.value !== undefined) { a.answers[sid] = { value: null, sources: [], rationale: "" }; nulled.push(sid); nulled.reasons[sid] = why; }

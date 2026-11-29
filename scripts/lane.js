@@ -350,7 +350,8 @@ function dropFailing(id, when, keepUnused = false) {
 // Answers validate.js fails under today's rules are nulled, to be answered afresh (scripts/cleanup.js nullFailing).
 function nullFailing(id, when) {
   try {
-    const n = require("./cleanup").nullFailing(OUT, id, PEOPLE);
+    const n = require("./cleanup").nullFailing(OUT, id, PEOPLE), w = n.wikipedia || {};
+    if (w.sources) log(`${id}:${when} ${w.sources} Wikipedia source(s) removed${w.nulled ? `, ${w.nulled} answer(s) citing them nulled` : ""}${w.entries ? `, ${w.entries} alias, key figure or key work reference(s) to them dropped` : ""}`);
     if (n.length) log(`${id}:${when} nulled ${n.length} failing answer(s):\n${[...new Set(n.map((s) => n.reasons[s]))].map((r) => `  ${r}`).join("\n")}`);
   } catch (e) { log(`${id}:${when} nulling failing answers failed: ${e.message.split("\n")[0]}`); }
 }

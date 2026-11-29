@@ -311,15 +311,11 @@ function validate(id) {
     else if (BANNED_HOSTS.some((h) => new URL(s.url).host.includes(h))) errors.push(`source ${s.id}: political-quiz sites are not allowed`);
     if (!s.title) errors.push(`source ${s.id}: missing title`);
   }
-  // A Wikipedia article about a document is a reference, never the document itself: scripts/cleanup.js makes one listed
-  // as "primary" or "program" a "reference" (Brandon, 2026-11-26), so it is no error here.
   // An ideology's scope rests on a defining source (PROMPT_IDEOLOGIES.md sections 1 and 2). People have no scope: each answer
   // rests on its own sources (Brandon, 2026-11-26).
   if (!PEOPLE && !sources.some((s) => ["scholarly", "reference", "secondary"].includes(s.kind))) errors.push("needs at least one scholarly, reference or secondary source");
-  // Wikipedia is no source at all (Brandon, 2026-11-29): a tertiary source finds evidence and is never evidence, for an
-  // answer, an alias, a key figure or a key work. An error for a pass (scripts/cleanup.js dropWikipedia removes them
-  // before the session), a warning on a published audit until its next pass.
-  for (const s of sources) if (isWikipediaUrl(s.url)) (AS_CURRENT || DIR ? errors : warnings).push(`source ${s.id}: a Wikipedia article: Wikipedia is never a source; cite the sources it cites, and take it out of "sources"`);
+  // Wikipedia is no source at all (Brandon, 2026-11-29), and a listed one is no error here: scripts/cleanup.js removes it
+  // (dropWikipedia) before and after a lane session and when an audit is integrated.
 
   const answers = a.answers || {};
   const statements = allStatements();

@@ -70,6 +70,8 @@ a later pass's draft is not a copy of it.
     `drop-source.js --null-all`);
   - an answer validate.js fails for any other reason (`cleanup.js nullFailing`), for example a rationale naming a
     source the answer doesn't cite.
+- **Wikipedia sources it adds.** After the session, before validate.js, they are removed with the answers citing them
+  (`cleanup.js nullFailing`, `dropWikipedia`), so a fix round never hears of them.
 - **The site's agree/disagree explanations and notes for each statement.**
   `.claude/hooks/statement-text-only.js` refuses `statements.json`, `data.js` and `statements-check.js` (Claude only;
   Codex doesn't read hooks). The wording of its missing statements isn't checked in the audit: Opus and Codex settle

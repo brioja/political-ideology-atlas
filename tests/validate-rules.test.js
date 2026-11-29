@@ -130,10 +130,10 @@ fails("unknown source kind", E(base(), (a) => { a.sources[2].kind = "blog"; }), 
 fails("source url not http", E(base(), (a) => { a.sources[2].url = "ftp://example.org/x"; }), /source s3: url must be an http\(s\) URL/);
 fails("political-quiz site", E(base(), (a) => { a.sources[2].url = "https://www.politicalcompass.org/x"; }), /political-quiz sites are not allowed/);
 fails("source title missing", E(base(), (a) => { delete a.sources[2].title; }), /source s3: missing title/);
-{ const a = E(base(), (a) => { a.sources[2].url = "https://en.wikipedia.org/wiki/Example"; }); // cleanup.js makes it a reference
+{ const a = E(base(), (a) => { a.sources[2].url = "https://en.wikipedia.org/wiki/Example"; }); // cleanup.js removes it
   require("../scripts/cleanup").tidy(a, true);
-  if (a.sources[2].kind !== "reference") throw new Error("cleanup.js: Wikipedia listed as primary not made a reference");
-  ok("Wikipedia as primary, made a reference by cleanup.js", a); }
+  if (a.sources.some((s) => s.id === "s3")) throw new Error("cleanup.js: a Wikipedia source listed as primary not removed");
+  ok("Wikipedia as primary, removed by cleanup.js", a); }
 ok("no primary-source requirement (one rule for every subject, 2026-11-08)", E(base(), (a) => { for (const x of a.sources) x.kind = "reference"; }));
 ok("no scholarly or reference source needed (people have no scope, 2026-11-26)", E(base(), (a) => { for (const x of a.sources) x.kind = "primary"; }));
 // Answers.
@@ -261,11 +261,13 @@ fails("answer resting only on OnTheIssues", E(base(), (a) => { a.sources.push({ 
   assert(!r.errors.some((e) => /Wikipedia article/.test(e)) && r.warnings.some((x) => /cites s6, a Wikipedia article/.test(x)), "an older audit citing Wikipedia only warns"); n++;
   const listed = base(); listed.rules = 7;
   listed.sources.push({ id: "s6", kind: "reference", evidence: "words", title: "Its Wikipedia article", url: "https://en.wikipedia.org/wiki/Fixture" });
-  // Wikipedia is no source at all (Brandon, 2026-11-29): listed, it is an error in a draft (--dir or --as-current,
-  // so scripts/cleanup.js dropWikipedia removes it before a lane session) and a warning on a published audit, as here.
+  // Wikipedia is no source at all (Brandon, 2026-11-29): scripts/cleanup.js removes a listed one (tidy, nullFailing),
+  // with the answers citing it; validate.js leaves it to cleanup.
   fs.writeFileSync(tmp, JSON.stringify(listed, null, 2)); setCommittedForTests(() => null);
   const l = validate(subject.id);
-  assert(!l.errors.some((e) => /Wikipedia/.test(e)) && l.warnings.some((x) => /^source s6: a Wikipedia article: Wikipedia is never a source/.test(x)), "a Wikipedia source listed warns on a published audit"); n++;
+  assert(!l.errors.some((e) => /Wikipedia/.test(e)) && !l.warnings.some((x) => /^source s6/.test(x)), "validate.js leaves a listed Wikipedia source to cleanup.js"); n++;
+  const cited = wiki(8), t = require("../scripts/cleanup").tidy(cited);
+  assert(t.wikipedia === 1 && t.wikiNulled === 1 && !cited.sources.some((s) => s.id === "s6") && cited.answers[B].value === null, "cleanup.js tidy removes a Wikipedia source and nulls the answers citing it"); n++;
 }
 
 // A rationale naming a source the answer doesn't cite (Brandon, 2026-11-27): an error in a draft (--dir or --as-current,
