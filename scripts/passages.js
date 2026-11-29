@@ -62,7 +62,7 @@ const draftFile = () => {
     .sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs);
   return drafts[0] || [path.join(ROOT, "audits", "profiles", `${id}.json`), path.join(ROOT, "audits", "people", `${id}.json`)].find((f) => fs.existsSync(f)) || null;
 };
-const sameUrl = (a, b) => [a, b].map((u) => String(u || "").replace(/[#?].*$/, "").replace(/\/+$/, "").replace(/^http:/, "https:")).reduce((x, y) => x === y);
+const sameUrl = require("./lib").sameUrl;
 const bySid = new Map(), sidOf = new Map();
 {
   let sources = [], index = [];

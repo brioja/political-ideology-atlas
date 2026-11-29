@@ -12,6 +12,13 @@ const readJson = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 // a tool reads is listed and tool-help.js can check the help names each one. The help is written for the session
 // (no names or dates) and is the only copy: tool-help.js writes the Tools section of audits/PROMPT_LANE.md from it.
 // An option ending in "=" takes its value joined (--agents=curl).
+// Two addresses of one page, for finding a source's saved copy in scratchpad/sources/<id>/index.json: scheme, "www.",
+// query, fragment and a trailing slash aside, and a Wayback capture's address counts as the page's own (get.js files a
+// capture under the page's address; the shachtmanism session, 2026-11-29, cited the capture and got "no saved copy").
+const pageUrl = (u) => String(u || "").replace(/^https?:\/\/web\.archive\.org\/web\/\d+[a-z_]*\//, "")
+  .replace(/[#?].*$/, "").replace(/\/+$/, "").replace(/^https?:\/\/(www\.)?/, "");
+const sameUrl = (a, b) => pageUrl(a) === pageUrl(b);
+
 function cli(help, options = []) {
   const args = process.argv.slice(2);
   if (args.includes("--help") || args.includes("-h")) { process.stdout.write(help.replace(/\n?$/, "\n")); process.exit(0); }
@@ -390,6 +397,6 @@ function formatAudit(a) {
   return JSON.stringify({ ...a, answers: mark }, null, 2).replace(JSON.stringify(mark), () => body) + "\n";
 }
 
-module.exports = { cli, aliasEntries, aliasNames, saturation, onlyNeutralColors, slug, restatedParts, answersTo, quizOrder, restateSimilarity, RESTATE_LIMITS, wikipediaOtherNames, cachedJson, articleTitle, articleHtml, articleText, fetchArticle, duplicateOf, articleKey, notable, personViews, WORDING, COMPARATIVES, WORDING_REASONS, wordingReason, wordingRe, wordingMarks, viewsPeriod, awaitingReaudit, linesKey, ROOT, PROFILES_DIR, readJson, allStatements, activeStatements, isCandidate, TEXTS, retiredIds, retiredRe, unanswered, catalog, profilePath,
+module.exports = { cli, sameUrl, aliasEntries, aliasNames, saturation, onlyNeutralColors, slug, restatedParts, answersTo, quizOrder, restateSimilarity, RESTATE_LIMITS, wikipediaOtherNames, cachedJson, articleTitle, articleHtml, articleText, fetchArticle, duplicateOf, articleKey, notable, personViews, WORDING, COMPARATIVES, WORDING_REASONS, wordingReason, wordingRe, wordingMarks, viewsPeriod, awaitingReaudit, linesKey, ROOT, PROFILES_DIR, readJson, allStatements, activeStatements, isCandidate, TEXTS, retiredIds, retiredRe, unanswered, catalog, profilePath,
   PEOPLE_DIR, peopleCatalog, personPath, thumbPath, shippedImage, CONTROLS_DIR, controlsCatalog, controlPath, personUncertainty, ideologyUncertainty,
   RULES, formatAudit, statedPositions, ideologyProfile, judgeParts, judgeFrom, completeIdeologies };

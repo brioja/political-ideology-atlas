@@ -28,8 +28,7 @@ const plainName = (t) => String(t).replace(/\s*\([^)]*\)\s*$/, "").trim();
 const COUNTS_UNTIL = 8;
 const LIB_DIR = path.join(lib.ROOT, "scratchpad", "sources");
 const norm = (s) => ` ${String(s || "").replace(/ß/g, "ss").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()} `;
-const sameUrl = (a, b) => String(a || "").replace(/[#?].*$/, "").replace(/\/+$/, "").replace(/^http:/, "https:") ===
-  String(b || "").replace(/[#?].*$/, "").replace(/\/+$/, "").replace(/^http:/, "https:");
+const sameUrl = lib.sameUrl;
 
 function readText(file) {
   if (/\.txt$/i.test(file)) return fs.readFileSync(file, "utf8");

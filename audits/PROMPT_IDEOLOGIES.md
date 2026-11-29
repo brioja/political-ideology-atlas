@@ -83,7 +83,8 @@ unless Wikipedia files one as a section, subtopic, related topic or former name;
   such as "pinyin: Xīn Rújiā". Needs no quote.
 - `SPELLING`: the same name spelled differently or its words reordered: "Salafi jihadism" /
   "jihadi-Salafism"; at most two letters differ and the ending stays the same.
-- `EPONYM`: the person an "-ism" is named after: "Fortuyn" for Fortuynism.
+- `EPONYM`: the person an "-ism" is named after: "Fortuyn" for Fortuynism. Like `SUPPORTED`, it takes a `source`
+  and a verbatim `quote` from it that names the person.
 
 The check exists to stop an audit leaning on a broader ideology's sources ("communism" for World communism),
 so an alias may never be another ideology's name or alias. A name Wikipedia files under another topic (its

@@ -64,7 +64,7 @@ function findTies(id, sid, { people = false, dir = null } = {}) {
   const libDir = path.join(lib.ROOT, "scratchpad", "sources", id);
   let index = [];
   try { const j = JSON.parse(fs.readFileSync(path.join(libDir, "index.json"), "utf8")); index = Array.isArray(j) ? j : j.files || []; } catch {}
-  const sameUrl = (u, v) => String(u || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") === String(v || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+  const sameUrl = lib.sameUrl;
   const read = (f) => { try { return fs.readFileSync(f, "utf8"); } catch { return ""; } };
   for (const it of index.filter((it) => it && it.file && sameUrl(it.url, src.url))) {
     const t = read(path.join(libDir, it.file));

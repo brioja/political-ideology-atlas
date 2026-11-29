@@ -14,7 +14,7 @@ const HELP = `- \`node scripts/set-fields.js <draft> --show\` prints the draft's
 - \`node scripts/set-fields.js <draft> <file | ->\` sets the draft's other fields from a JSON object: \`scope\`,
   \`aliases\`, \`keyFigures\`, \`keyWorks\` and the like replace the draft's; \`sources\` entries are added or replaced by id
   (\`{"id": "s4", "remove": true}\` removes one). It runs validate.js on the result and writes nothing if that shows an
-  error the draft didn't have. Add \`--people\` for a person's draft.\n`;
+  error the draft didn't have; unanswered statements aren't its errors, only their count is shown. Add \`--people\` for a person's draft.\n`;
 require("./lib").cli(HELP, ["--show", "--people"]);
 const fs = require("fs"), path = require("path"), os = require("os");
 const { execFileSync } = require("child_process");
@@ -68,7 +68,15 @@ const errorsOf = (audit) => {
     return out.split("\n").filter((l) => /^\s+error: /.test(l)).map((l) => l.replace(/^\s+error: /, ""));
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 };
-const before = new Set(errorsOf(draft)), after = errorsOf(next);
+// Unanswered statements are left out: a patch of fields can't change them, and listed as errors they sent a session
+// into validate.js to find out why (shachtmanism, 2026-11-29). Only their count is shown.
+const NO_ANSWER = /^no answer for '/;
+const beforeAll = errorsOf(draft), afterAll = errorsOf(next);
+const before = new Set(beforeAll.filter((e) => !NO_ANSWER.test(e))), after = afterAll.filter((e) => !NO_ANSWER.test(e));
+// In a lane, answers already written are set aside (set-answers.js), so the statements file is what is left to answer.
+const listFile = draftPath.replace(/\.json$/, ".statements.txt");
+const open = listFile !== draftPath && fs.existsSync(listFile)
+  ? fs.readFileSync(listFile, "utf8").split("\n").filter((l) => /^[\w-]+: /.test(l)).length : afterAll.length - after.length;
 const added = after.filter((e) => !before.has(e)), still = after.filter((e) => before.has(e));
 if (added.length) {
   added.forEach((e) => console.log(`BAD ${e}`));
@@ -78,3 +86,4 @@ if (added.length) {
 fs.writeFileSync(draftPath, lib.formatAudit(next));
 console.log(`set ${Object.keys(patch).join(", ")}${still.length ? `; errors the draft still has (${still.length}):` : ""}`);
 still.slice(0, 20).forEach((e) => console.log(`  ${e}`));
+if (open) console.log(`${open} statement(s) still to answer with set-answers.js${listFile !== draftPath && fs.existsSync(listFile) ? ` (${path.relative(process.cwd(), listFile)})` : ""}.`);
