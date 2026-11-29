@@ -16,8 +16,8 @@ Audit the id the driver gives you, person or ideology.
    or the catalog. Answer the statements the driver's message lists, from the texts it names.
 2. The driver adds the date, the rules version and the model fields after the session.
 3. Sources go in `scratchpad/sources/<id>/`; helper scripts in `scratchpad/helpers-<id>/`.
-4. Write to the file the driver's message names; the driver moves the audit into `audits/` once it
-   validates, and sends back what to fix. A source you can't tie to the subject leaves the audit
+4. Read and write the file the driver's message names through set-fields.js and set-answers.js (Tools); the
+   driver moves the audit into `audits/` once it validates, and sends back what to fix. A source you can't tie to the subject leaves the audit
    with everything taken from it: its id in the answers' `sources` and its claims in their rationales.
 5. Edit no other file. Do not build, test, commit or push.
 
@@ -32,6 +32,7 @@ Audit the id the driver gives you, person or ideology.
   `label: regex` per line (one per statement, say) and prints how often each matches, to choose what to search first.
 - `node scripts/check-quotes.js <draft> <file | ->` checks quotes, one per line `s4<TAB>quote`, against the saved
   copies the way validate.js does, and says where a quote that fails stops matching.
+- `node scripts/set-fields.js <draft> --show` prints the draft's fields (sources, scope, aliases and the rest).
 - `node scripts/set-fields.js <draft> <file | ->` sets the draft's other fields from a JSON object: `scope`,
   `aliases`, `keyFigures`, `keyWorks` and the like replace the draft's; `sources` entries are added or replaced by id
   (`{"id": "s4", "remove": true}` removes one). It runs validate.js on the result and writes nothing if that shows an

@@ -1,7 +1,8 @@
 # What an audit session sees
 
-An audit session is one headless Claude or Codex run that `scripts/lane.js` starts for one subject. It is told only
-its task. This file lists what reaches it and what is kept from it. The reasons and their dates are in the code
+An audit session is one headless Claude or Codex run that `scripts/lane.js` starts for one subject. It is
+encapsulated: it is told what bears on its own work, including how its own context behaves, and nothing outside it.
+This file lists what reaches it and what is kept from it. The reasons and their dates are in the code
 comments named here. When you change what a session gets, change this file in the same commit.
 
 Check here (or in the draft itself) before saying what a session saw. Don't reason it out from the published audit:
@@ -13,7 +14,8 @@ a later pass's draft is not a copy of it.
   - follow `audits/PROMPT_LANE.md`;
   - for an ideology, first do `audits/PROMPT_IDEOLOGIES.md` sections 1 and 2 (scope, sources, aliases, key figure,
     key works);
-  - then answer the statements in `<id>.statements.txt`, from the local texts and the web (`SEARCH`).
+  - then answer the statements in `<id>.statements.txt`, from the local texts and the web (`SEARCH`), writing each
+    answer with set-answers.js as soon as a source states it (`ANSWER_RULE`).
 - **Added to the first message when they apply:**
   - the ideology's other names, to search under, which count as aliases already (`otherNames`);
   - books downloaded on it (`fetchBooks`, `booksAtStart`);
@@ -24,7 +26,9 @@ a later pass's draft is not a copy of it.
   - `RESUME` ("go on where you left off"), also to the same session after a usage-limit wait or a driver restart
     (`<id>.session`), and the message a usage limit cut off, sent again in that session;
   - `FIX`, with the validate.js errors left once the session marks the draft done.
-- **Its draft**, `scratchpad/lane-out/<lane>/<id>.json`:
+- **Its draft**, `scratchpad/lane-out/<lane>/<id>.json`, only through scripts: `set-fields.js --show` prints its
+  fields, set-fields.js sets them and set-answers.js writes answers. `.claude/hooks/draft-via-scripts.js` refuses any
+  other tool call naming the draft or `.settled/` (Claude only; the driver passes the path as `AUDIT_DRAFT`). It holds:
   - the audit's sources, aliases, key figure and key works;
   - an empty entry for each open statement, and no other answers.
 - **`<id>.statements.txt`**: each open statement's id and text, by theme (`writeStatements`).
@@ -32,7 +36,9 @@ a later pass's draft is not a copy of it.
   `audits/PROMPT_IDEOLOGIES.md` or `audits/PROMPT_PEOPLE.md`.
 - **For Claude only:**
   - `scripts/lane-system-prompt.md`, in place of Claude Code's own system prompt;
-  - the hooks in `.claude/hooks/`, which refuse some actions and add notes (the tool to use, a local corpus to search).
+  - the hooks in `.claude/hooks/`, which refuse some actions and add notes (the tool to use, a local corpus to
+    search, a reminder to write answers after 20 tool calls without a set-answers.js write:
+    `write-answers-reminder.js`, which gives the script's usage).
 
 ## What it doesn't see
 

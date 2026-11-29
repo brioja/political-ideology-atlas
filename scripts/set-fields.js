@@ -1,6 +1,9 @@
 // Sets an audit draft's own fields, checked by validate.js before anything is written (Brandon, 2026-11-27: lane
 // sessions wrote their own merge.js, apply_struct.py and the like for this, one per session).
 //   node scripts/set-fields.js <draft.json> <patch.json | -> [--people]
+//   node scripts/set-fields.js <draft.json> --show
+// --show prints the draft's fields, answers left out (Brandon, 2026-11-29: lane sessions reach their draft only
+// through these scripts, .claude/hooks/draft-via-scripts.js).
 // The patch is a JSON object. "sources" is a list merged by id: an entry replaces the draft's source with that id, or
 // is added (sources stay sorted s1, s2, ...); {"id": "s4", "remove": true} removes one no answer cites. Any other key
 // (scope, aliases, keyFigures, keyWorks, summary, ...) replaces the draft's value; "answers" is refused (set-answers.js
@@ -13,6 +16,11 @@ const lib = require("./lib");
 
 const args = process.argv.slice(2), PEOPLE = args.includes("--people");
 const [draftPath, input] = args.filter((a) => !a.startsWith("--"));
+if (draftPath && args.includes("--show")) {
+  const { answers, ...fields } = JSON.parse(fs.readFileSync(draftPath, "utf8"));
+  console.log(JSON.stringify(fields, null, 2));
+  process.exit(0);
+}
 if (!draftPath || !input) { console.error("usage: node scripts/set-fields.js <draft.json> <patch.json | -> [--people]"); process.exit(1); }
 const draft = JSON.parse(fs.readFileSync(draftPath, "utf8"));
 let patch;

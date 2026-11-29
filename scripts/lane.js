@@ -302,13 +302,16 @@ function otherNames(id) {
 }
 // Lane sessions run with AUDIT_LANE=1: .claude/hooks/statement-text-only.js then refuses statements.json, so a session
 // sees each statement's text alone (writeStatements), never the site's agree/disagree explanations and notes.
+// AUDIT_DRAFT, the draft's path, lets .claude/hooks/draft-via-scripts.js refuse any tool call naming the draft except
+// as the draft argument of set-answers.js, set-fields.js and check-quotes.js.
 const LANE_ENV = { AUDIT_LANE: "1" };
 const doneMark = (id) => path.join(OUT, `${id}.done`);
 // The session working on a subject ("<engine> <session id>"), kept until the subject is integrated or left for review.
 const sessionFile = (id) => path.join(OUT, `${id}.session`);
 const savedThread = (id) => { try { const [e, t] = fs.readFileSync(sessionFile(id), "utf8").trim().split(/\s+/); return e === ENGINE && t ? t : null; } catch { return null; } };
-// A session is told only its task: the statements to answer, the file, where to search and how it ends; never what
-// another session did or will do, or that other answers exist (Brandon, 2026-11-26: "earlier phases have been
+// Encapsulation: a session is told what bears on its own work (the statements to answer, the file, where to search,
+// how it ends, and how its own context behaves, such as compaction) and nothing outside it: never what another
+// session did or will do, or that other answers exist (Brandon, 2026-11-29; 2026-11-26: "earlier phases have been
 // searched" let sessions quit before the end, and "if it has been worked on already, carry on from it" had them repair
 // answers instead of researching). Neither what a session can't search nor the special tools for particular sites are
 // listed (Brandon, 2026-11-26: clutter that confuses the task): get.js and no-direct-fetch.js print the tool to use
@@ -318,8 +321,10 @@ const SEARCH = (id) => `local texts (the local corpora, ~/.cache/political-ideol
 // (prepare): the answers that pass today's rules are kept aside, so there is nothing to carry on from (Brandon,
 // 2026-11-26). Each statement is searched for, and the end condition names that (Brandon, 2026-11-26: with "When the
 // audit is done" the sessions answered what the main texts state outright and stopped).
+// Each answer is written as soon as a source states it (Brandon, 2026-11-29: with "one by one", Haiku sessions
+// researched first and wrote late, so compaction and the usage limit lost what they had found; 53 of 172 wrote nothing).
 const statementsFile = (id) => path.join(OUT, `${id}.statements.txt`);
-const ANSWER_RULE = (id) => `Answer the statements listed in scratchpad/lane-out/${LANE}/${id}.statements.txt, in scratchpad/lane-out/${LANE}/${id}.json, from ${SEARCH(id)}${PEOPLE ? " A listed statement that already has an answer rests on the person's words alone: their record (acts) on that statement outweighs it (record over words, audits/AUDIT_RULES.md); look for one, and with no record leave the answer as it is." : ""} Number new sources on from the existing ones.${PEOPLE ? "" : " If a text gives another name for the ideology that \"aliases\" lacks, add it with its reason and evidence (audits/PROMPT_IDEOLOGIES.md, Aliases)."} Search for an answer to every statement in the statements file, one by one. When you have searched for every statement in the file, create the empty file scratchpad/lane-out/${LANE}/${id}.done and end your turn; don't run validate.js (the driver validates the file and sends back what to fix).`;
+const ANSWER_RULE = (id) => `Answer the statements listed in scratchpad/lane-out/${LANE}/${id}.statements.txt, in scratchpad/lane-out/${LANE}/${id}.json, from ${SEARCH(id)}${PEOPLE ? " A listed statement that already has an answer rests on the person's words alone: their record (acts) on that statement outweighs it (record over words, audits/AUDIT_RULES.md); look for one, and with no record leave the answer as it is." : ""} Number new sources on from the existing ones.${PEOPLE ? "" : " If a text gives another name for the ideology that \"aliases\" lacks, add it with its reason and evidence (audits/PROMPT_IDEOLOGIES.md, Aliases)."} Write each answer with set-answers.js as soon as a source states the subject's position, then go on searching. This keeps the statements file short and saves your answers if the context is compacted. When you have searched for every statement in the file, create the empty file scratchpad/lane-out/${LANE}/${id}.done and end your turn; don't run validate.js (the driver validates the file and sends back what to fix).`;
 // An ideology's session first does what PROMPT_IDEOLOGIES.md section 2 settles (scope, sources, aliases, key figure, key works),
 // then the answers, in the same session (Brandon, 2026-11-27).
 const SCOPE = (id) => PEOPLE ? "" : `First do audits/PROMPT_IDEOLOGIES.md sections 1 and 2: find the defining sources and write the scope, sources, aliases, key figure and key works into scratchpad/lane-out/${LANE}/${id}.json (completing what the file already has).${otherNames(id)} Then: `;
@@ -863,7 +868,7 @@ while (timeLeft()) {
   // A session a stopped run left (<id>.session) is resumed rather than replaced by a new one.
   let thread = savedThread(id);
   limitHalt = false;
-  const turn = async (prompt) => { thread = await session(prompt, thread, LANE_ENV); if (thread) fs.writeFileSync(sessionFile(id), `${ENGINE} ${thread}\n`); };
+  const turn = async (prompt) => { thread = await session(prompt, thread, { ...LANE_ENV, AUDIT_DRAFT: draft(id) }); if (thread) fs.writeFileSync(sessionFile(id), `${ENGINE} ${thread}\n`); };
   const dropSession = () => { if (fs.existsSync(sessionFile(id))) fs.unlinkSync(sessionFile(id)); };
   const done = () => doneIds().has(id);
   if (!done()) {
