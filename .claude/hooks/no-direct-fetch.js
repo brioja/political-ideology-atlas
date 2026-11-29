@@ -15,6 +15,12 @@ const RULES = [
   { host: /\b(?:www\.)?marxists\.org\b/i, tool: "marxists.js",
     how: 'marxists.org pages go into the local corpus: `node ~/.cache/political-ideology-atlas/corpora/tools/marxists.js --fetch "<URL>" [keyword]`.' },
 ];
+// A heredoc body fed to a project script or cat is data, not a command (a set-fields.js patch citing a Wikipedia
+// URL, with "curl" in its notes, was refused: integralismo-lusitano, 2026-11-29). One fed to an interpreter
+// (python3 - <<EOF) is code, and still checked.
+const HEREDOC = /^([^\n]*)<<-?\s*(['"]?)(\w+)\2([^\n]*)\n[\s\S]*?\n[ \t]*\3[ \t]*(?=\n|$)/gm;
+const INTERPRETER = /\b(?:python\d*(?:\.\d+)?|node|deno|bash|sh|zsh|perl|ruby|php|osascript)\b(?![^\s|;&]*\s*[^\s|;&]*(?:scripts|tools)\/[\w.-]+\.js)/;
+const dropData = (c) => c.replace(HEREDOC, (all, before, q, w, after) => INTERPRETER.test(before + " " + after) ? all : before + after);
 const DOWNLOADER = /\b(curl|wget|requests|urllib|urlopen|fetch|lynx|w3m|aria2c)\b/i;
 let input = "";
 process.stdin.on("data", (d) => (input += d)).on("end", () => {
@@ -23,7 +29,7 @@ process.stdin.on("data", (d) => (input += d)).on("end", () => {
   let rule = null;
   if (j.tool_name === "WebFetch") rule = RULES.find((r) => r.host.test(String(ti.url || "")));
   if (j.tool_name === "Bash") {
-    const c = String(ti.command || "");
+    const c = dropData(String(ti.command || ""));
     if (/\byt-dlp\b/.test(c) && !/scripts\/yt\.js/.test(c)) rule = RULES[1];
     else rule = RULES.find((r) => r.host.test(c) && DOWNLOADER.test(c) && !c.includes(r.tool));
   }
