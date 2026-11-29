@@ -576,8 +576,11 @@ async function session(prompt, thread, env = {}) {
 // they also had the claude.ai connectors (Slack, Gmail, Docs: --strict-mcp-config and ENABLE_CLAUDEAI_MCP_SERVERS keep
 // them out) and tools that reach the maintainer (push notifications, scheduled runs). ToolSearch loads deferred ones.
 const LANE_TOOLS = "Bash,Read,Write,Edit,Grep,Glob,WebSearch,WebFetch,ToolSearch";
+// How many turns the last Claude session ran: 1 means it answered without a tool call.
+let lastTurns = null;
 async function sessionOnce(prompt, thread, env = {}) {
   let r, id = thread;
+  lastTurns = null;
   env = { ...ISOLATED, ...env };
   if (ENGINE === "codex") {
     const common = ["--json", "--skip-git-repo-check", "--dangerously-bypass-approvals-and-sandbox", "-c", "project_doc_max_bytes=0", "-c", "features.memories=false", "-c", `model_reasoning_effort="${EFFORT}"`, ...(MODEL ? ["-m", MODEL] : [])];
@@ -588,6 +591,7 @@ async function sessionOnce(prompt, thread, env = {}) {
     try {
       const out = JSON.parse(r.stdout);
       id = out.session_id || id;
+      lastTurns = out.num_turns ?? null;
       MODEL = Object.keys(out.modelUsage || {}).find((m) => m.includes(CLAUDE_MODEL)) || MODEL;
       // What the session cost, to compare models by cost per answer (Brandon, 2026-11-27).
       const u = out.usage || {}, k = (n) => `${Math.round((n || 0) / 1000)}k`;
@@ -910,8 +914,13 @@ while (timeLeft()) {
       if (thread) { log(`${id}: resuming the earlier session ${thread}`); await turn(RESUME(id)); }
       else await turn(START(id));
     }
+    // A resumed session that answers without a tool call is stuck: bright-green-environmentalism's waited for a choice
+    // from a user and repeated it to every resume, using all six in seconds (2026-11-29). The driver drops that session
+    // and starts a new one, once; the draft keeps its work.
+    let fresh = false;
     for (let n = 1; !marked() && n <= RESUMES && timeLeft() && !limitHalt; n++) {
       if (!thread) { log(`${id}: no session id; starting a new session`); await turn(START(id)); continue; }
+      if (lastTurns === 1 && !fresh) { log(`${id}: the session answered without a tool call; starting a new session (the draft keeps its work)`); dropSession(); thread = null; fresh = true; await turn(START(id)); continue; }
       log(`resume ${id} (${n})`);
       await turn(RESUME(id));
     }

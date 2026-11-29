@@ -24,7 +24,8 @@ a later pass's draft is not a copy of it.
   - the validate.js problems no script fixed (`prepNote`).
 - **Later messages:**
   - `RESUME` ("go on where you left off"), also to the same session after a usage-limit wait or a driver restart
-    (`<id>.session`), and the message a usage limit cut off, sent again in that session;
+    (`<id>.session`), and the message a usage limit cut off, sent again in that session. A resumed session that
+    answers without a tool call is dropped once for a new one, which gets the first message (`lastTurns`);
   - `FIX`, with the validate.js errors left once the session marks the draft done.
 - **Its draft**, `scratchpad/lane-out/<lane>/<id>.json`, only through scripts: `set-fields.js --show` prints its
   fields, set-fields.js sets them and set-answers.js writes answers. `.claude/hooks/draft-via-scripts.js` refuses any
