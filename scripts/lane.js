@@ -361,6 +361,15 @@ function nullFailing(id, when) {
 // answers citing it keep it; otherwise they would be nulled. A source the session gave another URL under the same id is logged.
 const settledFile = (id) => path.join(OUT, ".settled", `${id}.json`);
 const settledSourcesFile = (id) => path.join(OUT, ".settled", `${id}.sources.json`);
+// What the session wrote this pass, kept across restarts (Brandon, 2026-11-29): set-answers.js lists the statements it
+// writes in .settled/<id>.written.json, which restoreSettled clears. A restart (usage limit, driver stopped) then put
+// the session's nulls (searched, nothing found) back in the statements file, and refused its own earlier answers as
+// "settled from an earlier pass": the christian-libertarianism session resumed with 277 statements left in its
+// context and 443 in the file. .settled/<id>.wrote.json keeps the ids it wrote ("written") and those it wrote as null
+// ("nulls") until the pass ends (integrated, or left invalid). An answer it wrote that prepare's checks null reopens.
+const wroteFile = (id) => path.join(OUT, ".settled", `${id}.wrote.json`);
+const readWrote = (id) => { try { const w = JSON.parse(fs.readFileSync(wroteFile(id), "utf8")); return { written: new Set(w.written || []), nulls: new Set(w.nulls || []) }; } catch { return { written: new Set(), nulls: new Set() }; } };
+const dropWrote = (id) => { if (fs.existsSync(wroteFile(id))) fs.unlinkSync(wroteFile(id)); };
 // The driver's fields are kept aside in .settled/<id>.pass.json while a session runs, and the driver puts them back
 // after (Brandon, 2026-11-28): the model fields, "auditor" and "passes" (the session doesn't see which models did
 // earlier passes, or its own; the driver records them); "rules" and "auditedAt"; and "reviews", the record of the
@@ -395,6 +404,15 @@ function restoreSettled(id) {
   if (fs.existsSync(draft(id))) {
     const a = JSON.parse(fs.readFileSync(draft(id), "utf8"));
     const settled = JSON.parse(fs.readFileSync(settledFile(id), "utf8"));
+    const writtenNow = path.join(OUT, ".settled", `${id}.written.json`);
+    if (fs.existsSync(writtenNow)) {
+      const w = readWrote(id);
+      for (const sid of JSON.parse(fs.readFileSync(writtenNow, "utf8"))) {
+        w.written.add(sid);
+        if (settled[sid] && settled[sid].value === null) w.nulls.add(sid); else w.nulls.delete(sid);
+      }
+      fs.writeFileSync(wroteFile(id), JSON.stringify({ written: [...w.written], nulls: [...w.nulls] }) + "\n");
+    }
     a.answers = { ...(a.answers || {}), ...settled };
     if (fs.existsSync(settledSourcesFile(id))) {
       const list = Array.isArray(a.sources) ? a.sources : [], back = [];
@@ -427,13 +445,17 @@ function openStatements(a) {
 // <id>.statements.txt. Returns their ids.
 function hideSettled(id) {
   restoreSettled(id);
-  const a = JSON.parse(fs.readFileSync(draft(id), "utf8")), ids = openStatements(a), open = new Set(ids);
+  const a = JSON.parse(fs.readFileSync(draft(id), "utf8")), wrote = readWrote(id);
+  // A null the session wrote this pass stays answered (searched, nothing found); one a check made stays open.
+  const ids = openStatements(a).filter((sid) => !(wrote.nulls.has(sid) && !known((a.answers || {})[sid]))), open = new Set(ids);
   const settled = {}, answers = {};
   for (const [sid, ans] of Object.entries(a.answers || {})) (open.has(sid) ? answers : settled)[sid] = ans;
   for (const sid of ids) if (!answers[sid]) answers[sid] = { value: null, sources: [], rationale: "" };
   a.answers = answers;
   fs.mkdirSync(path.dirname(settledFile(id)), { recursive: true });
   fs.writeFileSync(settledFile(id), JSON.stringify(settled, null, 2) + "\n");
+  // set-answers.js lets the session write again what it wrote earlier this pass, before a restart too.
+  if (wrote.written.size) fs.writeFileSync(path.join(OUT, ".settled", `${id}.written.json`), JSON.stringify([...wrote.written]) + "\n");
   const cited = new Set(Object.values(settled).flatMap((x) => (x && x.sources) || []));
   fs.writeFileSync(settledSourcesFile(id), JSON.stringify((a.sources || []).filter((s) => cited.has(s.id)), null, 2) + "\n");
   fs.writeFileSync(draft(id), require("./lib").formatAudit(a));
@@ -799,7 +821,7 @@ function integrate(id) {
       log(`${id}: ${failed}; draft kept, integrated again at the next start`);
       return null;
     }
-    for (const f of [draft(id), colorFile, path.join(OUT, `${id}.claim`), doneMark(id), earlierFile(id), sessionFile(id)]) if (fs.existsSync(f)) fs.unlinkSync(f);
+    for (const f of [draft(id), colorFile, path.join(OUT, `${id}.claim`), doneMark(id), earlierFile(id), sessionFile(id), wroteFile(id)]) if (fs.existsSync(f)) fs.unlinkSync(f);
     return name;
   });
 }
@@ -897,10 +919,10 @@ while (timeLeft()) {
   exceptGap(id);
   nullFailing(id, " after the session,");
   let errors = errorsIn(["--dir", path.relative(ROOT, OUT)], id), rounds = 0;
-  if (GAP_ERROR.test(errors)) { log(`${id}: the re-audit gap doesn't allow this pass yet; no fix rounds, draft left for review`); fs.renameSync(draft(id), path.join(OUT, `${id}.invalid.json`)); dropSession(); continue; }
+  if (GAP_ERROR.test(errors)) { log(`${id}: the re-audit gap doesn't allow this pass yet; no fix rounds, draft left for review`); fs.renameSync(draft(id), path.join(OUT, `${id}.invalid.json`)); dropSession(); dropWrote(id); continue; }
   for (let n = 1; errors && n <= FIX_ROUNDS && !limitHalt; n++) { log(`${id}: validator errors, fix round ${n}`); hidePass(id); await turn(FIX(id, errors)); exceptGap(id); errors = errorsIn(["--dir", path.relative(ROOT, OUT)], id); rounds = n; }
   if (errors && limitHalt) { log(`${id}: fix rounds cut short by the stop; left for the next start`); tried.add(id); continue; }
-  if (errors) { log(`${id}: still invalid after ${FIX_ROUNDS} rounds; draft left for review`); fs.renameSync(draft(id), path.join(OUT, `${id}.invalid.json`)); dropSession(); continue; }
+  if (errors) { log(`${id}: still invalid after ${FIX_ROUNDS} rounds; draft left for review`); fs.renameSync(draft(id), path.join(OUT, `${id}.invalid.json`)); dropSession(); dropWrote(id); continue; }
   // The DONE line is only the session's "finished" mark: the driver counts the answers and the placement itself.
   const lines = fs.readFileSync(DONE, "utf8").split("\n"), line = lines.find((l) => lineId(l) === id);
   if (COMPARE) {
