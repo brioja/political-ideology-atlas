@@ -580,11 +580,8 @@ async function session(prompt, thread, env = {}) {
 // they also had the claude.ai connectors (Slack, Gmail, Docs: --strict-mcp-config and ENABLE_CLAUDEAI_MCP_SERVERS keep
 // them out) and tools that reach the maintainer (push notifications, scheduled runs). ToolSearch loads deferred ones.
 const LANE_TOOLS = "Bash,Read,Write,Edit,Grep,Glob,WebSearch,WebFetch,ToolSearch";
-// How many turns the last Claude session ran: 1 means it answered without a tool call.
-let lastTurns = null;
 async function sessionOnce(prompt, thread, env = {}) {
   let r, id = thread;
-  lastTurns = null;
   env = { ...ISOLATED, ...env };
   if (ENGINE === "codex") {
     const common = ["--json", "--skip-git-repo-check", "--dangerously-bypass-approvals-and-sandbox", "-c", "project_doc_max_bytes=0", "-c", "features.memories=false", "-c", `model_reasoning_effort="${EFFORT}"`, ...(MODEL ? ["-m", MODEL] : [])];
@@ -595,7 +592,6 @@ async function sessionOnce(prompt, thread, env = {}) {
     try {
       const out = JSON.parse(r.stdout);
       id = out.session_id || id;
-      lastTurns = out.num_turns ?? null;
       MODEL = Object.keys(out.modelUsage || {}).find((m) => m.includes(CLAUDE_MODEL)) || MODEL;
       // What the session cost, to compare models by cost per answer (Brandon, 2026-11-27).
       const u = out.usage || {}, k = (n) => `${Math.round((n || 0) / 1000)}k`;
@@ -914,18 +910,24 @@ while (timeLeft()) {
     if (gap) { restoreSettled(id); log(`${id}: the re-audit gap doesn't allow this pass yet; stopped, draft kept:\n${gap}`); tried.add(id); continue; }
     // The session marks its work done with <id>.done; the driver turns it into the subject's DONE.txt line.
     const marked = () => fs.existsSync(doneMark(id));
+    // What the session has written: its draft, the statements left and the answers set aside.
+    const written = () => [draft(id), statementsFile(id), wroteFile(id)].map((f) => { try { return fs.readFileSync(f, "utf8"); } catch { return ""; } }).join("\0");
+    let resumed = false, before = written();
     if (!marked()) {
-      if (thread) { log(`${id}: resuming the earlier session ${thread}`); await turn(RESUME(id)); }
+      if (thread) { log(`${id}: resuming the earlier session ${thread}`); resumed = true; await turn(RESUME(id)); }
       else await turn(START(id));
     }
-    // A resumed session that answers without a tool call is stuck: bright-green-environmentalism's waited for a choice
-    // from a user and repeated it to every resume, using all six in seconds (2026-11-29). The driver drops that session
-    // and starts a new one, once; the draft keeps its work.
+    // A resumed session that writes nothing is stuck: bright-green-environmentalism's waited for a choice from a user
+    // and repeated it to every resume without a tool call, and ricardian-socialism's (2026-11-29) re-checked the draft
+    // and reported itself blocked, resume after resume. The driver drops that session and starts a new one, once; the
+    // draft keeps its work.
     let fresh = false;
     for (let n = 1; !marked() && n <= RESUMES && timeLeft() && !limitHalt; n++) {
       if (!thread) { log(`${id}: no session id; starting a new session`); await turn(START(id)); continue; }
-      if (lastTurns === 1 && !fresh) { log(`${id}: the session answered without a tool call; starting a new session (the draft keeps its work)`); dropSession(); thread = null; fresh = true; await turn(START(id)); continue; }
+      const stuck = resumed && !limitHalt && written() === before;
+      if (stuck && !fresh) { log(`${id}: the resumed session wrote nothing; starting a new session (the draft keeps its work)`); dropSession(); thread = null; fresh = true; await turn(START(id)); resumed = false; continue; }
       log(`resume ${id} (${n})`);
+      before = written(); resumed = true;
       await turn(RESUME(id));
     }
     restoreSettled(id);
