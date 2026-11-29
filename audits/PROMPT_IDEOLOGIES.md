@@ -194,10 +194,6 @@ captures, even loosely. List only those; often there are none, and the list is e
   being your paraphrase.
   Follow the rule and the wording lessons in `audits/PROMPT_STATEMENTS.md` section 2 ("Word it from
   the sources' own words" and "Lessons from earlier reviews").
-- Then run `node scripts/statements-check.js --wording audits/profiles/<id>.json` and reword every
-  error and every warning that test 3 confirms (two claims joined, a list where one general word
-  would do, a means attached to a goal, a vague scope). Errors are absolute: reword every one; no
-  explanation excuses it.
 
 ## 7. Output format
 

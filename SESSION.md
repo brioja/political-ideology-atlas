@@ -68,8 +68,9 @@ a later pass's draft is not a copy of it.
   - an answer validate.js fails for any other reason (`cleanup.js nullFailing`), for example a rationale naming a
     source the answer doesn't cite.
 - **The site's agree/disagree explanations and notes for each statement.**
-  `.claude/hooks/statement-text-only.js` refuses `statements.json` and `data.js` (Claude only; Codex doesn't read
-  hooks).
+  `.claude/hooks/statement-text-only.js` refuses `statements.json`, `data.js` and `statements-check.js` (Claude only;
+  Codex doesn't read hooks). The wording of its missing statements isn't checked in the audit: Opus and Codex settle
+  it in the statement pass.
 - **The maintainer's context** (`ISOLATED`, `session`):
   - memory, `AGENTS.md` and `CLAUDE.md` (Codex keeps its global `~/.codex/AGENTS.md`);
   - Claude Code's default system prompt, and the "hasn't heard from you" reminder;

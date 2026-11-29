@@ -16,9 +16,8 @@ const IN_TOOLS = ["passages", "check-quotes", "set-fields", "wiki", "set-answers
 const OTHER = ["get", "yt", "gutenberg"];
 const TOOLS = [...IN_TOOLS, ...OTHER];
 // Named to sessions, but not theirs to learn from --help: validate.js and lane.js are the driver's (a lane refuses
-// validate.js, .claude/hooks/no-validate-in-lane.js); statements-check.js is the maintainer's, and the one use a session
-// has for it, --wording, is given in full in audits/PROMPT_IDEOLOGIES.md section 6.
-const NOT_TOOLS = ["validate", "lane", "statements-check"];
+// validate.js, .claude/hooks/no-validate-in-lane.js).
+const NOT_TOOLS = ["validate", "lane"];
 // What a session reads: the prompts, its system prompt, the driver's messages and the hooks' notes.
 const SESSION_FILES = ["audits/PROMPT_LANE.md", "audits/AUDIT_RULES.md", "audits/PROMPT_IDEOLOGIES.md", "audits/PROMPT_PEOPLE.md",
   "scripts/lane-system-prompt.md", "scripts/lane.js", ...fs.readdirSync(path.join(ROOT, ".claude", "hooks")).map((f) => `.claude/hooks/${f}`)];
