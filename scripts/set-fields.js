@@ -13,7 +13,7 @@
 const HELP = `- \`node scripts/set-fields.js <draft> --show\` prints the draft's fields (sources, scope, aliases and the rest).
 - \`node scripts/set-fields.js <draft> <file | ->\` sets the draft's other fields from a JSON object: \`scope\`,
   \`aliases\`, \`keyFigures\`, \`keyWorks\` and the like replace the draft's; \`sources\` entries are added or replaced by id
-  (\`{"id": "s4", "remove": true}\` removes one; Wikipedia and sites built from it, such as Grokipedia, are refused). It runs validate.js on the result and writes nothing if that shows an
+  (\`{"id": "s4", "remove": true}\` removes one; Wikipedia and sites built from it, such as Grokipedia, are refused). It checks the result as the driver will and writes nothing if that shows an
   error the draft didn't have; unanswered statements aren't its errors, only their count is shown. Add \`--people\` for a person's draft.\n`;
 require("./lib").cli(HELP, ["--show", "--people"]);
 const fs = require("fs"), path = require("path"), os = require("os");
@@ -59,7 +59,7 @@ if (problems.length) { problems.forEach((p) => console.log(`BAD ${p}`)); console
 
 // validate.js on the draft as it is and as patched, each in its own folder (with the draft's color file, if any).
 const id = path.basename(draftPath, ".json");
-const errorsOf = (audit) => {
+const errorsOf = (audit, inCopy) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "set-fields-"));
   try {
     fs.writeFileSync(path.join(dir, `${id}.json`), lib.formatAudit(audit));
@@ -68,14 +68,36 @@ const errorsOf = (audit) => {
     let out;
     try { out = execFileSync("node", [path.join(__dirname, "validate.js"), id, "--dir", dir, ...(PEOPLE ? ["--people"] : [])], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }); }
     catch (e) { out = String(e.stdout || ""); }
-    return out.split("\n").filter((l) => /^\s+error: /.test(l)).map((l) => l.replace(/^\s+error: /, ""));
+    // Commands in the errors name this copy's folder (validate.js --dir): name the draft's own instead, so the same
+    // error matches across the two copies and the command still works after the copy is deleted.
+    const rel = (d) => path.relative(lib.ROOT, path.resolve(d));
+    const errors = out.split("\n").filter((l) => /^\s+error: /.test(l))
+      .map((l) => l.replace(/^\s+error: /, "").split(`--dir ${rel(dir)}`).join(`--dir ${rel(path.dirname(draftPath))}`));
+    if (inCopy) inCopy(dir, errors);
+    return errors;
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 };
 // Unanswered statements are left out: a patch of fields can't change them, and listed as errors they sent a session
 // into validate.js to find out why (shachtmanism, 2026-11-29). Only their count is shown.
 const NO_ANSWER = /^no answer for '/;
-const beforeAll = errorsOf(draft), afterAll = errorsOf(next);
-const before = new Set(beforeAll.filter((e) => !NO_ANSWER.test(e))), after = afterAll.filter((e) => !NO_ANSWER.test(e));
+// A source refused as untied isn't in the draft, so tie-source.js can't be run on it later: its search runs here, on
+// the patched copy, and is printed with the refusal (ricardian-socialism, 2026-11-29: the error's \`--dir\` named this
+// copy, deleted by then, and the session stopped).
+const UNTIED = /^sources: source (s\d+) \(\w+\) doesn't name .* it isn't tied to/;
+const TIE_CMD = / `node scripts\/tie-source\.js [^`]*` searches the saved pages and local corpora for a tie\./;
+let ties = [];
+const beforeAll = errorsOf(draft);
+const before = new Set(beforeAll.filter((e) => !NO_ANSWER.test(e)));
+const afterAll = errorsOf(next, (dir, errors) => {
+  const tie = require("./tie-source");
+  for (const e of errors) {
+    const m = UNTIED.exec(e);
+    if (!m || before.has(e)) continue;
+    try { ties.push(`What tie-source.js finds for ${m[1]}:\n${tie.report(tie.findTies(id, m[1], { people: PEOPLE, dir }), m[1])}`); }
+    catch (err) { ties.push(`tie-source.js failed on ${m[1]}: ${err.message}`); }
+  }
+});
+const after = afterAll.filter((e) => !NO_ANSWER.test(e)).map((e) => UNTIED.test(e) ? e.replace(TIE_CMD, " What tie-source.js finds for it is below.") : e);
 // In a lane, answers already written are set aside (set-answers.js), so the statements file is what is left to answer.
 const listFile = draftPath.replace(/\.json$/, ".statements.txt");
 const open = listFile !== draftPath && fs.existsSync(listFile)
@@ -83,6 +105,7 @@ const open = listFile !== draftPath && fs.existsSync(listFile)
 const added = after.filter((e) => !before.has(e)), still = after.filter((e) => before.has(e));
 if (added.length) {
   added.forEach((e) => console.log(`BAD ${e}`));
+  ties.forEach((t) => console.log(t));
   console.log("nothing written");
   process.exit(1);
 }
