@@ -63,9 +63,12 @@ function emptyNullReasons(a) {
 // - confidence, reviewHistory: fields answers no longer have (no confidence: it changed no result; no history: git keeps it).
 // - strays: answers to statements no longer in the bank (as scripts/drop-answers.js does across the repo).
 // - wikipedia: Wikipedia sources removed, with the answers, requests and entries citing them (dropWikipedia below).
+// - translations: TRANSLATION aliases removed: Wikipedia's names in other languages count by themselves
+//   (coatrack-check.js countedTranslations; Brandon, 2026-11-29), as REDIRECT ones went on 11-27.
 function tidy(a, people = false) {
   const w = dropWikipedia(a);
-  const t = { reasons: emptyNullReasons(a), nullSources: 0, confidence: 0, reviewHistory: 0, strays: 0, wikipedia: w.sources, wikiNulled: w.nulled };
+  const t = { reasons: emptyNullReasons(a), nullSources: 0, confidence: 0, reviewHistory: 0, strays: 0, wikipedia: w.sources, wikiNulled: w.nulled, translations: 0 };
+  if (Array.isArray(a.aliases)) a.aliases = a.aliases.filter((x) => !(x && typeof x === "object" && x.reason === "TRANSLATION" && ++t.translations));
   const answers = a.answers && typeof a.answers === "object" ? a.answers : {};
   const inBank = new Set(lib.allStatements().map((s) => s.id));
   for (const k of Object.keys(answers)) if (!inBank.has(k)) { delete answers[k]; t.strays++; }
@@ -83,7 +86,7 @@ function tidy(a, people = false) {
 function describe(t) {
   const parts = [[t.reasons, "null reason(s) emptied"], [t.nullSources, "null(s) cleared of sources"], [t.confidence, "confidence field(s) removed"],
     [t.reviewHistory, "reviewHistory field(s) removed"], [t.strays, "answer(s) to statements not in the bank removed"],
-    [t.wikipedia, "Wikipedia source(s) removed"], [t.wikiNulled, "answer(s) citing Wikipedia nulled"]].filter(([n]) => n).map(([n, what]) => `${n} ${what}`);
+    [t.wikipedia, "Wikipedia source(s) removed"], [t.wikiNulled, "answer(s) citing Wikipedia nulled"], [t.translations, "TRANSLATION alias entr(y/ies) removed"]].filter(([n]) => n).map(([n, what]) => `${n} ${what}`);
   return parts.join("; ");
 }
 
@@ -119,10 +122,9 @@ const known = (ans) => ans && ans.value !== null && ans.value !== undefined;
 // (Brandon, 2026-11-27: kept on its other sources, its value and rationale stayed, and nothing checked that those
 // sources alone carry it). Missing statements are treated the same way (Brandon, 2026-11-26), since a request added to
 // the candidate bank seeds that statement's answer: a request citing Wikipedia is dropped.
-// Wikipedia is no source at all (Brandon, 2026-11-29: "wikipedia can't be a source at all"), so the entries go too: a
-// TRANSLATION alias citing one loses its "source" (validate.js checks it against Wikipedia's language links, and it
-// needs no quote), and a key figure's or key work's evidence quoting one loses that quote (validate.js then asks for
-// quotes from the defining sources).
+// Wikipedia is no source at all (Brandon, 2026-11-29: "wikipedia can't be a source at all"), so the entries go too: an
+// alias citing one loses its "source" and "quote" (validate.js then asks for a quote from another), and a key figure's
+// or key work's evidence quoting one loses that quote (validate.js then asks for quotes from the defining sources).
 const isWikipedia = (u) => { try { return /(^|\.)wikipedia\.org$/.test(new URL(u).host); } catch { return false; } };
 function dropWikipedia(audit) {
   const wiki = new Set((audit.sources || []).filter((s) => isWikipedia(s.url)).map((s) => s.id));

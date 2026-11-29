@@ -17,7 +17,8 @@ a later pass's draft is not a copy of it.
   - then answer the statements in `<id>.statements.txt`, from the local texts and the web (`SEARCH`), writing each
     answer with set-answers.js as soon as a source states it (`ANSWER_RULE`).
 - **Added to the first message when they apply:**
-  - the ideology's other names, to search under, which count as aliases already (`otherNames`);
+  - the ideology's other names, Wikipedia's redirects and its names in other languages, to search under, which
+    count as aliases already (`otherNames`);
   - books downloaded on it (`fetchBooks`, `booksAtStart`);
   - the namesake's reference books (`namesakeBooks`);
   - a request for its color (`COLOR`);

@@ -293,10 +293,11 @@ const booksAtStart = (id) => bookList(startBooks.get(id), id, `Books on \`${id}\
 const startBooks = new Map();
 // An ideology's other names (the Wikipedia redirects to its article) go in the first message, so the session searches
 // under them from the start instead of finding them late (Brandon, 2026-11-23). The coatrack check already accepts
-// them as aliases. Plain other names (Brandon, 2026-11-26: the Wikipedia mechanics were clutter).
+// them as aliases. Plain other names (Brandon, 2026-11-26: the Wikipedia mechanics were clutter). Its names in other
+// languages that the check counts too (coatrack-check.js countedTranslations; Brandon, 2026-11-29).
 function otherNames(id) {
   if (PEOPLE) return "";
-  const names = require("./lib").wikipediaOtherNames(id);
+  const names = [...new Set([...require("./lib").wikipediaOtherNames(id), ...require("./coatrack-check").countedTranslations(id)])];
   if (!names.length) return "";
   return ` Other names for it: ${names.map((n) => `"${n}"`).join(", ")}; search under them too. They count as aliases already: don't list them in "aliases".`;
 }

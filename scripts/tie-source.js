@@ -3,7 +3,8 @@
 // ideology" error). Brandon, 2026-11-23: drop-source.js runs this first, so a source isn't dropped while a tie is there
 // to be found.
 //   node scripts/tie-source.js <id> <source id> [--people] [--dir <folder>]
-// Searches, by every name of the subject (its name, its aliases, Wikipedia's other names for it and an eponymous key
+// Searches, by every name of the subject (its name, its aliases, Wikipedia's other names for it, in English and other
+// languages, and an eponymous key
 // figure's surname, each in its word forms: "Trotskyism|Trotskyist|Trotskyite|Bolshevik-Leninism|Trotsky ..."):
 //   1. the source's own saved copy: where it names the subject (naming it ties it; a name not yet listed may be an alias);
 //   2. every page saved for this audit (scratchpad/sources/<id>/) and the local text corpora (maintainer reference
@@ -41,6 +42,7 @@ function subjectNames(id, a) {
   const plain = (n) => ct.norm(n).trim();
   const names = [a.name, ct.plainName(a.name), ...lib.aliasNames(a.aliases)];
   for (const raw of lib.wikipediaOtherNames ? lib.wikipediaOtherNames(id) : []) names.push(ct.plainName(raw));
+  names.push(...ct.countedTranslations(id)); // its names in other languages (Brandon, 2026-11-29)
   const eponyms = (Array.isArray(a.keyFigures) ? a.keyFigures : []).filter((x) => x && x.last && ct.isEponym(x, a.name)).map((x) => plain(x.last));
   return { names: [...new Set([...names, ...eponyms].filter((n) => n && plain(n)).map(plain))], eponyms };
 }

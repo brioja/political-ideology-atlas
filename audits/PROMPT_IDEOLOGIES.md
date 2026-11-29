@@ -72,15 +72,13 @@ validate.js). A defining source (`reference`, `scholarly` or `secondary`) must n
 name or an alias; primary texts are tied to it as the next subsection says. List in `aliases` the other
 names the defining sources use for it, liberally, each with its `reason` (validate.js checks each).
 Wikipedia's redirects to the article (word forms such as "Gaullist", other names) are aliases already,
-unless Wikipedia files one as a section, subtopic, related topic or former name; don't list them.
+unless Wikipedia files one as a section, subtopic, related topic or former name, and so are the names it gives
+the ideology in other languages (its language links, the names its lead tags with a language); don't list them.
 - `SUPPORTED`: a source says they are the same. Quote the passage where it equates them ("often referred
   to as 'green liberalism', 'eco-liberalism', or 'liberal ecology'"). To find that source, look the alias up
   from its own side (a reverse lookup): a dictionary, glossary or encyclopedia entry for the alias usually
   defines it by the ideology's name. An acronym is `SUPPORTED`, never assumed from initials ("ML" can mean
   several things).
-- `TRANSLATION`: the name in another language or its romanization, as Wikipedia gives it: the title of the
-  article's link to that language's Wikipedia, or a name the article's lead or infobox tags with a language,
-  such as "pinyin: Xīn Rújiā". Needs no quote.
 - `SPELLING`: the same name spelled differently or its words reordered: "Salafi jihadism" /
   "jihadi-Salafism"; at most two letters differ and the ending stays the same.
 - `EPONYM`: the person an "-ism" is named after: "Fortuyn" for Fortuynism. Like `SUPPORTED`, it takes a `source`
@@ -89,7 +87,7 @@ unless Wikipedia files one as a section, subtopic, related topic or former name;
 The check exists to stop an audit leaning on a broader ideology's sources ("communism" for World communism),
 so an alias may never be another ideology's name or alias. A name Wikipedia files under another topic (its
 own article, a disambiguation page, a redirect to another article or to a section of one: "Committee of Union
-and Progress", "radical left") isn't a `SUPPORTED`, `TRANSLATION` or `SPELLING` alias, whatever the quote
+and Progress", "radical left") isn't a `SUPPORTED` or `SPELLING` alias, whatever the quote
 ("modern liberalism" is a disambiguation page); a redirect to a section of the ideology's own article is fine.
 An alias's quote may name the ideology by any of its redirects.
 
@@ -140,8 +138,7 @@ quotes), when its author is a key figure, or when it names the ideology itself.
 Give each alias its evidence: `{ "name": ["<alias>", ...], "reason", "source": "<source id>", "quote": "<verbatim
 passage>" }`, a passage from that source's saved copy that uses each name. Names with the same reason and quote
 share one entry. A key figure or key work gives two passages or more instead (a claim three):
-`"evidence": [{ "source": "<source id>", "quote": "<verbatim passage>" }, ...]`; validate.js checks the quote is there and contains it (a `TRANSLATION`
-alias needs none). Save every source you cite in `scratchpad/sources/<id>/` with its URL in `index.json`, so
+`"evidence": [{ "source": "<source id>", "quote": "<verbatim passage>" }, ...]`; validate.js checks the quote is there and contains it. Save every source you cite in `scratchpad/sources/<id>/` with its URL in `index.json`, so
 the check can read it.
 
 ## 3. What answers for an ideology

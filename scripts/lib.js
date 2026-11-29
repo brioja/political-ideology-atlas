@@ -81,6 +81,8 @@ const aliasEntries = (aliases) => (Array.isArray(aliases) ? aliases : []).flatMa
   x && typeof x === "object" && Array.isArray(x.name) ? x.name.map((n) => ({ ...x, name: n })) : [x]);
 const aliasNames = (aliases) => aliasEntries(aliases).map((x) => (typeof x === "string" ? x : x && x.name)).filter((n) => typeof n === "string" && n.trim());
 const wikipediaOtherNames = (id) => { const a = wikipediaArticles()[id]; return (a && a.otherNames) || []; };
+// Its names in other languages: the article's language links and the names its lead tags with a language (resolve-articles.js).
+const wikipediaTranslations = (id) => { const a = wikipediaArticles()[id]; return (a && a.translations) || []; };
 const notable = (id) => { const a = wikipediaArticles()[id]; return !a || a.notable; };
 // An entry on one person's views, by its title ("Political positions of …", "Religious views of …"): that person's
 // views, not a set of ideas (notIdeasOfWhatSocietyShouldBe reason PERSON), marked by this rule
@@ -397,6 +399,6 @@ function formatAudit(a) {
   return JSON.stringify({ ...a, answers: mark }, null, 2).replace(JSON.stringify(mark), () => body) + "\n";
 }
 
-module.exports = { cli, sameUrl, aliasEntries, aliasNames, saturation, onlyNeutralColors, slug, restatedParts, answersTo, quizOrder, restateSimilarity, RESTATE_LIMITS, wikipediaOtherNames, cachedJson, articleTitle, articleHtml, articleText, fetchArticle, duplicateOf, articleKey, notable, personViews, WORDING, COMPARATIVES, WORDING_REASONS, wordingReason, wordingRe, wordingMarks, viewsPeriod, awaitingReaudit, linesKey, ROOT, PROFILES_DIR, readJson, allStatements, activeStatements, isCandidate, TEXTS, retiredIds, retiredRe, unanswered, catalog, profilePath,
+module.exports = { cli, sameUrl, aliasEntries, aliasNames, saturation, onlyNeutralColors, slug, restatedParts, answersTo, quizOrder, restateSimilarity, RESTATE_LIMITS, wikipediaOtherNames, wikipediaTranslations, cachedJson, articleTitle, articleHtml, articleText, fetchArticle, duplicateOf, articleKey, notable, personViews, WORDING, COMPARATIVES, WORDING_REASONS, wordingReason, wordingRe, wordingMarks, viewsPeriod, awaitingReaudit, linesKey, ROOT, PROFILES_DIR, readJson, allStatements, activeStatements, isCandidate, TEXTS, retiredIds, retiredRe, unanswered, catalog, profilePath,
   PEOPLE_DIR, peopleCatalog, personPath, thumbPath, shippedImage, CONTROLS_DIR, controlsCatalog, controlPath, personUncertainty, ideologyUncertainty,
   RULES, formatAudit, statedPositions, ideologyProfile, judgeParts, judgeFrom, completeIdeologies };

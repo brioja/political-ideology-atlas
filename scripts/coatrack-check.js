@@ -278,9 +278,6 @@ function setClaimsForTests(c) { claimsForTests = c; }
 //   SUPPORTED    a source says they are the same: the quote names both the alias and the ideology. Acronyms go here,
 //                found by looking the acronym up ("TERF" in a dictionary): initials alone can mean several things.
 //                Not a name Wikipedia files under another topic (aliasPage below).
-//   TRANSLATION  the name in another language, or its romanization, as Wikipedia gives it: the title of the article's
-//                language link in that language, or a name the article's lead or infobox tags with a language
-//                ("Chinese: 新儒家; pinyin: Xīn Rújiā"). Needs no quote (Brandon, 2026-11-21).
 //   SPELLING     the same name spelled differently: s/z, case, accents, spacing and hyphens aside, at most two letters
 //                differ and the ending is the same ("Austro-Marxism", "communisation"), or the same words reordered
 //                ("Jihadi-Salafism"). Not a name Wikipedia files under another topic (aliasPage below): "modern liberalism"
@@ -289,10 +286,12 @@ function setClaimsForTests(c) { claimsForTests = c; }
 // An entry's "name" may be a list of names with that reason and quote (lib.aliasEntries checks each name alone).
 // Wikipedia's redirects to the article are not listed: they are aliases by themselves (resolve-articles.js otherNames,
 // read below), so the former REDIRECT reason is refused (Brandon, 2026-11-27: a copy of a list the scripts already
-// have, which went stale when Wikipedia changed).
-const ALIAS_REASONS = ["SUPPORTED", "TRANSLATION", "SPELLING", "EPONYM"];
+// have, which went stale when Wikipedia changed). Its names in other languages, as Wikipedia gives them (the titles of
+// the article's language links, the names its lead tags with a language: resolve-articles.js translations), are too, so
+// the former TRANSLATION reason is refused as well (Brandon, 2026-11-29: "move TRANSLATION out of the sandbox like REDIRECT").
+const ALIAS_REASONS = ["SUPPORTED", "SPELLING", "EPONYM"];
 
-// Where Wikipedia files a SUPPORTED, TRANSLATION or SPELLING alias. A name Wikipedia gives to another topic (its own article, a disambiguation
+// Where Wikipedia files a SUPPORTED or SPELLING alias. A name Wikipedia gives to another topic (its own article, a disambiguation
 // page, a redirect to another article or to a section of one) would bring that topic's sources in with it ("Committee of
 // Union and Progress", "counterculture", "radical left"), so it isn't this ideology's alias (Brandon, 2026-11-21). A
 // redirect to the ideology's own article, a section of it included, is fine; a name with no page at all is too.
@@ -301,35 +300,23 @@ const aliasPageUrl = (al) => require("./wiki").apiUrl({ action: "query", titles:
 let aliasPagesForTests = null;
 function setAliasPagesForTests(map) { aliasPagesForTests = map; }
 const isSupported = (x) => x && typeof x === "object" && (x.reason === "SUPPORTED" || x.reason === undefined);
-const isTranslation = (x) => x && typeof x === "object" && x.reason === "TRANSLATION";
 const isSpellingAlias = (x) => x && typeof x === "object" && x.reason === "SPELLING";
-const pageChecked = (x) => isSupported(x) || isTranslation(x) || isSpellingAlias(x);
-const langLinksUrl = (title) => require("./wiki").apiUrl({ action: "query", titles: title, prop: "langlinks", lllimit: "max", redirects: "1" });
+const pageChecked = (x) => isSupported(x) || isSpellingAlias(x);
 async function prefetchAliasPages(id, audit) {
   const aliases = lib.aliasEntries(audit && audit.aliases);
   for (const x of aliases) if (pageChecked(x)) await lib.cachedJson(aliasPageUrl(entryName(x)));
   for (const w of Array.isArray(audit && audit.keyWorks) ? audit.keyWorks : []) if (w && isArticleUrl(w.wikipedia)) await lib.cachedJson(workRedirectsUrl(w.wikipedia));
-  const own = lib.articleTitle({ id });
-  if (own && aliases.some(isTranslation)) { await lib.cachedJson(langLinksUrl(own)); await lib.fetchArticle({ id }); }
 }
-// The ideology's names in other languages on Wikipedia: its article's language links, and the names its lead (the
-// infobox included) tags with a language, romanizations among them (lang="zh-Latn", "he-Latn"). null if not fetched.
+// The ideology's names in other languages on Wikipedia (resolve-articles.js translations). Written in a script other
+// than the Latin one they can't be matched in a text (norm keeps a-z and digits), so only the others count as names.
 let translationNamesForTests = null;
 function setTranslationNamesForTests(map) { translationNamesForTests = map; }
 function translationNames(id) {
-  if (translationNamesForTests) return translationNamesForTests[id] || [];
-  const own = lib.articleTitle({ id }), f = own && require("./fetch").cacheFile(langLinksUrl(own)), html = lib.articleHtml({ id });
-  if (!f || !fs.existsSync(f) || !html) return null;
-  const q = JSON.parse(fs.readFileSync(f, "utf8")), page = q && q.query && (q.query.pages || [])[0];
-  const links = ((page && page.langlinks) || []).map((l) => plainName(l.title));
-  const lead = html.split(/<h2|<div class="mw-heading mw-heading2/)[0];
-  const tagged = [...lead.matchAll(/<(i|span|b|bdi)\b[^>]*\blang="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/g)]
-    .filter((m) => !/fonipa/.test(m[2]) && !/^en\b/.test(m[2])).map((m) => require("./wiki").htmlToText(m[3]).trim()).filter(Boolean);
-  return [...links, ...tagged];
+  return translationNamesForTests ? translationNamesForTests[id] || [] : lib.wikipediaTranslations(id).map(plainName);
 }
-// Any script; marks, apostrophes and spacing aside, at most two letters differ and the ending is the same (isSpelling).
-const flatAny = (t) => String(t).replace(/ß/g, "ss").normalize("NFKD").replace(/\p{M}|\p{Lm}/gu, "").toLowerCase().replace(/ı/g, "i").replace(/[^\p{L}\p{N}]+/gu, "");
-const sameTranslation = (al, n) => { const a = flatAny(al), b = flatAny(n); return !!a && !!b && (a === b || (lev(a, b) <= 2 && a.slice(-3) === b.slice(-3))); };
+// The ones that count as aliases: in the Latin script (norm keeps a-z and digits). Names are one to many: one that
+// another entry's article gives too counts for both ("valencianisme"), unless it is another entry's own name (check()).
+const countedTranslations = (id) => [...new Set(translationNames(id).filter((t) => norm(t).trim()))];
 // null: not fetched or no page; otherwise { title, fragment, redirected, disambiguation }.
 function aliasPage(al) {
   let q;
@@ -464,7 +451,7 @@ function check(id, full, { strict = false, pass = false } = {}) {
   // (Brandon, 2026-11-05: traceability). Audits older than the field are held to that for every alias.
   // A name Wikipedia redirects to the article is already connected by the redirect (Brandon, 2026-11-20), so a quote
   // may name the subject by any of those names (a renamed entry's old name among them).
-  const ideologyNames = [audit.name, plainName(audit.name), ...lib.wikipediaOtherNames(id).map(plainName)];
+  const ideologyNames = [audit.name, plainName(audit.name), ...lib.wikipediaOtherNames(id).map(plainName), ...translationNames(id)].filter((n) => norm(n).trim());
   for (const x of lib.aliasEntries(audit.aliases)) {
     // Wikidata no longer connects an alias (Brandon, 2026-11-14: a poor source; of the 17 it connected, Wikipedia sent two
     // elsewhere and seven were labeled redirects anyway). Its "wikidata": true marker is refused, so an alias needs a quote.
@@ -473,15 +460,9 @@ function check(id, full, { strict = false, pass = false } = {}) {
     const al = entryName(x), reason = x.reason;
     if ("type" in x) problems.push(`alias "${al}": "type" is replaced by "reason" (${ALIAS_REASONS.join(", ")})`);
     if (reason === "REDIRECT") { problems.push(`alias "${al}": take it out; Wikipedia's redirects to the article count as aliases by themselves and aren't listed`); continue; }
+    if (reason === "TRANSLATION") { problems.push(`alias "${al}": take it out; Wikipedia's names for the ideology in other languages count as aliases by themselves and aren't listed`); continue; }
     if (reason !== undefined && !ALIAS_REASONS.includes(reason)) { problems.push(`alias "${al}": "reason" must be one of ${ALIAS_REASONS.join(", ")}`); continue; }
     if (reason === undefined && strict) problems.push(`alias "${al}" needs a "reason": one of ${ALIAS_REASONS.join(", ")}`);
-    if (reason === "TRANSLATION") {
-      const names = translationNames(id);
-      if (names && !names.some((n) => sameTranslation(al, n)))
-        problems.push(`alias "${al}": not a name Wikipedia gives the ideology in another language (a language link of "${lib.articleTitle({ id })}", or a name its lead tags with a language), so it isn't a TRANSLATION`);
-      const pr = aliasPageProblem(id, al); if (pr) problems.push(pr);
-      continue;
-    }
     problems.push(...evidence(id, audit, "alias", x, strict, (q) => mentions(q, [norm(al)])));
     if (reason === "SPELLING" && !ideologyNames.some((n) => isSpelling(al, n)))
       problems.push(`alias "${al}": not a spelling of "${audit.name}" (more than two letters differ); give a source saying they are the same (SUPPORTED)`);
@@ -543,9 +524,10 @@ function check(id, full, { strict = false, pass = false } = {}) {
   // Other names Wikipedia files as redirects to this ideology's article are aliases automatically, one to one
   // (Brandon, 2026-11-06: "Leftism", "Leftist" for left-wing politics). One that is an everyday word, the name of
   // another ideology or an alias another audit claims is simply left out.
-  for (const raw of lib.wikipediaOtherNames(id)) {
+  // Its names in other languages too (translationNames), unless another entry's article gives the same name.
+  for (const raw of [...lib.wikipediaOtherNames(id), ...countedTranslations(id)]) {
     const al = plainName(raw), k = norm(al);
-    if (!al || k === norm(audit.name) || kept.some((x) => norm(x) === k) || !isName(al, audit.name)) continue;
+    if (!al || !k.trim() || k === norm(audit.name) || kept.some((x) => norm(x) === k) || !isName(al, audit.name)) continue;
     if ([...(ownNames.get(k) || [])].some((o) => o !== id) || [...(namesTaken().get(k) || [])].some((o) => o !== id)) continue;
     kept.push(al);
   }
@@ -709,4 +691,4 @@ function check(id, full, { strict = false, pass = false } = {}) {
   return { problems, unchecked, warnings };
 }
 
-module.exports = { DEFINING, ideologyUnnamed, workNames, namesWork, namesFigure, setWorkRedirectsForTests, workRedirectsUrl, figureEvidence, claims, setClaimsForTests, CLAIMS_FILE, figuresTaken, personKey, entryName, setProfilesForTests, setAliasPagesForTests, setTranslationNamesForTests, translationNames, sameTranslation, prefetchAliasPages, aliasPage, namesakeOf, isNamesake, samePerson, reservedFor, check, norm, separately, forms, mentions, sourceText, isWikipedia, isName, namesTaken, isSpelling, isEponym, isEponymAlias, ALIAS_REASONS, plainName, sourceNames, namesLeft };
+module.exports = { DEFINING, ideologyUnnamed, workNames, namesWork, namesFigure, setWorkRedirectsForTests, workRedirectsUrl, figureEvidence, claims, setClaimsForTests, CLAIMS_FILE, figuresTaken, personKey, entryName, setProfilesForTests, setAliasPagesForTests, setTranslationNamesForTests, translationNames, countedTranslations, prefetchAliasPages, aliasPage, namesakeOf, isNamesake, samePerson, reservedFor, check, norm, separately, forms, mentions, sourceText, isWikipedia, isName, namesTaken, isSpelling, isEponym, isEponymAlias, ALIAS_REASONS, plainName, sourceNames, namesLeft };
