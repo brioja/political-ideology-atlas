@@ -42,7 +42,9 @@ const under = (p, root) => p === root || p.startsWith(root + path.sep);
 const resolve = (p) => {
   const abs = path.resolve(ROOT, String(p).replace(/^~(?=\/|$)/, os.homedir()));
   const rel = path.relative(ROOT, abs);
-  return rel === "reference" || rel.startsWith("reference" + path.sep) ? path.join(CORPORA, rel) : abs;
+  if (rel === "reference" || rel.startsWith("reference" + path.sep)) return path.join(CORPORA, rel);
+  // A path written from the corpora's root ("ideology-books/<id>/<file>") names the corpora's copy.
+  return !rel.startsWith("..") && !fs.existsSync(abs) && fs.existsSync(path.join(CORPORA, rel)) ? path.join(CORPORA, rel) : abs;
 };
 function readable(p) {
   const abs = resolve(p);
@@ -55,7 +57,7 @@ function checkArgs(args) {
     const v = String(a).replace(/^--\w[\w-]*=/, "");
     if (/^https?:\/\//.test(v)) continue;
     // After --in, a comma list of source ids (s2, b3) and file names: each part is checked on its own.
-    if (/^--in$/.test(args[i - 1] || "") && v.includes(",") && !fs.existsSync(path.resolve(ROOT, v))) {
+    if (/^--in$/.test(args[i - 1] || "") && v.includes(",") && !fs.existsSync(resolve(v))) {
       const bad = v.split(",").filter((x) => x && !/^[a-z]\d+$/.test(x) && !readable(x));
       if (bad.length) return `${bad.map((x) => `"${x}"`).join(", ")} in "${a}" isn't one of your texts: paths can name your saved sources (scratchpad/sources/${ID}/), the corpora (${CORPORA}) and your helper folder (scratchpad/helpers-${ID}/).`;
       continue;
@@ -77,7 +79,17 @@ function missing(p, abs) {
 }
 // A bare file name after --in or --lines is looked up among the subject's saved sources and downloaded books.
 const OWN = [path.join(ROOT, "scratchpad", "sources", ID), path.join(CORPORA, "ideology-books", ID), path.join(CORPORA, "people-books", ID)];
-const ownFile = (x) => !String(x).includes("/") && !fs.existsSync(path.resolve(ROOT, String(x))) ? OWN.map((d) => path.join(d, String(x))).find((f) => fs.existsSync(f)) : undefined;
+// A name that isn't a file there but is part of exactly one file's name (a book named by the slug in its brackets) is
+// that file.
+const ownFile = (x) => {
+  x = String(x);
+  if (x.includes("/") || fs.existsSync(path.resolve(ROOT, x))) return undefined;
+  const exact = OWN.map((d) => path.join(d, x)).find((f) => fs.existsSync(f));
+  if (exact || x.length < 12) return exact;
+  const stem = x.replace(/\.txt$/i, "").toLowerCase();
+  const near = OWN.flatMap((d) => { try { return fs.readdirSync(d).filter((n) => /\.txt$/i.test(n) && n.toLowerCase().includes(stem)).map((n) => path.join(d, n)); } catch { return []; } });
+  return near.length === 1 ? near[0] : undefined;
+};
 function unreadable(p) {
   const abs = resolve(p);
   if (abs === DRAFT) return "Your draft is read with show_draft, and the statements left to answer with statements.";
@@ -216,7 +228,7 @@ async function callTool(name, input) {
   // A first arg equal to the id with nothing after it, or only options, is the search itself (passages "reactionary").
   const a = input.args;
   if (Array.isArray(a) && a.length > 1 && !String(a[1]).startsWith("-") && (a[0] === ID || path.resolve(ROOT, String(a[0])) === DRAFT)) input = { ...input, args: a.slice(1) };
-  if (Array.isArray(input.args)) input = { ...input, args: input.args.map((x) => (ownFile(x) || fs.existsSync(resolve(String(x))) ? [String(x)] : String(x).split(",")).map((y) => { if (!y) return y; const r = resolve(y); return r !== path.resolve(ROOT, y) && /^(\/|reference)/.test(y) ? r : ownFile(y) || y; }).join(",")) };
+  if (Array.isArray(input.args)) input = { ...input, args: input.args.map((x) => (ownFile(x) || fs.existsSync(resolve(String(x))) ? [String(x)] : String(x).split(",")).map((y) => { if (!y) return y; const r = resolve(y); return r !== path.resolve(ROOT, y) && !/^~/.test(y) ? r : ownFile(y) || y; }).join(",")) };
   const args = [...(input.args || [])];
   const bad = name === "wikipedia" || name === "youtube" || name === "gutenberg" || name === "fetch_page" ? "" : checkArgs(args);
   if (bad) return { error: bad };

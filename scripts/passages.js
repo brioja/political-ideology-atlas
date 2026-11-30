@@ -87,8 +87,9 @@ const resolve = (x) => (whole(String(x)) ? [String(x)] : String(x).split(",").fi
     if (!f) {
       // A near name (a book is often named by the slug in its brackets): the files holding it, to pick from.
       const stem = path.basename(s).replace(/\.txt$/i, "").toLowerCase();
-      const near = [LIB, BOOKS].flatMap((d) => { try { return fs.readdirSync(d).filter((n) => /\.txt$/i.test(n) && n.toLowerCase().includes(stem)); } catch { return []; } });
-      console.error(`--in ${s}: no such file or folder (not a path, and not in scratchpad/sources/${id}/ or the downloaded books)${near.length ? `; did you mean: ${near.slice(0, 5).join(" | ")}` : "; --files with no --in lists the texts that match"}`);
+      const near = [LIB, BOOKS].flatMap((d) => { try { return fs.readdirSync(d).filter((n) => /\.txt$/i.test(n) && n.toLowerCase().includes(stem)).map((n) => path.join(d, n)); } catch { return []; } });
+      if (near.length === 1 && stem.length >= 12) return near;
+      console.error(`${s}: no such file or folder (not a path, and not in scratchpad/sources/${id}/ or the downloaded books)${near.length ? `; did you mean: ${near.slice(0, 5).map((f) => path.basename(f)).join(" | ")}` : "; --files with no --in lists the texts that match"}`);
       process.exit(1);
     }
     return [f];
@@ -127,7 +128,8 @@ const pageAt = (marks, i) => {
 };
 
 if (LINES) {
-  const m = /^(\d+)-(\d+)$/.exec(LINES), target = argv[1];
+  // With one --in, --lines reads it, and a word given before it is ignored (`<id> Confucian --in s8 --lines 120-145`).
+  const m = /^(\d+)-(\d+)$/.exec(LINES), target = ins.length === 1 ? ins[0] : argv[1];
   if (!m || !target) { console.error(USAGE); process.exit(1); }
   const f = resolve(target)[0];
   if (!fs.existsSync(f)) { console.error(`no file ${f}`); process.exit(1); }
