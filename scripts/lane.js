@@ -289,7 +289,7 @@ function fetchBooks(id) {
   log(`${id}: books: ${r.status ? `failed: ${failure(r.stdout + r.stderr)}` : ix ? `${ix.books.length} downloaded, ${ix.lending.length} lending-only, ${ix.missing.length} not on archive.org` : r.stdout.trim().split("\n").pop()}`);
   return ix;
 }
-const BOOKS_NOTE = (dir) => `They were found by title, not read: open each, and whether it is the subject's own text or scholarship defining it (audits/AUDIT_RULES.md) is your call, as for any source. Search each for the statements' topics (\`grep -i -n\` in ${dir}/, in the book's language), cite it by its archive.org page (the url given), and name the chapter or page in each rationale that rests on it. Books listed under its "lending" and "missing" in index.json are leads you may look for elsewhere.`;
+const BOOKS_NOTE = (dir) => `They were found by title, not read: open each, and whether it is the subject's own text or scholarship defining it (audits/AUDIT_RULES.md) is your call, as for any source. Search each for the statements' topics (${TOOL_SERVER ? `passages with --in ${dir}/` : `\`grep -i -n\` in ${dir}/`}, in the book's language), cite it by its archive.org page (the url given), and name the chapter or page in each rationale that rests on it. Books listed under its "lending" and "missing" in index.json are leads you may look for elsewhere.`;
 function bookList(books, id, intro) {
   if (!books || !books.length) return "";
   const dir = `~/.cache/political-ideology-atlas/corpora/ideology-books/${id}`;

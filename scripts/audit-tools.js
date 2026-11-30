@@ -86,6 +86,7 @@ const TOOL_OF = { passages: "passages", "check-quotes": "check_quotes", "set-fie
 function toolNames(text) {
   return String(text)
     .replace(/The `DONE\.txt` files in `scratchpad\/lane-out\/` are the driver's: don't write to them\.\s*/g, "")
+    .replace(/\(`grep -i <word>` in the statements file\)/g, "(in what the statements tool lists)")
     .replace(/(?:node )?(?:\S*\/)?corpora\/tools\/(\w+)\.js/g, "corpus $1")
     .replace(/(?:node )?(?:scripts\/)?(set-fields)\.js <draft> --show/g, "show_draft")
     .replace(/(?:node )?(?:scripts\/)?([\w-]+)\.js(?: (?:<id>|<draft>|\{\{id\}\}|<ID>))?/g, (m, n) => (TOOL_OF[n] ? TOOL_OF[n] : m))

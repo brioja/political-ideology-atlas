@@ -187,6 +187,23 @@ async function firefox(url, out, cmd) {
   }
 }
 
+// The document's own title for the index: the page's <title>, the PDF's Title, or an archive.org item's title. The
+// first line of text was the only one before, and gave OCR noise ("Ss: moscow |" for an archive.org djvu text,
+// socialism-in-vietnam, 2026-11-29); it is still the fallback.
+function docTitle(url, file, verdict) {
+  const ok = (t) => (t = String(t || "").replace(/\s+/g, " ").trim()).length > 5 && !/^(untitled|microsoft word|document)\b/i.test(t) ? t : "";
+  try {
+    const item = /^https?:\/\/archive\.org\/(?:download|details|stream)\/([^/?#]+)/.exec(url);
+    if (item) { const t = ok(JSON.parse(execFileSync("curl", ["-sL", "--max-time", "20", `https://archive.org/metadata/${item[1]}/metadata/title`], { encoding: "utf8" })).result); if (t) return t; }
+    if (verdict.kind === "html") {
+      const m = /<title[^>]*>([^<]{6,300})<\/title>/i.exec(fs.readFileSync(file, "utf8"));
+      if (m) return ok(m[1].replace(/&amp;/g, "&").replace(/&#0?39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)));
+    }
+    if (verdict.kind === "pdf" && has("pdfinfo")) { const m = /^Title:\s*(.+)$/m.exec(execFileSync("pdfinfo", [file], { encoding: "utf8", timeout: 20000 })); if (m) return ok(m[1]); }
+  } catch {}
+  return "";
+}
+
 // Save a judged copy into the library: the plain text (what agents search) and the original (HTML gzipped; a PDF
 // only if it has no text layer), and an index.json entry.
 function save(id, url, file, verdict, extra) {
@@ -198,7 +215,7 @@ function save(id, url, file, verdict, extra) {
   let original = null;
   if (verdict.kind === "pdf" && words(verdict.text) < 50) fs.copyFileSync(file, path.join(dir, (original = base + ".pdf")));
   if (verdict.kind === "html") fs.writeFileSync(path.join(dir, (original = base + ".html.gz")), zlib.gzipSync(fs.readFileSync(file)));
-  const title = (verdict.text.split("\n").find((l) => l.trim().length > 10) || url).trim().slice(0, 120);
+  const title = (docTitle(url, file, verdict) || verdict.text.split("\n").find((l) => l.trim().length > 10) || url).trim().slice(0, 120);
   const idxFile = path.join(dir, "index.json");
   const idx = fs.existsSync(idxFile) ? JSON.parse(fs.readFileSync(idxFile, "utf8")) : [];
   const list = Array.isArray(idx) ? idx : (idx.files = idx.files || []);
