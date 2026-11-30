@@ -1,44 +1,14 @@
 {
   "id": "neurodiversity",
   "name": "Neurodiversity",
-  "auditedAt": "2026-11-06",
-  "auditor": "claude-sonnet-5-5",
-  "rules": 3,
-  "summary": "Neurodiversity is the view that variation in human neurocognitive functioning, autism and ADHD included, is a natural and valuable form of human diversity rather than a set of disorders. Its paradigm holds that the idea of one normal brain is a cultural fiction, and that the disadvantages neurodivergent people face are largely produced by social barriers and prejudice. Its movement seeks civil rights, respect and inclusion, opposes attempts to eliminate autism, and wants neurodivergent people to take part in every decision about them. Its sources say little about economics, government or foreign affairs.",
-  "scope": "The neurodiversity paradigm and movement as defined by Nick Walker's 'Neurodiversity: Some Basic Terms & Definitions' and Judy Singer's own definition, and as described in the scholarly review by Pellicano and den Houting (2022). It covers the paradigm's three principles and the movement's civil-rights aims for neurominorities. It leaves out the biological fact of neurodiversity itself (which Walker and Singer say is not a position), the wider social model of disability and the disability rights movement, and any single organisation's positions beyond what the sources present as the movement's own.",
-  "aliases": [
-    {
-      "name": [
-        "neurodiversity movement"
-      ],
-      "reason": "SUPPORTED",
-      "source": "s1",
-      "quote": "The Neurodiversity Movement is a social justice movement that seeks civil rights, equality, respect, and full societal inclusion for the neurodivergent."
-    }
+  "auditedAt": "2026-11-30",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
   ],
+  "rules": 8,
+  "aliases": [],
   "wikipedia": "https://en.wikipedia.org/wiki/Neurodiversity",
-  "furtherReading": [
-    {
-      "title": "Neurodiversity: Some Basic Terms & Definitions (Nick Walker)",
-      "url": "https://neuroqueer.com/neurodiversity-terms-and-definitions/",
-      "note": "The most cited short statement of the paradigm's three principles and the movement's aims."
-    },
-    {
-      "title": "Neurodiversity: Definition and Discussion (Judy Singer)",
-      "url": "https://neurodiversity2.blogspot.com/p/what.html",
-      "note": "The term's coiner on what she meant by it and how it connects to civil rights and intersectionality."
-    },
-    {
-      "title": "Shifting from 'normal science' to neurodiversity in autism science (Pellicano and den Houting)",
-      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9298391/",
-      "note": "An open-access scholarly review of the paradigm's history and core tenets."
-    },
-    {
-      "title": "What We Believe (Autistic Self Advocacy Network)",
-      "url": "https://autisticadvocacy.org/about-asan/what-we-believe/",
-      "note": "A plain-language account of the movement's views on school, work, health care and research."
-    }
-  ],
   "sources": [
     {
       "id": "s1",
@@ -71,6 +41,30 @@
       "author": "Autistic Self Advocacy Network",
       "url": "https://autisticadvocacy.org/about-asan/what-we-believe/",
       "usedFor": "A statement of what the neurodiversity movement says about cure and inclusion, and the 'Nothing About Us Without Us' principle."
+    },
+    {
+      "id": "s5",
+      "kind": "scholarly",
+      "title": "Autistic Community and the Neurodiversity Movement: Stories from the Frontline (Springer, 2020; open-access archive.org copy)",
+      "author": "Steven K. Kapp (editor)",
+      "url": "https://archive.org/download/autistic-community-and-the-neurodiversity-movement/Autistic%20Community%20and%20the%20Neurodiversity%20Movement_djvu.txt",
+      "usedFor": "The editor's introduction and activists' first-hand accounts of the movement's history, its political activities and its aims."
+    },
+    {
+      "id": "s6",
+      "kind": "scholarly",
+      "title": "Empire of Normality: Neurodiversity and Capitalism (2023; archive.org copy)",
+      "author": "Robert Chapman",
+      "url": "https://archive.org/download/empire-of-normality/Empire%20of%20Normality%3A%20Neurodiversity%20and%20Capitalism_djvu.txt",
+      "usedFor": "Chapman's account of the neurodiversity paradigm and movement, their origins in Singer and Walker, and their relation to capitalism."
+    },
+    {
+      "id": "s7",
+      "kind": "secondary",
+      "title": "Autism Is Not a Disease: The Politics of Neurodiversity (2024; archive.org copy)",
+      "author": "Jodie Hare",
+      "url": "https://archive.org/download/autism-is-not-a-disease/Autism%20is%20not%20a%20Disease%20_%20The%20Politics%20of%20Neurodiversity_djvu.txt",
+      "usedFor": "Hare's account of the neurodiversity campaign's political aims, including disability justice, work and poverty."
     }
   ],
   "answers": {
@@ -82,7 +76,7 @@
     "abolish-ip": {"value":null,"rationale":"","sources":[]},
     "abolish-legal-marriage": {"value":null,"rationale":"","sources":[]},
     "abolish-money-wages": {"value":null,"rationale":"","sources":[]},
-    "abolish-police-prisons": {"value":null,"rationale":"","sources":[]},
+    "abolish-police-prisons": {"value":1,"rationale":"Hare says that given the incarceration and abuse of neurodivergent people, \"the abolition of these systems seems crucial for their liberation\", where the systems are policing and incarceration; hedged, so +1.","sources":["s7"]},
     "abolish-rental-housing": {"value":null,"rationale":"","sources":[]},
     "abolish-wage-labour": {"value":null,"rationale":"","sources":[]},
     "abortion-legal": {"value":null,"rationale":"","sources":[]},
@@ -114,10 +108,12 @@
     "ban-extremist-parties": {"value":null,"rationale":"","sources":[]},
     "ban-interest": {"value":null,"rationale":"","sources":[]},
     "ban-patents-on-life": {"value":null,"rationale":"","sources":[]},
-    "basic-income": {"value":null,"rationale":"","sources":[]},
+    "ban-spanking": {"value":null,"rationale":"","sources":[]},
+    "basic-income": {"value":1,"rationale":"Hare says calls for universal basic income, degrowth and wealth redistribution \"sound most promising\" as interventions within an anti-capitalist critique; the endorsement is hedged, so +1.","sources":["s7"]},
     "bound-labor": {"value":null,"rationale":"","sources":[]},
     "boycott-minority-shops": {"value":null,"rationale":"","sources":[]},
     "budget-needs-parliament": {"value":null,"rationale":"","sources":[]},
+    "build-apartments-freely": {"value":null,"rationale":"","sources":[]},
     "bypass-parties-groups": {"value":null,"rationale":"","sources":[]},
     "capital-controls": {"value":null,"rationale":"","sources":[]},
     "capitalism-adapts": {"value":null,"rationale":"","sources":[]},
@@ -167,12 +163,14 @@
     "country-wealth-only-from-land": {"value":null,"rationale":"","sources":[]},
     "courts-bound-by-majority": {"value":null,"rationale":"","sources":[]},
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
+    "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
     "culture-before-state": {"value":null,"rationale":"","sources":[]},
     "cultures-equal-different": {"value":null,"rationale":"","sources":[]},
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
+    "decent-living-guarantee": {"value":null,"rationale":"","sources":[]},
     "decide-locally": {"value":null,"rationale":"","sources":[]},
     "defeat-communism": {"value":null,"rationale":"","sources":[]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
@@ -225,6 +223,7 @@
     "equal-outcomes": {"value":null,"rationale":"","sources":[]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
     "ethnic-nation": {"value":null,"rationale":"","sources":[]},
+    "ethnicity-statistics": {"value":null,"rationale":"","sources":[]},
     "every-country-ready-for-democracy": {"value":null,"rationale":"","sources":[]},
     "evolved-behavioural-sex-differences": {"value":null,"rationale":"","sources":[]},
     "exclude-trans-women-women-only-spaces": {"value":null,"rationale":"","sources":[]},
@@ -245,8 +244,10 @@
     "force-without-un": {"value":null,"rationale":"","sources":[]},
     "foreign-land-ownership": {"value":null,"rationale":"","sources":[]},
     "foreign-partition-plot": {"value":null,"rationale":"","sources":[]},
+    "foreign-policy-non-interference": {"value":null,"rationale":"","sources":[]},
     "foreign-residents-local-vote": {"value":null,"rationale":"","sources":[]},
     "foreign-takeover-block": {"value":null,"rationale":"","sources":[]},
+    "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[]},
     "four-day-week": {"value":null,"rationale":"","sources":[]},
     "free-basic-services-for-all": {"value":null,"rationale":"","sources":[]},
     "free-economic-experiment": {"value":null,"rationale":"","sources":[]},
@@ -268,11 +269,12 @@
     "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
     "gradual-change": {"value":null,"rationale":"","sources":[]},
+    "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":null,"rationale":"","sources":[]},
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
     "hereditarian-race": {"value":null,"rationale":"","sources":[]},
-    "heritable-defect-limits": {"value":null,"rationale":"","sources":[]},
+    "heritable-defect-limits": {"value":-2,"rationale":"Hare condemns eugenics applied to disabled people, including forced sterilisation and state-backed population control, and calls no one's disability a reason to be subject to it; Kapp's book (Evans, ch. 9) says prenatal testing for autism 'would amount to eugenics on the largest scale in human history'.","sources":["s7","s5"]},
     "historical-land-claim": {"value":null,"rationale":"","sources":[]},
     "history-own-civilization": {"value":null,"rationale":"","sources":[]},
     "holocaust-denial": {"value":null,"rationale":"","sources":[]},
@@ -299,6 +301,7 @@
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
+    "initiating-nondefensive-force-unjustified": {"value":null,"rationale":"","sources":[]},
     "institutions-fit-civilization": {"value":null,"rationale":"","sources":[]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":null,"rationale":"","sources":[]},
@@ -349,6 +352,8 @@
     "means-match-ends": {"value":null,"rationale":"","sources":[]},
     "media-academia-power": {"value":null,"rationale":"","sources":[]},
     "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
+    "military-force-beyond-defence": {"value":null,"rationale":"","sources":[]},
+    "military-force-for-human-rights": {"value":null,"rationale":"","sources":[]},
     "military-guardian-role": {"value":null,"rationale":"","sources":[]},
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
     "military-superiority": {"value":null,"rationale":"","sources":[]},
@@ -361,10 +366,12 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":null,"rationale":"","sources":[]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
+    "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
     "nation-first": {"value":null,"rationale":"","sources":[]},
     "national-church-status": {"value":null,"rationale":"","sources":[]},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
@@ -395,13 +402,14 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
     "one-spouse-at-a-time": {"value":null,"rationale":"","sources":[]},
     "online-anonymity": {"value":null,"rationale":"","sources":[]},
     "online-participation": {"value":null,"rationale":"","sources":[]},
-    "open-borders": {"value":null,"rationale":"","sources":[]},
+    "open-borders": {"value":1,"rationale":"Chapman says neurodivergent praxis must be internationalist, \"aiming to destroy the eugenic borders that structure and limit movement globally\"; this is hedged to borders that limit movement, so +1 rather than a call for all borders to be open.","sources":["s6"]},
     "open-government-data": {"value":null,"rationale":"","sources":[]},
     "open-lgbt-military-service": {"value":null,"rationale":"","sources":[]},
     "opposition-only-legal-channels": {"value":null,"rationale":"","sources":[]},
@@ -428,6 +436,7 @@
     "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
     "political-decisions-consensus": {"value":null,"rationale":"","sources":[]},
     "political-elite-corrupt": {"value":null,"rationale":"","sources":[]},
+    "political-violence-legitimate": {"value":null,"rationale":"","sources":[]},
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
@@ -435,6 +444,7 @@
     "population-causes-poverty": {"value":null,"rationale":"","sources":[]},
     "population-transfer": {"value":null,"rationale":"","sources":[]},
     "positive-liberty": {"value":null,"rationale":"","sources":[]},
+    "power-shapes-accepted-knowledge": {"value":null,"rationale":"","sources":[]},
     "power-sharing-divided-societies": {"value":null,"rationale":"","sources":[]},
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
@@ -463,6 +473,7 @@
     "public-money-creation": {"value":null,"rationale":"","sources":[]},
     "public-ownership": {"value":null,"rationale":"","sources":[]},
     "public-service-media": {"value":null,"rationale":"","sources":[]},
+    "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
     "punish-blasphemy": {"value":null,"rationale":"","sources":[]},
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
     "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
@@ -479,7 +490,8 @@
     "recall-officials": {"value":null,"rationale":"","sources":[]},
     "recallable-delegates": {"value":null,"rationale":"","sources":[]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
-    "reduce-immigration": {"value":null,"rationale":"","sources":[]},
+    "recognize-territorial-claims-from-conquest": {"value":null,"rationale":"","sources":[]},
+    "reduce-immigration": {"value":-1,"rationale":"Same Chapman sentence: the aim to destroy borders that \"structure and limit movement globally\" is opposed to tight restriction on movement; hedged and about eugenic borders, so -1.","sources":["s6"]},
     "refugee-return": {"value":null,"rationale":"","sources":[]},
     "refuse-lender-austerity": {"value":null,"rationale":"","sources":[]},
     "refuse-to-join-illegitimate-government": {"value":null,"rationale":"","sources":[]},
@@ -526,6 +538,7 @@
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
     "reunify-divided-nation": {"value":null,"rationale":"","sources":[]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
+    "revolution-legitimate": {"value":null,"rationale":"","sources":[]},
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
@@ -538,12 +551,12 @@
     "sacred-ruler": {"value":null,"rationale":"","sources":[]},
     "sacrifice-heritage": {"value":null,"rationale":"","sources":[]},
     "same-sex-marriage": {"value":null,"rationale":"","sources":[]},
-    "say-in-proportion-to-effect": {"value":null,"rationale":"","sources":[]},
+    "say-in-proportion-to-effect": {"value":1,"rationale":"ASAN says \"Decisions about autism need to be made with autistic people\" and that non-autistic experts making such decisions without autistic input are usually bad; it applies the affected-people principle to autism policy only, so +1.","sources":["s4"]},
     "school-vouchers": {"value":null,"rationale":"","sources":[]},
     "scripture-inerrant": {"value":null,"rationale":"","sources":[]},
     "scripture-judged-by-women": {"value":null,"rationale":"","sources":[]},
     "second-chamber": {"value":null,"rationale":"","sources":[]},
-    "security-forces-accountable": {"value":null,"rationale":"","sources":[]},
+    "security-forces-accountable": {"value":1,"rationale":"ASAN says that when police violence happens the police \"need to be held accountable for their actions\" and that \"the solution to police violence isn't training, it is accountability\"; the statement's \"past abuses\" framing is not addressed, so +1.","sources":["s4"]},
     "self-interest-moral": {"value":null,"rationale":"","sources":[]},
     "self-ownership": {"value":null,"rationale":"","sources":[]},
     "self-reliance-over-aid": {"value":null,"rationale":"","sources":[]},
@@ -554,6 +567,7 @@
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
@@ -600,14 +614,18 @@
     "taxation-theft": {"value":null,"rationale":"","sources":[]},
     "tech-solves-problems": {"value":null,"rationale":"","sources":[]},
     "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
+    "technology-design-reflects-political-interests": {"value":null,"rationale":"","sources":[]},
     "term-limits": {"value":null,"rationale":"","sources":[]},
     "territorial-expansion": {"value":null,"rationale":"","sources":[]},
+    "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
     "total-state": {"value":null,"rationale":"","sources":[]},
     "totalitarianisms-equivalent": {"value":null,"rationale":"","sources":[]},
     "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
     "traditional-family": {"value":null,"rationale":"","sources":[]},
     "treaties-binding": {"value":null,"rationale":"","sources":[]},
+    "troops-home-from-abroad": {"value":null,"rationale":"","sources":[]},
+    "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
     "unbreakable-encryption": {"value":null,"rationale":"","sources":[]},
     "unbroken-national-continuity": {"value":null,"rationale":"","sources":[]},
     "uniform-civil-code": {"value":null,"rationale":"","sources":[]},
@@ -621,6 +639,7 @@
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
     "unreligious-rulers-fought": {"value":null,"rationale":"","sources":[]},
     "vanguard-party": {"value":null,"rationale":"","sources":[]},
+    "voluntary-union-payments-at-work": {"value":null,"rationale":"","sources":[]},
     "vote-at-sixteen": {"value":null,"rationale":"","sources":[]},
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
     "voter-id": {"value":null,"rationale":"","sources":[]},
@@ -639,7 +658,7 @@
     "women-property-inheritance": {"value":null,"rationale":"","sources":[]},
     "women-suffrage": {"value":null,"rationale":"","sources":[]},
     "work-centre-of-life": {"value":null,"rationale":"","sources":[]},
-    "work-for-welfare": {"value":null,"rationale":"","sources":[]},
+    "work-for-welfare": {"value":-2,"rationale":"ASAN says \"work requirements don't work well for anyone\" and that nobody should lose the help they need because they cannot get a job; it wants benefits made easier to get, not tied to work.","sources":["s4"]},
     "worker-farmer-alliance": {"value":null,"rationale":"","sources":[]},
     "worker-ownership": {"value":null,"rationale":"","sources":[]},
     "workers-anti-imperialist-capitalist-alliance": {"value":null,"rationale":"","sources":[]},
@@ -651,6 +670,79 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
+  "passes": [
+    {
+      "auditor": "claude-sonnet-5-5",
+      "auditedAt": "2026-11-06"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-11-30"
+    }
+  ],
+  "summary": "Neurodiversity holds that variation in human neurocognition, including autism, ADHD and dyslexia, is a natural part of human diversity rather than a pathology to be cured. Its Neurodiversity Movement, led largely by autistic activists, seeks civil rights, equality and inclusion for neurodivergent people, opposes pathologising language and cure-oriented approaches, and insists on autistic people's own control over support and interventions. Critics argue that its emphasis can downplay the needs of people with high support needs.",
+  "scope": "The neurodiversity paradigm (a framework that treats neurological variation such as autism, ADHD and dyslexia as natural human diversity, not disorders to be cured) and the Neurodiversity Movement that campaigns on that framework for civil rights and inclusion. Its defining sources are Judy Singer's 1998 definition and thesis, Nick Walker's terms and definitions, Pellicano and den Houting's account of the paradigm, the Autistic Self Advocacy Network's statement of beliefs, and the scholarship on the movement by Kapp, Chapman, Hare and Price. Excludes neurodiversity as a biological fact, which Singer and Walker define apart from the paradigm and the movement; corporate 'neurodiversity' hiring and 'neurodiversity lite' marketing; and the clinical field of autism treatment that the movement criticises.",
+  "keyFigures": [
+    {
+      "first": "Judy",
+      "last": "Singer",
+      "role": "Coined the term 'neurodiversity' and first theorised it in a 1998 sociology thesis; often called the movement's godmother",
+      "wikipedia": "https://en.wikipedia.org/wiki/Judy_Singer",
+      "evidence": [
+        {
+          "source": "s6",
+          "quote": "seminal neurodiversity theorists Judy Singer and"
+        },
+        {
+          "source": "s7",
+          "quote": "Singer is often now thought of as the ‘godmother’ of neurodiversity"
+        },
+        {
+          "source": "s5",
+          "quote": "The term neurodiversity originates from the autism rights movement in 1998 from Judy Singer"
+        }
+      ]
+    }
+  ],
+  "keyWorks": [
+    {
+      "title": "Neurodiversity: the Birth of an Idea",
+      "author": "Judy Singer",
+      "wikipedia": null,
+      "evidence": [
+        {
+          "source": "s2",
+          "quote": "A full version of the thesis is republished within her short form book, Neurodiversity: the Birth of an Idea"
+        },
+        {
+          "source": "s2",
+          "quote": "reading my book, \"Neurodiversity: the birth of an idea\""
+        }
+      ]
+    }
+  ],
+  "furtherReading": [
+    {
+      "title": "Neurodiversity: Some Basic Terms & Definitions",
+      "url": "https://neuroqueer.com/neurodiversity-terms-and-definitions/",
+      "note": "Nick Walker's account of what the neurodiversity paradigm, the movement and the word each mean."
+    },
+    {
+      "title": "Neurodiversity: Definition and Discussion",
+      "url": "https://neurodiversity2.blogspot.com/p/what.html",
+      "note": "Judy Singer's own definition of the term and her account of its use and misuse."
+    },
+    {
+      "title": "Annual Research Review: Shifting from 'normal science' to neurodiversity in autism science",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9298391/",
+      "note": "Pellicano and den Houting on the neurodiversity paradigm's core tenets and its use in autism research."
+    },
+    {
+      "title": "What We Believe",
+      "url": "https://autisticadvocacy.org/about-asan/what-we-believe/",
+      "note": "The Autistic Self Advocacy Network's statement of the movement's positions on cure, inclusion and self-determination."
+    }
+  ],
   "missingStatements": [
     {
       "text": "Autism should not be treated as something to cure.",
@@ -695,6 +787,5 @@
       ],
       "declined": "Read literally, accepted almost everywhere."
     }
-  ],
-  "notes": "Themes searched: the definitions (Walker, Singer), the scholarly review (Pellicano and den Houting), ASAN's statement of belief for school, work, health care, research and cure. They state positions on disability, medicine and discrimination, and nearly none on economy, government, world affairs, technology or ecology. Organisational positions of ASAN on health care funding, welfare or policing are one organisation's and are not used. Singer's critique of 'economic rationalism' is not a position on capitalism or markets. Walker allows consensual cure of epilepsy-type conditions but not of autism; Singer says she critiques both the medical and social models, so no answer rests on the social model."
+  ]
 }
