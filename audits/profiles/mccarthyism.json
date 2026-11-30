@@ -1,40 +1,32 @@
 {
   "id": "mccarthyism",
   "name": "McCarthyism",
-  "auditedAt": "2026-11-06",
-  "auditor": "claude-sonnet-5-5",
-  "rules": 3,
-  "summary": "McCarthyism is the early-1950s American campaign, named for Senator Joseph McCarthy, to find and remove alleged communists and subversives from government and public life through publicized congressional investigations. Its content is an anti-communist stance, a loyalty-and-security approach to public employment and the use of committee hearings to expose suspects. The defining sources record little beyond that on economics, society, the world order or the other questions the test asks.",
-  "scope": "The practice and doctrine of the McCarthy era (1950-1954) as the encyclopedia and Senate sources define it: McCarthy's accusations of communist infiltration, his Permanent Subcommittee on Investigations hearings and the Army-McCarthy hearings. Answers rest on those defining sources and on McCarthy's own Senate speeches. It excludes the wider Red Scare, HUAC, the Hollywood blacklist and anti-communism in general (a separate entry).",
+  "auditedAt": "2026-11-30",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "rules": 8,
   "aliases": [],
   "keyFigures": [
     {
       "first": "Joseph",
       "last": "McCarthy",
-      "role": "U.S. senator from Wisconsin whose anti-communist investigations gave the movement its name",
+      "role": "U.S. senator from Wisconsin whose 1950 to 1954 investigations gave the practice its name",
       "wikipedia": "https://en.wikipedia.org/wiki/Joseph_McCarthy",
-      "source": "s1",
-      "quote": "Joseph McCarthy, a U.S. Senator from Wisconsin, conducted"
+      "evidence": [
+        {
+          "source": "s5",
+          "quote": "What is McCarthyism? McCarthyism is part of the Red Scare period of American history in the late 1940s and 1950s. During that time, Wisconsin Senator Joseph McCarthy produced a series of investigations and hearings"
+        },
+        {
+          "source": "s6",
+          "quote": "“McCarthyism” is a term coined in the 1950s to describe activities associated with Republican Senator Joseph R. McCarthy of Wisconsin during the second Red Scare"
+        }
+      ]
     }
   ],
   "wikipedia": "https://en.wikipedia.org/wiki/McCarthyism",
-  "furtherReading": [
-    {
-      "title": "McCarthyism (Encyclopedia of Espionage, Intelligence, and Security)",
-      "url": "https://www.encyclopedia.com/politics/encyclopedias-almanacs-transcripts-and-maps/mccarthyism",
-      "note": "Short overview of the term and how the hearings worked."
-    },
-    {
-      "title": "McCarthy and Army-McCarthy Hearings (U.S. Senate)",
-      "url": "https://www.senate.gov/about/powers-procedures/investigations/mccarthy-and-army-mccarthy-hearings.htm",
-      "note": "The Senate's own account of the two phases of the investigations and the censure."
-    },
-    {
-      "title": "McCarthy, Joseph R. (Cold War Reference Library)",
-      "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/mccarthy-joseph-r-0",
-      "note": "A readable biography of the senator and the era."
-    }
-  ],
   "sources": [
     {
       "id": "s1",
@@ -58,7 +50,23 @@
       "title": "Joseph McCarthy, Senate floor speeches 1950-1954, Congressional Record (Stanford parsed speeches, Gentzkow, Shapiro and Taddy)",
       "author": "Joseph McCarthy",
       "url": "https://data.stanford.edu/congress_text",
-      "usedFor": "McCarthy's own statements on communism (20 Feb 1950, 24 May 1951)."
+      "usedFor": "McCarthy's own Senate statements on communism, employment of Communists, the 1950 Wheeling-period charges and the 1954 outlawing debate."
+    },
+    {
+      "id": "s5",
+      "kind": "reference",
+      "title": "McCarthyism, Encyclopaedia Britannica (article by Paul J. Achter)",
+      "author": "Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/event/McCarthyism",
+      "usedFor": "Definition of the term, the 1950 to 1954 campaign, McCarthy's charges and the 1954 hearings and censure."
+    },
+    {
+      "id": "s6",
+      "kind": "reference",
+      "title": "McCarthyism, The First Amendment Encyclopedia (Marc-Georges Pufong)",
+      "author": "Middle Tennessee State University, First Amendment Center",
+      "url": "https://firstamendment.mtsu.edu/article/mccarthyism/",
+      "usedFor": "Definition of the practice of public accusations of disloyalty, its origins and its targets."
     }
   ],
   "answers": {
@@ -102,10 +110,12 @@
     "ban-extremist-parties": {"value":null,"rationale":"","sources":[]},
     "ban-interest": {"value":null,"rationale":"","sources":[]},
     "ban-patents-on-life": {"value":null,"rationale":"","sources":[]},
+    "ban-spanking": {"value":null,"rationale":"","sources":[]},
     "basic-income": {"value":null,"rationale":"","sources":[]},
     "bound-labor": {"value":null,"rationale":"","sources":[]},
     "boycott-minority-shops": {"value":null,"rationale":"","sources":[]},
     "budget-needs-parliament": {"value":null,"rationale":"","sources":[]},
+    "build-apartments-freely": {"value":null,"rationale":"","sources":[]},
     "bypass-parties-groups": {"value":null,"rationale":"","sources":[]},
     "capital-controls": {"value":null,"rationale":"","sources":[]},
     "capitalism-adapts": {"value":null,"rationale":"","sources":[]},
@@ -129,7 +139,7 @@
     "class-struggle-history": {"value":null,"rationale":"","sources":[]},
     "class-struggle-under-socialism": {"value":null,"rationale":"","sources":[]},
     "clerical-rule": {"value":null,"rationale":"","sources":[]},
-    "close-ties-china": {"value":null,"rationale":"","sources":[]},
+    "close-ties-china": {"value":-2,"rationale":"McCarthy's 1953 floor speech condemns the Attlee and Acheson policy of \"working with the Communists\" and praises the President for refusing \"to compromise with treason\"; he opposes dealings with Communist China, so he rejects closer ties with it than with the United States.","sources":["s4"]},
     "co-ethnic-territorial-claim": {"value":null,"rationale":"","sources":[]},
     "collective-bargaining": {"value":null,"rationale":"","sources":[]},
     "collective-defense": {"value":null,"rationale":"","sources":[]},
@@ -155,12 +165,14 @@
     "country-wealth-only-from-land": {"value":null,"rationale":"","sources":[]},
     "courts-bound-by-majority": {"value":null,"rationale":"","sources":[]},
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
+    "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
     "culture-before-state": {"value":null,"rationale":"","sources":[]},
     "cultures-equal-different": {"value":null,"rationale":"","sources":[]},
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
+    "decent-living-guarantee": {"value":null,"rationale":"","sources":[]},
     "decide-locally": {"value":null,"rationale":"","sources":[]},
     "defeat-communism": {"value":2,"rationale":"McCarthy framed the Cold War as a showdown between two opposed ideologies and called for stopping the onward roll of atheistic communism at home and abroad, and his committee worked to remove alleged communists from government.","sources":["s1","s2","s4"]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
@@ -213,6 +225,7 @@
     "equal-outcomes": {"value":null,"rationale":"","sources":[]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
     "ethnic-nation": {"value":null,"rationale":"","sources":[]},
+    "ethnicity-statistics": {"value":null,"rationale":"","sources":[]},
     "every-country-ready-for-democracy": {"value":null,"rationale":"","sources":[]},
     "evolved-behavioural-sex-differences": {"value":null,"rationale":"","sources":[]},
     "exclude-trans-women-women-only-spaces": {"value":null,"rationale":"","sources":[]},
@@ -233,8 +246,10 @@
     "force-without-un": {"value":null,"rationale":"","sources":[]},
     "foreign-land-ownership": {"value":null,"rationale":"","sources":[]},
     "foreign-partition-plot": {"value":null,"rationale":"","sources":[]},
+    "foreign-policy-non-interference": {"value":null,"rationale":"","sources":[]},
     "foreign-residents-local-vote": {"value":null,"rationale":"","sources":[]},
     "foreign-takeover-block": {"value":null,"rationale":"","sources":[]},
+    "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[]},
     "four-day-week": {"value":null,"rationale":"","sources":[]},
     "free-basic-services-for-all": {"value":null,"rationale":"","sources":[]},
     "free-economic-experiment": {"value":null,"rationale":"","sources":[]},
@@ -256,6 +271,7 @@
     "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
     "gradual-change": {"value":null,"rationale":"","sources":[]},
+    "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":null,"rationale":"","sources":[]},
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
@@ -287,6 +303,7 @@
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
+    "initiating-nondefensive-force-unjustified": {"value":null,"rationale":"","sources":[]},
     "institutions-fit-civilization": {"value":null,"rationale":"","sources":[]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":null,"rationale":"","sources":[]},
@@ -337,10 +354,12 @@
     "means-match-ends": {"value":null,"rationale":"","sources":[]},
     "media-academia-power": {"value":null,"rationale":"","sources":[]},
     "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
+    "military-force-beyond-defence": {"value":null,"rationale":"","sources":[]},
+    "military-force-for-human-rights": {"value":null,"rationale":"","sources":[]},
     "military-guardian-role": {"value":null,"rationale":"","sources":[]},
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
     "military-superiority": {"value":null,"rationale":"","sources":[]},
-    "minority-conspiracy": {"value":null,"rationale":"","sources":[]},
+    "minority-conspiracy": {"value":1,"rationale":"McCarthy's 1951 speech quotes Louis Budenz's testimony that the Communist Party's Politburo met before V-J Day and decided its \"paramount tasks\", including the destruction of General MacArthur's standing with the American people.","sources":["s4"]},
     "minority-language-support": {"value":null,"rationale":"","sources":[]},
     "minority-territorial-autonomy": {"value":null,"rationale":"","sources":[]},
     "minority-veto": {"value":null,"rationale":"","sources":[]},
@@ -349,10 +368,12 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":null,"rationale":"","sources":[]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
+    "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
     "nation-first": {"value":null,"rationale":"","sources":[]},
     "national-church-status": {"value":null,"rationale":"","sources":[]},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
@@ -383,6 +404,7 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
@@ -416,6 +438,7 @@
     "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
     "political-decisions-consensus": {"value":null,"rationale":"","sources":[]},
     "political-elite-corrupt": {"value":null,"rationale":"","sources":[]},
+    "political-violence-legitimate": {"value":null,"rationale":"","sources":[]},
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
@@ -423,6 +446,7 @@
     "population-causes-poverty": {"value":null,"rationale":"","sources":[]},
     "population-transfer": {"value":null,"rationale":"","sources":[]},
     "positive-liberty": {"value":null,"rationale":"","sources":[]},
+    "power-shapes-accepted-knowledge": {"value":null,"rationale":"","sources":[]},
     "power-sharing-divided-societies": {"value":null,"rationale":"","sources":[]},
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
@@ -451,6 +475,7 @@
     "public-money-creation": {"value":null,"rationale":"","sources":[]},
     "public-ownership": {"value":null,"rationale":"","sources":[]},
     "public-service-media": {"value":null,"rationale":"","sources":[]},
+    "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
     "punish-blasphemy": {"value":null,"rationale":"","sources":[]},
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
     "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
@@ -467,6 +492,7 @@
     "recall-officials": {"value":null,"rationale":"","sources":[]},
     "recallable-delegates": {"value":null,"rationale":"","sources":[]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
+    "recognize-territorial-claims-from-conquest": {"value":null,"rationale":"","sources":[]},
     "reduce-immigration": {"value":null,"rationale":"","sources":[]},
     "refugee-return": {"value":null,"rationale":"","sources":[]},
     "refuse-lender-austerity": {"value":null,"rationale":"","sources":[]},
@@ -514,6 +540,7 @@
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
     "reunify-divided-nation": {"value":null,"rationale":"","sources":[]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
+    "revolution-legitimate": {"value":null,"rationale":"","sources":[]},
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
@@ -542,6 +569,7 @@
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
@@ -588,14 +616,18 @@
     "taxation-theft": {"value":null,"rationale":"","sources":[]},
     "tech-solves-problems": {"value":null,"rationale":"","sources":[]},
     "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
+    "technology-design-reflects-political-interests": {"value":null,"rationale":"","sources":[]},
     "term-limits": {"value":null,"rationale":"","sources":[]},
     "territorial-expansion": {"value":null,"rationale":"","sources":[]},
+    "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
     "total-state": {"value":null,"rationale":"","sources":[]},
     "totalitarianisms-equivalent": {"value":null,"rationale":"","sources":[]},
     "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
     "traditional-family": {"value":null,"rationale":"","sources":[]},
     "treaties-binding": {"value":null,"rationale":"","sources":[]},
+    "troops-home-from-abroad": {"value":null,"rationale":"","sources":[]},
+    "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
     "unbreakable-encryption": {"value":null,"rationale":"","sources":[]},
     "unbroken-national-continuity": {"value":null,"rationale":"","sources":[]},
     "uniform-civil-code": {"value":null,"rationale":"","sources":[]},
@@ -609,6 +641,7 @@
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
     "unreligious-rulers-fought": {"value":null,"rationale":"","sources":[]},
     "vanguard-party": {"value":null,"rationale":"","sources":[]},
+    "voluntary-union-payments-at-work": {"value":null,"rationale":"","sources":[]},
     "vote-at-sixteen": {"value":null,"rationale":"","sources":[]},
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
     "voter-id": {"value":null,"rationale":"","sources":[]},
@@ -639,6 +672,93 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "missingStatements": [],
-  "notes": "Researched: the encyclopedia and Senate defining sources, and McCarthy's own Senate speeches 1950-54 (Congressional Record, Stanford parsed corpus) for loyalty and security, the Fifth Amendment, press freedom, outlawing the Communist Party, religion, the UN, Voice of America and foreign policy. These sources describe the investigations and McCarthy's anti-communism but state no position on the economic, social, cultural, ecological or most governmental statements. Broader Red Scare and general anti-communism sources were left out as related subjects. Britannica and the Library of Congress blocked access; the Senate censure page was not found. Expected to fail the uncertainty rule."
+  "passes": [
+    {
+      "auditor": "claude-sonnet-5-5",
+      "auditedAt": "2026-11-06"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-11-30"
+    }
+  ],
+  "summary": "McCarthyism names the practice associated with Senator Joseph McCarthy and his Senate investigations of 1950 to 1954: publicly accusing government employees, contractors and officials of Communist sympathies or political disloyalty, with little regard for evidence, and pressing for their removal. The reference works place it in the second Red Scare, and Britannica records that the term has since become a byname for defamation by indiscriminate, unsubstantiated allegations. The positions its sources attribute to it are few: that people engaged in Communist activities should not hold government jobs, that books thought to support communism should be removed from libraries, and, in McCarthy's own speeches, that the conflict with communism is a moral one.",
+  "scope": "The profile represents McCarthyism as the 1950 to 1954 practice and the anti-communist campaign of Senator Joseph McCarthy: accusing government employees, contractors and officials of communist ties or disloyalty and seeking their removal, as described by the reference works (Hyder, the Cold War Reference Library, Britannica and the First Amendment Encyclopedia) and as McCarthy's own Senate speeches of 1950 to 1954 present it. It excludes the House Un-American Activities Committee's and Hollywood blacklist proceedings taken on their own, the 1919 to 1920 Palmer raids, and anti-communism in general, and it takes no side on the later general use of the word for unsubstantiated accusation, which the sources record as a sense of the term rather than a tenet.",
+  "furtherReading": [
+    {
+      "title": "McCarthyism | Britannica",
+      "url": "https://www.britannica.com/event/McCarthyism",
+      "note": "Encyclopaedia Britannica's account of the term, the 1950 to 1954 campaign and the 1954 hearings."
+    },
+    {
+      "title": "McCarthyism | The First Amendment Encyclopedia",
+      "url": "https://firstamendment.mtsu.edu/article/mccarthyism/",
+      "note": "A short reference entry on the practice of public accusations of disloyalty, with its context and legal background."
+    },
+    {
+      "title": "McCarthy and Army-McCarthy Hearings | U.S. Senate",
+      "url": "https://www.senate.gov/about/powers-procedures/investigations/mccarthy-and-army-mccarthy-hearings.htm",
+      "note": "The Senate's own history of McCarthy's investigations and the 1954 censure."
+    }
+  ],
+  "missingStatements": [
+    {
+      "text": "People engaged in Communist activities should not be eligible for government jobs.",
+      "value": 2,
+      "rationale": "McCarthy's 1954 speech presents the law barring such people from government jobs as one the committee wanted enforced, and the reference work describes government employees with Communist ties being removed from office; the sources state this as the campaign's aim.",
+      "sources": [
+        "s4",
+        "s1"
+      ],
+      "quotes": [
+        {
+          "text": "That law provides that a person who is found to be engaged in Communist activities shall not be eligible for a Government job.",
+          "source": "s4",
+          "where": "Senate speech of 1954-02-02, saved copy line 5"
+        },
+        {
+          "text": "Government employees found to have ties to the Communist Party or other left-wing groups were removed from office",
+          "source": "s1",
+          "where": "saved copy line 19"
+        }
+      ]
+    },
+    {
+      "text": "Books thought to support communism should be removed from libraries.",
+      "value": 1,
+      "rationale": "The reference works describe the committee banning over 30,000 books thought to be by communist sympathizers and demanding the removal from public libraries of books that appeared to support communism; they describe these actions and do not quote McCarthy stating the principle, so the value is +1.",
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "quotes": [
+        {
+          "text": "identified and banned over 30,000 books thought to have been written by communist sympathizers",
+          "source": "s1",
+          "where": "saved copy line 20"
+        },
+        {
+          "text": "The McCarthy Committee also targeted public libraries, demanding the removal of any book that appeared to support communism.",
+          "source": "s2",
+          "where": "saved copy line 29"
+        }
+      ]
+    }
+  ],
+  "notFound": [
+    {
+      "work": "Joseph McCarthy, McCarthyism: The Fight for America (Devin-Adair, 1952), the book's text",
+      "tried": [
+        {
+          "where": "archive.org",
+          "how": "fetched the stream and details pages (site text only, no book text) and the djvu download (HTTP 404)"
+        },
+        {
+          "where": "HathiTrust catalog record (Wayback copy, and web search)",
+          "how": "catalog record shows viewability as Limited (search only) at the University of Virginia and University of California, so no reading text"
+        }
+      ]
+    }
+  ],
+  "notes": "Answers came from the saved s4 excerpts (about 1,200 characters each) and the reference entries s1, s2, s5 and s6. The statements not answered from those sources were set null on a theme-level reading of them, not from a per-statement search of the full Congressional Record corpus. The 1952 McCarthy book was not read (see notFound). The subject is thin: two answerable statements from the saved copies."
 }
