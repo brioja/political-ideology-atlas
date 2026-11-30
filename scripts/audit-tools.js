@@ -1,0 +1,234 @@
+#!/usr/bin/env node
+// The audit tool server (Brandon, 2026-11-29: "I guess audit tool server it is, then"): an MCP server over stdio that
+// gives a lane session its audit tools and nothing else, in place of Bash, Read, Write, Edit, Grep and Glob plus the
+// hooks that tried to fence those in (no-code-reading, draft-via-scripts, statement-text-only, no-validate-in-lane,
+// no-subagents, no-direct-fetch, no-hook-bypass, no-browser-agent). scripts/lane.js starts it per subject with
+// --tool-server and binds it there:
+//   AUDIT_ID      the subject's id
+//   AUDIT_DRAFT   the draft's path (scratchpad/lane-out/<lane>/<id>.json)
+//   AUDIT_PEOPLE  "1" for a person's audit
+// Each tool runs the project's script with the subject and draft filled in; its description is that script's --help
+// (lib.cli), the only copy of its usage. Files are read only from the subject's texts, the corpora and the docs a
+// session is pointed to (READ_ROOTS). An output over MAX_OUT characters is saved to the subject's helper folder and
+// the session reads the rest with read_text. Every call that fails is logged in scratchpad/lane-out/tool-errors.tsv,
+// and report_issue lets the session report what the server can't see (a tool it lacks, a confusing result, an unclear
+// instruction) in scratchpad/lane-out/session-issues.tsv (Brandon, 2026-11-29), so tools and docs are fixed from both.
+"use strict";
+const fs = require("fs");
+const os = require("os");
+const path = require("path");
+const { spawn, spawnSync } = require("child_process");
+
+const ROOT = path.join(__dirname, "..");
+const ID = process.env.AUDIT_ID || "";
+const DRAFT = process.env.AUDIT_DRAFT ? path.resolve(ROOT, process.env.AUDIT_DRAFT) : "";
+const PEOPLE = process.env.AUDIT_PEOPLE === "1";
+if (!/^[a-z0-9-]+$/.test(ID) || !DRAFT) { console.error("audit-tools.js: AUDIT_ID and AUDIT_DRAFT are required"); process.exit(1); }
+const OUTDIR = path.dirname(DRAFT);
+const CORPORA = path.join(os.homedir(), ".cache", "political-ideology-atlas", "corpora");
+const HELPERS = path.join(ROOT, "scratchpad", `helpers-${ID}`);
+const NOTES = path.join(HELPERS, "notes.md");
+const STATEMENTS = path.join(OUTDIR, `${ID}.statements.txt`);
+const MAX_OUT = 40000;
+
+// What read_text may open: a directory (every file under it, corpus tools excepted) or one file. The docs are those the
+// task message points to and the files they point to in turn (the pilots asked for each of these).
+const DOCS = ["PROMPT_LANE.md", "AUDIT_RULES.md", ...(PEOPLE ? ["PROMPT_PEOPLE.md"] : ["PROMPT_IDEOLOGIES.md", "IDEOLOGY_STANDARD.md", "namesakes.json", "statements/STANDARD.md", "PROMPT_STATEMENTS.md"])];
+const READ_ROOTS = [path.join(ROOT, "scratchpad", "sources", ID), HELPERS, CORPORA, ...DOCS.map((f) => path.join(ROOT, "audits", f)), STATEMENTS];
+const DENY = [path.join(CORPORA, "tools")];
+const under = (p, root) => p === root || p.startsWith(root + path.sep);
+// "reference/..." is the maintainer's reference library, which lives in the corpora (the pilots looked for it in the
+// repository).
+const resolve = (p) => {
+  const abs = path.resolve(ROOT, String(p).replace(/^~(?=\/|$)/, os.homedir()));
+  const rel = path.relative(ROOT, abs);
+  return rel === "reference" || rel.startsWith("reference" + path.sep) ? path.join(CORPORA, rel) : abs;
+};
+function readable(p) {
+  const abs = resolve(p);
+  let real = abs; try { real = fs.realpathSync(abs); } catch {}
+  return READ_ROOTS.some((r) => under(real, r) || under(abs, r)) && !DENY.some((d) => under(real, d)) ? abs : null;
+}
+// A path among a script's arguments has to be one read_text may open: the scripts read what they are given.
+function checkArgs(args) {
+  for (const [i, a] of args.entries()) {
+    const v = String(a).replace(/^--\w[\w-]*=/, "");
+    if (/^https?:\/\//.test(v) || /^s\d+(,s\d+)*$/.test(v)) continue; // a URL, or source ids (--in s2,s5)
+    // A path: after --in or --counts, written as one (/, ~, ./, ../), or with a slash and naming something that exists.
+    // A bare "." is a regex (the pilot's passages ". --lines 60-110").
+    const isPath = /^--(in|counts)$/.test(args[i - 1] || "") || /^(\/|~|\.\.?\/)/.test(v) || (v.includes("/") && fs.existsSync(path.resolve(ROOT, v)));
+    if (isPath && !readable(v)) return `"${a}" isn't one of your texts: paths can name your saved sources (scratchpad/sources/${ID}/), the corpora (${CORPORA}) and your helper folder (scratchpad/helpers-${ID}/).`;
+  }
+  return "";
+}
+
+function unreadable(p) {
+  const abs = resolve(p);
+  if (abs === DRAFT) return "Your draft is read with show_draft, and the statements left to answer with statements.";
+  if (under(abs, path.join(ROOT, "scratchpad", "lane-out"))) return "Your draft is read with show_draft and your statements with statements; nothing else here is part of your audit.";
+  if (under(abs, path.join(ROOT, "audits", "profiles")) || under(abs, path.join(ROOT, "audits", "people"))) return "Published audits aren't part of this audit: work from the sources.";
+  return `"${p}" isn't one of the files you can read: ${readList()}.`;
+}
+const readList = () => `your saved sources (scratchpad/sources/${ID}/), the corpora, downloaded books and the reference library (${CORPORA}/), your helper folder (scratchpad/helpers-${ID}/) and ${DOCS.map((f) => "audits/" + f).join(", ")}`;
+
+// The docs and the scripts' messages give commands as the session would type them in a shell; a tool-server session
+// has the tools instead, so they are rewritten into tool names, with the subject and draft (filled in) left out.
+const TOOL_OF = { passages: "passages", "check-quotes": "check_quotes", "set-fields": "set_fields", "set-answers": "set_answers", get: "fetch_page", wiki: "wikipedia", yt: "youtube", gutenberg: "gutenberg", "tie-source": "tie_source", "drop-source": "drop_source" };
+function toolNames(text) {
+  return String(text)
+    .replace(/The `DONE\.txt` files in `scratchpad\/lane-out\/` are the driver's: don't write to them\.\s*/g, "")
+    .replace(/(?:node )?(?:\S*\/)?corpora\/tools\/(\w+)\.js/g, "corpus $1")
+    .replace(/(?:node )?(?:scripts\/)?(set-fields)\.js <draft> --show/g, "show_draft")
+    .replace(/(?:node )?(?:scripts\/)?([\w-]+)\.js(?: (?:<id>|<draft>|\{\{id\}\}|<ID>))?/g, (m, n) => (TOOL_OF[n] ? TOOL_OF[n] : m))
+    .replace(new RegExp(`\\b(${Object.values(TOOL_OF).join("|")}) ${ID.replace(/-/g, "\\-")}\\b`, "g"), "$1");
+}
+
+const clean = (v) => String(v ?? "").replace(/[\t\n\r]+/g, " ").trim();
+function log(file, fields) {
+  try { fs.appendFileSync(path.join(ROOT, "scratchpad", "lane-out", file), [new Date().toISOString(), ID, ...fields.map(clean)].join("\t") + "\n"); } catch {}
+}
+let outN = 0;
+function cap(text) {
+  if (text.length <= MAX_OUT) return text;
+  fs.mkdirSync(HELPERS, { recursive: true });
+  const file = path.join(HELPERS, `output-${Date.now()}-${++outN}.txt`);
+  fs.writeFileSync(file, text);
+  const shown = text.slice(0, MAX_OUT), lines = shown.split("\n").length;
+  return `${shown}\n\n[output cut at ${MAX_OUT} characters; the whole of it is in ${path.relative(ROOT, file)}: read_text it from line ${lines}]`;
+}
+
+function run(cmd, args, input) {
+  return new Promise((res) => {
+    const c = spawn(cmd, args, { cwd: ROOT, env: { ...process.env, AUDIT_LANE: "1" }, stdio: ["pipe", "pipe", "pipe"] });
+    let out = "", err = "";
+    const t = setTimeout(() => c.kill("SIGTERM"), 15 * 60000);
+    c.stdout.on("data", (d) => (out += d)); c.stderr.on("data", (d) => (err += d));
+    c.on("close", (code) => { clearTimeout(t); res({ code, text: (out + (err ? (out ? "\n" : "") + err : "")).trim() || `(no output; exit ${code})` }); });
+    c.stdin.end(input || "");
+  });
+}
+const node = (script, args, input) => run(process.execPath, [path.join(__dirname, script), ...args], input).then((r) => ({ ...r, text: toolNames(r.text) }));
+const help = (file) => { const r = spawnSync(process.execPath, [file, "--help"], { cwd: ROOT, encoding: "utf8", timeout: 20000 }); return ((r.stdout || "") + (r.stderr || "")).trim(); };
+const ARGS = { type: "array", items: { type: "string" }, description: "The arguments after the subject id or draft path in the usage above." };
+const bound = (what) => `The subject (\`${ID}\`) and its draft are filled in: pass ${what}.\n\n`;
+const peopleFlag = PEOPLE ? ["--people"] : [];
+const draftDir = ["--dir", path.relative(ROOT, OUTDIR)];
+
+const CORPUS_TOOLS = ["aushansard", "congresstweets", "crec", "euspeech", "hansard", "howtheyvote", "jsonlsearch", "knesset", "legi", "lexfridman", "marxists", "mediasum", "miller", "parlamint", "sots", "trumptweets", "ungdc", "unsc", "voteview", "wef"]
+  .filter((t) => fs.existsSync(path.join(CORPORA, "tools", `${t}.js`)));
+
+const TOOLS = {
+  statements: {
+    description: "Prints the statements file: each open statement's id and text, by theme. A statement you write with set_answers leaves it.",
+    schema: {}, call: () => ({ text: fs.existsSync(STATEMENTS) ? fs.readFileSync(STATEMENTS, "utf8") : "(no statements file: every statement is answered)" }),
+  },
+  read_text: {
+    description: `Reads a text file a line range at a time (default 300 lines), or lists a directory. It opens ${readList()}. Use passages to find where to read.`,
+    schema: { path: { type: "string" }, from: { type: "integer", description: "first line, from 1" }, to: { type: "integer", description: "last line" } }, required: ["path"],
+    call: ({ path: p, from, to }) => {
+      const abs = readable(p || "");
+      if (!abs) return { error: unreadable(p || "") };
+      if (!fs.existsSync(abs)) return { error: `${p}: no such file or directory` };
+      if (fs.statSync(abs).isDirectory()) return { text: fs.readdirSync(abs, { withFileTypes: true }).map((e) => e.name + (e.isDirectory() ? "/" : "")).sort().join("\n") || "(empty)" };
+      let buf = fs.readFileSync(abs);
+      if (abs.endsWith(".gz")) buf = require("zlib").gunzipSync(buf);
+      let body = buf.toString("utf8");
+      if (DOCS.some((f) => abs === path.join(ROOT, "audits", f))) body = toolNames(body);
+      const lines = body.split("\n"), a = Math.max(1, from || 1), b = Math.min(lines.length, to || a + 299);
+      return { text: `${p}, lines ${a}-${b} of ${lines.length}\n` + lines.slice(a - 1, b).map((l, i) => `${a + i}\t${l}`).join("\n") };
+    },
+  },
+  notes: {
+    description: `Your own notes for this subject (scratchpad/helpers-${ID}/notes.md), kept across compaction and restarts: "read", "append" text, or "replace" the whole of it.`,
+    schema: { action: { type: "string", enum: ["read", "append", "replace"] }, text: { type: "string" } }, required: ["action"],
+    call: ({ action, text }) => {
+      fs.mkdirSync(HELPERS, { recursive: true });
+      if (action === "read") return { text: fs.existsSync(NOTES) ? fs.readFileSync(NOTES, "utf8") : "(no notes yet)" };
+      if (action === "append") fs.appendFileSync(NOTES, (text || "") + "\n"); else fs.writeFileSync(NOTES, text || "");
+      return { text: "saved" };
+    },
+  },
+  passages: { help: "passages.js", description: bound("the regex and options as args"), schema: { args: ARGS }, required: ["args"], call: ({ args }) => node("passages.js", [ID, ...args]) },
+  check_quotes: { help: "check-quotes.js", description: bound("the quote lines as `quotes`"), schema: { quotes: { type: "string", description: "one per line: s4<TAB>quote" } }, required: ["quotes"], call: ({ quotes }) => node("check-quotes.js", [DRAFT, "-"], quotes) },
+  show_draft: { description: "Prints the draft's fields (sources, scope, aliases and the rest).", schema: {}, call: () => node("set-fields.js", [DRAFT, "--show", ...peopleFlag]) },
+  set_fields: { help: "set-fields.js", description: bound("the JSON object as `json` (for --show, use show_draft)"), schema: { json: { type: "string" } }, required: ["json"], call: ({ json }) => node("set-fields.js", [DRAFT, "-", ...peopleFlag], json) },
+  set_answers: { help: "set-answers.js", description: bound("the answer lines as `rows`"), schema: { rows: { type: "string", description: "one per line: id<TAB>value<TAB>s1,s2<TAB>rationale" } }, required: ["rows"], call: ({ rows }) => node("set-answers.js", [DRAFT, "-"], rows) },
+  fetch_page: { help: "get.js", description: bound("the url and options as args"), schema: { args: ARGS }, required: ["args"], call: ({ args }) => node("get.js", [ID, ...args]) },
+  wikipedia: { help: "wiki.js", description: "Pass the title or URL and options as args.\n\n", schema: { args: ARGS }, required: ["args"], call: ({ args }) => node("wiki.js", args) },
+  gutenberg: { help: "gutenberg.js", description: "Pass the arguments in the usage above as args.\n\n", schema: { args: ARGS }, required: ["args"], call: ({ args }) => node("gutenberg.js", args) },
+  youtube: { help: "yt.js", description: "Pass the arguments in the usage above as args.\n\n", schema: { args: ARGS }, required: ["args"], call: ({ args }) => node("yt.js", args) },
+  tie_source: { help: "tie-source.js", description: bound("the source id as args (the draft's folder and --people are added)"), schema: { args: ARGS }, required: ["args"], call: ({ args }) => node("tie-source.js", [ID, ...args, ...draftDir, ...peopleFlag]) },
+  drop_source: { help: "drop-source.js", description: bound("the source id and options as args (the draft's folder and --people are added)"), schema: { args: ARGS }, required: ["args"], call: ({ args }) => node("drop-source.js", [ID, ...args, ...draftDir, ...peopleFlag]) },
+  corpus: {
+    description: `Searches a local corpus with its lookup tool (the corpora's README.md, read with read_text, says what each holds): ${CORPUS_TOOLS.join(", ")}. Pass args ["--help"] for a tool's usage.`,
+    schema: { tool: { type: "string", enum: CORPUS_TOOLS }, args: { type: "array", items: { type: "string" } } }, required: ["tool", "args"],
+    call: ({ tool, args }) => CORPUS_TOOLS.includes(tool) ? run(process.execPath, [path.join(CORPORA, "tools", `${tool}.js`), ...args]).then((r) => ({ ...r, text: toolNames(r.text) })) : { error: `no corpus tool "${tool}"` },
+  },
+  mark_done: {
+    description: "Marks your audit finished, once you have searched for every statement the statements tool lists. The driver then validates the draft and sends back what to fix.",
+    schema: {}, call: () => { fs.writeFileSync(path.join(OUTDIR, `${ID}.done`), ""); return { text: "marked done: end your turn" }; },
+  },
+  report_issue: {
+    description: "Tell the maintainer about a problem in your work: a tool you need and don't have, a tool that fails or gives a wrong or confusing result, or an instruction that is unclear or contradicts another. Say what happened and what you needed. Then go on with what you have.",
+    schema: { kind: { type: "string", enum: ["missing tool", "tool problem", "unclear instruction", "other"] }, what: { type: "string", description: "what happened, or what the tool would do" }, why: { type: "string", description: "what you were trying to do" } }, required: ["kind", "what", "why"],
+    call: ({ kind, what, why }) => {
+      log("session-issues.tsv", [kind, what, why]);
+      return { text: "noted for the maintainer" };
+    },
+  },
+};
+// Only for an ideology with no color yet; the driver's first message says so and gives the format.
+let hasColor = true; try { hasColor = !!JSON.parse(fs.readFileSync(path.join(ROOT, "audits", "ideology-colors.json"), "utf8"))[ID]; } catch {}
+if (!PEOPLE && !hasColor) TOOLS.set_color = {
+  description: "Writes the ideology's color entry, as a JSON object in the format the task message gives.",
+  schema: { json: { type: "string" } }, required: ["json"],
+  call: ({ json }) => { try { JSON.parse(json); } catch (e) { return { error: `not JSON: ${e.message}` }; } fs.writeFileSync(path.join(OUTDIR, `${ID}.color.json`), json); return { text: "saved" }; },
+};
+
+const toolList = () => Object.entries(TOOLS).map(([name, t]) => ({
+  name,
+  description: t.help ? t.description + toolNames(help(path.join(__dirname, t.help))) : t.description,
+  inputSchema: { type: "object", properties: t.schema, required: t.required || [] },
+}));
+
+async function callTool(name, input) {
+  const t = TOOLS[name];
+  if (!t) return { error: `no tool "${name}"` };
+  // The --help usages start with <id> or <draft>, which the server fills in: one passed anyway is dropped (the pilot
+  // session passed the id to fetch_page, and get.js refused the call).
+  // A first arg equal to the id with nothing after it, or only options, is the search itself (passages "reactionary").
+  const a = input.args;
+  if (Array.isArray(a) && a.length > 1 && !String(a[1]).startsWith("-") && (a[0] === ID || path.resolve(ROOT, String(a[0])) === DRAFT)) input = { ...input, args: a.slice(1) };
+  const args = [...(input.args || [])];
+  if (Array.isArray(input.args)) input = { ...input, args: input.args.map((x) => { const r = resolve(x); return r !== path.resolve(ROOT, String(x)) && /^(\/|reference)/.test(String(x)) ? r : x; }) };
+  const bad = name === "wikipedia" || name === "youtube" || name === "gutenberg" || name === "fetch_page" ? "" : checkArgs(args);
+  if (bad) return { error: bad };
+  try { return await t.call(input || {}); } catch (e) { return { error: e.message }; }
+}
+
+// MCP over stdio: one JSON-RPC message per line.
+const send = (m) => process.stdout.write(JSON.stringify(m) + "\n");
+let buf = "";
+process.stdin.on("data", (d) => {
+  buf += d;
+  let i;
+  while ((i = buf.indexOf("\n")) >= 0) {
+    const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+    if (line) handle(line);
+  }
+});
+async function handle(line) {
+  let m; try { m = JSON.parse(line); } catch { return; }
+  const reply = (result) => send({ jsonrpc: "2.0", id: m.id, result });
+  if (m.id === undefined) return; // notifications
+  if (m.method === "initialize") return reply({ protocolVersion: m.params?.protocolVersion || "2025-06-18", capabilities: { tools: {} }, serverInfo: { name: "audit", version: "1" } });
+  if (m.method === "tools/list") return reply({ tools: toolList() });
+  if (m.method === "tools/call") {
+    const r = await callTool(m.params?.name, m.params?.arguments || {});
+    const text = r.error || cap(String(r.text ?? "")), failed = !!r.error || (r.code !== undefined && r.code !== 0);
+    if (failed) log("tool-errors.tsv", [m.params?.name, JSON.stringify(m.params?.arguments || {}).slice(0, 500), text.slice(0, 500)]);
+    return reply({ content: [{ type: "text", text }], isError: failed });
+  }
+  if (m.method === "ping") return reply({});
+  send({ jsonrpc: "2.0", id: m.id, error: { code: -32601, message: `unknown method ${m.method}` } });
+}

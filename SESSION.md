@@ -94,3 +94,21 @@ a later pass's draft is not a copy of it.
   Bash: no subagents, so it does the whole audit itself, on its own model.
 - **What it can't search, and the tools particular sites need.** `get.js` and the fetch hook print the tool to use
   when a session reaches for such a site.
+
+## With `--tool-server` (Claude)
+
+`lane.js --tool-server` replaces the shell and file tools with `scripts/audit-tools.js`, an MCP server bound to the
+subject and its draft, plus WebSearch (`sessionOnce`). Then:
+
+- **Its tools** are the audit scripts by name (passages, set_answers, set_fields, show_draft, check_quotes, fetch_page,
+  wikipedia, youtube, gutenberg, tie_source, drop_source, corpus), `statements`, `read_text`, `notes`, `mark_done`,
+  `report_issue` and, for an ideology with no color, `set_color`. Each script tool's description is its `--help`.
+- **It reads** only its saved sources, its helper folder, the corpora (the reference library included, which
+  `reference/` names) and the docs in `DOCS`. The docs, the help texts and the scripts' output give commands as tool
+  names (`toolNames`).
+- **Its messages** name the draft, the statements tool and `mark_done` instead of paths (`DRAFT_REF`, `TOOLS_NOTE`),
+  and its system prompt drops the working-directory and hooks sentence (`systemPrompt`).
+- **What goes wrong** is logged: failed calls in `scratchpad/lane-out/tool-errors.tsv`, and what the session reports
+  with report_issue in `scratchpad/lane-out/session-issues.tsv`.
+- **Claude Code still adds** a line naming the Agent SDK, the account's email address in a reminder and an
+  environment block; `--system-prompt-file` doesn't remove them.

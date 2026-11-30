@@ -16,12 +16,13 @@ process.stdin.on("data", (d) => (input += d)).on("end", () => {
   if (!j.session_id || !/^[\w-]+$/.test(j.session_id)) return;
   const dir = path.join(process.env.CLAUDE_PROJECT_DIR || path.join(__dirname, "..", ".."), "scratchpad", "lane-out", ".write-reminder");
   const file = path.join(dir, j.session_id);
-  const wrote = j.tool_name === "Bash" && WRITES.test(String((j.tool_input || {}).command || ""));
+  const server = String(j.tool_name || "").startsWith("mcp__audit__"); // scripts/audit-tools.js (lane.js --tool-server)
+  const wrote = j.tool_name === "mcp__audit__set_answers" || (j.tool_name === "Bash" && WRITES.test(String((j.tool_input || {}).command || "")));
   let n = 0; try { n = +fs.readFileSync(file, "utf8") || 0; } catch {}
   n = wrote ? 0 : n + 1;
   try { fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(file, String(n)); } catch {}
   if (n === 0 || n % REMIND_EVERY) return;
   const draft = process.env.AUDIT_DRAFT ? path.relative(process.env.CLAUDE_PROJECT_DIR || process.cwd(), process.env.AUDIT_DRAFT) : "<draft>";
   process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: "PostToolUse",
-    additionalContext: `${n} tool calls since your last set-answers.js write: write the answers your sources have stated so far (\`node scripts/set-answers.js ${draft} <file | ->\`, one per line \`id<TAB>value<TAB>s1,s2<TAB>rationale\`), then go on searching.` } }));
+    additionalContext: `${n} tool calls since your last ${server ? "set_answers" : "set-answers.js"} write: write the answers your sources have stated so far (${server ? "set_answers" : `\`node scripts/set-answers.js ${draft} <file | ->\``}, one per line \`id<TAB>value<TAB>s1,s2<TAB>rationale\`), then go on searching.` } }));
 });

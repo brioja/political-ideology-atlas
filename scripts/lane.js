@@ -4,6 +4,7 @@
 //   node scripts/lane.js --engine codex|claude [--kind people|ideologies] [--lane <name>] [--until HH:MM] [--resumes 6] [--dry]
 //                        [--model sonnet|opus|<codex model>] [--effort high] [--subjects id --compare <git rev>]
 //                        [--subjects id,id --gap-exception "<why> (<maintainer>, <date>)"]
+//                        [--tool-server]   (Claude: only the audit tool server, scripts/audit-tools.js, and WebSearch)
 // --subjects audits only these, in this order, then stops (a test of a change); --gap-exception marks each pass it
 // integrates as exempt from the re-audit gap (validate.js), for a maintainer-approved early pass.
 // --compare <rev> reruns a pass side by side (Brandon, 2026-11-27: Haiku against a Sonnet pass, for cost per answer):
@@ -78,7 +79,7 @@ const HELP = () => { const l = fs.readFileSync(__filename, "utf8").split("\n"); 
   const VALUED = ["--engine", "--kind", "--lane", "--until", "--resumes", "--subjects", "--gap-exception", "--model", "--effort", "--compare"], a = process.argv.slice(2), bad = [];
   for (let i = 0; i < a.length; i++) {
     if (VALUED.includes(a[i])) { if (a[i + 1] === undefined || a[i + 1].startsWith("--")) bad.push(`${a[i]} needs a value`); else i++; }
-    else if (!["--dry", "--help", "-h"].includes(a[i])) bad.push(`unknown argument "${a[i]}"`);
+    else if (!["--dry", "--tool-server", "--help", "-h"].includes(a[i])) bad.push(`unknown argument "${a[i]}"`);
   }
   if (a.includes("--help") || a.includes("-h")) { console.log(HELP()); process.exit(0); }
   if (bad.length) { console.error(`${bad.join("\n")}\n\n${HELP()}`); process.exit(1); }
@@ -194,7 +195,13 @@ function nextSubject() {
 }
 
 // ---- sessions ----
-const COLOR = (id) => PEOPLE ? "" : ` If audits/ideology-colors.json has no entry for \`${id}\`, write one to scratchpad/lane-out/${LANE}/${id}.color.json following CONTRIBUTING.md "Ideology colors" (the format of that file's entries).`;
+// The color request goes only to a subject with no entry yet, and carries the entry's format and the rule
+// (CONTRIBUTING.md, "Ideology colors"), so the session needn't open audits/ideology-colors.json, 1,271 entries
+// (Brandon, 2026-11-29: "let the session see only things it needs").
+const COLOR_FORMAT = '{"colors": [{"name": "green", "hex": "#2E8B57"}], "basis": "flag | party | symbol | known | inherited | guess", "source": "<url>", "note": "<what the color comes from>", "verified": false}';
+const COLOR_RULE = `Use the color tradition a source documents (its flag, a party's color, its symbol); where none is documented, a best guess grounded in its imagery, with "basis": "guess" and a note starting "guess: ". Add "verified": false when it comes from general knowledge rather than a source you looked up. The format: ${COLOR_FORMAT}`;
+const hasColor = (id) => { try { return !!JSON.parse(fs.readFileSync(path.join(ROOT, "audits", "ideology-colors.json"), "utf8"))[id]; } catch { return true; } };
+const COLOR = (id) => PEOPLE || hasColor(id) ? "" : ` The ideology has no color on the site yet: ${TOOL_SERVER ? "give it one with set_color" : `write one to scratchpad/lane-out/${LANE}/${id}.color.json`}. ${COLOR_RULE}`;
 // A later pass starts from a draft the driver seeds from the committed audit, without its Wikipedia citations
 // (scripts/cleanup.js dropWikipedia; Brandon, 2026-11-26), notes, scope or reasons for its nulls; prepare() below then
 // takes out what fails today's rules and keeps the remaining answers from the session.
@@ -316,7 +323,7 @@ const savedThread = (id) => { try { const [e, t] = fs.readFileSync(sessionFile(i
 // answers instead of researching). Neither what a session can't search nor the special tools for particular sites are
 // listed (Brandon, 2026-11-26: clutter that confuses the task): get.js and no-direct-fetch.js print the tool to use
 // when a session reaches for such a site.
-const SEARCH = (id) => `local texts (the local corpora, ~/.cache/political-ideology-atlas/corpora/, listed in its README.md; the maintainer's reference library; the books downloaded on the subject, scratchpad/sources/${id}/${PEOPLE ? "" : ` and ~/.cache/political-ideology-atlas/corpora/ideology-books/${id}/`}) and the web (web searches, \`node scripts/get.js ${id} <url>\`, scripts/wiki.js and scripts/yt.js).`;
+const SEARCH = (id) => `local texts (the local corpora, ~/.cache/political-ideology-atlas/corpora/, listed in its README.md; the maintainer's reference library, in its reference/ folder; the books downloaded on the subject, scratchpad/sources/${id}/${PEOPLE ? "" : ` and ~/.cache/political-ideology-atlas/corpora/ideology-books/${id}/`}) and the web (${TOOL_SERVER ? "WebSearch, fetch_page, wikipedia and youtube" : `web searches, \`node scripts/get.js ${id} <url>\`, scripts/wiki.js and scripts/yt.js`}).`;
 // The statements a session answers are listed in <id>.statements.txt, and its file holds only their answers
 // (prepare): the answers that pass today's rules are kept aside, so there is nothing to carry on from (Brandon,
 // 2026-11-26). Each statement is searched for, and the end condition names that (Brandon, 2026-11-26: with "When the
@@ -324,12 +331,21 @@ const SEARCH = (id) => `local texts (the local corpora, ~/.cache/political-ideol
 // Each answer is written as soon as a source states it (Brandon, 2026-11-29: with "one by one", Haiku sessions
 // researched first and wrote late, so compaction and the usage limit lost what they had found; 53 of 172 wrote nothing).
 const statementsFile = (id) => path.join(OUT, `${id}.statements.txt`);
-const ANSWER_RULE = (id) => `Answer the statements listed in scratchpad/lane-out/${LANE}/${id}.statements.txt, in scratchpad/lane-out/${LANE}/${id}.json, from ${SEARCH(id)}${PEOPLE ? " A listed statement that already has an answer rests on the person's words alone: their record (acts) on that statement outweighs it (record over words, audits/AUDIT_RULES.md); look for one, and with no record leave the answer as it is." : ""} Number new sources on from the existing ones.${PEOPLE ? "" : " If a text gives another name for the ideology that \"aliases\" lacks, add it with its reason and evidence (audits/PROMPT_IDEOLOGIES.md, Aliases)."} Write each answer with set-answers.js as soon as a source states the subject's position, then go on searching. This keeps the statements file short and saves your answers if the context is compacted. When you have searched for every statement in the file, create the empty file scratchpad/lane-out/${LANE}/${id}.done and end your turn; don't run validate.js (the driver validates the file and sends back what to fix).`;
+// In tool-server mode a session reaches its draft, statements and done mark only through tools, so the messages name
+// those instead of paths.
+const DRAFT_REF = (id) => TOOL_SERVER ? "your draft" : `scratchpad/lane-out/${LANE}/${id}.json`;
+const ANSWER_RULE = (id) => `Answer the statements ${TOOL_SERVER ? "the statements tool lists" : `listed in scratchpad/lane-out/${LANE}/${id}.statements.txt`}, in ${DRAFT_REF(id)}, from ${SEARCH(id)}${PEOPLE ? " A listed statement that already has an answer rests on the person's words alone: their record (acts) on that statement outweighs it (record over words, audits/AUDIT_RULES.md); look for one, and with no record leave the answer as it is." : ""} Number new sources on from the existing ones.${PEOPLE ? "" : " If a text gives another name for the ideology that \"aliases\" lacks, add it with its reason and evidence (audits/PROMPT_IDEOLOGIES.md, Aliases)."} Write each answer with ${TOOL_SERVER ? "set_answers" : "set-answers.js"} as soon as a source states the subject's position, then go on searching. This keeps ${TOOL_SERVER ? "the statements list" : "the statements file"} short and saves your answers if the context is compacted. When you have searched for every statement, ${TOOL_SERVER ? "call mark_done and end your turn (the driver validates the draft and sends back what to fix)" : `create the empty file scratchpad/lane-out/${LANE}/${id}.done and end your turn; don't run validate.js (the driver validates the file and sends back what to fix)`}.`;
 // An ideology's session first does what PROMPT_IDEOLOGIES.md section 2 settles (scope, sources, aliases, key figure, key works),
 // then the answers, in the same session (Brandon, 2026-11-27).
-const SCOPE = (id) => PEOPLE ? "" : `First do audits/PROMPT_IDEOLOGIES.md sections 1 and 2: find the defining sources and write the scope, sources, aliases, key figure and key works into scratchpad/lane-out/${LANE}/${id}.json (completing what the file already has).${otherNames(id)} Then: `;
-const START = (id) => `Follow audits/PROMPT_LANE.md. Your subject is \`${id}\`. ${SCOPE(id)}${ANSWER_RULE(id)}${COLOR(id)}${namesakeBooks(id)}${booksAtStart(id)}${prepNote(id)}`;
-const RESUME = (id) => `Go on with \`${id}\` where you left off, through to creating scratchpad/lane-out/${LANE}/${id}.done.`;
+const SCOPE = (id) => PEOPLE ? "" : `First do audits/PROMPT_IDEOLOGIES.md sections 1 and 2: find the defining sources and write the scope, sources, aliases, key figure and key works into ${DRAFT_REF(id)} (completing what it already has).${otherNames(id)} Then: `;
+const START = (id) => `Follow audits/PROMPT_LANE.md. Your subject is \`${id}\`. ${SCOPE(id)}${ANSWER_RULE(id)}${COLOR(id)}${namesakeBooks(id)}${booksAtStart(id)}${prepNote(id)}${TOOL_SERVER ? TOOLS_NOTE : ""}`;
+// --tool-server (Brandon, 2026-11-29: "I guess audit tool server it is, then"): a Claude session gets only the audit tool
+// server (scripts/audit-tools.js, bound to its subject and draft) and WebSearch, in place of Bash, Read, Write, Edit,
+// Grep and Glob. The docs still name the scripts; this maps them to the tools. What goes wrong it reports with
+// report_issue (scratchpad/lane-out/session-issues.tsv); the server logs failed calls itself (tool-errors.tsv).
+const TOOL_SERVER = process.argv.includes("--tool-server");
+const TOOLS_NOTE = "\n\nYour tools are this session's audit tools and WebSearch; the docs give each command as its tool, with the subject and draft filled in for you. If you need a tool you don't have, a tool fails or gives a confusing result, or an instruction is unclear, report it with report_issue, then go on with what you have.";
+const RESUME = (id) => `Go on with \`${id}\` where you left off, through to ${TOOL_SERVER ? "calling mark_done" : `creating scratchpad/lane-out/${LANE}/${id}.done`}.`;
 // A saved copy of each cited source that has none (scripts/save-sources.js), so the check below can run on it rather
 // than the session getting "no saved copy to check" (Brandon, 2026-11-27: fidelismo).
 function saveSources(id, when) {
@@ -505,7 +521,7 @@ function prepare(id, when) {
   if (gap.length) return gap.join("\n");
   const lines = all.map((l) => `- ${l.replace(/^error:\s*/, "")}`);
   const ids = hideSettled(id);
-  prepNotes.set(id, lines.length ? `\n\nvalidate.js reports these problems in scratchpad/lane-out/${LANE}/${id}.json; fix each:\n${lines.join("\n")}` : "");
+  prepNotes.set(id, lines.length ? `\n\nvalidate.js reports these problems in ${DRAFT_REF(id)}; fix each:\n${lines.join("\n")}` : "");
   log(`${id}:${when} ${ids.length} statement(s) to answer${lines.length ? `, ${lines.length} other problem(s) for the session to fix` : ""}`);
   return "";
 }
@@ -518,7 +534,7 @@ function prepNote(id) {
 const otherErrors = (id) => errorsIn(["--dir", path.relative(ROOT, OUT)], id).split("\n").filter((l) => l.trim() && !/no answer for '|statements? ha(s|ve) no answer yet/.test(l)).join("\n");
 // No validate.js command in it: a hook refuses that in a session, and monarchism-in-brazil's three fix rounds
 // (2026-11-29) were spent asking to run it.
-const FIX = (id, errors) => `validate.js reports these errors in scratchpad/lane-out/${LANE}/${id}.json:\n${errors}\nFix them with the tools in audits/PROMPT_LANE.md, Tools, and reply; the driver validates the file again.`;
+const FIX = (id, errors) => `validate.js reports these errors in ${DRAFT_REF(id)}:\n${errors}\nFix them with ${TOOL_SERVER ? "your tools" : "the tools in audits/PROMPT_LANE.md, Tools,"} and reply; the driver validates ${TOOL_SERVER ? "the draft" : "the file"} again.`;
 
 // Why a child process failed, for the log: an uncaught error's message and where it was thrown, not the last lines of
 // its stack trace (2026-11-22: six audits logged "tests failed: } /  / Node.js v24.14.0" for a test.js assertion);
@@ -545,6 +561,13 @@ const ISOLATED = { ENABLE_CLAUDEAI_MCP_SERVERS: "false", CLAUDE_CODE_DISABLE_AUT
 // "quick and cheap" or "several times the cost". At high effort without the reminder, web sessions still stopped after a
 // few searches (Brandon, 2026-11-26).
 const SYSTEM_PROMPT = path.join(__dirname, "lane-system-prompt.md");
+// A tool-server session has no working directory or hooks to be told about: its copy drops that sentence.
+function systemPrompt() {
+  if (!TOOL_SERVER) return SYSTEM_PROMPT;
+  const file = path.join(OUT, "system-prompt.md");
+  fs.writeFileSync(file, fs.readFileSync(SYSTEM_PROMPT, "utf8").replace(/Your working directory is the repository root\. Hooks may refuse a tool call; the refusal says what to use instead\. /, ""));
+  return file;
+}
 // A session that hits the account's usage limit ("You've hit your 5-hour limit · resets 2pm (America/New_York)") is
 // resumed once the limit resets, in the same session and with the same message; the wait doesn't count as one of the
 // RESUMES. Before, every resume failed at once on the limit and the subject was left for a restart by hand, which
@@ -589,7 +612,14 @@ async function sessionOnce(prompt, thread, env = {}) {
     r = await runAsync("codex", thread ? ["exec", "resume", ...common, thread, prompt] : ["exec", ...common, "-C", ROOT, prompt], env);
     for (const line of (r.stdout || "").split("\n")) { try { const e = JSON.parse(line); if (e.type === "thread.started") id = e.thread_id; } catch {} }
   } else {
-    r = await runAsync("claude", ["-p", prompt, "--model", CLAUDE_MODEL, "--effort", EFFORT, "--system-prompt-file", SYSTEM_PROMPT, "--output-format", "json", "--dangerously-skip-permissions", "--tools", LANE_TOOLS, "--strict-mcp-config", ...(thread ? ["--resume", thread] : [])], env);
+    let tools = ["--tools", LANE_TOOLS];
+    if (TOOL_SERVER && env.AUDIT_DRAFT) {
+      const id = path.basename(env.AUDIT_DRAFT, ".json"), cfg = path.join(OUT, `${id}.mcp.json`);
+      fs.writeFileSync(cfg, JSON.stringify({ mcpServers: { audit: { command: process.execPath, args: [path.join(__dirname, "audit-tools.js")], env: { AUDIT_ID: id, AUDIT_DRAFT: env.AUDIT_DRAFT, AUDIT_PEOPLE: PEOPLE ? "1" : "0" } } } }, null, 2));
+      tools = ["--tools", "WebSearch", "--mcp-config", cfg];
+      env = { ...env, ENABLE_TOOL_SEARCH: "false" };
+    }
+    r = await runAsync("claude", ["-p", prompt, "--model", CLAUDE_MODEL, "--effort", EFFORT, "--system-prompt-file", systemPrompt(), "--output-format", "json", "--dangerously-skip-permissions", ...tools, "--strict-mcp-config", ...(thread ? ["--resume", thread] : [])], env);
     try {
       const out = JSON.parse(r.stdout);
       id = out.session_id || id;
