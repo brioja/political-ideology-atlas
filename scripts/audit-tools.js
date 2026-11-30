@@ -85,7 +85,7 @@ const ownFile = (x) => {
   x = String(x);
   if (x.includes("/") || fs.existsSync(path.resolve(ROOT, x))) return undefined;
   const exact = OWN.map((d) => path.join(d, x)).find((f) => fs.existsSync(f));
-  if (exact || x.length < 12) return exact;
+  if (exact || !/\.txt$/i.test(x) || x.length < 12) return exact; // only a file name (a Wikipedia title is no file)
   const stem = x.replace(/\.txt$/i, "").toLowerCase();
   const near = OWN.flatMap((d) => { try { return fs.readdirSync(d).filter((n) => /\.txt$/i.test(n) && n.toLowerCase().includes(stem)).map((n) => path.join(d, n)); } catch { return []; } });
   return near.length === 1 ? near[0] : undefined;
@@ -142,6 +142,9 @@ const ARGS = { type: "array", items: { type: "string" }, description: "The argum
 const bound = (what) => `The subject (\`${ID}\`) and its draft are filled in: pass ${what}.\n\n`;
 const peopleFlag = PEOPLE ? ["--people"] : [];
 const draftDir = ["--dir", path.relative(ROOT, OUTDIR)];
+// The draft's folder is the server's to give: a --dir the session passes (the help's example, or a helper folder; a
+// racism session's ended in a crash) is dropped, before the paths are checked.
+const noDir = (args) => args.filter((a, i) => a !== "--dir" && args[i - 1] !== "--dir" && !/^--dir=/.test(String(a)));
 
 const CORPUS_TOOLS = ["aushansard", "congresstweets", "crec", "euspeech", "hansard", "howtheyvote", "jsonlsearch", "knesset", "legi", "lexfridman", "marxists", "mediasum", "miller", "parlamint", "sots", "trumptweets", "ungdc", "unsc", "voteview", "wef"]
   .filter((t) => fs.existsSync(path.join(CORPORA, "tools", `${t}.js`)));
@@ -228,7 +231,7 @@ async function callTool(name, input) {
   // A first arg equal to the id with nothing after it, or only options, is the search itself (passages "reactionary").
   const a = input.args;
   if (Array.isArray(a) && a.length > 1 && !String(a[1]).startsWith("-") && (a[0] === ID || path.resolve(ROOT, String(a[0])) === DRAFT)) input = { ...input, args: a.slice(1) };
-  if (Array.isArray(input.args)) input = { ...input, args: input.args.map((x) => (ownFile(x) || fs.existsSync(resolve(String(x))) ? [String(x)] : String(x).split(",")).map((y) => { if (!y) return y; const r = resolve(y); return r !== path.resolve(ROOT, y) && !/^~/.test(y) ? r : ownFile(y) || y; }).join(",")) };
+  if (Array.isArray(input.args)) input = { ...input, args: noDir(input.args).map((x) => (ownFile(x) || fs.existsSync(resolve(String(x))) ? [String(x)] : String(x).split(",")).map((y) => { if (!y) return y; const r = resolve(y); return r !== path.resolve(ROOT, y) && !/^~/.test(y) ? r : ownFile(y) || y; }).join(",")) };
   const args = [...(input.args || [])];
   const bad = name === "wikipedia" || name === "youtube" || name === "gutenberg" || name === "fetch_page" ? "" : checkArgs(args);
   if (bad) return { error: bad };
