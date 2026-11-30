@@ -88,7 +88,8 @@ words; don't paste long passages.
 - The runner may hand you a text the maintainer supplied (a book you couldn't fetch yourself).
   Treat it as a primary source and search it the same way. Cite it as the published work, with the
   url of a publisher or library catalog page for it that you opened (e.g. openlibrary.org/isbn/…),
-  never a file path or download site. Name the chapter in each rationale that rests on it, and
+  never a file path or download site. Save its text as that page's copy
+  (`node scripts/add-source.js <id> <url> <file>`) so quotes from it can be checked. Name the chapter in each rationale that rests on it, and
   paraphrase rather than quote more than a short phrase. A text's claims about its own results are
   claims; answer from the positions it states.
 

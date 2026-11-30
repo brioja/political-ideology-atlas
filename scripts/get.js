@@ -209,16 +209,21 @@ function docTitle(url, file, verdict) {
 function save(id, url, file, verdict, extra) {
   const dir = path.join(__dirname, "..", "scratchpad", "sources", id);
   fs.mkdirSync(dir, { recursive: true });
-  const base = (extra.addedBy === "maintainer" ? "m-" : "") + url.replace(/^https?:\/\/(www\.)?/, "").replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").slice(0, 70);
+  const idxFile = path.join(dir, "index.json");
+  const idx = fs.existsSync(idxFile) ? JSON.parse(fs.readFileSync(idxFile, "utf8")) : [];
+  const list = Array.isArray(idx) ? idx : (idx.files = idx.files || []);
+  let base = (extra.addedBy === "maintainer" ? "m-" : "") + url.replace(/^https?:\/\/(www\.)?/, "").replace(/[^a-z0-9]+/gi, "-").replace(/^-|-$/g, "").slice(0, 70);
+  // A name another URL's copy already has gets a hash of this URL (catholic-social-teaching and illiberal-democracy,
+  // 2026-11-30: vatican.va encyclicals and miniszterelnok.hu speeches that shared their first 70 characters
+  // overwrote each other).
+  const taken = (b) => list.some((x) => x && x.url !== url && (x.file === b + ".txt" || x.original === b + ".html.gz" || x.original === b + ".pdf"));
+  if (taken(base)) base += "-" + require("crypto").createHash("sha1").update(url).digest("hex").slice(0, 8);
   const txt = base + ".txt";
   fs.writeFileSync(path.join(dir, txt), verdict.text.trim() + "\n");
   let original = null;
   if (verdict.kind === "pdf" && words(verdict.text) < 50) fs.copyFileSync(file, path.join(dir, (original = base + ".pdf")));
   if (verdict.kind === "html") fs.writeFileSync(path.join(dir, (original = base + ".html.gz")), zlib.gzipSync(fs.readFileSync(file)));
   const title = (docTitle(url, file, verdict) || verdict.text.split("\n").find((l) => l.trim().length > 10) || url).trim().slice(0, 120);
-  const idxFile = path.join(dir, "index.json");
-  const idx = fs.existsSync(idxFile) ? JSON.parse(fs.readFileSync(idxFile, "utf8")) : [];
-  const list = Array.isArray(idx) ? idx : (idx.files = idx.files || []);
   const entry = { file: txt, ...(original ? { original } : {}), title, url, downloaded: new Date().toISOString().slice(0, 10), ...extra };
   const i = list.findIndex((x) => x.url === url);
   if (i >= 0) list[i] = entry; else list.push(entry);

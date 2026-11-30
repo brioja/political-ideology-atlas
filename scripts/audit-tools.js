@@ -114,7 +114,7 @@ const readList = () => `your saved sources (scratchpad/sources/${ID}/), the corp
 
 // The docs and the scripts' messages give commands as the session would type them in a shell; a tool-server session
 // has the tools instead, so they are rewritten into tool names, with the subject and draft (filled in) left out.
-const TOOL_OF = { passages: "passages", "check-quotes": "check_quotes", "set-fields": "set_fields", "set-answers": "set_answers", get: "fetch_page", wiki: "wikipedia", yt: "youtube", gutenberg: "gutenberg", "tie-source": "tie_source", "drop-source": "drop_source" };
+const TOOL_OF = { passages: "passages", "check-quotes": "check_quotes", "set-fields": "set_fields", "set-answers": "set_answers", get: "fetch_page", wiki: "wikipedia", yt: "youtube", gutenberg: "gutenberg", "tie-source": "tie_source", "drop-source": "drop_source", "add-source": "save_book" };
 function toolNames(text) {
   return String(text)
     .replace(/The `DONE\.txt` files in `scratchpad\/lane-out\/` are the driver's: don't write to them\.\s*/g, "")
@@ -234,6 +234,20 @@ const TOOLS = {
     schema: { tool: { type: "string", enum: CORPUS_TOOLS }, args: { type: "array", items: { type: "string" } } }, required: ["tool", "args"],
     call: ({ tool, args }) => CORPUS_TOOLS.includes(tool) ? run(process.execPath, [path.join(CORPORA, "tools", `${tool}.js`), ...args]).then((r) => ({ ...r, text: toolNames(r.text) })) : { error: `no corpus tool "${tool}": corpus runs ${CORPUS_TOOLS.join(", ")}${TOOL_NAMES_HINT(tool)}` },
   },
+  // A downloaded book or reference-library text has no saved copy to check quotes against (christian-identity and
+  // pan-africanism, 2026-11-30: Barkun's book could not be quoted, so it was dropped). add-source.js saves it as the
+  // copy of the catalog page it is cited by (audits/AUDIT_RULES.md: a text the maintainer supplied).
+  save_book: {
+    description: "Saves a downloaded book or reference-library text (a file passages and read_text open) as the saved copy of the page you cite it by: its archive.org page, or a publisher or library catalog page for it that you opened. Quotes from the book then check against its text. Pass `file` (its path or file name) and `url`.",
+    schema: { file: { type: "string" }, url: { type: "string" } }, required: ["file", "url"],
+    call: ({ file, url }) => {
+      const abs = ownFile(file) || readable(file || "");
+      const books = [...OWN.slice(1), path.join(CORPORA, "reference")];
+      if (!abs || !fs.existsSync(abs) || !fs.statSync(abs).isFile() || !books.some((d) => under(abs, d))) return { error: `"${file}" isn't a downloaded book or reference-library text: name a file in ${books.map((d) => d.replace(os.homedir(), "~") + "/").join(" or ")}` };
+      if (!/^https?:\/\//.test(url || "")) return { error: "url: the page you cite the book by (its archive.org page, or a publisher or library catalog page you opened)" };
+      return node("add-source.js", [ID, url, abs]);
+    },
+  },
   mark_done: {
     description: "Marks your audit finished, once you have searched for every statement the statements tool lists. The driver then validates the draft and sends back what to fix.",
     schema: {}, call: () => { fs.writeFileSync(path.join(OUTDIR, `${ID}.done`), ""); return { text: "marked done: end your turn" }; },
@@ -298,7 +312,9 @@ async function handle(line) {
   if (m.method === "tools/list") return reply({ tools: toolList() });
   if (m.method === "tools/call") {
     const r = await callTool(m.params?.name, m.params?.arguments || {});
-    const text = r.error || cap(String(r.text ?? "")), failed = !!r.error || (r.code !== undefined && r.code !== 0);
+    // The statements list comes whole (make-america-great-again, 2026-11-30: a first pass's 561 statements were cut at
+    // MAX_OUT, and the rest took another read).
+    const text = r.error || (m.params?.name === "statements" ? String(r.text ?? "") : cap(String(r.text ?? ""))), failed = !!r.error || (r.code !== undefined && r.code !== 0);
     if (failed) log("tool-errors.tsv", [m.params?.name, JSON.stringify(m.params?.arguments || {}).slice(0, 500), text.slice(0, 500)]);
     return reply({ content: [{ type: "text", text }], isError: failed });
   }

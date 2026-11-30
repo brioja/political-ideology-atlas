@@ -45,12 +45,23 @@ function readText(file) {
 function rawSourceText(id, url) {
   const dir = path.join(LIB_DIR, id);
   const ix = path.join(dir, "index.json");
-  if (!fs.existsSync(ix)) return null;
-  let items;
-  try { const j = JSON.parse(fs.readFileSync(ix, "utf8")); items = Array.isArray(j) ? j : j.files || []; } catch { return null; }
+  let items = [];
+  try { const j = JSON.parse(fs.readFileSync(ix, "utf8")); items = Array.isArray(j) ? j : j.files || []; } catch {}
   const texts = items.filter((it) => it && it.file && sameUrl(it.url, url))
     .map((it) => { try { return readText(path.join(dir, it.file)); } catch { return null; } }).filter(Boolean);
-  return texts.length ? texts.join(" ") : null;
+  return texts.length ? texts.join(" ") : bookText(id, url);
+}
+// A downloaded book cited by its archive.org page, as the lane tells sessions to (neurodiversity, 2026-11-30: the
+// page had no saved copy, so the session cited the download URL instead): its text in the books folder.
+const BOOK_DIRS = ["ideology-books", "people-books"].map((d) => path.join(require("os").homedir(), ".cache", "political-ideology-atlas", "corpora", d));
+function bookText(id, url) {
+  for (const d of BOOK_DIRS) {
+    let j; try { j = JSON.parse(fs.readFileSync(path.join(d, id, "index.json"), "utf8")); } catch { continue; }
+    const t = (Array.isArray(j) ? j : j.books || []).filter((b) => b && b.file && (sameUrl(b.url, url) || sameUrl(b.text, url)))
+      .map((b) => { try { return fs.readFileSync(path.join(d, id, b.file), "utf8"); } catch { return null; } }).filter(Boolean);
+    if (t.length) return t.join(" ");
+  }
+  return null;
 }
 // Normalized text of each saved copy of `url` in the audit's library, or null if none.
 function sourceText(id, url) {

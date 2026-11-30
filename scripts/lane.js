@@ -494,7 +494,7 @@ function writeStatements(id, ids) {
     if (!byTheme.has(s.theme)) byTheme.set(s.theme, []);
     byTheme.get(s.theme).push(`${s.id}: ${s.text}`);
   }
-  fs.writeFileSync(statementsFile(id), `${set.size} statements, by theme.\n` + [...byTheme].map(([t, l]) => `\n## ${t || "Other"}\n${l.join("\n")}`).join("\n") + "\n");
+  fs.writeFileSync(statementsFile(id), require("./lib").statementsHeader(set.size) + "\n" + [...byTheme].map(([t, l]) => `\n## ${t || "Other"}\n${l.join("\n")}`).join("\n") + "\n");
   const old = statementsFile(id).replace(/\.txt$/, ".json");
   if (fs.existsSync(old)) fs.unlinkSync(old);
 }

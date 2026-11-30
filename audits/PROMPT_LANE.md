@@ -24,11 +24,11 @@ Audit the id the driver gives you, person or ideology.
 ## Tools
 
 - `node scripts/passages.js <id> <regex> [<regex> ...] [--in <dir | file | s2,s5>]` prints the paragraphs that match
-  in the subject's saved sources and downloaded books (and in each `--in` path, such as a corpus folder), with source
+  in the subject's saved sources and downloaded books (or only in the `--in` paths: a corpus folder, a book), with source
   id or file, line and, in a book, the page; a page of output at a time (`--page 2`). Several regexes, each bare or
   `label: regex`, are searched in one call, each under its own heading and paged on its own: search a theme's
   statements together (`<id> "death-penalty: capital punishment|execution" "military-superiority: army|navy" --brief`).
-  `--in s2,s5` or `--in <file>` searches only those. `--brief` gives one line per match, five per file
+  `--in s2,s5`, `--in <file>` or `--in <folder>` searches only those. `--brief` gives one line per match, five per file
   (`--brief 20` for more); `--files` counts matches per file. `--lines 120-180 <s4 | file>` reads a stretch of
   a text. Use these instead of reading whole texts.
   In `.jsonl` records (speech dumps) `--from`/`--to YYYY` keep a date range. `--counts <file>` takes one

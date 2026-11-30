@@ -108,7 +108,7 @@ if (listFile !== draftPath && fs.existsSync(listFile)) {
   // Theme headings with no statement left under them go too.
   const kept = lines.filter((l, i) => !/^## /.test(l) || lines.slice(i + 1).find((x) => /^(## |[\w-]+: )/.test(x))?.startsWith("## ") === false);
   const n = kept.filter((l) => /^[\w-]+: /.test(l)).length;
-  kept[0] = `${n} statements, by theme.`;
+  kept[0] = require("./lib").statementsHeader(n);
   fs.writeFileSync(listFile, kept.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd() + "\n");
   left = `; ${n} left to search in ${require("path").basename(listFile)}`;
   // The first theme left, to search next.

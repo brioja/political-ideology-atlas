@@ -6,8 +6,8 @@
 //   node scripts/passages.js <id> --counts <patterns-file | -> [--in ...] [--from ...] [--to ...]
 //   node scripts/passages.js <id> --lines <a-b> <s4 | file>
 // Searches scratchpad/sources/<id>/ and ~/.cache/political-ideology-atlas/corpora/ideology-books/<id>/ (the .txt, .md
-// and .jsonl files), plus each --in path (a corpus folder, a reference book). --in with source ids (s2,s5), or a file
-// of those folders named as the output names it, searches only those. A source's saved copy is found through the newest
+// and .jsonl files); --in searches only the paths, files and source ids (s2,s5) it names instead (a corpus folder, a
+// reference book). A source's saved copy is found through the newest
 // draft of <id> (scratchpad/lane-out/*/<id>.json, else the published audit), and labelled with its id ("s4:120" is
 // s4's line 120); other files of those folders by their name alone.
 // The regex is case-insensitive unless --case.
@@ -28,11 +28,11 @@
 // --lines prints lines a to b of a source (by id) or file, paragraphs joined, each headed by its first line number,
 // up to about 8,000 characters (it says where to go on from).
 const HELP = `- \`node scripts/passages.js <id> <regex> [<regex> ...] [--in <dir | file | s2,s5>]\` prints the paragraphs that match
-  in the subject's saved sources and downloaded books (and in each \`--in\` path, such as a corpus folder), with source
+  in the subject's saved sources and downloaded books (or only in the \`--in\` paths: a corpus folder, a book), with source
   id or file, line and, in a book, the page; a page of output at a time (\`--page 2\`). Several regexes, each bare or
   \`label: regex\`, are searched in one call, each under its own heading and paged on its own: search a theme's
   statements together (\`<id> "death-penalty: capital punishment|execution" "military-superiority: army|navy" --brief\`).
-  \`--in s2,s5\` or \`--in <file>\` searches only those. \`--brief\` gives one line per match, five per file
+  \`--in s2,s5\`, \`--in <file>\` or \`--in <folder>\` searches only those. \`--brief\` gives one line per match, five per file
   (\`--brief 20\` for more); \`--files\` counts matches per file. \`--lines 120-180 <s4 | file>\` reads a stretch of
   a text. Use these instead of reading whole texts.
   In \`.jsonl\` records (speech dumps) \`--from\`/\`--to YYYY\` keep a date range. \`--counts <file>\` takes one
@@ -157,9 +157,9 @@ if (LINES) {
   process.exit(0);
 }
 
-// --in naming the subject's own sources (ids, or a file of its library) searches only those.
-const mine = (x) => (whole(String(x)) ? [String(x)] : String(x).split(",")).every((s) => ID_RE.test(s) || [LIB, BOOKS].includes(path.dirname(resolve(s)[0])));
-const roots = ins.some(mine) ? ins.flatMap(resolve) : [LIB, BOOKS, ...ins.flatMap(resolve)];
+// --in searches only what it names: source ids, files, folders (Brandon, 2026-11-30: three sessions gave a reference
+// book or a corpus folder and got the subject's own sources first, the book's passages pushed off the page).
+const roots = [...new Set(ins.length ? ins.flatMap(resolve) : [LIB, BOOKS])];
 const named = new Set(roots);
 const files = [];
 const walk = (p) => {
