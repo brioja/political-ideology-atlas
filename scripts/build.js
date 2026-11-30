@@ -191,6 +191,24 @@ function keepLineOrder(rotated, k) {
       }
     }
   });
+  // A shown slot whose line has no name takes a line that holds a name no slot holds, biggest first, so a
+  // stable named line isn't left among the smaller lines while an unnamed one is drawn (Brandon, 2026-11-30:
+  // Globalism / Nationalism sat unnamed at line 9 by size while slot 8 held a line that failed the resampling test).
+  const placed = new Set((prev.MODEL.labels || []).filter(Boolean).map((lab) => `${lab.low}|${lab.high}`));
+  const unused = sets.filter((s) => !placed.has(`${s.ends[0].name}|${s.ends[1].name}`) && !placed.has(`${s.ends[1].name}|${s.ends[0].name}`));
+  for (let slot = 0; slot < Math.min(SHOWN, old.length) && unused.length; slot++) {
+    if (bySlot.has(slot)) continue;
+    for (let i = 0; i < k && !bySlot.has(slot); i++) {
+      if (taken.has(i)) continue;
+      const order = rotated[i].vector.map((w, j) => [w, j]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
+      const lo = new Set(order.slice(0, 10)), hi = new Set(order.slice(-10));
+      const holds = (end, top) => end.anchors.filter((id) => top.has(qi[id])).length >= Math.min(2, end.anchors.length);
+      const n = unused.findIndex(({ ends: [a, b] }) => (holds(a, lo) && holds(b, hi)) || (holds(b, lo) && holds(a, hi)));
+      if (n < 0) continue;
+      unused.splice(n, 1);
+      bySlot.set(slot, pairs.find((p) => p.i === i && p.slot === slot)); taken.add(i);
+    }
+  }
   for (const p of pairs) if (!bySlot.has(p.slot) && !taken.has(p.i)) { bySlot.set(p.slot, p); taken.add(p.i); }
   const free = rotated.slice(0, k).map((_, i) => i).filter((i) => !taken.has(i));
   const order = [];
