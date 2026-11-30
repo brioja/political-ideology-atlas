@@ -1,40 +1,16 @@
 {
   "id": "aryan-race",
   "name": "Aryan race",
-  "auditedAt": "2026-11-06",
-  "auditor": "claude-sonnet-5-5",
-  "rules": 3,
-  "summary": "The Aryan race is the nineteenth-century racial doctrine that a superior white 'Aryan' stock, in its fullest form the Germanic or Teutonic branch, created civilization by conquest and declines when its blood mixes with others. Gobineau gave it its scientific form, Chamberlain made it a creed of Teutonic destiny, and Nazi ideology adopted it as the 'master race' idea. Its own sources speak mainly to race, heredity, equality and racial mixing, and say little on economics, government or foreign policy.",
-  "scope": "The Aryan race as a racial theory: Gobineau's Essay on the Inequality of Human Races (1853-55) and Chamberlain's Foundations of the Nineteenth Century (1899), as the Holocaust Encyclopedia and the Gale encyclopedias present them. It leaves out the Nazi regime's programmes and laws (National Socialism has its own entry), Nordicism, and the linguistic sense of Aryan (Indo-Iranian speakers).",
+  "auditedAt": "2026-11-30",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "rules": 8,
   "aliases": [],
   "keyFigures": [],
   "wikipedia": "https://en.wikipedia.org/wiki/Aryan_race",
-  "furtherReading": [
-    {
-      "title": "Nazi Racism (Holocaust Encyclopedia)",
-      "url": "https://encyclopedia.ushmm.org/content/en/article/nazi-racism",
-      "note": "Short account of how Nazi thinking used the Aryan race idea."
-    },
-    {
-      "title": "Comte de Gobineau (Encyclopedia of World Biography)",
-      "url": "https://encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/comte-de-gobineau",
-      "note": "Outline of the thinker who gave the idea its scientific form."
-    },
-    {
-      "title": "Gobineau, The Inequality of Human Races",
-      "url": "https://archive.org/details/the-inequality-of-human-races-arthur-de-gobineau",
-      "note": "English translation of the founding text, free to read."
-    }
-  ],
   "sources": [
-    {
-      "id": "s5",
-      "kind": "reference",
-      "title": "Chamberlain, Houston Stewart",
-      "author": "Encyclopedia of Modern Europe (Gale)",
-      "url": "https://encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/chamberlain-houston-stewart",
-      "usedFor": "Defines the Germanic or Teutonic (Aryan) race doctrine of Chamberlain and its link to Gobineau."
-    },
     {
       "id": "s3",
       "kind": "primary",
@@ -50,6 +26,38 @@
       "author": "Houston Stewart Chamberlain",
       "url": "https://archive.org/details/foundationsofnin01cham",
       "usedFor": "Teuton branch of the Aryans, noble races bred by selection, purity of race, subordination of blacks."
+    },
+    {
+      "id": "s5",
+      "kind": "reference",
+      "title": "Chamberlain, Houston Stewart",
+      "author": "Encyclopedia of Modern Europe (Gale)",
+      "url": "https://encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/chamberlain-houston-stewart",
+      "usedFor": "Defines the Germanic or Teutonic (Aryan) race doctrine of Chamberlain and its link to Gobineau."
+    },
+    {
+      "id": "s6",
+      "kind": "reference",
+      "title": "Nazi Racism, Holocaust Encyclopedia (USHMM)",
+      "author": "United States Holocaust Memorial Museum",
+      "url": "https://encyclopedia.ushmm.org/content/en/article/nazi-racism",
+      "usedFor": "Nazi racial ideology, including the Nazi idea of the Aryan race at the top of the hierarchy, the master race, Lebensraum, forced sterilizations and the Nuremberg race laws."
+    },
+    {
+      "id": "s7",
+      "kind": "reference",
+      "title": "Aryan, Encyclopedia of World Cultures (Gale)",
+      "author": "Gale (Encyclopedia of World Cultures)",
+      "url": "https://encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/aryan",
+      "usedFor": "Defines the Aryan term and its misuse by Nazi propagandists."
+    },
+    {
+      "id": "s8",
+      "kind": "secondary",
+      "title": "Houston Stewart Chamberlain, Prophet of Teutonism (History Today)",
+      "author": "Michael D. Biddiss",
+      "url": "https://www.historytoday.com/archive/houston-stewart-chamberlain-prophet-teutonism",
+      "usedFor": "Scholarly account of Chamberlain's Foundations and Gobineau's Essay as doctrines of Aryan supremacy and racial hierarchy."
     }
   ],
   "answers": {
@@ -93,10 +101,12 @@
     "ban-extremist-parties": {"value":null,"rationale":"","sources":[]},
     "ban-interest": {"value":null,"rationale":"","sources":[]},
     "ban-patents-on-life": {"value":null,"rationale":"","sources":[]},
+    "ban-spanking": {"value":null,"rationale":"","sources":[]},
     "basic-income": {"value":null,"rationale":"","sources":[]},
     "bound-labor": {"value":null,"rationale":"","sources":[]},
     "boycott-minority-shops": {"value":null,"rationale":"","sources":[]},
     "budget-needs-parliament": {"value":null,"rationale":"","sources":[]},
+    "build-apartments-freely": {"value":null,"rationale":"","sources":[]},
     "bypass-parties-groups": {"value":null,"rationale":"","sources":[]},
     "capital-controls": {"value":null,"rationale":"","sources":[]},
     "capitalism-adapts": {"value":null,"rationale":"","sources":[]},
@@ -117,7 +127,7 @@
     "civilizational-union": {"value":null,"rationale":"","sources":[]},
     "civilizing-tutelage": {"value":null,"rationale":"","sources":[]},
     "class-collaboration": {"value":null,"rationale":"","sources":[]},
-    "class-struggle-history": {"value":null,"rationale":"","sources":[]},
+    "class-struggle-history": {"value":-2,"rationale":"Gale says Chamberlain's book held that racial struggle was the chief propelling force of human culture, so class conflict cannot rank above every other force.","sources":["s5"]},
     "class-struggle-under-socialism": {"value":null,"rationale":"","sources":[]},
     "clerical-rule": {"value":null,"rationale":"","sources":[]},
     "close-ties-china": {"value":null,"rationale":"","sources":[]},
@@ -131,7 +141,7 @@
     "colonies-serve-metropole": {"value":null,"rationale":"","sources":[]},
     "common-currency": {"value":null,"rationale":"","sources":[]},
     "communal-electorates": {"value":null,"rationale":"","sources":[]},
-    "competition-drives-progress": {"value":null,"rationale":"","sources":[]},
+    "competition-drives-progress": {"value":2,"rationale":"Gale says Chamberlain's book held that racial struggle was the chief propelling force of human culture. The source speaks of struggle between races, not rivalry between peoples in general.","sources":["s5"]},
     "confederal-coordination": {"value":null,"rationale":"","sources":[]},
     "conscription": {"value":null,"rationale":"","sources":[]},
     "consent-of-governed": {"value":null,"rationale":"","sources":[]},
@@ -146,12 +156,14 @@
     "country-wealth-only-from-land": {"value":null,"rationale":"","sources":[]},
     "courts-bound-by-majority": {"value":null,"rationale":"","sources":[]},
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
+    "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
     "culture-before-state": {"value":null,"rationale":"","sources":[]},
     "cultures-equal-different": {"value":-2,"rationale":"Both authors rank races and their civilizing capacity (Gobineau's superior white race, Chamberlain's Teuton primacy), rejecting the idea that peoples are only different.","sources":["s3","s4"]},
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
+    "decent-living-guarantee": {"value":null,"rationale":"","sources":[]},
     "decide-locally": {"value":null,"rationale":"","sources":[]},
     "defeat-communism": {"value":null,"rationale":"","sources":[]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
@@ -160,7 +172,7 @@
     "deference-to-leading-power": {"value":null,"rationale":"","sources":[]},
     "delink-world-market": {"value":null,"rationale":"","sources":[]},
     "democracy-becomes-oligarchy": {"value":null,"rationale":"","sources":[]},
-    "democracy-best": {"value":null,"rationale":"","sources":[]},
+    "democracy-best": {"value":-1,"rationale":"Biddiss says Chamberlain's arguments \"worked against such associated political ideas as liberalism and democracy\", and Chamberlain calls Athenian democracy \"cruel, short-sighted democracies, blinded with self-love, and based upon slavery and idleness\"; neither passage states a view on democracy as the best form of government in general.","sources":["s8","s4"]},
     "democracy-is-procedure": {"value":null,"rationale":"","sources":[]},
     "democracy-needs-political-clash": {"value":null,"rationale":"","sources":[]},
     "democratic-peace": {"value":null,"rationale":"","sources":[]},
@@ -171,7 +183,7 @@
     "direct-action": {"value":null,"rationale":"","sources":[]},
     "direct-election-head-of-state": {"value":null,"rationale":"","sources":[]},
     "direct-votes": {"value":null,"rationale":"","sources":[]},
-    "discourage-race-mixing": {"value":null,"rationale":"","sources":[]},
+    "discourage-race-mixing": {"value":2,"rationale":"Gobineau's main thesis is that peoples degenerate only in consequence of the admixtures of blood they undergo (s3). Chamberlain holds that the union of mongrel with mongrel destroys every pre-eminent quality of race (s4, p.284). Gale says Chamberlain attributed the fall of Rome to racial mixing (s5). The p.261 passage on mixing is about animal races and is not used.","sources":["s3","s4","s5"]},
     "disparate-impact-discrimination": {"value":null,"rationale":"","sources":[]},
     "disputed-territory-plebiscite": {"value":null,"rationale":"","sources":[]},
     "distinct-gender-roles": {"value":null,"rationale":"","sources":[]},
@@ -204,6 +216,7 @@
     "equal-outcomes": {"value":null,"rationale":"","sources":[]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
     "ethnic-nation": {"value":null,"rationale":"","sources":[]},
+    "ethnicity-statistics": {"value":null,"rationale":"","sources":[]},
     "every-country-ready-for-democracy": {"value":null,"rationale":"","sources":[]},
     "evolved-behavioural-sex-differences": {"value":null,"rationale":"","sources":[]},
     "exclude-trans-women-women-only-spaces": {"value":null,"rationale":"","sources":[]},
@@ -224,8 +237,10 @@
     "force-without-un": {"value":null,"rationale":"","sources":[]},
     "foreign-land-ownership": {"value":null,"rationale":"","sources":[]},
     "foreign-partition-plot": {"value":null,"rationale":"","sources":[]},
+    "foreign-policy-non-interference": {"value":null,"rationale":"","sources":[]},
     "foreign-residents-local-vote": {"value":null,"rationale":"","sources":[]},
     "foreign-takeover-block": {"value":null,"rationale":"","sources":[]},
+    "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[]},
     "four-day-week": {"value":null,"rationale":"","sources":[]},
     "free-basic-services-for-all": {"value":null,"rationale":"","sources":[]},
     "free-economic-experiment": {"value":null,"rationale":"","sources":[]},
@@ -247,11 +262,12 @@
     "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
     "gradual-change": {"value":null,"rationale":"","sources":[]},
+    "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":null,"rationale":"","sources":[]},
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
     "hereditarian-race": {"value":2,"rationale":"Gobineau's Essay argues that racial inequality in intellect and capacity is original, permanent and inherited, and Chamberlain holds that noble races are produced by breeding.","sources":["s3","s4"]},
-    "heritable-defect-limits": {"value":null,"rationale":"","sources":[]},
+    "heritable-defect-limits": {"value":2,"rationale":"USHMM says the Nazis carried out forced sterilizations of groups they considered inferior, which prevented people with disabilities from having children. This is Nazi state policy under its racial ideology.","sources":["s6"]},
     "historical-land-claim": {"value":null,"rationale":"","sources":[]},
     "history-own-civilization": {"value":null,"rationale":"","sources":[]},
     "holocaust-denial": {"value":null,"rationale":"","sources":[]},
@@ -259,7 +275,7 @@
     "homeland-spiritual-bond": {"value":null,"rationale":"","sources":[]},
     "homestead-ownership": {"value":null,"rationale":"","sources":[]},
     "human-caused-global-warming": {"value":null,"rationale":"","sources":[]},
-    "human-decline-since-golden-age": {"value":null,"rationale":"","sources":[]},
+    "human-decline-since-golden-age": {"value":-1,"rationale":"Chamberlain writes that \"the ideas of a progress and decline of humanity have no concrete significance\", and warns against being \"blinded by visions of 'golden ages'\", so he rejects a general decline of humanity from a golden age; Gobineau's decline is of particular nations, so the answer is partial.","sources":["s4"]},
     "human-enhancement": {"value":null,"rationale":"","sources":[]},
     "humans-entitled-to-use-animals": {"value":null,"rationale":"","sources":[]},
     "immigrants-learn-language": {"value":null,"rationale":"","sources":[]},
@@ -275,10 +291,11 @@
     "indirect-election": {"value":null,"rationale":"","sources":[]},
     "individual-pension-accounts": {"value":null,"rationale":"","sources":[]},
     "individual-rights-only": {"value":null,"rationale":"","sources":[]},
-    "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
+    "industrial-civilization-disaster": {"value":-1,"rationale":"Chamberlain writes that \"Not ideas, but material gains, are the characteristic feature of the nineteenth century\" and that \"this too great preoccupation with the material banished the beautiful almost entirely from life\"; this criticises modern material life, but he does not call industrial civilisation a disaster for humanity.","sources":["s4"]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
-    "institutions-fit-civilization": {"value":null,"rationale":"","sources":[]},
+    "initiating-nondefensive-force-unjustified": {"value":null,"rationale":"","sources":[]},
+    "institutions-fit-civilization": {"value":1,"rationale":"Gobineau argues that \"bad institutions are those which, however well they look on paper, are not in harmony with the national qualities\", and that \"The constitution, however enlightened it may pretend to be, has no influence whatever\" on a mixed-race people in Haiti; he does not name Western institutions.","sources":["s3"]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":null,"rationale":"","sources":[]},
     "internal-colonialism": {"value":null,"rationale":"","sources":[]},
@@ -301,7 +318,7 @@
     "land-value-tax": {"value":null,"rationale":"","sources":[]},
     "language-defines-nation": {"value":null,"rationale":"","sources":[]},
     "laws-from-scripture": {"value":null,"rationale":"","sources":[]},
-    "leader-cult": {"value":null,"rationale":"","sources":[]},
+    "leader-cult": {"value":1,"rationale":"Biddiss quotes Chamberlain's 1923 letter to Hitler, \"That in the hour of her deepest need Germany gives birth to a Hitler proves her vitality\", and reports that Chamberlain praised Hitler publicly; this honours a national leader as a sign of the nation's vitality, but it is one example rather than a stated general principle.","sources":["s8"]},
     "left-right-obsolete": {"value":null,"rationale":"","sources":[]},
     "legal-duty-to-work": {"value":null,"rationale":"","sources":[]},
     "legalize-drugs": {"value":null,"rationale":"","sources":[]},
@@ -322,12 +339,14 @@
     "markets-allocate-better": {"value":null,"rationale":"","sources":[]},
     "martyrs-honoured": {"value":null,"rationale":"","sources":[]},
     "mass-culture-pacifies": {"value":null,"rationale":"","sources":[]},
-    "material-conditions-drive-history": {"value":null,"rationale":"","sources":[]},
+    "material-conditions-drive-history": {"value":-2,"rationale":"Gale says Chamberlain's book held that racial struggle was the chief propelling force of human culture, so economic organisation cannot rank above every other explanation of history.","sources":["s5"]},
     "material-over-identity": {"value":null,"rationale":"","sources":[]},
     "maximum-personal-income": {"value":null,"rationale":"","sources":[]},
     "means-match-ends": {"value":null,"rationale":"","sources":[]},
     "media-academia-power": {"value":null,"rationale":"","sources":[]},
     "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
+    "military-force-beyond-defence": {"value":null,"rationale":"","sources":[]},
+    "military-force-for-human-rights": {"value":null,"rationale":"","sources":[]},
     "military-guardian-role": {"value":null,"rationale":"","sources":[]},
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
     "military-superiority": {"value":null,"rationale":"","sources":[]},
@@ -340,10 +359,12 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":null,"rationale":"","sources":[]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
+    "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
     "nation-first": {"value":null,"rationale":"","sources":[]},
     "national-church-status": {"value":null,"rationale":"","sources":[]},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
@@ -374,6 +395,7 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
@@ -407,6 +429,7 @@
     "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
     "political-decisions-consensus": {"value":null,"rationale":"","sources":[]},
     "political-elite-corrupt": {"value":null,"rationale":"","sources":[]},
+    "political-violence-legitimate": {"value":null,"rationale":"","sources":[]},
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
@@ -414,6 +437,7 @@
     "population-causes-poverty": {"value":null,"rationale":"","sources":[]},
     "population-transfer": {"value":null,"rationale":"","sources":[]},
     "positive-liberty": {"value":null,"rationale":"","sources":[]},
+    "power-shapes-accepted-knowledge": {"value":null,"rationale":"","sources":[]},
     "power-sharing-divided-societies": {"value":null,"rationale":"","sources":[]},
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
@@ -442,6 +466,7 @@
     "public-money-creation": {"value":null,"rationale":"","sources":[]},
     "public-ownership": {"value":null,"rationale":"","sources":[]},
     "public-service-media": {"value":null,"rationale":"","sources":[]},
+    "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
     "punish-blasphemy": {"value":null,"rationale":"","sources":[]},
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
     "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
@@ -458,6 +483,7 @@
     "recall-officials": {"value":null,"rationale":"","sources":[]},
     "recallable-delegates": {"value":null,"rationale":"","sources":[]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
+    "recognize-territorial-claims-from-conquest": {"value":null,"rationale":"","sources":[]},
     "reduce-immigration": {"value":null,"rationale":"","sources":[]},
     "refugee-return": {"value":null,"rationale":"","sources":[]},
     "refuse-lender-austerity": {"value":null,"rationale":"","sources":[]},
@@ -470,7 +496,7 @@
     "rehabilitation": {"value":null,"rationale":"","sources":[]},
     "reification": {"value":null,"rationale":"","sources":[]},
     "reinterpret-religion": {"value":null,"rationale":"","sources":[]},
-    "religion-from-peoples-character": {"value":null,"rationale":"","sources":[]},
+    "religion-from-peoples-character": {"value":1,"rationale":"Chamberlain writes that \"only the Teuton preserved the two great characteristics of his race, freedom and faith\", and Gale summarises his argument that \"The Germanic race, Chamberlain argued, was the bearer of true Christianity\", so the religion is tied to a people's character and race.","sources":["s4","s5"]},
     "religion-illusion": {"value":null,"rationale":"","sources":[]},
     "religion-oppresses-women": {"value":null,"rationale":"","sources":[]},
     "religions-one-truth": {"value":null,"rationale":"","sources":[]},
@@ -505,6 +531,7 @@
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
     "reunify-divided-nation": {"value":null,"rationale":"","sources":[]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
+    "revolution-legitimate": {"value":null,"rationale":"","sources":[]},
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
@@ -531,8 +558,9 @@
     "settler-state-colonial": {"value":null,"rationale":"","sources":[]},
     "sex-ed-in-schools": {"value":null,"rationale":"","sources":[]},
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
-    "shared-human-nature": {"value":null,"rationale":"","sources":[]},
+    "shared-human-nature": {"value":-2,"rationale":"Gobineau calls the claim that all men are of the same nature, with similar intellectual powers, the political axiom of human equality, and rejects it as a false universal truth.","sources":["s3"]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
@@ -579,16 +607,20 @@
     "taxation-theft": {"value":null,"rationale":"","sources":[]},
     "tech-solves-problems": {"value":null,"rationale":"","sources":[]},
     "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
+    "technology-design-reflects-political-interests": {"value":null,"rationale":"","sources":[]},
     "term-limits": {"value":null,"rationale":"","sources":[]},
-    "territorial-expansion": {"value":null,"rationale":"","sources":[]},
+    "territorial-expansion": {"value":2,"rationale":"USHMM says war was part of Nazi racial theory, a way for the Aryan race to gain land and resources, and that the Nazis aimed to conquer eastern Europe as living space.","sources":["s6"]},
+    "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
     "total-state": {"value":null,"rationale":"","sources":[]},
     "totalitarianisms-equivalent": {"value":null,"rationale":"","sources":[]},
     "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
     "traditional-family": {"value":null,"rationale":"","sources":[]},
     "treaties-binding": {"value":null,"rationale":"","sources":[]},
+    "troops-home-from-abroad": {"value":null,"rationale":"","sources":[]},
+    "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
     "unbreakable-encryption": {"value":null,"rationale":"","sources":[]},
-    "unbroken-national-continuity": {"value":null,"rationale":"","sources":[]},
+    "unbroken-national-continuity": {"value":1,"rationale":"Gobineau writes that \"So long as the blood and institutions of a nation keep to a sufficient degree the impress of the original race, that nation exists\", so national existence depends on continuity of the original race; this is conditional on blood and is not an unbroken identity in general.","sources":["s3"]},
     "uniform-civil-code": {"value":null,"rationale":"","sources":[]},
     "uniformed-youth": {"value":null,"rationale":"","sources":[]},
     "unions-good": {"value":null,"rationale":"","sources":[]},
@@ -600,6 +632,7 @@
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
     "unreligious-rulers-fought": {"value":null,"rationale":"","sources":[]},
     "vanguard-party": {"value":null,"rationale":"","sources":[]},
+    "voluntary-union-payments-at-work": {"value":null,"rationale":"","sources":[]},
     "vote-at-sixteen": {"value":null,"rationale":"","sources":[]},
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
     "voter-id": {"value":null,"rationale":"","sources":[]},
@@ -630,6 +663,41 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
+  "passes": [
+    {
+      "auditor": "claude-sonnet-5-5",
+      "auditedAt": "2026-11-06"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-11-30"
+    }
+  ],
+  "summary": "Aryan race is a set of doctrines holding that humanity is divided into races ranked in a hierarchy, with a superior Aryan race as the source of civilisation. Gobineau's Essay on the Inequality of Human Races (1853-55) and Houston Stewart Chamberlain's Foundations of the Nineteenth Century (1899) developed it, presenting racial inequality as permanent and race mixing as the cause of decline. Nazi racial ideology adopted it, calling Germans the master race and using it to justify the persecution of Jews, forced sterilisations and war for living space.",
+  "scope": "The racial doctrine that humanity is divided into races arranged in a hierarchy, with a superior Aryan race (in Gobineau and Chamberlain, the Germanic or Teutonic peoples) as the source of civilisation, and its use in Nazi racial ideology. Covers Gobineau's Essay, Chamberlain's Foundations and the Nazi master-race doctrine that applied them, as the defining sources (USHMM, Gale, Biddiss) describe them. Excludes the linguistic use of Aryan for Indo-Aryan languages and peoples (s7) and the Hindu-Aryan indigenist theories (Tilak, Pathak, Iyengar, Talegeri) unless a defining source ties them to the racial doctrine.",
+  "keyWorks": [],
+  "furtherReading": [
+    {
+      "title": "Houston Stewart Chamberlain, Prophet of Teutonism",
+      "url": "https://www.historytoday.com/archive/houston-stewart-chamberlain-prophet-teutonism",
+      "note": "A historian's account of Chamberlain's Aryan-Teutonic doctrine and its links to Gobineau."
+    },
+    {
+      "title": "Nazi Racism (Holocaust Encyclopedia)",
+      "url": "https://encyclopedia.ushmm.org/content/en/article/nazi-racism",
+      "note": "How the Nazis used the Aryan race idea to rank people and justify persecution."
+    },
+    {
+      "title": "The Inequality of Human Races (Gobineau, English translation)",
+      "url": "https://archive.org/details/the-inequality-of-human-races-arthur-de-gobineau",
+      "note": "Gobineau's own text, an early full statement of the doctrine of racial inequality."
+    },
+    {
+      "title": "Aryan (Encyclopedia of World Cultures)",
+      "url": "https://encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/aryan",
+      "note": "Explains why Aryan is used for languages and why its racial use fell out of favour."
+    }
+  ],
   "missingStatements": [
     {
       "text": "A civilization declines when its founding race is diluted by mixing with other peoples.",
@@ -652,7 +720,33 @@
         }
       ],
       "addedAs": "discourage-race-mixing"
+    },
+    {
+      "text": "Some human races are naturally superior to others.",
+      "value": 2,
+      "rationale": "Gobineau and Chamberlain both hold that races are unequal by nature and ranked, with the Teutonic or Aryan race at the top; Biddiss summarises Chamberlain's view that the races are arranged in a hierarchy with the Aryan peoples supreme.",
+      "sources": [
+        "s3",
+        "s4",
+        "s8"
+      ],
+      "quotes": [
+        {
+          "text": "an original, clear-cut, and permanent inequality among the different races",
+          "source": "s3",
+          "where": "gobineau.txt, Essay, section 'Racial inequality is not the result of institutions' (line 1703)"
+        },
+        {
+          "text": "The leitmotiv which runs through the whole book is the assertion of the superiority of the Teuton family to all the other races of the world",
+          "source": "s4",
+          "where": "chamberlain.txt, Foundations vol. I, introduction"
+        },
+        {
+          "text": "the races of man are not merely different from one another, but are also arranged according to a hierarchy of talent and value, wherein the Aryan peoples are supreme",
+          "source": "s8",
+          "where": "historytoday-com-archive-houston-stewart-chamberlain-prophet-teutonism.txt, Chamberlain section (lines 202-207)"
+        }
+      ]
     }
-  ],
-  "notes": "Themes searched: race and heredity, equality, mixing and marriage, democracy and government, religion (Christianity, Jews), immigration, economy. The two founding texts and two reference works hold nothing on economics, welfare, the environment, foreign policy or institutions beyond race and democracy; the Nazi regime's laws and programmes were not used because National Socialism has its own entry. Marriage law, segregation and franchise are null: Gobineau and Chamberlain describe racial mixing as a cause of decline but state no law."
+  ]
 }
