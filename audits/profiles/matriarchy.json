@@ -1,11 +1,12 @@
 {
   "id": "matriarchy",
   "name": "Matriarchy",
-  "auditedAt": "2026-11-06",
-  "auditor": "claude-sonnet-5-5",
-  "rules": 3,
-  "summary": "As an ideology, matriarchy is the picture drawn by modern matriarchal studies of mother-centred, gender-egalitarian societies: clans traced through the mother, land worked communally with usage rights instead of private property, a gift economy, decisions by consensus, and a spirituality of the divine feminine. It is presented as a non-hierarchical order rather than rule by women over men. The sources say little on most of the test's questions about states, markets, war or law.",
-  "scope": "The strand represented is modern matriarchal studies as defined by Heide Goettner-Abendroth (from 1988) and described in the field's reference pages: matriarchy as mother-centred, gender-egalitarian societies with a gift economy, matrilineal clans and consensus politics. Excluded are the popular and older anthropological senses of matriarchy as female rule or dominance, Bachofen's nineteenth-century 'mother right' stage theory, and the goddess-history writing of Gimbutas and Eisler (who prefer 'matristic'), none of which the defining sources adopt as their own definition. Answers rest on Goettner-Abendroth's own statement of the deep structure, not on the separate definitions of Sanday or Mann, and not on any society or feminist movement.",
+  "auditedAt": "2026-11-30",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "rules": 8,
   "aliases": [
     {
       "name": [
@@ -22,28 +23,23 @@
       "last": "Goettner-Abendroth",
       "role": "Founder of modern matriarchal studies and author of its definition of matriarchy",
       "wikipedia": "https://en.wikipedia.org/wiki/Heide_G%C3%B6ttner-Abendroth",
-      "source": "s3",
-      "quote": "German philosopher of science Goettner-Abendroth founded modern Matriarchal Studies in 1988."
+      "evidence": [
+        {
+          "source": "s3",
+          "quote": "German philosopher of science Goettner-Abendroth founded modern Matriarchal Studies in 1988."
+        },
+        {
+          "source": "s5",
+          "quote": "This book presents the results of Heide Goettner-Abendroth’s pioneering research in the field of modern matriarchal studies, based on a new definition of «matriarchy» as true gender-egalitarian societies."
+        },
+        {
+          "source": "s3",
+          "quote": "Modern, systematic definitions of matriarchy were established, independently of one another, by Goettner-Abendroth 2012 (starting 1988)"
+        }
+      ]
     }
   ],
   "wikipedia": "https://en.wikipedia.org/wiki/Matriarchy",
-  "furtherReading": [
-    {
-      "title": "Matriarchal Studies: Introduction and Definition",
-      "url": "https://matriarchalstudies.com/introduction-and-definition",
-      "note": "Short statement of what modern matriarchal studies means by matriarchy."
-    },
-    {
-      "title": "Societies in Balance: Re-thinking Matriarchy in Modern Matriarchal Studies",
-      "url": "https://www.filia.org.uk/s/HGA_Societies_in_Balance.pdf",
-      "note": "Goettner-Abendroth's own seven-page outline of the economic, social, political and cultural levels."
-    },
-    {
-      "title": "Matriarchy (EBSCO Research Starters)",
-      "url": "https://www.ebsco.com/research-starters/political-science/matriarchy",
-      "note": "Plain overview of the term, its history and the scholarly debate over whether matriarchies exist."
-    }
-  ],
   "sources": [
     {
       "id": "s1",
@@ -55,19 +51,19 @@
     },
     {
       "id": "s2",
-      "kind": "scholarly",
+      "kind": "secondary",
       "title": "Matriarchal Studies: Introduction and Definition",
-      "author": "matriarchalstudies.com",
+      "author": "matriarchalstudies.com (the field's own site)",
       "url": "https://matriarchalstudies.com/introduction-and-definition",
       "usedFor": "The field's own definition of matriarchy and its account of scholarship."
     },
     {
       "id": "s3",
-      "kind": "scholarly",
+      "kind": "secondary",
       "title": "Matriarchal Studies: Modern Development of Matriarchal Theory",
-      "author": "matriarchalstudies.com",
+      "author": "matriarchalstudies.com (the field's own site)",
       "url": "https://matriarchalstudies.com/modern-development-of-matriarchal-theory",
-      "usedFor": "Who defined matriarchy in modern matriarchal studies and what the other definers added."
+      "usedFor": "Who defined matriarchy in modern matriarchal studies and what the other definers added; a bibliography listing the 2012/2013 book."
     },
     {
       "id": "s5",
@@ -76,6 +72,38 @@
       "author": "Peter Lang",
       "url": "https://www.peterlang.com/document/1051053",
       "usedFor": "The publisher's summary of Goettner-Abendroth's 2012 book: egalitarian, economically balanced, consensus-based, no hierarchical domination."
+    },
+    {
+      "id": "s6",
+      "kind": "reference",
+      "title": "Kivak, Rebecca (2023), Matriarchy, EBSCO Research Starters",
+      "author": "Rebecca Kivak (EBSCO Research Starters)",
+      "url": "https://www.ebsco.com/research-starters/political-science/matriarchy",
+      "usedFor": "A reference overview: matriarchy as a social system in which women hold power, matrilineal descent, the scholarly dispute over whether true matriarchies exist, and the utopian portrayal of matriarchies."
+    },
+    {
+      "id": "s7",
+      "kind": "primary",
+      "title": "Heide Goettner-Abendroth, Matriarchal Studies: Past Debates and Present New Foundation (2017; FILIA copy)",
+      "author": "Heide Goettner-Abendroth",
+      "url": "https://www.filia.org.uk/s/HGA_Matriarchal_Studies_Past_Debates_and_New_Foundation.pdf",
+      "usedFor": "Her own short account of the four-level definition of matriarchy and of the rule-of-mothers definition she calls empty."
+    },
+    {
+      "id": "s8",
+      "kind": "primary",
+      "title": "Heide Goettner-Abendroth, Matriarchal Societies: Studies on Indigenous Cultures across the Globe (Peter Lang, 2012; revised edition 2013; archive.org copy of the text)",
+      "author": "Heide Goettner-Abendroth",
+      "url": "https://archive.org/details/matriarchal-societies-studies-on-indigenous-cultures-across-the-globe-revised-ed",
+      "usedFor": "The key work: her full text, with the structural definition (introduction and chapter 1, lines 990 to 1030 of the text), consensus politics, the critique of rule-of-women and of Engels's and Morgan's state and property theories."
+    },
+    {
+      "id": "s9",
+      "kind": "reference",
+      "title": "Matriarchy (Britannica topic page)",
+      "author": "Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/topic/matriarchy",
+      "usedFor": "A reference definition of the general sense of matriarchy, the discredited evolutionary stage theory, and the scholarly consensus that such societies in that sense have never existed."
     }
   ],
   "answers": {
@@ -90,7 +118,7 @@
     "abolish-police-prisons": {"value":null,"rationale":"","sources":[]},
     "abolish-rental-housing": {"value":null,"rationale":"","sources":[]},
     "abolish-wage-labour": {"value":null,"rationale":"","sources":[]},
-    "abortion-legal": {"value":null,"rationale":"","sources":[]},
+    "abortion-legal": {"value":1,"rationale":"Source says matriarchal motherhood is founded on women's freedom to decide for themselves whether or not to have biological children; it does not address abortion law directly.","sources":["s1"]},
     "accelerate-technology": {"value":null,"rationale":"","sources":[]},
     "ageing-research-funding": {"value":null,"rationale":"","sources":[]},
     "algorithmic-government": {"value":null,"rationale":"","sources":[]},
@@ -119,10 +147,12 @@
     "ban-extremist-parties": {"value":null,"rationale":"","sources":[]},
     "ban-interest": {"value":null,"rationale":"","sources":[]},
     "ban-patents-on-life": {"value":null,"rationale":"","sources":[]},
+    "ban-spanking": {"value":null,"rationale":"","sources":[]},
     "basic-income": {"value":null,"rationale":"","sources":[]},
     "bound-labor": {"value":null,"rationale":"","sources":[]},
     "boycott-minority-shops": {"value":null,"rationale":"","sources":[]},
     "budget-needs-parliament": {"value":null,"rationale":"","sources":[]},
+    "build-apartments-freely": {"value":null,"rationale":"","sources":[]},
     "bypass-parties-groups": {"value":null,"rationale":"","sources":[]},
     "capital-controls": {"value":null,"rationale":"","sources":[]},
     "capitalism-adapts": {"value":null,"rationale":"","sources":[]},
@@ -160,7 +190,7 @@
     "competition-drives-progress": {"value":null,"rationale":"","sources":[]},
     "confederal-coordination": {"value":2,"rationale":"Clan delegates meet in village and regional councils but do not make decisions themselves; they communicate those made in the clan houses until a consensus is reached.","sources":["s1"]},
     "conscription": {"value":null,"rationale":"","sources":[]},
-    "consent-of-governed": {"value":null,"rationale":"","sources":[]},
+    "consent-of-governed": {"value":1,"rationale":"Her political level is a consensus of all members, meaning unanimity regarding each decision: \"The patterns of the political level follow the principle of consensus, which means unanimity regarding each decision\" (s1, p.4-5), which the book calls \"the politics of strict consensus processes\" (s8, General Introduction).","sources":["s1","s8"]},
     "constituent-assembly": {"value":null,"rationale":"","sources":[]},
     "constitution-recognises-indigenous-nations": {"value":null,"rationale":"","sources":[]},
     "constitutional-jury-trial": {"value":null,"rationale":"","sources":[]},
@@ -172,12 +202,14 @@
     "country-wealth-only-from-land": {"value":null,"rationale":"","sources":[]},
     "courts-bound-by-majority": {"value":null,"rationale":"","sources":[]},
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
+    "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
     "culture-before-state": {"value":null,"rationale":"","sources":[]},
     "cultures-equal-different": {"value":null,"rationale":"","sources":[]},
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
+    "decent-living-guarantee": {"value":null,"rationale":"","sources":[]},
     "decide-locally": {"value":2,"rationale":"Each decision is based in the individual clan house; delegates in village and regional councils do not decide but relay what the clan houses decided until consensus is reached.","sources":["s1"]},
     "defeat-communism": {"value":null,"rationale":"","sources":[]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
@@ -230,6 +262,7 @@
     "equal-outcomes": {"value":2,"rationale":"Goods held by the clan mother are distributed equally among her children and grandchildren, and clans' relative advantages are evened out by gift-giving at the festivals, so the economy is described as egalitarian and balanced.","sources":["s1","s5"]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
     "ethnic-nation": {"value":null,"rationale":"","sources":[]},
+    "ethnicity-statistics": {"value":null,"rationale":"","sources":[]},
     "every-country-ready-for-democracy": {"value":null,"rationale":"","sources":[]},
     "evolved-behavioural-sex-differences": {"value":null,"rationale":"","sources":[]},
     "exclude-trans-women-women-only-spaces": {"value":null,"rationale":"","sources":[]},
@@ -250,8 +283,10 @@
     "force-without-un": {"value":null,"rationale":"","sources":[]},
     "foreign-land-ownership": {"value":null,"rationale":"","sources":[]},
     "foreign-partition-plot": {"value":null,"rationale":"","sources":[]},
+    "foreign-policy-non-interference": {"value":null,"rationale":"","sources":[]},
     "foreign-residents-local-vote": {"value":null,"rationale":"","sources":[]},
     "foreign-takeover-block": {"value":null,"rationale":"","sources":[]},
+    "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[]},
     "four-day-week": {"value":null,"rationale":"","sources":[]},
     "free-basic-services-for-all": {"value":null,"rationale":"","sources":[]},
     "free-economic-experiment": {"value":null,"rationale":"","sources":[]},
@@ -273,6 +308,7 @@
     "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
     "gradual-change": {"value":null,"rationale":"","sources":[]},
+    "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":null,"rationale":"","sources":[]},
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
@@ -285,7 +321,7 @@
     "homeland-spiritual-bond": {"value":null,"rationale":"","sources":[]},
     "homestead-ownership": {"value":null,"rationale":"","sources":[]},
     "human-caused-global-warming": {"value":null,"rationale":"","sources":[]},
-    "human-decline-since-golden-age": {"value":null,"rationale":"","sources":[]},
+    "human-decline-since-golden-age": {"value":1,"rationale":"The book holds that the transition \"from simple or complex peaceful matriarchal societies to the organized violence, war, domination, and private property of the patriarchal states\" was the deepest break in human history (general introduction and chapter 1 on Engels).","sources":["s8"]},
     "human-enhancement": {"value":null,"rationale":"","sources":[]},
     "humans-entitled-to-use-animals": {"value":null,"rationale":"","sources":[]},
     "immigrants-learn-language": {"value":null,"rationale":"","sources":[]},
@@ -304,6 +340,7 @@
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
+    "initiating-nondefensive-force-unjustified": {"value":null,"rationale":"","sources":[]},
     "institutions-fit-civilization": {"value":null,"rationale":"","sources":[]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":null,"rationale":"","sources":[]},
@@ -354,6 +391,8 @@
     "means-match-ends": {"value":null,"rationale":"","sources":[]},
     "media-academia-power": {"value":null,"rationale":"","sources":[]},
     "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
+    "military-force-beyond-defence": {"value":null,"rationale":"","sources":[]},
+    "military-force-for-human-rights": {"value":null,"rationale":"","sources":[]},
     "military-guardian-role": {"value":null,"rationale":"","sources":[]},
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
     "military-superiority": {"value":null,"rationale":"","sources":[]},
@@ -366,10 +405,12 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
-    "more-religion-public": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
+    "more-religion-public": {"value":1,"rationale":"Source says there is no separation between sacred and secular in matriarchal societies, and that the whole society is built on a sacred worldview.","sources":["s1"]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
+    "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
     "nation-first": {"value":null,"rationale":"","sources":[]},
     "national-church-status": {"value":null,"rationale":"","sources":[]},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
@@ -400,6 +441,7 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
@@ -410,7 +452,7 @@
     "open-government-data": {"value":null,"rationale":"","sources":[]},
     "open-lgbt-military-service": {"value":null,"rationale":"","sources":[]},
     "opposition-only-legal-channels": {"value":null,"rationale":"","sources":[]},
-    "organic-representation": {"value":null,"rationale":"","sources":[]},
+    "organic-representation": {"value":1,"rationale":"Source says the basis of decision-making is the clan house, and clan delegates represent the clans in village and regional councils, so representation runs through kinship groups; it does not mention parties.","sources":["s1"]},
     "paid-care-work": {"value":null,"rationale":"","sources":[]},
     "parents-choose-intersex-surgery": {"value":null,"rationale":"","sources":[]},
     "parliament-supreme": {"value":null,"rationale":"","sources":[]},
@@ -433,6 +475,7 @@
     "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
     "political-decisions-consensus": {"value":2,"rationale":"Goettner-Abendroth defines the political level of matriarchy by the principle of consensus, meaning unanimity on each decision.","sources":["s1","s5"]},
     "political-elite-corrupt": {"value":null,"rationale":"","sources":[]},
+    "political-violence-legitimate": {"value":-2,"rationale":"Source defines maternal values as resolving conflicts by negotiation and without violence, and peace-building by negotiation (s1 section 2; s2 definition).","sources":["s1","s2"]},
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
@@ -440,6 +483,7 @@
     "population-causes-poverty": {"value":null,"rationale":"","sources":[]},
     "population-transfer": {"value":null,"rationale":"","sources":[]},
     "positive-liberty": {"value":null,"rationale":"","sources":[]},
+    "power-shapes-accepted-knowledge": {"value":2,"rationale":"Source says evidence of matriarchy was filtered heavily through the androcentric lens of Christian missionaries and European travellers (s2), and modern scholarship questions patriarchal and colonialist thought (s7).","sources":["s2","s7"]},
     "power-sharing-divided-societies": {"value":null,"rationale":"","sources":[]},
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":2,"rationale":"The two genders are said to enjoy great freedom in their sexual lives, with visiting or walking marriage as one pattern.","sources":["s1"]},
@@ -468,6 +512,7 @@
     "public-money-creation": {"value":null,"rationale":"","sources":[]},
     "public-ownership": {"value":null,"rationale":"","sources":[]},
     "public-service-media": {"value":null,"rationale":"","sources":[]},
+    "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
     "punish-blasphemy": {"value":null,"rationale":"","sources":[]},
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
     "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
@@ -481,9 +526,10 @@
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
     "reason-over-faith": {"value":null,"rationale":"","sources":[]},
-    "recall-officials": {"value":null,"rationale":"","sources":[]},
-    "recallable-delegates": {"value":null,"rationale":"","sources":[]},
+    "recall-officials": {"value":1,"rationale":"The book says Kuna chiefs \"are elected to office, and are easily unseated\" (chapter 12), and in its Tuareg account \"Women can depose their delegate (the chief) at any time, and can choose another chief.\"","sources":["s8"]},
+    "recallable-delegates": {"value":1,"rationale":"In its Tuareg account, delegates \"are accountable to the women,\" and \"Women can depose their delegate (the chief) at any time, and can choose another chief.\"","sources":["s8"]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
+    "recognize-territorial-claims-from-conquest": {"value":null,"rationale":"","sources":[]},
     "reduce-immigration": {"value":null,"rationale":"","sources":[]},
     "refugee-return": {"value":null,"rationale":"","sources":[]},
     "refuse-lender-austerity": {"value":null,"rationale":"","sources":[]},
@@ -497,7 +543,7 @@
     "reification": {"value":null,"rationale":"","sources":[]},
     "reinterpret-religion": {"value":null,"rationale":"","sources":[]},
     "religion-from-peoples-character": {"value":null,"rationale":"","sources":[]},
-    "religion-illusion": {"value":null,"rationale":"","sources":[]},
+    "religion-illusion": {"value":-2,"rationale":"Source says matriarchal culture is sacred, the whole world is divine, and there is no separation between sacred and secular.","sources":["s1"]},
     "religion-oppresses-women": {"value":null,"rationale":"","sources":[]},
     "religions-one-truth": {"value":null,"rationale":"","sources":[]},
     "religious-dress-in-state": {"value":null,"rationale":"","sources":[]},
@@ -531,12 +577,13 @@
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
     "reunify-divided-nation": {"value":null,"rationale":"","sources":[]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
+    "revolution-legitimate": {"value":null,"rationale":"","sources":[]},
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
     "right-to-secede": {"value":null,"rationale":"","sources":[]},
     "rights-where-you-live": {"value":null,"rationale":"","sources":[]},
-    "rule-by-example": {"value":null,"rationale":"","sources":[]},
+    "rule-by-example": {"value":1,"rationale":"Describing the structure of matriarchal societies in general, the book says clan mothers and priestesses hold authority to advise but not to command: \"Their counsel is voluntarily accepted,\" and they have no coercive forces (chapter 2, section 2.6).","sources":["s8"]},
     "ruling-class-consent": {"value":null,"rationale":"","sources":[]},
     "rural-life-healthier": {"value":null,"rationale":"","sources":[]},
     "sacred-nation": {"value":null,"rationale":"","sources":[]},
@@ -559,6 +606,7 @@
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
@@ -582,7 +630,7 @@
     "spiritual-nature": {"value":null,"rationale":"","sources":[]},
     "state-arms-monopoly": {"value":null,"rationale":"","sources":[]},
     "state-as-business": {"value":null,"rationale":"","sources":[]},
-    "state-class-instrument": {"value":null,"rationale":"","sources":[]},
+    "state-class-instrument": {"value":1,"rationale":"In her critique of Engels (chapter 1, the history of research on matriarchy) she accepts the Marxist view that the state is there to keep economic tensions from leading to revolt: \"the Marxist definition of the state is all the more relevant: the state, sorely needed in every existing class society, is there to keep insoluble economic tensions and contradictions from leading to outbreaks of revolt.\"","sources":["s8"]},
     "state-directs-investment": {"value":null,"rationale":"","sources":[]},
     "state-finances-worker-businesses": {"value":null,"rationale":"","sources":[]},
     "state-harmful": {"value":null,"rationale":"","sources":[]},
@@ -591,7 +639,7 @@
     "state-strengthens-encirclement": {"value":null,"rationale":"","sources":[]},
     "state-supports-good-ways-of-life": {"value":null,"rationale":"","sources":[]},
     "stay-neutral-between-blocs": {"value":null,"rationale":"","sources":[]},
-    "strong-leader": {"value":null,"rationale":"","sources":[]},
+    "strong-leader": {"value":-2,"rationale":"Source says each political decision needs consensus of all members; the matriarch is only facilitator with one vote, so no leader bypasses the process.","sources":["s1"]},
     "student-debt-relief": {"value":null,"rationale":"","sources":[]},
     "students-direct-own-learning": {"value":null,"rationale":"","sources":[]},
     "subordinate-church-to-state": {"value":null,"rationale":"","sources":[]},
@@ -605,14 +653,18 @@
     "taxation-theft": {"value":null,"rationale":"","sources":[]},
     "tech-solves-problems": {"value":null,"rationale":"","sources":[]},
     "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
+    "technology-design-reflects-political-interests": {"value":null,"rationale":"","sources":[]},
     "term-limits": {"value":null,"rationale":"","sources":[]},
     "territorial-expansion": {"value":null,"rationale":"","sources":[]},
+    "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
     "total-state": {"value":null,"rationale":"","sources":[]},
     "totalitarianisms-equivalent": {"value":null,"rationale":"","sources":[]},
     "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
     "traditional-family": {"value":null,"rationale":"","sources":[]},
     "treaties-binding": {"value":null,"rationale":"","sources":[]},
+    "troops-home-from-abroad": {"value":null,"rationale":"","sources":[]},
+    "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
     "unbreakable-encryption": {"value":null,"rationale":"","sources":[]},
     "unbroken-national-continuity": {"value":null,"rationale":"","sources":[]},
     "uniform-civil-code": {"value":null,"rationale":"","sources":[]},
@@ -626,6 +678,7 @@
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
     "unreligious-rulers-fought": {"value":null,"rationale":"","sources":[]},
     "vanguard-party": {"value":null,"rationale":"","sources":[]},
+    "voluntary-union-payments-at-work": {"value":null,"rationale":"","sources":[]},
     "vote-at-sixteen": {"value":null,"rationale":"","sources":[]},
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
     "voter-id": {"value":null,"rationale":"","sources":[]},
@@ -633,10 +686,10 @@
     "war-builds-character": {"value":null,"rationale":"","sources":[]},
     "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
     "welfare-for-citizens": {"value":null,"rationale":"","sources":[]},
-    "widespread-small-property": {"value":null,"rationale":"","sources":[]},
+    "widespread-small-property": {"value":-2,"rationale":"Source says there is no such thing as private property; land is given to clans and worked communally, with usage rights only.","sources":["s1"]},
     "wife-divorce-without-consent": {"value":null,"rationale":"","sources":[]},
     "withdraw-from-politics": {"value":null,"rationale":"","sources":[]},
-    "women-distinct-values": {"value":null,"rationale":"","sources":[]},
+    "women-distinct-values": {"value":-1,"rationale":"Source says maternal values hold for everybody, mothers and non-mothers, women and men alike, so not a trait of women as such.","sources":["s1"]},
     "women-equality-needs-economic-change": {"value":null,"rationale":"","sources":[]},
     "women-in-religious-leadership": {"value":null,"rationale":"","sources":[]},
     "women-must-cover": {"value":null,"rationale":"","sources":[]},
@@ -656,6 +709,65 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
+  "reviews": [
+    {
+      "kind": "nulling",
+      "reviewer": "claude-opus-5-5",
+      "reviewedAt": "2026-11-12",
+      "nulled": 1
+    }
+  ],
+  "passes": [
+    {
+      "auditor": "claude-sonnet-5-5",
+      "auditedAt": "2026-11-06"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-11-30"
+    }
+  ],
+  "summary": "Matriarchy, in the sense its defining sources use, is a mother-centred, gender-egalitarian form of society: clans traced through the mother's line, a gift economy in which women manage but do not own the land and food, consensus decision-making, and a sacred culture of the feminine divine. Modern Matriarchal Studies, founded by Heide Goettner-Abendroth in 1988, holds that such societies never needed patriarchy's hierarchical domination. Other senses of the word, such as rule by women or Bachofen's 'mother right', are treated by the field as unsettled or empty definitions.",
+  "scope": "Modern Matriarchal Studies' definition of matriarchy as a gender-egalitarian, mother-centred society, set out by Heide Goettner-Abendroth, who founded the field in 1988, in her 2012/2013 book Matriarchal Societies (s8), in her 2017 article (s7) and in the field's own pages (s2, s3). It covers the four levels the field defines (economic, social, political, spiritual and cultural): economic mutuality as a gift economy, matrilineal and matrilocal kinship, consensus decision-making with equal votes, and the sacred culture of the Feminine Divine, with the indigenous cases the field cites (Minangkabau, Iroquois, Mosuo and others). It excludes the rule-by-women sense, which the book rejects as a definition of matriarchy ('rule of women' or 'domination by the mothers', s8) and s7 calls an empty definition ('rule of mothers'); the nineteenth-century evolutionary stage theory of Bachofen, Morgan and Engels, which the reference work calls discredited (s9); Gimbutas's 'matristic' goddess cultures, which the book lists as surrogate terms it does not adopt (s8); Greek Amazon myth; and the field's critics, whose works (for example Evola's Contra Matriarchy) do not answer. The reference works (s6, s9) record the general sense of the word that the field redefines, and are used only for the scope.",
+  "furtherReading": [
+    {
+      "title": "Matriarchal Studies: Introduction and Definition",
+      "url": "https://matriarchalstudies.com/introduction-and-definition",
+      "note": "The field's own short account of its definition of matriarchy and the gift economy."
+    },
+    {
+      "title": "Matriarchy (EBSCO Research Starters, Rebecca Kivak, 2023)",
+      "url": "https://www.ebsco.com/research-starters/political-science/matriarchy",
+      "note": "An overview of the term, the scholarly dispute over whether true matriarchies exist, and the indigenous examples."
+    },
+    {
+      "title": "Matriarchal Societies: Studies on Indigenous Cultures across the Globe (Peter Lang)",
+      "url": "https://www.peterlang.com/document/1051053",
+      "note": "Goettner-Abendroth's 2012 book, with its publisher's summary of the definition."
+    }
+  ],
+  "keyWorks": [
+    {
+      "title": "Matriarchal Societies: Studies on Indigenous Cultures across the Globe",
+      "author": "Heide Goettner-Abendroth",
+      "work": "s8",
+      "wikipedia": null,
+      "evidence": [
+        {
+          "source": "s3",
+          "quote": "Goettner-Abendroth, Heide. Matriarchal Societies: Studies on Indigenous Cultures across the Globe. New York: Peter Lang Publishing, 2012/2013"
+        },
+        {
+          "source": "s1",
+          "quote": "See for the philosophical-scientific foundation of modern Matriarchal Studies, Goettner-Abendroth: Matriarchal Societies, General Introduction."
+        },
+        {
+          "source": "s7",
+          "quote": "Cf. Heide Goettner-Abendroth: Matriarchal Societies. Studies on Indigenous Cultures across the Globe, New York 2012/2013, Peter Lang Publishing, Chapter 1."
+        }
+      ]
+    }
+  ],
   "missingStatements": [
     {
       "text": "The economy of a society should be based on gift-giving.",
@@ -699,15 +811,48 @@
         }
       ],
       "declined": "No current holder outside one theory."
-    }
-  ],
-  "notes": "Themes searched: definition, economy, politics, kinship, religion, and the history of the term. The defining sources are a short conference paper, a field bibliography and a publisher summary; Goettner-Abendroth's full book (Peter Lang 2012) and Sanday's and Mann's books were not available open access, so government, law, war, foreign affairs, rights, technology and most ecology questions stay null. Sources about the popular sense (female rule) and the Amazon myth were not used for answers.",
-  "reviews": [
+    },
     {
-      "kind": "nulling",
-      "reviewer": "claude-opus-5-5",
-      "reviewedAt": "2026-11-12",
-      "nulled": 1
+      "text": "Political power should be shared equally between women and men.",
+      "value": 2,
+      "rationale": "The defining sources make gender equality a core result of matriarchal politics: consensus politics yields 'no domination of one gender over the other' and 'gender equality' (s1 and s8).",
+      "sources": [
+        "s1",
+        "s8"
+      ],
+      "quotes": [
+        {
+          "text": "No domination of one gender over the other and no classes can develop here.",
+          "source": "s1",
+          "where": "section on the political level, p.4-5 (text line 170)"
+        },
+        {
+          "text": "the politics of strict consensus processes give rise not only to gender equality, but to equality in the entire society.",
+          "source": "s8",
+          "where": "General Introduction, structural definition (text line 1006)"
+        }
+      ]
+    },
+    {
+      "text": "Political decisions should be reached by consensus, with unanimity on each decision.",
+      "value": 2,
+      "rationale": "The field's defining sources hold that the political level of matriarchy follows consensus, meaning unanimity on each decision (s1), and that its politics are strict consensus processes (s8).",
+      "sources": [
+        "s1",
+        "s8"
+      ],
+      "quotes": [
+        {
+          "text": "The patterns of the political level follow the principle of consensus, which means unanimity regarding each decision.",
+          "source": "s1",
+          "where": "section on the political level, p.4-5 (text line 156)"
+        },
+        {
+          "text": "the politics of strict consensus processes give rise not only to gender equality, but to equality in the entire society.",
+          "source": "s8",
+          "where": "General Introduction, structural definition (text line 1006)"
+        }
+      ]
     }
   ]
 }
