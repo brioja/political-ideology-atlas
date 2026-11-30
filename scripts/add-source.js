@@ -8,11 +8,17 @@
 // layer), and adds an entry to the library's index.json.
 "use strict";
 const { get, judge, save } = require("./get");
+const lib = require("./lib");
 
-const shortOk = process.argv.includes("--short-ok");
-const [id, url, saved] = process.argv.slice(2).filter((a) => a !== "--short-ok");
+const HELP = `- \`node scripts/add-source.js <id> <url> [file] [--short-ok]\` adds a page or text to the audit's source library
+  (scratchpad/sources/<id>/). With a file (a page saved from the browser, a downloaded PDF or book), it saves that file
+  as the copy of <url>, the page it came from or is cited by, so quotes from it can be checked; without one, it fetches
+  <url> with get.js. Pages under 300 words are refused as not the document; \`--short-ok\` keeps a short one.\n`;
+const args = lib.cli(HELP, ["--short-ok"]);
+const shortOk = args.includes("--short-ok");
+const [id, url, saved] = args.filter((a) => a !== "--short-ok");
 if (!id || !/^[a-z0-9-]+$/.test(id) || !/^https?:\/\//.test(url || "")) {
-  console.error("usage: node scripts/add-source.js <audit id> <url> [saved file] [--short-ok]");
+  process.stderr.write(`usage:\n${HELP}`);
   process.exit(1);
 }
 const howToSave = `Open it in your browser, save the document itself (Ctrl+S, or download the PDF), then:\n  node scripts/add-source.js ${id} "${url}" <saved file>`;
