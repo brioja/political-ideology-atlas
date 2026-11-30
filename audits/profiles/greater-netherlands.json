@@ -1,29 +1,13 @@
 {
   "id": "greater-netherlands",
   "name": "Greater Netherlands",
-  "auditedAt": "2026-11-05",
-  "auditor": "claude-sonnet-5-5",
-  "rules": 3,
-  "summary": "Greater Netherlandism holds that the Dutch and the Dutch-speaking Flemish form one linguistic and cultural community split by the Belgian-Dutch border. It ranges from cultural solidarity (joint philology, one orthography) to a political ideal of a federal union of Flanders and the Netherlands, which Pieter Geyl pursued by parliamentary means. In the 1930s a radical strand drifted into the extreme right and, under occupation, into collaboration.",
-  "scope": "The cultural and political idea as described by Leerssen and through Pieter Geyl's democratic, language-based version (1919-1930s): a Dutch-Flemish union, federal and not racial, reached by parliamentary action. It excludes the racial and fascist strands (Verdinaso, NSB-era Diets ideology), which the sources describe as a contested radicalisation, and Geyl's other views. The sources cover nationhood, language and federal structure, so most statements are null.",
-  "wikipedia": "https://en.wikipedia.org/wiki/Greater_Netherlands",
-  "furtherReading": [
-    {
-      "title": "Greater Netherlandism (Encyclopedia of Romantic Nationalism in Europe)",
-      "url": "https://ernie.uva.nl/viewer.p/21/56/object/122-221014",
-      "note": "Short scholarly overview of the idea from the 1840s to after 1945."
-    },
-    {
-      "title": "Pieter Geyl and Britain: Encounters, Controversies, Impact (open access volume)",
-      "url": "https://pure.uva.nl/ws/files/131868130/9781915249012_web.pdf",
-      "note": "Chapters on Geyl's Greater Netherlands idea and federalism."
-    },
-    {
-      "title": "Greater Netherlands (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Greater_Netherlands",
-      "note": "Overview with maps of proposed borders."
-    }
+  "auditedAt": "2026-11-30",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
   ],
+  "rules": 8,
+  "wikipedia": "https://en.wikipedia.org/wiki/Greater_Netherlands",
   "sources": [
     {
       "id": "s1",
@@ -43,11 +27,27 @@
     },
     {
       "id": "s3",
-      "kind": "primary",
-      "title": "Geyl's 1925 preface to De Grootnederlandsche Gedachte, quoted in Willemsen, 'Geyl als grootnederlander in de jaren twintig' (BMGN 1975), p. 459",
-      "author": "Pieter Geyl, via A. W. Willemsen",
+      "kind": "scholarly",
+      "title": "A. W. Willemsen, 'Geyl als grootnederlander in de jaren twintig', BMGN 90 (1975), 458-473 (full text, quoting Geyl's 1925 preface)",
+      "author": "A. W. Willemsen",
       "url": "https://bmgn-lchr.nl/article/download/URN%3ANBN%3ANL%3AUI%3A10-1-102056/325",
-      "usedFor": "Geyl's own words: a Greater Netherlands federation as ideal, reunion, and the warning against premature rejection of Belgium."
+      "usedFor": "Geyl's 1925 preface, quoted in full (a Greater Netherlands federation as ideal solution; warning against premature rejection of Belgium); his federal and Flemish policy in the 1920s; the integral Greater Netherlandism of the weekly Vlaanderen."
+    },
+    {
+      "id": "s4",
+      "kind": "scholarly",
+      "title": "Bruno De Wever, 'Hier en daar aan de overkant, daar en hier is Nederland: Groot-Nederland als politiek project', Ons Erfdeel 2015/2 (reprint PDF)",
+      "author": "Bruno De Wever (Ghent University)",
+      "url": "https://de-lage-landen.com/wp-content/uploads/2024/03/OE_2_2015_Groot-Nederl.pdf",
+      "usedFor": "The political Greater Netherlands project: roots in the Dutch-Flemish cultural movement, its radicalisation after 1918 (Vlaanderen weekly, Frontpartij), the Verdinaso, VNV and NSB phases, the post-war fringe, and its place in Vlaams Belang and N-VA."
+    },
+    {
+      "id": "s5",
+      "kind": "reference",
+      "title": "De Groot-Nederlandsche gedachte (Encyclopaedia Britannica entry, work by Geyl)",
+      "author": "Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/topic/De-Groot-Nederlandsche-gedachte",
+      "usedFor": "Describes Geyl's 1925 collection, with a 1930 second volume, as dealing with unity in the history of Holland and Flanders and sympathetic to the nation-state."
     }
   ],
   "answers": {
@@ -73,7 +73,7 @@
     "animal-use-humane": {"value":null,"rationale":"","sources":[]},
     "annexed-territory-occupation": {"value":null,"rationale":"","sources":[]},
     "anonymous-payments": {"value":null,"rationale":"","sources":[]},
-    "antifascism-founding-value": {"value":null,"rationale":"","sources":[]},
+    "antifascism-founding-value": {"value":1,"rationale":"This is Geyl's personal stance, not a constitutional principle: \"Geyl was een liberale democraat die het fascisme verafschuwde\" (s4). Geyl also distanced himself from the authoritarian and \"blind worship of the Führer\" currents he met in Rostock (s2).","sources":["s2","s4"]},
     "apologise-for-past-wrongs": {"value":null,"rationale":"","sources":[]},
     "apostasy-punishable": {"value":null,"rationale":"","sources":[]},
     "arbitrator-settles-disputes": {"value":null,"rationale":"","sources":[]},
@@ -91,10 +91,12 @@
     "ban-extremist-parties": {"value":null,"rationale":"","sources":[]},
     "ban-interest": {"value":null,"rationale":"","sources":[]},
     "ban-patents-on-life": {"value":null,"rationale":"","sources":[]},
+    "ban-spanking": {"value":null,"rationale":"","sources":[]},
     "basic-income": {"value":null,"rationale":"","sources":[]},
     "bound-labor": {"value":null,"rationale":"","sources":[]},
     "boycott-minority-shops": {"value":null,"rationale":"","sources":[]},
     "budget-needs-parliament": {"value":null,"rationale":"","sources":[]},
+    "build-apartments-freely": {"value":null,"rationale":"","sources":[]},
     "bypass-parties-groups": {"value":null,"rationale":"","sources":[]},
     "capital-controls": {"value":null,"rationale":"","sources":[]},
     "capitalism-adapts": {"value":null,"rationale":"","sources":[]},
@@ -119,7 +121,7 @@
     "class-struggle-under-socialism": {"value":null,"rationale":"","sources":[]},
     "clerical-rule": {"value":null,"rationale":"","sources":[]},
     "close-ties-china": {"value":null,"rationale":"","sources":[]},
-    "co-ethnic-territorial-claim": {"value":null,"rationale":"","sources":[]},
+    "co-ethnic-territorial-claim": {"value":2,"rationale":"Greater Netherlandism claims Flanders, and in the Verdinaso's programme also Wallonia, as part of the Dutch-speaking nation. Van Hees calls Geyl's conception \"this, at least potentially irredentist, conception\" (s2). After 1934 the Verdinaso aimed at the restoration of the Burgundian Seventeen Provinces, a break with anti-Belgian Flemish nationalism because the Walloons were recognised as fellow members of the realm: \"anti-Belgische Vlaams-nationalisme aangezien de Walen nu ook als volks-\" (s4).","sources":["s2","s4"]},
     "collective-bargaining": {"value":null,"rationale":"","sources":[]},
     "collective-defense": {"value":null,"rationale":"","sources":[]},
     "collective-farming": {"value":null,"rationale":"","sources":[]},
@@ -144,12 +146,14 @@
     "country-wealth-only-from-land": {"value":null,"rationale":"","sources":[]},
     "courts-bound-by-majority": {"value":null,"rationale":"","sources":[]},
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
+    "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
-    "culture-before-state": {"value":null,"rationale":"","sources":[]},
+    "culture-before-state": {"value":null,"sources":[],"rationale":""},
     "cultures-equal-different": {"value":null,"rationale":"","sources":[]},
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
+    "decent-living-guarantee": {"value":null,"rationale":"","sources":[]},
     "decide-locally": {"value":null,"rationale":"","sources":[]},
     "defeat-communism": {"value":null,"rationale":"","sources":[]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
@@ -201,7 +205,8 @@
     "equal-moral-worth": {"value":null,"rationale":"","sources":[]},
     "equal-outcomes": {"value":null,"rationale":"","sources":[]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
-    "ethnic-nation": {"value":null,"rationale":"","sources":[]},
+    "ethnic-nation": {"value":null,"sources":[],"rationale":""},
+    "ethnicity-statistics": {"value":null,"rationale":"","sources":[]},
     "every-country-ready-for-democracy": {"value":null,"rationale":"","sources":[]},
     "evolved-behavioural-sex-differences": {"value":null,"rationale":"","sources":[]},
     "exclude-trans-women-women-only-spaces": {"value":null,"rationale":"","sources":[]},
@@ -222,8 +227,10 @@
     "force-without-un": {"value":null,"rationale":"","sources":[]},
     "foreign-land-ownership": {"value":null,"rationale":"","sources":[]},
     "foreign-partition-plot": {"value":null,"rationale":"","sources":[]},
+    "foreign-policy-non-interference": {"value":null,"rationale":"","sources":[]},
     "foreign-residents-local-vote": {"value":null,"rationale":"","sources":[]},
     "foreign-takeover-block": {"value":null,"rationale":"","sources":[]},
+    "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[]},
     "four-day-week": {"value":null,"rationale":"","sources":[]},
     "free-basic-services-for-all": {"value":null,"rationale":"","sources":[]},
     "free-economic-experiment": {"value":null,"rationale":"","sources":[]},
@@ -245,6 +252,7 @@
     "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
     "gradual-change": {"value":null,"rationale":"","sources":[]},
+    "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":null,"rationale":"","sources":[]},
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
@@ -272,10 +280,11 @@
     "indigenous-political-leadership": {"value":null,"rationale":"","sources":[]},
     "indirect-election": {"value":null,"rationale":"","sources":[]},
     "individual-pension-accounts": {"value":null,"rationale":"","sources":[]},
-    "individual-rights-only": {"value":null,"rationale":"","sources":[]},
+    "individual-rights-only": {"value":null,"sources":[],"rationale":""},
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
+    "initiating-nondefensive-force-unjustified": {"value":null,"rationale":"","sources":[]},
     "institutions-fit-civilization": {"value":null,"rationale":"","sources":[]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":null,"rationale":"","sources":[]},
@@ -299,7 +308,7 @@
     "land-value-tax": {"value":null,"rationale":"","sources":[]},
     "language-defines-nation": {"value":2,"rationale":"Leerssen presents Greater Netherlandism as resting on the linguistic unity of Dutch and Flemish across the Belgian-Dutch border, and van Hees says Geyl took language boundaries as the natural borders of a union, on a cultural basis and not on race.","sources":["s1","s2"]},
     "laws-from-scripture": {"value":null,"rationale":"","sources":[]},
-    "leader-cult": {"value":null,"rationale":"","sources":[]},
+    "leader-cult": {"value":null,"sources":[],"rationale":""},
     "left-right-obsolete": {"value":null,"rationale":"","sources":[]},
     "legal-duty-to-work": {"value":null,"rationale":"","sources":[]},
     "legalize-drugs": {"value":null,"rationale":"","sources":[]},
@@ -326,6 +335,8 @@
     "means-match-ends": {"value":null,"rationale":"","sources":[]},
     "media-academia-power": {"value":null,"rationale":"","sources":[]},
     "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
+    "military-force-beyond-defence": {"value":null,"rationale":"","sources":[]},
+    "military-force-for-human-rights": {"value":null,"rationale":"","sources":[]},
     "military-guardian-role": {"value":null,"rationale":"","sources":[]},
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
     "military-superiority": {"value":null,"rationale":"","sources":[]},
@@ -335,13 +346,15 @@
     "minority-veto": {"value":null,"rationale":"","sources":[]},
     "mixed-constitution": {"value":null,"rationale":"","sources":[]},
     "mixed-public-service-providers": {"value":null,"rationale":"","sources":[]},
-    "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
+    "monarchy-legitimate": {"value":-1,"rationale":"Geyl was \"a lifelong anti-monarchist in his own country\" and engaged in \"questioning of the dominant monarchist tradition in Dutch historiography\" (s2). The Orangist strand, which the profile excludes, supported the monarchy.","sources":["s2"]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":null,"rationale":"","sources":[]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
+    "mutual-intelligibility-defines-language": {"value":2,"rationale":"Geyl's stam idea rested on one language across the Netherlands and Flanders: \"His stam idea, based on the notion of unity of language, was founded purely on culture, not on ‘race’.\" (s2). This is the idea's basic linguistic premise, that Dutch and Flemish speech form one language.","sources":["s2"]},
     "nation-first": {"value":null,"rationale":"","sources":[]},
     "national-church-status": {"value":null,"rationale":"","sources":[]},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
@@ -372,6 +385,7 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
@@ -405,13 +419,15 @@
     "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
     "political-decisions-consensus": {"value":null,"rationale":"","sources":[]},
     "political-elite-corrupt": {"value":null,"rationale":"","sources":[]},
+    "political-violence-legitimate": {"value":null,"rationale":"","sources":[]},
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
-    "pool-sovereignty": {"value":null,"rationale":"","sources":[]},
+    "pool-sovereignty": {"value":1,"rationale":"Geyl, the chief theorist the profile treats as the idea's figure, held after 1945 that a European federation was necessary: \"Geyl was not opposed to a federative solution to Europe’s problems; on the contrary, he considered it a fundamental condition of European stability.\" This is his post-war European view, not a stated position of the Greater Netherlands idea itself.","sources":["s2"]},
     "population-causes-poverty": {"value":null,"rationale":"","sources":[]},
     "population-transfer": {"value":null,"rationale":"","sources":[]},
     "positive-liberty": {"value":null,"rationale":"","sources":[]},
+    "power-shapes-accepted-knowledge": {"value":null,"rationale":"","sources":[]},
     "power-sharing-divided-societies": {"value":null,"rationale":"","sources":[]},
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
@@ -435,11 +451,12 @@
     "property-sabotage-justified": {"value":null,"rationale":"","sources":[]},
     "property-serves-common-good": {"value":null,"rationale":"","sources":[]},
     "proportional-representation": {"value":null,"rationale":"","sources":[]},
-    "protect-kin-minorities": {"value":null,"rationale":"","sources":[]},
+    "protect-kin-minorities": {"value":1,"rationale":"Geyl was closely linked \"with his political activism in favour of the Flemish movement in Belgium\" (s2), that is, he backed the rights of Dutch-speaking people living under the Belgian state. The sources do not describe a general principle of protecting kin minorities across borders.","sources":["s2"]},
     "public-access-to-information": {"value":null,"rationale":"","sources":[]},
     "public-money-creation": {"value":null,"rationale":"","sources":[]},
     "public-ownership": {"value":null,"rationale":"","sources":[]},
     "public-service-media": {"value":null,"rationale":"","sources":[]},
+    "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
     "punish-blasphemy": {"value":null,"rationale":"","sources":[]},
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
     "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
@@ -456,6 +473,7 @@
     "recall-officials": {"value":null,"rationale":"","sources":[]},
     "recallable-delegates": {"value":null,"rationale":"","sources":[]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
+    "recognize-territorial-claims-from-conquest": {"value":null,"rationale":"","sources":[]},
     "reduce-immigration": {"value":null,"rationale":"","sources":[]},
     "refugee-return": {"value":null,"rationale":"","sources":[]},
     "refuse-lender-austerity": {"value":null,"rationale":"","sources":[]},
@@ -475,7 +493,7 @@
     "religious-dress-in-state": {"value":null,"rationale":"","sources":[]},
     "religious-equal-recognition": {"value":null,"rationale":"","sources":[]},
     "religious-exemptions": {"value":null,"rationale":"","sources":[]},
-    "religious-nation": {"value":null,"rationale":"","sources":[]},
+    "religious-nation": {"value":null,"sources":[],"rationale":""},
     "religious-offensive-war": {"value":null,"rationale":"","sources":[]},
     "remove-indigenous-peoples": {"value":null,"rationale":"","sources":[]},
     "remove-other-ethnic-groups-from-country": {"value":null,"rationale":"","sources":[]},
@@ -487,7 +505,7 @@
     "resist-lawless-ruler": {"value":null,"rationale":"","sources":[]},
     "resist-oppression-despite-death": {"value":null,"rationale":"","sources":[]},
     "resources-common-ownership": {"value":null,"rationale":"","sources":[]},
-    "restore-past-order": {"value":null,"rationale":"","sources":[]},
+    "restore-past-order": {"value":1,"rationale":"The idea looks back to a golden age: \"Zoals alle nationalistische bewegingen koestert het Grootneerlandisme een\" (s4), and it treats the loss of that age as a disaster: \"Even klassiek is de ramp die een\" (s4). The sources do not address social order or progress as such.","sources":["s4"]},
     "restrict-conversion": {"value":null,"rationale":"","sources":[]},
     "restrict-foreign-funding": {"value":null,"rationale":"","sources":[]},
     "restrict-freedoms-for-growth": {"value":null,"rationale":"","sources":[]},
@@ -503,10 +521,11 @@
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
     "reunify-divided-nation": {"value":1,"rationale":"Geyl called a Greater Netherlands federation the ideal solution and the reunion of Flanders and the Netherlands the ideal, but he treated it as a distant aim to be reached by parliamentary means, so the endorsement is moderate.","sources":["s2","s3"]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
+    "revolution-legitimate": {"value":-1,"rationale":"Geyl, the idea's chief theorist, held that the Greater Netherlands state \"had to be realized by parliamentary action, not by revolution\" (s2). Some Flemish activists and Front Party members disagreed: \"sought to dismantle the Belgian state as soon as possible\" (s2).","sources":["s2"]},
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
-    "right-to-secede": {"value":null,"rationale":"","sources":[]},
+    "right-to-secede": {"value":1,"rationale":"Geyl's Flemish radicals wanted to break up the Belgian state so that Flanders could be joined to the Netherlands: \"sought to dismantle the Belgian state as soon as possible\" (s2). The sources do not state a general right of regions to secede; this is a programme for one region's separation.","sources":["s2"]},
     "rights-where-you-live": {"value":null,"rationale":"","sources":[]},
     "rule-by-example": {"value":null,"rationale":"","sources":[]},
     "ruling-class-consent": {"value":null,"rationale":"","sources":[]},
@@ -531,11 +550,12 @@
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
     "single-official-language": {"value":null,"rationale":"","sources":[]},
-    "single-unit-for-people": {"value":null,"rationale":"","sources":[]},
+    "single-unit-for-people": {"value":1,"rationale":"Geyl held that \"language boundaries should form the natural borders of a future federal union of the Netherlands and Flanders\" (s2). That merges the Dutch-speaking areas into one unit, though the sources do not state the general principle for all peoples.","sources":["s2"]},
     "slavery-not-civil-war-cause": {"value":null,"rationale":"","sources":[]},
     "slavery-reparations": {"value":null,"rationale":"","sources":[]},
     "small-step-social-reform": {"value":null,"rationale":"","sources":[]},
@@ -563,7 +583,7 @@
     "state-strengthens-encirclement": {"value":null,"rationale":"","sources":[]},
     "state-supports-good-ways-of-life": {"value":null,"rationale":"","sources":[]},
     "stay-neutral-between-blocs": {"value":null,"rationale":"","sources":[]},
-    "strong-leader": {"value":null,"rationale":"","sources":[]},
+    "strong-leader": {"value":null,"sources":[],"rationale":""},
     "student-debt-relief": {"value":null,"rationale":"","sources":[]},
     "students-direct-own-learning": {"value":null,"rationale":"","sources":[]},
     "subordinate-church-to-state": {"value":null,"rationale":"","sources":[]},
@@ -577,14 +597,18 @@
     "taxation-theft": {"value":null,"rationale":"","sources":[]},
     "tech-solves-problems": {"value":null,"rationale":"","sources":[]},
     "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
+    "technology-design-reflects-political-interests": {"value":null,"rationale":"","sources":[]},
     "term-limits": {"value":null,"rationale":"","sources":[]},
-    "territorial-expansion": {"value":null,"rationale":"","sources":[]},
+    "territorial-expansion": {"value":1,"rationale":"Van Severen's aim, as De Wever describes it, was to unite \"de hereniging van de Nederlandse volkeren van Friesland tot\" Calais \"in een grote sterke staat\" (s4). That is a programme of territorial enlargement, though the sources do not state the general principle that a strong nation should expand.","sources":["s4"]},
+    "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
     "total-state": {"value":null,"rationale":"","sources":[]},
     "totalitarianisms-equivalent": {"value":null,"rationale":"","sources":[]},
     "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
     "traditional-family": {"value":null,"rationale":"","sources":[]},
     "treaties-binding": {"value":null,"rationale":"","sources":[]},
+    "troops-home-from-abroad": {"value":null,"rationale":"","sources":[]},
+    "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
     "unbreakable-encryption": {"value":null,"rationale":"","sources":[]},
     "unbroken-national-continuity": {"value":null,"rationale":"","sources":[]},
     "uniform-civil-code": {"value":null,"rationale":"","sources":[]},
@@ -598,6 +622,7 @@
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
     "unreligious-rulers-fought": {"value":null,"rationale":"","sources":[]},
     "vanguard-party": {"value":null,"rationale":"","sources":[]},
+    "voluntary-union-payments-at-work": {"value":null,"rationale":"","sources":[]},
     "vote-at-sixteen": {"value":null,"rationale":"","sources":[]},
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
     "voter-id": {"value":null,"rationale":"","sources":[]},
@@ -628,8 +653,6 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "missingStatements": [],
-  "notes": "Answers rest on the cultural and parliamentary strand, so racial, economic, social and institutional statements are null. Geyl's real intention (federalism within Belgium or tactical step to union) is disputed among historians, hence moderate values. Geyl's full books were not available.",
   "aliases": [
     {
       "name": [
@@ -646,6 +669,100 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    }
+  ],
+  "passes": [
+    {
+      "auditor": "claude-sonnet-5-5",
+      "auditedAt": "2026-11-05"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-11-30"
+    }
+  ],
+  "scope": "Greater Netherlandism (Groot-Nederlandisme): the idea that the Dutch-speaking peoples of the Netherlands and Flanders, with Brussels, form one linguistic-cultural nation ('Netherlandic stam', 'Diets') whose unity should become a political union. The profile follows what the defining sources say the idea is (s1 Leerssen; s2 Van Hees on Pieter Geyl; s4 De Wever): (1) its 19th-century cultural origin (Diets as the name for the shared language, the Algemeen-Nederlands Verbond of 1895); (2) its political form in Pieter Geyl's writings and the federal-union strand of the Flemish radicals of the 1920s, including the weekly Vlaanderen's integral version (s3, s4); (3) the fascist and collaborationist strand of the 1930s-40s (Verdinaso, VNV, NSB), which s1 and s4 treat as the idea's drift to the extreme right. Excludes Heel-Nederland or Pan-Netherlands, the Benelux-plus-Wallonia project that s4 distinguishes from the Diets Grootneerlandisme; Orangism, which aimed to restore Orange-Nassau rule in the south (s1, s4); Flemish autonomist federalism that sought no union with the Netherlands; and later parties that name the Netherlands only as a close partner, such as Vlaams Belang's principles and N-VA's manifesto (s4).",
+  "summary": "Greater Netherlandism holds that the Dutch-speaking peoples of the Netherlands and Flanders form one cultural and linguistic nation, the 'Netherlandic stam', and should be united politically, either in a federal union (as Pieter Geyl favoured) or in a single state. It grew out of nineteenth-century Dutch-Flemish language and cultural ties and an 1895 Pan-Netherlandic union. After 1918 it became a political programme for radical Flemish activists; in the 1930s and 1940s fascist and collaborationist groups (Verdinaso, VNV, NSB) pursued it under German occupation. After 1945 it lost most public appeal and survives mainly on the far right in Belgium and the Netherlands.",
+  "keyFigures": [
+    {
+      "first": "Pieter",
+      "last": "Geyl",
+      "role": "Historian who gave the Greater Netherlands idea its scholarly and political form, in his 1920s essays and his multi-volume history of the Dutch-speaking 'stam'",
+      "wikipedia": "https://en.wikipedia.org/wiki/Pieter_Geyl",
+      "evidence": [
+        {
+          "source": "s2",
+          "quote": "Most profoundly, Geyl expressed his Greater Netherlands view in a multi-volume history of the Dutch-speaking people in the Low Countries."
+        },
+        {
+          "source": "s2",
+          "quote": "Geyl's Greater Netherlands ideology also had a political side to it."
+        },
+        {
+          "source": "s2",
+          "quote": "Geyl is not easy to interpret because on the Flemish question his earlier thoughts about federalism fit in with his Groot-Nederlandse Gedachte, the Greater Netherlands idea."
+        }
+      ]
+    }
+  ],
+  "furtherReading": [
+    {
+      "title": "Greater Netherlandism (Encyclopedia of Romantic Nationalism in Europe, Joep Leerssen)",
+      "url": "https://ernie.uva.nl/viewer.p/21/56/object/122-221014",
+      "note": "Short scholarly entry on the idea, its linguistic origins, the ANV and its fascist drift."
+    },
+    {
+      "title": "Bruno De Wever, 'Hier en daar aan de overkant, daar en hier is Nederland: Groot-Nederland als politiek project' (Ons Erfdeel 2015)",
+      "url": "https://de-lage-landen.com/wp-content/uploads/2024/03/OE_2_2015_Groot-Nederl.pdf",
+      "note": "Essay by a Ghent historian on the political project, its fascist phase and its post-war fringe."
+    },
+    {
+      "title": "Pieter van Hees, 'The Greater Netherlands idea of Pieter Geyl (1887–1966)', in Pieter Geyl and Britain (2022)",
+      "url": "https://pure.uva.nl/ws/files/131868130/9781915249012_web.pdf",
+      "note": "Open-access chapter on Geyl's federal Greater Netherlands thinking and the debate over his intentions."
+    },
+    {
+      "title": "De Groot-Nederlandsche gedachte (Encyclopaedia Britannica)",
+      "url": "https://www.britannica.com/topic/De-Groot-Nederlandsche-gedachte",
+      "note": "Short reference entry on Geyl's 1925 collection of essays on unity in the history of Holland and Flanders."
+    }
+  ],
+  "keyWorks": [
+    {
+      "title": "De Groot-Nederlandsche Gedachte",
+      "author": "Pieter Geyl",
+      "authorWikipedia": "https://en.wikipedia.org/wiki/Pieter_Geyl",
+      "wikipedia": null,
+      "evidence": [
+        {
+          "source": "s5",
+          "quote": "A collection of articles, De Groot-Nederlandsche gedachte, appeared in 1925 (a second volume was added in 1930), dealing with the concept of unity in the history of Holland and Flanders and generally sympathetic to the development of the nation-state."
+        },
+        {
+          "source": "s2",
+          "quote": "Also see his other main work from the 1920s: P. Geyl, De Groot-Nederlandsche Gedachte: Historische en Politieke Beschouwingen"
+        },
+        {
+          "source": "s3",
+          "quote": "zie daarentegen het citaat uit De Groot-Nederlandsche Gedachte, dat ik hierboven weergegeven heb"
+        }
+      ]
+    },
+    {
+      "title": "Geschiedenis van de Nederlandsche Stam",
+      "author": "Pieter Geyl",
+      "authorWikipedia": "https://en.wikipedia.org/wiki/Pieter_Geyl",
+      "wikipedia": null,
+      "evidence": [
+        {
+          "source": "s2",
+          "quote": "the first volume of his Geschiedenis van de Nederlandsche Stam (1930) was timed to coincide, or interfere, with the centenary celebrations of Belgium’s independence in 1830, the second partition of the Low Countries after that of the sixteenth century, a secession at odds with Geyl’s cherished ‘Greater Netherlands’ idea"
+        },
+        {
+          "source": "s2",
+          "quote": "The latter three are differently arranged translations of the first two volumes of his Geschiedenis van de Nederlandsche Stam, both written in London (4 vols, Amsterdam, 1930, 1934, 1937, 1959). Also see his other main work from the 1920s: P. Geyl, De Groot-Nederlandsche Gedachte"
+        }
+      ]
     }
   ]
 }
