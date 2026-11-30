@@ -1,29 +1,13 @@
 {
   "id": "identitarian-movement",
   "name": "Identitarian movement",
-  "auditedAt": "2026-11-05",
-  "auditor": "claude-sonnet-5-5",
-  "rules": 3,
-  "summary": "The Identitarian movement is a European ethnonationalist current, from the French Nouvelle Droite and Bloc identitaire to Generation Identity and the German and Austrian branches, that holds that peoples have an ethnocultural identity tied to their ancestral land. Its two central doctrines are the Great Replacement (native Europeans being displaced by non-European immigrants) and Remigration (returning people of non-European origin, citizens included, to their countries of origin). It rejects multiculturalism, universalism and the EU as it stands, wants a Europe of free nations, and pursues a metapolitical battle of ideas alongside street activism.",
-  "scope": "The Identitarian movement as defined by its own campaign texts as quoted in the Cologne administrative court judgment on the German branch (IBD), and by scholarship on the French, German, Austrian and transnational branches (2012-2022). It does not cover the wider Nouvelle Droite, parties such as the National Rally, or individual figures' private views. Economic and social policy outside identity and immigration is largely unaddressed in the sources, so most such statements are null.",
-  "wikipedia": "https://en.wikipedia.org/wiki/Identitarian_movement",
-  "furtherReading": [
-    {
-      "title": "Global Identitarianism: Introduction (Zuquete and Marchi)",
-      "url": "https://repositorio.iscte-iul.pt/bitstream/10071/35771/1/bookPart_100110.pdf",
-      "note": "Scholarly overview of Identitarian ideas, the Great Replacement and Remigration."
-    },
-    {
-      "title": "The Transnationalization of Ethno-nationalism: The Case of the Identitarian Movement",
-      "url": "https://real.mtak.hu/234427/1/572-ArticleText-3001-1-10-20210717.pdf",
-      "note": "Open-access article on ethnopluralism, European identity and the Defend Europe campaign."
-    },
-    {
-      "title": "Identitarian movement (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Identitarian_movement",
-      "note": "General encyclopedia overview of the movement and its branches."
-    }
+  "auditedAt": "2026-11-30",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
   ],
+  "rules": 8,
+  "wikipedia": "https://en.wikipedia.org/wiki/Identitarian_movement",
   "sources": [
     {
       "id": "s1",
@@ -56,6 +40,30 @@
       "author": "P. Brouland and K. Dvorakova, Studia Romanistica 16(1), 2016",
       "url": "https://dokumenty.osu.cz/ff/journals/studiaromanistica/16-1/SR_1_2016_6_Brouland_Dvorakova.pdf",
       "usedFor": "French branch: three-level identity, Grand remplacement, remigration, regionalism, relation to the Front national."
+    },
+    {
+      "id": "s5",
+      "kind": "scholarly",
+      "title": "Lions of the North: Sounds of the New Nordic Radical Nationalism (Oxford University Press, 2017), full text (archive.org copy; book page https://archive.org/details/benjamin-r.-teitelbaum-lions-of-the-north-sounds-of-the-new-nordic-radical-natio)",
+      "author": "Benjamin R. Teitelbaum",
+      "url": "https://archive.org/download/benjamin-r.-teitelbaum-lions-of-the-north-sounds-of-the-new-nordic-radical-natio/Benjamin%20R.%20Teitelbaum%20-%20Lions%20of%20the%20north_%20sounds%20of%20the%20new%20Nordic%20radical%20nationalism-Oxford%20University%20Press%20(2017)_djvu.txt",
+      "usedFor": "Chapter 1 on Nordic 'identitarianism' as one of three camps: its tenets (pluriversum, metapolitics, opposition to liberalism, Marxism, capitalism), its origin in the French Nouvelle Droite, and Guillaume Faye as a leading identitarian thinker (note 34)."
+    },
+    {
+      "id": "s6",
+      "kind": "scholarly",
+      "title": "Guillaume Faye (1949-2019): At the Forefront of a New Theory of White Nationalism, The Journal of Illiberalism Studies 2(1), 2022",
+      "author": "Stéphane François and Adrien Nonjon",
+      "url": "https://www.illiberalism.org/wp-content/uploads/2022/04/Stephane-Francois-and-Adrien-Nonjon-Guillaume-Faye-1949-2019.pdf",
+      "usedFor": "Faye as a central figure of the Euro-American Identitarian movement; archeofuturism as the rallying concept of the French Identitarian movement; Faye's later role within it."
+    },
+    {
+      "id": "s8",
+      "kind": "scholarly",
+      "title": "\"Our Only Weapons are Good Arguments and Dissemination\"—The Austrian Identitarians Taken at Their Word, International Journal of Communication 18 (2024)",
+      "author": "Judith Goetz (University of Innsbruck)",
+      "url": "https://ijoc.org/index.php/ijoc/article/download/16807/4839",
+      "usedFor": "Identitarians as a movement that calls itself by that name: its self-descriptions, metapolitics, and its reinterpretation of 'remigration' and 'Great Replacement' (Austrian Identitarians, IBÖ, 2017 and 2021 website)."
     }
   ],
   "answers": {
@@ -99,15 +107,17 @@
     "ban-extremist-parties": {"value":null,"rationale":"","sources":[]},
     "ban-interest": {"value":null,"rationale":"","sources":[]},
     "ban-patents-on-life": {"value":null,"rationale":"","sources":[]},
+    "ban-spanking": {"value":null,"rationale":"","sources":[]},
     "basic-income": {"value":null,"rationale":"","sources":[]},
     "bound-labor": {"value":null,"rationale":"","sources":[]},
     "boycott-minority-shops": {"value":null,"rationale":"","sources":[]},
     "budget-needs-parliament": {"value":null,"rationale":"","sources":[]},
+    "build-apartments-freely": {"value":null,"rationale":"","sources":[]},
     "bypass-parties-groups": {"value":null,"rationale":"","sources":[]},
     "capital-controls": {"value":null,"rationale":"","sources":[]},
     "capitalism-adapts": {"value":null,"rationale":"","sources":[]},
     "capitalism-causes-war": {"value":null,"rationale":"","sources":[]},
-    "capitalism-progressive": {"value":null,"rationale":"","sources":[]},
+    "capitalism-progressive": {"value":-1,"rationale":"Teitelbaum (s5, ch.1) says identitarians \"claim to oppose movements that homogenize human society, such as liberalism, Marxism, capitalism\". Goetz (s8, p.4-5) says Identitarians \"combine their campaigns for an ethnically closed nation-state with a nationalist critique of capitalist globalization\".","sources":["s5","s8"]},
     "censor-art-for-virtue": {"value":null,"rationale":"","sources":[]},
     "central-bank-independence": {"value":null,"rationale":"","sources":[]},
     "central-planning": {"value":null,"rationale":"","sources":[]},
@@ -152,21 +162,23 @@
     "country-wealth-only-from-land": {"value":null,"rationale":"","sources":[]},
     "courts-bound-by-majority": {"value":null,"rationale":"","sources":[]},
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
+    "criminalize-genocide-denial": {"value":-2,"rationale":"Brouland and Dvorakova (p. 101) state that the Identitaires \"s’opposent à toutes les lois mémorielles\", and the law meant is the one that penalises negationism (the quoted passage continues on the next lines).","sources":["s4"]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
     "culture-before-state": {"value":2,"rationale":"Identitarians say they are engaged in a cultural struggle over ideas and discourse that must be won before power, a strategy scholars call metapolitics.","sources":["s2","s1"]},
     "cultures-equal-different": {"value":0,"rationale":"The movement says it ranks no people above another ('0% racism, 100% identity'), yet rejects egalitarianism and puts Europe's heritage first; its sources point both ways.","sources":["s3","s4"]},
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
+    "decent-living-guarantee": {"value":null,"rationale":"","sources":[]},
     "decide-locally": {"value":1,"rationale":"French Identitarians distrust the unitary state, stress organic communities and wish to restore the local liberties of the old regime.","sources":["s4"]},
-    "defeat-communism": {"value":null,"rationale":"","sources":[]},
+    "defeat-communism": {"value":-1,"rationale":"Brouland and Dvorakova (p. 100) state that anticommunism, once \"une des composantes essentielles du discours de la droite nationale\", \"n’a plus de raison d’être\" in the Identitarian discourse, whose main enemies are now the United States and the \"superclasse mondiale\".","sources":["s4"]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
     "defend-planned-state": {"value":null,"rationale":"","sources":[]},
     "defensive-jihad-duty": {"value":null,"rationale":"","sources":[]},
     "deference-to-leading-power": {"value":null,"rationale":"","sources":[]},
     "delink-world-market": {"value":null,"rationale":"","sources":[]},
-    "democracy-becomes-oligarchy": {"value":null,"rationale":"","sources":[]},
-    "democracy-best": {"value":null,"rationale":"","sources":[]},
+    "democracy-becomes-oligarchy": {"value":1,"rationale":"Brouland and Dvorakova (p. 103-104) say the Identitarians consider elections \"une vaste supercherie\", with \"la superclasse mondiale gardant le contrôle de la situation\", so real power stays with a small group whatever the vote.","sources":["s4"]},
+    "democracy-best": {"value":-1,"rationale":"Stéphane François and Nonjon (p. 21-22) say Faye's work displays a desire to bring down liberal democracy and proposes an authoritarian regime under a dictator. Their archeofuturism served as a rallying point for the revival of the doctrinal corpus of the French Identitarian movement (p. 18).","sources":["s6"]},
     "democracy-is-procedure": {"value":null,"rationale":"","sources":[]},
     "democracy-needs-political-clash": {"value":null,"rationale":"","sources":[]},
     "democratic-peace": {"value":null,"rationale":"","sources":[]},
@@ -177,7 +189,7 @@
     "direct-action": {"value":0,"rationale":"IBD stages street actions and disdains elections, yet scholars also describe a strategy of entryism into existing parties.","sources":["s2","s4"]},
     "direct-election-head-of-state": {"value":null,"rationale":"","sources":[]},
     "direct-votes": {"value":null,"rationale":"","sources":[]},
-    "discourage-race-mixing": {"value":null,"rationale":"","sources":[]},
+    "discourage-race-mixing": {"value":1,"rationale":"Mlejnková (s3, p.5-6) describes the identitarian concept of culture: \"Any mixing destroys their supposed purity and leads to degradation\". Zúquete and Marchi's section on Faye (s6, p.23-24) says \"different peoples must never live on the same territory and never mix\". Teitelbaum (s5, ch.1) says \"identitarians do not strive toward racial or ethnic purity as an end in itself\", so the answer is +1 not +2.","sources":["s3","s5","s6"]},
     "disparate-impact-discrimination": {"value":null,"rationale":"","sources":[]},
     "disputed-territory-plebiscite": {"value":null,"rationale":"","sources":[]},
     "distinct-gender-roles": {"value":null,"rationale":"","sources":[]},
@@ -210,6 +222,7 @@
     "equal-outcomes": {"value":-2,"rationale":"Ethnopluralism rests on the belief that equality does not exist or make sense, and egalitarian ideals are rejected.","sources":["s3"]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
     "ethnic-nation": {"value":2,"rationale":"IBD wants the people defined by ethnocultural continuity and descent, and its counsel told the court naturalisation should follow ethnic criteria; ethnopluralism is a world of ethnically homogeneous communities.","sources":["s1","s3"]},
+    "ethnicity-statistics": {"value":null,"rationale":"","sources":[]},
     "every-country-ready-for-democracy": {"value":null,"rationale":"","sources":[]},
     "evolved-behavioural-sex-differences": {"value":null,"rationale":"","sources":[]},
     "exclude-trans-women-women-only-spaces": {"value":null,"rationale":"","sources":[]},
@@ -230,13 +243,15 @@
     "force-without-un": {"value":null,"rationale":"","sources":[]},
     "foreign-land-ownership": {"value":null,"rationale":"","sources":[]},
     "foreign-partition-plot": {"value":null,"rationale":"","sources":[]},
+    "foreign-policy-non-interference": {"value":null,"rationale":"","sources":[]},
     "foreign-residents-local-vote": {"value":null,"rationale":"","sources":[]},
     "foreign-takeover-block": {"value":null,"rationale":"","sources":[]},
+    "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[]},
     "four-day-week": {"value":null,"rationale":"","sources":[]},
     "free-basic-services-for-all": {"value":null,"rationale":"","sources":[]},
     "free-economic-experiment": {"value":null,"rationale":"","sources":[]},
     "free-public-college": {"value":null,"rationale":"","sources":[]},
-    "free-trade": {"value":null,"rationale":"","sources":[]},
+    "free-trade": {"value":-1,"rationale":"Brouland and Dvořáková (s4, section 2.3.1) describe the \"réinformation\" milieu's view that mainstream media serve an ideology of \"mondialisme et le libre-échangisme économique\", which the identitarian milieu opposes.","sources":["s4"]},
     "free-trade-promotes-peace": {"value":null,"rationale":"","sources":[]},
     "freedom-as-non-domination": {"value":null,"rationale":"","sources":[]},
     "freedom-is-self-government-of-desire": {"value":null,"rationale":"","sources":[]},
@@ -245,7 +260,7 @@
     "gender-equality-agencies": {"value":null,"rationale":"","sources":[]},
     "gender-identity-recognition": {"value":null,"rationale":"","sources":[]},
     "gender-parity-bodies": {"value":null,"rationale":"","sources":[]},
-    "gender-social-construct": {"value":null,"rationale":"","sources":[]},
+    "gender-social-construct": {"value":-1,"rationale":"Goetz (p. 7-8) states that the \"Identitarians’ gender perceptions are modeled in a deeply biologistic way\" as dichotomous and complementary archetypes, which contradicts the claim that gender is primarily a social construct.","sources":["s8"]},
     "gendered-self-government": {"value":null,"rationale":"","sources":[]},
     "generational-constitutional-review": {"value":null,"rationale":"","sources":[]},
     "gm-crops": {"value":null,"rationale":"","sources":[]},
@@ -253,6 +268,7 @@
     "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
     "gradual-change": {"value":-1,"rationale":"Identitarians seek a reset and a new beginning against the current system rather than gradual change within established institutions.","sources":["s2"]},
+    "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":null,"rationale":"","sources":[]},
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
@@ -284,6 +300,7 @@
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
+    "initiating-nondefensive-force-unjustified": {"value":null,"rationale":"","sources":[]},
     "institutions-fit-civilization": {"value":null,"rationale":"","sources":[]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":null,"rationale":"","sources":[]},
@@ -308,7 +325,7 @@
     "language-defines-nation": {"value":null,"rationale":"","sources":[]},
     "laws-from-scripture": {"value":null,"rationale":"","sources":[]},
     "leader-cult": {"value":null,"rationale":"","sources":[]},
-    "left-right-obsolete": {"value":null,"rationale":"","sources":[]},
+    "left-right-obsolete": {"value":1,"rationale":"Zúquete and Marchi (s2, p.3-4) say identitarianism is \"more fundamental than superficial discussions about ideologies or the left–right political spectrum\", and that \"For Identitarians both the liberal right and the progressive left are part of the same system\".","sources":["s2"]},
     "legal-duty-to-work": {"value":null,"rationale":"","sources":[]},
     "legalize-drugs": {"value":null,"rationale":"","sources":[]},
     "legalize-sex-work": {"value":null,"rationale":"","sources":[]},
@@ -334,6 +351,8 @@
     "means-match-ends": {"value":null,"rationale":"","sources":[]},
     "media-academia-power": {"value":1,"rationale":"Identitarians say a left-liberal hegemony dominates public discourse and that the media apparatus keeps the global elite in control.","sources":["s1","s4"]},
     "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
+    "military-force-beyond-defence": {"value":null,"rationale":"","sources":[]},
+    "military-force-for-human-rights": {"value":null,"rationale":"","sources":[]},
     "military-guardian-role": {"value":null,"rationale":"","sources":[]},
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
     "military-superiority": {"value":null,"rationale":"","sources":[]},
@@ -346,10 +365,12 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":null,"rationale":"","sources":[]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
+    "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
     "nation-first": {"value":1,"rationale":"The movement opposes globalisation and 'globalism' and puts the preservation of its peoples' identity before cooperation that erodes it.","sources":["s1","s3"]},
     "national-church-status": {"value":null,"rationale":"","sources":[]},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
@@ -359,11 +380,11 @@
     "national-resource-control": {"value":null,"rationale":"","sources":[]},
     "national-self-determination": {"value":2,"rationale":"Ethnopluralism claims the freedom and self-realisation of every nation and culture, each in its own homeland.","sources":["s3"]},
     "native-born-offices": {"value":null,"rationale":"","sources":[]},
-    "natural-rulers": {"value":null,"rationale":"","sources":[]},
+    "natural-rulers": {"value":1,"rationale":"Stéphane François and Nonjon (p. 21-22) describe Faye's proposed authoritarian regime under the aegis of a born leader, a dictator who rescues in emergency situations. The source ties Faye's archeofuturism to the movement's doctrinal corpus (p. 18).","sources":["s6"]},
     "nature-as-capital": {"value":null,"rationale":"","sources":[]},
     "nature-intrinsic-value": {"value":null,"rationale":"","sources":[]},
     "negative-income-tax": {"value":null,"rationale":"","sources":[]},
-    "neither-capitalism-nor-communism": {"value":null,"rationale":"","sources":[]},
+    "neither-capitalism-nor-communism": {"value":1,"rationale":"Teitelbaum (s5, ch.1) says identitarians \"claim to oppose movements that homogenize human society, such as liberalism, Marxism, capitalism\", which puts them against both capitalism and Marxism.","sources":["s5"]},
     "never-kill-self-defence": {"value":null,"rationale":"","sources":[]},
     "night-watchman-state": {"value":null,"rationale":"","sources":[]},
     "no-bailouts": {"value":null,"rationale":"","sources":[]},
@@ -380,6 +401,7 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
@@ -413,6 +435,7 @@
     "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
     "political-decisions-consensus": {"value":null,"rationale":"","sources":[]},
     "political-elite-corrupt": {"value":2,"rationale":"French Identitarians use slogans such as 'sweep away the corrupt elites' and treat elections as a deception by a global elite.","sources":["s4"]},
+    "political-violence-legitimate": {"value":-1,"rationale":"Goetz (p. 12-13) quotes the movement's claim that its only weapons are good arguments and their dissemination, and (p. 13-14) reports the self-portrayal as a symbol of peaceful resistance. Goetz argues the claim hides an implicit call for action, but the stated position is nonviolent method.","sources":["s8"]},
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
@@ -420,6 +443,7 @@
     "population-causes-poverty": {"value":null,"rationale":"","sources":[]},
     "population-transfer": {"value":null,"rationale":"","sources":[]},
     "positive-liberty": {"value":null,"rationale":"","sources":[]},
+    "power-shapes-accepted-knowledge": {"value":1,"rationale":"Brouland and Dvorakova (p. 98-99) describe the Identitarian media critique: the traditional media \"constituent l’ennemi à abattre, car ils sont aux mains de\" the oligarchy and defend the interests of the \"superclasse mondiale\", so the interests of those in power shape what is presented as accepted.","sources":["s4"]},
     "power-sharing-divided-societies": {"value":null,"rationale":"","sources":[]},
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
@@ -448,10 +472,11 @@
     "public-money-creation": {"value":null,"rationale":"","sources":[]},
     "public-ownership": {"value":null,"rationale":"","sources":[]},
     "public-service-media": {"value":null,"rationale":"","sources":[]},
+    "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
     "punish-blasphemy": {"value":null,"rationale":"","sources":[]},
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
     "race-based-immigration-restrictions": {"value":1,"rationale":"IBD openly uses ethnic criteria for entry and naturalisation but denies racism and speaks of ethnoculture, not race.","sources":["s1","s3"]},
-    "race-social-construct": {"value":null,"rationale":"","sources":[]},
+    "race-social-construct": {"value":-1,"rationale":"Stéphane François and Nonjon (p. 21-22) write that by the end of his life Faye had returned to a simplified racialism, treating racial categories as real rather than as social constructs. The source ties Faye's archeofuturism to the movement's doctrinal corpus (p. 18).","sources":["s6"]},
     "racial-community-economic-control": {"value":null,"rationale":"","sources":[]},
     "racial-franchise": {"value":null,"rationale":"","sources":[]},
     "racial-group-interests": {"value":1,"rationale":"The movement organises to defend the interests of Europeans as an ethnocultural group, though it speaks of ethnicity rather than race.","sources":["s2","s1"]},
@@ -464,6 +489,7 @@
     "recall-officials": {"value":null,"rationale":"","sources":[]},
     "recallable-delegates": {"value":null,"rationale":"","sources":[]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
+    "recognize-territorial-claims-from-conquest": {"value":null,"rationale":"","sources":[]},
     "reduce-immigration": {"value":2,"rationale":"IBD's own campaign text demands net emigration instead of net immigration, and its actions (Defend Europe, Alpine border, 'Nie wieder 2015') aim at stopping mass immigration.","sources":["s1","s3"]},
     "refugee-return": {"value":null,"rationale":"","sources":[]},
     "refuse-lender-austerity": {"value":null,"rationale":"","sources":[]},
@@ -486,7 +512,7 @@
     "religious-nation": {"value":null,"rationale":"","sources":[]},
     "religious-offensive-war": {"value":null,"rationale":"","sources":[]},
     "remove-indigenous-peoples": {"value":null,"rationale":"","sources":[]},
-    "remove-other-ethnic-groups-from-country": {"value":null,"rationale":"","sources":[]},
+    "remove-other-ethnic-groups-from-country": {"value":2,"rationale":"Zúquete and Marchi (s2, p.4-5) say Remigration is the policy of sending back non-European populations to their ethnic countries of origin, and that \"if the Great Replacement is the diagnosis, Remigration is the cure\".","sources":["s2"]},
     "rent-control": {"value":null,"rationale":"","sources":[]},
     "replace-appointed-officials": {"value":null,"rationale":"","sources":[]},
     "representatives-worker-pay": {"value":null,"rationale":"","sources":[]},
@@ -511,13 +537,14 @@
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
     "reunify-divided-nation": {"value":null,"rationale":"","sources":[]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
+    "revolution-legitimate": {"value":null,"rationale":"","sources":[]},
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
     "right-to-secede": {"value":null,"rationale":"","sources":[]},
     "rights-where-you-live": {"value":null,"rationale":"","sources":[]},
     "rule-by-example": {"value":null,"rationale":"","sources":[]},
-    "ruling-class-consent": {"value":null,"rationale":"","sources":[]},
+    "ruling-class-consent": {"value":1,"rationale":"Goetz (p. 4-5) describes the Identitarian \"metapolitics\" concept, adapted from Gramsci's cultural hegemony, as central to their discourse; its \"central pillar is the exertion of influence on the pre-political sphere of civil society\" to transform societal thinking.","sources":["s8"]},
     "rural-life-healthier": {"value":null,"rationale":"","sources":[]},
     "sacred-nation": {"value":null,"rationale":"","sources":[]},
     "sacred-ruler": {"value":null,"rationale":"","sources":[]},
@@ -529,7 +556,7 @@
     "scripture-judged-by-women": {"value":null,"rationale":"","sources":[]},
     "second-chamber": {"value":null,"rationale":"","sources":[]},
     "security-forces-accountable": {"value":null,"rationale":"","sources":[]},
-    "self-interest-moral": {"value":null,"rationale":"","sources":[]},
+    "self-interest-moral": {"value":-2,"rationale":"Zúquete and Marchi (s2, p.2-3) say Identitarians \"believe that in order to carry out the salvation of Europe, group interest must overcome self-interest\", and that \"Group survival mindset is at the center of Identitarian activism\".","sources":["s2"]},
     "self-ownership": {"value":null,"rationale":"","sources":[]},
     "self-reliance-over-aid": {"value":null,"rationale":"","sources":[]},
     "separate-church-state": {"value":null,"rationale":"","sources":[]},
@@ -539,10 +566,11 @@
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":-2,"rationale":"The movement holds that a human being does not exist as a universal abstract entity apart from the groups he belongs to.","sources":["s3"]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
-    "single-official-language": {"value":null,"rationale":"","sources":[]},
+    "single-official-language": {"value":-1,"rationale":"Brouland and Dvořáková (s4, p.100-101) say the Identitarians \"rejettent toute uniformisation par l’extérieur qu’elle concerne la langue\", and (p.102-103 range, s4 line 573) \"La défense des langues régionales figure d’ailleurs parmi leurs priorités\".","sources":["s4"]},
     "single-unit-for-people": {"value":null,"rationale":"","sources":[]},
     "slavery-not-civil-war-cause": {"value":null,"rationale":"","sources":[]},
     "slavery-reparations": {"value":null,"rationale":"","sources":[]},
@@ -571,7 +599,7 @@
     "state-strengthens-encirclement": {"value":null,"rationale":"","sources":[]},
     "state-supports-good-ways-of-life": {"value":null,"rationale":"","sources":[]},
     "stay-neutral-between-blocs": {"value":null,"rationale":"","sources":[]},
-    "strong-leader": {"value":null,"rationale":"","sources":[]},
+    "strong-leader": {"value":1,"rationale":"Faye, the key figure of the movement, \"suggested that an authoritarian regime be established under the aegis of a born leader, a dictator\", who \"rescues in emergency situations\" (François and Nonjon, s6, p.21-22).","sources":["s6"]},
     "student-debt-relief": {"value":null,"rationale":"","sources":[]},
     "students-direct-own-learning": {"value":null,"rationale":"","sources":[]},
     "subordinate-church-to-state": {"value":null,"rationale":"","sources":[]},
@@ -584,15 +612,19 @@
     "tax-the-wealthy": {"value":null,"rationale":"","sources":[]},
     "taxation-theft": {"value":null,"rationale":"","sources":[]},
     "tech-solves-problems": {"value":null,"rationale":"","sources":[]},
-    "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
+    "tech-with-ancestral-values": {"value":-1,"rationale":"Stéphane François and Nonjon (p. 21-22) quote Faye's archeofuturism: \"The point is not to succumb to classical traditionalism\" and not to dream \"of a return to the past\"; \"Modernity has become obsolete.\" Faye's archeofuturism rejects both modern and backward-looking, so the combined position is not held (the source ties Faye to the movement at p. 18).","sources":["s6"]},
+    "technology-design-reflects-political-interests": {"value":null,"rationale":"","sources":[]},
     "term-limits": {"value":null,"rationale":"","sources":[]},
     "territorial-expansion": {"value":null,"rationale":"","sources":[]},
+    "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
     "total-state": {"value":null,"rationale":"","sources":[]},
     "totalitarianisms-equivalent": {"value":null,"rationale":"","sources":[]},
     "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
     "traditional-family": {"value":null,"rationale":"","sources":[]},
     "treaties-binding": {"value":null,"rationale":"","sources":[]},
+    "troops-home-from-abroad": {"value":null,"rationale":"","sources":[]},
+    "turn-back-illegal-migrants": {"value":2,"rationale":"Zúquete and Marchi (s2, p.4-5) say Remigration starts \"with illegal immigrants\". Mlejnková (s3, p.9-10) reports activists saying they were \"blocking the path of illegal migrants\" at the French-Italian border.","sources":["s2","s3"]},
     "unbreakable-encryption": {"value":null,"rationale":"","sources":[]},
     "unbroken-national-continuity": {"value":1,"rationale":"IBD holds the people rests on ethnocultural continuity and draws on a story of Europe's continuous defence since antiquity.","sources":["s1","s3"]},
     "uniform-civil-code": {"value":null,"rationale":"","sources":[]},
@@ -606,6 +638,7 @@
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
     "unreligious-rulers-fought": {"value":null,"rationale":"","sources":[]},
     "vanguard-party": {"value":null,"rationale":"","sources":[]},
+    "voluntary-union-payments-at-work": {"value":null,"rationale":"","sources":[]},
     "vote-at-sixteen": {"value":null,"rationale":"","sources":[]},
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
     "voter-id": {"value":null,"rationale":"","sources":[]},
@@ -636,6 +669,85 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
+  "aliases": [],
+  "reviews": [
+    {
+      "kind": "nulling",
+      "reviewer": "claude-opus-5-5",
+      "reviewedAt": "2026-11-11",
+      "nulled": 1
+    }
+  ],
+  "passes": [
+    {
+      "auditor": "claude-sonnet-5-5",
+      "auditedAt": "2026-11-05"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-11-30"
+    }
+  ],
+  "summary": "The Identitarian movement is a pan-European far-right, ethno-nationalist current. It began in France in 2002–2003 from the Nouvelle Droite and spread to other European countries from about 2012, with a few affiliates outside Europe. Its scholars state that it holds that European peoples have an ethnocultural identity threatened by immigration, Islam, globalisation and multiculturalism; that each people should keep its territory and culture (ethnopluralism); that the 'Great Replacement' is under way; and that non-European migrants should be remigrated. It seeks cultural hegemony through metapolitics rather than direct electoral success.",
+  "scope": "The Identitarian movement as a pan-European current from the French Nouvelle Droite: its French origins (Jeunesses Identitaires, Bloc Identitaire, Génération Identitaire) and the European and some non-European groups that share its doctrine, as the defining scholarship (Zúquete & Marchi 2023; Mlejnková 2021; Brouland & Dvořáková 2016; Teitelbaum 2017; François & Nonjon 2022) describes it. Its tenets: ethnopluralism, ethnocultural identity and European identity, anti-universalism and opposition to multiculturalism, Islam and globalism, the Great Replacement, remigration, metapolitics and entryism. Its key figure is Guillaume Faye. Excludes: the Nouvelle Droite as a whole (its own broader current, in which Alain de Benoist is the central figure, and which the scholarship says Benoist keeps apart from the identitarian circles); Christian Identity, a US religious movement of the same name that Barkun (1997) studies, and the Berber identity movement; identity politics generally; electoral parties such as the Rassemblement National, Reconquête and the Sweden Democrats, which the scholarship mentions only as context; and the platforms of individual national groups where the scholarship does not state them as the movement's own tenets.",
+  "keyFigures": [
+    {
+      "first": "Guillaume",
+      "last": "Faye",
+      "role": "Nouvelle Droite theorist whose 'archeofuturism' and metapolitics the scholarship presents as the rallying concepts of the Identitarian movement; called a leading identitarian thinker",
+      "wikipedia": "https://en.wikipedia.org/wiki/Guillaume_Faye",
+      "evidence": [
+        {
+          "source": "s5",
+          "quote": "the manifesto explicitly embraces leading identitarian thinker Guillaume Faye and his concept of archeofuturism"
+        },
+        {
+          "source": "s6",
+          "quote": "Despite being under-studied, Guillaume Faye (1949-2019) is probably one of the most central figures of the current Euro-American Identitarian movement, and a key inspiration for global white nationalism."
+        }
+      ]
+    }
+  ],
+  "keyWorks": [
+    {
+      "title": "Archeofuturism",
+      "author": "Guillaume Faye",
+      "authorWikipedia": "https://en.wikipedia.org/wiki/Guillaume_Faye",
+      "wikipedia": null,
+      "evidence": [
+        {
+          "source": "s5",
+          "quote": "the manifesto explicitly embraces leading identitarian thinker Guillaume Faye and his concept of archeofuturism"
+        },
+        {
+          "source": "s6",
+          "quote": "His concept of “archeofuturism” has served as a rallying point for the revival of the doctrinal corpus of the French Identitarian movement"
+        }
+      ]
+    }
+  ],
+  "furtherReading": [
+    {
+      "title": "Guillaume Faye (1949-2019): At the Forefront of a New Theory of White Nationalism",
+      "url": "https://www.illiberalism.org/wp-content/uploads/2022/04/Stephane-Francois-and-Adrien-Nonjon-Guillaume-Faye-1949-2019.pdf",
+      "note": "Stéphane François and Adrien Nonjon's account of Faye, the key figure, and of archeofuturism within the Identitarian movement."
+    },
+    {
+      "title": "The Transnationalization of Ethno-nationalism: The Case of the Identitarian Movement",
+      "url": "https://real.mtak.hu/234427/1/572-ArticleText-3001-1-10-20210717.pdf",
+      "note": "Mlejnková's short article on the movement's two-fold national and European identity and how it frames its message across borders."
+    },
+    {
+      "title": "La mouvance identitaire en France",
+      "url": "https://dokumenty.osu.cz/ff/journals/studiaromanistica/16-1/SR_1_2016_6_Brouland_Dvorakova.pdf",
+      "note": "Brouland and Dvořáková on the French branch: its three-level identity, the Great Replacement and remigration, in French."
+    },
+    {
+      "title": "Global Identitarianism, Introduction",
+      "url": "https://repositorio.iscte-iul.pt/bitstream/10071/35771/1/bookPart_100110.pdf",
+      "note": "Zúquete and Marchi's introduction to the first global overview of the movement: its definition, Great Replacement and remigration as articles of faith."
+    }
+  ],
   "missingStatements": [
     {
       "text": "Boats carrying migrants across the sea should be turned back rather than brought ashore.",
@@ -654,16 +766,6 @@
         "s1"
       ],
       "addedAs": "ethnic-nation"
-    }
-  ],
-  "notes": "Sources are mostly about immigration, identity and the Europe question; the movement is silent or only passing on economics, family, religion and criminal justice, so those are null. The court record shows IBD's own texts but was written by a court assessing it as a suspected extremist group; only quoted IBD statements and pleadings were used. Strands differ on tactics (some doubt remigration's feasibility) but not on aims.",
-  "aliases": [],
-  "reviews": [
-    {
-      "kind": "nulling",
-      "reviewer": "claude-opus-5-5",
-      "reviewedAt": "2026-11-11",
-      "nulled": 1
     }
   ]
 }
