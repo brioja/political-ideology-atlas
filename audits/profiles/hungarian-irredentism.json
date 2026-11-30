@@ -1,38 +1,14 @@
 {
   "id": "hungarian-irredentism",
   "name": "Hungarian irredentism",
-  "auditedAt": "2026-11-05",
-  "auditor": "claude-sonnet-5-5",
-  "rules": 3,
-  "summary": "Hungarian irredentism is the political aim, dominant in Hungary after the 1920 Treaty of Trianon, of winning back the territories and populations lost to neighbouring states. It had an ethnic strand that sought the Magyar-inhabited areas and an integral strand that sought the whole historical Kingdom of St Stephen, and it asked for revision by diplomacy, the League of Nations and, in Apponyi's case, plebiscites.",
-  "scope": "The interwar revisionist programme, as set out in Albert Apponyi's 1920 pamphlet and in the journal Magyar Szemle (1927-1944) as described by Caples and Pritz. It excludes Hungarian nationalism in general, the domestic politics of the Horthy regime, fascism, and present-day Hungarian government policy.",
-  "wikipedia": "https://en.wikipedia.org/wiki/Hungarian_irredentism",
-  "furtherReading": [
-    {
-      "title": "Hungarian irredentism (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Hungarian_irredentism",
-      "note": "Overview of the aim, its history and later echoes."
-    },
-    {
-      "title": "The Peace-Treaty Proposed to Hungary, Count Albert Apponyi (1920)",
-      "url": "https://misc.bibl.u-szeged.hu/22963/1/28049_001-008.pdf",
-      "note": "The case for revision in the words of the head of the Hungarian delegation."
-    },
-    {
-      "title": "Et in Hungaria ego: Trianon, Revisionism and the Journal Magyar Szemle",
-      "url": "https://real.mtak.hu/57103/1/hstud.19.2005.1.3.pdf",
-      "note": "Readable scholarly study of the revisionist strands."
-    }
+  "auditedAt": "2026-11-30",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
   ],
+  "rules": 8,
+  "wikipedia": "https://en.wikipedia.org/wiki/Hungarian_irredentism",
   "sources": [
-    {
-      "id": "s1",
-      "kind": "primary",
-      "title": "The Peace-Treaty Proposed to Hungary",
-      "author": "Count Albert Apponyi",
-      "url": "https://misc.bibl.u-szeged.hu/22963/1/28049_001-008.pdf",
-      "usedFor": "The revisionist case: the territorial losses, historical and economic unity, plebiscite and self-determination."
-    },
     {
       "id": "s2",
       "kind": "scholarly",
@@ -48,6 +24,14 @@
       "author": "Pal Pritz, Hungarian Studies 17(1), 2003",
       "url": "https://real.mtak.hu/57064/1/hstud.17.2003.1.2.pdf",
       "usedFor": "The aim of restoring St Stephen's Hungary, the nationalities question and the limits of the programme."
+    },
+    {
+      "id": "s4",
+      "kind": "secondary",
+      "title": "Guy Beiner, 'No, nay, never' (once more): the resurrection of Hungarian irredentism, History Ireland (Wayback copy, the original blocked)",
+      "author": "Guy Beiner, History Ireland",
+      "url": "https://web.archive.org/web/20260328093413/https://historyireland.com/no-nay-never-once-more-the-resurrection-of-hungarian-irredentism",
+      "usedFor": "Irredentism as a national cult after Trianon, its use of the Magyar Szemle, the Magyar Golgotha narrative and the post-1990 revival."
     }
   ],
   "answers": {
@@ -71,7 +55,7 @@
     "allow-dual-citizenship": {"value":null,"rationale":"","sources":[]},
     "animal-suffering-matters": {"value":null,"rationale":"","sources":[]},
     "animal-use-humane": {"value":null,"rationale":"","sources":[]},
-    "annexed-territory-occupation": {"value":null,"rationale":"","sources":[]},
+    "annexed-territory-occupation": {"value":1,"rationale":"Trianon was a diktat that Hungary had no part in drafting (Beiner, historyireland line 100); Ottlik wrote 'what was unlawfully taken from us' (Caples, magyar-szemle.txt lines 1174-1176).","sources":["s2","s4"]},
     "anonymous-payments": {"value":null,"rationale":"","sources":[]},
     "antifascism-founding-value": {"value":null,"rationale":"","sources":[]},
     "apologise-for-past-wrongs": {"value":null,"rationale":"","sources":[]},
@@ -91,10 +75,12 @@
     "ban-extremist-parties": {"value":null,"rationale":"","sources":[]},
     "ban-interest": {"value":null,"rationale":"","sources":[]},
     "ban-patents-on-life": {"value":null,"rationale":"","sources":[]},
+    "ban-spanking": {"value":null,"rationale":"","sources":[]},
     "basic-income": {"value":null,"rationale":"","sources":[]},
     "bound-labor": {"value":null,"rationale":"","sources":[]},
     "boycott-minority-shops": {"value":null,"rationale":"","sources":[]},
     "budget-needs-parliament": {"value":null,"rationale":"","sources":[]},
+    "build-apartments-freely": {"value":null,"rationale":"","sources":[]},
     "bypass-parties-groups": {"value":null,"rationale":"","sources":[]},
     "capital-controls": {"value":null,"rationale":"","sources":[]},
     "capitalism-adapts": {"value":null,"rationale":"","sources":[]},
@@ -119,7 +105,7 @@
     "class-struggle-under-socialism": {"value":null,"rationale":"","sources":[]},
     "clerical-rule": {"value":null,"rationale":"","sources":[]},
     "close-ties-china": {"value":null,"rationale":"","sources":[]},
-    "co-ethnic-territorial-claim": {"value":1,"rationale":"Ethnic revisionism claimed the Magyar-populated border zones on this basis and integral revisionism included them, but Caples shows the integral strand rested its claim on the historical kingdom rather than on nationality.","sources":["s1","s2"]},
+    "co-ethnic-territorial-claim": {"value":0,"rationale":"Split: ethnic revision claimed the Hungarian-inhabited territories as its aim and Caples calls it 'a more reasonable (and realistic) aim' (magyar-szemle.txt lines 402-410), but the journal rejected all border revision on an ethnic basis for integral revisionism (line 16).","sources":["s2"]},
     "collective-bargaining": {"value":null,"rationale":"","sources":[]},
     "collective-defense": {"value":null,"rationale":"","sources":[]},
     "collective-farming": {"value":null,"rationale":"","sources":[]},
@@ -144,12 +130,14 @@
     "country-wealth-only-from-land": {"value":null,"rationale":"","sources":[]},
     "courts-bound-by-majority": {"value":null,"rationale":"","sources":[]},
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
+    "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
     "culture-before-state": {"value":null,"rationale":"","sources":[]},
-    "cultures-equal-different": {"value":-1,"rationale":"Apponyi calls the neighbouring states cultures of an inferior level, and Caples reports Klebelsberg's doctrine of Hungarian cultural superiority and Ottlik's Magyar primacy as shaping the movement.","sources":["s1","s2"]},
+    "cultures-equal-different": {"value":-2,"rationale":"Klebelsberg's neo-nationalism stressed 'cultural superiority' (kultúrfölény) as essential to win back the populations lost at Trianon and to safeguard the Magyars' leading role (Caples, magyar-szemle.txt lines 538-541).","sources":["s2"]},
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
+    "decent-living-guarantee": {"value":null,"rationale":"","sources":[]},
     "decide-locally": {"value":null,"rationale":"","sources":[]},
     "defeat-communism": {"value":null,"rationale":"","sources":[]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
@@ -171,11 +159,11 @@
     "direct-votes": {"value":null,"rationale":"","sources":[]},
     "discourage-race-mixing": {"value":null,"rationale":"","sources":[]},
     "disparate-impact-discrimination": {"value":null,"rationale":"","sources":[]},
-    "disputed-territory-plebiscite": {"value":1,"rationale":"Apponyi states that Hungary demands a plebiscite in every claimed region and would abide by the result; Caples notes the Rothermere plan had plebiscites, but the journal avoided endorsing it and official policy was integral revision.","sources":["s1","s2"]},
+    "disputed-territory-plebiscite": {"value":null,"rationale":"","sources":[]},
     "distinct-gender-roles": {"value":null,"rationale":"","sources":[]},
     "distribute-by-need": {"value":null,"rationale":"","sources":[]},
     "distribution-by-process": {"value":null,"rationale":"","sources":[]},
-    "diversity-weakens-cohesion": {"value":null,"rationale":"","sources":[]},
+    "diversity-weakens-cohesion": {"value":-2,"rationale":"The St Stephen's State concept held that Hungary had always been a state of many customs and languages, and cited King Stephen's Admonitions that a country with one language and one set of customs is fragile and weak (Caples, magyar-szemle.txt lines 427-432).","sources":["s2"]},
     "divine-source-of-authority": {"value":null,"rationale":"","sources":[]},
     "divinely-chosen-superior-people": {"value":null,"rationale":"","sources":[]},
     "domestic-violence-symmetry": {"value":null,"rationale":"","sources":[]},
@@ -202,6 +190,7 @@
     "equal-outcomes": {"value":null,"rationale":"","sources":[]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
     "ethnic-nation": {"value":0,"rationale":"Integral revisionists praised a multilingual state (St Stephen's admonition), while the ethnic strand sought mainly Magyar territories and Magyar leadership was kept in the restored state, so the sources show a split.","sources":["s2"]},
+    "ethnicity-statistics": {"value":null,"rationale":"","sources":[]},
     "every-country-ready-for-democracy": {"value":null,"rationale":"","sources":[]},
     "evolved-behavioural-sex-differences": {"value":null,"rationale":"","sources":[]},
     "exclude-trans-women-women-only-spaces": {"value":null,"rationale":"","sources":[]},
@@ -222,8 +211,10 @@
     "force-without-un": {"value":null,"rationale":"","sources":[]},
     "foreign-land-ownership": {"value":null,"rationale":"","sources":[]},
     "foreign-partition-plot": {"value":null,"rationale":"","sources":[]},
+    "foreign-policy-non-interference": {"value":null,"rationale":"","sources":[]},
     "foreign-residents-local-vote": {"value":null,"rationale":"","sources":[]},
     "foreign-takeover-block": {"value":null,"rationale":"","sources":[]},
+    "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[]},
     "four-day-week": {"value":null,"rationale":"","sources":[]},
     "free-basic-services-for-all": {"value":null,"rationale":"","sources":[]},
     "free-economic-experiment": {"value":null,"rationale":"","sources":[]},
@@ -245,12 +236,13 @@
     "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
     "gradual-change": {"value":null,"rationale":"","sources":[]},
+    "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":null,"rationale":"","sources":[]},
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
     "hereditarian-race": {"value":null,"rationale":"","sources":[]},
     "heritable-defect-limits": {"value":null,"rationale":"","sources":[]},
-    "historical-land-claim": {"value":0,"rationale":"Integral revisionism rested on the thousand-year Kingdom of St Stephen (Apponyi, Caples), while Apponyi also offered to abide by local votes and the ethnic strand rejected the historical basis, so adherents divide.","sources":["s1","s2"]},
+    "historical-land-claim": {"value":1,"rationale":"The journal's restoration programme rested on historical arguments to justify restoring Hungary's historical borders, ahead of the ethnographic case (Caples, magyar-szemle.txt line 898).","sources":["s2"]},
     "history-own-civilization": {"value":null,"rationale":"","sources":[]},
     "holocaust-denial": {"value":null,"rationale":"","sources":[]},
     "homeland-cultural-centre": {"value":null,"rationale":"","sources":[]},
@@ -276,6 +268,7 @@
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
+    "initiating-nondefensive-force-unjustified": {"value":null,"rationale":"","sources":[]},
     "institutions-fit-civilization": {"value":null,"rationale":"","sources":[]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":null,"rationale":"","sources":[]},
@@ -297,7 +290,7 @@
     "land-redistribution": {"value":null,"rationale":"","sources":[]},
     "land-use-tenure": {"value":null,"rationale":"","sources":[]},
     "land-value-tax": {"value":null,"rationale":"","sources":[]},
-    "language-defines-nation": {"value":null,"rationale":"","sources":[]},
+    "language-defines-nation": {"value":-1,"rationale":"Ottlik rejected a common Czechoslovak nation based on a common language, and Szekfű defined the nation by a shared historical experience rather than by race or language (Caples, magyar-szemle.txt lines 1075, 1186, 1861).","sources":["s2"]},
     "laws-from-scripture": {"value":null,"rationale":"","sources":[]},
     "leader-cult": {"value":null,"rationale":"","sources":[]},
     "left-right-obsolete": {"value":null,"rationale":"","sources":[]},
@@ -326,11 +319,13 @@
     "means-match-ends": {"value":null,"rationale":"","sources":[]},
     "media-academia-power": {"value":null,"rationale":"","sources":[]},
     "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
+    "military-force-beyond-defence": {"value":null,"rationale":"","sources":[]},
+    "military-force-for-human-rights": {"value":null,"rationale":"","sources":[]},
     "military-guardian-role": {"value":null,"rationale":"","sources":[]},
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
     "military-superiority": {"value":null,"rationale":"","sources":[]},
     "minority-conspiracy": {"value":null,"rationale":"","sources":[]},
-    "minority-language-support": {"value":null,"rationale":"","sources":[]},
+    "minority-language-support": {"value":1,"rationale":"Ottlik proposed Slovak and Hungarian as co-official languages in a restored Slovakia (magyar-szemle.txt line 1137) and rejected Magyarization as the way to unite the peoples of the Holy Crown (lines 1698-1709).","sources":["s2"]},
     "minority-territorial-autonomy": {"value":0,"rationale":"Ottlik's New Hungaria plan offered regional autonomy to non-Magyar peoples, but Pritz says it reflected only his own opinion, that public opinion favoured assimilation, and the nationalities refused it.","sources":["s2","s3"]},
     "minority-veto": {"value":null,"rationale":"","sources":[]},
     "mixed-constitution": {"value":null,"rationale":"","sources":[]},
@@ -338,18 +333,20 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":null,"rationale":"","sources":[]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
+    "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
     "nation-first": {"value":null,"rationale":"","sources":[]},
     "national-church-status": {"value":null,"rationale":"","sources":[]},
-    "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
+    "national-cultural-autonomy": {"value":1,"rationale":"Ottlik proposed granting varying degrees of autonomy to the former provinces, based on ethnic composition, within a restored Kingdom of St Stephen; autonomy was offered to win back the former national minorities (Caples, magyar-szemle.txt lines 20, 1116, 1162).","sources":["s2"]},
     "national-law-over-international": {"value":null,"rationale":"","sources":[]},
     "national-mission": {"value":null,"rationale":"","sources":[]},
-    "national-rebirth": {"value":null,"rationale":"","sources":[]},
+    "national-rebirth": {"value":1,"rationale":"Trianon was cast as a 'Magyar Golgotha' that promised national resurrection, and irredentist art and the Credo spoke of Hungary's 'resurrection' (Beiner, historyireland-com-no-nay-never-once-more-the-resurrection-of-hungaria.txt line 106; Caples, magyar-szemle.txt lines 282-296).","sources":["s2","s4"]},
     "national-resource-control": {"value":null,"rationale":"","sources":[]},
-    "national-self-determination": {"value":1,"rationale":"Apponyi says the whole Hungarian case rests on the right of nations to self-determination; Caples shows that the integral strand relied on the historical state instead.","sources":["s1","s2"]},
+    "national-self-determination": {"value":null,"rationale":"","sources":[]},
     "native-born-offices": {"value":null,"rationale":"","sources":[]},
     "natural-rulers": {"value":null,"rationale":"","sources":[]},
     "nature-as-capital": {"value":null,"rationale":"","sources":[]},
@@ -372,6 +369,7 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
@@ -405,6 +403,7 @@
     "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
     "political-decisions-consensus": {"value":null,"rationale":"","sources":[]},
     "political-elite-corrupt": {"value":null,"rationale":"","sources":[]},
+    "political-violence-legitimate": {"value":null,"rationale":"","sources":[]},
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
@@ -412,11 +411,12 @@
     "population-causes-poverty": {"value":null,"rationale":"","sources":[]},
     "population-transfer": {"value":null,"rationale":"","sources":[]},
     "positive-liberty": {"value":null,"rationale":"","sources":[]},
+    "power-shapes-accepted-knowledge": {"value":null,"rationale":"","sources":[]},
     "power-sharing-divided-societies": {"value":null,"rationale":"","sources":[]},
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
     "preserve-contested-monuments": {"value":null,"rationale":"","sources":[]},
-    "preserve-national-culture": {"value":1,"rationale":"Apponyi laments the destruction of Magyar cultural institutions in the lost areas, and Klebelsberg's neo-nationalism made national culture the basis of revival.","sources":["s1","s2"]},
+    "preserve-national-culture": {"value":1,"rationale":"Klebelsberg's cultural and educational programme aimed at national and cultural renewal, and an author quoted by Caples called preserving the cultural unity of the Hungarian linguistic community the first step to restoring historical Hungary (Caples, magyar-szemle.txt lines 512, 1622).","sources":["s2"]},
     "press-owned-by-wealth": {"value":null,"rationale":"","sources":[]},
     "price-controls-essentials": {"value":null,"rationale":"","sources":[]},
     "price-controls-fight-inflation": {"value":null,"rationale":"","sources":[]},
@@ -440,6 +440,7 @@
     "public-money-creation": {"value":null,"rationale":"","sources":[]},
     "public-ownership": {"value":null,"rationale":"","sources":[]},
     "public-service-media": {"value":null,"rationale":"","sources":[]},
+    "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
     "punish-blasphemy": {"value":null,"rationale":"","sources":[]},
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
     "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
@@ -456,6 +457,7 @@
     "recall-officials": {"value":null,"rationale":"","sources":[]},
     "recallable-delegates": {"value":null,"rationale":"","sources":[]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
+    "recognize-territorial-claims-from-conquest": {"value":null,"rationale":"","sources":[]},
     "reduce-immigration": {"value":null,"rationale":"","sources":[]},
     "refugee-return": {"value":null,"rationale":"","sources":[]},
     "refuse-lender-austerity": {"value":null,"rationale":"","sources":[]},
@@ -498,11 +500,12 @@
     "restrict-technology-exports-to-rivals": {"value":null,"rationale":"","sources":[]},
     "restructure-world-economy": {"value":null,"rationale":"","sources":[]},
     "results-over-ideology": {"value":null,"rationale":"","sources":[]},
-    "return-lost-territory": {"value":2,"rationale":"Apponyi demands undoing the loss of two thirds of Hungary, and Caples reports recovery of the lost lands as the aim of every interwar government.","sources":["s1","s2"]},
+    "return-lost-territory": {"value":2,"rationale":"Hungary wanted all the territories returned in the 1920s and 1930s (Pritz, foreign-policy.txt lines 666-668); Ottlik's 'Towards a New Hungaria' predicted that the territorial unity of St Stephen's Empire would be restored (Caples, magyar-szemle.txt line 1092).","sources":["s2","s3"]},
     "return-to-foraging": {"value":null,"rationale":"","sources":[]},
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
-    "reunify-divided-nation": {"value":2,"rationale":"Apponyi protests that millions of Magyars were cut off from Hungary by a frontier set by the victors, and Caples describes the aim of recapturing Hungarian-inhabited areas as the minimal goal of all revisionists.","sources":["s1","s2"]},
+    "reunify-divided-nation": {"value":0,"rationale":"Split: ethnic revision sought to bring back the Hungarian-inhabited areas left outside Hungary by Trianon (magyar-szemle.txt lines 402-410), while the official integral line aimed at restoring the whole historical Kingdom and rejected ethnic-basis border revision (lines 16, 421-426).","sources":["s2"]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
+    "revolution-legitimate": {"value":null,"rationale":"","sources":[]},
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
@@ -511,7 +514,7 @@
     "rule-by-example": {"value":null,"rationale":"","sources":[]},
     "ruling-class-consent": {"value":null,"rationale":"","sources":[]},
     "rural-life-healthier": {"value":null,"rationale":"","sources":[]},
-    "sacred-nation": {"value":null,"rationale":"","sources":[]},
+    "sacred-nation": {"value":1,"rationale":"Hungary was depicted as a crucified figure with a crown of thorns, and the schoolchildren's Credo spoke of 'one divine eternal truth' and Hungary's resurrection; Beiner notes Trianon was cast as a Passion-like 'Magyar Golgotha' (Caples, magyar-szemle.txt lines 282-296; Beiner, historyireland line 106).","sources":["s2","s4"]},
     "sacred-ruler": {"value":null,"rationale":"","sources":[]},
     "sacrifice-heritage": {"value":null,"rationale":"","sources":[]},
     "same-sex-marriage": {"value":null,"rationale":"","sources":[]},
@@ -531,10 +534,11 @@
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":1,"rationale":"Ottlik's solution for Transylvania was autonomy or independence within one entity in which the ancient system of three political nations, Saxons, Hungarians and Szeklers, would be updated (Caples, magyar-szemle.txt lines 1152-1153).","sources":["s2"]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
-    "single-official-language": {"value":null,"rationale":"","sources":[]},
+    "single-official-language": {"value":-1,"rationale":"Ottlik declared the policy of Magyarization 'flawed' and said Hungary's future could not be assured through it (Caples, magyar-szemle.txt lines 1698-1709); he proposed Slovak and Hungarian as co-official languages (line 1137), and the Admonitions praised a state of many languages (lines 427-432).","sources":["s2"]},
     "single-unit-for-people": {"value":null,"rationale":"","sources":[]},
     "slavery-not-civil-war-cause": {"value":null,"rationale":"","sources":[]},
     "slavery-reparations": {"value":null,"rationale":"","sources":[]},
@@ -577,16 +581,20 @@
     "taxation-theft": {"value":null,"rationale":"","sources":[]},
     "tech-solves-problems": {"value":null,"rationale":"","sources":[]},
     "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
+    "technology-design-reflects-political-interests": {"value":null,"rationale":"","sources":[]},
     "term-limits": {"value":null,"rationale":"","sources":[]},
     "territorial-expansion": {"value":null,"rationale":"","sources":[]},
+    "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
     "total-state": {"value":null,"rationale":"","sources":[]},
     "totalitarianisms-equivalent": {"value":null,"rationale":"","sources":[]},
     "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
     "traditional-family": {"value":null,"rationale":"","sources":[]},
     "treaties-binding": {"value":null,"rationale":"","sources":[]},
+    "troops-home-from-abroad": {"value":null,"rationale":"","sources":[]},
+    "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
     "unbreakable-encryption": {"value":null,"rationale":"","sources":[]},
-    "unbroken-national-continuity": {"value":null,"rationale":"","sources":[]},
+    "unbroken-national-continuity": {"value":1,"rationale":"Ottlik appealed to a millennium of cohabitation in the Carpathian Basin and to the 'old Hungarian civilization' as the basis for the restored state, and described the Kingdom as thousand-year-old (Caples, magyar-szemle.txt lines 92, 1072, 1363).","sources":["s2"]},
     "uniform-civil-code": {"value":null,"rationale":"","sources":[]},
     "uniformed-youth": {"value":null,"rationale":"","sources":[]},
     "unions-good": {"value":null,"rationale":"","sources":[]},
@@ -598,6 +606,7 @@
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
     "unreligious-rulers-fought": {"value":null,"rationale":"","sources":[]},
     "vanguard-party": {"value":null,"rationale":"","sources":[]},
+    "voluntary-union-payments-at-work": {"value":null,"rationale":"","sources":[]},
     "vote-at-sixteen": {"value":null,"rationale":"","sources":[]},
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
     "voter-id": {"value":null,"rationale":"","sources":[]},
@@ -628,7 +637,76 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "missingStatements": [],
-  "notes": "Searched all themes in the three works; most statements fall outside the revisionist programme and are null. Adherents split between the ethnic and integral strands on the basis of the claim and on the treatment of non-Magyar peoples.",
-  "aliases": []
+  "aliases": [],
+  "passes": [
+    {
+      "auditor": "claude-sonnet-5-5",
+      "auditedAt": "2026-11-05"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-11-30"
+    }
+  ],
+  "scope": "The Hungarian programme to recover the territory of the historical Kingdom of Hungary lost under the Treaty of Trianon (1920), as the interwar and wartime Hungarian state and its journal Magyar Szemle set it out (Caples 2005; Pritz 2003). It covers both strands the sources distinguish: integral revision, the complete restoration of historical Hungary, which was official policy, and ethnic revision, recovery of the Hungarian-populated areas, which the journal rejected as a border principle. The sources also tie in Ottlik's New Hungaria essays and the irredentist cult (Beiner, History Ireland). It excludes the post-1990 parties' and governments' statements (Beiner describes them, but platforms don't answer for an ideology) and any programme the sources do not cover.",
+  "summary": "Hungarian irredentism holds that the territory of the historical Kingdom of Hungary lost under the 1920 Treaty of Trianon should be recovered, at least the Hungarian-populated areas beyond Hungary's borders. Between the wars official policy aimed at integral revision, the restoration of St Stephen's multinational kingdom, and Magyar Szemle's New Hungaria programme offered the former nationalities autonomy within a restored state, which they did not accept. Hungary recovered part of the lost territory in 1938 to 1941 with German and Italian backing, and the cause remained a national cult afterwards.",
+  "furtherReading": [
+    {
+      "title": "Matthew Caples, Et in Hungaria ego: Trianon, Revisionism and the Journal Magyar Szemle 1927-1944",
+      "url": "https://real.mtak.hu/57103/1/hstud.19.2005.1.3.pdf",
+      "note": "Scholarly account of the journal that carried the integral and ethnic revision debate, and of the New Hungaria concept."
+    },
+    {
+      "title": "Pál Pritz, Hungarian Foreign Policy in the Interwar Period",
+      "url": "https://real.mtak.hu/57064/1/hstud.17.2003.1.2.pdf",
+      "note": "Short survey of the restoration aim, its three preconditions and why the programme failed."
+    },
+    {
+      "title": "Guy Beiner, 'No, nay, never' (once more): the resurrection of Hungarian irredentism, History Ireland (Wayback copy)",
+      "url": "https://web.archive.org/web/20260328093413/https://historyireland.com/no-nay-never-once-more-the-resurrection-of-hungarian-irredentism",
+      "note": "Overview of Trianon, the interwar irredentist cult and its revival after 1990, written for a general readership."
+    }
+  ],
+  "notFound": [
+    {
+      "work": "József Balogh, 'Peaceful Revision' (1983)",
+      "tried": [
+        {
+          "where": "epa.hu PDF (fetch_page)",
+          "how": "fetched the cited PDF; it returned only the landing page, no full text"
+        },
+        {
+          "where": "web search",
+          "how": "searched for the title; no usable copy found"
+        }
+      ]
+    },
+    {
+      "work": "Miklós Zeidler, Revíziós gondolat",
+      "tried": [
+        {
+          "where": "web search",
+          "how": "searched for the title; no usable copy found"
+        },
+        {
+          "where": "Caples 2005, note 60 (cited there, not consulted by Caples)",
+          "how": "read the citation only"
+        }
+      ]
+    },
+    {
+      "work": "Miklós Zeidler, 'A Magyar Revíziós Liga', Századok 1997:2, pp. 303-351",
+      "tried": [
+        {
+          "where": "web search",
+          "how": "searched for the article; no usable copy found"
+        },
+        {
+          "where": "Caples 2005, note 60",
+          "how": "Caples says he was unable to consult it"
+        }
+      ]
+    }
+  ],
+  "notes": "Defining sources: Caples 2005 (s2) and Pritz 2003 (s3) are scholarly and name the ideology as revisionism/irredentism; Beiner (s4, History Ireland, Wayback copy) is secondary and used for the irredentist cult and Magyar Golgotha. The Apponyi 1920 pamphlet was dropped: it does not name the ideology and is not a key work. No key figure met the evidence rule (Ottlik is presented as the journal's programme, but Pritz calls his views personal opinion; Klebelsberg's evidence does not name the ideology). No key work: Ottlik's 'Towards a New Hungaria' has one passage naming the title and 'Hungarian revisionism' and no second. All 596 statements answered. The sources speak to about 25 (cult, cultural superiority, St Stephen's State, autonomy and minorities, restoration, return of territory, historical argument, language). Split rows (0): co-ethnic claim and reunification, where ethnic revision and the journal's integral line disagree. Other silent rows are null, most of them on economy, ecology, technology, religion, gender and liberty, which the three texts do not address; these were set by topic after keyword searches over all three sources (plebiscite, return, autonomy, martyr/sacred, violence/military, language, monarchy, population transfer, alliances, Jews/race, democracy, economy, religion/women/school, settlement/historical borders). Peaceful revision through the League (Caples, magyar-szemle.txt lines 453-462) is official policy but not a statement in the bank, so it is not recorded as a missing statement."
 }
