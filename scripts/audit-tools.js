@@ -158,8 +158,15 @@ const TOOLS = {
     description: `Reads a text file a line range at a time (default 300 lines), or lists a directory. It opens ${readList()}. Use passages to find where to read.`,
     schema: { path: { type: "string" }, from: { type: "integer", description: "first line, from 1" }, to: { type: "integer", description: "last line" } }, required: ["path"],
     call: ({ path: p, from, to }) => {
-      const abs = readable(p || "");
+      let abs = readable(p || "");
       if (!abs) return { error: unreadable(p || "") };
+      // A .txt name that is part of exactly one file name in its folder (a book's bracket slug, a URL-encoded name) is
+      // that file.
+      if (!fs.existsSync(abs) && /\.txt$/i.test(abs)) {
+        const stem = (() => { try { return decodeURIComponent(path.basename(abs)); } catch { return path.basename(abs); } })().replace(/\.txt$/i, "").toLowerCase();
+        let near = []; try { near = fs.readdirSync(path.dirname(abs)).filter((n) => /\.txt$/i.test(n) && n.toLowerCase().includes(stem)); } catch {}
+        if (near.length === 1 && stem.length >= 12) abs = path.join(path.dirname(abs), near[0]);
+      }
       if (!fs.existsSync(abs)) return { error: missing(p, abs) };
       if (fs.statSync(abs).isDirectory()) return { text: fs.readdirSync(abs, { withFileTypes: true }).map((e) => e.name + (e.isDirectory() ? "/" : "")).sort().join("\n") || "(empty)" };
       let buf = fs.readFileSync(abs);
