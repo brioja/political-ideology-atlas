@@ -85,11 +85,24 @@ const ownFile = (x) => {
   x = String(x);
   if (x.includes("/") || fs.existsSync(path.resolve(ROOT, x))) return undefined;
   const exact = OWN.map((d) => path.join(d, x)).find((f) => fs.existsSync(f));
-  if (exact || !/\.txt$/i.test(x) || x.length < 12) return exact; // only a file name (a Wikipedia title is no file)
+  if (exact) return exact;
+  const slug = bySlug(OWN, x);
+  if (slug || !/\.txt$/i.test(x) || x.length < 12) return slug; // only a file name (a Wikipedia title is no file)
   const stem = x.replace(/\.txt$/i, "").toLowerCase();
   const near = OWN.flatMap((d) => { try { return fs.readdirSync(d).filter((n) => /\.txt$/i.test(n) && n.toLowerCase().includes(stem)).map((n) => path.join(d, n)); } catch { return []; } });
   return near.length === 1 ? near[0] : undefined;
 };
+// A book named by the archive id in its file name's brackets, alone ("knowles-dudley-political-philosophy") or inside
+// a name built from its URL ("archive-org-stream-jacksonianera182006524mbp-jacksonianera182006524mbp.txt"): the
+// political-philosophy and jacksonian-democracy sessions named books so (2026-11-30). Only an id of 8 or more
+// characters that picks out one book.
+function bySlug(dirs, x) {
+  const name = String(x).replace(/\.txt$/i, "").toLowerCase();
+  if (name.length < 8) return undefined;
+  const hits = dirs.flatMap((d) => { try { return fs.readdirSync(d).map((n) => [n, path.join(d, n)]); } catch { return []; } })
+    .filter(([n]) => { const m = /\[([^\]]{8,})\]\.txt$/i.exec(n); return m && (name === m[1].toLowerCase() || name.includes(m[1].toLowerCase())); });
+  return hits.length === 1 ? hits[0][1] : undefined;
+}
 function unreadable(p) {
   const abs = resolve(p);
   if (abs === DRAFT) return "Your draft is read with show_draft, and the statements left to answer with statements.";
@@ -154,7 +167,9 @@ const CORPUS_TOOLS = ["aushansard", "congresstweets", "crec", "euspeech", "hansa
 async function readOne({ path: p, from, to }) {
   // A source id (s4, b2) reads its saved copy, as passages --lines does.
   if (/^[a-z]\d+$/.test(p || "")) { const a = Math.max(1, from || 1); return node("passages.js", [ID, "--lines", `${a}-${to || a + 299}`, "--in", p]); }
-  let abs = readable(p || "");
+  // A bare file name or book id is looked up among the subject's saved sources and downloaded books, as --in does.
+  const own = ownFile(p || "");
+  let abs = readable(p || "") || (own && readable(own));
   if (!abs) return { error: unreadable(p || "") };
   // A .txt name that is part of exactly one file name in its folder (a book's bracket slug, a URL-encoded name) is
   // that file.
@@ -163,6 +178,7 @@ async function readOne({ path: p, from, to }) {
     let near = []; try { near = fs.readdirSync(path.dirname(abs)).filter((n) => /\.txt$/i.test(n) && n.toLowerCase().includes(stem)); } catch {}
     if (near.length === 1 && stem.length >= 12) abs = path.join(path.dirname(abs), near[0]);
   }
+  if (!fs.existsSync(abs)) abs = bySlug([path.dirname(abs)], path.basename(abs)) || ownFile(path.basename(abs)) || abs;
   if (!fs.existsSync(abs)) return { error: missing(p, abs) };
   if (fs.statSync(abs).isDirectory()) return { text: fs.readdirSync(abs, { withFileTypes: true }).map((e) => e.name + (e.isDirectory() ? "/" : "")).sort().join("\n") || "(empty)" };
   let buf = fs.readFileSync(abs);
@@ -253,6 +269,9 @@ async function callTool(name, input) {
   // A first arg equal to the id with nothing after it, or only options, is the search itself (passages "reactionary").
   const a = input.args;
   if (Array.isArray(a) && a.length > 1 && !String(a[1]).startsWith("-") && (a[0] === ID || path.resolve(ROOT, String(a[0])) === DRAFT)) input = { ...input, args: a.slice(1) };
+  // "--in a,b" goes on as "--in a --in b": a part may resolve to a book whose file name holds commas
+  // (political-philosophy, 2026-11-30: "knowles-dudley-political-philosophy" became "Knowles, Dudley - ...").
+  if (Array.isArray(input.args)) input = { ...input, args: input.args.flatMap((x, i, all) => all[i - 1] === "--in" && String(x).includes(",") && !fs.existsSync(resolve(String(x))) && !ownFile(x) ? String(x).split(",").filter(Boolean).flatMap((y, j) => (j ? ["--in", y] : [y])) : [x]) };
   if (Array.isArray(input.args)) input = { ...input, args: noDir(input.args).map((x) => (ownFile(x) || fs.existsSync(resolve(String(x))) ? [String(x)] : String(x).split(",")).map((y) => { if (!y) return y; const r = resolve(y); return r !== path.resolve(ROOT, y) && !/^~/.test(y) ? r : ownFile(y) || y; }).join(",")) };
   const args = [...(input.args || [])];
   const bad = name === "wikipedia" || name === "youtube" || name === "gutenberg" || name === "fetch_page" ? "" : checkArgs(args);

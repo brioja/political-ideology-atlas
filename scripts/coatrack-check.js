@@ -41,8 +41,8 @@ function readText(file) {
   return raw.replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]+>/g, " ");
 }
 
-// Normalized text of each saved copy of `url` in the audit's library, or null if none.
-function sourceText(id, url) {
+// The raw text of each saved copy of `url` in the audit's library, joined, or null if none.
+function rawSourceText(id, url) {
   const dir = path.join(LIB_DIR, id);
   const ix = path.join(dir, "index.json");
   if (!fs.existsSync(ix)) return null;
@@ -50,7 +50,23 @@ function sourceText(id, url) {
   try { const j = JSON.parse(fs.readFileSync(ix, "utf8")); items = Array.isArray(j) ? j : j.files || []; } catch { return null; }
   const texts = items.filter((it) => it && it.file && sameUrl(it.url, url))
     .map((it) => { try { return readText(path.join(dir, it.file)); } catch { return null; } }).filter(Boolean);
-  return texts.length ? norm(texts.join(" ")) : null;
+  return texts.length ? texts.join(" ") : null;
+}
+// Normalized text of each saved copy of `url` in the audit's library, or null if none.
+function sourceText(id, url) {
+  const t = rawSourceText(id, url);
+  return t == null ? null : norm(t);
+}
+// What a quote is checked against: the saved copy, and again with words hyphenated across a line break joined
+// ("Bour-\ngondische" as "Bourgondische"; greater-netherlands, 2026-11-30: the quote failed though the words were there).
+// A hyphen kept at a line break ("Groot-\nNederland") still matches the first copy. Only quotes use it: the joined copy
+// would count names twice.
+const HYPHEN_BREAK = /(\p{L})-[ \t]*\r?\n\s*(\p{Ll})/gu;
+function quoteText(id, url) {
+  const t = rawSourceText(id, url);
+  if (t == null) return null;
+  const joined = t.replace(HYPHEN_BREAK, "$1$2");
+  return joined === t ? norm(t) : norm(t) + norm(joined);
 }
 
 // A name matches only as whole words, in its own word forms: an "-ism" also matches as -isms, -ist,
@@ -385,7 +401,7 @@ function evidence(id, audit, field, x, strict, contains) {
   if (typeof x.quote !== "string" || x.quote.trim().length < 10) return [`${label}: needs a verbatim "quote" from ${x.source}`];
   const q = norm(x.quote);
   if (!contains(q)) return [`${label}: its quote doesn't contain it`];
-  const t = sourceText(id, src.url);
+  const t = quoteText(id, src.url);
   if (t == null) return strict ? [`${label}: ${x.source} has no saved copy to check the quote against`] : [];
   if (!t.includes(q.trim())) return [`${label}: the quote isn't in ${x.source}'s saved copy`];
   return [];
@@ -701,4 +717,4 @@ function check(id, full, { strict = false, pass = false } = {}) {
   return { problems, unchecked, warnings };
 }
 
-module.exports = { DEFINING, ideologyUnnamed, workNames, namesWork, namesFigure, setWorkRedirectsForTests, workRedirectsUrl, figureEvidence, claims, setClaimsForTests, CLAIMS_FILE, figuresTaken, personKey, entryName, setProfilesForTests, setAliasPagesForTests, setTranslationNamesForTests, translationNames, countedTranslations, prefetchAliasPages, aliasPage, namesakeOf, isNamesake, samePerson, reservedFor, check, norm, separately, forms, mentions, sourceText, isWikipedia, isName, namesTaken, isSpelling, isEponym, isEponymAlias, ALIAS_REASONS, plainName, sourceNames, namesLeft };
+module.exports = { DEFINING, ideologyUnnamed, workNames, namesWork, namesFigure, setWorkRedirectsForTests, workRedirectsUrl, figureEvidence, claims, setClaimsForTests, CLAIMS_FILE, figuresTaken, personKey, entryName, setProfilesForTests, setAliasPagesForTests, setTranslationNamesForTests, translationNames, countedTranslations, prefetchAliasPages, aliasPage, namesakeOf, isNamesake, samePerson, reservedFor, check, norm, separately, forms, mentions, sourceText, quoteText, isWikipedia, isName, namesTaken, isSpelling, isEponym, isEponymAlias, ALIAS_REASONS, plainName, sourceNames, namesLeft };

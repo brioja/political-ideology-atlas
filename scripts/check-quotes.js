@@ -3,18 +3,18 @@
 //   node scripts/check-quotes.js <draft.json> <quotes-file | ->
 // One quote per line: <source id> <TAB> <quote>. Blank lines and lines starting with # are skipped. A quote passes if
 // its words, case, accents and punctuation aside, appear in that order in the source's saved copy
-// (scratchpad/sources/<id>/, coatrack-check.js sourceText). Prints OK or BAD per line; for a quote not found, how many
+// (scratchpad/sources/<id>/, coatrack-check.js quoteText: words hyphenated across a line break match joined too). Prints OK or BAD per line; for a quote not found, how many
 // of its first words were found, so the break is easy to see. Exits 1 if any line is BAD.
 const HELP = `- \`node scripts/check-quotes.js <draft> <file | ->\` checks quotes, one per line \`s4<TAB>quote\`, against the saved
   copies the way validate.js does, and says where a quote that fails stops matching.\n`;
 // checker(id, draft) is the same check for set-answers.js, which runs it on the quotes in each rationale it writes.
 const fs = require("fs"), path = require("path");
-const { norm, sourceText } = require("./coatrack-check");
+const { norm, quoteText } = require("./coatrack-check");
 
 // Returns check(sid, quote): null if the quote is in that source's saved copy, else why not.
 function checker(id, draft) {
   const texts = new Map();
-  const textOf = (url) => { if (!texts.has(url)) texts.set(url, sourceText(id, url)); return texts.get(url); };
+  const textOf = (url) => { if (!texts.has(url)) texts.set(url, quoteText(id, url)); return texts.get(url); };
   return (sid, quote) => {
     const src = (draft.sources || []).find((s) => s.id === sid);
     if (!src) return "not a source in the draft";
