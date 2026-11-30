@@ -53,7 +53,14 @@ function readable(p) {
 function checkArgs(args) {
   for (const [i, a] of args.entries()) {
     const v = String(a).replace(/^--\w[\w-]*=/, "");
-    if (/^https?:\/\//.test(v) || /^s\d+(,s\d+)*$/.test(v)) continue; // a URL, or source ids (--in s2,s5)
+    if (/^https?:\/\//.test(v)) continue;
+    // After --in, a comma list of source ids (s2, b3) and file names: each part is checked on its own.
+    if (/^--in$/.test(args[i - 1] || "") && v.includes(",") && !fs.existsSync(path.resolve(ROOT, v))) {
+      const bad = v.split(",").filter((x) => x && !/^[a-z]\d+$/.test(x) && !readable(x));
+      if (bad.length) return `${bad.map((x) => `"${x}"`).join(", ")} in "${a}" isn't one of your texts: paths can name your saved sources (scratchpad/sources/${ID}/), the corpora (${CORPORA}) and your helper folder (scratchpad/helpers-${ID}/).`;
+      continue;
+    }
+    if (/^[a-z]\d+$/.test(v)) continue; // a source id (--in s2)
     // A path: after --in or --counts, written as one (/, ~, ./, ../), or with a slash and naming something that exists.
     // A bare "." is a regex (the pilot's passages ". --lines 60-110").
     const isPath = /^--(in|counts)$/.test(args[i - 1] || "") || /^(\/|~|\.\.?\/)/.test(v) || (v.includes("/") && fs.existsSync(path.resolve(ROOT, v)));
@@ -209,7 +216,7 @@ async function callTool(name, input) {
   // A first arg equal to the id with nothing after it, or only options, is the search itself (passages "reactionary").
   const a = input.args;
   if (Array.isArray(a) && a.length > 1 && !String(a[1]).startsWith("-") && (a[0] === ID || path.resolve(ROOT, String(a[0])) === DRAFT)) input = { ...input, args: a.slice(1) };
-  if (Array.isArray(input.args)) input = { ...input, args: input.args.map((x) => { const r = resolve(x); return r !== path.resolve(ROOT, String(x)) && /^(\/|reference)/.test(String(x)) ? r : ownFile(x) || x; }) };
+  if (Array.isArray(input.args)) input = { ...input, args: input.args.map((x) => (ownFile(x) || fs.existsSync(resolve(String(x))) ? [String(x)] : String(x).split(",")).map((y) => { if (!y) return y; const r = resolve(y); return r !== path.resolve(ROOT, y) && /^(\/|reference)/.test(y) ? r : ownFile(y) || y; }).join(",")) };
   const args = [...(input.args || [])];
   const bad = name === "wikipedia" || name === "youtube" || name === "gutenberg" || name === "fetch_page" ? "" : checkArgs(args);
   if (bad) return { error: bad };

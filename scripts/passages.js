@@ -77,13 +77,19 @@ const bySid = new Map(), sidOf = new Map();
   }
 }
 const BOOKS = path.join(os.homedir(), ".cache", "political-ideology-atlas", "corpora", "ideology-books", id);
-const resolve = (x) => {
-  if (!/^s\d+(,s\d+)*$/.test(x)) return [[home(x), path.join(LIB, x), path.join(BOOKS, x)].find((f) => fs.existsSync(f)) || home(x)];
-  return x.split(",").flatMap((s) => {
-    if (!bySid.has(s)) { console.error(`${s}: no saved copy found (not in the draft's sources, or not in scratchpad/sources/${id}/)`); process.exit(1); }
-    return bySid.get(s);
-  });
-};
+// --in takes a source id (s2, b3), a file or a path, or several joined with commas (s2,b3,notes.txt).
+const ID_RE = /^[a-z]\d+$/;
+// A file whose own name holds commas (book titles do) is taken whole.
+const whole = (x) => [home(x), path.join(LIB, x), path.join(BOOKS, x)].find((f) => fs.existsSync(f));
+const resolve = (x) => (whole(String(x)) ? [String(x)] : String(x).split(",").filter(Boolean)).flatMap((s) => {
+  if (!ID_RE.test(s)) {
+    const f = [home(s), path.join(LIB, s), path.join(BOOKS, s)].find((f) => fs.existsSync(f));
+    if (!f) { console.error(`--in ${s}: no such file or folder (not a path, and not in scratchpad/sources/${id}/ or the downloaded books); --files with no --in lists the texts that match`); process.exit(1); }
+    return [f];
+  }
+  if (!bySid.has(s)) { console.error(`${s}: no saved copy found (not in the draft's sources, or not in scratchpad/sources/${id}/); a downloaded book is named by its file name`); process.exit(1); }
+  return bySid.get(s);
+});
 // A file is named by its source id, by its name alone if it's in the subject's library or books folder, else by path.
 const show = (f) => sidOf.has(f) ? sidOf.get(f) : [LIB, BOOKS].includes(path.dirname(f)) ? path.basename(f)
   : f.startsWith(ROOT) ? path.relative(ROOT, f) : f.replace(os.homedir(), "~");
@@ -138,7 +144,7 @@ if (LINES) {
 }
 
 // --in naming the subject's own sources (ids, or a file of its library) searches only those.
-const mine = (x) => /^s\d+(,s\d+)*$/.test(x) || [LIB, BOOKS].includes(path.dirname(resolve(x)[0]));
+const mine = (x) => (whole(String(x)) ? [String(x)] : String(x).split(",")).every((s) => ID_RE.test(s) || [LIB, BOOKS].includes(path.dirname(resolve(s)[0])));
 const roots = ins.some(mine) ? ins.flatMap(resolve) : [LIB, BOOKS, ...ins.flatMap(resolve)];
 const named = new Set(roots);
 const files = [];
