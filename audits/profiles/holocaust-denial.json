@@ -1,26 +1,15 @@
 {
   "id": "holocaust-denial",
   "name": "Holocaust denial",
-  "auditedAt": "2026-11-06",
-  "auditor": "claude-sonnet-5-5",
-  "rules": 3,
-  "summary": "Holocaust denial is the claim that the Nazi genocide of European Jews did not happen as the historical record shows: no policy of extermination, no gas chambers, a death toll far below six million, and a hoax invented to serve Jewish or Zionist interests. Scholars treat it as antisemitic propaganda, often aimed at rehabilitating Nazism, and its own texts oppose laws against denial as limits on free inquiry. It states no programme for how a society should be run beyond these claims.",
-  "scope": "The post-1945 denial movement as defined by the Holocaust Encyclopedia (Rassinier, Barnes, App, Butz, Irving, Zündel and the Institute for Historical Review) and as the IHR's own essays present it. Distortion without denial and the wider neo-Nazi or antisemitic movements that use it are not part of this profile.",
+  "auditedAt": "2026-11-30",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "rules": 8,
   "aliases": [],
   "keyFigures": [],
   "wikipedia": "https://en.wikipedia.org/wiki/Holocaust_denial",
-  "furtherReading": [
-    {
-      "title": "Holocaust Denial: Key Dates",
-      "url": "https://encyclopedia.ushmm.org/content/en/article/holocaust-denial-key-dates",
-      "note": "US Holocaust Memorial Museum timeline of how denial developed."
-    },
-    {
-      "title": "Institute for Historical Review (Encyclopedia.com)",
-      "url": "https://www.encyclopedia.com/politics/legal-and-political-magazines/institute-historical-review",
-      "note": "Overview of the main US denial organisation and the Mermelstein case."
-    }
-  ],
   "sources": [
     {
       "id": "s1",
@@ -88,10 +77,12 @@
     "ban-extremist-parties": {"value":null,"rationale":"","sources":[]},
     "ban-interest": {"value":null,"rationale":"","sources":[]},
     "ban-patents-on-life": {"value":null,"rationale":"","sources":[]},
+    "ban-spanking": {"value":null,"rationale":"","sources":[]},
     "basic-income": {"value":null,"rationale":"","sources":[]},
     "bound-labor": {"value":null,"rationale":"","sources":[]},
     "boycott-minority-shops": {"value":null,"rationale":"","sources":[]},
     "budget-needs-parliament": {"value":null,"rationale":"","sources":[]},
+    "build-apartments-freely": {"value":null,"rationale":"","sources":[]},
     "bypass-parties-groups": {"value":null,"rationale":"","sources":[]},
     "capital-controls": {"value":null,"rationale":"","sources":[]},
     "capitalism-adapts": {"value":null,"rationale":"","sources":[]},
@@ -141,12 +132,14 @@
     "country-wealth-only-from-land": {"value":null,"rationale":"","sources":[]},
     "courts-bound-by-majority": {"value":null,"rationale":"","sources":[]},
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
+    "criminalize-genocide-denial": {"value":-2,"rationale":"Opposes criminal laws against Holocaust denial: IHR writes \"Those who support criminal persecution of Holocaust deniers seem to be still living in the world of 1946\" (s3), and that special Holocaust denial laws \"stifle free and objective discussion of the Holocaust issue\" (s4).","sources":["s3","s4"]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
     "culture-before-state": {"value":null,"rationale":"","sources":[]},
     "cultures-equal-different": {"value":null,"rationale":"","sources":[]},
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
+    "decent-living-guarantee": {"value":null,"rationale":"","sources":[]},
     "decide-locally": {"value":null,"rationale":"","sources":[]},
     "defeat-communism": {"value":null,"rationale":"","sources":[]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
@@ -199,6 +192,7 @@
     "equal-outcomes": {"value":null,"rationale":"","sources":[]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
     "ethnic-nation": {"value":null,"rationale":"","sources":[]},
+    "ethnicity-statistics": {"value":null,"rationale":"","sources":[]},
     "every-country-ready-for-democracy": {"value":null,"rationale":"","sources":[]},
     "evolved-behavioural-sex-differences": {"value":null,"rationale":"","sources":[]},
     "exclude-trans-women-women-only-spaces": {"value":null,"rationale":"","sources":[]},
@@ -219,8 +213,10 @@
     "force-without-un": {"value":null,"rationale":"","sources":[]},
     "foreign-land-ownership": {"value":null,"rationale":"","sources":[]},
     "foreign-partition-plot": {"value":null,"rationale":"","sources":[]},
+    "foreign-policy-non-interference": {"value":null,"rationale":"","sources":[]},
     "foreign-residents-local-vote": {"value":null,"rationale":"","sources":[]},
     "foreign-takeover-block": {"value":null,"rationale":"","sources":[]},
+    "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[]},
     "four-day-week": {"value":null,"rationale":"","sources":[]},
     "free-basic-services-for-all": {"value":null,"rationale":"","sources":[]},
     "free-economic-experiment": {"value":null,"rationale":"","sources":[]},
@@ -242,6 +238,7 @@
     "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
     "gradual-change": {"value":null,"rationale":"","sources":[]},
+    "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":null,"rationale":"","sources":[]},
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
@@ -273,6 +270,7 @@
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
+    "initiating-nondefensive-force-unjustified": {"value":null,"rationale":"","sources":[]},
     "institutions-fit-civilization": {"value":null,"rationale":"","sources":[]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":null,"rationale":"","sources":[]},
@@ -323,6 +321,8 @@
     "means-match-ends": {"value":null,"rationale":"","sources":[]},
     "media-academia-power": {"value":null,"rationale":"","sources":[]},
     "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
+    "military-force-beyond-defence": {"value":null,"rationale":"","sources":[]},
+    "military-force-for-human-rights": {"value":null,"rationale":"","sources":[]},
     "military-guardian-role": {"value":null,"rationale":"","sources":[]},
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
     "military-superiority": {"value":null,"rationale":"","sources":[]},
@@ -335,10 +335,12 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":null,"rationale":"","sources":[]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
+    "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
     "nation-first": {"value":null,"rationale":"","sources":[]},
     "national-church-status": {"value":null,"rationale":"","sources":[]},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
@@ -369,6 +371,7 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
@@ -402,6 +405,7 @@
     "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
     "political-decisions-consensus": {"value":null,"rationale":"","sources":[]},
     "political-elite-corrupt": {"value":null,"rationale":"","sources":[]},
+    "political-violence-legitimate": {"value":null,"rationale":"","sources":[]},
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
@@ -409,6 +413,7 @@
     "population-causes-poverty": {"value":null,"rationale":"","sources":[]},
     "population-transfer": {"value":null,"rationale":"","sources":[]},
     "positive-liberty": {"value":null,"rationale":"","sources":[]},
+    "power-shapes-accepted-knowledge": {"value":2,"rationale":"IHR says \"powerful special interest groups desperately seek to keep substantive discussion of the Holocaust story taboo\" (s3), and that Holocaust remembrance \"is an expression of Jewish-Zionist power, and is designed to further Jewish-Zionist interests\" (s4). Stated about the Holocaust story only, hence the account of power shaping what is accepted is applied to that topic.","sources":["s3","s4"]},
     "power-sharing-divided-societies": {"value":null,"rationale":"","sources":[]},
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
@@ -437,6 +442,7 @@
     "public-money-creation": {"value":null,"rationale":"","sources":[]},
     "public-ownership": {"value":null,"rationale":"","sources":[]},
     "public-service-media": {"value":null,"rationale":"","sources":[]},
+    "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
     "punish-blasphemy": {"value":null,"rationale":"","sources":[]},
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
     "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
@@ -453,6 +459,7 @@
     "recall-officials": {"value":null,"rationale":"","sources":[]},
     "recallable-delegates": {"value":null,"rationale":"","sources":[]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
+    "recognize-territorial-claims-from-conquest": {"value":null,"rationale":"","sources":[]},
     "reduce-immigration": {"value":null,"rationale":"","sources":[]},
     "refugee-return": {"value":null,"rationale":"","sources":[]},
     "refuse-lender-austerity": {"value":null,"rationale":"","sources":[]},
@@ -500,6 +507,7 @@
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
     "reunify-divided-nation": {"value":null,"rationale":"","sources":[]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
+    "revolution-legitimate": {"value":null,"rationale":"","sources":[]},
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
@@ -528,6 +536,7 @@
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
@@ -574,14 +583,18 @@
     "taxation-theft": {"value":null,"rationale":"","sources":[]},
     "tech-solves-problems": {"value":null,"rationale":"","sources":[]},
     "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
+    "technology-design-reflects-political-interests": {"value":null,"rationale":"","sources":[]},
     "term-limits": {"value":null,"rationale":"","sources":[]},
     "territorial-expansion": {"value":null,"rationale":"","sources":[]},
+    "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
     "total-state": {"value":null,"rationale":"","sources":[]},
     "totalitarianisms-equivalent": {"value":null,"rationale":"","sources":[]},
     "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
     "traditional-family": {"value":null,"rationale":"","sources":[]},
     "treaties-binding": {"value":null,"rationale":"","sources":[]},
+    "troops-home-from-abroad": {"value":null,"rationale":"","sources":[]},
+    "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
     "unbreakable-encryption": {"value":null,"rationale":"","sources":[]},
     "unbroken-national-continuity": {"value":null,"rationale":"","sources":[]},
     "uniform-civil-code": {"value":null,"rationale":"","sources":[]},
@@ -595,6 +608,7 @@
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
     "unreligious-rulers-fought": {"value":null,"rationale":"","sources":[]},
     "vanguard-party": {"value":null,"rationale":"","sources":[]},
+    "voluntary-union-payments-at-work": {"value":null,"rationale":"","sources":[]},
     "vote-at-sixteen": {"value":null,"rationale":"","sources":[]},
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
     "voter-id": {"value":null,"rationale":"","sources":[]},
@@ -625,6 +639,52 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
+  "passes": [
+    {
+      "auditor": "claude-sonnet-5-5",
+      "auditedAt": "2026-11-06"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-11-30"
+    }
+  ],
+  "summary": "Holocaust denial is the claim that the Nazi genocide of European Jews did not happen as established history records: that there was no order to exterminate, no gas chambers, and far fewer than six million Jewish deaths, often framed as a hoax built by Jews, Zionists or the Allies. Its own texts, from the Institute for Historical Review, call it historical revisionism, argue that the Holocaust story is kept up by powerful interests, and oppose laws that make Holocaust denial a crime. Holocaust historians and the IHRA working definition treat it as antisemitic and as a form of genocide denial.",
+  "scope": "The denial of the Nazi genocide of European Jews as its proponents state it: the claims that the Holocaust did not occur as established (no extermination order, no gas chambers, a lower death toll, a hoax), as set out by the Institute for Historical Review and its writers (Kulaszka, Weber, Gauss and Rudolf, Butz, Leuchter's report), and their opposition to laws against denial. Excludes the wider antisemitism behind it, the 'distortion' and trivialisation of the Holocaust, comparisons of Allied wartime conduct as such, Iranian and other state policy, and denial of other genocides, except where the movement's own texts state a position on them.",
+  "keyWorks": [
+    {
+      "title": "Leuchter Report",
+      "author": "Fred A. Leuchter",
+      "wikipedia": "https://en.wikipedia.org/wiki/Leuchter_report",
+      "evidence": [
+        {
+          "source": "s1",
+          "quote": "He later issues the Leuchter Report : An Engineering Report on the Alleged Execution Gas Chambers at Auschwitz, Birkenau and Majdanek, Poland , which is cited by Holocaust deniers to cast doubt on the use of gas chambers for mass murder."
+        },
+        {
+          "source": "s1",
+          "quote": "Leuchter Report , which is often cited to support claims made by Holocaust deniers."
+        }
+      ]
+    }
+  ],
+  "furtherReading": [
+    {
+      "title": "Holocaust Denial: Key Dates, Holocaust Encyclopedia (USHMM)",
+      "url": "https://encyclopedia.ushmm.org/content/en/article/holocaust-denial-key-dates",
+      "note": "A dated timeline of the movement's books, trials, laws and leaders, from Liberty Lobby to the IHR."
+    },
+    {
+      "title": "The meaning of words: Negationism (Mémorial de la Shoah)",
+      "url": "https://www.memorialdelashoah.org/en/le-negationnisme.html",
+      "note": "A short explainer on the term negationism, Rousso's coinage, and what the movement claims."
+    },
+    {
+      "title": "Working definition of Holocaust denial and distortion (IHRA)",
+      "url": "https://web.archive.org/web/20240105201414/https://www.holocaustremembrance.com/resources/working-definitions-charters/working-definition-holocaust-denial-and-distortion",
+      "note": "The intergovernmental definition of denial and distortion, with its examples."
+    }
+  ],
   "missingStatements": [
     {
       "text": "Publicly denying a historical genocide should be a criminal offence.",
@@ -648,6 +708,5 @@
       ],
       "addedAs": "criminalize-genocide-denial"
     }
-  ],
-  "notes": "Researched: the Holocaust Encyclopedia, Gale's entry on the IHR, and two IHR essays (denial, remembrance). The movement's sources state one factual claim, a conspiracy charge and opposition to denial laws; they give no position on economy, government, society, world or technology statements, so those are null. Hate-speech restriction is broader than denial laws and left null. Expect the uncertainty rule to exclude this entry; SPLC and IHRA pages returned 403 and were not used."
+  ]
 }
