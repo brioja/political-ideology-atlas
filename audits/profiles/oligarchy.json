@@ -1,29 +1,13 @@
 {
   "id": "oligarchy",
   "name": "Oligarchy",
-  "auditedAt": "2026-11-06",
-  "auditor": "claude-sonnet-5-5",
-  "rules": 3,
-  "summary": "Oligarchy is rule by a few, in the classical account (Aristotle) the wealthy or well-born, who hold supreme power and share offices by property qualification or by birth. Its own claim, as Aristotle reports it, is that those who are superior in wealth deserve superior political rights. The sources record little else, since oligarchy names a form of rule rather than a programme.",
-  "scope": "Oligarchy as the classical regime of the few: Aristotle's definition and varieties in the Politics, the scholarship on it (Stanford and Internet Encyclopedias of Philosophy), and the one oligarchic constitution set out in a primary text, the Athenian regime of the Four Hundred and the Five Thousand in 411 BC (Athenian Constitution, Thucydides VIII). Plato's portrait of the oligarchic man, Michels's iron law of oligarchy (a claim about all organisations, taken up under elitism) and modern uses of the word for wealthy business elites are not part of this profile, because the defining sources here do not tie them to it. Where the varieties Aristotle lists divide on a question, the answer is a split.",
-  "wikipedia": "https://en.wikipedia.org/wiki/Oligarchy",
-  "furtherReading": [
-    {
-      "title": "Aristotle's Political Theory (Stanford Encyclopedia of Philosophy)",
-      "url": "https://plato.stanford.edu/entries/aristotle-politics/",
-      "note": "Explains Aristotle's classification and his account of oligarchy and democracy."
-    },
-    {
-      "title": "Aristotle: Politics (Internet Encyclopedia of Philosophy)",
-      "url": "https://iep.utm.edu/aristotle-politics/",
-      "note": "A plain introduction to the six regimes and the claims of the few and the many."
-    },
-    {
-      "title": "The Athenian Constitution by Aristotle",
-      "url": "https://classics.mit.edu/Aristotle/athenian_const.html",
-      "note": "Includes the oligarchic constitution of 411 BC."
-    }
+  "auditedAt": "2026-11-30",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
   ],
+  "rules": 8,
+  "wikipedia": "https://en.wikipedia.org/wiki/Oligarchy",
   "sources": [
     {
       "id": "s1",
@@ -56,6 +40,30 @@
       "author": "Aristotle",
       "url": "https://classics.mit.edu/Aristotle/athenian_const.html",
       "usedFor": "The constitution of the Four Hundred and the Five Thousand at Athens in 411 BC."
+    },
+    {
+      "id": "s5",
+      "kind": "scholarly",
+      "title": "Oligarchy (2011), Jeffrey A. Winters, Cambridge University Press (archive.org full text)",
+      "author": "Jeffrey A. Winters",
+      "url": "https://archive.org/download/jeffrey-alan-winters-2011-oligarchy/Jeffrey%20Alan%20Winters%20-%202011%20-%20Oligarchy_djvu.txt",
+      "usedFor": "Modern scholarly account of oligarchy as wealth-empowered rule; the oligarchs' existential motive of defending wealth (ch. 1, The Material Foundations of Oligarchy). Archive page: https://archive.org/details/jeffrey-alan-winters-2011-oligarchy"
+    },
+    {
+      "id": "s6",
+      "kind": "primary",
+      "title": "Aristotle and Xenophon on Democracy and Oligarchy (J. M. Moore, 1975; includes the Constitution of the Athenians, the 'Old Oligarch') (archive.org full text)",
+      "author": "J. M. Moore (translator); Old Oligarch (pseudo-Xenophon)",
+      "url": "https://archive.org/download/aristotle-and-xenophon-on-democracy-and-oligarchy/ARISTOTLE%20AND%20XENOPHON%20ON%20DEMOCRACY%20AND%20OLIGARCHY_djvu.txt",
+      "usedFor": "Primary text of the Old Oligarch's Constitution of the Athenians, with the translator's introduction on its oligarchic sympathies. Archive page: https://archive.org/details/aristotle-and-xenophon-on-democracy-and-oligarchy"
+    },
+    {
+      "id": "s7",
+      "kind": "scholarly",
+      "title": "Greek Oligarchies: their character and organisation (1896), Leonard Whibley (archive.org full text)",
+      "author": "Leonard Whibley",
+      "url": "https://archive.org/download/cu31924028258204/cu31924028258204_djvu.txt",
+      "usedFor": "Scholarly account of Greek oligarchy, its definition by wealth and the oligarchic qualification of citizenship. Archive page: https://archive.org/details/cu31924028258204"
     }
   ],
   "answers": {
@@ -99,10 +107,12 @@
     "ban-extremist-parties": {"value":null,"rationale":"","sources":[]},
     "ban-interest": {"value":null,"rationale":"","sources":[]},
     "ban-patents-on-life": {"value":null,"rationale":"","sources":[]},
+    "ban-spanking": {"value":null,"rationale":"","sources":[]},
     "basic-income": {"value":null,"rationale":"","sources":[]},
     "bound-labor": {"value":null,"rationale":"","sources":[]},
     "boycott-minority-shops": {"value":null,"rationale":"","sources":[]},
     "budget-needs-parliament": {"value":null,"rationale":"","sources":[]},
+    "build-apartments-freely": {"value":null,"rationale":"","sources":[]},
     "bypass-parties-groups": {"value":null,"rationale":"","sources":[]},
     "capital-controls": {"value":null,"rationale":"","sources":[]},
     "capitalism-adapts": {"value":null,"rationale":"","sources":[]},
@@ -152,12 +162,14 @@
     "country-wealth-only-from-land": {"value":null,"rationale":"","sources":[]},
     "courts-bound-by-majority": {"value":null,"rationale":"","sources":[]},
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
+    "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
     "culture-before-state": {"value":null,"rationale":"","sources":[]},
     "cultures-equal-different": {"value":null,"rationale":"","sources":[]},
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
+    "decent-living-guarantee": {"value":null,"rationale":"","sources":[]},
     "decide-locally": {"value":null,"rationale":"","sources":[]},
     "defeat-communism": {"value":null,"rationale":"","sources":[]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
@@ -165,7 +177,7 @@
     "defensive-jihad-duty": {"value":null,"rationale":"","sources":[]},
     "deference-to-leading-power": {"value":null,"rationale":"","sources":[]},
     "delink-world-market": {"value":null,"rationale":"","sources":[]},
-    "democracy-becomes-oligarchy": {"value":null,"rationale":"","sources":[]},
+    "democracy-becomes-oligarchy": {"value":1,"rationale":"Winters (2011, Introduction): \"Democracy does not displace oligarchy but rather fuses with it.\" He also says oligarchs \"do not disappear just because they do not govern personally\" (political involvement section), so the wealthy keep real power inside democratic systems. Scored +1 rather than +2 because \"inevitably\" goes beyond what Winters claims.","sources":["s5"]},
     "democracy-best": {"value":-2,"rationale":"The oligarchic regime puts supreme power in the hands of the rich few, not the many, and the Athenian oligarchs of 411 BC abolished the democracy to do so (Athenian Constitution 29, Politics III).","sources":["s1","s3","s4"]},
     "democracy-is-procedure": {"value":null,"rationale":"","sources":[]},
     "democracy-needs-political-clash": {"value":null,"rationale":"","sources":[]},
@@ -210,6 +222,7 @@
     "equal-outcomes": {"value":null,"rationale":"","sources":[]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
     "ethnic-nation": {"value":null,"rationale":"","sources":[]},
+    "ethnicity-statistics": {"value":null,"rationale":"","sources":[]},
     "every-country-ready-for-democracy": {"value":null,"rationale":"","sources":[]},
     "evolved-behavioural-sex-differences": {"value":null,"rationale":"","sources":[]},
     "exclude-trans-women-women-only-spaces": {"value":null,"rationale":"","sources":[]},
@@ -230,8 +243,10 @@
     "force-without-un": {"value":null,"rationale":"","sources":[]},
     "foreign-land-ownership": {"value":null,"rationale":"","sources":[]},
     "foreign-partition-plot": {"value":null,"rationale":"","sources":[]},
+    "foreign-policy-non-interference": {"value":null,"rationale":"","sources":[]},
     "foreign-residents-local-vote": {"value":null,"rationale":"","sources":[]},
     "foreign-takeover-block": {"value":null,"rationale":"","sources":[]},
+    "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[]},
     "four-day-week": {"value":null,"rationale":"","sources":[]},
     "free-basic-services-for-all": {"value":null,"rationale":"","sources":[]},
     "free-economic-experiment": {"value":null,"rationale":"","sources":[]},
@@ -253,6 +268,7 @@
     "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
     "gradual-change": {"value":null,"rationale":"","sources":[]},
+    "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":null,"rationale":"","sources":[]},
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
@@ -284,6 +300,7 @@
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
+    "initiating-nondefensive-force-unjustified": {"value":null,"rationale":"","sources":[]},
     "institutions-fit-civilization": {"value":null,"rationale":"","sources":[]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":null,"rationale":"","sources":[]},
@@ -334,6 +351,8 @@
     "means-match-ends": {"value":null,"rationale":"","sources":[]},
     "media-academia-power": {"value":null,"rationale":"","sources":[]},
     "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
+    "military-force-beyond-defence": {"value":null,"rationale":"","sources":[]},
+    "military-force-for-human-rights": {"value":null,"rationale":"","sources":[]},
     "military-guardian-role": {"value":null,"rationale":"","sources":[]},
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
     "military-superiority": {"value":null,"rationale":"","sources":[]},
@@ -346,10 +365,12 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":null,"rationale":"","sources":[]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
+    "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
     "nation-first": {"value":null,"rationale":"","sources":[]},
     "national-church-status": {"value":null,"rationale":"","sources":[]},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
@@ -380,6 +401,7 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
@@ -413,6 +435,7 @@
     "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
     "political-decisions-consensus": {"value":null,"rationale":"","sources":[]},
     "political-elite-corrupt": {"value":null,"rationale":"","sources":[]},
+    "political-violence-legitimate": {"value":null,"rationale":"","sources":[]},
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
@@ -420,6 +443,7 @@
     "population-causes-poverty": {"value":null,"rationale":"","sources":[]},
     "population-transfer": {"value":null,"rationale":"","sources":[]},
     "positive-liberty": {"value":null,"rationale":"","sources":[]},
+    "power-shapes-accepted-knowledge": {"value":null,"rationale":"","sources":[]},
     "power-sharing-divided-societies": {"value":null,"rationale":"","sources":[]},
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
@@ -439,7 +463,7 @@
     "promulgated-standing-laws": {"value":0,"rationale":"Aristotle distinguishes oligarchies where officers govern according to the law from the 'dynastic' kind where the rulers act outside it (Politics IV.5, IV.14), so the regime type divides on this.","sources":["s1"]},
     "pronatalist-incentives": {"value":null,"rationale":"","sources":[]},
     "property-franchise": {"value":2,"rationale":"Oligarchy is defined as rule where the right to office and a share in the assembly rests on a property census, so the poor have no share (Politics IV); the 411 BC Athenian oligarchs likewise confined power to the Five Thousand best able to serve with their persons and their money (Athenian Constitution 29).","sources":["s1","s3","s4"]},
-    "property-fundamental": {"value":null,"rationale":"","sources":[]},
+    "property-fundamental": {"value":2,"rationale":"Winters (2011, front matter and ch. 1 \"Wealth Defense\", p. 25) gives defence of wealth as the existential motive of all oligarchs: \"The existential motive of all oligarchs is the defense of wealth.\" Protecting property from confiscation is the core of the position.","sources":["s5"]},
     "property-sabotage-justified": {"value":null,"rationale":"","sources":[]},
     "property-serves-common-good": {"value":null,"rationale":"","sources":[]},
     "proportional-representation": {"value":null,"rationale":"","sources":[]},
@@ -448,6 +472,7 @@
     "public-money-creation": {"value":null,"rationale":"","sources":[]},
     "public-ownership": {"value":null,"rationale":"","sources":[]},
     "public-service-media": {"value":null,"rationale":"","sources":[]},
+    "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
     "punish-blasphemy": {"value":null,"rationale":"","sources":[]},
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
     "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
@@ -464,6 +489,7 @@
     "recall-officials": {"value":null,"rationale":"","sources":[]},
     "recallable-delegates": {"value":null,"rationale":"","sources":[]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
+    "recognize-territorial-claims-from-conquest": {"value":null,"rationale":"","sources":[]},
     "reduce-immigration": {"value":null,"rationale":"","sources":[]},
     "refugee-return": {"value":null,"rationale":"","sources":[]},
     "refuse-lender-austerity": {"value":null,"rationale":"","sources":[]},
@@ -511,13 +537,14 @@
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
     "reunify-divided-nation": {"value":null,"rationale":"","sources":[]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
+    "revolution-legitimate": {"value":null,"rationale":"","sources":[]},
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
     "right-to-secede": {"value":null,"rationale":"","sources":[]},
     "rights-where-you-live": {"value":null,"rationale":"","sources":[]},
     "rule-by-example": {"value":null,"rationale":"","sources":[]},
-    "ruling-class-consent": {"value":null,"rationale":"","sources":[]},
+    "ruling-class-consent": {"value":-1,"rationale":"Winters (2011, \"Wealth Defense\" and \"Coercive Power\" sections) grounds property in force: \"Property and violence are inseparable\" and \"property claims and rights can never be separated from coercion and violence\". He leaves ideological power out of his analysis (s5, note 17), so coercion, not public acceptance of ideas, is his account of what keeps oligarchs in place.","sources":["s5"]},
     "rural-life-healthier": {"value":null,"rationale":"","sources":[]},
     "sacred-nation": {"value":null,"rationale":"","sources":[]},
     "sacred-ruler": {"value":null,"rationale":"","sources":[]},
@@ -539,6 +566,7 @@
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
@@ -581,18 +609,22 @@
     "tariffs-protect-industry": {"value":null,"rationale":"","sources":[]},
     "tax-holding-cash": {"value":null,"rationale":"","sources":[]},
     "tax-inheritance": {"value":null,"rationale":"","sources":[]},
-    "tax-the-wealthy": {"value":null,"rationale":"","sources":[]},
+    "tax-the-wealthy": {"value":-1,"rationale":"Winters (2011, ch. 1 \"Wealth Defense\", p. 25) names the oligarchs' concern as \"from avoiding confiscation to avoiding redistribution\", and says income taxes that redistribute wealth are the sole remaining threat to them. The Old Oligarch (s6, Constitution of the Athenians in the Moore translation, its text section on pay and liturgies) objects that the people take pay \"so that they may have money and the rich may become poorer\". Both oppose heavier taxing of the wealthy; scored -1 because the sources speak of redistribution of wealth, not of income shares.","sources":["s5","s6"]},
     "taxation-theft": {"value":null,"rationale":"","sources":[]},
     "tech-solves-problems": {"value":null,"rationale":"","sources":[]},
     "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
+    "technology-design-reflects-political-interests": {"value":null,"rationale":"","sources":[]},
     "term-limits": {"value":null,"rationale":"","sources":[]},
     "territorial-expansion": {"value":null,"rationale":"","sources":[]},
+    "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
     "total-state": {"value":null,"rationale":"","sources":[]},
     "totalitarianisms-equivalent": {"value":null,"rationale":"","sources":[]},
     "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
     "traditional-family": {"value":null,"rationale":"","sources":[]},
     "treaties-binding": {"value":null,"rationale":"","sources":[]},
+    "troops-home-from-abroad": {"value":null,"rationale":"","sources":[]},
+    "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
     "unbreakable-encryption": {"value":null,"rationale":"","sources":[]},
     "unbroken-national-continuity": {"value":null,"rationale":"","sources":[]},
     "uniform-civil-code": {"value":null,"rationale":"","sources":[]},
@@ -606,6 +638,7 @@
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
     "unreligious-rulers-fought": {"value":null,"rationale":"","sources":[]},
     "vanguard-party": {"value":null,"rationale":"","sources":[]},
+    "voluntary-union-payments-at-work": {"value":null,"rationale":"","sources":[]},
     "vote-at-sixteen": {"value":null,"rationale":"","sources":[]},
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
     "voter-id": {"value":null,"rationale":"","sources":[]},
@@ -636,8 +669,101 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "missingStatements": [],
-  "notes": "Oligarchy names a form of rule, and the defining sources (Aristotle, the two encyclopedias) mostly describe it from the outside, with the oligarchs' own claim reported by Aristotle. Searched: Politics IV-VI (definition, species, offices, courts, census), Politics III (justice and the end of the state), the Athenian Constitution 29-33 and Thucydides VIII (the 411 BC regime) for government, franchise, pay for office, law and economy themes; the economy, liberty, society, world, ecology, technology and culture themes have no statements in them. Britannica and Merriam-Webster block access, Winters's Oligarchy (2011) is not openly available, and Wikipedia's article was used only for leads. Michels, Plato's Republic VIII and the Old Oligarch were left out: the first belongs to elitism, the second is a critic's, and the third could not be fetched from a publisher's copy.",
   "aliases": [],
-  "keyFigures": []
+  "keyFigures": [],
+  "passes": [
+    {
+      "auditor": "claude-sonnet-5-5",
+      "auditedAt": "2026-11-06"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-11-30"
+    }
+  ],
+  "summary": "Oligarchy is rule by a small group, which in Aristotle's Politics is the deviant form of rule by the few in their own interest, opposed to aristocracy. Its adherents hold that rule should follow wealth, so the rich claim political rights in proportion to their property; Aristotle says this rests on a false view of the city's end. Jeffrey Winters' modern account treats oligarchy as the wealthy defending their property against confiscation and redistribution, using their resources to keep political power.",
+  "scope": "The rule of a small, wealthy minority in its own interest, as Aristotle defines the deviant form among the six regimes (Politics III.7), the oligarchic claim that political rights follow wealth (Politics III.9 and Whibley's Greek oligarchies), and Winters' modern account of wealth defence in Oligarchy (2011). Covers the Greek sources and modern political science of oligarchy. Excludes Michels' iron law of oligarchy (a sociological claim about organisations), the national cases of business oligarchy (Russia, Ukraine, the Philippines), Venice, and the Brahmin and Southern oligarchies, which are historical or country cases rather than the ideology's own texts.",
+  "keyWorks": [
+    {
+      "title": "Politics",
+      "work": "s1",
+      "evidence": [
+        {
+          "source": "s2",
+          "quote": "although it is modified in various ways throughout the Politics. For example, he observes that the dominant class in oligarchy (literally rule of the oligoi, i.e., few) is typically the wealthy"
+        },
+        {
+          "source": "s2",
+          "quote": "(Politics IV.11). The second-best system typically takes the form of a polity (in which citizens possess an inferior, more common grade of virtue) or mixed constitution (combining features of democracy, oligarchy"
+        }
+      ]
+    }
+  ],
+  "furtherReading": [
+    {
+      "title": "Aristotle's Political Theory",
+      "url": "https://plato.stanford.edu/entries/aristotle-politics/",
+      "note": "Scholarly entry on the Politics, including its six regimes and its account of oligarchy and its claim to justice."
+    },
+    {
+      "title": "Aristotle: Politics",
+      "url": "https://iep.utm.edu/aristotle-politics/",
+      "note": "Accessible guide to the Politics, with a section on the six regimes and why oligarchs and democrats each claim power."
+    },
+    {
+      "title": "Politics: A Treatise on Government (Ellis translation)",
+      "url": "https://www.gutenberg.org/ebooks/6762",
+      "note": "Free full text of Aristotle's Politics, where the definition of oligarchy as rule by the wealthy appears in Books III and IV."
+    }
+  ],
+  "missingStatements": [
+    {
+      "text": "Political rights should be proportional to a person's wealth.",
+      "value": 2,
+      "rationale": "The oligarchs' core claim: wealth should confer political rights, which Aristotle reports and rejects (Politics III.9) and Whibley defines oligarchy by (wealth confers the privileges of citizenship).",
+      "sources": [
+        "s1",
+        "s2",
+        "s7"
+      ],
+      "quotes": [
+        {
+          "text": "if civil society was founded for the sake of preserving and increasing property, every one's right in the city would be equal to his fortune",
+          "source": "s1",
+          "where": "Politics III.9, about 1280a (Ellis translation, Gutenberg 6762)"
+        },
+        {
+          "text": "The oligarchs mistakenly think that those who are superior in wealth should also have superior political rights",
+          "source": "s2",
+          "where": "section on justice and the constitution, on Politics III.9 (SEP)"
+        },
+        {
+          "text": "Any constitution, in which wealth confers the privileges of citizenship",
+          "source": "s7",
+          "where": "Whibley, definition of oligarchy, Greek oligarchies (1896)"
+        }
+      ]
+    },
+    {
+      "text": "All citizens should have equal political rights.",
+      "value": -2,
+      "rationale": "Oligarchs reject political equality and claim advantage in the state from their inequality in property (Whibley, quoting Aristotle; SEP on the democrats' view).",
+      "sources": [
+        "s2",
+        "s7"
+      ],
+      "quotes": [
+        {
+          "text": "whereas the democrats hold that those who are equal in free birth should also have equal political rights",
+          "source": "s2",
+          "where": "section on justice and the constitution, on Politics III.9 (SEP)"
+        },
+        {
+          "text": "the oligarchs from being unequal in the matter of property regard themselves as generally unequal and therefore seek to have an advantage in the state",
+          "source": "s7",
+          "where": "Whibley, Greek oligarchies, on the contest between freedom and wealth (quoting Aristotle)"
+        }
+      ]
+    }
+  ]
 }
