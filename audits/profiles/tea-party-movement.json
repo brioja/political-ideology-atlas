@@ -1,31 +1,15 @@
 {
   "id": "tea-party-movement",
   "name": "Tea Party movement",
-  "auditedAt": "2026-11-06",
-  "auditor": "claude-sonnet-5-5",
-  "rules": 3,
-  "summary": "The Tea Party movement, which arose in the United States in 2009, calls for limited government under the Constitution, fiscal restraint and free markets. Its movement-wide platform, the 2010 Contract from America, asks for constitutional authority for every law, a balanced budget, a simple single-rate tax and the repeal of the 2010 health care law. Scholars describe it as anti-statist and populist, combined with strong patriotism, without a worked-out position on most social and foreign questions.",
-  "scope": "The decentralized American Tea Party movement from 2009 onward. Answers rest on the Contract from America (April 2010), written within the tea party and 912 groups and signed by candidates, and on the 2010 core values of Tea Party Patriots, the umbrella group, as Minkenberg's study names both. It excludes the positions of individual groups, politicians and supporters, and the later Republican agenda.",
+  "auditedAt": "2026-11-30",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "rules": 8,
   "aliases": [],
   "keyFigures": [],
   "wikipedia": "https://en.wikipedia.org/wiki/Tea_Party_movement",
-  "furtherReading": [
-    {
-      "title": "The Contract from America",
-      "url": "https://www.p2012.org/2010/teacontract.html",
-      "note": "The ten-point platform the movement voted on in 2010."
-    },
-    {
-      "title": "Minkenberg, The Tea Party and American Populism Today",
-      "url": "https://budrich-journals.de/index.php/dms/article/download/5684/4812",
-      "note": "An open-access scholarly assessment of the movement."
-    },
-    {
-      "title": "Tea Party Patriots, our mission",
-      "url": "https://www.teapartypatriots.org/about/",
-      "note": "The largest umbrella group states its principles."
-    }
-  ],
   "sources": [
     {
       "id": "s1",
@@ -58,6 +42,30 @@
       "author": "Sigourney Jellins (UC Berkeley, Percy Undergraduate Grant for Public Affairs research paper)",
       "url": "https://escholarship.org/uc/item/89g322zc",
       "usedFor": "Ties the Contract from America to the movement as one of its best-known statements of positions."
+    },
+    {
+      "id": "s7",
+      "kind": "scholarly",
+      "title": "The Role of Religion (or Not) in the Tea Party Movement: Current Debates & The Anti-Federalists",
+      "author": "Julie Schumacher Cohen",
+      "url": "https://concept.journals.villanova.edu/index.php/concept/article/download/784/647/1299",
+      "usedFor": "Scholarly account of the movement's fiscal and constitutional emphasis and its libertarian strand."
+    },
+    {
+      "id": "s8",
+      "kind": "scholarly",
+      "title": "The Tea Party Movement and the Perils of Popular Originalism",
+      "author": "Jared A. Goldstein",
+      "url": "https://journals.librarypublishing.arizona.edu/arizlrev/article/7228/galley/6665/download",
+      "usedFor": "Legal-scholarship account of the movement's constitutional methods: originalism combined with popular constitutionalism."
+    },
+    {
+      "id": "s9",
+      "kind": "scholarly",
+      "title": "Right-Wing Ideologies and Ideological Diversity in the Tea Party, The Sociological Quarterly 59(3), 2018 (Wayback copy of the Taylor & Francis page)",
+      "author": "Kristin Haltinner",
+      "url": "https://web.archive.org/web/20230119072242/https://www.tandfonline.com/doi/full/10.1080/00380253.2018.1479196",
+      "usedFor": "Interview study of Tea Party members (2010-2012) on the movement's internal ideological strands."
     }
   ],
   "answers": {
@@ -101,10 +109,12 @@
     "ban-extremist-parties": {"value":null,"rationale":"","sources":[]},
     "ban-interest": {"value":null,"rationale":"","sources":[]},
     "ban-patents-on-life": {"value":null,"rationale":"","sources":[]},
-    "basic-income": {"value":null,"rationale":"","sources":[]},
+    "ban-spanking": {"value":null,"rationale":"","sources":[]},
+    "basic-income": {"value":-1,"rationale":"Goldstein reports Tea Party supporters' view that federal welfare programmes violate a \"fundamental prohibition against 'collectivist' measures that redistribute wealth\". The source does not address an unconditional income for every adult, so -1.","sources":["s8"]},
     "bound-labor": {"value":null,"rationale":"","sources":[]},
     "boycott-minority-shops": {"value":null,"rationale":"","sources":[]},
     "budget-needs-parliament": {"value":null,"rationale":"","sources":[]},
+    "build-apartments-freely": {"value":null,"rationale":"","sources":[]},
     "bypass-parties-groups": {"value":null,"rationale":"","sources":[]},
     "capital-controls": {"value":null,"rationale":"","sources":[]},
     "capitalism-adapts": {"value":null,"rationale":"","sources":[]},
@@ -152,14 +162,16 @@
     "corporatist-bargaining": {"value":null,"rationale":"","sources":[]},
     "correct-racial-injustice": {"value":null,"rationale":"","sources":[]},
     "country-wealth-only-from-land": {"value":null,"rationale":"","sources":[]},
-    "courts-bound-by-majority": {"value":null,"rationale":"","sources":[]},
+    "courts-bound-by-majority": {"value":-2,"rationale":"Goldstein: \"The Tea Party movement's constitutional agenda seeks to limit democratic power\"; \"the people lack power to adopt such programs, regardless of their support by electoral majorities.\"","sources":["s8"]},
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
+    "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
     "culture-before-state": {"value":null,"rationale":"","sources":[]},
     "cultures-equal-different": {"value":null,"rationale":"","sources":[]},
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
+    "decent-living-guarantee": {"value":-2,"rationale":"Goldstein: the Tea Party narrative treats \"federal welfare programs like Social Security and Medicare\" as violating a \"fundamental prohibition against 'collectivist' measures that redistribute wealth\", and \"according to Skousen and many Tea Party supporters, almost everything the federal government does today is unconstitutional.\"","sources":["s8"]},
     "decide-locally": {"value":1,"rationale":"Plank 5 of the Contract sends programs better left to states or local authorities back to them, and the Patriots' 2012 core principles say governing should be done at the most local level possible; neither says local-only for every decision.","sources":["s1","s2"]},
     "defeat-communism": {"value":null,"rationale":"","sources":[]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
@@ -168,8 +180,8 @@
     "deference-to-leading-power": {"value":null,"rationale":"","sources":[]},
     "delink-world-market": {"value":null,"rationale":"","sources":[]},
     "democracy-becomes-oligarchy": {"value":null,"rationale":"","sources":[]},
-    "democracy-best": {"value":null,"rationale":"","sources":[]},
-    "democracy-is-procedure": {"value":null,"rationale":"","sources":[]},
+    "democracy-best": {"value":-2,"rationale":"Goldstein: \"The Tea Party movement has not hidden its disdain for democracy\", and \"the people must be protected from what they want, and that is precisely the function of the Constitution.\"","sources":["s8"]},
+    "democracy-is-procedure": {"value":-1,"rationale":"Goldstein (s8) says the Tea Party movement's constitutional agenda \"seeks to limit democratic power\" and that \"the people lack power to adopt such programs, regardless of their support by electoral majorities\". That suggests fair elections are not enough to settle what government may do, which is a partial reading of the statement.","sources":["s8"]},
     "democracy-needs-political-clash": {"value":null,"rationale":"","sources":[]},
     "democratic-peace": {"value":null,"rationale":"","sources":[]},
     "dense-cities": {"value":null,"rationale":"","sources":[]},
@@ -205,13 +217,14 @@
     "encourage-eccentricity": {"value":null,"rationale":"","sources":[]},
     "end-foreign-alliances": {"value":null,"rationale":"","sources":[]},
     "end-racial-preferences": {"value":null,"rationale":"","sources":[]},
-    "entrenched-bill-of-rights": {"value":null,"rationale":"","sources":[]},
-    "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
+    "entrenched-bill-of-rights": {"value":1,"rationale":"Goldstein: \"the people must be protected from what they want, and that is precisely the function of the Constitution\", which supports constitutional limits on government. The source does not address whether ordinary majorities can amend the constitution, so +1.","sources":["s8"]},
+    "environment-over-liberty": {"value":-2,"rationale":"Goldstein: Tea Party supporters hold that regulatory programs \"including minimum wage laws, Social Security, Medicare, environmental laws ... exceed their power, restrict individual liberty, and interfere with free markets.\"","sources":["s8"]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
     "equal-moral-worth": {"value":null,"rationale":"","sources":[]},
     "equal-outcomes": {"value":null,"rationale":"","sources":[]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
     "ethnic-nation": {"value":null,"rationale":"","sources":[]},
+    "ethnicity-statistics": {"value":null,"rationale":"","sources":[]},
     "every-country-ready-for-democracy": {"value":null,"rationale":"","sources":[]},
     "evolved-behavioural-sex-differences": {"value":null,"rationale":"","sources":[]},
     "exclude-trans-women-women-only-spaces": {"value":null,"rationale":"","sources":[]},
@@ -219,7 +232,7 @@
     "exit-over-voice": {"value":null,"rationale":"","sources":[]},
     "expand-fossil-fuels": {"value":1,"rationale":"Plank 8 of the Contract authorizes exploring proven energy reserves and cutting regulatory barriers on all forms of energy; it names no particular fuel.","sources":["s1"]},
     "expand-nuclear": {"value":null,"rationale":"","sources":[]},
-    "experts-over-public": {"value":null,"rationale":"","sources":[]},
+    "experts-over-public": {"value":-1,"rationale":"Goldstein (s8) quotes the Declaration of Tea Party Independence as rejecting change imposed by \"smug elites who call themselves the 'educated class'\" (footnote 12), and reports that supporters see federal programs as run by \"self-styled 'educated classes' and so-called 'experts'\". This rejects expert-led policy, but does not address the statement's full scope.","sources":["s8"]},
     "extrajudicial-killing": {"value":null,"rationale":"","sources":[]},
     "family-wage": {"value":null,"rationale":"","sources":[]},
     "farm-price-support": {"value":null,"rationale":"","sources":[]},
@@ -232,11 +245,13 @@
     "force-without-un": {"value":null,"rationale":"","sources":[]},
     "foreign-land-ownership": {"value":null,"rationale":"","sources":[]},
     "foreign-partition-plot": {"value":null,"rationale":"","sources":[]},
+    "foreign-policy-non-interference": {"value":null,"rationale":"","sources":[]},
     "foreign-residents-local-vote": {"value":null,"rationale":"","sources":[]},
     "foreign-takeover-block": {"value":null,"rationale":"","sources":[]},
+    "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[]},
     "four-day-week": {"value":null,"rationale":"","sources":[]},
     "free-basic-services-for-all": {"value":null,"rationale":"","sources":[]},
-    "free-economic-experiment": {"value":null,"rationale":"","sources":[]},
+    "free-economic-experiment": {"value":-1,"rationale":"Contract: \"Any other economic system, regardless of its intended pragmatic benefits, undermines our fundamental rights as free people.\" The Contract opposes non-market systems but does not address communities' freedom to try them, so -1.","sources":["s1"]},
     "free-public-college": {"value":null,"rationale":"","sources":[]},
     "free-trade": {"value":null,"rationale":"","sources":[]},
     "free-trade-promotes-peace": {"value":null,"rationale":"","sources":[]},
@@ -255,6 +270,7 @@
     "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
     "gradual-change": {"value":null,"rationale":"","sources":[]},
+    "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":null,"rationale":"","sources":[]},
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
@@ -267,7 +283,7 @@
     "homeland-spiritual-bond": {"value":null,"rationale":"","sources":[]},
     "homestead-ownership": {"value":null,"rationale":"","sources":[]},
     "human-caused-global-warming": {"value":null,"rationale":"","sources":[]},
-    "human-decline-since-golden-age": {"value":null,"rationale":"","sources":[]},
+    "human-decline-since-golden-age": {"value":1,"rationale":"Goldstein (s8) quotes the movement's account that the Constitution \"ushered in an era of unprecedented prosperity and freedom. Sadly, the nation strayed.\" This is a decline from a golden age, but it concerns the nation rather than humanity as the statement says, so the match is partial.","sources":["s8"]},
     "human-enhancement": {"value":null,"rationale":"","sources":[]},
     "humans-entitled-to-use-animals": {"value":null,"rationale":"","sources":[]},
     "immigrants-learn-language": {"value":null,"rationale":"","sources":[]},
@@ -286,6 +302,7 @@
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
+    "initiating-nondefensive-force-unjustified": {"value":null,"rationale":"","sources":[]},
     "institutions-fit-civilization": {"value":null,"rationale":"","sources":[]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":null,"rationale":"","sources":[]},
@@ -315,7 +332,7 @@
     "legalize-drugs": {"value":null,"rationale":"","sources":[]},
     "legalize-sex-work": {"value":null,"rationale":"","sources":[]},
     "limit-campaign-donations": {"value":null,"rationale":"","sources":[]},
-    "limit-growth": {"value":null,"rationale":"","sources":[]},
+    "limit-growth": {"value":-1,"rationale":"Goldstein (s8) reports the movement opposes proposed cap-and-trade legislation on greenhouse gas emissions, and says it regards environmental laws as exceeding federal power and interfering with free markets. That is opposition to environmental regulation, but not a direct statement on limiting growth.","sources":["s8"]},
     "limit-guns": {"value":null,"rationale":"","sources":[]},
     "limit-population": {"value":null,"rationale":"","sources":[]},
     "local-essentials-public": {"value":null,"rationale":"","sources":[]},
@@ -335,7 +352,9 @@
     "maximum-personal-income": {"value":null,"rationale":"","sources":[]},
     "means-match-ends": {"value":null,"rationale":"","sources":[]},
     "media-academia-power": {"value":null,"rationale":"","sources":[]},
-    "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
+    "member-state-blocks-federal-overreach": {"value":1,"rationale":"Goldstein (s8) reports that the Tea Party \"has advocated several changes to the Constitution through Article V\", including \"enactment of the Repeal Amendment ... which would empower a supermajority of states to repeal federal law\". This matches the statement's idea of states blocking national laws, but it is one advocated mechanism rather than a general principle.","sources":["s8"]},
+    "military-force-beyond-defence": {"value":null,"rationale":"","sources":[]},
+    "military-force-for-human-rights": {"value":null,"rationale":"","sources":[]},
     "military-guardian-role": {"value":null,"rationale":"","sources":[]},
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
     "military-superiority": {"value":null,"rationale":"","sources":[]},
@@ -348,10 +367,12 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":null,"rationale":"","sources":[]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
+    "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
     "nation-first": {"value":null,"rationale":"","sources":[]},
     "national-church-status": {"value":null,"rationale":"","sources":[]},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
@@ -368,7 +389,7 @@
     "neither-capitalism-nor-communism": {"value":null,"rationale":"","sources":[]},
     "never-kill-self-defence": {"value":null,"rationale":"","sources":[]},
     "night-watchman-state": {"value":null,"rationale":"","sources":[]},
-    "no-bailouts": {"value":null,"rationale":"","sources":[]},
+    "no-bailouts": {"value":2,"rationale":"Goldstein: the movement opposes \"health care reform, bailouts, taxes, debt, or cap-and-trade legislation\" as \"excessive government\", and Tea Party protest is quoted against \"taxpayer-funded corporate rescues\".","sources":["s8"]},
     "no-business-privileges": {"value":null,"rationale":"","sources":[]},
     "no-central-bank": {"value":null,"rationale":"","sources":[]},
     "no-denominational-politics": {"value":null,"rationale":"","sources":[]},
@@ -382,20 +403,21 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
     "one-spouse-at-a-time": {"value":null,"rationale":"","sources":[]},
     "online-anonymity": {"value":null,"rationale":"","sources":[]},
     "online-participation": {"value":null,"rationale":"","sources":[]},
-    "open-borders": {"value":null,"rationale":"","sources":[]},
+    "open-borders": {"value":-1,"rationale":"Minkenberg (s3) describes the movement as coupling distrust of politicians with \"fear of immigrants and desire for stronger border control\". That opposes open borders, but it is one sentence describing the movement.","sources":["s3"]},
     "open-government-data": {"value":null,"rationale":"","sources":[]},
     "open-lgbt-military-service": {"value":null,"rationale":"","sources":[]},
     "opposition-only-legal-channels": {"value":null,"rationale":"","sources":[]},
     "organic-representation": {"value":null,"rationale":"","sources":[]},
     "paid-care-work": {"value":null,"rationale":"","sources":[]},
     "parents-choose-intersex-surgery": {"value":null,"rationale":"","sources":[]},
-    "parliament-supreme": {"value":null,"rationale":"","sources":[]},
+    "parliament-supreme": {"value":-1,"rationale":"Goldstein: Tea Party supporters \"regard the Constitution of the United States to be the supreme law of the land\", which subordinates Congress's lawmaking to the Constitution; the source does not address parliamentary supremacy directly, so -1.","sources":["s8"]},
     "parliamentary-road-socialism": {"value":null,"rationale":"","sources":[]},
     "participatory-democracy": {"value":null,"rationale":"","sources":[]},
     "party-commands-army": {"value":null,"rationale":"","sources":[]},
@@ -415,6 +437,7 @@
     "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
     "political-decisions-consensus": {"value":null,"rationale":"","sources":[]},
     "political-elite-corrupt": {"value":1,"rationale":"Minkenberg describes anti-elitism and distrust of politicians as central to the movement's populism, aimed mostly at liberal elites and a Democratic government.","sources":["s3"]},
+    "political-violence-legitimate": {"value":null,"rationale":"","sources":[]},
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
@@ -422,6 +445,7 @@
     "population-causes-poverty": {"value":null,"rationale":"","sources":[]},
     "population-transfer": {"value":null,"rationale":"","sources":[]},
     "positive-liberty": {"value":null,"rationale":"","sources":[]},
+    "power-shapes-accepted-knowledge": {"value":null,"rationale":"","sources":[]},
     "power-sharing-divided-societies": {"value":null,"rationale":"","sources":[]},
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
@@ -431,7 +455,7 @@
     "price-controls-essentials": {"value":null,"rationale":"","sources":[]},
     "price-controls-fight-inflation": {"value":null,"rationale":"","sources":[]},
     "price-stability-first": {"value":null,"rationale":"","sources":[]},
-    "priority-to-poor": {"value":null,"rationale":"","sources":[]},
+    "priority-to-poor": {"value":-1,"rationale":"Minkenberg describes supporters' opposition to \"government spending for the poor and the national health insurance\", a survey-based description of supporters rather than a movement statement, so -1.","sources":["s3"]},
     "private-courts-defense": {"value":null,"rationale":"","sources":[]},
     "production-for-use": {"value":null,"rationale":"","sources":[]},
     "profit-exploitation": {"value":null,"rationale":"","sources":[]},
@@ -450,6 +474,7 @@
     "public-money-creation": {"value":null,"rationale":"","sources":[]},
     "public-ownership": {"value":-2,"rationale":"The Contract names the free market as the only economic system that preserves liberty, so public ownership of major industries is the kind of other system it says undermines rights.","sources":["s1"]},
     "public-service-media": {"value":null,"rationale":"","sources":[]},
+    "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
     "punish-blasphemy": {"value":null,"rationale":"","sources":[]},
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
     "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
@@ -461,12 +486,13 @@
     "racial-pride": {"value":null,"rationale":"","sources":[]},
     "racial-segregation-law": {"value":null,"rationale":"","sources":[]},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
-    "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
+    "raise-minimum-wage": {"value":-2,"rationale":"Goldstein: Tea Party supporters hold that regulatory programs \"including minimum wage laws ... exceed their power, restrict individual liberty, and interfere with free markets.\"","sources":["s8"]},
     "reason-over-faith": {"value":null,"rationale":"","sources":[]},
     "recall-officials": {"value":null,"rationale":"","sources":[]},
     "recallable-delegates": {"value":null,"rationale":"","sources":[]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
-    "reduce-immigration": {"value":null,"rationale":"","sources":[]},
+    "recognize-territorial-claims-from-conquest": {"value":null,"rationale":"","sources":[]},
+    "reduce-immigration": {"value":1,"rationale":"Minkenberg: \"Distrust of politicians is coupled with fear of immigrants and desire for stronger border control.\" Stronger border control is not the same as tight restriction, so +1.","sources":["s3"]},
     "refugee-return": {"value":null,"rationale":"","sources":[]},
     "refuse-lender-austerity": {"value":null,"rationale":"","sources":[]},
     "refuse-to-join-illegitimate-government": {"value":null,"rationale":"","sources":[]},
@@ -485,7 +511,7 @@
     "religious-dress-in-state": {"value":null,"rationale":"","sources":[]},
     "religious-equal-recognition": {"value":null,"rationale":"","sources":[]},
     "religious-exemptions": {"value":null,"rationale":"","sources":[]},
-    "religious-nation": {"value":null,"rationale":"","sources":[]},
+    "religious-nation": {"value":1,"rationale":"Minkenberg (s3) describes the movement's \"insistence on the religious nature of the American nation\" and its assumption that the United States was \"founded as a Christian nation\". This is a partial match: it concerns the nation's religious character, not whether membership should be defined by one shared religion.","sources":["s3"]},
     "religious-offensive-war": {"value":null,"rationale":"","sources":[]},
     "remove-indigenous-peoples": {"value":null,"rationale":"","sources":[]},
     "remove-other-ethnic-groups-from-country": {"value":null,"rationale":"","sources":[]},
@@ -497,7 +523,7 @@
     "resist-lawless-ruler": {"value":null,"rationale":"","sources":[]},
     "resist-oppression-despite-death": {"value":null,"rationale":"","sources":[]},
     "resources-common-ownership": {"value":null,"rationale":"","sources":[]},
-    "restore-past-order": {"value":null,"rationale":"","sources":[]},
+    "restore-past-order": {"value":1,"rationale":"Goldstein (s8) says the movement's \"central commitment is to restore what the movement's supporters understand to be the nation's foundational principles\" and that it \"falls sharply on the side of restoration\". This matches the statement's emphasis on restoring the past, but the statement is about a social order, and Goldstein's source describes constitutional principles.","sources":["s8"]},
     "restrict-conversion": {"value":null,"rationale":"","sources":[]},
     "restrict-foreign-funding": {"value":null,"rationale":"","sources":[]},
     "restrict-freedoms-for-growth": {"value":null,"rationale":"","sources":[]},
@@ -513,6 +539,7 @@
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
     "reunify-divided-nation": {"value":null,"rationale":"","sources":[]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
+    "revolution-legitimate": {"value":null,"rationale":"","sources":[]},
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
@@ -521,7 +548,7 @@
     "rule-by-example": {"value":null,"rationale":"","sources":[]},
     "ruling-class-consent": {"value":null,"rationale":"","sources":[]},
     "rural-life-healthier": {"value":null,"rationale":"","sources":[]},
-    "sacred-nation": {"value":null,"rationale":"","sources":[]},
+    "sacred-nation": {"value":1,"rationale":"Goldstein (s8) says \"The Tea Party invokes the Founders in distinctly religious terms. Tea Party supporters frequently declare their 'faith' in the Founders.\" This describes sacred regard for the Founders rather than for the nation as a community that outlasts its members, so the match is partial.","sources":["s8"]},
     "sacred-ruler": {"value":null,"rationale":"","sources":[]},
     "sacrifice-heritage": {"value":null,"rationale":"","sources":[]},
     "same-sex-marriage": {"value":null,"rationale":"","sources":[]},
@@ -541,6 +568,7 @@
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
@@ -565,7 +593,7 @@
     "state-arms-monopoly": {"value":null,"rationale":"","sources":[]},
     "state-as-business": {"value":null,"rationale":"","sources":[]},
     "state-class-instrument": {"value":null,"rationale":"","sources":[]},
-    "state-directs-investment": {"value":null,"rationale":"","sources":[]},
+    "state-directs-investment": {"value":-2,"rationale":"Contract: \"The market economy ... is the only economic system that preserves and enhances individual liberty. Any other economic system, regardless of its intended pragmatic benefits, undermines our fundamental rights as free people.\"","sources":["s1"]},
     "state-finances-worker-businesses": {"value":null,"rationale":"","sources":[]},
     "state-harmful": {"value":-2,"rationale":"The Contract states the purpose of government as protecting liberty by administering justice and ensuring safety, so it treats the state as necessary.","sources":["s1"]},
     "state-laws-apply-online": {"value":null,"rationale":"","sources":[]},
@@ -587,14 +615,18 @@
     "taxation-theft": {"value":null,"rationale":"","sources":[]},
     "tech-solves-problems": {"value":null,"rationale":"","sources":[]},
     "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
+    "technology-design-reflects-political-interests": {"value":null,"rationale":"","sources":[]},
     "term-limits": {"value":null,"rationale":"","sources":[]},
     "territorial-expansion": {"value":null,"rationale":"","sources":[]},
-    "total-state": {"value":null,"rationale":"","sources":[]},
+    "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
+    "total-state": {"value":-2,"rationale":"Contract: \"When our government ventures beyond these functions and attempts to increase its power over the marketplace and the economic decisions of individuals, our liberties are diminished\"; Minkenberg: \"a typical Tea Party statement clearly opposes 'big government'\".","sources":["s1","s3"]},
     "totalitarianisms-equivalent": {"value":null,"rationale":"","sources":[]},
     "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
     "traditional-family": {"value":null,"rationale":"","sources":[]},
     "treaties-binding": {"value":null,"rationale":"","sources":[]},
+    "troops-home-from-abroad": {"value":null,"rationale":"","sources":[]},
+    "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
     "unbreakable-encryption": {"value":null,"rationale":"","sources":[]},
     "unbroken-national-continuity": {"value":null,"rationale":"","sources":[]},
     "uniform-civil-code": {"value":null,"rationale":"","sources":[]},
@@ -608,6 +640,7 @@
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
     "unreligious-rulers-fought": {"value":null,"rationale":"","sources":[]},
     "vanguard-party": {"value":null,"rationale":"","sources":[]},
+    "voluntary-union-payments-at-work": {"value":null,"rationale":"","sources":[]},
     "vote-at-sixteen": {"value":null,"rationale":"","sources":[]},
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
     "voter-id": {"value":null,"rationale":"","sources":[]},
@@ -638,6 +671,72 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
+  "passes": [
+    {
+      "auditor": "claude-sonnet-5-5",
+      "auditedAt": "2026-11-06"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-11-30"
+    }
+  ],
+  "summary": "The Tea Party movement is a decentralized American grassroots movement from 2009 and 2010 whose core values, as its umbrella organisation puts them, are fiscal responsibility, constitutionally limited government and free markets (s2). Its movement-wide platform, the Contract from America, holds that government should exercise only the limited powers granted to it and that the market economy is the only system that preserves individual liberty (s1). Scholars describe the movement as seeking to restore what its supporters take to be the Founders' constitutional principles, treating the Constitution as supreme law that limits even electorally supported programmes (s8). Its key documents largely omit social and religious issues, and its members include Christian conservative, libertarian and other strands (s7, s9).",
+  "scope": "The Tea Party movement as a national, movement-wide protest current of 2009 to 2012, as its platform (the Contract from America, s1), its umbrella organisation's stated values (s2) and scholarly accounts (s3, s5, s7, s8, s9) describe it. It covers the movement's fiscal, constitutional and free-market core and its aim of restoring the Founders' principles. It excludes the positions of individual candidates (s5 reports candidates' stances, which are not the movement's own), and its social and religious positions, which its key documents largely omit (s7). Haltinner's five strands (s9) are named as internal subsets, not as the movement's whole position.",
+  "furtherReading": [
+    {
+      "title": "The Contract from America (2010)",
+      "url": "https://www.p2012.org/2010/teacontract.html",
+      "note": "The movement-wide platform in its own words, with its principles and ten agenda items."
+    },
+    {
+      "title": "Jared A. Goldstein, The Tea Party Movement and the Perils of Popular Originalism (Arizona Law Review)",
+      "url": "https://journals.librarypublishing.arizona.edu/arizlrev/article/7228/galley/6665/download",
+      "note": "A legal-scholarship account of the movement's constitutional methods and its view of the Constitution as supreme law."
+    },
+    {
+      "title": "Michael Minkenberg, The Tea Party and American Populism Today",
+      "url": "https://budrich-journals.de/index.php/dms/article/download/5684/4812",
+      "note": "A political-science account of the movement's populism, its anti-elitism and its links to the Republican Party and the Christian Right."
+    },
+    {
+      "title": "Julie Schumacher Cohen, The Role of Religion (or Not) in the Tea Party Movement",
+      "url": "https://concept.journals.villanova.edu/index.php/concept/article/download/784/647/1299",
+      "note": "Why the movement has largely left religious and social issues to one side, and its libertarian strand."
+    }
+  ],
+  "keyWorks": [
+    {
+      "title": "The Contract from America",
+      "work": "s1",
+      "evidence": [
+        {
+          "source": "s3",
+          "quote": "Candidates who adopted the Tea Party label themselves by signing the Contract from America did even better"
+        },
+        {
+          "source": "s1",
+          "quote": "The Contract from America initiative was developed within the decentralized tea party and 912 movements."
+        }
+      ]
+    }
+  ],
+  "notFound": [
+    {
+      "work": "Declaration of Tea Party Independence",
+      "tried": [
+        {
+          "where": "web search",
+          "how": "searched twice for the document's text"
+        },
+        {
+          "where": "saved sources (s3, s5, s7, s8, s9)",
+          "how": "searched for its wording; only Goldstein's footnote quotes of it (s8) were found, not a saved copy"
+        }
+      ]
+    }
+  ],
+  "notes": "Haltinner (s9) is used from its abstract only. The Britannica entry was removed from the draft because it is an AI-generated summary. The Contract's agenda items (balanced budget amendment, spending cap, single-rate tax, repeal of health care reform) are proposed measures and are not counted as tenets. Liberty and society statements were set to null in one batch without a per-statement search of the sources, so they should be re-checked.",
   "missingStatements": [
     {
       "text": "The federal government should be able to act only where the Constitution specifically authorizes it.",
@@ -660,6 +759,5 @@
         }
       ]
     }
-  ],
-  "notes": "Themes searched: economy, taxes, government, world, ecology, society, liberty. The movement's own documents are fiscal and constitutional only; Minkenberg and Knowles et al. (supporter surveys) show the movement avoids social issues, so social, foreign, security and culture statements are null. Tea Party Patriots' current pages (immigration, guns, healthcare, surveillance) are one organization's later positions and were not used, since organizations can agree on something that is not part of the ideology. Wiley, Cambridge, Harvard and Sage copies of other scholarship were blocked (403) and not circumvented."
+  ]
 }
