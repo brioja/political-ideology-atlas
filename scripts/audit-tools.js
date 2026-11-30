@@ -150,34 +150,46 @@ const TOOL_NAMES_HINT = (t) => ["passages", "fetch_page", "wikipedia", "gutenber
 const CORPUS_TOOLS = ["aushansard", "congresstweets", "crec", "euspeech", "hansard", "howtheyvote", "jsonlsearch", "knesset", "legi", "lexfridman", "marxists", "mediasum", "miller", "parlamint", "sots", "trumptweets", "ungdc", "unsc", "voteview", "wef"]
   .filter((t) => fs.existsSync(path.join(CORPORA, "tools", `${t}.js`)));
 
+// One read_text read: a line range of a file, a source's saved copy (by id), or a directory's listing.
+async function readOne({ path: p, from, to }) {
+  // A source id (s4, b2) reads its saved copy, as passages --lines does.
+  if (/^[a-z]\d+$/.test(p || "")) { const a = Math.max(1, from || 1); return node("passages.js", [ID, "--lines", `${a}-${to || a + 299}`, "--in", p]); }
+  let abs = readable(p || "");
+  if (!abs) return { error: unreadable(p || "") };
+  // A .txt name that is part of exactly one file name in its folder (a book's bracket slug, a URL-encoded name) is
+  // that file.
+  if (!fs.existsSync(abs) && /\.txt$/i.test(abs)) {
+    const stem = (() => { try { return decodeURIComponent(path.basename(abs)); } catch { return path.basename(abs); } })().replace(/\.txt$/i, "").toLowerCase();
+    let near = []; try { near = fs.readdirSync(path.dirname(abs)).filter((n) => /\.txt$/i.test(n) && n.toLowerCase().includes(stem)); } catch {}
+    if (near.length === 1 && stem.length >= 12) abs = path.join(path.dirname(abs), near[0]);
+  }
+  if (!fs.existsSync(abs)) return { error: missing(p, abs) };
+  if (fs.statSync(abs).isDirectory()) return { text: fs.readdirSync(abs, { withFileTypes: true }).map((e) => e.name + (e.isDirectory() ? "/" : "")).sort().join("\n") || "(empty)" };
+  let buf = fs.readFileSync(abs);
+  if (abs.endsWith(".gz")) buf = require("zlib").gunzipSync(buf);
+  let body = buf.toString("utf8");
+  if (DOCS.some((f) => abs === path.join(ROOT, "audits", f))) body = toolNames(body);
+  const lines = body.split("\n"), a = Math.max(1, from || 1), b = Math.min(lines.length, to || a + 299);
+  return { text: `${p}, lines ${a}-${b} of ${lines.length}\n` + lines.slice(a - 1, b).map((l, i) => `${a + i}\t${l}`).join("\n") };
+}
 const TOOLS = {
   statements: {
     description: "Prints the statements file: each open statement's id and text, by theme. A statement you write with set_answers leaves it.",
     schema: {}, call: () => ({ text: fs.existsSync(STATEMENTS) ? fs.readFileSync(STATEMENTS, "utf8") : "(no statements file: every statement is answered)" }),
   },
+  // Several reads in one call (`reads`), each under its own heading (Brandon, 2026-11-30: read_text calls came one per
+  // turn, half of them on the file the turn before had read, or around passages a search had just found).
   read_text: {
-    description: `Reads a text file a line range at a time (default 300 lines), or lists a directory. It opens ${readList()}. Use passages to find where to read.`,
-    schema: { path: { type: "string" }, from: { type: "integer", description: "first line, from 1" }, to: { type: "integer", description: "last line" } }, required: ["path"],
-    call: ({ path: p, from, to }) => {
-      // A source id (s4, b2) reads its saved copy, as passages --lines does.
-      if (/^[a-z]\d+$/.test(p || "")) { const a = Math.max(1, from || 1); return node("passages.js", [ID, "--lines", `${a}-${to || a + 299}`, "--in", p]); }
-      let abs = readable(p || "");
-      if (!abs) return { error: unreadable(p || "") };
-      // A .txt name that is part of exactly one file name in its folder (a book's bracket slug, a URL-encoded name) is
-      // that file.
-      if (!fs.existsSync(abs) && /\.txt$/i.test(abs)) {
-        const stem = (() => { try { return decodeURIComponent(path.basename(abs)); } catch { return path.basename(abs); } })().replace(/\.txt$/i, "").toLowerCase();
-        let near = []; try { near = fs.readdirSync(path.dirname(abs)).filter((n) => /\.txt$/i.test(n) && n.toLowerCase().includes(stem)); } catch {}
-        if (near.length === 1 && stem.length >= 12) abs = path.join(path.dirname(abs), near[0]);
+    description: `Reads a text file a line range at a time (default 300 lines), or lists a directory. It opens ${readList()}. Use passages to find where to read. To read several ranges or files in one call (around several passages a search found, say), pass \`reads\`, a list of {path, from, to}, instead of path.`,
+    schema: { path: { type: "string" }, from: { type: "integer", description: "first line, from 1" }, to: { type: "integer", description: "last line" },
+      reads: { type: "array", items: { type: "object", properties: { path: { type: "string" }, from: { type: "integer" }, to: { type: "integer" } }, required: ["path"] }, description: "several reads in one call, each {path, from, to}" } },
+    call: async ({ path: p, from, to, reads }) => {
+      if (Array.isArray(reads) && reads.length) {
+        const out = await Promise.all(reads.map(async (r) => { const x = await readOne(r || {}); return `== ${(r || {}).path}${r && r.from ? ` from ${r.from}` : ""} ==\n${x.error ? `error: ${x.error}` : x.text}`; }));
+        return { text: out.join("\n\n") };
       }
-      if (!fs.existsSync(abs)) return { error: missing(p, abs) };
-      if (fs.statSync(abs).isDirectory()) return { text: fs.readdirSync(abs, { withFileTypes: true }).map((e) => e.name + (e.isDirectory() ? "/" : "")).sort().join("\n") || "(empty)" };
-      let buf = fs.readFileSync(abs);
-      if (abs.endsWith(".gz")) buf = require("zlib").gunzipSync(buf);
-      let body = buf.toString("utf8");
-      if (DOCS.some((f) => abs === path.join(ROOT, "audits", f))) body = toolNames(body);
-      const lines = body.split("\n"), a = Math.max(1, from || 1), b = Math.min(lines.length, to || a + 299);
-      return { text: `${p}, lines ${a}-${b} of ${lines.length}\n` + lines.slice(a - 1, b).map((l, i) => `${a + i}\t${l}`).join("\n") };
+      if (!p) return { error: "read_text needs path (with from and to), or reads: a list of {path, from, to}" };
+      return readOne({ path: p, from, to });
     },
   },
   notes: {

@@ -16,11 +16,17 @@
 // statement again (a second source that conflicts, say), which replaces its answer and prints the one replaced (to merge the two, if it wants); the ids it wrote are listed in
 // .settled/<id>.written.json. A statement set aside before the session isn't the session's to write and is refused.
 // The driver puts them all back when the session ends (lane.js restoreSettled).
+// Each quote in a known answer's rationale ("..." or “...”, three words or more) is checked against the saved copies of
+// the sources the answer cites, as check-quotes.js does, and one not found is printed (the answers are written anyway);
+// and the output ends with the next statements left to search, the first theme's (Brandon, 2026-11-30: sessions ran
+// check_quotes before each set_answers and the statements tool after it, a turn each).
 const HELP = `- \`node scripts/set-answers.js <draft> <file | ->\` writes answers into the draft, one per line:
   \`id<TAB>value<TAB>s1,s2<TAB>rationale\` (value -2..2 or null). It checks each line and writes nothing if one fails.
   Each statement it writes, null included, leaves the statements file, so that file lists what is left to search.
   The answers it writes are set aside, as the ones from earlier passes are: they leave the draft and keep their
-  sources. Writing a statement again (a later source that conflicts, say) replaces its answer.\n`;
+  sources. Writing a statement again (a later source that conflicts, say) replaces its answer. It checks each quote in
+  a rationale ("..." or “...”) against the sources the answer cites, as check-quotes.js does, and prints any not found;
+  then it prints the next statements left to search.\n`;
 require("./lib").cli(HELP, []);
 const fs = require("fs");
 const lib = require("./lib");
@@ -81,8 +87,22 @@ if (settled) {
   fs.writeFileSync(srcPath, JSON.stringify(kept, null, 2) + "\n");
 } else draft.answers = { ...(draft.answers || {}), ...answers };
 fs.writeFileSync(draftPath, lib.formatAudit(draft));
+// Quotes in the rationales, against the cited sources' saved copies: a quote passes if any of them holds it.
+const check = require("./check-quotes").checker(require("path").basename(draftPath, ".json"), draft);
+const badQuotes = [];
+let quotes = 0;
+for (const [sid, a] of Object.entries(answers)) {
+  if (a.value === null) continue;
+  for (const m of a.rationale.matchAll(/["“]([^"”]+)["”]/g)) {
+    const q = m[1].trim();
+    if (q.split(/\s+/).length < 3) continue;
+    quotes++;
+    const why = a.sources.map((s) => check(s, q));
+    if (why.every(Boolean)) badQuotes.push(`  ${sid}: "${q.length > 80 ? q.slice(0, 80) + "…" : q}" (${a.sources.map((s, i) => `${s}: ${why[i]}`).join("; ")})`);
+  }
+}
 const listFile = draftPath.replace(/\.json$/, ".statements.txt");
-let left = "";
+let left = "", next = "";
 if (listFile !== draftPath && fs.existsSync(listFile)) {
   const lines = fs.readFileSync(listFile, "utf8").split("\n").filter((l) => !(/^[\w-]+: /.test(l) && answers[l.split(":")[0]]));
   // Theme headings with no statement left under them go too.
@@ -91,8 +111,11 @@ if (listFile !== draftPath && fs.existsSync(listFile)) {
   kept[0] = `${n} statements, by theme.`;
   fs.writeFileSync(listFile, kept.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd() + "\n");
   left = `; ${n} left to search in ${require("path").basename(listFile)}`;
+  // The first theme left, to search next.
+  const at = kept.findIndex((l) => /^## /.test(l)), end = kept.findIndex((l, i) => i > at && /^## /.test(l));
+  if (at > -1) next = `\n\nNext to search:\n${kept.slice(at, end > -1 ? end : undefined).join("\n").trimEnd()}${end > -1 ? `\n(the other themes: the statements tool)` : ""}`;
 }
 // A replaced answer is printed in full: it is out of the draft, and the session may want to merge it into the new one.
 const show = (a) => `${a.value === null ? "null" : a.value}\t${(a.sources || []).join(",")}\t${a.rationale || ""}`;
 const was = replaced.map((sid) => `\n${sid} replaced; it was:\n  ${show(before[sid])}\nnow:\n  ${show(answers[sid])}`).join("");
-console.log(`set ${entries.length} answer(s) (${Object.values(answers).filter((a) => a.value !== null).length} known)${settled ? ", set aside with the earlier passes' answers (the driver puts them all back in the audit), so they no longer show in the draft or the statements file; writing one again replaces it" : ""}${left}${was}${replaced.length ? "\nTo merge the two, write it once more with both sources, one value and one rationale." : ""}`);
+console.log(`set ${entries.length} answer(s) (${Object.values(answers).filter((a) => a.value !== null).length} known)${settled ? ", set aside with the earlier passes' answers (the driver puts them all back in the audit), so they no longer show in the draft or the statements file; writing one again replaces it" : ""}${left}${was}${replaced.length ? "\nTo merge the two, write it once more with both sources, one value and one rationale." : ""}${quotes ? (badQuotes.length ? `\n${badQuotes.length} of ${quotes} quote(s) not found in the sources cited (written anyway; fix the quote or its source and write the answer again):\n${badQuotes.join("\n")}` : `\n${quotes} quote(s) found in the sources cited.`) : ""}${next}`);
