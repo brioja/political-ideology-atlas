@@ -1,29 +1,13 @@
 {
   "id": "islamophobia",
   "name": "Islamophobia",
-  "auditedAt": "2026-11-06",
-  "auditor": "claude-sonnet-5-5",
-  "rules": 3,
-  "summary": "Islamophobia names indiscriminate hostility, fear and prejudice toward Islam and Muslims. Scholars and the Runnymede Commission describe its content as a closed view that treats Islam as monolithic, separate, inferior, a threat and an insincere political ideology, and as a clash of civilizations. Its defining sources state few positions on the wider political questions the test asks.",
-  "scope": "The worldview of anti-Muslim and anti-Islam hostility as defined by the Runnymede Trust's 1997 'closed views' of Islam and by C-REX's overview (Berntzen and Rambøl, 2020), including the anti-Islamic movement's Eurabia theory. It excludes the movements and parties that hold such views, and critics' and anti-Islamophobia programmes' positions.",
-  "wikipedia": "https://en.wikipedia.org/wiki/Islamophobia",
-  "furtherReading": [
-    {
-      "title": "What is Islamophobia? (C-REX, University of Oslo)",
-      "url": "https://www.sv.uio.no/c-rex/english/resources/key-consepts-and-questions/what-is-islamophobia.html",
-      "note": "Short scholarly overview of the term and the anti-Islamic movement"
-    },
-    {
-      "title": "Islamophobia: A Challenge For Us All (Runnymede Trust, 1997)",
-      "url": "https://www.runnymedetrust.org/publications/islamophobia-a-challenge-for-us-all",
-      "note": "The report that popularised the term, with the closed and open views"
-    },
-    {
-      "title": "UN General Assembly resolution 78/264, Measures to combat Islamophobia",
-      "url": "https://documents.un.org/api/symbol/access?s=A/RES/78/264&l=en&t=pdf",
-      "note": "Official text on the 2024 UN position"
-    }
+  "auditedAt": "2026-11-30",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
   ],
+  "rules": 8,
+  "wikipedia": "https://en.wikipedia.org/wiki/Islamophobia",
   "sources": [
     {
       "id": "s1",
@@ -83,10 +67,12 @@
     "ban-extremist-parties": {"value":null,"rationale":"","sources":[]},
     "ban-interest": {"value":null,"rationale":"","sources":[]},
     "ban-patents-on-life": {"value":null,"rationale":"","sources":[]},
+    "ban-spanking": {"value":null,"rationale":"","sources":[]},
     "basic-income": {"value":null,"rationale":"","sources":[]},
     "bound-labor": {"value":null,"rationale":"","sources":[]},
     "boycott-minority-shops": {"value":null,"rationale":"","sources":[]},
     "budget-needs-parliament": {"value":null,"rationale":"","sources":[]},
+    "build-apartments-freely": {"value":null,"rationale":"","sources":[]},
     "bypass-parties-groups": {"value":null,"rationale":"","sources":[]},
     "capital-controls": {"value":null,"rationale":"","sources":[]},
     "capitalism-adapts": {"value":null,"rationale":"","sources":[]},
@@ -136,12 +122,14 @@
     "country-wealth-only-from-land": {"value":null,"rationale":"","sources":[]},
     "courts-bound-by-majority": {"value":null,"rationale":"","sources":[]},
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
+    "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
     "culture-before-state": {"value":null,"rationale":"","sources":[]},
     "cultures-equal-different": {"value":-2,"rationale":"Runnymede's closed view holds Islam inferior to the West (barbaric, irrational, primitive, sexist), which contradicts treating cultures as only different.","sources":["s1"]},
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
+    "decent-living-guarantee": {"value":null,"rationale":"","sources":[]},
     "decide-locally": {"value":null,"rationale":"","sources":[]},
     "defeat-communism": {"value":null,"rationale":"","sources":[]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
@@ -190,10 +178,11 @@
     "entrenched-bill-of-rights": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
-    "equal-moral-worth": {"value":null,"rationale":"","sources":[]},
+    "equal-moral-worth": {"value":-1,"rationale":"The Runnymede Commission equates Islamophobia with closed views of Islam, and lists among their features that hostility towards Islam is used to justify discriminatory practices towards Muslims and their exclusion from mainstream society, which denies equal rights before the law to Muslims.","sources":["s1"]},
     "equal-outcomes": {"value":null,"rationale":"","sources":[]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
     "ethnic-nation": {"value":null,"rationale":"","sources":[]},
+    "ethnicity-statistics": {"value":null,"rationale":"","sources":[]},
     "every-country-ready-for-democracy": {"value":null,"rationale":"","sources":[]},
     "evolved-behavioural-sex-differences": {"value":null,"rationale":"","sources":[]},
     "exclude-trans-women-women-only-spaces": {"value":null,"rationale":"","sources":[]},
@@ -214,8 +203,10 @@
     "force-without-un": {"value":null,"rationale":"","sources":[]},
     "foreign-land-ownership": {"value":null,"rationale":"","sources":[]},
     "foreign-partition-plot": {"value":null,"rationale":"","sources":[]},
+    "foreign-policy-non-interference": {"value":null,"rationale":"","sources":[]},
     "foreign-residents-local-vote": {"value":null,"rationale":"","sources":[]},
     "foreign-takeover-block": {"value":null,"rationale":"","sources":[]},
+    "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[]},
     "four-day-week": {"value":null,"rationale":"","sources":[]},
     "free-basic-services-for-all": {"value":null,"rationale":"","sources":[]},
     "free-economic-experiment": {"value":null,"rationale":"","sources":[]},
@@ -237,6 +228,7 @@
     "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
     "gradual-change": {"value":null,"rationale":"","sources":[]},
+    "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":null,"rationale":"","sources":[]},
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
@@ -268,6 +260,7 @@
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
+    "initiating-nondefensive-force-unjustified": {"value":null,"rationale":"","sources":[]},
     "institutions-fit-civilization": {"value":null,"rationale":"","sources":[]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":null,"rationale":"","sources":[]},
@@ -318,6 +311,8 @@
     "means-match-ends": {"value":null,"rationale":"","sources":[]},
     "media-academia-power": {"value":null,"rationale":"","sources":[]},
     "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
+    "military-force-beyond-defence": {"value":null,"rationale":"","sources":[]},
+    "military-force-for-human-rights": {"value":null,"rationale":"","sources":[]},
     "military-guardian-role": {"value":null,"rationale":"","sources":[]},
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
     "military-superiority": {"value":null,"rationale":"","sources":[]},
@@ -330,10 +325,12 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":null,"rationale":"","sources":[]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
+    "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
     "nation-first": {"value":null,"rationale":"","sources":[]},
     "national-church-status": {"value":null,"rationale":"","sources":[]},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
@@ -364,6 +361,7 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
@@ -397,6 +395,7 @@
     "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
     "political-decisions-consensus": {"value":null,"rationale":"","sources":[]},
     "political-elite-corrupt": {"value":null,"rationale":"","sources":[]},
+    "political-violence-legitimate": {"value":null,"rationale":"","sources":[]},
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
@@ -404,6 +403,7 @@
     "population-causes-poverty": {"value":null,"rationale":"","sources":[]},
     "population-transfer": {"value":null,"rationale":"","sources":[]},
     "positive-liberty": {"value":null,"rationale":"","sources":[]},
+    "power-shapes-accepted-knowledge": {"value":null,"rationale":"","sources":[]},
     "power-sharing-divided-societies": {"value":null,"rationale":"","sources":[]},
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
@@ -432,6 +432,7 @@
     "public-money-creation": {"value":null,"rationale":"","sources":[]},
     "public-ownership": {"value":null,"rationale":"","sources":[]},
     "public-service-media": {"value":null,"rationale":"","sources":[]},
+    "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
     "punish-blasphemy": {"value":null,"rationale":"","sources":[]},
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
     "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
@@ -448,6 +449,7 @@
     "recall-officials": {"value":null,"rationale":"","sources":[]},
     "recallable-delegates": {"value":null,"rationale":"","sources":[]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
+    "recognize-territorial-claims-from-conquest": {"value":null,"rationale":"","sources":[]},
     "reduce-immigration": {"value":null,"rationale":"","sources":[]},
     "refugee-return": {"value":null,"rationale":"","sources":[]},
     "refuse-lender-austerity": {"value":null,"rationale":"","sources":[]},
@@ -495,6 +497,7 @@
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
     "reunify-divided-nation": {"value":null,"rationale":"","sources":[]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
+    "revolution-legitimate": {"value":null,"rationale":"","sources":[]},
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
@@ -523,6 +526,7 @@
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
@@ -569,14 +573,18 @@
     "taxation-theft": {"value":null,"rationale":"","sources":[]},
     "tech-solves-problems": {"value":null,"rationale":"","sources":[]},
     "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
+    "technology-design-reflects-political-interests": {"value":null,"rationale":"","sources":[]},
     "term-limits": {"value":null,"rationale":"","sources":[]},
     "territorial-expansion": {"value":null,"rationale":"","sources":[]},
+    "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
     "total-state": {"value":null,"rationale":"","sources":[]},
     "totalitarianisms-equivalent": {"value":null,"rationale":"","sources":[]},
     "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
     "traditional-family": {"value":null,"rationale":"","sources":[]},
     "treaties-binding": {"value":null,"rationale":"","sources":[]},
+    "troops-home-from-abroad": {"value":null,"rationale":"","sources":[]},
+    "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
     "unbreakable-encryption": {"value":null,"rationale":"","sources":[]},
     "unbroken-national-continuity": {"value":null,"rationale":"","sources":[]},
     "uniform-civil-code": {"value":null,"rationale":"","sources":[]},
@@ -590,6 +598,7 @@
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
     "unreligious-rulers-fought": {"value":null,"rationale":"","sources":[]},
     "vanguard-party": {"value":null,"rationale":"","sources":[]},
+    "voluntary-union-payments-at-work": {"value":null,"rationale":"","sources":[]},
     "vote-at-sixteen": {"value":null,"rationale":"","sources":[]},
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
     "voter-id": {"value":null,"rationale":"","sources":[]},
@@ -620,8 +629,52 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "missingStatements": [],
   "aliases": [],
   "keyFigures": [],
-  "notes": "Searched: Runnymede closed views, C-REX overview, UN resolution 78/264 (Britannica, OHCHR and Georgetown Bridge pages blocked or missing). Themes with no stated position in defining sources: economy, government, liberty, ecology, technology, means, globalism, most of society and world. Positions of anti-Islamic movements, parties and critics were not borrowed."
+  "passes": [
+    {
+      "auditor": "claude-sonnet-5-5",
+      "auditedAt": "2026-11-06"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-11-30"
+    }
+  ],
+  "scope": "Hostility, prejudice and negative attitudes toward Islam and Muslims, as the defining sources define them: the Runnymede Trust's 1997 'closed views' of Islam (equated with Islamophobia), Bleich's 'indiscriminate negative attitudes or emotions directed at Islam or Muslims', and C-REX's account of the organised, transnational anti-Islamic movement that formed after 9/11 and of the 'Eurabia' theory. It covers what these sources state the phenomenon holds, not the views of any one party, government or campaign. It excludes criticism of Islam as a religion that the sources treat as distinct from prejudice toward Muslims (C-REX: opposition to Islam does not always translate into prejudice toward Muslims), and the debate over whether the term itself is apt.",
+  "summary": "The defining sources define Islamophobia as unfounded or indiscriminate hostility, fear and negative attitudes toward Islam and Muslims (Runnymede Trust, 1997; Bleich, 2011). The Runnymede Commission equates it with 'closed views' of Islam, which see Islam as monolithic, separate, inferior, violent and a political ideology, reject its criticisms of the West, and use hostility toward Islam to justify discrimination against Muslims. C-REX describes an organised anti-Islamic movement after 9/11 that seeks to control and limit the practice of Islam and to halt Muslim immigration, and a 'Eurabia' theory that European elites and Muslim leaders plan to Islamize Europe. The sources record few positions on specific political questions, so most statements are answered null.",
+  "keyWorks": [
+    {
+      "title": "Islamophobia: a challenge for us all",
+      "author": "Runnymede Trust",
+      "wikipedia": null,
+      "evidence": [
+        {
+          "source": "s1",
+          "quote": "Islamophobia: a challenge for us all"
+        },
+        {
+          "source": "s1",
+          "quote": "Islamophobia: a challenge for us all. The report"
+        }
+      ]
+    }
+  ],
+  "furtherReading": [
+    {
+      "title": "Islamophobia: A Challenge For Us All (Runnymede Trust, summary: closed and open views)",
+      "url": "https://cdn.prod.website-files.com/61488f992b58e687f1108c7c/617bfd6cf1456219c2c4bc5c_islamophobia.pdf",
+      "note": "The 1997 report that popularised the term, with its table of eight closed views of Islam."
+    },
+    {
+      "title": "What is Islamophobia? (C-REX, University of Oslo)",
+      "url": "https://www.sv.uio.no/c-rex/english/resources/key-consepts-and-questions/what-is-islamophobia.html",
+      "note": "A short overview of the definitions, the anti-Islamic movement and the Eurabia theory, with references."
+    },
+    {
+      "title": "Islamophobia (2010), Chris Allen, Ashgate: catalogue page",
+      "url": "https://openlibrary.org/books/OL25549324M?v=1",
+      "note": "A book-length study of the concept, its history and its definitions."
+    }
+  ]
 }
