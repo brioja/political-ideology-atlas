@@ -140,8 +140,9 @@ function personTexts(name, born) {
 }
 
 // Rules 6: a source the audit reports it could not get. Notes that say a work was unavailable name it in "notFound",
-// with at least two attempts in different places (Brandon, 2026-11-12: one look is not a search).
-const UNFOUND = /\b(?:not (?:available|accessible|online|found|located|obtainable|digiti[sz]ed|in the local corpora)|unavailable|(?:could|was|were) not (?:be )?(?:found|obtained|accessed|located|read)|no (?:online|digital|accessible|full)[- ](?:copy|text|edition|transcript))\b/i;
+// with at least two attempts in different places (Brandon, 2026-11-12: one look is not a search). "was not read" says
+// what the session left unread, not that a work was out of reach (taiwan-independence-movement, 2026-11-30).
+const UNFOUND = /\b(?:not (?:available|accessible|online|found|located|obtainable|digiti[sz]ed|in the local corpora)|unavailable|(?:could|was|were) not (?:be )?(?:found|obtained|accessed|located)|could not (?:be )?read|no (?:online|digital|accessible|full)[- ](?:copy|text|edition|transcript))\b/i;
 const STOP = new Set(["the", "and", "his", "her", "their", "from", "with", "that", "this", "were", "which", "into", "over", "about", "speeches", "speech", "text", "texts", "local", "corpora"]);
 
 // The ideology's color entry: the committed one in audits/ideology-colors.json, or, with --dir and none committed, the

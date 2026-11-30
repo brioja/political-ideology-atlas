@@ -70,6 +70,9 @@ function judge(file, { shortOk, status } = {}) {
   const text = isHtml ? toText(raw) : raw.trim();
   const n = words(text);
   if (BOT_CHECK.test(raw.slice(0, 20000)) && n < 1500) return { ok: false, why: "bot check or block page" };
+  // Under 20 words is no text at all, --short-ok or not (taiwan-independence-movement, 2026-11-30: is.muni.cz's
+  // JavaScript challenge page was saved as an empty copy).
+  if (n < 20) return { ok: false, why: `only ${n} words (a JavaScript challenge or empty page)` };
   if (n < 300 && !shortOk) return { ok: false, why: `only ${n} words (a landing page or JavaScript shell; --short-ok if it really is that short)` };
   return { ok: true, kind: isHtml ? "html" : "text", text };
 }

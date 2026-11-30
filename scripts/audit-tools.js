@@ -83,7 +83,10 @@ const OWN = [path.join(ROOT, "scratchpad", "sources", ID), path.join(CORPORA, "i
 // that file.
 const ownFile = (x) => {
   x = String(x);
-  if (x.includes("/") || fs.existsSync(path.resolve(ROOT, x))) return undefined;
+  // A path into one of those folders whose file isn't there is looked up by its file name (kurdish-nationalism,
+  // nouvelle-droite 2026-11-30: a book's path written with its bracket slug but not its full name).
+  if (x.includes("/")) { const abs = resolve(x); return !fs.existsSync(abs) && OWN.includes(path.dirname(abs)) ? ownFile(path.basename(abs)) : undefined; }
+  if (fs.existsSync(path.resolve(ROOT, x))) return undefined;
   // A saved source named without its .txt (athenian-democracy, 2026-11-30: "sep-ancient-political").
   const exact = OWN.flatMap((d) => [path.join(d, x), path.join(d, `${x}.txt`)]).find((f) => fs.existsSync(f) && fs.statSync(f).isFile());
   if (exact) return exact;
@@ -101,8 +104,13 @@ function bySlug(dirs, x) {
   const name = String(x).replace(/\.txt$/i, "").toLowerCase();
   if (name.length < 8) return undefined;
   const hits = dirs.flatMap((d) => { try { return fs.readdirSync(d).map((n) => [n, path.join(d, n)]); } catch { return []; } })
-    .filter(([n]) => { const m = /\[([^\]]{8,})\]\.txt$/i.exec(n); return m && (name === m[1].toLowerCase() || name.includes(m[1].toLowerCase())); });
-  return hits.length === 1 ? hits[0][1] : undefined;
+    // The bracket may have lost its "]" to the file name's length limit (nouvelle-droite, 2026-11-30).
+    .map(([n, f]) => { const m = /\[([^\]]{8,})\]?\.txt$/i.exec(n); return [m ? m[1].toLowerCase() : "", f]; })
+    .filter(([slug]) => slug && (name === slug || name.includes(slug)));
+  // Several slugs inside the name (kurdish-nationalism: "DTIC_ADA327350" and a cut-off "DTIC_ADA"): the longest, if
+  // only one book has it.
+  const top = Math.max(0, ...hits.map(([slug]) => slug.length)), best = hits.filter(([slug]) => slug.length === top);
+  return best.length === 1 ? best[0][1] : undefined;
 }
 function unreadable(p) {
   const abs = resolve(p);
@@ -237,7 +245,8 @@ const TOOLS = {
   set_fields: { help: "set-fields.js", description: bound("the JSON object as `json` (for --show, use show_draft)"), schema: { json: { type: "string" } }, required: ["json"], call: ({ json }) => node("set-fields.js", [DRAFT, "-", ...peopleFlag], json) },
   set_answers: { help: "set-answers.js", description: bound("the answer lines as `rows`"), schema: { rows: { type: "string", description: "one per line: id<TAB>value<TAB>s1,s2<TAB>rationale" } }, required: ["rows"], call: ({ rows }) => node("set-answers.js", [DRAFT, "-"], rows) },
   fetch_page: { help: "get.js", description: bound("the url and options as args"), schema: { args: ARGS }, required: ["args"], call: ({ args }) => node("get.js", [ID, ...args]) },
-  wikipedia: { help: "wiki.js", description: "Pass the title or URL and options as args.\n\n", schema: { args: ARGS }, required: ["args"], call: ({ args }) => node("wiki.js", args) },
+  // Titles joined with "|" and no option are a lookup of several titles (greater-finland, 2026-11-30): --info.
+  wikipedia: { help: "wiki.js", description: "Pass the title or URL and options as args.\n\n", schema: { args: ARGS }, required: ["args"], call: ({ args }) => node("wiki.js", args.length === 1 && /\|/.test(args[0]) && !/^(-|https?:)/.test(args[0]) ? ["--info", args[0]] : args) },
   gutenberg: { help: "gutenberg.js", description: "Pass the arguments in the usage above as args.\n\n", schema: { args: ARGS }, required: ["args"], call: ({ args }) => node("gutenberg.js", args) },
   youtube: { help: "yt.js", description: "Pass the arguments in the usage above as args.\n\n", schema: { args: ARGS }, required: ["args"], call: ({ args }) => node("yt.js", args) },
   tie_source: { help: "tie-source.js", description: bound("the source id as args (the draft's folder and --people are added)"), schema: { args: ARGS }, required: ["args"], call: ({ args }) => node("tie-source.js", [ID, ...args, ...draftDir, ...peopleFlag]) },
@@ -300,6 +309,18 @@ async function callTool(name, input) {
   // (political-philosophy, 2026-11-30: "knowles-dudley-political-philosophy" became "Knowles, Dudley - ...").
   // A source id written as a path in the saved sources ("scratchpad/sources/<id>/s5", esoteric-neo-nazism 2026-11-30)
   // is the source id.
+  // An option and its value in one string ("--brief 12", greater-finland 2026-11-30) are two args.
+  if (Array.isArray(input.args)) input = { ...input, args: input.args.flatMap((x) => { const m = typeof x === "string" && /^(--[a-z][\w-]*) +(\S.*)$/.exec(x); return m ? [m[1], m[2]] : [x]; }) };
+  // "--in <subject id>" names the subject's own texts, which passages searches with no --in (identitarian-movement,
+  // pan-arabism 2026-11-30).
+  if (Array.isArray(input.args)) input = { ...input, args: input.args.filter((x, i, all) => !(x === "--in" && all[i + 1] === ID) && !(all[i - 1] === "--in" && x === ID)) };
+  // After --in, the start of exactly one saved source's or book's file name is that file (united-armenia
+  // "journals-ysu-am", pan-arabism "encyclopedia-com", 2026-11-30).
+  if (Array.isArray(input.args)) input = { ...input, args: input.args.map((x, i, all) => {
+    if (all[i - 1] !== "--in" || typeof x !== "string" || x.length < 10 || /[,/]/.test(x) || /^[a-z]\d+$/.test(x) || ownFile(x) || fs.existsSync(resolve(x))) return x;
+    const hits = OWN.flatMap((d) => { try { return fs.readdirSync(d).filter((n) => /\.txt$/i.test(n) && n.toLowerCase().startsWith(x.toLowerCase())).map((n) => path.join(d, n)); } catch { return []; } });
+    return hits.length === 1 ? hits[0] : x;
+  }) };
   const SID_PATH = new RegExp(`^(?:\\./)?scratchpad/sources/${ID}/([a-z]\\d+)$`);
   if (Array.isArray(input.args)) input = { ...input, args: input.args.map((x) => (typeof x === "string" && SID_PATH.test(x) ? x.match(SID_PATH)[1] : x)) };
   if (Array.isArray(input.args)) input = { ...input, args: input.args.flatMap((x, i, all) => all[i - 1] === "--in" && String(x).includes(",") && !fs.existsSync(resolve(String(x))) && !ownFile(x) ? String(x).split(",").filter(Boolean).flatMap((y, j) => (j ? ["--in", y] : [y])) : [x]) };
