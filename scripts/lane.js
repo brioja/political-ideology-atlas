@@ -555,7 +555,9 @@ function failure(out, n = 3) {
 // Nor do they inherit the maintainer's effort level (~/.claude/settings.json, "medium"), and Claude Code's "The user
 // hasn't heard from you in a while" reminder is off: no one waits on a lane. Sessions at medium effort, nudged after
 // about five tool calls, answered the statements a main text states outright and stopped (Brandon, 2026-11-26).
-const ISOLATED = { ENABLE_CLAUDEAI_MCP_SERVERS: "false", CLAUDE_CODE_DISABLE_AUTO_MEMORY: "1", CLAUDE_CODE_DISABLE_CLAUDE_MDS: "1", CLAUDE_CODE_SILENT_TURN_REMINDER: "0" };
+// The 1M context is off: a session that let its context grow toward 1M re-read all of it from cache every turn
+// (Brandon, 2026-11-30: "otherwise it's a lot of cache hits").
+const ISOLATED = { ENABLE_CLAUDEAI_MCP_SERVERS: "false", CLAUDE_CODE_DISABLE_AUTO_MEMORY: "1", CLAUDE_CODE_DISABLE_CLAUDE_MDS: "1", CLAUDE_CODE_SILENT_TURN_REMINDER: "0", CLAUDE_CODE_DISABLE_1M_CONTEXT: "1" };
 // Claude sessions get scripts/lane-system-prompt.md in place of Claude Code's default system prompt, which is written for
 // an interactive coding assistant: "When you have enough information to act, act", confirm before acting, searches as
 // "quick and cheap" or "several times the cost". At high effort without the reminder, web sessions still stopped after a

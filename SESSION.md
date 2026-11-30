@@ -84,6 +84,7 @@ a later pass's draft is not a copy of it.
   - memory, `AGENTS.md` and `CLAUDE.md` (Codex keeps its global `~/.codex/AGENTS.md`);
   - Claude Code's default system prompt, and the "hasn't heard from you" reminder;
   - the maintainer's effort level (sessions run at high).
+  - the 1M context window (Claude: `CLAUDE_CODE_DISABLE_1M_CONTEXT`).
 - **Anything about other sessions:** what they did or will do, or that other answers exist.
 - **The tools' code** (Claude only): read_text reads only the files under "It reads" below, not `scripts/`,
   `.claude/` or the corpus tools; each tool's description is its `--help`.
