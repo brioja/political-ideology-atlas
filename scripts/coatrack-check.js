@@ -628,7 +628,7 @@ function check(id, full, { strict = false, pass = false } = {}) {
       const owner = reserving[0] || others.find((o) => isNamesake(x, o, ideologyName(o)));
       problems.push(owner
         ? `key figure "${au}" belongs to ${owner}, the ideology named after them, which reserves them: take them out of "keyFigures" and tie their texts here another way (by title, in "keyWorks")`
-        : `key figure "${au}" is also a key figure of ${others.join(", ")}`);
+        : `key figure "${au}" is already the key figure of ${others.join(", ")}, and a person is listed by one ideology only. If your defining sources present ${audit.name} as their thought or political legacy (not as an influence on it), move them to "keyFigureClaims" with "heldBy": "${others[0]}" and three quotes or more naming them and ${audit.name}, from two defining sources or more (audits/PROMPT_IDEOLOGIES.md, "Key figure and key works"); ${others[0]}'s next pass then decides. Otherwise take them out of "keyFigures"`);
       continue;
     }
     // Claimed by another ideology (audits/key-figure-claims.json): this pass decides.

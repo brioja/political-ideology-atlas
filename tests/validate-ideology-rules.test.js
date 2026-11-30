@@ -220,7 +220,7 @@ try {
       coatrack.setProfilesForTests(new Map(), {});
       ok("key figure named twice", withVex("2026-11-07"));
       listedBy("other-ideology", "Other ideology", "2026-11-01");
-      fails("key figure of another ideology", withVex("2026-11-07"), /key figure "Quentin Vexmoor" is also a key figure of other-ideology/);
+      fails("key figure of another ideology", withVex("2026-11-07"), /key figure "Quentin Vexmoor" is already the key figure of other-ideology.*"keyFigureClaims"/);
       const authorProblems = (name) => coatrack.check(subject.id, { ...withVex("2026-11-07"), name }, { strict: true }).problems.filter((p) => /key figure "Quentin Vexmoor"/.test(p));
       assert.deepStrictEqual(authorProblems("Vexmoorism"), [], "the namesake lists its author whatever other ideologies do"); n++;
       // A namesake reserves its author with a bare name until its next pass gives the quote.
