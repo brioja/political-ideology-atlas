@@ -1,7 +1,7 @@
 // Passage search for audits: the paragraphs of a subject's saved texts that match a pattern, with file and line, in
 // pages of capped size (Brandon, 2026-11-27: lane sessions read whole sources, 20–40 kB per call carried on every
 // later turn, or wrote their own grep, keyword-in-context, page-finding and line-reading helpers, one set per session).
-//   node scripts/passages.js <id> <regex> [--in <dir | file | s2,s5> ...] [--brief [N]] [--context N] [--chars N]
+//   node scripts/passages.js <id> <regex> [<regex> ...] [--in <dir | file | s2,s5> ...] [--brief [N]] [--context N] [--chars N]
 //                            [--page N] [--from YYYY[-MM-DD]] [--to YYYY[-MM-DD]] [--files] [--case]
 //   node scripts/passages.js <id> --counts <patterns-file | -> [--in ...] [--from ...] [--to ...]
 //   node scripts/passages.js <id> --lines <a-b> <s4 | file>
@@ -11,6 +11,9 @@
 // draft of <id> (scratchpad/lane-out/*/<id>.json, else the published audit), and labelled with its id ("s4:120" is
 // s4's line 120); other files of those folders by their name alone.
 // The regex is case-insensitive unless --case.
+// Several regexes (each a bare regex or "label: regex", a statement id say) are searched one after another in one call,
+// each under its own heading and paged on its own (a share of the page each), so a session searches a theme's statements in one turn rather than one per turn
+// (Brandon, 2026-11-30: Hindutva's session made 106 passages calls, most of them alone in a turn).
 // A passage is the paragraph holding the match (text between blank lines), cut to --context lines (default 4) either
 // side of it when a paragraph runs long (books without paragraph breaks), and to --chars characters (default 1,200)
 // around the match, its lines joined and words split by a line-end hyphen rejoined. In a .jsonl file (one record per
@@ -24,11 +27,14 @@
 // records and the files with most, to choose which statements to search first.
 // --lines prints lines a to b of a source (by id) or file, paragraphs joined, each headed by its first line number,
 // up to about 8,000 characters (it says where to go on from).
-const HELP = `- \`node scripts/passages.js <id> <regex> [--in <dir | file | s2,s5>]\` prints the paragraphs that match in the
-  subject's saved sources and downloaded books (and in each \`--in\` path, such as a corpus folder), with source id or
-  file, line and, in a book, the page; a page of output at a time (\`--page 2\`). \`--in s2,s5\` or \`--in <file>\` searches
-  only those. \`--brief\` gives one line per match, five per file (\`--brief 20\` for more); \`--files\` counts matches
-  per file. \`--lines 120-180 <s4 | file>\` reads a stretch of a text. Use these instead of reading whole texts.
+const HELP = `- \`node scripts/passages.js <id> <regex> [<regex> ...] [--in <dir | file | s2,s5>]\` prints the paragraphs that match
+  in the subject's saved sources and downloaded books (and in each \`--in\` path, such as a corpus folder), with source
+  id or file, line and, in a book, the page; a page of output at a time (\`--page 2\`). Several regexes, each bare or
+  \`label: regex\`, are searched in one call, each under its own heading and paged on its own: search a theme's
+  statements together (\`<id> "death-penalty: capital punishment|execution" "military-superiority: army|navy" --brief\`).
+  \`--in s2,s5\` or \`--in <file>\` searches only those. \`--brief\` gives one line per match, five per file
+  (\`--brief 20\` for more); \`--files\` counts matches per file. \`--lines 120-180 <s4 | file>\` reads a stretch of
+  a text. Use these instead of reading whole texts.
   In \`.jsonl\` records (speech dumps) \`--from\`/\`--to YYYY\` keep a date range. \`--counts <file>\` takes one
   \`label: regex\` per line (one per statement, say) and prints how often each matches, to choose what to search first.
   \`--context N\` (lines either side, default 4) and \`--chars N\` (default 1,200) size a passage; the regex is
@@ -49,7 +55,7 @@ const CONTEXT = +opt("--context", 4), PAGE = Math.max(1, +opt("--page", 1));
 let CHARS = Math.max(100, +opt("--chars", 1200));
 const FROM = opt("--from", ""), TO = opt("--to", ""), COUNTS = opt("--counts", null), LINES = opt("--lines", null);
 const [id, pattern] = argv;
-const USAGE = "usage: node scripts/passages.js <id> <regex> [--in <dir | file | s2,s5> ...] [--brief [N]] [--context N] [--chars N] [--page N] [--from YYYY] [--to YYYY] [--files] [--case]\n       node scripts/passages.js <id> --counts <patterns-file | -> [--in ...]\n       node scripts/passages.js <id> --lines <a-b> <s4 | file>";
+const USAGE = "usage: node scripts/passages.js <id> <regex> [<regex> ...] [--in <dir | file | s2,s5> ...] [--brief [N]] [--context N] [--chars N] [--page N] [--from YYYY] [--to YYYY] [--files] [--case]\n       node scripts/passages.js <id> --counts <patterns-file | -> [--in ...]\n       node scripts/passages.js <id> --lines <a-b> <s4 | file>";
 if (!id || (!pattern && !COUNTS && !LINES)) { console.error(USAGE); process.exit(1); }
 const regex = (p) => { try { return new RegExp(p, CASE ? "" : "i"); } catch (e) { console.error(`bad regex ${p}: ${e.message}`); process.exit(1); } };
 const home = (p) => p.replace(/^~(?=\/|$)/, os.homedir());
@@ -200,61 +206,95 @@ if (COUNTS) {
   process.exit(0);
 }
 
-const re = regex(pattern);
+// Each regex given, bare or "label: regex" (as in --counts).
+const searches = argv.slice(1).map((l) => { const m = /^([\w-]+):\s+(.+)$/.exec(l); return m ? { label: m[1], re: regex(m[2]) } : { label: l, re: regex(l) }; });
+const MANY = searches.length > 1;
 if (FILES) {
-  const counts = files.map((f) => { const u = units(f); return [f, (u.records ? u.records.map((r) => r.text) : u.lines).filter((t) => re.test(t)).length]; }).filter(([, n]) => n);
-  counts.sort((a, b) => b[1] - a[1]);
-  console.log(counts.length ? counts.map(([f, n]) => `${n}\t${show(f)}`).join("\n") : `no match in ${files.length} file(s)`);
+  // A file at a time (a corpus folder can be large), each search's counts kept.
+  const counts = searches.map(() => []);
+  for (const f of files) {
+    const u = units(f), texts = u.records ? u.records.map((r) => r.text) : u.lines;
+    searches.forEach(({ re }, k) => { const n = texts.filter((t) => re.test(t)).length; if (n) counts[k].push([f, n]); });
+  }
+  console.log(searches.map(({ label }, k) => {
+    const c = counts[k].sort((a, b) => b[1] - a[1]);
+    return (MANY ? `## ${label}\n` : "") + (c.length ? c.map(([f, n]) => `${n}\t${show(f)}`).join("\n") : `no match in ${files.length} file(s)`);
+  }).join("\n\n"));
   process.exit(0);
 }
 
 // One passage per paragraph: later matches in a paragraph already shown are skipped, as are repeats of a passage
-// already shown (running page headers) and a text saved twice (sources/ and ideology-books/).
-const passages = [], seen = new Set(), seenFiles = new Set();
-const add = (where, text) => { if (seen.has(norm(text))) return; seen.add(norm(text)); passages.push(`${where}\n${text}`); };
+// already shown (running page headers) and a text saved twice (sources/ and ideology-books/). A file is read once, and
+// each search keeps its own passages and repeats; with several, each comes under its own heading.
+const found = searches.map(() => ({ list: [], seen: new Set() })), seenFiles = new Set();
 for (const f of files) {
   const u = units(f), key = norm(u.raw.slice(0, 20000));
   if (seenFiles.has(key)) continue;
   seenFiles.add(key);
-  const hits = [];
-  if (u.records) {
-    for (const r of u.records) if (re.test(r.text)) hits.push([`${show(f)}:${r.line}${r.head ? ` (${r.head})` : ""}`, r.text]);
-  } else {
-    const lines = u.lines, marks = pageMarks(lines);
-    let shownTo = -1;
-    for (let i = 0; i < lines.length; i++) {
-      if (i <= shownTo || !re.test(lines[i])) continue;
-      const ctx = BRIEF ? 1 : CONTEXT;
-      let a = i, b = i;
-      while (a > 0 && lines[a - 1].trim() && i - a < ctx) a--;
-      while (b < lines.length - 1 && lines[b + 1].trim() && b - i < ctx) b++;
-      shownTo = BRIEF ? i + 2 : b;
-      hits.push([`${show(f)}:${i + 1}${pageAt(marks, i)}`, flat(lines.slice(a, b + 1).join("\n"))]);
+  const marks = u.records ? null : pageMarks(u.lines);
+  searches.forEach(({ re }, k) => {
+    const { list, seen } = found[k];
+    const add = (where, text) => { if (seen.has(norm(text))) return false; seen.add(norm(text)); list.push(`${where}\n${text}`); return true; };
+    const hits = [];
+    if (u.records) {
+      for (const r of u.records) if (re.test(r.text)) hits.push([`${show(f)}:${r.line}${r.head ? ` (${r.head})` : ""}`, r.text]);
+    } else {
+      const lines = u.lines;
+      let shownTo = -1;
+      for (let i = 0; i < lines.length; i++) {
+        if (i <= shownTo || !re.test(lines[i])) continue;
+        const ctx = BRIEF ? 1 : CONTEXT;
+        let a = i, b = i;
+        while (a > 0 && lines[a - 1].trim() && i - a < ctx) a--;
+        while (b < lines.length - 1 && lines[b + 1].trim() && b - i < ctx) b++;
+        shownTo = BRIEF ? i + 2 : b;
+        hits.push([`${show(f)}:${i + 1}${pageAt(marks, i)}`, flat(lines.slice(a, b + 1).join("\n"))]);
+      }
     }
-  }
-  if (!BRIEF) { hits.forEach(([w, t]) => add(w, cut(t, re))); continue; }
-  const keep = CHARS;
-  CHARS = 250;
-  let n = 0;
-  for (const [w, t] of hits) {
-    if (n >= BRIEF) break;
-    const before = passages.length;
-    add(w, cut(t, re));
-    if (passages.length > before) { passages[passages.length - 1] = passages[passages.length - 1].replace("\n", "  "); n++; }
-  }
-  CHARS = keep;
-  if (hits.length > n) passages.push(`  (${show(f)}: ${hits.length - n} more; --in ${sidOf.get(f) || show(f)} --brief ${hits.length} for all)`);
+    if (!BRIEF) { hits.forEach(([w, t]) => add(w, cut(t, re))); return; }
+    const keep = CHARS;
+    CHARS = 250;
+    let n = 0;
+    for (const [w, t] of hits) {
+      if (n >= BRIEF) break;
+      if (add(w, cut(t, re))) { list[list.length - 1] = list[list.length - 1].replace("\n", "  "); n++; }
+    }
+    CHARS = keep;
+    if (hits.length > n) list.push(`  (${show(f)}: ${hits.length - n} more; --in ${sidOf.get(f) || show(f)} --brief ${hits.length} for all)`);
+  });
 }
+// Pages of about PAGE_BYTES each; with several searches, each search is paged on its own, with its share of about
+// 32,000 characters a page (at least 2,000): one call shows every search's first page, under the tool server's cut.
+const paged = (list, bytes) => {
+  const pages = [[]];
+  let size = 0;
+  for (const p of list) {
+    if (size && size + p.length > bytes) { pages.push([]); size = 0; }
+    pages[pages.length - 1].push(p);
+    size += p.length + 2;
+  }
+  return pages;
+};
+const SEP = BRIEF ? "\n" : "\n\n";
+if (MANY) {
+  const bytes = Math.max(2000, Math.min(PAGE_BYTES, Math.floor(32000 / searches.length)));
+  let more = false;
+  console.log(searches.map(({ label }, k) => {
+    const list = found[k].list;
+    if (!list.length) return `## ${label}\nno match in ${seenFiles.size} file(s)`;
+    const pages = paged(list, bytes);
+    if (PAGE > pages.length) return `## ${label}\n(all shown on earlier pages)`;
+    more = more || PAGE < pages.length;
+    const before = pages.slice(0, PAGE).reduce((n, p) => n + p.length, 0);
+    return `## ${label}\n${pages[PAGE - 1].join(SEP)}\n[${label}: passages ${before - pages[PAGE - 1].length + 1}-${before} of ${list.length}]`;
+  }).join("\n\n"));
+  console.log(`\n[${more ? `next: --page ${PAGE + 1} for the searches with more; ` : ""}--files counts matches per file]`);
+  process.exit(0);
+}
+const passages = found[0].list;
 if (!passages.length) { console.log(`no match in ${files.length} file(s)`); process.exit(0); }
-// Pages of about PAGE_BYTES each.
-const pages = [[]];
-let size = 0;
-for (const p of passages) {
-  if (size && size + p.length > PAGE_BYTES) { pages.push([]); size = 0; }
-  pages[pages.length - 1].push(p);
-  size += p.length + 2;
-}
+const pages = paged(passages, PAGE_BYTES);
 if (PAGE > pages.length) { console.log(`only ${pages.length} page(s)`); process.exit(0); }
-console.log(pages[PAGE - 1].join(BRIEF ? "\n" : "\n\n"));
+console.log(pages[PAGE - 1].join(SEP));
 const before = pages.slice(0, PAGE).reduce((n, p) => n + p.length, 0);
 console.log(`\n[passages ${before - pages[PAGE - 1].length + 1}-${before} of ${passages.length}${PAGE < pages.length ? `; next: --page ${PAGE + 1}` : ""}; --files counts matches per file]`);
