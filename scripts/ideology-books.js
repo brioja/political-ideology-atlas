@@ -136,14 +136,18 @@ async function fullText(identifier) {
 }
 
 // ---- one ideology ----
-// Looked up once: a run finds index.json and returns it. --refresh starts over.
+// Looked up once: a run finds index.json and returns it. --refresh starts over. An index with no "retrieved" date
+// lists books put there by hand (the maintainer's downloads, each with a link to cite it by) before any lookup:
+// the lookup still runs, and keeps them.
 async function run(id, { refresh = false } = {}) {
   const out = path.join(DIR, id), indexFile = path.join(out, "index.json");
-  const old = !refresh && fs.existsSync(indexFile) ? lib.readJson(indexFile) : null;
+  const prior = fs.existsSync(indexFile) ? lib.readJson(indexFile) : null;
+  const old = !refresh && prior && prior.retrieved ? prior : null;
   if (old) return old;
   const entry = lib.catalog().find((e) => e.id === id);
   if (!entry) throw new Error(`${id}: not in the ideology catalog`);
-  const index = { id, retrieved: null, books: [], lending: [], missing: [], looked: [] };
+  const byHand = prior && !prior.retrieved ? (prior.books || []).filter((b) => fs.existsSync(path.join(out, b.file))) : [];
+  const index = { id, retrieved: null, books: byHand, lending: [], missing: [], looked: [] };
   const seen = new Set(index.looked), added = { books: 0, lending: 0, missing: 0 };
   const key = (title) => words(title).slice(0, 5).join(" ");
   fs.mkdirSync(out, { recursive: true });
