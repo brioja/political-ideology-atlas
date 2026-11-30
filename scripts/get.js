@@ -290,6 +290,10 @@ if (require.main === module) {
   require("./lib").cli(HELP, ["--no-wayback", "--short-ok", "--refresh", "--agents=", "--grep", "--context", "--print"]);
   const args = process.argv.slice(2);
   const [id, url] = args.filter((a, i) => !a.startsWith("--") && !["--grep", "--context"].includes(args[i - 1]));
+  if (url && !/^https?:\/\//.test(url) && /^(file:|\/|~)/.test(url)) {
+    console.error(`${url} is a local file, not a web page: open it as a file, or search it with passages.js.`);
+    process.exit(1);
+  }
   if (!id || !/^[a-z0-9-]+$/.test(id) || !/^https?:\/\//.test(url || "")) {
     console.error("usage: node scripts/get.js <audit id> <url> [--short-ok] [--refresh] [--agents=curl,wget,...]");
     process.exit(1);
