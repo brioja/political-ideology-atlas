@@ -84,7 +84,8 @@ const OWN = [path.join(ROOT, "scratchpad", "sources", ID), path.join(CORPORA, "i
 const ownFile = (x) => {
   x = String(x);
   if (x.includes("/") || fs.existsSync(path.resolve(ROOT, x))) return undefined;
-  const exact = OWN.map((d) => path.join(d, x)).find((f) => fs.existsSync(f));
+  // A saved source named without its .txt (athenian-democracy, 2026-11-30: "sep-ancient-political").
+  const exact = OWN.flatMap((d) => [path.join(d, x), path.join(d, `${x}.txt`)]).find((f) => fs.existsSync(f) && fs.statSync(f).isFile());
   if (exact) return exact;
   const slug = bySlug(OWN, x);
   if (slug || !/\.txt$/i.test(x) || x.length < 12) return slug; // only a file name (a Wikipedia title is no file)
@@ -189,9 +190,21 @@ async function readOne({ path: p, from, to }) {
   return { text: `${p}, lines ${a}-${b} of ${lines.length}\n` + lines.slice(a - 1, b).map((l, i) => `${a + i}\t${l}`).join("\n") };
 }
 const TOOLS = {
+  // In parts of whole themes under MAX_OUT (2026-11-30: the whole list, about 56,000 characters, was over Claude Code's
+  // own limit, which saved it to a file the session couldn't open and showed a 2 KB preview).
   statements: {
-    description: "Prints the statements file: each open statement's id and text, by theme. A statement you write with set_answers leaves it.",
-    schema: {}, call: () => ({ text: fs.existsSync(STATEMENTS) ? fs.readFileSync(STATEMENTS, "utf8") : "(no statements file: every statement is answered)" }),
+    description: "Prints the statements file: each open statement's id and text, by theme. A statement you write with set_answers leaves it. A long list comes in parts: pass `part` for the next one.",
+    schema: { part: { type: "integer", description: "which part, from 1 (default 1)" } },
+    call: ({ part }) => {
+      if (!fs.existsSync(STATEMENTS)) return { text: "(no statements file: every statement is answered)" };
+      const parts = [];
+      for (const chunk of fs.readFileSync(STATEMENTS, "utf8").split(/(?=^## )/m)) {
+        if (parts.length && parts[parts.length - 1].length + chunk.length <= MAX_OUT) parts[parts.length - 1] += chunk;
+        else parts.push(chunk);
+      }
+      const n = Math.min(Math.max(1, part || 1), parts.length);
+      return { text: parts.length === 1 ? parts[0] : `${parts[n - 1].trimEnd()}\n\n[part ${n} of ${parts.length}${n < parts.length ? `: call statements with part ${n + 1} for the rest` : ""}]` };
+    },
   },
   // Several reads in one call (`reads`), each under its own heading (Brandon, 2026-11-30: read_text calls came one per
   // turn, half of them on the file the turn before had read, or around passages a search had just found).
@@ -285,6 +298,10 @@ async function callTool(name, input) {
   if (Array.isArray(a) && a.length > 1 && !String(a[1]).startsWith("-") && (a[0] === ID || path.resolve(ROOT, String(a[0])) === DRAFT)) input = { ...input, args: a.slice(1) };
   // "--in a,b" goes on as "--in a --in b": a part may resolve to a book whose file name holds commas
   // (political-philosophy, 2026-11-30: "knowles-dudley-political-philosophy" became "Knowles, Dudley - ...").
+  // A source id written as a path in the saved sources ("scratchpad/sources/<id>/s5", esoteric-neo-nazism 2026-11-30)
+  // is the source id.
+  const SID_PATH = new RegExp(`^(?:\\./)?scratchpad/sources/${ID}/([a-z]\\d+)$`);
+  if (Array.isArray(input.args)) input = { ...input, args: input.args.map((x) => (typeof x === "string" && SID_PATH.test(x) ? x.match(SID_PATH)[1] : x)) };
   if (Array.isArray(input.args)) input = { ...input, args: input.args.flatMap((x, i, all) => all[i - 1] === "--in" && String(x).includes(",") && !fs.existsSync(resolve(String(x))) && !ownFile(x) ? String(x).split(",").filter(Boolean).flatMap((y, j) => (j ? ["--in", y] : [y])) : [x]) };
   if (Array.isArray(input.args)) input = { ...input, args: noDir(input.args).map((x) => (ownFile(x) || fs.existsSync(resolve(String(x))) ? [String(x)] : String(x).split(",")).map((y) => { if (!y) return y; const r = resolve(y); return r !== path.resolve(ROOT, y) && !/^~/.test(y) ? r : ownFile(y) || y; }).join(",")) };
   const args = [...(input.args || [])];
@@ -312,8 +329,7 @@ async function handle(line) {
   if (m.method === "tools/list") return reply({ tools: toolList() });
   if (m.method === "tools/call") {
     const r = await callTool(m.params?.name, m.params?.arguments || {});
-    // The statements list comes whole (make-america-great-again, 2026-11-30: a first pass's 561 statements were cut at
-    // MAX_OUT, and the rest took another read).
+    // The statements tool pages itself by theme (above), so a part never ends mid-theme.
     const text = r.error || (m.params?.name === "statements" ? String(r.text ?? "") : cap(String(r.text ?? ""))), failed = !!r.error || (r.code !== undefined && r.code !== 0);
     if (failed) log("tool-errors.tsv", [m.params?.name, JSON.stringify(m.params?.arguments || {}).slice(0, 500), text.slice(0, 500)]);
     return reply({ content: [{ type: "text", text }], isError: failed });
