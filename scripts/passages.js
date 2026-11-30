@@ -84,7 +84,13 @@ const whole = (x) => [home(x), path.join(LIB, x), path.join(BOOKS, x)].find((f) 
 const resolve = (x) => (whole(String(x)) ? [String(x)] : String(x).split(",").filter(Boolean)).flatMap((s) => {
   if (!ID_RE.test(s)) {
     const f = [home(s), path.join(LIB, s), path.join(BOOKS, s)].find((f) => fs.existsSync(f));
-    if (!f) { console.error(`--in ${s}: no such file or folder (not a path, and not in scratchpad/sources/${id}/ or the downloaded books); --files with no --in lists the texts that match`); process.exit(1); }
+    if (!f) {
+      // A near name (a book is often named by the slug in its brackets): the files holding it, to pick from.
+      const stem = path.basename(s).replace(/\.txt$/i, "").toLowerCase();
+      const near = [LIB, BOOKS].flatMap((d) => { try { return fs.readdirSync(d).filter((n) => /\.txt$/i.test(n) && n.toLowerCase().includes(stem)); } catch { return []; } });
+      console.error(`--in ${s}: no such file or folder (not a path, and not in scratchpad/sources/${id}/ or the downloaded books)${near.length ? `; did you mean: ${near.slice(0, 5).join(" | ")}` : "; --files with no --in lists the texts that match"}`);
+      process.exit(1);
+    }
     return [f];
   }
   if (!bySid.has(s)) { console.error(`${s}: no saved copy found (not in the draft's sources, or not in scratchpad/sources/${id}/); a downloaded book is named by its file name`); process.exit(1); }
