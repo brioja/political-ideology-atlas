@@ -1,38 +1,30 @@
 {
   "id": "islamic-terrorism",
   "name": "Islamic terrorism",
-  "auditedAt": "2026-11-06",
-  "auditor": "claude-sonnet-5-5",
-  "rules": 3,
-  "summary": "Islamic terrorism is the name for political violence by militant Islamists who invoke Islamic theology, jihad and the aim of a caliphate or state under sharia, and justify attacks, including on civilians, with it. The scholarship that defines the term describes the acts, their aims and their justifications, and one study treats the term itself as a contested label; it sets out no programme on the economy, the state's structure or social policy.",
-  "scope": "The phrase as scholars and government reports use it: terrorist violence by groups that claim Islamic motives (al-Qaeda, the Islamic State and similar), as described in the sources that define the term. It is not Islam, Islamism, jihadism or Salafi jihadism, which have their own entries, and no answer is taken from those entries' sources, from the groups' own texts or from the groups' attackers' politics beyond what the defining sources say.",
+  "auditedAt": "2026-11-30",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "rules": 8,
   "aliases": [],
   "keyWorks": [
     {
-      "title": "World Islamic Front’s Statement Urging Jihad Against Jews and Crusaders",
+      "title": "Declaration of Jihad Against Jews and Crusaders",
       "work": "s5",
-      "source": "s4",
-      "quote": "Text of World Islamic Front’s Statement Urging Jihad Against Jews and Crusaders"
+      "evidence": [
+        {
+          "source": "s6",
+          "quote": "Laden, O.b. (2008). Declaration of Jihad Against Jews and Crusaders. In: Perry, M., Negrin, H.E. (eds) The Theory and Practice of Islamic Terrorism."
+        },
+        {
+          "source": "s6",
+          "quote": "The Theory and Practice of Islamic Terrorism Chapter Declaration of Jihad Against Jews and Crusaders"
+        }
+      ]
     }
   ],
   "wikipedia": "https://en.wikipedia.org/wiki/Islamic_terrorism",
-  "furtherReading": [
-    {
-      "title": "Constructing Enemies: 'Islamic Terrorism' in Political and Academic Discourse",
-      "url": "https://www.cambridge.org/core/journals/government-and-opposition/article/constructing-enemies-islamic-terrorism-in-political-and-academic-discourse/03F66A226F5162FCAB08CF6DAB53664E",
-      "note": "Richard Jackson's study of how the term is used in over 300 texts (abstract free)."
-    },
-    {
-      "title": "Terminology to Define the Terrorists: Recommendations from American Muslims",
-      "url": "https://webarchive.library.unt.edu/web/20130225004054if_/http://www.dhs.gov/xlibrary/assets/dhs_crcl_terminology_08-1-08_accessible.pdf",
-      "note": "A 2008 US government report on which words to use for the terrorist threat."
-    },
-    {
-      "title": "Is 'Islamism' a major cause of terrorism?",
-      "url": "https://kedisa.gr/wp-content/uploads/2018/03/Research_no_21_Galanaki.pdf",
-      "note": "A short paper on religious terrorism and its Islamist forms."
-    }
-  ],
   "sources": [
     {
       "id": "s2",
@@ -43,6 +35,14 @@
       "usedFor": "The goals, justifications and targets of Islamic terrorism."
     },
     {
+      "id": "s4",
+      "kind": "reference",
+      "title": "The 9/11 Commission Report",
+      "author": "National Commission on Terrorist Attacks upon the United States",
+      "url": "https://www.govinfo.gov/content/pkg/GPO-911REPORT/pdf/GPO-911REPORT.pdf",
+      "usedFor": "Names Islamist terrorism as the threat and names the 1998 World Islamic Front statement, which ties that text to the term."
+    },
+    {
       "id": "s5",
       "kind": "primary",
       "title": "World Islamic Front's Statement Urging Jihad",
@@ -51,12 +51,20 @@
       "usedFor": "The 1998 fatwa, the clearest statement of the violence's own justification: the duty to kill Americans, civilian and military."
     },
     {
-      "id": "s4",
+      "id": "s6",
+      "kind": "scholarly",
+      "title": "Osama bin Laden, 'Declaration of Jihad Against Jews and Crusaders', chapter in Marvin Perry and Howard E. Negrin (eds), The Theory and Practice of Islamic Terrorism (Palgrave Macmillan, 2008), pp. 41-47 (Springer Nature Link chapter page: abstract and citation only; full text is paywalled)",
+      "author": "Marvin Perry and Howard E. Negrin (editors); chapter attributed to Osama bin Laden",
+      "url": "https://link.springer.com/chapter/10.1057/9780230616509_7",
+      "usedFor": "Names the 1998 fatwa by its title within a scholarly book whose title names Islamic terrorism; the publisher's citation ties the text to the ideology."
+    },
+    {
+      "id": "s7",
       "kind": "reference",
-      "title": "The 9/11 Commission Report",
-      "author": "National Commission on Terrorist Attacks upon the United States",
-      "url": "https://www.govinfo.gov/content/pkg/GPO-911REPORT/pdf/GPO-911REPORT.pdf",
-      "usedFor": "Names Islamist terrorism as the threat and names the 1998 World Islamic Front statement, which ties that text to the term."
+      "title": "US DHS Office for Civil Rights and Civil Liberties, Terminology to Define the Terrorists: Recommendations from American Muslims (January 2008; UNT Web Archive copy)",
+      "author": "US Department of Homeland Security, Office for Civil Rights and Civil Liberties",
+      "url": "https://webarchive.library.unt.edu/web/20130225004054if_/http://www.dhs.gov/xlibrary/assets/dhs_crcl_terminology_08-1-08_accessible.pdf",
+      "usedFor": "Discusses the terms 'Islamic terrorist' and 'Islamist' for the ideology and the experts' advice on them; a terminology source, not a statement of its tenets."
     }
   ],
   "answers": {
@@ -88,7 +96,7 @@
     "arbitrator-settles-disputes": {"value":null,"rationale":"","sources":[]},
     "arm-foreign-insurgents": {"value":null,"rationale":"","sources":[]},
     "armed-group-creates-revolution": {"value":null,"rationale":"","sources":[]},
-    "armed-resistance-to-occupation": {"value":null,"rationale":"","sources":[]},
+    "armed-resistance-to-occupation": {"value":2,"rationale":"The fatwa calls the US presence in the Arabian Peninsula an occupation of the lands of Islam and calls on Muslims to kill Americans until their armies leave (s5).","sources":["s5"]},
     "arms-reduction": {"value":null,"rationale":"","sources":[]},
     "assimilate-immigrants": {"value":null,"rationale":"","sources":[]},
     "assisted-dying": {"value":null,"rationale":"","sources":[]},
@@ -100,10 +108,12 @@
     "ban-extremist-parties": {"value":null,"rationale":"","sources":[]},
     "ban-interest": {"value":null,"rationale":"","sources":[]},
     "ban-patents-on-life": {"value":null,"rationale":"","sources":[]},
+    "ban-spanking": {"value":null,"rationale":"","sources":[]},
     "basic-income": {"value":null,"rationale":"","sources":[]},
     "bound-labor": {"value":null,"rationale":"","sources":[]},
     "boycott-minority-shops": {"value":null,"rationale":"","sources":[]},
     "budget-needs-parliament": {"value":null,"rationale":"","sources":[]},
+    "build-apartments-freely": {"value":null,"rationale":"","sources":[]},
     "bypass-parties-groups": {"value":null,"rationale":"","sources":[]},
     "capital-controls": {"value":null,"rationale":"","sources":[]},
     "capitalism-adapts": {"value":null,"rationale":"","sources":[]},
@@ -120,7 +130,7 @@
     "citizenship-by-descent": {"value":null,"rationale":"","sources":[]},
     "civil-disobedience-accept-penalty": {"value":null,"rationale":"","sources":[]},
     "civil-marriage": {"value":null,"rationale":"","sources":[]},
-    "civilians-legitimate-targets": {"value":2,"rationale":"The 1998 statement rules that killing Americans and their allies, civilians and military, is an individual duty for every Muslim who can do it.","sources":["s5"]},
+    "civilians-legitimate-targets": {"value":2,"rationale":"The fatwa calls on Muslims to kill Americans, civilian and military (s5), and the 9/11 Commission quotes Bin Ladin: 'we do not differentiate between those dressed in military uniforms and civilians; they are all targets in this fatwa' (s4).","sources":["s4","s5"]},
     "civilizational-union": {"value":2,"rationale":"Galanaki names the goal as a single Islamic State, a nation for all Muslims, joined across existing borders.","sources":["s2"]},
     "civilizing-tutelage": {"value":null,"rationale":"","sources":[]},
     "class-collaboration": {"value":null,"rationale":"","sources":[]},
@@ -153,17 +163,19 @@
     "country-wealth-only-from-land": {"value":null,"rationale":"","sources":[]},
     "courts-bound-by-majority": {"value":null,"rationale":"","sources":[]},
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
+    "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
     "culture-before-state": {"value":null,"rationale":"","sources":[]},
     "cultures-equal-different": {"value":null,"rationale":"","sources":[]},
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
+    "decent-living-guarantee": {"value":null,"rationale":"","sources":[]},
     "decide-locally": {"value":null,"rationale":"","sources":[]},
     "defeat-communism": {"value":null,"rationale":"","sources":[]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
     "defend-planned-state": {"value":null,"rationale":"","sources":[]},
-    "defensive-jihad-duty": {"value":2,"rationale":"The statement says the ulema agree jihad is an individual duty when an enemy destroys Muslim countries, and invokes it against the American presence in Arabia.","sources":["s5"]},
+    "defensive-jihad-duty": {"value":2,"rationale":"The fatwa says 'the jihad is an individual duty if the enemy destroys the Muslim countries' and calls every Muslim who can to act (s5).","sources":["s5"]},
     "deference-to-leading-power": {"value":null,"rationale":"","sources":[]},
     "delink-world-market": {"value":null,"rationale":"","sources":[]},
     "democracy-becomes-oligarchy": {"value":null,"rationale":"","sources":[]},
@@ -185,7 +197,7 @@
     "distribute-by-need": {"value":null,"rationale":"","sources":[]},
     "distribution-by-process": {"value":null,"rationale":"","sources":[]},
     "diversity-weakens-cohesion": {"value":null,"rationale":"","sources":[]},
-    "divine-source-of-authority": {"value":null,"rationale":"","sources":[]},
+    "divine-source-of-authority": {"value":null,"sources":[],"rationale":""},
     "divinely-chosen-superior-people": {"value":null,"rationale":"","sources":[]},
     "domestic-violence-symmetry": {"value":null,"rationale":"","sources":[]},
     "dominated-front": {"value":null,"rationale":"","sources":[]},
@@ -211,6 +223,7 @@
     "equal-outcomes": {"value":null,"rationale":"","sources":[]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
     "ethnic-nation": {"value":null,"rationale":"","sources":[]},
+    "ethnicity-statistics": {"value":null,"rationale":"","sources":[]},
     "every-country-ready-for-democracy": {"value":null,"rationale":"","sources":[]},
     "evolved-behavioural-sex-differences": {"value":null,"rationale":"","sources":[]},
     "exclude-trans-women-women-only-spaces": {"value":null,"rationale":"","sources":[]},
@@ -231,8 +244,10 @@
     "force-without-un": {"value":null,"rationale":"","sources":[]},
     "foreign-land-ownership": {"value":null,"rationale":"","sources":[]},
     "foreign-partition-plot": {"value":null,"rationale":"","sources":[]},
+    "foreign-policy-non-interference": {"value":1,"rationale":"The fatwa objects that the US is 'dictating to its rulers' in the Peninsula (s5), so it opposes foreign interference, though it does not state a general principle.","sources":["s5"]},
     "foreign-residents-local-vote": {"value":null,"rationale":"","sources":[]},
     "foreign-takeover-block": {"value":null,"rationale":"","sources":[]},
+    "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[]},
     "four-day-week": {"value":null,"rationale":"","sources":[]},
     "free-basic-services-for-all": {"value":null,"rationale":"","sources":[]},
     "free-economic-experiment": {"value":null,"rationale":"","sources":[]},
@@ -254,6 +269,7 @@
     "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
     "gradual-change": {"value":null,"rationale":"","sources":[]},
+    "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":null,"rationale":"","sources":[]},
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
@@ -285,6 +301,7 @@
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
+    "initiating-nondefensive-force-unjustified": {"value":null,"rationale":"","sources":[]},
     "institutions-fit-civilization": {"value":null,"rationale":"","sources":[]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":null,"rationale":"","sources":[]},
@@ -294,7 +311,7 @@
     "intersecting-oppressions": {"value":null,"rationale":"","sources":[]},
     "intervene-in-bloc": {"value":null,"rationale":"","sources":[]},
     "islam-incompatible": {"value":null,"rationale":"","sources":[]},
-    "jewish-state-israel": {"value":null,"rationale":"","sources":[]},
+    "jewish-state-israel": {"value":-2,"rationale":"Galanaki says terrorists should first oust foreign powers and 'destroy Israel' (s2); the fatwa treats Israel's survival and the Jews' state as part of the crimes to be opposed (s5).","sources":["s2","s5"]},
     "job-guarantee": {"value":null,"rationale":"","sources":[]},
     "keep-colonial-borders": {"value":null,"rationale":"","sources":[]},
     "keep-nuclear-weapons": {"value":null,"rationale":"","sources":[]},
@@ -335,6 +352,8 @@
     "means-match-ends": {"value":null,"rationale":"","sources":[]},
     "media-academia-power": {"value":null,"rationale":"","sources":[]},
     "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
+    "military-force-beyond-defence": {"value":null,"rationale":"","sources":[]},
+    "military-force-for-human-rights": {"value":null,"rationale":"","sources":[]},
     "military-guardian-role": {"value":null,"rationale":"","sources":[]},
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
     "military-superiority": {"value":null,"rationale":"","sources":[]},
@@ -347,17 +366,19 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
-    "more-religion-public": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
+    "more-religion-public": {"value":2,"rationale":"Galanaki names the religious goal as a state in which Islamic law (Shariah) will be implemented (s2).","sources":["s2"]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
+    "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
     "nation-first": {"value":null,"rationale":"","sources":[]},
     "national-church-status": {"value":null,"rationale":"","sources":[]},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
     "national-law-over-international": {"value":null,"rationale":"","sources":[]},
     "national-mission": {"value":null,"rationale":"","sources":[]},
     "national-rebirth": {"value":null,"rationale":"","sources":[]},
-    "national-resource-control": {"value":null,"rationale":"","sources":[]},
+    "national-resource-control": {"value":1,"rationale":"The fatwa says the US has been 'plundering its riches' in the Arabian Peninsula (s5), so it opposes outside control of Muslim countries' resources; the statement is not addressed directly.","sources":["s5"]},
     "national-self-determination": {"value":null,"rationale":"","sources":[]},
     "native-born-offices": {"value":null,"rationale":"","sources":[]},
     "natural-rulers": {"value":null,"rationale":"","sources":[]},
@@ -365,7 +386,7 @@
     "nature-intrinsic-value": {"value":null,"rationale":"","sources":[]},
     "negative-income-tax": {"value":null,"rationale":"","sources":[]},
     "neither-capitalism-nor-communism": {"value":null,"rationale":"","sources":[]},
-    "never-kill-self-defence": {"value":null,"rationale":"","sources":[]},
+    "never-kill-self-defence": {"value":-2,"rationale":"The fatwa holds that repulsing an enemy who attacks religion and life is a duty (s5), the opposite of the statement.","sources":["s5"]},
     "night-watchman-state": {"value":null,"rationale":"","sources":[]},
     "no-bailouts": {"value":null,"rationale":"","sources":[]},
     "no-business-privileges": {"value":null,"rationale":"","sources":[]},
@@ -374,13 +395,14 @@
     "no-duty-to-obey": {"value":null,"rationale":"","sources":[]},
     "no-fault-divorce": {"value":null,"rationale":"","sources":[]},
     "no-fixed-category-of-women": {"value":null,"rationale":"","sources":[]},
-    "no-foreign-bases": {"value":null,"rationale":"","sources":[]},
+    "no-foreign-bases": {"value":2,"rationale":"The fatwa says the US has been 'turning its bases in the Peninsula into a spearhead' against neighbouring Muslim peoples (s5), so it opposes foreign bases on Muslim territory.","sources":["s5"]},
     "no-land-for-peace": {"value":null,"rationale":"","sources":[]},
     "no-nuclear-weapons-on-territory": {"value":null,"rationale":"","sources":[]},
     "no-religion-state-schools": {"value":null,"rationale":"","sources":[]},
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
@@ -414,6 +436,7 @@
     "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
     "political-decisions-consensus": {"value":null,"rationale":"","sources":[]},
     "political-elite-corrupt": {"value":null,"rationale":"","sources":[]},
+    "political-violence-legitimate": {"value":2,"rationale":"The fatwa makes killing Americans a duty to liberate the holy mosques and move their armies out of Muslim lands (s5); Galanaki describes Islamic terrorism as first and foremost a political movement that uses violence for political aims (s2).","sources":["s2","s5"]},
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
@@ -421,6 +444,7 @@
     "population-causes-poverty": {"value":null,"rationale":"","sources":[]},
     "population-transfer": {"value":null,"rationale":"","sources":[]},
     "positive-liberty": {"value":null,"rationale":"","sources":[]},
+    "power-shapes-accepted-knowledge": {"value":null,"rationale":"","sources":[]},
     "power-sharing-divided-societies": {"value":null,"rationale":"","sources":[]},
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
@@ -449,6 +473,7 @@
     "public-money-creation": {"value":null,"rationale":"","sources":[]},
     "public-ownership": {"value":null,"rationale":"","sources":[]},
     "public-service-media": {"value":null,"rationale":"","sources":[]},
+    "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
     "punish-blasphemy": {"value":null,"rationale":"","sources":[]},
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
     "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
@@ -465,6 +490,7 @@
     "recall-officials": {"value":null,"rationale":"","sources":[]},
     "recallable-delegates": {"value":null,"rationale":"","sources":[]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
+    "recognize-territorial-claims-from-conquest": {"value":null,"rationale":"","sources":[]},
     "reduce-immigration": {"value":null,"rationale":"","sources":[]},
     "refugee-return": {"value":null,"rationale":"","sources":[]},
     "refuse-lender-austerity": {"value":null,"rationale":"","sources":[]},
@@ -484,8 +510,8 @@
     "religious-dress-in-state": {"value":null,"rationale":"","sources":[]},
     "religious-equal-recognition": {"value":null,"rationale":"","sources":[]},
     "religious-exemptions": {"value":null,"rationale":"","sources":[]},
-    "religious-nation": {"value":null,"rationale":"","sources":[]},
-    "religious-offensive-war": {"value":null,"rationale":"","sources":[]},
+    "religious-nation": {"value":2,"rationale":"Galanaki: 'Islamic terrorism's goal is the creation of a nation for all Muslims, an Islamic State' (s2).","sources":["s2"]},
+    "religious-offensive-war": {"value":2,"rationale":"Bin Ladin's view as reported by the 9/11 Commission is that America 'must be converted or destroyed' (s4); Galanaki says that once political aims are achieved, terrorists aim at 'a state that the Islamic law (Shariah) will be implemented' (s2).","sources":["s2","s4"]},
     "remove-indigenous-peoples": {"value":null,"rationale":"","sources":[]},
     "remove-other-ethnic-groups-from-country": {"value":null,"rationale":"","sources":[]},
     "rent-control": {"value":null,"rationale":"","sources":[]},
@@ -494,7 +520,7 @@
     "reserved-seats-excluded-groups": {"value":null,"rationale":"","sources":[]},
     "residents-only-property": {"value":null,"rationale":"","sources":[]},
     "resist-lawless-ruler": {"value":null,"rationale":"","sources":[]},
-    "resist-oppression-despite-death": {"value":null,"rationale":"","sources":[]},
+    "resist-oppression-despite-death": {"value":null,"sources":[],"rationale":""},
     "resources-common-ownership": {"value":null,"rationale":"","sources":[]},
     "restore-past-order": {"value":null,"rationale":"","sources":[]},
     "restrict-conversion": {"value":null,"rationale":"","sources":[]},
@@ -512,6 +538,7 @@
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
     "reunify-divided-nation": {"value":null,"rationale":"","sources":[]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
+    "revolution-legitimate": {"value":null,"rationale":"","sources":[]},
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
@@ -533,13 +560,14 @@
     "self-interest-moral": {"value":null,"rationale":"","sources":[]},
     "self-ownership": {"value":null,"rationale":"","sources":[]},
     "self-reliance-over-aid": {"value":null,"rationale":"","sources":[]},
-    "separate-church-state": {"value":null,"rationale":"","sources":[]},
+    "separate-church-state": {"value":-2,"rationale":"Galanaki: 'The separation of state and religion is a phenomenon that is opposed to Islam' (s2).","sources":["s2"]},
     "separated-powers": {"value":null,"rationale":"","sources":[]},
     "settler-state-colonial": {"value":null,"rationale":"","sources":[]},
     "sex-ed-in-schools": {"value":null,"rationale":"","sources":[]},
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
@@ -586,14 +614,18 @@
     "taxation-theft": {"value":null,"rationale":"","sources":[]},
     "tech-solves-problems": {"value":null,"rationale":"","sources":[]},
     "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
+    "technology-design-reflects-political-interests": {"value":null,"rationale":"","sources":[]},
     "term-limits": {"value":null,"rationale":"","sources":[]},
     "territorial-expansion": {"value":null,"rationale":"","sources":[]},
+    "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
     "total-state": {"value":null,"rationale":"","sources":[]},
     "totalitarianisms-equivalent": {"value":null,"rationale":"","sources":[]},
     "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
     "traditional-family": {"value":null,"rationale":"","sources":[]},
     "treaties-binding": {"value":null,"rationale":"","sources":[]},
+    "troops-home-from-abroad": {"value":2,"rationale":"The fatwa calls for the Americans' armies to 'move out of all the lands of Islam' (s5).","sources":["s5"]},
+    "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
     "unbreakable-encryption": {"value":null,"rationale":"","sources":[]},
     "unbroken-national-continuity": {"value":null,"rationale":"","sources":[]},
     "uniform-civil-code": {"value":null,"rationale":"","sources":[]},
@@ -607,6 +639,7 @@
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
     "unreligious-rulers-fought": {"value":1,"rationale":"Galanaki reports that the jihad behind it is aimed at Muslim governments that follow Western models and at Muslims who do not embrace what the attackers call the true Islam.","sources":["s2"]},
     "vanguard-party": {"value":null,"rationale":"","sources":[]},
+    "voluntary-union-payments-at-work": {"value":null,"rationale":"","sources":[]},
     "vote-at-sixteen": {"value":null,"rationale":"","sources":[]},
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
     "voter-id": {"value":null,"rationale":"","sources":[]},
@@ -637,6 +670,38 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "missingStatements": [],
-  "notes": "Themes searched: definitions of religious and Islamic terrorism, the aims (caliphate, sharia), targets, justification in theology, the terminology debate. Sources that define the term describe acts and aims and say nothing on the economy, the structure of government, rights, the family or ecology. The full text of Jackson (paywalled) was not available; the DHS report and Galanaki were downloaded and read locally. Texts of al-Qaeda and the Islamic State belong to Salafi jihadism and Jihadism and were not used to answer."
+  "passes": [
+    {
+      "auditor": "claude-sonnet-5-5",
+      "auditedAt": "2026-11-06"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-11-30"
+    }
+  ],
+  "summary": "Islamic terrorism is violence against civilians and others carried out by armed groups and individuals who justify it in Islamic religious terms, most often as jihad. The 9/11 Commission Report calls the threat Islamist terrorism, centred on al-Qaeda and its ideology. Galanaki names its religious goals as an Islamic state and a caliphate under sharia. The 1998 World Islamic Front fatwa, the primary text, declares that killing Americans, civilian and military, is an individual duty for every Muslim. The term itself is contested.",
+  "scope": "The violence that its defining sources describe as carried out in the name of Islam by armed groups and individuals, centred on al-Qaeda and its affiliates from the 1990s on: the 9/11 Commission Report's 'Islamist terrorism' (s4), Galanaki's account of its religious goals (s2), the 1998 World Islamic Front fatwa (s5) as presented in a scholarly volume titled The Theory and Practice of Islamic Terrorism (s6), and the DHS terminology report (s7). It excludes Islam and mainstream Muslim thought (the 9/11 Commission says 'Islam is not the enemy'), Islamism as a political movement, state terrorism, and the separately catalogued Qutbist and Salafi jihadist strands. Jackson's critique of the term is a source about the term, not a position of the ideology, so it answers nothing.",
+  "furtherReading": [
+    {
+      "title": "The 9/11 Commission Report",
+      "url": "https://www.govinfo.gov/content/pkg/GPO-911REPORT/pdf/GPO-911REPORT.pdf",
+      "note": "The official US account, which names the threat as Islamist terrorism and describes al-Qaeda's ideology and the 1998 fatwa."
+    },
+    {
+      "title": "World Islamic Front Statement Urging Jihad Against Jews and Crusaders (1998), FAS copy",
+      "url": "https://irp.fas.org/world/para/docs/980223-fatwa.htm",
+      "note": "The 1998 fatwa itself, the clearest primary statement of the violence's justification, with the FAS note on its context."
+    },
+    {
+      "title": "Maria Galanaki, Is 'Islamism' a major cause of terrorism? (KEDISA, 2018)",
+      "url": "https://kedisa.gr/wp-content/uploads/2018/03/Research_no_21_Galanaki.pdf",
+      "note": "A short overview of the religious goals and justifications of Islamic terrorism and the debate over its causes."
+    },
+    {
+      "title": "Richard Jackson, Constructing Enemies: 'Islamic Terrorism' in Political and Academic Discourse (2007)",
+      "url": "https://www.cambridge.org/core/journals/government-and-opposition/article/constructing-enemies-islamic-terrorism-in-political-and-academic-discourse/03F66A226F5162FCAB08CF6DAB53664E",
+      "note": "A critical account of the term itself and of the debate over whether it is accurate or useful."
+    }
+  ]
 }
