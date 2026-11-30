@@ -62,6 +62,15 @@ function checkArgs(args) {
   return "";
 }
 
+// A file that isn't there: the folder's files, so a mistyped name can be corrected (the pilots guessed names).
+function missing(p, abs) {
+  const dir = path.dirname(abs);
+  let names = []; try { names = fs.readdirSync(dir).filter((n) => !n.endsWith(".gz")); } catch {}
+  return `${p}: no such file${names.length ? `. ${path.relative(ROOT, dir).startsWith("..") ? dir : path.relative(ROOT, dir)}/ holds: ${names.slice(0, 40).join(" | ")}` : ""}`;
+}
+// A bare file name after --in or --lines is looked up among the subject's saved sources and downloaded books.
+const OWN = [path.join(ROOT, "scratchpad", "sources", ID), path.join(CORPORA, "ideology-books", ID), path.join(CORPORA, "people-books", ID)];
+const ownFile = (x) => !String(x).includes("/") && !fs.existsSync(path.resolve(ROOT, String(x))) ? OWN.map((d) => path.join(d, String(x))).find((f) => fs.existsSync(f)) : undefined;
 function unreadable(p) {
   const abs = resolve(p);
   if (abs === DRAFT) return "Your draft is read with show_draft, and the statements left to answer with statements.";
@@ -128,7 +137,7 @@ const TOOLS = {
     call: ({ path: p, from, to }) => {
       const abs = readable(p || "");
       if (!abs) return { error: unreadable(p || "") };
-      if (!fs.existsSync(abs)) return { error: `${p}: no such file or directory` };
+      if (!fs.existsSync(abs)) return { error: missing(p, abs) };
       if (fs.statSync(abs).isDirectory()) return { text: fs.readdirSync(abs, { withFileTypes: true }).map((e) => e.name + (e.isDirectory() ? "/" : "")).sort().join("\n") || "(empty)" };
       let buf = fs.readFileSync(abs);
       if (abs.endsWith(".gz")) buf = require("zlib").gunzipSync(buf);
@@ -199,8 +208,8 @@ async function callTool(name, input) {
   // A first arg equal to the id with nothing after it, or only options, is the search itself (passages "reactionary").
   const a = input.args;
   if (Array.isArray(a) && a.length > 1 && !String(a[1]).startsWith("-") && (a[0] === ID || path.resolve(ROOT, String(a[0])) === DRAFT)) input = { ...input, args: a.slice(1) };
+  if (Array.isArray(input.args)) input = { ...input, args: input.args.map((x) => { const r = resolve(x); return r !== path.resolve(ROOT, String(x)) && /^(\/|reference)/.test(String(x)) ? r : ownFile(x) || x; }) };
   const args = [...(input.args || [])];
-  if (Array.isArray(input.args)) input = { ...input, args: input.args.map((x) => { const r = resolve(x); return r !== path.resolve(ROOT, String(x)) && /^(\/|reference)/.test(String(x)) ? r : x; }) };
   const bad = name === "wikipedia" || name === "youtube" || name === "gutenberg" || name === "fetch_page" ? "" : checkArgs(args);
   if (bad) return { error: bad };
   try { return await t.call(input || {}); } catch (e) { return { error: e.message }; }
