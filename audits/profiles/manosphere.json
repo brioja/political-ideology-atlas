@@ -1,38 +1,14 @@
 {
   "id": "manosphere",
   "name": "Manosphere",
-  "auditedAt": "2026-11-06",
-  "auditor": "claude-sonnet-5-5",
-  "rules": 3,
-  "summary": "The manosphere is a loose online network of men's rights, pick-up artist, Men Going Their Own Way and incel communities that share a 'red pill' view that men, not women, are the disadvantaged sex and that feminism has feminised society. It holds that gender differences are biological, defends traditional gender roles and the traditional family, and treats feminism and sometimes the welfare state as destroyers of family and society. Its sources say little on economics, foreign affairs or government structure.",
-  "scope": "The online network the scholarship names the manosphere (Lilly's taxonomy of MRA, MGTOW, PUA and incel communities, as used by Horta Ribeiro et al.) and its own writing, taken as the shared worldview they describe: the red-pill belief that women hold more power than men and that masculinity is under siege. Where the communities diverge (for example on gay rights or marriage) the answer is a split or null. It excludes the offline men's rights movement, which has its own entry, except where Lilly describes positions the whole network holds.",
-  "wikipedia": "https://en.wikipedia.org/wiki/Manosphere",
-  "furtherReading": [
-    {
-      "title": "The Evolution of the Manosphere Across the Web",
-      "url": "https://arxiv.org/pdf/2001.07600",
-      "note": "Open-access large-scale study of its communities, with a short taxonomy."
-    },
-    {
-      "title": "'The World is Not a Safe Place for Men': The Representational Politics of the Manosphere",
-      "url": "https://ruor.uottawa.ca/server/api/core/bitstreams/1eee5112-7f22-4ffc-a49d-a978a56bed05/content",
-      "note": "Thesis analysing what manosphere writers actually argue."
-    },
-    {
-      "title": "Return Of Kings, About",
-      "url": "https://web.archive.org/web/2018/https://www.returnofkings.com/about",
-      "note": "A manosphere site's own statement of its tenets."
-    }
+  "auditedAt": "2026-11-30",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
   ],
+  "rules": 8,
+  "wikipedia": "https://en.wikipedia.org/wiki/Manosphere",
   "sources": [
-    {
-      "id": "s1",
-      "kind": "primary",
-      "title": "Return Of Kings, About (the site's statement of 'neomasculinity' tenets)",
-      "author": "Return Of Kings (Roosh Valizadeh, publisher)",
-      "url": "https://web.archive.org/web/2018/https://www.returnofkings.com/about",
-      "usedFor": "Stated tenets on sex differences, family, feminism and welfare."
-    },
     {
       "id": "s2",
       "kind": "scholarly",
@@ -48,6 +24,30 @@
       "author": "Horta Ribeiro et al. (ICWSM 2021)",
       "url": "https://arxiv.org/pdf/2001.07600",
       "usedFor": "Definition and taxonomy of the manosphere."
+    },
+    {
+      "id": "s4",
+      "kind": "scholarly",
+      "title": "Mapping the Neo-Manosphere(s): New Directions for Research (Men and Masculinities, 2025; open-access PDF in the DORAS repository)",
+      "author": "Vivian Gerrand, Debbie Ging, Joshua M. Roose and Michael Flood",
+      "url": "https://doras.dcu.ie/31449/1/gerrand-et-al-2025-mapping-the-neo-manosphere(s)-new-directions-for-research.pdf",
+      "usedFor": "Defines the manosphere as a diverse ecosystem of online anti-feminist and male supremacist groups; lists its early subgroups; describes its later developments (platform migration, manfluencers, ethnic and ideological diversification)."
+    },
+    {
+      "id": "s5",
+      "kind": "scholarly",
+      "title": "Drinking male tears: language, the manosphere, and networked harassment (Feminist Media Studies, 2018; author-hosted PDF)",
+      "author": "Alice E. Marwick and Robyn Caplan",
+      "url": "https://tiara.org/wp-content/uploads/2018/05/Marwick_Caplan_Drinking-male-tears-language-the-manosphere-and-networked-harassment.pdf",
+      "usedFor": "Describes the manosphere as a loose online network of blogs, podcasts and forums linked to pick-up artists, men's rights activists and anti-feminists; analyses its discourse of misandry and feminism as a man-hating movement."
+    },
+    {
+      "id": "s6",
+      "kind": "scholarly",
+      "title": "The Incel Rebellion: The Rise of the Manosphere and the Virtual War Against Women (Emerald, 2021; archive.org copy of the full text; book page archive.org/details/the-incel-rebellion-the-rise-of-the-manosphere-and-the-virtual-war-against-women)",
+      "author": "Lisa Sugiura",
+      "url": "https://archive.org/download/the-incel-rebellion-the-rise-of-the-manosphere-and-the-virtual-war-against-women/The%20Incel%20Rebellion%20The%20Rise%20of%20the%20Manosphere%20and%20the%20Virtual%20War%20Against%20Women_djvu.txt",
+      "usedFor": "Book-length scholarly account of the manosphere: its origins (chapter 2), the uniting feature of antipathy to feminism and a sense of male victimisation, the misandry theme, and its subgroups (MRAs, fathers' rights groups, PUAs, MGTOW, incels)."
     }
   ],
   "answers": {
@@ -91,10 +91,12 @@
     "ban-extremist-parties": {"value":null,"rationale":"","sources":[]},
     "ban-interest": {"value":null,"rationale":"","sources":[]},
     "ban-patents-on-life": {"value":null,"rationale":"","sources":[]},
+    "ban-spanking": {"value":null,"rationale":"","sources":[]},
     "basic-income": {"value":null,"rationale":"","sources":[]},
     "bound-labor": {"value":null,"rationale":"","sources":[]},
     "boycott-minority-shops": {"value":null,"rationale":"","sources":[]},
     "budget-needs-parliament": {"value":null,"rationale":"","sources":[]},
+    "build-apartments-freely": {"value":null,"rationale":"","sources":[]},
     "bypass-parties-groups": {"value":null,"rationale":"","sources":[]},
     "capital-controls": {"value":null,"rationale":"","sources":[]},
     "capitalism-adapts": {"value":null,"rationale":"","sources":[]},
@@ -144,13 +146,14 @@
     "country-wealth-only-from-land": {"value":null,"rationale":"","sources":[]},
     "courts-bound-by-majority": {"value":null,"rationale":"","sources":[]},
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
+    "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
     "culture-before-state": {"value":null,"rationale":"","sources":[]},
     "cultures-equal-different": {"value":null,"rationale":"","sources":[]},
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
-    "decent-living-guarantee": {"value":-1,"rationale":"Return Of Kings tenet 7 says socialism and feminism aim to impoverish the state through large welfare entitlements, and Lilly quotes writers casting the welfare state as a substitute father paying single mothers; the MRA programme calls for ending aid programmes that serve only women, which is narrower than cutting welfare generally.","sources":["s1","s2"],"auditor":"claude-opus-5-5"},
+    "decent-living-guarantee": {"value":null,"rationale":"","sources":[]},
     "decide-locally": {"value":null,"rationale":"","sources":[]},
     "defeat-communism": {"value":null,"rationale":"","sources":[]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
@@ -201,10 +204,11 @@
     "equal-conscription": {"value":1,"rationale":"Lilly lists male-only selective service among the MRA subculture's issues and quotes writers citing military conscription as evidence that men are disadvantaged; the sources do not say whether the fix is to include women or to end the draft, and either satisfies this statement.","sources":["s2"]},
     "equal-moral-worth": {"value":null,"rationale":"","sources":[]},
     "equal-outcomes": {"value":null,"rationale":"","sources":[]},
-    "equal-parenting": {"value":null,"rationale":"","sources":[]},
+    "equal-parenting": {"value":1,"rationale":"Lilly calls the fathers' rights campaign for maintaining visitation rights or sharing or gaining custody 'laudable goals', and Sugiura says Fathers for Justice seeks to ensure fathers have access to their children when relationships break down.","sources":["s2","s6"]},
     "ethnic-nation": {"value":null,"rationale":"","sources":[]},
+    "ethnicity-statistics": {"value":null,"rationale":"","sources":[]},
     "every-country-ready-for-democracy": {"value":null,"rationale":"","sources":[]},
-    "evolved-behavioural-sex-differences": {"value":2,"rationale":"Return Of Kings tenet 1 says men and women differ genetically in body and mind and that sex roles evolved in all mammals, humans included; Lilly records evolutionary arguments across the PUA and MRA writing.","sources":["s1","s2"]},
+    "evolved-behavioural-sex-differences": {"value":1,"rationale":"Gerrand et al. describe evolutionary psychology as the disputed science on which most manosphere, anti-feminist and incel arguments are based.","sources":["s4"]},
     "exclude-trans-women-women-only-spaces": {"value":null,"rationale":"","sources":[]},
     "existential-risk-priority": {"value":null,"rationale":"","sources":[]},
     "exit-over-voice": {"value":null,"rationale":"","sources":[]},
@@ -214,7 +218,7 @@
     "extrajudicial-killing": {"value":null,"rationale":"","sources":[]},
     "family-wage": {"value":null,"rationale":"","sources":[]},
     "farm-price-support": {"value":null,"rationale":"","sources":[]},
-    "femininity-compatible-with-feminism": {"value":-1,"rationale":"Lilly finds manosphere writers saying feminism and the sexual revolution masculinise women and destroy femininity, and Return Of Kings says it wants men masculine and women feminine against feminist androgyny.","sources":["s1","s2"]},
+    "femininity-compatible-with-feminism": {"value":null,"rationale":"","sources":[]},
     "filial-duty": {"value":null,"rationale":"","sources":[]},
     "financial-transactions-tax": {"value":null,"rationale":"","sources":[]},
     "fiscal-rules-binding": {"value":null,"rationale":"","sources":[]},
@@ -223,8 +227,10 @@
     "force-without-un": {"value":null,"rationale":"","sources":[]},
     "foreign-land-ownership": {"value":null,"rationale":"","sources":[]},
     "foreign-partition-plot": {"value":null,"rationale":"","sources":[]},
+    "foreign-policy-non-interference": {"value":null,"rationale":"","sources":[]},
     "foreign-residents-local-vote": {"value":null,"rationale":"","sources":[]},
     "foreign-takeover-block": {"value":null,"rationale":"","sources":[]},
+    "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[]},
     "four-day-week": {"value":null,"rationale":"","sources":[]},
     "free-basic-services-for-all": {"value":null,"rationale":"","sources":[]},
     "free-economic-experiment": {"value":null,"rationale":"","sources":[]},
@@ -238,7 +244,7 @@
     "gender-equality-agencies": {"value":null,"rationale":"","sources":[]},
     "gender-identity-recognition": {"value":null,"rationale":"","sources":[]},
     "gender-parity-bodies": {"value":-1,"rationale":"The MRA programme Lilly records includes abolishing sex-based affirmative action programmes, which opposes legally required parity of women and men in public bodies.","sources":["s2"]},
-    "gender-social-construct": {"value":-2,"rationale":"Lilly finds MRA and PUA writers alike equating gender with biology and denying it is socially constructed ('masculinity is what men are like'); Return Of Kings tenet 4 makes testosterone the biological cause of masculinity.","sources":["s1","s2"]},
+    "gender-social-construct": {"value":-1,"rationale":"The sources ground the manosphere's arguments in evolutionary psychology, on which most manosphere, anti-feminist and incel arguments are based (s4), and say the men's rights movement it grew from is thought to embrace essentialist and biologically determinist accounts of gender (s2). That gives a rejection of the claim that gender is primarily a social construct.","sources":["s2","s4"]},
     "gendered-self-government": {"value":null,"rationale":"","sources":[]},
     "generational-constitutional-review": {"value":null,"rationale":"","sources":[]},
     "gm-crops": {"value":null,"rationale":"","sources":[]},
@@ -246,6 +252,7 @@
     "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
     "gradual-change": {"value":null,"rationale":"","sources":[]},
+    "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":null,"rationale":"","sources":[]},
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
@@ -277,6 +284,7 @@
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
+    "initiating-nondefensive-force-unjustified": {"value":null,"rationale":"","sources":[]},
     "institutions-fit-civilization": {"value":null,"rationale":"","sources":[]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":null,"rationale":"","sources":[]},
@@ -327,6 +335,8 @@
     "means-match-ends": {"value":null,"rationale":"","sources":[]},
     "media-academia-power": {"value":null,"rationale":"","sources":[]},
     "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
+    "military-force-beyond-defence": {"value":null,"rationale":"","sources":[]},
+    "military-force-for-human-rights": {"value":null,"rationale":"","sources":[]},
     "military-guardian-role": {"value":null,"rationale":"","sources":[]},
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
     "military-superiority": {"value":null,"rationale":"","sources":[]},
@@ -339,10 +349,12 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":null,"rationale":"","sources":[]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
+    "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
     "nation-first": {"value":null,"rationale":"","sources":[]},
     "national-church-status": {"value":null,"rationale":"","sources":[]},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
@@ -373,6 +385,7 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
@@ -406,6 +419,7 @@
     "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
     "political-decisions-consensus": {"value":null,"rationale":"","sources":[]},
     "political-elite-corrupt": {"value":null,"rationale":"","sources":[]},
+    "political-violence-legitimate": {"value":null,"rationale":"","sources":[]},
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
@@ -413,9 +427,10 @@
     "population-causes-poverty": {"value":null,"rationale":"","sources":[]},
     "population-transfer": {"value":null,"rationale":"","sources":[]},
     "positive-liberty": {"value":null,"rationale":"","sources":[]},
+    "power-shapes-accepted-knowledge": {"value":null,"rationale":"","sources":[]},
     "power-sharing-divided-societies": {"value":null,"rationale":"","sources":[]},
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
-    "premarital-sex": {"value":null,"rationale":"","sources":[]},
+    "premarital-sex": {"value":-1,"rationale":"Lilly quotes PUA writers who say women with an active sexual past are tainted forever and unfit to be wives or mothers, which the sources present as PUA discourse rather than the whole manosphere.","sources":["s2"]},
     "preserve-contested-monuments": {"value":null,"rationale":"","sources":[]},
     "preserve-national-culture": {"value":null,"rationale":"","sources":[]},
     "press-owned-by-wealth": {"value":null,"rationale":"","sources":[]},
@@ -441,6 +456,7 @@
     "public-money-creation": {"value":null,"rationale":"","sources":[]},
     "public-ownership": {"value":null,"rationale":"","sources":[]},
     "public-service-media": {"value":null,"rationale":"","sources":[]},
+    "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
     "punish-blasphemy": {"value":null,"rationale":"","sources":[]},
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
     "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
@@ -457,7 +473,8 @@
     "recall-officials": {"value":null,"rationale":"","sources":[]},
     "recallable-delegates": {"value":null,"rationale":"","sources":[]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
-    "reduce-immigration": {"value":null,"rationale":"","sources":[]},
+    "recognize-territorial-claims-from-conquest": {"value":null,"rationale":"","sources":[]},
+    "reduce-immigration": {"value":1,"rationale":"Lilly reports that Roosh V's blog posts fiercely articulate anti-immigration stances, and that manosphere writers back Trump because only he will combat threats from refugees and immigrants.","sources":["s2"]},
     "refugee-return": {"value":null,"rationale":"","sources":[]},
     "refuse-lender-austerity": {"value":null,"rationale":"","sources":[]},
     "refuse-to-join-illegitimate-government": {"value":null,"rationale":"","sources":[]},
@@ -488,7 +505,7 @@
     "resist-lawless-ruler": {"value":null,"rationale":"","sources":[]},
     "resist-oppression-despite-death": {"value":null,"rationale":"","sources":[]},
     "resources-common-ownership": {"value":null,"rationale":"","sources":[]},
-    "restore-past-order": {"value":null,"rationale":"","sources":[]},
+    "restore-past-order": {"value":1,"rationale":"Sugiura says MRAs want a return to traditional values, and its wider account of the manosphere sets this against feminist-driven change.","sources":["s6"]},
     "restrict-conversion": {"value":null,"rationale":"","sources":[]},
     "restrict-foreign-funding": {"value":null,"rationale":"","sources":[]},
     "restrict-freedoms-for-growth": {"value":null,"rationale":"","sources":[]},
@@ -504,6 +521,7 @@
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
     "reunify-divided-nation": {"value":null,"rationale":"","sources":[]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
+    "revolution-legitimate": {"value":null,"rationale":"","sources":[]},
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
@@ -529,9 +547,10 @@
     "separated-powers": {"value":null,"rationale":"","sources":[]},
     "settler-state-colonial": {"value":null,"rationale":"","sources":[]},
     "sex-ed-in-schools": {"value":null,"rationale":"","sources":[]},
-    "sex-socially-constructed": {"value":-2,"rationale":"The manosphere treats sex differences as biological reality and rejects constructionist accounts of gender (Lilly), which leaves no room for sex itself being constructed.","sources":["s1","s2"]},
+    "sex-socially-constructed": {"value":-1,"rationale":"The sources ground the manosphere's arguments in evolutionary psychology, which they say most manosphere, anti-feminist and incel arguments are based on (s4), and say the men's rights movement it grew from is thought to embrace essentialist and biologically determinist accounts of gender (s2). That gives a rejection of the claim that sex is socially constructed; the incel-only passages are not used.","sources":["s4","s2"]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
     "shared-marital-authority": {"value":-1,"rationale":"Lilly reports manosphere writers arguing that families are stronger and more moral when led by an authoritative father figure, with traditional gender roles; the sources do not frame it as a statement about marital authority in law.","sources":["s2"]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
@@ -545,7 +564,7 @@
     "socialism-needs-revolutionary-war": {"value":null,"rationale":"","sources":[]},
     "socialism-needs-workers-power": {"value":null,"rationale":"","sources":[]},
     "socialism-one-country": {"value":null,"rationale":"","sources":[]},
-    "socialized-care": {"value":null,"rationale":"","sources":[]},
+    "socialized-care": {"value":-1,"rationale":"Lilly says MRAs and PUAs take issue with the government taking over the responsibilities of the family unit, which they see as the ideal tool for raising children.","sources":["s2"]},
     "socialized-markets": {"value":null,"rationale":"","sources":[]},
     "soldiers-refuse-war": {"value":null,"rationale":"","sources":[]},
     "sovereign-above-law": {"value":null,"rationale":"","sources":[]},
@@ -578,14 +597,18 @@
     "taxation-theft": {"value":null,"rationale":"","sources":[]},
     "tech-solves-problems": {"value":null,"rationale":"","sources":[]},
     "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
+    "technology-design-reflects-political-interests": {"value":null,"rationale":"","sources":[]},
     "term-limits": {"value":null,"rationale":"","sources":[]},
     "territorial-expansion": {"value":null,"rationale":"","sources":[]},
+    "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
     "total-state": {"value":null,"rationale":"","sources":[]},
     "totalitarianisms-equivalent": {"value":null,"rationale":"","sources":[]},
     "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
-    "traditional-family": {"value":2,"rationale":"Lilly finds MRA and PUA writers championing the traditional nuclear, patriarchal family as the best form of family organization and the basis of a strong society, and Return Of Kings tenet 3 credits past traditions with a net benefit to the family unit; MGTOW writers reject marriage for themselves but do not argue against the family as such.","sources":["s1","s2"]},
+    "traditional-family": {"value":1,"rationale":"Sugiura says tradcons in the manosphere advocate traditional values such as family morality, and trad-wives in the manosphere want men as breadwinners and women as homemakers.","sources":["s6"]},
     "treaties-binding": {"value":null,"rationale":"","sources":[]},
+    "troops-home-from-abroad": {"value":null,"rationale":"","sources":[]},
+    "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
     "unbreakable-encryption": {"value":null,"rationale":"","sources":[]},
     "unbroken-national-continuity": {"value":null,"rationale":"","sources":[]},
     "uniform-civil-code": {"value":null,"rationale":"","sources":[]},
@@ -599,6 +622,7 @@
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
     "unreligious-rulers-fought": {"value":null,"rationale":"","sources":[]},
     "vanguard-party": {"value":null,"rationale":"","sources":[]},
+    "voluntary-union-payments-at-work": {"value":null,"rationale":"","sources":[]},
     "vote-at-sixteen": {"value":null,"rationale":"","sources":[]},
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
     "voter-id": {"value":null,"rationale":"","sources":[]},
@@ -615,7 +639,7 @@
     "women-must-cover": {"value":null,"rationale":"","sources":[]},
     "women-organise-apart-from-men": {"value":null,"rationale":"","sources":[]},
     "women-property-inheritance": {"value":null,"rationale":"","sources":[]},
-    "women-suffrage": {"value":null,"rationale":"","sources":[]},
+    "women-suffrage": {"value":-1,"rationale":"Lilly documents PUA-discourse contributors, including a Return of Kings post, arguing that women should not be allowed to vote; she describes these as instances in the discourse rather than its core.","sources":["s2"]},
     "work-centre-of-life": {"value":null,"rationale":"","sources":[]},
     "work-for-welfare": {"value":null,"rationale":"","sources":[]},
     "worker-farmer-alliance": {"value":null,"rationale":"","sources":[]},
@@ -629,8 +653,152 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "missingStatements": [],
-  "notes": "Few answers because the sources describe a shared grievance worldview, not programmes. Searched themes: gender and family (covered), welfare, conscription, hate speech, sex work, abortion, marriage law, sexuality, suffrage (a single Return Of Kings writer's call to end women's voting is one voice, not a network position, so null), religion, economy, foreign affairs and government. Divorce and custody reform is a stated MRA concern but no statement here says what the reform is. Colour is a guess. Lilly also records that the network divides on capitalism (most celebrate it, about 6 percent of cases attack it) and on religion, so no economic or secular-religious position is recorded; political support for Trump and links to the alt-right are reported as tendencies, not tenets.",
   "aliases": [],
-  "keyFigures": []
+  "keyFigures": [],
+  "passes": [
+    {
+      "auditor": "claude-sonnet-5-5",
+      "auditedAt": "2026-11-06"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-11-30"
+    }
+  ],
+  "summary": "The manosphere is a loose, decentralised network of online websites, blogs, forums and channels that concentrate on men's issues and masculinity. Its communities (men's rights activists, pick-up artists, men going their own way, incels and fathers' rights groups) differ in their specifics but share an antipathy to feminism and a belief that society is biased against men, that feminine values have corrupted it, and that men are victimised. Sources describe its aim as a return to traditional gender roles in which women are subordinate to men, and place its misogyny and antifeminism at the centre of its ideas.",
+  "scope": "The online manosphere as the defining scholarship describes it: the network of anti-feminist online communities (men's rights activists, pick-up artists, men going their own way, incels, fathers' rights groups), as described in s2 (Lilly 2016), s3 (Horta Ribeiro et al. 2021), s4 (Gerrand et al. 2025), s5 (Marwick and Caplan 2018) and s6 (Sugiura 2021). Covers its stated tenets (antifeminism, the claim that society is biased against men, traditional gender roles, the red-pill framing) across its subcultures. Excludes the offline men's rights movement as an organised political movement, which s2 says is distinct though often confused with the manosphere; the alt-right and far right as such, which the sources say overlap with it but are not the manosphere; and the personal political views of individual influencers, which count only where a defining source states them as the manosphere's. Period: the online ecosystem from the late 2000s to the 2020s, as the sources date it.",
+  "furtherReading": [
+    {
+      "title": "Mapping the Neo-Manosphere(s): New Directions for Research (Gerrand, Ging, Roose and Flood, 2025)",
+      "url": "https://doras.dcu.ie/31449/1/gerrand-et-al-2025-mapping-the-neo-manosphere(s)-new-directions-for-research.pdf",
+      "note": "A recent open-access review of scholarship on the manosphere and how it has changed since the 2010s."
+    },
+    {
+      "title": "Drinking male tears: language, the manosphere, and networked harassment (Marwick and Caplan, 2018)",
+      "url": "https://tiara.org/wp-content/uploads/2018/05/Marwick_Caplan_Drinking-male-tears-language-the-manosphere-and-networked-harassment.pdf",
+      "note": "A short, readable account of the manosphere's language, especially 'misandry' and its networked harassment."
+    },
+    {
+      "title": "The Evolution of the Manosphere Across the Web (Horta Ribeiro et al., 2021)",
+      "url": "https://arxiv.org/pdf/2001.07600",
+      "note": "A data-driven study of how the manosphere's communities on Reddit and other sites changed over time, with a taxonomy of its subgroups."
+    }
+  ],
+  "notFound": [
+    {
+      "work": "Debbie Ging, 'Alphas, Betas, and Incels: Theorizing the Masculinities of the Manosphere' (Men and Masculinities, 2017/2019)",
+      "tried": [
+        {
+          "where": "publisher page (SAGE, DOI 10.1177/1097184X17706401)",
+          "how": "fetched the DOI page: HTTP 403 from every download agent; no Wayback copy"
+        },
+        {
+          "where": "web search for an open-access copy and the DCU repository",
+          "how": "two searches; found only the citation and a DORAS link to the 2025 Gerrand et al. paper, which is a different article"
+        }
+      ]
+    },
+    {
+      "work": "Callum Jones, Verity Trott and Scott Wright, 'Sluts and soyboys: MGTOW and the production of misogynistic online harassment' (New Media & Society, 2020)",
+      "tried": [
+        {
+          "where": "publisher page (SAGE, DOI 10.1177/1461444819887141)",
+          "how": "fetched the DOI page: HTTP 403 from every download agent; no Wayback copy"
+        },
+        {
+          "where": "web search for an open-access copy",
+          "how": "one search; repository listings give only metadata, and the Scribd copy is an unofficial upload, not used"
+        }
+      ]
+    },
+    {
+      "work": "Shawn P. Van Valkenburgh, 'Digesting the Red Pill: Masculinity and Neoliberalism in the Manosphere' (Men and Masculinities, 2021)",
+      "tried": [
+        {
+          "where": "publisher page (SAGE, DOI 10.1177/1097184X18816118)",
+          "how": "fetched the DOI page: HTTP 403 from every download agent; no Wayback copy"
+        },
+        {
+          "where": "web search for an open-access copy",
+          "how": "one search; only the SAGE listing (restricted) and an author profile, no free full text"
+        }
+      ]
+    }
+  ],
+  "missingStatements": [
+    {
+      "text": "Society is biased against men.",
+      "value": 2,
+      "rationale": "Central tenet of the men's rights and manosphere writing: discrimination against men is treated as an established fact of law and institutions (family courts, divorce, labour), so the statement answers agree.",
+      "sources": [
+        "s5",
+        "s2"
+      ],
+      "quotes": [
+        {
+          "text": "the existence of discrimination against men became a central tenet of the men's rights movement",
+          "source": "s5",
+          "where": "s5 line 471"
+        },
+        {
+          "text": "systemic discrimination against men within labor, families",
+          "source": "s5",
+          "where": "s5 line 530"
+        },
+        {
+          "text": "the hugely anti-male/biased divorce and family court system",
+          "source": "s2",
+          "where": "s2 line 1782"
+        }
+      ]
+    },
+    {
+      "text": "Women should be subordinate to men in society.",
+      "value": 2,
+      "rationale": "The sources state that the manosphere wants women to submit to men and a return to traditional values in which women are subordinate to men; this is a forceful, central claim.",
+      "sources": [
+        "s6",
+        "s2"
+      ],
+      "quotes": [
+        {
+          "text": "a return to the traditional values where women are subordinate to men",
+          "source": "s6",
+          "where": "s6 line 2010"
+        },
+        {
+          "text": "the manosphere believes that women ought to submit to men",
+          "source": "s2",
+          "where": "s2 line 3238"
+        },
+        {
+          "text": "need to be controlled by and submit to men",
+          "source": "s2",
+          "where": "s2 line 2044"
+        }
+      ]
+    },
+    {
+      "text": "Feminism has done more harm than good to society.",
+      "value": 2,
+      "rationale": "Opposition to feminism is the defining shared belief of the manosphere; the sources say feminism is blamed for the decline of men and of society, and that the incel worldview rests on the notion that feminism has destroyed society.",
+      "sources": [
+        "s6",
+        "s2"
+      ],
+      "quotes": [
+        {
+          "text": "based on the notion that feminism has destroyed society",
+          "source": "s6",
+          "where": "s6 line 3558"
+        },
+        {
+          "text": "It is blamed for the decline of man and the decline of society",
+          "source": "s2",
+          "where": "s2 line 4810"
+        }
+      ]
+    }
+  ],
+  "notes": "Statements searched by theme against saved sources s2-s6 with passage sweeps. Eleven statements have stated positions; the rest are null where the sources record no position. Answers rest on manosphere-wide passages; incel-only passages were not used to answer for the whole (e.g. race-social-construct is null). Null on political violence (the sources tie encouragement of violence to violence against women, not political violence generally), on conscription (the MRA demand that women be drafted is not a view on conscription), and on democracy (the neoreactionary anti-democracy passage is about a related movement, not the manosphere). missingStatements: three positions that define the manosphere (male victimisation, women's subordination, feminism's harm) with two or more quotes from separate places each. keyFigures and keyWorks are empty: no single figure is presented as the ideology's thought, and The Game is named only as a PUA-subculture text."
 }
