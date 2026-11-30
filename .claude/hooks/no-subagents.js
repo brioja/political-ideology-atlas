@@ -1,5 +1,5 @@
 // PreToolUse guard for audit sessions (Brandon, 2026-11-29: "block sub agents, entirely"): a session does the whole
-// audit itself, on its own model. scripts/lane.js gives it only the audit's tools (LANE_TOOLS); this hook refuses the way left,
+// audit itself, on its own model. scripts/lane.js gives a Claude session only the audit tool server and WebSearch; this hook refuses the way left,
 // a Bash command that starts the claude or codex CLI. Gated on AUDIT_LANE=1; no env var, no effect.
 if (process.env.AUDIT_LANE !== "1") process.exit(0);
 const HEREDOC = /<<-?\s*(['"]?)(\w+)\1([^\n]*)\n[\s\S]*?\n[ \t]*\2[ \t]*(?=\n|$)/g;

@@ -16,7 +16,7 @@ process.stdin.on("data", (d) => (input += d)).on("end", () => {
   if (!j.session_id || !/^[\w-]+$/.test(j.session_id)) return;
   const dir = path.join(process.env.CLAUDE_PROJECT_DIR || path.join(__dirname, "..", ".."), "scratchpad", "lane-out", ".write-reminder");
   const file = path.join(dir, j.session_id);
-  const server = String(j.tool_name || "").startsWith("mcp__audit__"); // scripts/audit-tools.js (lane.js --tool-server)
+  const server = String(j.tool_name || "").startsWith("mcp__audit__"); // scripts/audit-tools.js (lane.js, Claude)
   const wrote = j.tool_name === "mcp__audit__set_answers" || (j.tool_name === "Bash" && WRITES.test(String((j.tool_input || {}).command || "")));
   let n = 0; try { n = +fs.readFileSync(file, "utf8") || 0; } catch {}
   n = wrote ? 0 : n + 1;

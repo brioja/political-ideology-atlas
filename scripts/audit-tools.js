@@ -3,7 +3,7 @@
 // gives a lane session its audit tools and nothing else, in place of Bash, Read, Write, Edit, Grep and Glob plus the
 // hooks that tried to fence those in (no-code-reading, draft-via-scripts, statement-text-only, no-validate-in-lane,
 // no-subagents, no-direct-fetch, no-hook-bypass, no-browser-agent). scripts/lane.js starts it per subject with
-// --tool-server and binds it there:
+// for every Claude session and binds it there:
 //   AUDIT_ID      the subject's id
 //   AUDIT_DRAFT   the draft's path (scratchpad/lane-out/<lane>/<id>.json)
 //   AUDIT_PEOPLE  "1" for a person's audit

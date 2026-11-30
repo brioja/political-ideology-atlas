@@ -31,8 +31,8 @@ a later pass's draft is not a copy of it.
   - `FIX`, with the validate.js errors left once the session marks the draft done. What still fails after the last
     fix round the driver removes itself, unseen by the session (`cleanup.js stripFailing`).
 - **Its draft**, `scratchpad/lane-out/<lane>/<id>.json`, only through scripts: `set-fields.js --show` prints its
-  fields, set-fields.js sets them and set-answers.js writes answers. `.claude/hooks/draft-via-scripts.js` refuses any
-  other tool call naming the draft or `.settled/` (Claude only; the driver passes the path as `AUDIT_DRAFT`). It holds:
+  fields, set-fields.js sets them and set-answers.js writes answers (for Claude, the tools show_draft, set_fields and
+  set_answers; it has no other way to the file). It holds:
   - the audit's sources, aliases, key figure and key works;
   - an empty entry for each open statement, and no other answers.
 - **`<id>.statements.txt`**: each open statement's id and text, by theme (`writeStatements`).
@@ -42,9 +42,9 @@ a later pass's draft is not a copy of it.
   written from it (`scripts/tool-help.js`, checked by test.js).
 - **For Claude only:**
   - `scripts/lane-system-prompt.md`, in place of Claude Code's own system prompt;
-  - the hooks in `.claude/hooks/`, which refuse some actions and add notes (the tool to use, a local corpus to
-    search, a reminder to write answers after 20 tool calls without a set-answers.js write:
-    `write-answers-reminder.js`, which gives the script's usage).
+  - the hooks in `.claude/hooks/` that still apply to its tools: notes on WebSearch (a local corpus to search) and a
+    reminder to write answers after 20 tool calls without a set_answers write (`write-answers-reminder.js`, which
+    gives the tool's usage).
 
 ## What it doesn't see
 
@@ -77,28 +77,26 @@ a later pass's draft is not a copy of it.
   (`cleanup.js nullFailing`, `dropWikipedia`), so a fix round never hears of them. So are aliases it lists with
   the reason REDIRECT or TRANSLATION, Wikipedia's own names, which count already (`dropListedWikipediaNames`).
 - **The site's agree/disagree explanations and notes for each statement.**
-  `.claude/hooks/statement-text-only.js` refuses `statements.json`, `data.js` and `statements-check.js` (Claude only;
-  Codex doesn't read hooks). The wording of its missing statements isn't checked in the audit: Opus and Codex settle
+  Claude's read_text can't reach `statements.json` or `data.js` (not in what it reads, below); for Codex,
+  `.claude/hooks/statement-text-only.js` would refuse them, but Codex doesn't read hooks. The wording of its missing statements isn't checked in the audit: Opus and Codex settle
   it in the statement pass.
 - **The maintainer's context** (`ISOLATED`, `session`):
   - memory, `AGENTS.md` and `CLAUDE.md` (Codex keeps its global `~/.codex/AGENTS.md`);
   - Claude Code's default system prompt, and the "hasn't heard from you" reminder;
   - the maintainer's effort level (sessions run at high).
 - **Anything about other sessions:** what they did or will do, or that other answers exist.
-- **The tools' code** (Claude only): `.claude/hooks/no-code-reading.js` refuses reading `scripts/`, `.claude/` and
-  the corpus tools, pointing to the tool's `--help` (the corpus tools print their header comment, `tools/help.js`). A
-  long output Claude Code saved for the session (`~/.claude/projects/<session>/tool-results/`) is its own and passes.
-- **Tools beyond the audit's** (Claude only): the driver runs it with only Bash, Read, Write, Edit, Grep, Glob,
-  WebSearch, WebFetch and ToolSearch (`LANE_TOOLS`), with no MCP servers or claude.ai connectors (`--strict-mcp-config`,
-  `ENABLE_CLAUDEAI_MCP_SERVERS`), and `.claude/hooks/no-subagents.js` refuses running the `claude` or `codex` CLI from
-  Bash: no subagents, so it does the whole audit itself, on its own model.
+- **The tools' code** (Claude only): read_text reads only the files under "It reads" below, not `scripts/`,
+  `.claude/` or the corpus tools; each tool's description is its `--help`.
+- **Tools beyond the audit's** (Claude only): the driver runs it with only the audit tool server and WebSearch (below),
+  with no other MCP servers or claude.ai connectors (`--strict-mcp-config`, `ENABLE_CLAUDEAI_MCP_SERVERS`): no shell
+  and no subagents, so it does the whole audit itself, on its own model.
 - **What it can't search, and the tools particular sites need.** `get.js` and the fetch hook print the tool to use
   when a session reaches for such a site.
 
-## With `--tool-server` (Claude)
+## Its tools (Claude)
 
-`lane.js --tool-server` replaces the shell and file tools with `scripts/audit-tools.js`, an MCP server bound to the
-subject and its draft, plus WebSearch (`sessionOnce`). Then:
+A Claude session has `scripts/audit-tools.js`, an MCP server bound to the subject and its draft, and WebSearch, in
+place of the shell and file tools (`sessionOnce`). Then:
 
 - **Its tools** are the audit scripts by name (passages, set_answers, set_fields, show_draft, check_quotes, fetch_page,
   wikipedia, youtube, gutenberg, tie_source, drop_source, corpus), `statements`, `read_text`, `notes`, `mark_done`,
