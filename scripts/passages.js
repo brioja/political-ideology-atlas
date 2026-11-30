@@ -188,6 +188,7 @@ const cut = (text, re) => {
 };
 
 if (COUNTS) {
+  if (COUNTS !== "-" && !fs.existsSync(COUNTS)) { console.error(`${COUNTS}: no such file. --counts reads its patterns from a file, one per line ("label: regex" or a bare regex).`); process.exit(1); }
   const pats = fs.readFileSync(COUNTS === "-" ? 0 : COUNTS, "utf8").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"))
     .map((l) => { const m = /^([\w-]+):\s+(.+)$/.exec(l); return m ? { label: m[1], re: regex(m[2]) } : { label: l, re: regex(l) }; });
   const loaded = files.map((f) => [f, units(f)]);

@@ -146,6 +146,7 @@ const draftDir = ["--dir", path.relative(ROOT, OUTDIR)];
 // racism session's ended in a crash) is dropped, before the paths are checked.
 const noDir = (args) => args.filter((a, i) => a !== "--dir" && args[i - 1] !== "--dir" && !/^--dir=/.test(String(a)));
 
+const TOOL_NAMES_HINT = (t) => ["passages", "fetch_page", "wikipedia", "gutenberg", "youtube"].includes(t) ? `; ${t} is a tool of its own, called directly` : "";
 const CORPUS_TOOLS = ["aushansard", "congresstweets", "crec", "euspeech", "hansard", "howtheyvote", "jsonlsearch", "knesset", "legi", "lexfridman", "marxists", "mediasum", "miller", "parlamint", "sots", "trumptweets", "ungdc", "unsc", "voteview", "wef"]
   .filter((t) => fs.existsSync(path.join(CORPORA, "tools", `${t}.js`)));
 
@@ -203,7 +204,7 @@ const TOOLS = {
   corpus: {
     description: `Searches a local corpus with its lookup tool (the corpora's README.md, read with read_text, says what each holds): ${CORPUS_TOOLS.join(", ")}. Pass args ["--help"] for a tool's usage.`,
     schema: { tool: { type: "string", enum: CORPUS_TOOLS }, args: { type: "array", items: { type: "string" } } }, required: ["tool", "args"],
-    call: ({ tool, args }) => CORPUS_TOOLS.includes(tool) ? run(process.execPath, [path.join(CORPORA, "tools", `${tool}.js`), ...args]).then((r) => ({ ...r, text: toolNames(r.text) })) : { error: `no corpus tool "${tool}"` },
+    call: ({ tool, args }) => CORPUS_TOOLS.includes(tool) ? run(process.execPath, [path.join(CORPORA, "tools", `${tool}.js`), ...args]).then((r) => ({ ...r, text: toolNames(r.text) })) : { error: `no corpus tool "${tool}": corpus runs ${CORPUS_TOOLS.join(", ")}${TOOL_NAMES_HINT(tool)}` },
   },
   mark_done: {
     description: "Marks your audit finished, once you have searched for every statement the statements tool lists. The driver then validates the draft and sends back what to fix.",
