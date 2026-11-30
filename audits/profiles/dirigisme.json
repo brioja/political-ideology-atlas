@@ -1,29 +1,13 @@
 {
   "id": "dirigisme",
   "name": "Dirigisme",
-  "auditedAt": "2026-11-05",
-  "auditor": "claude-sonnet-5-5",
-  "rules": 3,
-  "summary": "Dirigisme is the doctrine that the state should lead the economy, directing investment toward priority industries and setting national goals while leaving firms largely in private hands. Its model case is postwar French indicative planning under Jean Monnet, with nationalised energy, transport and banking, multi-year plans and consultation of unions, employers and experts. It rejects laissez-faire and the command economy alike.",
-  "scope": "The profile follows French post-1945 dirigisme (Monnet's Commissariat general du Plan, the first plans to the 1960s), read through Monnet's 1945 note to de Gaulle and the scholarship on the plans. It covers economic policy only; the foreign and social policies of de Gaulle or other dirigiste leaders are excluded, and so are later dirigiste regimes elsewhere (for example East Asian developmental states). Because it is an economic doctrine, most statements outside economics are null.",
-  "wikipedia": "https://en.wikipedia.org/wiki/Dirigisme",
-  "furtherReading": [
-    {
-      "title": "Dirigisme (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Dirigisme",
-      "note": "A short overview of the term and its French origins."
-    },
-    {
-      "title": "French Planning, Charles P. Kindleberger (NBER, 1967)",
-      "url": "https://www.nber.org/system/files/chapters/c1426/c1426.pdf",
-      "note": "A clear contemporary account of how the French plans worked and what they achieved."
-    },
-    {
-      "title": "La planification : idee d'hier ou piste pour demain ? (France Strategie, 2020)",
-      "url": "https://www.strategie-plan.gouv.fr/publications/la-planification-idee-dhier-ou-piste-pour-demain",
-      "note": "A French government analysis of what the Plan was, in French."
-    }
+  "auditedAt": "2026-11-30",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
   ],
+  "rules": 8,
+  "wikipedia": "https://en.wikipedia.org/wiki/Dirigisme",
   "sources": [
     {
       "id": "s1",
@@ -43,11 +27,27 @@
     },
     {
       "id": "s3",
-      "kind": "scholarly",
-      "title": "La planification : idee d'hier ou piste pour demain ?",
-      "author": "France Strategie (Haut-commissariat a la strategie et au plan)",
-      "url": "https://www.strategie-plan.gouv.fr/publications/la-planification-idee-dhier-ou-piste-pour-demain",
-      "usedFor": "History of the Plan: investment priorities, concertation with social partners, the middle way between liberalism and communism."
+      "kind": "reference",
+      "title": "Dirigisme, Encyclopedia of Governance (ed. Mark Bevir), SAGE Reference (abstract page; the article is paywalled)",
+      "author": "SAGE Publications; article by Rebecca Chen (per Britannica's note on its author)",
+      "url": "https://sk.sagepub.com/ency/edvol/embed/governance/chpt/dirigisme",
+      "usedFor": "Definition: derived from French diriger; control of economic activity by the state; origin in France after WWII; typical policies (centralised planning, directed investment, controlling wages and prices, supervising labour markets); still a capitalist economy."
+    },
+    {
+      "id": "s4",
+      "kind": "reference",
+      "title": "Dirigisme, Britannica Money (Encyclopaedia Britannica entry)",
+      "author": "Rebecca Chen; The Editors of Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/topic/dirigisme",
+      "usedFor": "Definition as an approach emphasising the positive role of state intervention; French indicative planning, credit policy, subsidies, national champions; spread to Japan, South Korea, Taiwan; decline in the 1980s."
+    },
+    {
+      "id": "s5",
+      "kind": "reference",
+      "title": "Dirigiste, International Encyclopedia of the Social Sciences (Gale, via Encyclopedia.com)",
+      "author": "International Encyclopedia of the Social Sciences (Gale); entry author not shown in the saved copy",
+      "url": "https://www.encyclopedia.com/social-sciences/applied-and-social-sciences-magazines/dirigiste",
+      "usedFor": "Definition of dirigisme as an economic system dominated by state control of a market economy, distinct from Soviet command planning; French association with de Gaulle as alternative to Soviet and US models; the entry's author is critical of it, so its descriptions are used, not its verdict."
     }
   ],
   "answers": {
@@ -91,10 +91,12 @@
     "ban-extremist-parties": {"value":null,"rationale":"","sources":[]},
     "ban-interest": {"value":null,"rationale":"","sources":[]},
     "ban-patents-on-life": {"value":null,"rationale":"","sources":[]},
+    "ban-spanking": {"value":null,"rationale":"","sources":[]},
     "basic-income": {"value":null,"rationale":"","sources":[]},
     "bound-labor": {"value":null,"rationale":"","sources":[]},
     "boycott-minority-shops": {"value":null,"rationale":"","sources":[]},
     "budget-needs-parliament": {"value":null,"rationale":"","sources":[]},
+    "build-apartments-freely": {"value":null,"rationale":"","sources":[]},
     "bypass-parties-groups": {"value":null,"rationale":"","sources":[]},
     "capital-controls": {"value":null,"rationale":"","sources":[]},
     "capitalism-adapts": {"value":null,"rationale":"","sources":[]},
@@ -102,7 +104,7 @@
     "capitalism-progressive": {"value":null,"rationale":"","sources":[]},
     "censor-art-for-virtue": {"value":null,"rationale":"","sources":[]},
     "central-bank-independence": {"value":null,"rationale":"","sources":[]},
-    "central-planning": {"value":-1,"rationale":"French planning was explicitly indicative rather than imperative, built on market research and left firms free, and is described as far from Soviet Gosplan; it holds that planning can improve a market economy, not replace it.","sources":["s2","s3"]},
+    "central-planning": {"value":null,"rationale":"","sources":[]},
     "change-traditions-that-no-longer-suit": {"value":null,"rationale":"","sources":[]},
     "character-from-environment": {"value":null,"rationale":"","sources":[]},
     "charity-over-state-aid": {"value":null,"rationale":"","sources":[]},
@@ -114,7 +116,7 @@
     "civilians-legitimate-targets": {"value":null,"rationale":"","sources":[]},
     "civilizational-union": {"value":null,"rationale":"","sources":[]},
     "civilizing-tutelage": {"value":null,"rationale":"","sources":[]},
-    "class-collaboration": {"value":1,"rationale":"Monnet said execution needs everyone's collaboration, so employers' and workers' representatives sit with administrators and experts in each sector; the plan was called an economie concertee.","sources":["s1","s3"]},
+    "class-collaboration": {"value":null,"rationale":"","sources":[]},
     "class-struggle-history": {"value":null,"rationale":"","sources":[]},
     "class-struggle-under-socialism": {"value":null,"rationale":"","sources":[]},
     "clerical-rule": {"value":null,"rationale":"","sources":[]},
@@ -144,12 +146,14 @@
     "country-wealth-only-from-land": {"value":null,"rationale":"","sources":[]},
     "courts-bound-by-majority": {"value":null,"rationale":"","sources":[]},
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
+    "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
     "culture-before-state": {"value":null,"rationale":"","sources":[]},
     "cultures-equal-different": {"value":null,"rationale":"","sources":[]},
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
+    "decent-living-guarantee": {"value":null,"rationale":"","sources":[]},
     "decide-locally": {"value":null,"rationale":"","sources":[]},
     "defeat-communism": {"value":null,"rationale":"","sources":[]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
@@ -185,7 +189,7 @@
     "duties-before-rights": {"value":null,"rationale":"","sources":[]},
     "dynastic-succession": {"value":null,"rationale":"","sources":[]},
     "economic-freedom": {"value":null,"rationale":"","sources":[]},
-    "economic-self-sufficiency": {"value":-1,"rationale":"The Fourth Plan's introduction accepts a world of open frontiers and Monnet's plan pays for imports through exports, which does not fit a bloc closed to outside trade.","sources":["s1","s3"]},
+    "economic-self-sufficiency": {"value":null,"rationale":"","sources":[]},
     "economy-in-majority-hands": {"value":null,"rationale":"","sources":[]},
     "educated-out-of-touch": {"value":null,"rationale":"","sources":[]},
     "elective-rulers": {"value":null,"rationale":"","sources":[]},
@@ -202,6 +206,7 @@
     "equal-outcomes": {"value":null,"rationale":"","sources":[]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
     "ethnic-nation": {"value":null,"rationale":"","sources":[]},
+    "ethnicity-statistics": {"value":null,"rationale":"","sources":[]},
     "every-country-ready-for-democracy": {"value":null,"rationale":"","sources":[]},
     "evolved-behavioural-sex-differences": {"value":null,"rationale":"","sources":[]},
     "exclude-trans-women-women-only-spaces": {"value":null,"rationale":"","sources":[]},
@@ -222,8 +227,10 @@
     "force-without-un": {"value":null,"rationale":"","sources":[]},
     "foreign-land-ownership": {"value":null,"rationale":"","sources":[]},
     "foreign-partition-plot": {"value":null,"rationale":"","sources":[]},
+    "foreign-policy-non-interference": {"value":null,"rationale":"","sources":[]},
     "foreign-residents-local-vote": {"value":null,"rationale":"","sources":[]},
     "foreign-takeover-block": {"value":null,"rationale":"","sources":[]},
+    "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[]},
     "four-day-week": {"value":null,"rationale":"","sources":[]},
     "free-basic-services-for-all": {"value":null,"rationale":"","sources":[]},
     "free-economic-experiment": {"value":null,"rationale":"","sources":[]},
@@ -245,6 +252,7 @@
     "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
     "gradual-change": {"value":null,"rationale":"","sources":[]},
+    "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":null,"rationale":"","sources":[]},
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
@@ -273,9 +281,10 @@
     "indirect-election": {"value":null,"rationale":"","sources":[]},
     "individual-pension-accounts": {"value":null,"rationale":"","sources":[]},
     "individual-rights-only": {"value":null,"rationale":"","sources":[]},
-    "industrial-civilization-disaster": {"value":-2,"rationale":"The plans set out to industrialise and modernise the economy, treating the lack of it as decadence, which contradicts judging industrial society a disaster.","sources":["s1","s2","s3"]},
+    "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
+    "initiating-nondefensive-force-unjustified": {"value":null,"rationale":"","sources":[]},
     "institutions-fit-civilization": {"value":null,"rationale":"","sources":[]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":null,"rationale":"","sources":[]},
@@ -317,7 +326,7 @@
     "mandatory-environmental-reporting": {"value":null,"rationale":"","sources":[]},
     "mandatory-sentences": {"value":null,"rationale":"","sources":[]},
     "market-under-party-rule": {"value":null,"rationale":"","sources":[]},
-    "markets-allocate-better": {"value":-1,"rationale":"French officials rejected laissez-faire and distrusted anarchic competition, holding that the price system alone misjudges investment; yet planning aimed to support markets, not replace them.","sources":["s2","s3"]},
+    "markets-allocate-better": {"value":-1,"rationale":"Britannica and the SAGE entry both define dirigisme by the rationale of preventing market failure, and Kindleberger reports French economists' basic distrust of anarchic competition; the doctrine treats unaided markets as needing state correction.","sources":["s4","s3","s2"]},
     "martyrs-honoured": {"value":null,"rationale":"","sources":[]},
     "mass-culture-pacifies": {"value":null,"rationale":"","sources":[]},
     "material-conditions-drive-history": {"value":null,"rationale":"","sources":[]},
@@ -326,6 +335,8 @@
     "means-match-ends": {"value":null,"rationale":"","sources":[]},
     "media-academia-power": {"value":null,"rationale":"","sources":[]},
     "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
+    "military-force-beyond-defence": {"value":null,"rationale":"","sources":[]},
+    "military-force-for-human-rights": {"value":null,"rationale":"","sources":[]},
     "military-guardian-role": {"value":null,"rationale":"","sources":[]},
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
     "military-superiority": {"value":null,"rationale":"","sources":[]},
@@ -338,10 +349,12 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":null,"rationale":"","sources":[]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
+    "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
     "nation-first": {"value":null,"rationale":"","sources":[]},
     "national-church-status": {"value":null,"rationale":"","sources":[]},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
@@ -355,9 +368,9 @@
     "nature-as-capital": {"value":null,"rationale":"","sources":[]},
     "nature-intrinsic-value": {"value":null,"rationale":"","sources":[]},
     "negative-income-tax": {"value":null,"rationale":"","sources":[]},
-    "neither-capitalism-nor-communism": {"value":1,"rationale":"France Strategie records that the concerted economy was claimed as a middle way between liberalism and communism.","sources":["s3"]},
+    "neither-capitalism-nor-communism": {"value":null,"rationale":"","sources":[]},
     "never-kill-self-defence": {"value":null,"rationale":"","sources":[]},
-    "night-watchman-state": {"value":-2,"rationale":"Monnet wanted the state to play a deliberately positive part in modernisation, and de Gaulle rejected laissez-faire; the plan directs investment, so a state confined to defence and justice is the opposite.","sources":["s1","s2","s3"]},
+    "night-watchman-state": {"value":null,"rationale":"","sources":[]},
     "no-bailouts": {"value":null,"rationale":"","sources":[]},
     "no-business-privileges": {"value":null,"rationale":"","sources":[]},
     "no-central-bank": {"value":null,"rationale":"","sources":[]},
@@ -372,6 +385,7 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
@@ -405,6 +419,7 @@
     "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
     "political-decisions-consensus": {"value":null,"rationale":"","sources":[]},
     "political-elite-corrupt": {"value":null,"rationale":"","sources":[]},
+    "political-violence-legitimate": {"value":null,"rationale":"","sources":[]},
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
@@ -412,6 +427,7 @@
     "population-causes-poverty": {"value":null,"rationale":"","sources":[]},
     "population-transfer": {"value":null,"rationale":"","sources":[]},
     "positive-liberty": {"value":null,"rationale":"","sources":[]},
+    "power-shapes-accepted-knowledge": {"value":null,"rationale":"","sources":[]},
     "power-sharing-divided-societies": {"value":null,"rationale":"","sources":[]},
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
@@ -438,8 +454,9 @@
     "protect-kin-minorities": {"value":null,"rationale":"","sources":[]},
     "public-access-to-information": {"value":null,"rationale":"","sources":[]},
     "public-money-creation": {"value":null,"rationale":"","sources":[]},
-    "public-ownership": {"value":1,"rationale":"Coal, electricity and the railways were nationalised at the Liberation, alongside the major banks, and the plans leaned on them, though planners relied on persuasion more than on public firms.","sources":["s2","s3"]},
+    "public-ownership": {"value":null,"rationale":"","sources":[]},
     "public-service-media": {"value":null,"rationale":"","sources":[]},
+    "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
     "punish-blasphemy": {"value":null,"rationale":"","sources":[]},
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
     "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
@@ -456,6 +473,7 @@
     "recall-officials": {"value":null,"rationale":"","sources":[]},
     "recallable-delegates": {"value":null,"rationale":"","sources":[]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
+    "recognize-territorial-claims-from-conquest": {"value":null,"rationale":"","sources":[]},
     "reduce-immigration": {"value":null,"rationale":"","sources":[]},
     "refugee-return": {"value":null,"rationale":"","sources":[]},
     "refuse-lender-austerity": {"value":null,"rationale":"","sources":[]},
@@ -464,7 +482,7 @@
     "regional-powers-revocable": {"value":null,"rationale":"","sources":[]},
     "regional-resource-ownership": {"value":null,"rationale":"","sources":[]},
     "regional-revenue-retention": {"value":null,"rationale":"","sources":[]},
-    "regulate-corporations": {"value":null,"rationale":"","sources":[]},
+    "regulate-corporations": {"value":1,"rationale":"The IESS entry describes dirigiste economies as having extensive regulations and controls over production, and Britannica lists the regulation of employment among dirigiste policies.","sources":["s5","s4"]},
     "rehabilitation": {"value":null,"rationale":"","sources":[]},
     "reification": {"value":null,"rationale":"","sources":[]},
     "reinterpret-religion": {"value":null,"rationale":"","sources":[]},
@@ -503,6 +521,7 @@
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
     "reunify-divided-nation": {"value":null,"rationale":"","sources":[]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
+    "revolution-legitimate": {"value":null,"rationale":"","sources":[]},
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
@@ -531,6 +550,7 @@
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
@@ -555,7 +575,7 @@
     "state-arms-monopoly": {"value":null,"rationale":"","sources":[]},
     "state-as-business": {"value":null,"rationale":"","sources":[]},
     "state-class-instrument": {"value":null,"rationale":"","sources":[]},
-    "state-directs-investment": {"value":2,"rationale":"The First Plan chose priority sectors and steered capital to them, through nationalised firms, state-held savings and loans conditional on mergers; this is the method's core.","sources":["s1","s2","s3"]},
+    "state-directs-investment": {"value":2,"rationale":"Britannica and the SAGE entry both list directing investment among dirigiste policies, and Kindleberger reports that the French state represented about half of gross investment at its peaks, through the plan.","sources":["s4","s3","s2"]},
     "state-finances-worker-businesses": {"value":null,"rationale":"","sources":[]},
     "state-harmful": {"value":-2,"rationale":"The doctrine makes the state the active agent of modernisation and expansion, which contradicts calling it unnecessary and harmful.","sources":["s1","s2"]},
     "state-laws-apply-online": {"value":null,"rationale":"","sources":[]},
@@ -570,21 +590,25 @@
     "suppress-opposition": {"value":null,"rationale":"","sources":[]},
     "surveillance-ok": {"value":null,"rationale":"","sources":[]},
     "targeted-social-spending": {"value":null,"rationale":"","sources":[]},
-    "tariffs-protect-industry": {"value":null,"rationale":"","sources":[]},
+    "tariffs-protect-industry": {"value":0,"rationale":"Britannica and the SAGE entry say dirigisme was introduced to protect against foreign competition, while Kindleberger quotes French planning officials treating foreign competition as an essential spur against cartels; the sources point both ways on protection from competition, and none names tariffs.","sources":["s4","s3","s2"]},
     "tax-holding-cash": {"value":null,"rationale":"","sources":[]},
     "tax-inheritance": {"value":null,"rationale":"","sources":[]},
     "tax-the-wealthy": {"value":null,"rationale":"","sources":[]},
     "taxation-theft": {"value":null,"rationale":"","sources":[]},
     "tech-solves-problems": {"value":null,"rationale":"","sources":[]},
     "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
+    "technology-design-reflects-political-interests": {"value":null,"rationale":"","sources":[]},
     "term-limits": {"value":null,"rationale":"","sources":[]},
     "territorial-expansion": {"value":null,"rationale":"","sources":[]},
+    "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
     "total-state": {"value":null,"rationale":"","sources":[]},
     "totalitarianisms-equivalent": {"value":null,"rationale":"","sources":[]},
     "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
     "traditional-family": {"value":null,"rationale":"","sources":[]},
     "treaties-binding": {"value":null,"rationale":"","sources":[]},
+    "troops-home-from-abroad": {"value":null,"rationale":"","sources":[]},
+    "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
     "unbreakable-encryption": {"value":null,"rationale":"","sources":[]},
     "unbroken-national-continuity": {"value":null,"rationale":"","sources":[]},
     "uniform-civil-code": {"value":null,"rationale":"","sources":[]},
@@ -598,6 +622,7 @@
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
     "unreligious-rulers-fought": {"value":null,"rationale":"","sources":[]},
     "vanguard-party": {"value":null,"rationale":"","sources":[]},
+    "voluntary-union-payments-at-work": {"value":null,"rationale":"","sources":[]},
     "vote-at-sixteen": {"value":null,"rationale":"","sources":[]},
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
     "voter-id": {"value":null,"rationale":"","sources":[]},
@@ -628,6 +653,69 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
+  "passes": [
+    {
+      "auditor": "claude-sonnet-5-5",
+      "auditedAt": "2026-11-05"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-11-30"
+    }
+  ],
+  "summary": "Dirigisme is an economic doctrine in which the state actively directs and guides a market economy, rather than only regulating it from outside or leaving it alone. The word comes from French diriger ('to direct'), and the reference works date it to France after 1945, where indicative planning, directed public investment, credit policy, subsidies and state-backed national champions aimed at industrialisation within a capitalist market. They set it apart from laissez-faire and from Soviet-type command planning, and they name its later use in Japan, South Korea and Taiwan, its decline from the 1980s, and the debate over how far it worked.",
+  "scope": "Dirigisme as the economic doctrine of a state that steers a market economy: its French form after 1945 (indicative planning, directed investment, credit policy and subsidies, public enterprise in key sectors, protection against foreign competition, national champions), and its later spread to Japan, South Korea and Taiwan as the reference works record it. Set against laissez-faire and against Soviet-type central planning, which the reference works say dirigisme is not. The profile rests on four defining sources (Kindleberger's study of French planning, the SAGE and Britannica reference entries, and the International Encyclopedia of the Social Sciences entry); it does not claim a key figure or key works, since no defining source presents a single thinker's texts as the doctrine's canon with the evidence the audit needs.",
+  "aliases": [],
+  "furtherReading": [
+    {
+      "title": "Dirigisme (Britannica)",
+      "url": "https://www.britannica.com/topic/dirigisme",
+      "note": "Short encyclopedia entry on the doctrine, its French origin, East Asian uses and decline."
+    },
+    {
+      "title": "Charles P. Kindleberger, French Planning (NBER, 1967)",
+      "url": "https://www.nber.org/system/files/chapters/c1426/c1426.pdf",
+      "note": "Economist's account of how indicative planning worked in France and its limits."
+    },
+    {
+      "title": "Dirigiste, International Encyclopedia of the Social Sciences (Encyclopedia.com)",
+      "url": "https://www.encyclopedia.com/social-sciences/applied-and-social-sciences-magazines/dirigiste",
+      "note": "Reference entry that treats dirigisme as state control of a market economy and argues against it."
+    },
+    {
+      "title": "La planification : idée d'hier ou piste pour demain ? (France Stratégie, 2020)",
+      "url": "https://www.strategie-plan.gouv.fr/publications/la-planification-idee-dhier-ou-piste-pour-demain",
+      "note": "French government strategy agency's history of the Commissariat général du Plan, in French."
+    }
+  ],
+  "notFound": [
+    {
+      "work": "Andrew Shonfield, Modern Capitalism (1965)",
+      "tried": [
+        {
+          "where": "web search",
+          "how": "searched for Shonfield and dirigisme; only a secondhand quotation in a 2006 paper came up, no full text"
+        },
+        {
+          "where": "local reference library",
+          "how": "grep of reference/text for Shonfield and Modern Capitalism: no match"
+        }
+      ]
+    },
+    {
+      "work": "Peter A. Hall, Governing the Economy (1986)",
+      "tried": [
+        {
+          "where": "web search",
+          "how": "searched for Hall with dirigisme and French planning; publisher and description pages only, no text"
+        },
+        {
+          "where": "local reference library",
+          "how": "grep of reference/text for Governing the Economy: no match"
+        }
+      ]
+    }
+  ],
   "missingStatements": [
     {
       "text": "The government should draw up multi-year national economic plans together with employers and unions.",
@@ -639,7 +727,33 @@
         "s3"
       ],
       "addedAs": "state-directs-investment"
+    },
+    {
+      "text": "The state should publish economic plans that set the direction of national investment and growth.",
+      "value": 1,
+      "rationale": "Indicative state planning is the form dirigisme took in France and is central to every defining source; the plans are non-binding, so the value is mild.",
+      "sources": [
+        "s2",
+        "s4",
+        "s3"
+      ],
+      "quotes": [
+        {
+          "text": "French planning is indicative, rather than imperative",
+          "source": "s2",
+          "where": "s2 line 234 (p.7-8)"
+        },
+        {
+          "text": "In France dirigisme took the form of indicative planning",
+          "source": "s4",
+          "where": "s4 line 81"
+        },
+        {
+          "text": "dirigiste policies often include centralized economic planning, directing investment",
+          "source": "s3",
+          "where": "s3 abstract"
+        }
+      ]
     }
-  ],
-  "notes": "Searched all themes in the three sources; they cover economic policy only. Britannica, PMC, Persee and the French Senate were blocked or unavailable and are not cited."
+  ]
 }
