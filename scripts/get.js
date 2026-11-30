@@ -7,7 +7,7 @@
 //   node scripts/get.js <audit id> <url> --no-wayback  don't fall back to a Wayback Machine capture
 //   node scripts/get.js <audit id> <url> --grep "<keyword>" [--context N]   also print the passages with the keyword
 //   node scripts/get.js <audit id> <url> --print     also print the whole text
-// Agents, in order (those not installed are skipped):
+// A core.ac.uk paper is first asked of CORE's API (coreApi below). Agents, in order (those not installed are skipped):
 //   curl (the project's own User-Agent), wget, wget2, aria2c (each its own), lynx, w3m (text browsers, their
 //   own), headless Firefox, headless Chrome (real browsers, their own User-Agents).
 // Any refusal (403, 429, a bot check) moves on to the next agent (Brandon, 2026-11-14: "move on for any
@@ -254,6 +254,32 @@ async function wayback(url, tmp, shortOk, tried) {
   return null;
 }
 
+// core.ac.uk refuses every download agent (403 or a bot check: basque-nationalism and a dozen audits before it). Its
+// API gives the same paper's full text to the maintainer's key (Brandon, 2026-11-30: a Personal key, about 1,000
+// tokens a day, one per paper), kept in ~/.config/political-ideology-atlas/core.key and never published. One request
+// per paper; any failure goes on to the agents as before.
+const CORE_KEY = path.join(os.homedir(), ".config", "political-ideology-atlas", "core.key");
+const coreId = (url) => {
+  const u = new URL(url);
+  if (!/(^|\.)core\.ac\.uk$/i.test(u.hostname)) return null;
+  const m = u.pathname.match(/^\/(?:download(?:\/pdf)?|outputs|display|reader|works)\/(\d+)(?:\.pdf)?\/?$/i);
+  return m ? m[1] : null;
+};
+async function coreApi(url, tmp, shortOk, tried) {
+  const id = coreId(url);
+  if (!id || !fs.existsSync(CORE_KEY)) return null;
+  try {
+    const r = await fetch(`https://api.core.ac.uk/v3/outputs/${id}`, { headers: { Authorization: `Bearer ${fs.readFileSync(CORE_KEY, "utf8").trim()}`, "User-Agent": USER_AGENT }, signal: AbortSignal.timeout(90000) });
+    if (!r.ok) { tried.push({ agent: "core-api", result: `HTTP ${r.status}` }); return null; }
+    const j = await r.json();
+    const out = path.join(tmp, "core-api.download");
+    fs.writeFileSync(out, String(j.fullText || ""));
+    const v = judge(out, { shortOk });
+    tried.push({ agent: "core-api", result: v.ok ? "ok" : v.why === "empty" ? "no full text" : v.why });
+    return v.ok ? { out, v, title: j.title } : null;
+  } catch (e) { tried.push({ agent: "core-api", result: String(e.message || e).slice(0, 160) }); return null; }
+}
+
 function existing(id, url) {
   const idxFile = path.join(__dirname, "..", "scratchpad", "sources", id, "index.json");
   if (!fs.existsSync(idxFile)) return null;
@@ -269,6 +295,10 @@ async function get(id, url, { shortOk = false, refresh = false, addedBy, only = 
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "pit-get-"));
   const tried = [];
   try {
+    if (!only) {
+      const c = await coreApi(url, tmp, shortOk, tried);
+      if (c) return { ...save(id, url, c.out, c.v, { agent: "core-api", ...(addedBy ? { addedBy } : {}) }), tried, note: c.v.why };
+    }
     for (const a of AGENTS.filter((x) => !only || only.includes(x.name))) {
       const cmd = has(a.cmd) ? a.cmd : a.alt && has(a.alt) ? a.alt : null;
       if (!cmd) continue;
