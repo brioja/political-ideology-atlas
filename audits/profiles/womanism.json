@@ -1,29 +1,13 @@
 {
   "id": "womanism",
   "name": "Womanism",
-  "auditedAt": "2026-11-05",
-  "auditor": "claude-sonnet-5-5",
-  "rules": 3,
-  "summary": "Womanism, coined by Alice Walker and developed by scholars such as Elsa Barkley Brown, Cheryl Townsend Gilkes and Layli Maparyan, is a social change perspective rooted in Black women's and other women of color's experience. It holds that race, sex and class oppression form one struggle, aims at the survival and wholeness of the whole community including men, and joins communal, ecological and spiritual wellbeing.",
-  "scope": "The Walker-Brown-Gilkes-Maparyan strand of womanism (Black feminist and women-of-color perspective, 1979 onward, including womanist theology as a branch). It excludes Africana womanism (Hudson-Weems), which rejects feminism and ranks race first, and does not answer from any one country's movement.",
-  "wikipedia": "https://en.wikipedia.org/wiki/Womanism",
-  "furtherReading": [
-    {
-      "title": "Womanism (Wellesley Centers for Women)",
-      "url": "https://www.wcwonline.org/About-us/womanism",
-      "note": "Maparyan's short account of womanism as a social change perspective"
-    },
-    {
-      "title": "Womanism, in Encyclopedia of Race and Racism",
-      "url": "https://www.encyclopedia.com/social-sciences/encyclopedias-almanacs-transcripts-and-maps/womanism",
-      "note": "Gilkes's scholarly overview of the term and its uses"
-    },
-    {
-      "title": "Womanist Consciousness (Barkley Brown, Signs 1989)",
-      "url": "https://api.drum.lib.umd.edu/server/api/core/bitstreams/9abb66a8-6208-4747-8a35-815d7c601a66/content",
-      "note": "A historical case of womanist politics in Richmond"
-    }
+  "auditedAt": "2026-11-30",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
   ],
+  "rules": 8,
+  "wikipedia": "https://en.wikipedia.org/wiki/Womanism",
   "sources": [
     {
       "id": "s1",
@@ -35,11 +19,11 @@
     },
     {
       "id": "s2",
-      "kind": "primary",
+      "kind": "secondary",
       "title": "Womanism, Wellesley Centers for Women",
       "author": "Layli Maparyan, Wellesley Centers for Women",
       "url": "https://www.wcwonline.org/About-us/womanism",
-      "usedFor": "Womanism as integrating human, ecological and spiritual wellbeing"
+      "usedFor": "Maparyan's account of womanism as a social change perspective integrating human, ecological and spiritual wellbeing"
     },
     {
       "id": "s3",
@@ -47,7 +31,7 @@
       "title": "Womanist Consciousness: Maggie Lena Walker and the Independent Order of Saint Luke, Signs 14(3), 1989",
       "author": "Elsa Barkley Brown",
       "url": "https://api.drum.lib.umd.edu/server/api/core/bitstreams/9abb66a8-6208-4747-8a35-815d7c601a66/content",
-      "usedFor": "Race, sex and class as one struggle; suffrage and anti-segregation record"
+      "usedFor": "Race, sex and class as simultaneously operative in womanist consciousness (a historical case study, not a statement of womanist policy)"
     },
     {
       "id": "s4",
@@ -56,6 +40,22 @@
       "author": "Cheryl Townsend Gilkes",
       "url": "https://www.encyclopedia.com/social-sciences/encyclopedias-almanacs-transcripts-and-maps/womanism",
       "usedFor": "Scholarly overview: antipatriarchal, community-wide, non-separatist orientation"
+    },
+    {
+      "id": "s5",
+      "kind": "reference",
+      "title": "Womanism | Definition, Origins, Intersectionality, & Criticisms | Britannica",
+      "author": "Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/topic/womanism",
+      "usedFor": "Reference overview: Walker's coinage and 1983 definition, womanism's feminist framing, the Afrocentric strand, and criticisms"
+    },
+    {
+      "id": "s9",
+      "kind": "secondary",
+      "title": "Womanism, EBSCO Research Starters",
+      "author": "Laura Boone (EBSCO Research Starters, 2021)",
+      "url": "https://www.ebsco.com/research-starters/women-s-studies-and-feminism/womanism",
+      "usedFor": "Research-starter overview: womanism as a form of feminism that also tackles racism, its concern for Black men and children, and its value for women's culture"
     }
   ],
   "answers": {
@@ -99,10 +99,12 @@
     "ban-extremist-parties": {"value":null,"rationale":"","sources":[]},
     "ban-interest": {"value":null,"rationale":"","sources":[]},
     "ban-patents-on-life": {"value":null,"rationale":"","sources":[]},
+    "ban-spanking": {"value":null,"rationale":"","sources":[]},
     "basic-income": {"value":null,"rationale":"","sources":[]},
     "bound-labor": {"value":null,"rationale":"","sources":[]},
     "boycott-minority-shops": {"value":null,"rationale":"","sources":[]},
     "budget-needs-parliament": {"value":null,"rationale":"","sources":[]},
+    "build-apartments-freely": {"value":null,"rationale":"","sources":[]},
     "bypass-parties-groups": {"value":null,"rationale":"","sources":[]},
     "capital-controls": {"value":null,"rationale":"","sources":[]},
     "capitalism-adapts": {"value":null,"rationale":"","sources":[]},
@@ -152,12 +154,14 @@
     "country-wealth-only-from-land": {"value":null,"rationale":"","sources":[]},
     "courts-bound-by-majority": {"value":null,"rationale":"","sources":[]},
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
+    "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
     "culture-before-state": {"value":null,"rationale":"","sources":[]},
     "cultures-equal-different": {"value":null,"rationale":"","sources":[]},
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
+    "decent-living-guarantee": {"value":null,"rationale":"","sources":[]},
     "decide-locally": {"value":null,"rationale":"","sources":[]},
     "defeat-communism": {"value":null,"rationale":"","sources":[]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
@@ -210,6 +214,7 @@
     "equal-outcomes": {"value":null,"rationale":"","sources":[]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
     "ethnic-nation": {"value":null,"rationale":"","sources":[]},
+    "ethnicity-statistics": {"value":null,"rationale":"","sources":[]},
     "every-country-ready-for-democracy": {"value":null,"rationale":"","sources":[]},
     "evolved-behavioural-sex-differences": {"value":null,"rationale":"","sources":[]},
     "exclude-trans-women-women-only-spaces": {"value":null,"rationale":"","sources":[]},
@@ -230,8 +235,10 @@
     "force-without-un": {"value":null,"rationale":"","sources":[]},
     "foreign-land-ownership": {"value":null,"rationale":"","sources":[]},
     "foreign-partition-plot": {"value":null,"rationale":"","sources":[]},
+    "foreign-policy-non-interference": {"value":null,"rationale":"","sources":[]},
     "foreign-residents-local-vote": {"value":null,"rationale":"","sources":[]},
     "foreign-takeover-block": {"value":null,"rationale":"","sources":[]},
+    "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[]},
     "four-day-week": {"value":null,"rationale":"","sources":[]},
     "free-basic-services-for-all": {"value":null,"rationale":"","sources":[]},
     "free-economic-experiment": {"value":null,"rationale":"","sources":[]},
@@ -253,6 +260,7 @@
     "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
     "gradual-change": {"value":null,"rationale":"","sources":[]},
+    "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":null,"rationale":"","sources":[]},
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
@@ -284,6 +292,7 @@
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
+    "initiating-nondefensive-force-unjustified": {"value":null,"rationale":"","sources":[]},
     "institutions-fit-civilization": {"value":null,"rationale":"","sources":[]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":null,"rationale":"","sources":[]},
@@ -334,6 +343,8 @@
     "means-match-ends": {"value":null,"rationale":"","sources":[]},
     "media-academia-power": {"value":null,"rationale":"","sources":[]},
     "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
+    "military-force-beyond-defence": {"value":null,"rationale":"","sources":[]},
+    "military-force-for-human-rights": {"value":null,"rationale":"","sources":[]},
     "military-guardian-role": {"value":null,"rationale":"","sources":[]},
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
     "military-superiority": {"value":null,"rationale":"","sources":[]},
@@ -346,10 +357,12 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":null,"rationale":"","sources":[]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
+    "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
     "nation-first": {"value":null,"rationale":"","sources":[]},
     "national-church-status": {"value":null,"rationale":"","sources":[]},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
@@ -380,6 +393,7 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
@@ -413,6 +427,7 @@
     "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
     "political-decisions-consensus": {"value":null,"rationale":"","sources":[]},
     "political-elite-corrupt": {"value":null,"rationale":"","sources":[]},
+    "political-violence-legitimate": {"value":null,"rationale":"","sources":[]},
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
@@ -420,6 +435,7 @@
     "population-causes-poverty": {"value":null,"rationale":"","sources":[]},
     "population-transfer": {"value":null,"rationale":"","sources":[]},
     "positive-liberty": {"value":null,"rationale":"","sources":[]},
+    "power-shapes-accepted-knowledge": {"value":null,"rationale":"","sources":[]},
     "power-sharing-divided-societies": {"value":null,"rationale":"","sources":[]},
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
@@ -448,6 +464,7 @@
     "public-money-creation": {"value":null,"rationale":"","sources":[]},
     "public-ownership": {"value":null,"rationale":"","sources":[]},
     "public-service-media": {"value":null,"rationale":"","sources":[]},
+    "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
     "punish-blasphemy": {"value":null,"rationale":"","sources":[]},
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
     "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
@@ -464,6 +481,7 @@
     "recall-officials": {"value":null,"rationale":"","sources":[]},
     "recallable-delegates": {"value":null,"rationale":"","sources":[]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
+    "recognize-territorial-claims-from-conquest": {"value":null,"rationale":"","sources":[]},
     "reduce-immigration": {"value":null,"rationale":"","sources":[]},
     "refugee-return": {"value":null,"rationale":"","sources":[]},
     "refuse-lender-austerity": {"value":null,"rationale":"","sources":[]},
@@ -511,6 +529,7 @@
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
     "reunify-divided-nation": {"value":null,"rationale":"","sources":[]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
+    "revolution-legitimate": {"value":null,"rationale":"","sources":[]},
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
@@ -539,6 +558,7 @@
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
@@ -585,14 +605,18 @@
     "taxation-theft": {"value":null,"rationale":"","sources":[]},
     "tech-solves-problems": {"value":null,"rationale":"","sources":[]},
     "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
+    "technology-design-reflects-political-interests": {"value":null,"rationale":"","sources":[]},
     "term-limits": {"value":null,"rationale":"","sources":[]},
     "territorial-expansion": {"value":null,"rationale":"","sources":[]},
+    "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
     "total-state": {"value":null,"rationale":"","sources":[]},
     "totalitarianisms-equivalent": {"value":null,"rationale":"","sources":[]},
     "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
     "traditional-family": {"value":null,"rationale":"","sources":[]},
     "treaties-binding": {"value":null,"rationale":"","sources":[]},
+    "troops-home-from-abroad": {"value":null,"rationale":"","sources":[]},
+    "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
     "unbreakable-encryption": {"value":null,"rationale":"","sources":[]},
     "unbroken-national-continuity": {"value":null,"rationale":"","sources":[]},
     "uniform-civil-code": {"value":null,"rationale":"","sources":[]},
@@ -606,6 +630,7 @@
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
     "unreligious-rulers-fought": {"value":null,"rationale":"","sources":[]},
     "vanguard-party": {"value":null,"rationale":"","sources":[]},
+    "voluntary-union-payments-at-work": {"value":null,"rationale":"","sources":[]},
     "vote-at-sixteen": {"value":null,"rationale":"","sources":[]},
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
     "voter-id": {"value":null,"rationale":"","sources":[]},
@@ -636,6 +661,131 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "missingStatements": [],
-  "notes": "Sources are thin on economics, government, ecology policy and most social questions, so most answers are null. Africana womanism differs (rejects feminism, ranks race first) and is out of scope."
+  "passes": [
+    {
+      "auditor": "claude-sonnet-5-5",
+      "auditedAt": "2026-11-05"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-11-30"
+    }
+  ],
+  "summary": "Womanism is a framework for the experiences of Black women and other women of color, coined by Alice Walker and set out in her 1983 'Womanist Prose' definition. Its defining scholarship describes it as a critique of mainstream feminism's failure to account for race and class, committed to the survival and wholeness of the whole community, male and female, and not separatist except for health. Later strands named by the sources include womanist theology and ethics, Chikwenye Okonjo Ogunyemi's African womanism and Clenora Hudson-Weems's Africana womanism, and Layli Maparyan's later global social-change version.",
+  "scope": "The term and framework Alice Walker coined (her 1983 definition in In Search of Our Mothers' Gardens: Womanist Prose) and the scholarship and activism that its defining sources (Gilkes, Barkley Brown, Eaton, Britannica, Phillips's Womanist Reader, Maparyan) say grew from it: womanist religion, ethics and theology, womanist literary criticism, and Maparyan's global social-change version. The profile records what those sources state the womanist framework holds, with Walker's definition as its centre; it does not take positions from feminism, Black feminism or Latina mujerismo, which the sources contrast with it, and it records Africana womanism's separatist and nationalist positions only where the sources attribute them to womanism itself, since Britannica and Gilkes present them as a strand that later waned.",
+  "aliases": [],
+  "keyFigures": [
+    {
+      "first": "Alice",
+      "last": "Walker",
+      "role": "Coined the term and wrote its 1983 definition; the defining sources present womanism as originating with her.",
+      "wikipedia": "https://en.wikipedia.org/wiki/Alice_Walker",
+      "evidence": [
+        {
+          "source": "s4",
+          "quote": "The term womanist was created in 1981 by novelist, poet, essayist, critic, and feminist Alice Walker"
+        },
+        {
+          "source": "s5",
+          "quote": "Alice Walker coined the term in 1983, defining a womanist as a Black feminist or feminist of color"
+        }
+      ]
+    }
+  ],
+  "keyWorks": [
+    {
+      "title": "In Search of Our Mothers’ Gardens: Womanist Prose",
+      "author": "Alice Walker",
+      "authorWikipedia": "https://en.wikipedia.org/wiki/Alice_Walker",
+      "wikipedia": "https://en.wikipedia.org/wiki/In_Search_of_Our_Mothers%27_Gardens",
+      "evidence": [
+        {
+          "source": "s5",
+          "quote": "Walker later expounded on the notion of womanism in her essay collection In Search of Our Mothers’ Gardens: Womanist Prose (1983)."
+        },
+        {
+          "source": "s5",
+          "quote": "The term womanism was coined by Alice Walker , an American author, in her 1981 short story collection You Can’t Keep a Good Woman Down . She later expanded on the concept in her 1983 essay collection, In Search of Our Mothers’ Gardens: Womanist Prose"
+        }
+      ]
+    }
+  ],
+  "furtherReading": [
+    {
+      "title": "Womanism | Britannica",
+      "url": "https://www.britannica.com/topic/womanism",
+      "note": "Overview of the term's origin with Alice Walker, its place in feminism's history and its main criticisms."
+    },
+    {
+      "title": "Womanism, Wellesley Centers for Women",
+      "url": "https://www.wcwonline.org/About-us/womanism",
+      "note": "Layli Maparyan's current statement of womanism as a social change perspective."
+    },
+    {
+      "title": "Womanism, Encyclopedia.com (Cheryl Townsend Gilkes)",
+      "url": "https://www.encyclopedia.com/social-sciences/encyclopedias-almanacs-transcripts-and-maps/womanism",
+      "note": "Scholarly entry tracing the term from Walker's definition to womanist scholarship in religion and ethics."
+    },
+    {
+      "title": "Womanism, Encyclopedia of Identity (SAGE Reference)",
+      "url": "https://sk.sagepub.com/ency/edvol/embed/identity/chpt/womanism",
+      "note": "Short reference entry on womanism as a form of feminism centred on women of color."
+    }
+  ],
+  "missingStatements": [
+    {
+      "text": "Overlapping forms of oppression should be fought together.",
+      "value": 2,
+      "rationale": "The defining sources treat race, sex and class as factors that must be addressed together in one struggle, not as separate causes: Barkley Brown calls for understanding the convergence of women's, race and class issues, Britannica says womanism broadened feminism by considering race and class alongside gender, and EBSCO says it highlights the interconnectedness of race and gender in the struggle for rights.",
+      "sources": [
+        "s3",
+        "s5",
+        "s9"
+      ],
+      "quotes": [
+        {
+          "text": "the impossibility of separating the two and the necessity of understanding the convergence of women's issues, race/nationalist issues, and class issues in women's consciousnesses",
+          "source": "s3",
+          "where": "womanist-consciousness.txt, line 156 (pp.612-613)"
+        },
+        {
+          "text": "Womanism broadened feminism by considering race and socioeconomic class in addition to gender.",
+          "source": "s5",
+          "where": "britannica-com-topic-womanism.txt, line 346"
+        },
+        {
+          "text": "highlighting the interconnectedness of race and gender in the struggle for rights",
+          "source": "s9",
+          "where": "ebsco-com-research-starters-women-s-studies-and-feminism-womanism.txt, line 17"
+        }
+      ]
+    },
+    {
+      "text": "Women's rights movements should work for the wellbeing of men too.",
+      "value": 2,
+      "rationale": "The womanist definition commits its adherents to the survival and wholeness of an entire people, male and female, and the reference sources say womanism focuses on Black men and children as well as women, so the womanist position includes the wellbeing of men within the movement's aim.",
+      "sources": [
+        "s1",
+        "s4",
+        "s9"
+      ],
+      "quotes": [
+        {
+          "text": "Committed to survival and wholeness of entire people, male and female.",
+          "source": "s1",
+          "where": "walker-definition.txt, line 69 (Walker's definition, pp.5-6)"
+        },
+        {
+          "text": "to survival and wholeness of entire people, male and female.",
+          "source": "s4",
+          "where": "encyclopedia-com (Gilkes), line 41"
+        },
+        {
+          "text": "In that way, womanism also focuses on Black men and children as it looks to tackle racism affecting the Black community as a whole, not just racism toward women.",
+          "source": "s9",
+          "where": "ebsco-com-research-starters-women-s-studies-and-feminism-womanism.txt, line 41"
+        }
+      ]
+    }
+  ]
 }
