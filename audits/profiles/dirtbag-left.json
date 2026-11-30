@@ -1,24 +1,13 @@
 {
   "id": "dirtbag-left",
   "name": "Dirtbag left",
-  "auditedAt": "2026-11-06",
-  "auditor": "claude-sonnet-5-5",
-  "rules": 3,
-  "summary": "The dirtbag left is a style of American left-wing politics, named by Amber A'Lee Frost and centred on the podcast Chapo Trap House, that uses vulgarity and ridicule in place of civility and fights both Republicans and centrist Democrats. Its sources describe it as more aesthetic than programmatic: socialist or social democratic in leaning, hostile to professional-class liberalism, and supportive of Bernie Sanders and Jeremy Corbyn, with few stated positions on particular policies.",
-  "scope": "The American online-left tendency Frost named, as the defining sources describe it (Heer, Jacobin, Platypus, Wurst): a rhetorical and cultural style with a socialist leaning, tied to Chapo Trap House and similar outlets. Jacobin calls it \"more aesthetic than programmatic\", so only positions these sources state for the tendency itself are recorded; Sanders's or Corbyn's platforms, individual hosts' other views and the wider socialist or populist left are not borrowed. Frost's essay on vulgarity is used for the style only.",
-  "wikipedia": "https://en.wikipedia.org/wiki/Dirtbag_left",
-  "furtherReading": [
-    {
-      "title": "The Necessity of Political Vulgarity (Amber A'Lee Frost, Current Affairs)",
-      "url": "https://www.currentaffairs.org/news/2016/08/the-necessity-of-political-vulgarity",
-      "note": "The 2016 essay by the term's coiner defending vulgarity as a tool of the left."
-    },
-    {
-      "title": "The Dirtbag Left and the Problem of Dominance Politics (Jeet Heer, The New Republic)",
-      "url": "https://newrepublic.com/article/143926/dirtbag-left-problem-dominance-politics",
-      "note": "A critical but clear account of what the tendency is and how it argues."
-    }
+  "auditedAt": "2026-11-30",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
   ],
+  "rules": 8,
+  "wikipedia": "https://en.wikipedia.org/wiki/Dirtbag_left",
   "sources": [
     {
       "id": "s2",
@@ -27,18 +16,34 @@
       "author": "Jeet Heer, The New Republic",
       "url": "https://newrepublic.com/article/143926/dirtbag-left-problem-dominance-politics",
       "usedFor": "Origin of the term, its flagship outlet, its style, and a quoted Chapo demand for a social democratic message over market-based solutions."
+    },
+    {
+      "id": "s3",
+      "kind": "reference",
+      "title": "The Dirtbag Manifesto (Dissent Magazine, Fall 2018), Wayback copy",
+      "author": "Sarah Jones, Dissent",
+      "url": "https://web.archive.org/web/20261105194624/https://dissentmagazine.org/article/chapo-trap-house-book-dirtbag-manifesto-satire-liberalism-socialism/",
+      "usedFor": "Frost coined 'dirtbag left' for the show's posture and its millennial audience; the Chapo book's explicit anticapitalist position and systemic explanation of capitalism's ills."
+    },
+    {
+      "id": "s4",
+      "kind": "reference",
+      "title": "Chapo's Comic Book Is a Riveting Political Horror Show (Jacobin, April 2026, teaser)",
+      "author": "Jacobin",
+      "url": "https://jacobin.com/2026/04/chapo-comic-book-horror-sci-fi",
+      "usedFor": "Frost dubbed the podcast's tendency the 'dirtbag left'; the dirtbag left is more aesthetic than programmatic, hostile to professional-class liberalism; and the Chapo circle's support for the Sanders and Corbyn campaigns."
+    },
+    {
+      "id": "s5",
+      "kind": "scholarly",
+      "title": "Bernie Sanders, Chapo Trap House, and socialism's 'chore to be done': A review of Amber A'Lee Frost's Dirtbag (Platypus Review, 182, 2025-26)",
+      "author": "Michael McClelland, Platypus Review",
+      "url": "https://platypus1917.org/2025/12/01/bernie-sanders-chapo-trap-house-and-socialisms-chore-to-be-done-a-review-of-amber-alee-frosts-dirtbag/",
+      "usedFor": "Critical review of Frost's book and the Chapo circle; the Chapo hosts' identification with Sanders; the dirtbags' view of morality as cover for the ruling class; the 'communist' turn among younger leftists set apart from Frost's view."
     }
   ],
   "aliases": [],
-  "keyFigures": [
-    {
-      "first": "Amber A'Lee",
-      "last": "Frost",
-      "role": "Chapo Trap House co-host who coined the phrase \"dirtbag left\".",
-      "source": "s2",
-      "quote": "Chapo is the flagship show of the Dirtbag Left, a phrase coined by co-host Amber A’Lee Frost to describe a take-no-prisoners style of American socialism"
-    }
-  ],
+  "keyFigures": [],
   "answers": {
     "abolish-armed-forces": {"value":null,"rationale":"","sources":[]},
     "abolish-central-banks": {"value":null,"rationale":"","sources":[]},
@@ -80,15 +85,17 @@
     "ban-extremist-parties": {"value":null,"rationale":"","sources":[]},
     "ban-interest": {"value":null,"rationale":"","sources":[]},
     "ban-patents-on-life": {"value":null,"rationale":"","sources":[]},
+    "ban-spanking": {"value":null,"rationale":"","sources":[]},
     "basic-income": {"value":null,"rationale":"","sources":[]},
     "bound-labor": {"value":null,"rationale":"","sources":[]},
     "boycott-minority-shops": {"value":null,"rationale":"","sources":[]},
     "budget-needs-parliament": {"value":null,"rationale":"","sources":[]},
+    "build-apartments-freely": {"value":null,"rationale":"","sources":[]},
     "bypass-parties-groups": {"value":null,"rationale":"","sources":[]},
     "capital-controls": {"value":null,"rationale":"","sources":[]},
     "capitalism-adapts": {"value":null,"rationale":"","sources":[]},
     "capitalism-causes-war": {"value":null,"rationale":"","sources":[]},
-    "capitalism-progressive": {"value":null,"rationale":"","sources":[]},
+    "capitalism-progressive": {"value":-2,"rationale":"Dissent quotes the Chapo authors on capitalism \"not working for anyone under thirty\"; Jacobin says the podcast treats American capitalism \"as a civilizational pathology\", not a policy failure.","sources":["s3","s4"]},
     "censor-art-for-virtue": {"value":null,"rationale":"","sources":[]},
     "central-bank-independence": {"value":null,"rationale":"","sources":[]},
     "central-planning": {"value":null,"rationale":"","sources":[]},
@@ -133,12 +140,14 @@
     "country-wealth-only-from-land": {"value":null,"rationale":"","sources":[]},
     "courts-bound-by-majority": {"value":null,"rationale":"","sources":[]},
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
+    "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
     "culture-before-state": {"value":null,"rationale":"","sources":[]},
     "cultures-equal-different": {"value":null,"rationale":"","sources":[]},
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
+    "decent-living-guarantee": {"value":null,"rationale":"","sources":[]},
     "decide-locally": {"value":null,"rationale":"","sources":[]},
     "defeat-communism": {"value":null,"rationale":"","sources":[]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
@@ -155,7 +164,7 @@
     "destroy-worshipped-objects": {"value":null,"rationale":"","sources":[]},
     "diaspora-return-right": {"value":null,"rationale":"","sources":[]},
     "dictatorship-of-proletariat": {"value":null,"rationale":"","sources":[]},
-    "direct-action": {"value":null,"rationale":"","sources":[]},
+    "direct-action": {"value":-1,"rationale":"The Chapo circle backs electoral campaigns (Sanders, Corbyn, Ocasio-Cortez-type candidates) per Dissent and Jacobin; this sits against replacing electoral politics, though direct action itself is not discussed.","sources":["s3","s4"]},
     "direct-election-head-of-state": {"value":null,"rationale":"","sources":[]},
     "direct-votes": {"value":null,"rationale":"","sources":[]},
     "discourage-race-mixing": {"value":null,"rationale":"","sources":[]},
@@ -191,6 +200,7 @@
     "equal-outcomes": {"value":null,"rationale":"","sources":[]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
     "ethnic-nation": {"value":null,"rationale":"","sources":[]},
+    "ethnicity-statistics": {"value":null,"rationale":"","sources":[]},
     "every-country-ready-for-democracy": {"value":null,"rationale":"","sources":[]},
     "evolved-behavioural-sex-differences": {"value":null,"rationale":"","sources":[]},
     "exclude-trans-women-women-only-spaces": {"value":null,"rationale":"","sources":[]},
@@ -211,8 +221,10 @@
     "force-without-un": {"value":null,"rationale":"","sources":[]},
     "foreign-land-ownership": {"value":null,"rationale":"","sources":[]},
     "foreign-partition-plot": {"value":null,"rationale":"","sources":[]},
+    "foreign-policy-non-interference": {"value":null,"rationale":"","sources":[]},
     "foreign-residents-local-vote": {"value":null,"rationale":"","sources":[]},
     "foreign-takeover-block": {"value":null,"rationale":"","sources":[]},
+    "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[]},
     "four-day-week": {"value":null,"rationale":"","sources":[]},
     "free-basic-services-for-all": {"value":null,"rationale":"","sources":[]},
     "free-economic-experiment": {"value":null,"rationale":"","sources":[]},
@@ -234,6 +246,7 @@
     "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
     "gradual-change": {"value":null,"rationale":"","sources":[]},
+    "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":null,"rationale":"","sources":[]},
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
@@ -265,6 +278,7 @@
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
+    "initiating-nondefensive-force-unjustified": {"value":null,"rationale":"","sources":[]},
     "institutions-fit-civilization": {"value":null,"rationale":"","sources":[]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":null,"rationale":"","sources":[]},
@@ -310,11 +324,13 @@
     "martyrs-honoured": {"value":null,"rationale":"","sources":[]},
     "mass-culture-pacifies": {"value":null,"rationale":"","sources":[]},
     "material-conditions-drive-history": {"value":null,"rationale":"","sources":[]},
-    "material-over-identity": {"value":null,"rationale":"","sources":[]},
+    "material-over-identity": {"value":1,"rationale":"Heer quotes Semley on Chapo \"critiquing the limp, liberal identity politics\"; Platypus says Frost's pro-worker stance criticizes activists who scoff at the call to \"meet workers where they're at\".","sources":["s2","s5"]},
     "maximum-personal-income": {"value":null,"rationale":"","sources":[]},
     "means-match-ends": {"value":null,"rationale":"","sources":[]},
     "media-academia-power": {"value":null,"rationale":"","sources":[]},
     "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
+    "military-force-beyond-defence": {"value":null,"rationale":"","sources":[]},
+    "military-force-for-human-rights": {"value":null,"rationale":"","sources":[]},
     "military-guardian-role": {"value":null,"rationale":"","sources":[]},
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
     "military-superiority": {"value":null,"rationale":"","sources":[]},
@@ -327,10 +343,12 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":null,"rationale":"","sources":[]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
+    "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
     "nation-first": {"value":null,"rationale":"","sources":[]},
     "national-church-status": {"value":null,"rationale":"","sources":[]},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
@@ -361,6 +379,7 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
@@ -375,7 +394,7 @@
     "paid-care-work": {"value":null,"rationale":"","sources":[]},
     "parents-choose-intersex-surgery": {"value":null,"rationale":"","sources":[]},
     "parliament-supreme": {"value":null,"rationale":"","sources":[]},
-    "parliamentary-road-socialism": {"value":null,"rationale":"","sources":[]},
+    "parliamentary-road-socialism": {"value":1,"rationale":"Dissent says the hosts \"unequivocally took the side of Senator Bernie Sanders\"; Jacobin says the Chapos support \"social democratic campaigns such as those of Bernie Sanders and Jeremy Corbyn\".","sources":["s3","s4"]},
     "participatory-democracy": {"value":null,"rationale":"","sources":[]},
     "party-commands-army": {"value":null,"rationale":"","sources":[]},
     "party-controls-media": {"value":null,"rationale":"","sources":[]},
@@ -394,6 +413,7 @@
     "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
     "political-decisions-consensus": {"value":null,"rationale":"","sources":[]},
     "political-elite-corrupt": {"value":null,"rationale":"","sources":[]},
+    "political-violence-legitimate": {"value":null,"rationale":"","sources":[]},
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
@@ -401,6 +421,7 @@
     "population-causes-poverty": {"value":null,"rationale":"","sources":[]},
     "population-transfer": {"value":null,"rationale":"","sources":[]},
     "positive-liberty": {"value":null,"rationale":"","sources":[]},
+    "power-shapes-accepted-knowledge": {"value":null,"rationale":"","sources":[]},
     "power-sharing-divided-societies": {"value":null,"rationale":"","sources":[]},
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
@@ -429,6 +450,7 @@
     "public-money-creation": {"value":null,"rationale":"","sources":[]},
     "public-ownership": {"value":null,"rationale":"","sources":[]},
     "public-service-media": {"value":null,"rationale":"","sources":[]},
+    "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
     "punish-blasphemy": {"value":null,"rationale":"","sources":[]},
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
     "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
@@ -445,6 +467,7 @@
     "recall-officials": {"value":null,"rationale":"","sources":[]},
     "recallable-delegates": {"value":null,"rationale":"","sources":[]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
+    "recognize-territorial-claims-from-conquest": {"value":null,"rationale":"","sources":[]},
     "reduce-immigration": {"value":null,"rationale":"","sources":[]},
     "refugee-return": {"value":null,"rationale":"","sources":[]},
     "refuse-lender-austerity": {"value":null,"rationale":"","sources":[]},
@@ -492,6 +515,7 @@
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
     "reunify-divided-nation": {"value":null,"rationale":"","sources":[]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
+    "revolution-legitimate": {"value":null,"rationale":"","sources":[]},
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
@@ -520,6 +544,7 @@
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
@@ -529,7 +554,7 @@
     "slavery-reparations": {"value":null,"rationale":"","sources":[]},
     "small-step-social-reform": {"value":null,"rationale":"","sources":[]},
     "smash-state-machine": {"value":null,"rationale":"","sources":[]},
-    "social-market-economy": {"value":null,"rationale":"","sources":[]},
+    "social-market-economy": {"value":-2,"rationale":"Heer quotes Chapo rejecting \"market-based solutions\" in favour of a social democratic message; Dissent says the Chapo book has \"an explicit anticapitalist position\".","sources":["s2","s3"]},
     "socialism-needs-revolutionary-war": {"value":null,"rationale":"","sources":[]},
     "socialism-needs-workers-power": {"value":null,"rationale":"","sources":[]},
     "socialism-one-country": {"value":null,"rationale":"","sources":[]},
@@ -566,14 +591,18 @@
     "taxation-theft": {"value":null,"rationale":"","sources":[]},
     "tech-solves-problems": {"value":null,"rationale":"","sources":[]},
     "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
+    "technology-design-reflects-political-interests": {"value":null,"rationale":"","sources":[]},
     "term-limits": {"value":null,"rationale":"","sources":[]},
     "territorial-expansion": {"value":null,"rationale":"","sources":[]},
+    "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
     "total-state": {"value":null,"rationale":"","sources":[]},
     "totalitarianisms-equivalent": {"value":null,"rationale":"","sources":[]},
     "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
     "traditional-family": {"value":null,"rationale":"","sources":[]},
     "treaties-binding": {"value":null,"rationale":"","sources":[]},
+    "troops-home-from-abroad": {"value":null,"rationale":"","sources":[]},
+    "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
     "unbreakable-encryption": {"value":null,"rationale":"","sources":[]},
     "unbroken-national-continuity": {"value":null,"rationale":"","sources":[]},
     "uniform-civil-code": {"value":null,"rationale":"","sources":[]},
@@ -587,6 +616,7 @@
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
     "unreligious-rulers-fought": {"value":null,"rationale":"","sources":[]},
     "vanguard-party": {"value":null,"rationale":"","sources":[]},
+    "voluntary-union-payments-at-work": {"value":null,"rationale":"","sources":[]},
     "vote-at-sixteen": {"value":null,"rationale":"","sources":[]},
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
     "voter-id": {"value":null,"rationale":"","sources":[]},
@@ -617,6 +647,39 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "missingStatements": [],
-  "notes": "The record is thin: the defining sources present the dirtbag left as a rhetorical style (vulgarity, anti-civility, hostility to centrist liberalism) with a socialist leaning, not a programme. Themes searched: economy, government, society, world, ecology, technology and means, in Frost's essay, Heer, Jacobin's teaser, the Platypus review and Wurst. Several defining pieces (Dissent, Maclean's, the New York Times, The Baffler, Vox, Tablet, Menon and DeCook) were blocked or not open, so their content was not used."
+  "passes": [
+    {
+      "auditor": "claude-sonnet-5-5",
+      "auditedAt": "2026-11-06"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-11-30"
+    }
+  ],
+  "summary": "The dirtbag left is a style of American left politics, named by Amber A'Lee Frost and tied to the podcast Chapo Trap House, that pairs vulgar, anti-moralist rhetoric with anticapitalist, democratic-socialist politics. Its defining sources say its substance backs Bernie Sanders and Jeremy Corbyn, while its style is hostile to professional-class liberalism and to civility, and they describe it as more aesthetic than programmatic. The defining sources are few, and the critical ones are a 2017 magazine essay, a 2023 Marxist review and a 2022 scholarly article.",
+  "scope": "The American online left style that Amber A'Lee Frost named the 'dirtbag left' in 2016, centred on Chapo Trap House and its hosts and listeners, with an anticapitalist, democratic-socialist politics that backs the Sanders and Corbyn campaigns. Based on Heer (The New Republic, 2017), Jones (Dissent, 2018), the Jacobin review of Chapo's comic book (2026), McClelland's Platypus review of Frost's Dirtbag and Wurst (Media and Communication, 2022). Excludes the broader left, DSA's own platform, and the separate 'communist' turn among younger leftists (neo-Maoist and neo-Stalinist tendencies) that the Platypus review sets apart from Frost's view. Excludes the individual platforms of Sanders, Corbyn or the Chapo hosts, except where a defining source presents them as the ideology's own.",
+  "keyWorks": [],
+  "furtherReading": [
+    {
+      "title": "Jeet Heer, The Dirtbag Left and the Problem of Dominance Politics (The New Republic)",
+      "url": "https://newrepublic.com/article/143926/dirtbag-left-problem-dominance-politics",
+      "note": "A 2017 account of the style, its anti-liberal targets and its democratic-socialist politics."
+    },
+    {
+      "title": "Sarah Jones, The Dirtbag Manifesto (Dissent, 2018), Wayback copy",
+      "url": "https://web.archive.org/web/20261105194624/https://dissentmagazine.org/article/chapo-trap-house-book-dirtbag-manifesto-satire-liberalism-socialism/",
+      "note": "A reading of Chapo as a systemic anticapitalist critique, with the Dirtbag Left named."
+    },
+    {
+      "title": "Michael McClelland, review of Amber A'Lee Frost's Dirtbag (Platypus Review)",
+      "url": "https://platypus1917.org/2025/12/01/bernie-sanders-chapo-trap-house-and-socialisms-chore-to-be-done-a-review-of-amber-alee-frosts-dirtbag/",
+      "note": "A critical Marxist review of Frost's account of the Chapo circle and the Sanders campaigns."
+    },
+    {
+      "title": "Chapo's Comic Book Is a Riveting Political Horror Show (Jacobin, April 2026, teaser)",
+      "url": "https://jacobin.com/2026/04/chapo-comic-book-horror-sci-fi",
+      "note": "Describes the dirtbag left as more aesthetic than programmatic; the rest of the article is paywalled."
+    }
+  ]
 }
