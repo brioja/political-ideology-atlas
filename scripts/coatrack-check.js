@@ -437,9 +437,11 @@ function passages(id, audit, field, x, strict, vouches = () => false) {
 // well as the person or work, so a sentence that only names them in a source about the ideology doesn't count
 // (Brandon, 2026-11-27: "established the Sadiqiyya college" passed for Islamic modernism). Claims are held to more
 // (each quote names both apart: untied() in check()).
-function ideologyUnnamed(audit, field, x, names) {
+// The message lists every name that counts (Brandon, 2026-11-29: socialism-in-vietnam left its key work out for want of
+// a quote naming "Socialism in Vietnam", with "Vietnamese Socialism", a Wikipedia redirect that counts, in its source).
+function ideologyUnnamed(audit, field, x, names, shown = [plainName(audit.name)]) {
   return (x && Array.isArray(x.evidence) ? x.evidence : []).filter((e) => e && typeof e.quote === "string" && e.quote.trim() && !mentions(norm(e.quote), names))
-    .map((e) => `${field} "${entryName(x)}": the quote "${e.quote.trim()}" doesn't name ${plainName(audit.name)} (or an alias); each quote names both ${field === "key work" ? "the work" : "the person"} and the ideology, so it shows the source tying them`);
+    .map((e) => `${field} "${entryName(x)}": the quote "${e.quote.trim()}" doesn't name the ideology by any of its names (${shown.map((n) => `"${n}"`).join(", ")}); each quote names both ${field === "key work" ? "the work" : "the person"} and the ideology, so it shows the source tying them`);
 }
 
 // `pass`: the audit is a pass's draft (validate.js --dir) or checked as one (--as-current), not a committed audit.
@@ -539,14 +541,15 @@ function check(id, full, { strict = false, pass = false } = {}) {
     kept.push(al);
   }
   // The name without Wikipedia's disambiguator ("Jacobin (politics)" is written "Jacobin"), as for other names above.
-  const names = [...new Set([audit.name, plainName(audit.name), ...kept])].map(norm);
+  const shown = [...new Set([plainName(audit.name), ...kept])];
+  const names = [...new Set([audit.name, ...shown])].map(norm);
   // Each evidence quote of a key figure claim names the ideology (its name or an alias) apart from the person, so the
   // source is seen tying them to it (Brandon, 2026-11-26): a claim takes a person from another ideology. Key figures'
   // and key works' quotes name the ideology anywhere (ideologyUnnamed): their quotes come from sources that discuss the ideology, and whether such a source presents them
   // as its own is the auditor's call.
   const untied = (field, x, list) => list.filter((e) => e && typeof e.quote === "string" && e.quote.trim())
     .filter((e) => !separately(norm(e.quote), names, field === "key work" ? [norm(entryName(x))] : [norm(entryName(x)), figureKey(x)]))
-    .map((e) => `${field} "${entryName(x)}": the quote "${e.quote.trim()}" doesn't name ${plainName(audit.name)} (or an alias); each quote names both the ideology and ${field === "key work" ? "the work" : "the person"}, so it shows the source tying them`);
+    .map((e) => `${field} "${entryName(x)}": the quote "${e.quote.trim()}" doesn't name the ideology by any of its names (${shown.map((n) => `"${n}"`).join(", ")}); each quote names both the ideology and ${field === "key work" ? "the work" : "the person"}, so it shows the source tying them`);
   const cited = (o, where, acc) => {
     if (Array.isArray(o)) { o.forEach((x, i) => cited(x, `${where}[${i}]`, acc)); return acc; }
     if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) {
@@ -604,7 +607,7 @@ function check(id, full, { strict = false, pass = false } = {}) {
     // Claimed by another ideology (audits/key-figure-claims.json): this pass decides.
     const against = claims().filter((c) => c.heldBy === id && samePerson(x, entryName(c))).map((c) => c.claimedBy);
     if (against.length) warnings.push(`key figure "${au}" is claimed by ${against.join(", ")} (audits/key-figure-claims.json, with its source and quote): keep them only if your defining sources present ${audit.name} as their thought or political legacy, not as an influence on it; otherwise take them out of "keyFigures"`);
-    problems.push(...ideologyUnnamed(audit, "key figure", x, names));
+    problems.push(...ideologyUnnamed(audit, "key figure", x, names, shown));
     // Quoted ("evidence", checked above), or in an older audit the surname counted twice.
     if (!quoted && !(x && Array.isArray(x.evidence)) && count(defining.join(" "), [sur]) < 2) {
       // Say why the count fell short, so the fix isn't sought in the wrong place: unsaved sources can't be counted,
@@ -668,7 +671,7 @@ function check(id, full, { strict = false, pass = false } = {}) {
   const worksOk = new Set();
   for (const x of Array.isArray(audit.keyWorks) ? audit.keyWorks : []) {
     if (!x || typeof x !== "object" || (!quoted && !Array.isArray(x.evidence))) continue;
-    const pr = [...passages(id, audit, "key work", x, true, (src) => vouchers.has(src.id)), ...ideologyUnnamed(audit, "key work", x, names)];
+    const pr = [...passages(id, audit, "key work", x, true, (src) => vouchers.has(src.id)), ...ideologyUnnamed(audit, "key work", x, names, shown)];
     problems.push(...pr);
     if (!pr.length) worksOk.add(x);
   }
