@@ -101,7 +101,7 @@ Both lists show on the ideology's page.
   `keyWorks` instead.
 - People only, no organisations.
 - With `evidence` (below): two quotes or more, different passages, from the defining sources presenting the ideology
-  as theirs, each naming both the person and the ideology; a bare mention of the person doesn't.
+  as theirs, each naming both the person and the ideology or an alias; a bare mention of the person doesn't.
 - No other ideology's key figure or namesake: audits/namesakes.json reserves each person an ideology is named
   after for it (Lenin for Leninism).
 - If the defining sources present the ideology as the thought of someone another ideology lists (not as an
@@ -120,7 +120,7 @@ Both lists show on the ideology's page.
 major works).
 - By the title those sources use ("the 1856 Imperial Rescript" for the "Rescript of Reform"), with `evidence`
   (below): two quotes or more, different passages, from the defining sources, or from primary texts that name the
-  ideology themselves, presenting it as the ideology's own, each naming both the work and the ideology. A quote
+  ideology themselves, presenting it as the ideology's own, each naming both the work and the ideology or an alias. A quote
   names the work by its title, the title's head (before a colon or bracket), or, when the work has a `wikipedia`
   article, the article's title or a Wikipedia redirect to it.
 - With `"work": "<source id>"` when you cite the text itself.
