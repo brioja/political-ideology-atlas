@@ -1,43 +1,14 @@
 {
   "id": "isolationism",
   "name": "Isolationism",
-  "auditedAt": "2026-11-05",
-  "auditor": "claude-sonnet-5-5",
-  "rules": 3,
-  "summary": "Isolationism is the foreign-policy doctrine that a country should avoid permanent alliances and entanglement in other powers' rivalries, keeping its freedom of action and staying neutral in distant wars. In its classic American form it combined strategic detachment with active commerce and diplomacy, a strong defence of home territory and, for many, the hemisphere, and the idea of serving as an example rather than a crusader.",
-  "scope": "Classic American isolationism from Washington's Farewell Address (1796) and Jefferson's first inaugural (1801) to the interwar non-intervention movement of Charles Lindbergh (1939), as analysed by Kupchan. It excludes closed-country seclusion such as Tokugawa sakoku, and the domestic views of the individual figures, which are not part of the doctrine.",
-  "wikipedia": "https://en.wikipedia.org/wiki/Isolationism",
-  "furtherReading": [
-    {
-      "title": "Charles Kupchan, An Anatomy of Isolationism (CFR excerpt)",
-      "url": "https://www.cfr.org/articles/excerpt-isolationism",
-      "note": "Scholarly account of the six logics behind American isolationism."
-    },
-    {
-      "title": "Washington's Farewell Address (Miller Center)",
-      "url": "https://millercenter.org/the-presidency/presidential-speeches/september-19-1796-farewell-address",
-      "note": "The founding statement of staying clear of permanent alliances."
-    },
-    {
-      "title": "Lindbergh, Neutrality and War (1939)",
-      "url": "https://teachingamericanhistory.org/document/neutrality-and-war/",
-      "note": "An interwar case for neutrality backed by armed strength."
-    },
-    {
-      "title": "The Development of Foreign Policy (Office of the Historian)",
-      "url": "https://history.state.gov/departmenthistory/short-history/development",
-      "note": "Short account of early US political isolation and neutrality."
-    }
+  "auditedAt": "2026-11-30",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
   ],
+  "rules": 8,
+  "wikipedia": "https://en.wikipedia.org/wiki/Isolationism",
   "sources": [
-    {
-      "id": "s1",
-      "kind": "primary",
-      "title": "Farewell Address (September 19, 1796)",
-      "author": "George Washington",
-      "url": "https://millercenter.org/the-presidency/presidential-speeches/september-19-1796-farewell-address",
-      "usedFor": "Neutrality, permanent alliances, commerce, defensive posture."
-    },
     {
       "id": "s3",
       "kind": "scholarly",
@@ -48,11 +19,27 @@
     },
     {
       "id": "s4",
-      "kind": "primary",
-      "title": "Neutrality and War (October 13, 1939)",
-      "author": "Charles Lindbergh",
-      "url": "https://teachingamericanhistory.org/document/neutrality-and-war/",
-      "usedFor": "Neutrality backed by arms and hemispheric defence (opening extract only)."
+      "kind": "scholarly",
+      "title": "America First? Isolationism in U.S. Foreign Policy from the 19th to the 21st Century (NPS thesis, 2017)",
+      "author": "Stefan Klein, Naval Postgraduate School",
+      "url": "https://archive.org/download/americfirstisola1094555635/americfirstisola1094555635_djvu.txt",
+      "usedFor": "Definition of isolationism as a pattern of avoiding political or military interference; isolationist opposition to alliances (NATO); the Farewell Address as the isolationist tradition."
+    },
+    {
+      "id": "s5",
+      "kind": "reference",
+      "title": "Isolationism (foreign policy)",
+      "author": "Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/topic/isolationism-foreign-policy",
+      "usedFor": "Definition of isolationism as avoiding political or economic entanglements; the Farewell Address and Monroe Doctrine as its expression in US history."
+    },
+    {
+      "id": "s7",
+      "kind": "secondary",
+      "title": "Isolationism, First U.S. Foreign Policy Tradition, Continues to Pull America Back From World, Writes Kupchan in New Book",
+      "author": "Council on Foreign Relations",
+      "url": "https://www.cfr.org/articles/isolationism-first-us-foreign-policy-tradition-continues-pull-america-back-world",
+      "usedFor": "Summary of Kupchan's history of isolationism: Washington's 1796 warning against permanent alliances; the isolationist impulse embraced by Washington and the Founders."
     }
   ],
   "answers": {
@@ -81,8 +68,8 @@
     "antifascism-founding-value": {"value":null,"rationale":"","sources":[]},
     "apologise-for-past-wrongs": {"value":null,"rationale":"","sources":[]},
     "apostasy-punishable": {"value":null,"rationale":"","sources":[]},
-    "arbitrator-settles-disputes": {"value":null,"rationale":"","sources":[]},
-    "arm-foreign-insurgents": {"value":null,"rationale":"","sources":[]},
+    "arbitrator-settles-disputes": {"value":-2,"rationale":"Klein records the isolationist tradition's aversion to any form of binding commitments, and that the Senate approved the Atlantic treaty only on terms excluding binding military commitments. Accepting binding arbitration of disputes is a binding commitment of the same kind, so the sources reject it, though they do not discuss arbitration.","sources":["s4"]},
+    "arm-foreign-insurgents": {"value":-2,"rationale":"Klein defines isolationism as the pattern of US foreign policy that \"avoided political or military interference, especially in Europe\". Arming insurgents against governments a country considers hostile is the interference the sources describe isolationism as avoiding.","sources":["s4"]},
     "armed-group-creates-revolution": {"value":null,"rationale":"","sources":[]},
     "armed-resistance-to-occupation": {"value":null,"rationale":"","sources":[]},
     "arms-reduction": {"value":null,"rationale":"","sources":[]},
@@ -96,10 +83,12 @@
     "ban-extremist-parties": {"value":null,"rationale":"","sources":[]},
     "ban-interest": {"value":null,"rationale":"","sources":[]},
     "ban-patents-on-life": {"value":null,"rationale":"","sources":[]},
+    "ban-spanking": {"value":null,"rationale":"","sources":[]},
     "basic-income": {"value":null,"rationale":"","sources":[]},
     "bound-labor": {"value":null,"rationale":"","sources":[]},
     "boycott-minority-shops": {"value":null,"rationale":"","sources":[]},
     "budget-needs-parliament": {"value":null,"rationale":"","sources":[]},
+    "build-apartments-freely": {"value":null,"rationale":"","sources":[]},
     "bypass-parties-groups": {"value":null,"rationale":"","sources":[]},
     "capital-controls": {"value":null,"rationale":"","sources":[]},
     "capitalism-adapts": {"value":null,"rationale":"","sources":[]},
@@ -126,7 +115,7 @@
     "close-ties-china": {"value":null,"rationale":"","sources":[]},
     "co-ethnic-territorial-claim": {"value":null,"rationale":"","sources":[]},
     "collective-bargaining": {"value":null,"rationale":"","sources":[]},
-    "collective-defense": {"value":null,"rationale":"","sources":[]},
+    "collective-defense": {"value":-2,"rationale":"Klein reports that isolationist opponents of the North Atlantic treaty opposed any form of alliance, and that the US has an aversion to any form of binding commitments and alliances. The Senate approved the treaty only on terms excluding binding military commitments and US troops in Europe. A collective-defence commitment is a binding alliance commitment, which these sources reject.","sources":["s4"]},
     "collective-farming": {"value":null,"rationale":"","sources":[]},
     "colonial-reparations": {"value":null,"rationale":"","sources":[]},
     "colonial-socialism-democratic-stage": {"value":null,"rationale":"","sources":[]},
@@ -149,12 +138,14 @@
     "country-wealth-only-from-land": {"value":null,"rationale":"","sources":[]},
     "courts-bound-by-majority": {"value":null,"rationale":"","sources":[]},
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
+    "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
     "culture-before-state": {"value":null,"rationale":"","sources":[]},
     "cultures-equal-different": {"value":null,"rationale":"","sources":[]},
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
+    "decent-living-guarantee": {"value":null,"rationale":"","sources":[]},
     "decide-locally": {"value":null,"rationale":"","sources":[]},
     "defeat-communism": {"value":null,"rationale":"","sources":[]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
@@ -198,7 +189,7 @@
     "emergency-suspend-protections": {"value":null,"rationale":"","sources":[]},
     "empower-international-orgs": {"value":-1,"rationale":"Kupchan records that isolationists opposed US membership in the League of Nations and its binding strategic commitments, so they would not give an international body more power.","sources":["s3"]},
     "encourage-eccentricity": {"value":null,"rationale":"","sources":[]},
-    "end-foreign-alliances": {"value":null,"rationale":"","sources":[]},
+    "end-foreign-alliances": {"value":2,"rationale":"Klein reports that isolationist opponents of the North Atlantic treaty opposed any form of alliance, because it would limit the country's freedom of action, and that the US line followed the Farewell Address's tradition of avoiding binding alliances. The CFR summary of Kupchan quotes Washington's 1796 warning \"to steer clear of permanent alliances with any portion of the foreign world\", which it calls the isolationist impulse.","sources":["s4","s7"]},
     "end-racial-preferences": {"value":null,"rationale":"","sources":[]},
     "entrenched-bill-of-rights": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
@@ -207,6 +198,7 @@
     "equal-outcomes": {"value":null,"rationale":"","sources":[]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
     "ethnic-nation": {"value":null,"rationale":"","sources":[]},
+    "ethnicity-statistics": {"value":null,"rationale":"","sources":[]},
     "every-country-ready-for-democracy": {"value":null,"rationale":"","sources":[]},
     "evolved-behavioural-sex-differences": {"value":null,"rationale":"","sources":[]},
     "exclude-trans-women-women-only-spaces": {"value":null,"rationale":"","sources":[]},
@@ -227,13 +219,15 @@
     "force-without-un": {"value":null,"rationale":"","sources":[]},
     "foreign-land-ownership": {"value":null,"rationale":"","sources":[]},
     "foreign-partition-plot": {"value":null,"rationale":"","sources":[]},
+    "foreign-policy-non-interference": {"value":2,"rationale":"Klein defines isolationism as \"the pattern of U.S. foreign policy that avoided political or military interference, especially in Europe\". Britannica defines it as \"national policy of avoiding political or economic entanglements with other countries\".","sources":["s4","s5"]},
     "foreign-residents-local-vote": {"value":null,"rationale":"","sources":[]},
     "foreign-takeover-block": {"value":null,"rationale":"","sources":[]},
+    "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[]},
     "four-day-week": {"value":null,"rationale":"","sources":[]},
     "free-basic-services-for-all": {"value":null,"rationale":"","sources":[]},
     "free-economic-experiment": {"value":null,"rationale":"","sources":[]},
     "free-public-college": {"value":null,"rationale":"","sources":[]},
-    "free-trade": {"value":null,"rationale":"","sources":[]},
+    "free-trade": {"value":1,"rationale":"Klein, writing of Washington's Farewell Address, says it advocates free trade, neither seeking nor granting exclusive favours or preferences. The sources tie free trade to the Farewell tradition of isolationism but do not state a general claim that it benefits everyone.","sources":["s4"]},
     "free-trade-promotes-peace": {"value":null,"rationale":"","sources":[]},
     "freedom-as-non-domination": {"value":null,"rationale":"","sources":[]},
     "freedom-is-self-government-of-desire": {"value":null,"rationale":"","sources":[]},
@@ -250,6 +244,7 @@
     "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
     "gradual-change": {"value":null,"rationale":"","sources":[]},
+    "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":null,"rationale":"","sources":[]},
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
@@ -281,6 +276,7 @@
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
+    "initiating-nondefensive-force-unjustified": {"value":null,"rationale":"","sources":[]},
     "institutions-fit-civilization": {"value":null,"rationale":"","sources":[]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":null,"rationale":"","sources":[]},
@@ -288,7 +284,7 @@
     "international-criminal-courts": {"value":null,"rationale":"","sources":[]},
     "internet-shutdowns": {"value":null,"rationale":"","sources":[]},
     "intersecting-oppressions": {"value":null,"rationale":"","sources":[]},
-    "intervene-in-bloc": {"value":null,"rationale":"","sources":[]},
+    "intervene-in-bloc": {"value":-2,"rationale":"Klein defines isolationism as the pattern of US foreign policy that \"avoided political or military interference, especially in Europe\", and records the isolationist opposition to \"any form of alliance\". Sending troops into allied countries against their governments' wishes is the interference the sources describe isolationism as avoiding.","sources":["s4"]},
     "islam-incompatible": {"value":null,"rationale":"","sources":[]},
     "jewish-state-israel": {"value":null,"rationale":"","sources":[]},
     "job-guarantee": {"value":null,"rationale":"","sources":[]},
@@ -331,6 +327,8 @@
     "means-match-ends": {"value":null,"rationale":"","sources":[]},
     "media-academia-power": {"value":null,"rationale":"","sources":[]},
     "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
+    "military-force-beyond-defence": {"value":-2,"rationale":"Klein defines isolationism as the pattern of US foreign policy that \"avoided political or military interference, especially in Europe\". The sources therefore oppose military force used beyond defence of the country, although they do not state this in those words.","sources":["s4"]},
+    "military-force-for-human-rights": {"value":-2,"rationale":"Klein defines isolationism as the pattern of US foreign policy that \"avoided political or military interference, especially in Europe\". Military action abroad for human rights is the kind of interference the sources describe isolationism as avoiding.","sources":["s4"]},
     "military-guardian-role": {"value":null,"rationale":"","sources":[]},
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
     "military-superiority": {"value":null,"rationale":"","sources":[]},
@@ -343,15 +341,17 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":null,"rationale":"","sources":[]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
-    "nation-first": {"value":1,"rationale":"Kupchan lists preserving freedom of action abroad as a core logic of isolationism and Washington urges policy guided by national interest and not foreign ambitions, yet Washington also demands good faith and justice toward all nations.","sources":["s1","s3"]},
+    "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
+    "nation-first": {"value":1,"rationale":"Kupchan lists \"preserving freedom of action abroad\" among the six logics of isolationism. Klein reports that isolationist opponents of alliance objected because it would limit the country's freedom of action. The sources set freedom of action above binding cooperation, which is close to the statement's priority of national interests over global cooperation.","sources":["s3","s4"]},
     "national-church-status": {"value":null,"rationale":"","sources":[]},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
     "national-law-over-international": {"value":null,"rationale":"","sources":[]},
-    "national-mission": {"value":-1,"rationale":"Kupchan describes the redeemer-nation logic as setting an example while staying aloof from other countries' affairs, and Washington's 'magnanimous example' is not an effort to spread a government by force.","sources":["s1","s3"]},
+    "national-mission": {"value":null,"rationale":"","sources":[]},
     "national-rebirth": {"value":null,"rationale":"","sources":[]},
     "national-resource-control": {"value":null,"rationale":"","sources":[]},
     "national-self-determination": {"value":null,"rationale":"","sources":[]},
@@ -377,6 +377,7 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
@@ -410,13 +411,15 @@
     "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
     "political-decisions-consensus": {"value":null,"rationale":"","sources":[]},
     "political-elite-corrupt": {"value":null,"rationale":"","sources":[]},
+    "political-violence-legitimate": {"value":null,"rationale":"","sources":[]},
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
-    "pool-sovereignty": {"value":null,"rationale":"","sources":[]},
+    "pool-sovereignty": {"value":-1,"rationale":"Klein records the isolationist objection to any form of alliance, because it would limit the country's freedom of action. Pooled sovereignty in a supranational union is not an alliance as such, so this is a weaker, indirect opposition, not a stated position on the EU.","sources":["s4"]},
     "population-causes-poverty": {"value":null,"rationale":"","sources":[]},
     "population-transfer": {"value":null,"rationale":"","sources":[]},
     "positive-liberty": {"value":null,"rationale":"","sources":[]},
+    "power-shapes-accepted-knowledge": {"value":null,"rationale":"","sources":[]},
     "power-sharing-divided-societies": {"value":null,"rationale":"","sources":[]},
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
@@ -431,7 +434,7 @@
     "production-for-use": {"value":null,"rationale":"","sources":[]},
     "profit-exploitation": {"value":null,"rationale":"","sources":[]},
     "prohibit-child-medical-transition": {"value":null,"rationale":"","sources":[]},
-    "promote-democracy-abroad": {"value":null,"rationale":"","sources":[]},
+    "promote-democracy-abroad": {"value":-1,"rationale":"CFR summary of Kupchan: Americans \"sought to change the world only by the power of example, not by extending their strategic reach beyond North America\". That rejects active promotion abroad, although it does not rule out promotion by example.","sources":["s7"]},
     "promote-ethnic-return-migration": {"value":null,"rationale":"","sources":[]},
     "promulgated-standing-laws": {"value":null,"rationale":"","sources":[]},
     "pronatalist-incentives": {"value":null,"rationale":"","sources":[]},
@@ -445,6 +448,7 @@
     "public-money-creation": {"value":null,"rationale":"","sources":[]},
     "public-ownership": {"value":null,"rationale":"","sources":[]},
     "public-service-media": {"value":null,"rationale":"","sources":[]},
+    "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
     "punish-blasphemy": {"value":null,"rationale":"","sources":[]},
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
     "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
@@ -461,6 +465,7 @@
     "recall-officials": {"value":null,"rationale":"","sources":[]},
     "recallable-delegates": {"value":null,"rationale":"","sources":[]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
+    "recognize-territorial-claims-from-conquest": {"value":null,"rationale":"","sources":[]},
     "reduce-immigration": {"value":null,"rationale":"","sources":[]},
     "refugee-return": {"value":null,"rationale":"","sources":[]},
     "refuse-lender-austerity": {"value":null,"rationale":"","sources":[]},
@@ -508,6 +513,7 @@
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
     "reunify-divided-nation": {"value":null,"rationale":"","sources":[]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
+    "revolution-legitimate": {"value":null,"rationale":"","sources":[]},
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
@@ -536,6 +542,7 @@
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
@@ -567,7 +574,7 @@
     "state-promotes-atheism": {"value":null,"rationale":"","sources":[]},
     "state-strengthens-encirclement": {"value":null,"rationale":"","sources":[]},
     "state-supports-good-ways-of-life": {"value":null,"rationale":"","sources":[]},
-    "stay-neutral-between-blocs": {"value":null,"rationale":"","sources":[]},
+    "stay-neutral-between-blocs": {"value":2,"rationale":"Kupchan: \"Throughout, with the exception of the nation's entry into World War I, the United States sought to avoid entanglement in great-power rivalry\", and it \"resisted the temptation ... to extend its reach into and to exert its influence over distant strategic theaters\". The statement's rival great-power blocs fall under the entanglement he describes.","sources":["s3"]},
     "strong-leader": {"value":null,"rationale":"","sources":[]},
     "student-debt-relief": {"value":null,"rationale":"","sources":[]},
     "students-direct-own-learning": {"value":null,"rationale":"","sources":[]},
@@ -575,21 +582,25 @@
     "suppress-opposition": {"value":null,"rationale":"","sources":[]},
     "surveillance-ok": {"value":null,"rationale":"","sources":[]},
     "targeted-social-spending": {"value":null,"rationale":"","sources":[]},
-    "tariffs-protect-industry": {"value":null,"rationale":"","sources":[]},
+    "tariffs-protect-industry": {"value":1,"rationale":"The CFR summary of Kupchan lists \"Isolationism, unilateralism, protectionism, racism\" as defining features of America's approach to the world into the twentieth century. Klein describes the 1930s \"America first\" strategy as one in which \"the United States proteeted its markets with high tariffs and taxes\". Sources treat protectionism as part of the isolationist approach, not as a stated principle.","sources":["s7","s4"]},
     "tax-holding-cash": {"value":null,"rationale":"","sources":[]},
     "tax-inheritance": {"value":null,"rationale":"","sources":[]},
     "tax-the-wealthy": {"value":null,"rationale":"","sources":[]},
     "taxation-theft": {"value":null,"rationale":"","sources":[]},
     "tech-solves-problems": {"value":null,"rationale":"","sources":[]},
     "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
+    "technology-design-reflects-political-interests": {"value":null,"rationale":"","sources":[]},
     "term-limits": {"value":null,"rationale":"","sources":[]},
-    "territorial-expansion": {"value":-1,"rationale":"Kupchan finds the US refused strategic commitments beyond North America until 1898 and shunned geopolitical sway abroad, but isolationists pursued continental expansion and Lindbergh claims the whole hemisphere as a domain.","sources":["s3","s4"]},
+    "territorial-expansion": {"value":1,"rationale":"Kupchan treats westward expansion as serving isolationism's natural-security logic: \"Westward expansion would not only eliminate threats to the nation's security\". This ties expansion to security within North America, not to a general claim that a strong nation should expand.","sources":["s3"]},
+    "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
     "total-state": {"value":null,"rationale":"","sources":[]},
     "totalitarianisms-equivalent": {"value":null,"rationale":"","sources":[]},
     "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
     "traditional-family": {"value":null,"rationale":"","sources":[]},
     "treaties-binding": {"value":null,"rationale":"","sources":[]},
+    "troops-home-from-abroad": {"value":2,"rationale":"Klein says that after the war the US, following the guiding principles of its foreign policy, should have resumed a focus on domestic problems and brought the troops back from Europe. He also describes Truman's withdrawal plan as following the US tradition of immediate disentanglement from the European commitment.","sources":["s4"]},
+    "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
     "unbreakable-encryption": {"value":null,"rationale":"","sources":[]},
     "unbroken-national-continuity": {"value":null,"rationale":"","sources":[]},
     "uniform-civil-code": {"value":null,"rationale":"","sources":[]},
@@ -603,6 +614,7 @@
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
     "unreligious-rulers-fought": {"value":null,"rationale":"","sources":[]},
     "vanguard-party": {"value":null,"rationale":"","sources":[]},
+    "voluntary-union-payments-at-work": {"value":null,"rationale":"","sources":[]},
     "vote-at-sixteen": {"value":null,"rationale":"","sources":[]},
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
     "voter-id": {"value":null,"rationale":"","sources":[]},
@@ -633,6 +645,60 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
+  "passes": [
+    {
+      "auditor": "claude-sonnet-5-5",
+      "auditedAt": "2026-11-05"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-11-30"
+    }
+  ],
+  "summary": "Isolationism is a national policy of avoiding political, military and economic entanglements with other countries, above all permanent alliances and involvement in great-power rivalry. Britannica and Merriam-Webster define it this way, and the sources present it as a recurring tradition in US history, from George Washington's 1796 Farewell Address through the 20th century. The sources record that its adherents opposed binding commitments such as the North Atlantic treaty, and that the term was used in the 1930s and later applied to those who opposed joining the League of Nations.",
+  "scope": "Foreign-policy isolationism as the defining sources describe it: avoiding political, military and, per Britannica and Merriam-Webster, economic entanglement with other countries, chiefly permanent alliances and great-power rivalry. The profile follows the American tradition that Kupchan, Klein and the Britannica entry trace from Washington's Farewell Address through the 20th century and the 'America First' debates. It excludes isolation as a mood or general withdrawal, and takes trade and immigration positions only where the sources tie them to isolationism (protectionism in the CFR summary of Kupchan; 'protecting social homogeneity' among Kupchan's six logics).",
+  "aliases": [],
+  "keyFigures": [],
+  "keyWorks": [
+    {
+      "title": "Farewell Address",
+      "author": "George Washington",
+      "authorWikipedia": "https://en.wikipedia.org/wiki/George_Washington",
+      "wikipedia": "https://en.wikipedia.org/wiki/George_Washington%27s_Farewell_Address",
+      "evidence": [
+        {
+          "source": "s5",
+          "quote": "Isolationism has been a recurrent theme in U.S. history. It was given expression in the Farewell Address of Pres. George Washington"
+        },
+        {
+          "source": "s4",
+          "quote": "U.S. isolationist tradition follows the ideas of President Washington's 1769 Farewell Address"
+        }
+      ]
+    }
+  ],
+  "furtherReading": [
+    {
+      "title": "Isolationism (Britannica)",
+      "url": "https://www.britannica.com/topic/isolationism-foreign-policy",
+      "note": "Short reference definition of isolationism and its place in US history."
+    },
+    {
+      "title": "Isolationism (Merriam-Webster)",
+      "url": "https://www.merriam-webster.com/dictionary/isolationism",
+      "note": "The dictionary definition: a policy of national isolation by abstention from alliances and other international relations."
+    },
+    {
+      "title": "Excerpt: Isolationism (Charles Kupchan, CFR)",
+      "url": "https://www.cfr.org/articles/excerpt-isolationism",
+      "note": "Excerpt from Kupchan's history of American isolationism, with its six logics and its account of the term's origins."
+    },
+    {
+      "title": "Isolationism, First U.S. Foreign Policy Tradition, Continues to Pull America Back From World (CFR)",
+      "url": "https://www.cfr.org/articles/isolationism-first-us-foreign-policy-tradition-continues-pull-america-back-world",
+      "note": "Summary of Kupchan's book, from Washington's 1796 warning to the Trump-era debate."
+    }
+  ],
   "missingStatements": [
     {
       "text": "A country should stay out of wars between other countries that do not threaten its own security.",
@@ -643,7 +709,46 @@
         "s4"
       ],
       "addedAs": "stay-neutral-between-blocs"
+    },
+    {
+      "text": "A country should avoid enduring strategic commitments beyond its own region.",
+      "value": 2,
+      "rationale": "Kupchan defines the US as an isolationist nation par excellence because it did not take on enduring strategic commitments beyond its immediate neighbourhood, and he says it shunned such commitments beyond North America until 1898. No existing statement asks about commitments beyond a region, as opposed to alliances in general.",
+      "sources": [
+        "s3"
+      ],
+      "quotes": [
+        {
+          "text": "was take on enduring strategic commitments beyond its immediate neighborhood",
+          "source": "s3",
+          "where": "kupchan-excerpt.txt, line 25"
+        },
+        {
+          "text": "the country shunned strategic commitments beyond North America",
+          "source": "s3",
+          "where": "kupchan-excerpt.txt, line 15"
+        }
+      ]
+    },
+    {
+      "text": "A country's security should rest mainly on its geography rather than on overseas commitments.",
+      "value": 2,
+      "rationale": "Kupchan lists capitalizing on natural security as the first of isolationism's six logics, and says the nation enjoyed the natural security afforded by its geographic location. Existing statements cover alliances and non-interference but not the reliance on geography as the basis of security.",
+      "sources": [
+        "s3"
+      ],
+      "quotes": [
+        {
+          "text": "enjoy the natural security afforded by its geographic location",
+          "source": "s3",
+          "where": "kupchan-excerpt.txt, line 24"
+        },
+        {
+          "text": "capitalizing on natural security",
+          "source": "s3",
+          "where": "kupchan-excerpt.txt, line 40"
+        }
+      ]
     }
-  ],
-  "notes": "Most statements are null because the sources are about foreign policy only. Isolationists differed on commerce, expansion within the hemisphere and pacifism; the Lindbergh text was read only in its opening extract. Searched themes: world, globalism, means. 2026-11-05 (Brandon): 4 answers resting only on sources that never discuss Isolationism (borrowing: Farewell Address; First Inaugural Address; Neutrality and War; The Development of Foreign Policy) were cleared to null."
+  ]
 }
