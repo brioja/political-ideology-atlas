@@ -152,8 +152,9 @@ async function main() {
       .filter((m) => !/fonipa/.test(m[2]) && !/^en\b/.test(m[2])).map((m) => require("./wiki").htmlToText(m[3]).replace(/\s+/g, " ").trim());
     const english = new Set([x.title, x.name, ...(x.otherNames || [])].map(fold)), seen = new Set();
     // A footnote mark is no part of a name ("[1]", a "[" the tag cut off); a language link to a section ("#") is no
-    // name for the article, nor is one without a letter.
-    const names = [...(langLinks.get(x.title) || []), ...tagged].map((n) => n.replace(/\s*\[[^\]]*\]?\s*$/, "").trim()).filter((n) => {
+    // name for the article, nor is one without a letter. Nor is the "or" joining two tagged names (taiwan-independence-
+    // movement, 2026-11-30: "臺灣獨立運動 or" folded to "or", which tied the DPP platform 29 times).
+    const names = [...(langLinks.get(x.title) || []), ...tagged].map((n) => n.replace(/\s*\[[^\]]*\]?\s*$/, "").replace(/^(?:or|and)\s+|\s+(?:or|and)$/gi, "").trim()).filter((n) => {
       const k = fold(n);
       if (!n || /#/.test(n) || !/\p{L}/u.test(n) || seen.has(n) || english.has(k) || (k && entryNames.has(k))) return false;
       seen.add(n); return true;
