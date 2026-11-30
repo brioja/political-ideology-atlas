@@ -158,6 +158,8 @@ const TOOLS = {
     description: `Reads a text file a line range at a time (default 300 lines), or lists a directory. It opens ${readList()}. Use passages to find where to read.`,
     schema: { path: { type: "string" }, from: { type: "integer", description: "first line, from 1" }, to: { type: "integer", description: "last line" } }, required: ["path"],
     call: ({ path: p, from, to }) => {
+      // A source id (s4, b2) reads its saved copy, as passages --lines does.
+      if (/^[a-z]\d+$/.test(p || "")) { const a = Math.max(1, from || 1); return node("passages.js", [ID, "--lines", `${a}-${to || a + 299}`, "--in", p]); }
       let abs = readable(p || "");
       if (!abs) return { error: unreadable(p || "") };
       // A .txt name that is part of exactly one file name in its folder (a book's bracket slug, a URL-encoded name) is

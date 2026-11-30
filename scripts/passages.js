@@ -50,7 +50,7 @@ let CHARS = Math.max(100, +opt("--chars", 1200));
 const FROM = opt("--from", ""), TO = opt("--to", ""), COUNTS = opt("--counts", null), LINES = opt("--lines", null);
 const [id, pattern] = argv;
 const USAGE = "usage: node scripts/passages.js <id> <regex> [--in <dir | file | s2,s5> ...] [--brief [N]] [--context N] [--chars N] [--page N] [--from YYYY] [--to YYYY] [--files] [--case]\n       node scripts/passages.js <id> --counts <patterns-file | -> [--in ...]\n       node scripts/passages.js <id> --lines <a-b> <s4 | file>";
-if (!id || (!pattern && !COUNTS)) { console.error(USAGE); process.exit(1); }
+if (!id || (!pattern && !COUNTS && !LINES)) { console.error(USAGE); process.exit(1); }
 const regex = (p) => { try { return new RegExp(p, CASE ? "" : "i"); } catch (e) { console.error(`bad regex ${p}: ${e.message}`); process.exit(1); } };
 const home = (p) => p.replace(/^~(?=\/|$)/, os.homedir());
 

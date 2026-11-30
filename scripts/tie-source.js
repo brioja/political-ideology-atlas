@@ -51,7 +51,7 @@ function findTies(id, sid, { people = false, dir = null } = {}) {
   const file = dir ? path.resolve(dir, `${id}.json`) : (people ? lib.personPath : lib.profilePath)(id);
   const a = JSON.parse(fs.readFileSync(file, "utf8"));
   const src = (a.sources || []).find((s) => s.id === sid);
-  if (!src) throw new Error(`${id} has no source ${sid}`);
+  if (!src) throw new Error(`${id} has no source ${sid}: give the id of one of its sources (${(a.sources || []).map((s) => s.id).join(", ") || "none yet"}); a saved file becomes one by adding it to the sources first`);
   // An eponym's surname counts in the source's own copy, as in the coatrack check; elsewhere it mostly names the person
   // (every page of the Trotsky Internet Archive says "Leon Trotsky"), so passages need a name of the ideology itself.
   const { names, eponyms } = subjectNames(id, a), selfRe = pattern(names);
@@ -171,5 +171,6 @@ if (require.main === module) {
   const dir = opt("--dir"), people = args.includes("--people");
   const [id, sid] = args.filter((x) => x !== "--people");
   if (!id || !sid) { process.stderr.write(HELP); process.exit(1); }
-  console.log(report(findTies(id, sid, { people, dir }), sid));
+  try { console.log(report(findTies(id, sid, { people, dir }), sid)); }
+  catch (e) { console.error(e.message); process.exit(1); }
 }
