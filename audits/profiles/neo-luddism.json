@@ -1,29 +1,13 @@
 {
   "id": "neo-luddism",
   "name": "Neo-Luddism",
-  "auditedAt": "2026-11-05",
-  "auditor": "claude-sonnet-5-5",
-  "rules": 3,
-  "summary": "Neo-Luddism is a late-twentieth-century critique of industrial technology, named after the English machine-breakers of 1811-12. It holds that technologies embody the interests of the powerful, that modern technological society is destroying communities and living nature, and that the most destructive technologies (nuclear, chemical, genetic, computer, television) should be dismantled. It favours community-scale, understandable technologies and a worldview that sees humans as part of nature.",
-  "scope": "The profile follows Chellis Glendinning's 1990 'Notes toward a Neo-Luddite Manifesto', the movement's best-known statement, read with Kirkpatrick Sale's survey of the neo-Luddite spectrum and Edler's encyclopedia entry. It excludes the original 1811-12 Luddites' trade demands and anarcho-primitivism's call to abandon civilisation. Neo-Luddism is not a full political programme, so most statements outside technology and ecology are null.",
-  "wikipedia": "https://en.wikipedia.org/wiki/Neo-Luddism",
-  "furtherReading": [
-    {
-      "title": "Notes toward a Neo-Luddite Manifesto",
-      "url": "https://theanarchistlibrary.org/library/chellis-glendinning-notes-toward-a-neo-luddite-manifesto",
-      "note": "The 1990 founding statement, short enough to read in ten minutes."
-    },
-    {
-      "title": "Luddites and Luddism (Encyclopedia of Science, Technology, and Ethics)",
-      "url": "https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/luddites-and-luddism",
-      "note": "A short scholarly overview from the original rebellion to neo-Luddism."
-    },
-    {
-      "title": "The Neo-Luddites, Kirkpatrick Sale",
-      "url": "https://theanarchistlibrary.org/library/kirkpatrick-sale-crow-s-nest-distribution-neo-luddites-and-lessons-from-the-luddites.html",
-      "note": "A survey of the people and campaigns that call themselves neo-Luddite."
-    }
+  "auditedAt": "2026-11-30",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
   ],
+  "rules": 8,
+  "wikipedia": "https://en.wikipedia.org/wiki/Neo-Luddism",
   "sources": [
     {
       "id": "s1",
@@ -48,6 +32,14 @@
       "author": "Kirkpatrick Sale",
       "url": "https://theanarchistlibrary.org/library/kirkpatrick-sale-crow-s-nest-distribution-neo-luddites-and-lessons-from-the-luddites.html",
       "usedFor": "The range of neo-Luddite views and tactics, and Mander's view of technology."
+    },
+    {
+      "id": "s4",
+      "kind": "scholarly",
+      "title": "Robert Hanna, Digital Technology for Humans: The Myth of AI, Human Dignity, and Neo-Luddism (De Gruyter, 2025), archive.org full text",
+      "author": "Robert Hanna (De Gruyter)",
+      "url": "https://archive.org/download/hanna_digital_technology_for_humans_deG_brill_published_version_june25/hanna_digital_technology_for_humans_deG_brill_published_version_june25_djvu.txt",
+      "usedFor": "How a philosopher describes modern neo-Luddism, citing Glendinning (1990); and his own narrower dignitarian variant, which he says is not advocacy against all technology."
     }
   ],
   "answers": {
@@ -91,10 +83,12 @@
     "ban-extremist-parties": {"value":null,"rationale":"","sources":[]},
     "ban-interest": {"value":null,"rationale":"","sources":[]},
     "ban-patents-on-life": {"value":null,"rationale":"","sources":[]},
+    "ban-spanking": {"value":null,"rationale":"","sources":[]},
     "basic-income": {"value":null,"rationale":"","sources":[]},
     "bound-labor": {"value":null,"rationale":"","sources":[]},
     "boycott-minority-shops": {"value":null,"rationale":"","sources":[]},
     "budget-needs-parliament": {"value":null,"rationale":"","sources":[]},
+    "build-apartments-freely": {"value":null,"rationale":"","sources":[]},
     "bypass-parties-groups": {"value":null,"rationale":"","sources":[]},
     "capital-controls": {"value":null,"rationale":"","sources":[]},
     "capitalism-adapts": {"value":null,"rationale":"","sources":[]},
@@ -144,12 +138,14 @@
     "country-wealth-only-from-land": {"value":null,"rationale":"","sources":[]},
     "courts-bound-by-majority": {"value":null,"rationale":"","sources":[]},
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
+    "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
     "culture-before-state": {"value":null,"rationale":"","sources":[]},
     "cultures-equal-different": {"value":null,"rationale":"","sources":[]},
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
+    "decent-living-guarantee": {"value":null,"rationale":"","sources":[]},
     "decide-locally": {"value":null,"rationale":"","sources":[]},
     "defeat-communism": {"value":null,"rationale":"","sources":[]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
@@ -202,6 +198,7 @@
     "equal-outcomes": {"value":null,"rationale":"","sources":[]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
     "ethnic-nation": {"value":null,"rationale":"","sources":[]},
+    "ethnicity-statistics": {"value":null,"rationale":"","sources":[]},
     "every-country-ready-for-democracy": {"value":null,"rationale":"","sources":[]},
     "evolved-behavioural-sex-differences": {"value":null,"rationale":"","sources":[]},
     "exclude-trans-women-women-only-spaces": {"value":null,"rationale":"","sources":[]},
@@ -222,13 +219,15 @@
     "force-without-un": {"value":null,"rationale":"","sources":[]},
     "foreign-land-ownership": {"value":null,"rationale":"","sources":[]},
     "foreign-partition-plot": {"value":null,"rationale":"","sources":[]},
+    "foreign-policy-non-interference": {"value":null,"rationale":"","sources":[]},
     "foreign-residents-local-vote": {"value":null,"rationale":"","sources":[]},
     "foreign-takeover-block": {"value":null,"rationale":"","sources":[]},
+    "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[]},
     "four-day-week": {"value":null,"rationale":"","sources":[]},
     "free-basic-services-for-all": {"value":null,"rationale":"","sources":[]},
     "free-economic-experiment": {"value":null,"rationale":"","sources":[]},
     "free-public-college": {"value":null,"rationale":"","sources":[]},
-    "free-trade": {"value":null,"rationale":"","sources":[]},
+    "free-trade": {"value":-1,"rationale":"Sale's survey treats anti-GATT and anti-NAFTA opposition as part of the neo-Luddite spectrum and says free trade \"is free only for those who run the trade\" (s3, the GATT passage); it is one strand of the spectrum, not the manifesto's programme.","sources":["s3"]},
     "free-trade-promotes-peace": {"value":null,"rationale":"","sources":[]},
     "freedom-as-non-domination": {"value":null,"rationale":"","sources":[]},
     "freedom-is-self-government-of-desire": {"value":null,"rationale":"","sources":[]},
@@ -245,6 +244,7 @@
     "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
     "gradual-change": {"value":null,"rationale":"","sources":[]},
+    "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":null,"rationale":"","sources":[]},
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
@@ -259,7 +259,7 @@
     "human-caused-global-warming": {"value":null,"rationale":"","sources":[]},
     "human-decline-since-golden-age": {"value":null,"rationale":"","sources":[]},
     "human-enhancement": {"value":null,"rationale":"","sources":[]},
-    "humans-entitled-to-use-animals": {"value":null,"rationale":"","sources":[]},
+    "humans-entitled-to-use-animals": {"value":-1,"rationale":"The manifesto rejects the worldview in which \"the human place in nature is one of ownership and supremacy\" and says the human role is \"not as the dominator of other species and planetary biology\" (Program, point 4); it doesn't address using animals as such.","sources":["s1"]},
     "immigrants-learn-language": {"value":null,"rationale":"","sources":[]},
     "immigration-favours-shared-culture": {"value":null,"rationale":"","sources":[]},
     "in-work-tax-credits": {"value":null,"rationale":"","sources":[]},
@@ -276,6 +276,7 @@
     "industrial-civilization-disaster": {"value":2,"rationale":"The manifesto speaks of the full catastrophe of the century, with Western technological societies' technologies out of control and desecrating life; Sale describes the same resistance to the industrial monoculture.","sources":["s1","s3"]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
+    "initiating-nondefensive-force-unjustified": {"value":null,"rationale":"","sources":[]},
     "institutions-fit-civilization": {"value":null,"rationale":"","sources":[]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":null,"rationale":"","sources":[]},
@@ -326,6 +327,8 @@
     "means-match-ends": {"value":null,"rationale":"","sources":[]},
     "media-academia-power": {"value":null,"rationale":"","sources":[]},
     "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
+    "military-force-beyond-defence": {"value":null,"rationale":"","sources":[]},
+    "military-force-for-human-rights": {"value":null,"rationale":"","sources":[]},
     "military-guardian-role": {"value":null,"rationale":"","sources":[]},
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
     "military-superiority": {"value":null,"rationale":"","sources":[]},
@@ -338,10 +341,12 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":null,"rationale":"","sources":[]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
+    "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
     "nation-first": {"value":null,"rationale":"","sources":[]},
     "national-church-status": {"value":null,"rationale":"","sources":[]},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
@@ -372,6 +377,7 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
@@ -405,6 +411,7 @@
     "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
     "political-decisions-consensus": {"value":null,"rationale":"","sources":[]},
     "political-elite-corrupt": {"value":null,"rationale":"","sources":[]},
+    "political-violence-legitimate": {"value":null,"rationale":"","sources":[]},
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
@@ -412,6 +419,7 @@
     "population-causes-poverty": {"value":null,"rationale":"","sources":[]},
     "population-transfer": {"value":null,"rationale":"","sources":[]},
     "positive-liberty": {"value":null,"rationale":"","sources":[]},
+    "power-shapes-accepted-knowledge": {"value":null,"rationale":"","sources":[]},
     "power-sharing-divided-societies": {"value":null,"rationale":"","sources":[]},
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
@@ -440,6 +448,7 @@
     "public-money-creation": {"value":null,"rationale":"","sources":[]},
     "public-ownership": {"value":null,"rationale":"","sources":[]},
     "public-service-media": {"value":null,"rationale":"","sources":[]},
+    "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
     "punish-blasphemy": {"value":null,"rationale":"","sources":[]},
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
     "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
@@ -456,6 +465,7 @@
     "recall-officials": {"value":null,"rationale":"","sources":[]},
     "recallable-delegates": {"value":null,"rationale":"","sources":[]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
+    "recognize-territorial-claims-from-conquest": {"value":null,"rationale":"","sources":[]},
     "reduce-immigration": {"value":null,"rationale":"","sources":[]},
     "refugee-return": {"value":null,"rationale":"","sources":[]},
     "refuse-lender-austerity": {"value":null,"rationale":"","sources":[]},
@@ -503,6 +513,7 @@
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
     "reunify-divided-nation": {"value":null,"rationale":"","sources":[]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
+    "revolution-legitimate": {"value":null,"rationale":"","sources":[]},
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
@@ -531,6 +542,7 @@
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
@@ -577,14 +589,18 @@
     "taxation-theft": {"value":null,"rationale":"","sources":[]},
     "tech-solves-problems": {"value":-2,"rationale":"The manifesto rejects technologies that rest on the belief that technological development is the key to social progress, and calls its own movement a challenge to the idea that unbridled technology is progress.","sources":["s1"]},
     "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
+    "technology-design-reflects-political-interests": {"value":2,"rationale":"The manifesto's second principle, \"All technologies are political\", says technologies \"have been consciously structured to reflect and serve specific powerful interests in specific historical situations\".","sources":["s1"]},
     "term-limits": {"value":null,"rationale":"","sources":[]},
     "territorial-expansion": {"value":null,"rationale":"","sources":[]},
+    "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
     "total-state": {"value":null,"rationale":"","sources":[]},
     "totalitarianisms-equivalent": {"value":null,"rationale":"","sources":[]},
     "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
     "traditional-family": {"value":null,"rationale":"","sources":[]},
     "treaties-binding": {"value":null,"rationale":"","sources":[]},
+    "troops-home-from-abroad": {"value":null,"rationale":"","sources":[]},
+    "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
     "unbreakable-encryption": {"value":null,"rationale":"","sources":[]},
     "unbroken-national-continuity": {"value":null,"rationale":"","sources":[]},
     "uniform-civil-code": {"value":null,"rationale":"","sources":[]},
@@ -598,6 +614,7 @@
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
     "unreligious-rulers-fought": {"value":null,"rationale":"","sources":[]},
     "vanguard-party": {"value":null,"rationale":"","sources":[]},
+    "voluntary-union-payments-at-work": {"value":null,"rationale":"","sources":[]},
     "vote-at-sixteen": {"value":null,"rationale":"","sources":[]},
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
     "voter-id": {"value":null,"rationale":"","sources":[]},
@@ -628,6 +645,70 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
+  "passes": [
+    {
+      "auditor": "claude-sonnet-5-5",
+      "auditedAt": "2026-11-05"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-11-30"
+    }
+  ],
+  "summary": "Neo-Luddism is a loosely organised philosophy and movement, from the late twentieth century, that opposes many forms of modern technology. Its founding statement, Chellis Glendinning's 1990 \"Notes toward a Neo-Luddite Manifesto\", holds that technologies are political, serve powerful interests and damage people, communities and nature, so that the worldview behind them must change and not only individual items. It calls for dismantling some technologies (nuclear, chemical, genetic, television, electromagnetic and computer) and for new technologies built at a human scale by the people who use them. Its adherents range from people who give up particular technologies to environmentalists and critics of globalisation.",
+  "scope": "This profile covers the neo-Luddism described by its defining sources: Chellis Glendinning's 1990 manifesto, and the accounts of it by Frank Edler (Encyclopedia of Science, Technology, and Ethics) and Kirkpatrick Sale (The Neo-Luddites), together with Robert Hanna's account of modern neo-Luddism as Glendinning states it. It covers the late-twentieth-century and later movement and its principles and programme: a critique of modern technology as a worldview, dismantling of some technologies, and decentralised technologies. It excludes the English Luddites of 1811-1817, from whom the name comes, except as history. It excludes the violent campaign of Ted Kaczynski, whose 'anti-tech revolution' book is a critic's account of Glendinning's scheme and so answers for nothing here, and Hanna's narrower 'dignitarian neo-Luddism with respect to digital technology', which he states as his own view and says is not advocacy against all technology. The tactics of individual groups (sabotage, ecotage) are not answered; only the positions the defining sources state.",
+  "aliases": [],
+  "keyFigures": [
+    {
+      "first": "Chellis",
+      "last": "Glendinning",
+      "role": "Author of the 1990 \"Notes toward a Neo-Luddite Manifesto\", which the defining sources present as the most influential statement of neo-Luddism",
+      "wikipedia": "https://en.wikipedia.org/wiki/Chellis_Glendinning",
+      "evidence": [
+        {
+          "source": "s2",
+          "quote": "The most influential defense of this critical stance was perhaps Chellis Glendinning's \"Notes Toward a Neo-Luddite Manifesto\" (1990)"
+        },
+        {
+          "source": "s4",
+          "quote": "modern neo-Luddism (see, for example, Glendinning, 1990) says that"
+        }
+      ]
+    }
+  ],
+  "keyWorks": [
+    {
+      "title": "Notes toward a Neo-Luddite Manifesto",
+      "work": "s1",
+      "evidence": [
+        {
+          "source": "s2",
+          "quote": "The most influential defense of this critical stance was perhaps Chellis Glendinning's \"Notes Toward a Neo-Luddite Manifesto\" (1990)"
+        },
+        {
+          "source": "s3",
+          "quote": "IN MARCH 1990, a New Mexico psychologist named Chellis Glendinning published \"Notes toward a Neo-Luddite manifesto,\""
+        }
+      ]
+    }
+  ],
+  "furtherReading": [
+    {
+      "title": "Chellis Glendinning, Notes toward a Neo-Luddite Manifesto (1990)",
+      "url": "https://theanarchistlibrary.org/library/chellis-glendinning-notes-toward-a-neo-luddite-manifesto",
+      "note": "The founding statement of neo-Luddism, with its principles and programme."
+    },
+    {
+      "title": "Frank H. W. Edler, Luddites and Luddism, Encyclopedia of Science, Technology, and Ethics",
+      "url": "https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/luddites-and-luddism",
+      "note": "A scholarly entry on the historical Luddites and the late-twentieth-century neo-Luddite revival."
+    },
+    {
+      "title": "Kirkpatrick Sale, The Neo-Luddites",
+      "url": "https://theanarchistlibrary.org/library/kirkpatrick-sale-crow-s-nest-distribution-neo-luddites-and-lessons-from-the-luddites.html",
+      "note": "A survey of the neo-Luddite spectrum, from victims' groups to deep ecologists."
+    }
+  ],
   "missingStatements": [
     {
       "text": "Computer technology should be dismantled.",
@@ -654,7 +735,33 @@
       "sources": [
         "s1"
       ]
+    },
+    {
+      "text": "Technologies should be created by the people who use them.",
+      "value": 2,
+      "rationale": "The manifesto's second programme heading is 'Technology by and for the People': it favours creating technologies by the people directly involved in their use, not by scientists, engineers and entrepreneurs (s1). Sale's account of the manifesto repeats that new technologies should be created by those who use them (s3), and Edler lists 'enhanced participation in technological design' among neo-Luddism's commitments (s2). No existing statement asks who should create technology.",
+      "sources": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "quotes": [
+        {
+          "text": "we favor the creation of technologies by the people directly involved in their use",
+          "source": "s1",
+          "where": "glendinning-manifesto.txt, Program for the Future, point 2 (line 143)"
+        },
+        {
+          "text": "the creation of new technologies, by those who \"use them and are affected by them,\"",
+          "source": "s3",
+          "where": "theanarchistlibrary Sale file, paragraph on the program for the future (line 19)"
+        },
+        {
+          "text": "enhanced participation in technological design",
+          "source": "s2",
+          "where": "encyclopedia-luddism.txt, neo-Luddism paragraph (line 43)"
+        }
+      ]
     }
-  ],
-  "notes": "Searched the manifesto, Edler's entry and Sale's survey for every theme. Neo-Luddism states positions only on technology, ecology and corporate power, so most government, economy and society statements are null. Sale describes opposition to GATT and NAFTA among neo-Luddites, but as a description of the spectrum, not a stated doctrine, so trade statements stay null."
+  ]
 }
