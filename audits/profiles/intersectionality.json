@@ -1,33 +1,34 @@
 {
   "id": "intersectionality",
   "name": "Intersectionality",
-  "auditedAt": "2026-11-06",
-  "auditor": "claude-sonnet-5-5",
-  "rules": 3,
-  "summary": "Intersectionality holds that race, gender, class and other forms of oppression overlap and compound, so that law, feminism and antiracist politics fail people who sit at their crossing when each treats one axis alone. It asks courts, movements and policy-makers to see these combined burdens and to start from the people most marginalized. Its own texts say little about the economy, government or foreign affairs beyond this.",
-  "scope": "The framework as Kimberlé Crenshaw named it (1989 and 1991 articles, later essays) and the policy programmes written under it by the African American Policy Forum, It excludes the wider Black feminist, socialist or critical race theory positions other writers hold, and what individual adherents believe. The Combahee River Collective Statement, which scholars name as a forerunner, is left out because the defining sources name it only once.",
-  "wikipedia": "https://en.wikipedia.org/wiki/Intersectionality",
-  "furtherReading": [
-    {
-      "title": "Demarginalizing the Intersection of Race and Sex",
-      "url": "https://chicagounbound.uchicago.edu/uclf/vol1989/iss1/8/",
-      "note": "Crenshaw's 1989 article that named the idea"
-    },
-    {
-      "title": "Cambridge Dictionary: intersectionality",
-      "url": "https://dictionary.cambridge.org/dictionary/english/intersectionality",
-      "note": "A short plain definition"
-    }
+  "auditedAt": "2026-11-30",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
   ],
+  "rules": 8,
+  "wikipedia": "https://en.wikipedia.org/wiki/Intersectionality",
   "aliases": [],
   "keyFigures": [
     {
       "first": "Kimberlé",
       "last": "Crenshaw",
-      "role": "Legal scholar who coined the term in 1989",
+      "role": "Legal scholar who coined the term in 1989 and set out its analytical framework",
       "wikipedia": "https://en.wikipedia.org/wiki/Kimberl%C3%A9_Crenshaw",
-      "source": "s5",
-      "quote": "a term developed and elaborated by Kimberlé Crenshaw in unique ways"
+      "evidence": [
+        {
+          "source": "s6",
+          "quote": "The term intersectionality was coined by Kimberlé Crenshaw"
+        },
+        {
+          "source": "s7",
+          "quote": "Intersectionality first appeared in professor Kimberlé Crenshaw’s 1989 paper for the University of Chicago Legal Forum"
+        },
+        {
+          "source": "s5",
+          "quote": "the US professor of law, Kimberlé Crenshaw, published the groundbreaking article “Demarginalizing the Intersection of Race and Sex”. Even today, it is considered the foundational text of the concept of intersectionality coined by her."
+        }
+      ]
     }
   ],
   "sources": [
@@ -70,6 +71,22 @@
       "author": "Heinrich Böll Foundation, Gunda Werner Institute and Center for Intersectional Justice (eds.), 2019",
       "url": "https://www.gwi-boell.de/sites/default/files/endf_crenshaw_web_gesamt_en_0.pdf",
       "usedFor": "Crenshaw's 2015 essay Why intersectionality can't wait, and scholars' accounts of the concept's origins and aims."
+    },
+    {
+      "id": "s6",
+      "kind": "reference",
+      "title": "Intersectionality (Encyclopaedia Britannica topic entry)",
+      "author": "Encyclopaedia Britannica (editors)",
+      "url": "https://www.britannica.com/topic/intersectionality",
+      "usedFor": "Definition of intersectionality in social theory; origin in Crenshaw's 1989 and 1991 articles; later broadening beyond race and gender; criticism of the concept."
+    },
+    {
+      "id": "s7",
+      "kind": "reference",
+      "title": "What Is Intersectionality? (Encyclopaedia Britannica explainer)",
+      "author": "Encyclopaedia Britannica (editors)",
+      "url": "https://www.britannica.com/story/what-is-intersectionality",
+      "usedFor": "Origin of the term in Crenshaw's 1989 paper for the University of Chicago Legal Forum and the concept's spread beyond law."
     }
   ],
   "answers": {
@@ -113,10 +130,12 @@
     "ban-extremist-parties": {"value":null,"rationale":"","sources":[]},
     "ban-interest": {"value":null,"rationale":"","sources":[]},
     "ban-patents-on-life": {"value":null,"rationale":"","sources":[]},
+    "ban-spanking": {"value":null,"rationale":"","sources":[]},
     "basic-income": {"value":null,"rationale":"","sources":[]},
     "bound-labor": {"value":null,"rationale":"","sources":[]},
     "boycott-minority-shops": {"value":null,"rationale":"","sources":[]},
     "budget-needs-parliament": {"value":null,"rationale":"","sources":[]},
+    "build-apartments-freely": {"value":null,"rationale":"","sources":[]},
     "bypass-parties-groups": {"value":null,"rationale":"","sources":[]},
     "capital-controls": {"value":null,"rationale":"","sources":[]},
     "capitalism-adapts": {"value":null,"rationale":"","sources":[]},
@@ -166,6 +185,7 @@
     "country-wealth-only-from-land": {"value":null,"rationale":"","sources":[]},
     "courts-bound-by-majority": {"value":null,"rationale":"","sources":[]},
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
+    "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
     "culture-before-state": {"value":null,"rationale":"","sources":[]},
     "cultures-equal-different": {"value":null,"rationale":"","sources":[]},
@@ -225,6 +245,7 @@
     "equal-outcomes": {"value":null,"rationale":"","sources":[]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
     "ethnic-nation": {"value":null,"rationale":"","sources":[]},
+    "ethnicity-statistics": {"value":1,"rationale":"Black Girls Matter, written by Kimberlé Crenshaw with the Center for Intersectionality and Social Policy Studies, recommends that data produced for public use allow race and ethnic disparities to be analysed and that federal education data collection be improved.","sources":["s3"]},
     "every-country-ready-for-democracy": {"value":null,"rationale":"","sources":[]},
     "evolved-behavioural-sex-differences": {"value":null,"rationale":"","sources":[]},
     "exclude-trans-women-women-only-spaces": {"value":null,"rationale":"","sources":[]},
@@ -233,7 +254,7 @@
     "expand-fossil-fuels": {"value":null,"rationale":"","sources":[]},
     "expand-nuclear": {"value":null,"rationale":"","sources":[]},
     "experts-over-public": {"value":null,"rationale":"","sources":[]},
-    "extrajudicial-killing": {"value":null,"rationale":"","sources":[]},
+    "extrajudicial-killing": {"value":-2,"rationale":"Say Her Name documents police killings of Black women and demands accountability, stating that \"officers who killed Black women and girls were not held accountable for their actions,\" which runs against any state right to execute suspects without trial.","sources":["s4"]},
     "family-wage": {"value":null,"rationale":"","sources":[]},
     "farm-price-support": {"value":null,"rationale":"","sources":[]},
     "femininity-compatible-with-feminism": {"value":null,"rationale":"","sources":[]},
@@ -245,8 +266,10 @@
     "force-without-un": {"value":null,"rationale":"","sources":[]},
     "foreign-land-ownership": {"value":null,"rationale":"","sources":[]},
     "foreign-partition-plot": {"value":null,"rationale":"","sources":[]},
+    "foreign-policy-non-interference": {"value":null,"rationale":"","sources":[]},
     "foreign-residents-local-vote": {"value":null,"rationale":"","sources":[]},
     "foreign-takeover-block": {"value":null,"rationale":"","sources":[]},
+    "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[]},
     "four-day-week": {"value":null,"rationale":"","sources":[]},
     "free-basic-services-for-all": {"value":null,"rationale":"","sources":[]},
     "free-economic-experiment": {"value":null,"rationale":"","sources":[]},
@@ -268,6 +291,7 @@
     "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
     "gradual-change": {"value":null,"rationale":"","sources":[]},
+    "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":null,"rationale":"","sources":[]},
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
@@ -299,6 +323,7 @@
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
+    "initiating-nondefensive-force-unjustified": {"value":null,"rationale":"","sources":[]},
     "institutions-fit-civilization": {"value":null,"rationale":"","sources":[]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":null,"rationale":"","sources":[]},
@@ -349,6 +374,8 @@
     "means-match-ends": {"value":null,"rationale":"","sources":[]},
     "media-academia-power": {"value":null,"rationale":"","sources":[]},
     "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
+    "military-force-beyond-defence": {"value":null,"rationale":"","sources":[]},
+    "military-force-for-human-rights": {"value":null,"rationale":"","sources":[]},
     "military-guardian-role": {"value":null,"rationale":"","sources":[]},
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
     "military-superiority": {"value":null,"rationale":"","sources":[]},
@@ -361,10 +388,12 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":null,"rationale":"","sources":[]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
+    "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
     "nation-first": {"value":null,"rationale":"","sources":[]},
     "national-church-status": {"value":null,"rationale":"","sources":[]},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
@@ -387,7 +416,7 @@
     "no-denominational-politics": {"value":null,"rationale":"","sources":[]},
     "no-duty-to-obey": {"value":null,"rationale":"","sources":[]},
     "no-fault-divorce": {"value":null,"rationale":"","sources":[]},
-    "no-fixed-category-of-women": {"value":null,"rationale":"","sources":[]},
+    "no-fixed-category-of-women": {"value":1,"rationale":"Crenshaw's 1991 essay criticises feminism's essentialising of the category 'woman' because the content of gender categories rests on the experience of white, middle-class women, while it rejects the view that socially constructed categories should be dropped altogether.","sources":["s2"]},
     "no-foreign-bases": {"value":null,"rationale":"","sources":[]},
     "no-land-for-peace": {"value":null,"rationale":"","sources":[]},
     "no-nuclear-weapons-on-territory": {"value":null,"rationale":"","sources":[]},
@@ -395,6 +424,7 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
@@ -428,6 +458,7 @@
     "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
     "political-decisions-consensus": {"value":null,"rationale":"","sources":[]},
     "political-elite-corrupt": {"value":null,"rationale":"","sources":[]},
+    "political-violence-legitimate": {"value":null,"rationale":"","sources":[]},
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
@@ -435,6 +466,7 @@
     "population-causes-poverty": {"value":null,"rationale":"","sources":[]},
     "population-transfer": {"value":null,"rationale":"","sources":[]},
     "positive-liberty": {"value":null,"rationale":"","sources":[]},
+    "power-shapes-accepted-knowledge": {"value":null,"rationale":"","sources":[]},
     "power-sharing-divided-societies": {"value":null,"rationale":"","sources":[]},
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
@@ -463,6 +495,7 @@
     "public-money-creation": {"value":null,"rationale":"","sources":[]},
     "public-ownership": {"value":null,"rationale":"","sources":[]},
     "public-service-media": {"value":null,"rationale":"","sources":[]},
+    "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
     "punish-blasphemy": {"value":null,"rationale":"","sources":[]},
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
     "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
@@ -471,7 +504,7 @@
     "racial-franchise": {"value":-2,"rationale":"Crenshaw's founding article is a critique of law that excludes Black women from protection, ; a race-limited franchise would exclude people by race as the law there excluded Black women.","sources":["s1"]},
     "racial-group-interests": {"value":null,"rationale":"","sources":[]},
     "racial-oppression-before-sexism": {"value":-2,"rationale":"Crenshaw argues antiracist politics must include an analysis of sexism and patriarchy, and that struggles should not be sorted into single issues, which excludes ranking racial oppression ahead of sexism.","sources":["s1","s5"]},
-    "racial-pride": {"value":null,"rationale":"","sources":[]},
+    "racial-pride": {"value":1,"rationale":"Crenshaw's and the editors' texts treat racial self-naming as a source of empowerment: the editors write that \"The capitalisation of the word Black refers to the strategy of self-empowerment,\" and Crenshaw writes that \"there is nonetheless some agency that people can and do exert in the politics of naming,\" pointing to the reclaiming of \"Black\".","sources":["s5","s2"]},
     "racial-segregation-law": {"value":-2,"rationale":"Crenshaw's work treats racial segregation of the workforce as discrimination in itself and the movement is built against racial subordination, which a law enforcing racial separation would embody.","sources":["s1","s5"]},
     "racism-not-main-obstacle": {"value":-2,"rationale":"Crenshaw says racial disparities still plague the nation and that structures of power resist change on racial equality; the Black Girls Matter report documents racial gaps in school discipline.","sources":["s3","s5"]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
@@ -479,6 +512,7 @@
     "recall-officials": {"value":null,"rationale":"","sources":[]},
     "recallable-delegates": {"value":null,"rationale":"","sources":[]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
+    "recognize-territorial-claims-from-conquest": {"value":null,"rationale":"","sources":[]},
     "reduce-immigration": {"value":null,"rationale":"","sources":[]},
     "refugee-return": {"value":null,"rationale":"","sources":[]},
     "refuse-lender-austerity": {"value":null,"rationale":"","sources":[]},
@@ -526,6 +560,7 @@
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
     "reunify-divided-nation": {"value":null,"rationale":"","sources":[]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
+    "revolution-legitimate": {"value":null,"rationale":"","sources":[]},
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
@@ -554,6 +589,7 @@
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
@@ -600,14 +636,18 @@
     "taxation-theft": {"value":null,"rationale":"","sources":[]},
     "tech-solves-problems": {"value":null,"rationale":"","sources":[]},
     "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
+    "technology-design-reflects-political-interests": {"value":null,"rationale":"","sources":[]},
     "term-limits": {"value":null,"rationale":"","sources":[]},
     "territorial-expansion": {"value":null,"rationale":"","sources":[]},
+    "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
     "total-state": {"value":null,"rationale":"","sources":[]},
     "totalitarianisms-equivalent": {"value":null,"rationale":"","sources":[]},
     "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
     "traditional-family": {"value":-1,"rationale":"Crenshaw criticizes an economic system and family policy that treat the nuclear family as the norm and other family units as aberrant, and faults analyses that treat female-headed households as dysfunctional in themselves.","sources":["s1"]},
     "treaties-binding": {"value":null,"rationale":"","sources":[]},
+    "troops-home-from-abroad": {"value":null,"rationale":"","sources":[]},
+    "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
     "unbreakable-encryption": {"value":null,"rationale":"","sources":[]},
     "unbroken-national-continuity": {"value":null,"rationale":"","sources":[]},
     "uniform-civil-code": {"value":null,"rationale":"","sources":[]},
@@ -621,6 +661,7 @@
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
     "unreligious-rulers-fought": {"value":null,"rationale":"","sources":[]},
     "vanguard-party": {"value":null,"rationale":"","sources":[]},
+    "voluntary-union-payments-at-work": {"value":null,"rationale":"","sources":[]},
     "vote-at-sixteen": {"value":null,"rationale":"","sources":[]},
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
     "voter-id": {"value":null,"rationale":"","sources":[]},
@@ -651,6 +692,76 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
+  "passes": [
+    {
+      "auditor": "claude-sonnet-5-5",
+      "auditedAt": "2026-11-06"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-11-30"
+    }
+  ],
+  "summary": "Intersectionality is an analytical framework, coined by the legal scholar Kimberlé Crenshaw in 1989, holding that social categories such as race, sex, class and sexuality interact to produce forms of discrimination and disadvantage that analysis treating each category separately misses. The reference works present it as rooted in Black feminist critical race theory, and its scholars and programmes use it to frame legal, policy and political work against overlapping inequality.",
+  "scope": "The analytical framework and political programme of intersectionality as Crenshaw set it out in 1989 and 1991, as the reference works describe it, and as Collins and Bilge (2016) and the African American Policy Forum's programmes apply it: race, sex and other social categories interacting in law, policy and activism. It excludes general identity politics and the views of critics, which the defining sources report but do not hold.",
+  "keyWorks": [
+    {
+      "title": "Demarginalizing the Intersection of Race and Sex",
+      "work": "s1",
+      "author": "Kimberlé Crenshaw",
+      "wikipedia": null,
+      "authorWikipedia": "https://en.wikipedia.org/wiki/Kimberl%C3%A9_Crenshaw",
+      "evidence": [
+        {
+          "source": "s6",
+          "quote": "in her 1989 article “Demarginalizing the Intersection of Race and Sex: A Black Feminist Critique of Antidiscrimination Doctrine, Feminist Theory, and Antiracist Politics.”"
+        },
+        {
+          "source": "s5",
+          "quote": "the US professor of law, Kimberlé Crenshaw, published the groundbreaking article “Demarginalizing the Intersection of Race and Sex”. Even today, it is considered the foundational text of the concept of intersectionality coined by her."
+        }
+      ]
+    },
+    {
+      "title": "Mapping the Margins: Intersectionality, Identity Politics, and Violence against Women of Color",
+      "work": "s2",
+      "author": "Kimberlé Crenshaw",
+      "wikipedia": null,
+      "authorWikipedia": "https://en.wikipedia.org/wiki/Kimberl%C3%A9_Crenshaw",
+      "evidence": [
+        {
+          "source": "s6",
+          "quote": "She reiterated the concept’s utility in her 1991 article “Mapping the Margins: Intersectionality, Identity Politics, and Violence Against Women of Color.”"
+        },
+        {
+          "source": "s2",
+          "quote": "Mapping the Margins: Intersectionality, Identity Politics, and Violence against Women of Color"
+        }
+      ]
+    }
+  ],
+  "furtherReading": [
+    {
+      "title": "Intersectionality (Encyclopaedia Britannica)",
+      "url": "https://www.britannica.com/topic/intersectionality",
+      "note": "Short reference entry on the concept, its origin in Crenshaw's work and its later broadening and critics."
+    },
+    {
+      "title": "What Is Intersectionality? (Encyclopaedia Britannica)",
+      "url": "https://www.britannica.com/story/what-is-intersectionality",
+      "note": "Explainer on who coined the term, the 1989 paper and how the term spread beyond law."
+    },
+    {
+      "title": "Demarginalizing the Intersection of Race and Sex (Crenshaw, 1989)",
+      "url": "https://chicagounbound.uchicago.edu/uclf/vol1989/iss1/8/",
+      "note": "The founding essay, in which Crenshaw sets out the single-axis critique of anti-discrimination law."
+    },
+    {
+      "title": "Intersectionality (Collins and Bilge, Polity, 2016)",
+      "url": "https://web.archive.org/web/20260121080252/https://wellcomecollection.org/works/ejfwf4rf",
+      "note": "Book-length introduction to the concept, its history and its uses, in the Key Concepts series (Wayback copy of the library catalogue record)."
+    }
+  ],
   "missingStatements": [
     {
       "text": "Antidiscrimination law should let people bring a single claim for discrimination that combines race and sex rather than treating the two separately.",
@@ -718,6 +829,5 @@
       ],
       "addedAs": "ethnicity-statistics"
     }
-  ],
-  "notes": "Searched for statement areas across economy, government, society, world, liberty and technology in Crenshaw's 1989 and 1991 articles, the Black Girls Matter and Say Her Name reports, the Combahee Statement and the Boell volume. The record speaks to race, gender and policing but not to most statements; Crenshaw's 1991 article was read only where the extracted copy is legible. Collins and Bilge's book, Collins's 2015 review and the Signs 2013 survey could not be opened. No encyclopedia entry (SEP, IEP) exists for the term and Britannica blocks access."
+  ]
 }
