@@ -15,8 +15,19 @@ const readJson = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 // Two addresses of one page, for finding a source's saved copy in scratchpad/sources/<id>/index.json: scheme, "www.",
 // query, fragment and a trailing slash aside, and a Wayback capture's address counts as the page's own (get.js files a
 // capture under the page's address; the shachtmanism session, 2026-11-29, cited the capture and got "no saved copy").
-const pageUrl = (u) => String(u || "").replace(/^https?:\/\/web\.archive\.org\/web\/\d+[a-z_]*\//, "")
-  .replace(/[#?].*$/, "").replace(/\/+$/, "").replace(/^https?:\/\/(www\.)?/, "");
+// The query stays, tracking parameters aside: it names the page on many sites (anabaptism, 2026-12-01: every
+// gameo.org/index.php?title=... page was one page, so a quote passed against a source that didn't hold it; so were all
+// youtube.com/watch?v=... videos).
+const TRACKING = /^(utm_\w+|fbclid|gclid|mc_cid|mc_eid|ref|ref_src|cmpid|source|via|share|s)$/i;
+const pageUrl = (u) => {
+  let x = String(u || "").replace(/^https?:\/\/web\.archive\.org\/web\/\d+[a-z_]*\//, "").replace(/#.*$/, "");
+  const q = x.indexOf("?");
+  if (q > -1) {
+    const kept = x.slice(q + 1).split("&").filter((p) => p && !TRACKING.test(p.split("=")[0]));
+    x = x.slice(0, q).replace(/\/+$/, "") + (kept.length ? `?${kept.join("&")}` : "");
+  }
+  return x.replace(/\/+$/, "").replace(/^https?:\/\/(www\.)?/, "");
+};
 const sameUrl = (a, b) => pageUrl(a) === pageUrl(b);
 
 function cli(help, options = []) {

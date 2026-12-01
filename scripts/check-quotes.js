@@ -6,7 +6,8 @@
 // (scratchpad/sources/<id>/, coatrack-check.js quoteText: words hyphenated across a line break match joined too). Prints OK or BAD per line; for a quote not found, how many
 // of its first words were found, so the break is easy to see. Exits 1 if any line is BAD.
 const HELP = `- \`node scripts/check-quotes.js <draft> <file | ->\` checks quotes, one per line \`s4<TAB>quote\`, against the saved
-  copies the way validate.js does, and says where a quote that fails stops matching.\n`;
+  copies the way validate.js does, and says where a quote that fails stops matching. A saved page not yet among the
+  sources is checked by its URL in place of the id (\`https://...<TAB>quote\`).\n`;
 // checker(id, draft) is the same check for set-answers.js, which runs it on the quotes in each rationale it writes.
 const fs = require("fs"), path = require("path");
 const { norm, quoteText } = require("./coatrack-check");
@@ -16,8 +17,10 @@ function checker(id, draft) {
   const texts = new Map();
   const textOf = (url) => { if (!texts.has(url)) texts.set(url, quoteText(id, url)); return texts.get(url); };
   return (sid, quote) => {
-    const src = (draft.sources || []).find((s) => s.id === sid);
-    if (!src) return "not a source in the draft";
+    // A saved page's URL in place of an id checks it before it joins the sources (futurism, ismailism, republicanism,
+    // ecofeminism 2026-12-01: sessions checked quotes under the id they meant to give a source, before adding it).
+    const src = /^https?:\/\//.test(sid) ? { url: sid } : (draft.sources || []).find((s) => s.id === sid);
+    if (!src) return `not a source in the draft (it has ${(draft.sources || []).map((s) => s.id).join(", ") || "none"}): add the source with set_fields first, or give the saved page's URL in place of the id`;
     if (quote.length < 10) return "quote missing or under 10 characters";
     const t = textOf(src.url);
     if (t == null) return `no saved copy of ${src.url}`;

@@ -107,7 +107,7 @@ const resolve = (x) => (whole(String(x)) ? [String(x)] : String(x).split(",").fi
     return [f];
   }
   // A source the draft lists before its copy is saved (degrowth, japanese-nationalism, 2026-12-01) is told so.
-  if (!bySid.has(s)) { console.error(draftSources.some((x) => x.id === s) ? `${s} is in the draft but has no saved copy yet: save its page with fetch_page (a downloaded book with save_book), then search it` : `${s}: not a source in the draft; a downloaded book is named by its file name`); process.exit(1); }
+  if (!bySid.has(s)) { console.error(draftSources.some((x) => x.id === s) ? `${s} is in the draft but has no saved copy yet: save its page with fetch_page (a downloaded book with save_book), then search it` : `${s}: not a source in the draft (it has ${draftSources.map((x) => x.id).join(", ") || "none"}); a downloaded book is named by its file name`); process.exit(1); }
   return bySid.get(s);
 });
 // A file is named by its source id, by its name alone if it's in the subject's library or books folder, else by path.

@@ -51,13 +51,20 @@ const settledPath = require("path").join(require("path").dirname(draftPath), ".s
 const settled = fs.existsSync(settledPath) ? JSON.parse(fs.readFileSync(settledPath, "utf8")) : null;
 const writtenPath = settledPath.replace(/\.json$/, ".written.json");
 const written = new Set(fs.existsSync(writtenPath) ? JSON.parse(fs.readFileSync(writtenPath, "utf8")) : []);
+// The nearest id, for a misspelled one (frankfurt-school and black-conservatism, 2026-12-01: "shut-down-tax-happens").
+function closest(sid) {
+  const d = (a, b) => { let p = [...Array(b.length + 1).keys()]; for (let i = 1; i <= a.length; i++) { const c = [i]; for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; } return p[b.length]; };
+  let best = null, bd = Infinity;
+  for (const k of statements.keys()) { const x = d(String(sid), k); if (x < bd) { bd = x; best = k; } }
+  return bd <= Math.max(2, Math.floor(String(sid).length / 5)) ? best : null;
+}
 const errors = [], answers = {};
 for (const e of entries) {
   const value = e.value === "null" || e.value === null || e.value === "" ? null : Number(e.value);
   const sources = Array.isArray(e.sources) ? e.sources : String(e.sources || "").split(",").map((s) => s.trim()).filter(Boolean);
   const rationale = String(e.rationale || "").trim();
   const bad = [];
-  if (!statements.has(e.sid)) bad.push(`no statement "${e.sid}"`);
+  if (!statements.has(e.sid)) { const near = closest(e.sid); bad.push(`no statement "${e.sid}"${near ? `; did you mean "${near}"?` : ""}`); }
   if (e.value === undefined) bad.push("no value (a line needs at least id <TAB> value)");
   else if (value !== null && ![-2, -1, 0, 1, 2].includes(value)) bad.push(`value "${e.value}" is not -2..2 or null`);
   const unknown = sources.filter((s) => !sourceIds.has(s));

@@ -36,7 +36,8 @@ Audit the id the driver gives you, person or ideology.
   `--context N` (lines either side, default 4) and `--chars N` (default 1,200) size a passage; the regex is
   case-insensitive unless `--case`.
 - `node scripts/check-quotes.js <draft> <file | ->` checks quotes, one per line `s4<TAB>quote`, against the saved
-  copies the way validate.js does, and says where a quote that fails stops matching.
+  copies the way validate.js does, and says where a quote that fails stops matching. A saved page not yet among the
+  sources is checked by its URL in place of the id (`https://...<TAB>quote`).
 - `node scripts/set-fields.js <draft> --show` prints the draft's fields (sources, scope, aliases and the rest).
 - `node scripts/set-fields.js <draft> <file | ->` sets the draft's other fields from a JSON object: `scope`,
   `aliases`, `keyFigures`, `keyWorks` and the like replace the draft's (`null` removes one, such as `notIdeasOfWhatSocietyShouldBe`); `sources` entries are added or replaced by id

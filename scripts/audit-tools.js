@@ -43,6 +43,10 @@ const resolve = (p) => {
   const abs = path.resolve(ROOT, String(p).replace(/^~(?=\/|$)/, os.homedir()));
   const rel = path.relative(ROOT, abs);
   if (rel === "reference" || rel.startsWith("reference" + path.sep)) return path.join(CORPORA, rel);
+  // "corpora/ideology-books/..." names the corpora's copy (republicanism, 2026-12-01).
+  if (rel.startsWith("corpora" + path.sep) && !fs.existsSync(abs)) return path.join(CORPORA, rel.slice("corpora".length + 1));
+  // "scratchpad/sources/<file>" without the subject's folder names its own saved copy (anabaptism, 2026-12-01).
+  if (path.dirname(rel) === path.join("scratchpad", "sources") && !fs.existsSync(abs) && fs.existsSync(path.join(ROOT, "scratchpad", "sources", ID, path.basename(rel)))) return path.join(ROOT, "scratchpad", "sources", ID, path.basename(rel));
   // A path written from the corpora's root ("ideology-books/<id>/<file>") names the corpora's copy.
   return !rel.startsWith("..") && !fs.existsSync(abs) && fs.existsSync(path.join(CORPORA, rel)) ? path.join(CORPORA, rel) : abs;
 };
@@ -62,6 +66,10 @@ function checkArgs(args) {
       if (bad.length) return `${bad.map((x) => `"${x}"`).join(", ")} in "${a}" isn't one of your texts: paths can name your saved sources (scratchpad/sources/${ID}/), the corpora (${CORPORA}) and your helper folder (scratchpad/helpers-${ID}/).`;
       continue;
     }
+    // --counts takes a file of patterns, or - for them in the input (anabaptism, 2026-12-01: "--counts --brief 10"
+    // after the patterns read --brief as the file).
+    if (/^--counts$/.test(args[i - 1] || "") && /^--/.test(v)) return `--counts takes a file of patterns, one per line (or - with them as input), not "${a}": to search the patterns given as arguments, leave --counts out.`;
+    if (/^--counts$/.test(a) && i === args.length - 1) return "--counts takes a file of patterns, one per line: to search the patterns given as arguments, leave --counts out.";
     if (/^[a-z]\d+$/.test(v)) continue; // a source id (--in s2)
     // A bare name after --in (no slash) is resolved by passages inside the subject's own sources and books only, near
     // names included (dominion-theology, 2026-12-01: --in "James Aho" for its downloaded Aho book).
@@ -94,7 +102,9 @@ const ownFile = (x) => {
   const exact = OWN.flatMap((d) => [path.join(d, x), path.join(d, `${x}.txt`)]).find((f) => fs.existsSync(f) && fs.statSync(f).isFile());
   if (exact) return exact;
   const slug = bySlug(OWN, x);
-  if (slug || !/\.txt$/i.test(x) || x.length < 12) return slug; // only a file name (a Wikipedia title is no file)
+  // Only a file name (a Wikipedia title is no file), or the long start of one (ordoliberalism, 2026-12-01: a book's
+  // name cut off before its years).
+  if (slug || x.length < 12 || (!/\.txt$/i.test(x) && x.length < 30)) return slug;
   const stem = x.replace(/\.txt$/i, "").toLowerCase();
   const near = OWN.flatMap((d) => { try { return fs.readdirSync(d).filter((n) => /\.txt$/i.test(n) && n.toLowerCase().includes(stem)).map((n) => path.join(d, n)); } catch { return []; } });
   return near.length === 1 ? near[0] : undefined;
@@ -194,6 +204,8 @@ async function readOne({ path: p, from, to }) {
     if (near.length === 1 && stem.length >= 12) abs = path.join(path.dirname(abs), near[0]);
   }
   if (!fs.existsSync(abs)) abs = bySlug([path.dirname(abs)], path.basename(abs)) || ownFile(path.basename(abs)) || abs;
+  // Notes not written yet are no failure (ecofeminism, 2026-12-01).
+  if (!fs.existsSync(abs) && abs === NOTES) return { text: "(no notes yet: the notes tool writes them)" };
   if (!fs.existsSync(abs)) return { error: missing(p, abs) };
   if (fs.statSync(abs).isDirectory()) return { text: fs.readdirSync(abs, { withFileTypes: true }).map((e) => e.name + (e.isDirectory() ? "/" : "")).sort().join("\n") || "(empty)" };
   let buf = fs.readFileSync(abs);
@@ -258,7 +270,7 @@ const TOOLS = {
     },
   },
   passages: { help: "passages.js", description: bound("the regex and options as args"), schema: { args: ARGS }, required: ["args"], call: ({ args }) => node("passages.js", [ID, ...args]) },
-  check_quotes: { help: "check-quotes.js", description: bound("the quote lines as `quotes`"), schema: { quotes: { type: "string", description: "one per line: s4<TAB>quote" } }, required: ["quotes"], call: ({ quotes }) => node("check-quotes.js", [DRAFT, "-"], quotes) },
+  check_quotes: { help: "check-quotes.js", description: bound("the quote lines as `quotes`"), schema: { quotes: { type: "string", description: "one per line: s4<TAB>quote (or a saved page's URL<TAB>quote)" } }, required: ["quotes"], call: ({ quotes }) => node("check-quotes.js", [DRAFT, "-"], quotes) },
   show_draft: { description: "Prints the draft's fields (sources, scope, aliases and the rest).", schema: {}, call: () => node("set-fields.js", [DRAFT, "--show", ...peopleFlag]) },
   set_fields: { help: "set-fields.js", description: bound("the JSON object as `json` (for --show, use show_draft)"), schema: { json: { type: "string" } }, required: ["json"], call: ({ json }) => node("set-fields.js", [DRAFT, "-", ...peopleFlag], json) },
   set_answers: { help: "set-answers.js", description: bound("the answer lines as `rows`"), schema: { rows: { type: "string", description: "one per line: id<TAB>value<TAB>s1,s2<TAB>rationale" } }, required: ["rows"], call: ({ rows }) => node("set-answers.js", [DRAFT, "-"], rows) },
@@ -278,14 +290,15 @@ const TOOLS = {
   // pan-africanism, 2026-11-30: Barkun's book could not be quoted, so it was dropped). add-source.js saves it as the
   // copy of the catalog page it is cited by (audits/AUDIT_RULES.md: a text the maintainer supplied).
   save_book: {
-    description: "Saves a downloaded book or reference-library text (a file passages and read_text open) as the saved copy of the page you cite it by: its archive.org page, or a publisher or library catalog page for it that you opened. Quotes from the book then check against its text. Pass `file` (its path or file name) and `url`.",
+    description: "Saves a downloaded book, reference-library, marxists.org or Project Gutenberg text (a file passages and read_text open) as the saved copy of the page you cite it by: its archive.org page, or a publisher or library catalog page for it that you opened. Quotes from the book then check against its text. Pass `file` (its path or file name) and `url`.",
     schema: { file: { type: "string" }, url: { type: "string" } }, required: ["file", "url"],
     call: ({ file, url }) => {
       const abs = ownFile(file) || readable(file || "");
       // Any downloaded book, whichever subject's folder it landed in (german-nationalism, 2026-12-01: Kohn's
       // Nationalism, downloaded for nationalism), and a marxists.org text from the local corpus, cited by its
-      // marxists.org page (christian-communism, 2026-12-01: fetch_page sends marxists.org to the corpus).
-      const books = [path.join(CORPORA, "ideology-books"), path.join(CORPORA, "people-books"), path.join(CORPORA, "reference"), path.join(CORPORA, "marxists", "text")];
+      // marxists.org page (christian-communism, 2026-12-01: fetch_page sends marxists.org to the corpus), and a Project
+      // Gutenberg text by its gutenberg.org page (futurism, 2026-12-01: Marinetti's Democrazia futurista).
+      const books = [path.join(CORPORA, "ideology-books"), path.join(CORPORA, "people-books"), path.join(CORPORA, "reference"), path.join(CORPORA, "marxists", "text"), path.join(CORPORA, "gutenberg", "text")];
       // A file in the subject's own sources folder that no page's entry names is a leftover of earlier work: the
       // page's own copy, or the downloaded book, is what to use (new-thought, western-marxism 2026-12-01).
       const mine = path.join(ROOT, "scratchpad", "sources", ID);
