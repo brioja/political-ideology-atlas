@@ -1,28 +1,12 @@
 {
   "id": "republicanism",
   "name": "Republicanism",
-  "auditedAt": "2026-11-15",
-  "auditor": "claude-sonnet-5-5",
-  "summary": "Republicanism holds that a political community is the common thing of its people and should be governed by law, not by the arbitrary will of any person. Its central value is freedom as non-domination, secured through consent of the governed, mixed or separated powers, accountable and contestable office, and civic virtue among citizens. It opposes hereditary and personal rule, and is split on questions of social policy, the economy and religion that the tradition did not settle.",
-  "scope": "Civic republicanism as a tradition running from Cicero, Machiavelli and Harrington through the American founders (Federalist No. 51) to the neo-Roman theory of Skinner and Pettit. It covers modern French republicanism only where noted (secularism, uniform law). It excludes republican parties and anti-monarchist movements as organizations. Many social and economic statements were not addressed by the tradition and are low-confidence inferences or 0.",
-  "wikipedia": "https://en.wikipedia.org/wiki/Republicanism",
-  "furtherReading": [
-    {
-      "title": "Republicanism (Stanford Encyclopedia of Philosophy)",
-      "url": "https://plato.stanford.edu/entries/republicanism/",
-      "note": "Careful account of freedom as non-domination and contestatory democracy."
-    },
-    {
-      "title": "Federalist No. 51 (Yale Avalon Project)",
-      "url": "https://avalon.law.yale.edu/18th_century/fed51.asp",
-      "note": "Madison's case for checks and balances in a republic."
-    },
-    {
-      "title": "Republicanism (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Republicanism",
-      "note": "Overview of classical, early modern and modern strands."
-    }
+  "auditedAt": "2026-12-01",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
   ],
+  "wikipedia": "https://en.wikipedia.org/wiki/Republicanism",
   "sources": [
     {
       "id": "s1",
@@ -34,15 +18,6 @@
       "evidence": "words"
     },
     {
-      "id": "s2",
-      "kind": "reference",
-      "title": "Republicanism",
-      "author": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Republicanism",
-      "usedFor": "Opposition to monarchy, popular sovereignty, mixed government, church-state, standing armies, property, imperialism.",
-      "evidence": "words"
-    },
-    {
       "id": "s4",
       "kind": "primary",
       "evidence": "words",
@@ -50,51 +25,6 @@
       "author": "Niccolò Machiavelli",
       "url": "https://www.gutenberg.org/ebooks/10827",
       "usedFor": "Machiavelli on mercenary and national armies, prolonged commands and corruption."
-    },
-    {
-      "id": "s5",
-      "kind": "primary",
-      "evidence": "words",
-      "title": "The Commonwealth of Oceana (Project Gutenberg)",
-      "author": "James Harrington",
-      "url": "https://www.gutenberg.org/ebooks/2801",
-      "usedFor": "Harrington on the agrarian law, rotation, the ballot and the senate."
-    },
-    {
-      "id": "s6",
-      "kind": "primary",
-      "evidence": "words",
-      "title": "The Spirit of Laws (Montesquieu), Internet Archive text",
-      "author": "Charles de Secondat, Baron de Montesquieu",
-      "url": "https://archive.org/download/dli.ministry.06462/8855.E10236_The_Spirit_Of_Laws_djvu.txt",
-      "usedFor": "Montesquieu on republican virtue and education."
-    },
-    {
-      "id": "s8",
-      "kind": "primary",
-      "evidence": "words",
-      "title": "Discourses Concerning Government (Sidney, 1698), Internet Archive text",
-      "author": "Algernon Sidney",
-      "url": "https://archive.org/download/gri_discourseco00sidn/gri_discourseco00sidn_djvu.txt",
-      "usedFor": "Sidney against Filmer's divine right and hereditary rule; magistrates' power from the people."
-    },
-    {
-      "id": "s9",
-      "kind": "primary",
-      "evidence": "words",
-      "title": "The Writings of Thomas Paine, vol. 2: The Rights of Man (Project Gutenberg)",
-      "author": "Thomas Paine",
-      "url": "https://www.gutenberg.org/ebooks/3742",
-      "usedFor": "Paine on hereditary government and representation."
-    },
-    {
-      "id": "s10",
-      "kind": "primary",
-      "evidence": "words",
-      "title": "Common Sense (Paine), Project Gutenberg",
-      "author": "Thomas Paine",
-      "url": "https://www.gutenberg.org/ebooks/3755",
-      "usedFor": "Paine on monarchy and hereditary succession."
     },
     {
       "id": "s11",
@@ -113,13 +43,21 @@
       "author": "Hamilton, Madison and Jay",
       "url": "https://www.gutenberg.org/ebooks/1404",
       "usedFor": "Federalist Nos. 10 and 51 on faction, representation and the division of powers."
+    },
+    {
+      "id": "s14",
+      "kind": "scholarly",
+      "title": "Rethinking Liberty before Liberalism, Introduction (excerpt)",
+      "author": "Hannah Dawson and Annelien de Dijn (eds.), Cambridge University Press",
+      "url": "https://assets.cambridge.org/97811088/44567/excerpt/9781108844567_excerpt.pdf",
+      "usedFor": "Scholarly account of Skinner's Liberty before Liberalism, neo-Roman freedom and the history of republicanism, Pocock's Machiavellian tradition and Pettit's neorepublicanism."
     }
   ],
   "answers": {
-    "abolish-armed-forces": {"value":null,"rationale":"","sources":[]},
+    "abolish-armed-forces": {"value":-2,"rationale":"The SEP says \"Machiavelli may have been right to believe that a republic’s best defence is a good offense\" in a hostile world, which opposes disarming a state.","sources":["s1"]},
     "abolish-central-banks": {"value":null,"rationale":"","sources":[]},
     "abolish-division-of-labor": {"value":null,"rationale":"","sources":[]},
-    "abolish-hereditary-privilege": {"value":2,"rationale":"Paine's Rights of Man attacks hereditary government, and his Common Sense calls hereditary right in kings folly.","sources":["s9","s10"]},
+    "abolish-hereditary-privilege": {"value":null,"rationale":"","sources":[]},
     "abolish-income-tax": {"value":null,"rationale":"","sources":[]},
     "abolish-ip": {"value":null,"rationale":"","sources":[]},
     "abolish-legal-marriage": {"value":null,"rationale":"","sources":[]},
@@ -130,7 +68,7 @@
     "abortion-legal": {"value":null,"rationale":"","sources":[]},
     "accelerate-technology": {"value":null,"rationale":"","sources":[]},
     "ageing-research-funding": {"value":null,"rationale":"","sources":[]},
-    "algorithmic-government": {"value":null,"rationale":"","sources":[]},
+    "algorithmic-government": {"value":-1,"rationale":"The SEP says \"bureaucratic agencies should not be allowed to merely issue determinations on the basis of technocratic expertise\", and that decisions must be open to reasons and contestation, which a final decision by an AI system would bypass.","sources":["s1"]},
     "alienated-labor": {"value":null,"rationale":"","sources":[]},
     "all-land-state-owned": {"value":null,"rationale":"","sources":[]},
     "allow-dual-citizenship": {"value":null,"rationale":"","sources":[]},
@@ -156,13 +94,13 @@
     "ban-extremist-parties": {"value":null,"rationale":"","sources":[]},
     "ban-interest": {"value":null,"rationale":"","sources":[]},
     "ban-patents-on-life": {"value":null,"rationale":"","sources":[]},
-    "ban-spanking": {"value":null,"rationale":"","sources":[]},
+    "ban-spanking": {"value":1,"rationale":"The SEP says the contemporary civic republican program is congenial to \"an expansion of children\" rights, which fits protecting children from arbitrary power of parents; the SEP does not mention spanking directly.","sources":["s1"]},
     "basic-income": {"value":0,"rationale":"The SEP entry says republican concerns about dependence on aid might point to an unconditional basic income, and cites republicans on both sides of that question.","sources":["s1"]},
     "bound-labor": {"value":null,"rationale":"","sources":[]},
     "boycott-minority-shops": {"value":null,"rationale":"","sources":[]},
     "budget-needs-parliament": {"value":null,"rationale":"","sources":[]},
     "build-apartments-freely": {"value":null,"rationale":"","sources":[]},
-    "bypass-parties-groups": {"value":null,"rationale":"","sources":[]},
+    "bypass-parties-groups": {"value":-1,"rationale":"The SEP says that most contemporary civic republicans \"reject the populist model of democracy\", which is the view that a leader should speak directly for the people.","sources":["s1"]},
     "capital-controls": {"value":null,"rationale":"","sources":[]},
     "capitalism-adapts": {"value":null,"rationale":"","sources":[]},
     "capitalism-causes-war": {"value":null,"rationale":"","sources":[]},
@@ -180,26 +118,26 @@
     "civil-marriage": {"value":null,"rationale":"","sources":[]},
     "civilians-legitimate-targets": {"value":null,"rationale":"","sources":[]},
     "civilizational-union": {"value":null,"rationale":"","sources":[]},
-    "civilizing-tutelage": {"value":null,"rationale":"","sources":[]},
+    "civilizing-tutelage": {"value":-2,"rationale":"The SEP's colony case has the \"imperial power governs them unilaterally\", which is the domination republicans reject. A right of advanced peoples to rule others is therefore opposed.","sources":["s1"]},
     "class-collaboration": {"value":null,"rationale":"","sources":[]},
     "class-struggle-history": {"value":null,"rationale":"","sources":[]},
     "class-struggle-under-socialism": {"value":null,"rationale":"","sources":[]},
     "clerical-rule": {"value":null,"rationale":"","sources":[]},
     "close-ties-china": {"value":null,"rationale":"","sources":[]},
     "co-ethnic-territorial-claim": {"value":null,"rationale":"","sources":[]},
-    "collective-bargaining": {"value":null,"rationale":"","sources":[]},
+    "collective-bargaining": {"value":1,"rationale":"The SEP says \"many advocate stronger unions and workplace democracy\" as a way to prevent employers dominating workers.","sources":["s1"]},
     "collective-defense": {"value":null,"rationale":"","sources":[]},
     "collective-farming": {"value":null,"rationale":"","sources":[]},
     "colonial-reparations": {"value":null,"rationale":"","sources":[]},
     "colonial-socialism-democratic-stage": {"value":null,"rationale":"","sources":[]},
     "colonial-treaties-void": {"value":null,"rationale":"","sources":[]},
-    "colonies-serve-metropole": {"value":null,"rationale":"","sources":[]},
+    "colonies-serve-metropole": {"value":-2,"rationale":"The SEP's example of a colony is one where \"Suppose that the colonial subjects have no political rights\", governed by the empire unilaterally; this is the domination republicans oppose, so governing colonies for the ruling country's benefit is opposed.","sources":["s1"]},
     "common-currency": {"value":null,"rationale":"","sources":[]},
     "communal-electorates": {"value":null,"rationale":"","sources":[]},
     "competition-drives-progress": {"value":null,"rationale":"","sources":[]},
     "confederal-coordination": {"value":null,"rationale":"","sources":[]},
-    "conscription": {"value":null,"rationale":"","sources":[]},
-    "consent-of-governed": {"value":2,"rationale":"Sidney's Discourses hold that all just magistratical power is from the people and that it is natural for nations to choose their governors.","sources":["s8"]},
+    "conscription": {"value":2,"rationale":"Machiavelli's Discourses (Book I, ch. 21) states \"That it is a great reproach to a Prince or to a Commonwealth to be without a National Army\", and the text favours citizen soldiers over mercenary arms.","sources":["s4"]},
+    "consent-of-governed": {"value":null,"rationale":"","sources":[]},
     "constituent-assembly": {"value":null,"rationale":"","sources":[]},
     "constitution-recognises-indigenous-nations": {"value":null,"rationale":"","sources":[]},
     "constitutional-jury-trial": {"value":null,"rationale":"","sources":[]},
@@ -209,7 +147,7 @@
     "corporatist-bargaining": {"value":null,"rationale":"","sources":[]},
     "correct-racial-injustice": {"value":null,"rationale":"","sources":[]},
     "country-wealth-only-from-land": {"value":null,"rationale":"","sources":[]},
-    "courts-bound-by-majority": {"value":null,"rationale":"","sources":[]},
+    "courts-bound-by-majority": {"value":-1,"rationale":"The SEP says \"Most contemporary civic republicans reject the populist model of democracy according to which all public laws and policies must express the collective will\", and favours institutionalized \"courts of appeal\" where citizens can contest laws, though it notes that strong judicial review remains debated.","sources":["s1"]},
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
     "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
@@ -218,18 +156,18 @@
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
-    "decent-living-guarantee": {"value":null,"rationale":"","sources":[]},
+    "decent-living-guarantee": {"value":1,"rationale":"The SEP says that ensuring republican freedom \"will therefore require some public provision for otherwise unmet basic needs\".","sources":["s1"]},
     "decide-locally": {"value":null,"rationale":"","sources":[]},
     "defeat-communism": {"value":null,"rationale":"","sources":[]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
     "defend-planned-state": {"value":null,"rationale":"","sources":[]},
     "defensive-jihad-duty": {"value":null,"rationale":"","sources":[]},
-    "deference-to-leading-power": {"value":null,"rationale":"","sources":[]},
+    "deference-to-leading-power": {"value":-2,"rationale":"The SEP argues that \"political liberty might best be understood as a sort of structural relationship that exists\" between a dominating and a dominated party, so a weaker state formally submitting to a dominant power is unfree.","sources":["s1"]},
     "delink-world-market": {"value":null,"rationale":"","sources":[]},
     "democracy-becomes-oligarchy": {"value":null,"rationale":"","sources":[]},
-    "democracy-best": {"value":null,"rationale":"","sources":[]},
-    "democracy-is-procedure": {"value":null,"rationale":"","sources":[]},
-    "democracy-needs-political-clash": {"value":null,"rationale":"","sources":[]},
+    "democracy-best": {"value":1,"rationale":"The SEP says that \"The standard republican remedy for this problem is enhanced democracy\", though it rejects a purely populist version of democracy, so the endorsement is qualified.","sources":["s1"]},
+    "democracy-is-procedure": {"value":-1,"rationale":"The SEP says \"properly-designed democratic institutions\" must give citizens the chance to contest decisions, so fair elections alone are not enough for republican freedom.","sources":["s1"]},
+    "democracy-needs-political-clash": {"value":2,"rationale":"Machiavelli's Discourses (Book I, ch. 4) states \"That the dissensions between the Senate and Commons of Rome made Rome free and powerful\", and the text calls the conflict between the nobles and the commons \"the prime cause of Rome becoming free\".","sources":["s4"]},
     "democratic-peace": {"value":null,"rationale":"","sources":[]},
     "dense-cities": {"value":null,"rationale":"","sources":[]},
     "destroy-worshipped-objects": {"value":null,"rationale":"","sources":[]},
@@ -241,33 +179,35 @@
     "discourage-race-mixing": {"value":null,"rationale":"","sources":[]},
     "disparate-impact-discrimination": {"value":null,"rationale":"","sources":[]},
     "disputed-territory-plebiscite": {"value":null,"rationale":"","sources":[]},
-    "distinct-gender-roles": {"value":null,"rationale":"","sources":[]},
+    "distinct-gender-roles": {"value":-1,"rationale":"The SEP's republican program includes \"the elimination of sex domination\", which opposes laws that assign different public roles by sex.","sources":["s1"]},
     "distribute-by-need": {"value":null,"rationale":"","sources":[]},
     "distribution-by-process": {"value":null,"rationale":"","sources":[]},
     "diversity-weakens-cohesion": {"value":null,"rationale":"","sources":[]},
-    "divine-source-of-authority": {"value":-2,"rationale":"Sidney's Discourses answer Filmer's divine right, arguing that God left government to the will of man and that all just magistratical power is from the people.","sources":["s8"]},
+    "divine-source-of-authority": {"value":null,"rationale":"","sources":[]},
     "divinely-chosen-superior-people": {"value":null,"rationale":"","sources":[]},
     "domestic-violence-symmetry": {"value":null,"rationale":"","sources":[]},
     "dominated-front": {"value":null,"rationale":"","sources":[]},
     "domination-women-nature": {"value":null,"rationale":"","sources":[]},
     "drastic-climate-action": {"value":null,"rationale":"","sources":[]},
-    "duties-before-rights": {"value":null,"rationale":"","sources":[]},
-    "dynastic-succession": {"value":-2,"rationale":"Paine's Common Sense argues against monarchy and hereditary succession, calling hereditary right in kings folly, and Sidney argues that no dominion is hereditary by nature.","sources":["s10","s8"]},
+    "duties-before-rights": {"value":-1,"rationale":"The SEP says civic republicanism does not call for \"Far from calling for the subjection of individual to\" collective aims, and that republican liberty lets citizens pursue private aims with assurances of security.","sources":["s1"]},
+    "dynastic-succession": {"value":-1,"rationale":"Machiavelli's Discourses state: \"when sovereignty grew to be hereditary and no longer elective, hereditary sovereigns began to degenerate\".","sources":["s4"]},
     "economic-freedom": {"value":null,"rationale":"","sources":[]},
     "economic-self-sufficiency": {"value":null,"rationale":"","sources":[]},
     "economy-in-majority-hands": {"value":null,"rationale":"","sources":[]},
     "educated-out-of-touch": {"value":null,"rationale":"","sources":[]},
-    "elective-rulers": {"value":null,"rationale":"","sources":[]},
+    "elective-rulers": {"value":1,"rationale":"Machiavelli says that \"sovereignty grew to be hereditary and no longer elective\", and that hereditary sovereigns then degenerated, which favours elected heads of state.","sources":["s4"]},
     "elite-replacement": {"value":null,"rationale":"","sources":[]},
-    "emergency-suspend-protections": {"value":null,"rationale":"","sources":[]},
+    "emergency-suspend-protections": {"value":1,"rationale":"Machiavelli's Discourses (Book I, ch. 34) states \"That the authority of the Dictator did good and not harm to the Roman Republic\", provided the powers were given by the free suffrage of the people rather than seized by ambitious citizens; this is conditional support for temporary emergency powers.","sources":["s4"]},
     "empower-international-orgs": {"value":null,"rationale":"","sources":[]},
     "encourage-eccentricity": {"value":null,"rationale":"","sources":[]},
+    "end-colonial-rule": {"value":1,"rationale":"The SEP uses the example of a colony where \"Suppose that the colonial subjects have no political rights\" to argue that political liberty is a structural relation of power, not mere non-interference.","sources":["s1"]},
     "end-foreign-alliances": {"value":null,"rationale":"","sources":[]},
     "end-racial-preferences": {"value":null,"rationale":"","sources":[]},
     "entrenched-bill-of-rights": {"value":1,"rationale":"The SEP entry says civic republicans remain committed in some measure to constitutionally entrenched basic rights, while debate continues on strong judicial review.","sources":["s1"]},
+    "enumerated-powers-only": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
-    "equal-moral-worth": {"value":null,"rationale":"","sources":[]},
+    "equal-moral-worth": {"value":1,"rationale":"The SEP says that in a free republic \"laws, not men, rule\", and links the rule of law with freedom; the statement's equal-rights-before-law wording fits that ideal though the SEP does not name equality directly.","sources":["s1"]},
     "equal-outcomes": {"value":-2,"rationale":"Federalist No. 10 holds that the protection of different and unequal faculties of acquiring property is the first object of government, so differing property is inevitable.","sources":["s13"]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
     "ethnic-nation": {"value":null,"rationale":"","sources":[]},
@@ -276,11 +216,11 @@
     "evolved-behavioural-sex-differences": {"value":null,"rationale":"","sources":[]},
     "exclude-trans-women-women-only-spaces": {"value":null,"rationale":"","sources":[]},
     "existential-risk-priority": {"value":null,"rationale":"","sources":[]},
-    "exit-over-voice": {"value":null,"rationale":"","sources":[]},
+    "exit-over-voice": {"value":-1,"rationale":"The SEP says that properly designed institutions should give citizens the \"effective opportunity to contest the decisions of their representatives\", so voice is central and exit is not preferred.","sources":["s1"]},
     "expand-fossil-fuels": {"value":null,"rationale":"","sources":[]},
     "expand-nuclear": {"value":null,"rationale":"","sources":[]},
     "experts-over-public": {"value":-1,"rationale":"The SEP entry says bureaucratic agencies should not issue determinations on technocratic expertise without reasons open to public examination.","sources":["s1"]},
-    "extrajudicial-killing": {"value":null,"rationale":"","sources":[]},
+    "extrajudicial-killing": {"value":-2,"rationale":"The SEP grounds republican freedom in the rule of law: \"laws, not men, rule\". Execution without trial is the kind of discretionary power the republican tradition opposes.","sources":["s1"]},
     "family-wage": {"value":null,"rationale":"","sources":[]},
     "farm-price-support": {"value":null,"rationale":"","sources":[]},
     "femininity-compatible-with-feminism": {"value":null,"rationale":"","sources":[]},
@@ -292,18 +232,19 @@
     "force-without-un": {"value":null,"rationale":"","sources":[]},
     "foreign-land-ownership": {"value":null,"rationale":"","sources":[]},
     "foreign-partition-plot": {"value":null,"rationale":"","sources":[]},
+    "foreign-policy-non-interference": {"value":null,"rationale":"","sources":[]},
     "foreign-residents-local-vote": {"value":null,"rationale":"","sources":[]},
     "foreign-takeover-block": {"value":null,"rationale":"","sources":[]},
     "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[]},
     "four-day-week": {"value":null,"rationale":"","sources":[]},
-    "free-basic-services-for-all": {"value":null,"rationale":"","sources":[]},
+    "free-basic-services-for-all": {"value":1,"rationale":"The SEP says that enjoying republican freedom \"will therefore require some public provision for otherwise unmet basic needs\", which supports public provision of basic services, though not the specific free-at-point-of-use design.","sources":["s1"]},
     "free-economic-experiment": {"value":null,"rationale":"","sources":[]},
     "free-public-college": {"value":null,"rationale":"","sources":[]},
     "free-trade": {"value":null,"rationale":"","sources":[]},
     "free-trade-promotes-peace": {"value":null,"rationale":"","sources":[]},
     "freedom-as-non-domination": {"value":2,"rationale":"The SEP entry calls political liberty as non-domination, independence from arbitrary power, absolutely central to the contemporary civic republican program.","sources":["s1"]},
     "freedom-is-self-government-of-desire": {"value":null,"rationale":"","sources":[]},
-    "freedom-to-discriminate": {"value":null,"rationale":"","sources":[]},
+    "freedom-to-discriminate": {"value":-1,"rationale":"The SEP says stronger unions and workplace democracy are advocated \"in order to prevent the domination workers by their employers\", so unrestricted private power over others conflicts with republican freedom.","sources":["s1"]},
     "future-generations": {"value":null,"rationale":"","sources":[]},
     "gender-equality-agencies": {"value":null,"rationale":"","sources":[]},
     "gender-identity-recognition": {"value":null,"rationale":"","sources":[]},
@@ -316,7 +257,8 @@
     "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
     "gradual-change": {"value":null,"rationale":"","sources":[]},
-    "harm-principle": {"value":null,"rationale":"","sources":[]},
+    "harassment-claims-court-access": {"value":1,"rationale":"The SEP lists among the republican program \"the elimination of sex domination\", which supports legal remedies against workplace domination.","sources":["s1"]},
+    "harm-principle": {"value":-1,"rationale":"The SEP says that the negative-liberty view, which measures freedom by non-interference, \"will thus tend to be overly hostile to government action\", whereas republicans hold that public laws and interventions need not count as domination.","sources":["s1"]},
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
     "hereditarian-race": {"value":null,"rationale":"","sources":[]},
@@ -347,6 +289,7 @@
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
+    "initiating-nondefensive-force-unjustified": {"value":null,"rationale":"","sources":[]},
     "institutions-fit-civilization": {"value":null,"rationale":"","sources":[]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":null,"rationale":"","sources":[]},
@@ -365,7 +308,7 @@
     "labor-aristocracy": {"value":null,"rationale":"","sources":[]},
     "labour-priority-over-capital": {"value":null,"rationale":"","sources":[]},
     "labour-theory-of-value": {"value":null,"rationale":"","sources":[]},
-    "land-redistribution": {"value":null,"rationale":"","sources":[]},
+    "land-redistribution": {"value":-1,"rationale":"Machiavelli's Discourses (Book I, ch. 37) treats \"Of the mischief bred in Rome by the Agrarian Law\", calling it \"a great source of disorder in a Commonwealth\".","sources":["s4"]},
     "land-use-tenure": {"value":null,"rationale":"","sources":[]},
     "land-value-tax": {"value":null,"rationale":"","sources":[]},
     "language-defines-nation": {"value":null,"rationale":"","sources":[]},
@@ -397,22 +340,26 @@
     "means-match-ends": {"value":null,"rationale":"","sources":[]},
     "media-academia-power": {"value":null,"rationale":"","sources":[]},
     "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
+    "military-force-beyond-defence": {"value":1,"rationale":"The SEP says that Machiavelli and the classical republicans followed him \"in advocating policies and institutions that would enhance the expansionist capacities of republics\", so force beyond defence was accepted, although the SEP warns against conquest for its own sake.","sources":["s1"]},
+    "military-force-for-human-rights": {"value":null,"rationale":"","sources":[]},
     "military-guardian-role": {"value":null,"rationale":"","sources":[]},
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
-    "military-superiority": {"value":null,"rationale":"","sources":[]},
+    "military-superiority": {"value":1,"rationale":"The SEP says the classical republicans \"often followed Machiavelli in advocating policies and institutions that would enhance the expansionist capacities of republics\", while adding that \"The classical republicans rarely advocated conquest for its own sake\".","sources":["s1"]},
     "minority-conspiracy": {"value":null,"rationale":"","sources":[]},
     "minority-language-support": {"value":null,"rationale":"","sources":[]},
     "minority-territorial-autonomy": {"value":null,"rationale":"","sources":[]},
     "minority-veto": {"value":null,"rationale":"","sources":[]},
     "mixed-constitution": {"value":2,"rationale":"The SEP entry lists the benefits of a mixed constitution among the common ideas of the republican tradition.","sources":["s1"]},
     "mixed-public-service-providers": {"value":null,"rationale":"","sources":[]},
-    "monarchy-legitimate": {"value":-2,"rationale":"Paine's Common Sense condemns monarchy and hereditary succession, and in Rights of Man he accepts a crown only if the throne is not hereditary.","sources":["s10","s9"]},
+    "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
-    "more-religion-public": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":1,"rationale":"Machiavelli says Roman citizens \"dreaded far more to violate their oath than to transgress the laws\", so religious belief sustained civic morality in his view.","sources":["s4"]},
+    "more-religion-public": {"value":1,"rationale":"Machiavelli holds that Numa \"called in the aid of religion as essential to the maintenance of civil society\", so religion should play a role in public life, although he also criticises the Church.","sources":["s4"]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
+    "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
     "nation-first": {"value":null,"rationale":"","sources":[]},
     "national-church-status": {"value":null,"rationale":"","sources":[]},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
@@ -428,13 +375,13 @@
     "negative-income-tax": {"value":null,"rationale":"","sources":[]},
     "neither-capitalism-nor-communism": {"value":null,"rationale":"","sources":[]},
     "never-kill-self-defence": {"value":null,"rationale":"","sources":[]},
-    "night-watchman-state": {"value":null,"rationale":"","sources":[]},
+    "night-watchman-state": {"value":-1,"rationale":"The SEP argues that the received view of negative liberty as non-interference may not adequately capture the political ideal; \"Contemporary civic republicans argue that it does not,\" and republican freedom calls for public provision for basic needs.","sources":["s1"]},
     "no-bailouts": {"value":null,"rationale":"","sources":[]},
     "no-business-privileges": {"value":null,"rationale":"","sources":[]},
     "no-central-bank": {"value":null,"rationale":"","sources":[]},
     "no-denominational-politics": {"value":null,"rationale":"","sources":[]},
     "no-duty-to-obey": {"value":null,"rationale":"","sources":[]},
-    "no-fault-divorce": {"value":null,"rationale":"","sources":[]},
+    "no-fault-divorce": {"value":1,"rationale":"The SEP says that traditional family law \"subjected both wives and children to considerable arbitrary power\", and republican freedom requires ending such dependence; the SEP does not discuss divorce law directly.","sources":["s1"]},
     "no-fixed-category-of-women": {"value":null,"rationale":"","sources":[]},
     "no-foreign-bases": {"value":null,"rationale":"","sources":[]},
     "no-land-for-peace": {"value":null,"rationale":"","sources":[]},
@@ -443,9 +390,10 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
-    "one-party-rule": {"value":null,"rationale":"","sources":[]},
+    "one-party-rule": {"value":-2,"rationale":"The SEP says \"Opportunities for democratic contestation must be equally open to all persons and groups in the society\", which excludes any party holding an exclusive right to lead.","sources":["s1"]},
     "one-spouse-at-a-time": {"value":null,"rationale":"","sources":[]},
     "online-anonymity": {"value":null,"rationale":"","sources":[]},
     "online-participation": {"value":null,"rationale":"","sources":[]},
@@ -458,13 +406,13 @@
     "parents-choose-intersex-surgery": {"value":null,"rationale":"","sources":[]},
     "parliament-supreme": {"value":null,"rationale":"","sources":[]},
     "parliamentary-road-socialism": {"value":null,"rationale":"","sources":[]},
-    "participatory-democracy": {"value":null,"rationale":"","sources":[]},
+    "participatory-democracy": {"value":1,"rationale":"The SEP says that \"through collective political action, citizens can bring instances of domination to public attention\", and that citizens' commitment to republican ideals is needed for liberty to be maximised.","sources":["s1"]},
     "party-commands-army": {"value":null,"rationale":"","sources":[]},
-    "party-controls-media": {"value":null,"rationale":"","sources":[]},
+    "party-controls-media": {"value":-1,"rationale":"The SEP says that decision-makers must present reasons for their decisions, and \"those reasons must be subject to open public debate\", which is hard to reconcile with state control of the news media.","sources":["s1"]},
     "party-discipline-binding": {"value":null,"rationale":"","sources":[]},
     "party-own-road": {"value":null,"rationale":"","sources":[]},
     "patriarchy-structural": {"value":1,"rationale":"The SEP entry says the civic republican program calls for the elimination of sex domination, noting traditional family law left wives and children subject to arbitrary power.","sources":["s1"]},
-    "patriotic-education": {"value":2,"rationale":"Montesquieu says it is in a republican government that the whole power of education is required, because virtue, love of country, is a self-renunciation that must be taught.","sources":["s6"]},
+    "patriotic-education": {"value":null,"rationale":"","sources":[]},
     "patriotism-serves-workers": {"value":null,"rationale":"","sources":[]},
     "pay-for-effort": {"value":null,"rationale":"","sources":[]},
     "pay-off-national-debt": {"value":null,"rationale":"","sources":[]},
@@ -476,13 +424,15 @@
     "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
     "political-decisions-consensus": {"value":null,"rationale":"","sources":[]},
     "political-elite-corrupt": {"value":-1,"rationale":"The SEP entry says republicans reject the view that public officials are by nature corrupt, regarding them as corruptible but not corrupt.","sources":["s1"]},
+    "political-violence-legitimate": {"value":null,"rationale":"","sources":[]},
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
     "pool-sovereignty": {"value":null,"rationale":"","sources":[]},
     "population-causes-poverty": {"value":null,"rationale":"","sources":[]},
     "population-transfer": {"value":null,"rationale":"","sources":[]},
-    "positive-liberty": {"value":null,"rationale":"","sources":[]},
+    "positive-liberty": {"value":1,"rationale":"The SEP discusses \"the danger of basic needs deprivation, which can place the least\" advantaged in a position of dependence, and holds that republican freedom requires some public provision for basic needs.","sources":["s1"]},
+    "power-shapes-accepted-knowledge": {"value":null,"rationale":"","sources":[]},
     "power-sharing-divided-societies": {"value":null,"rationale":"","sources":[]},
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
@@ -492,7 +442,7 @@
     "price-controls-essentials": {"value":null,"rationale":"","sources":[]},
     "price-controls-fight-inflation": {"value":null,"rationale":"","sources":[]},
     "price-stability-first": {"value":null,"rationale":"","sources":[]},
-    "priority-to-poor": {"value":null,"rationale":"","sources":[]},
+    "priority-to-poor": {"value":1,"rationale":"The SEP says that ensuring republican freedom \"will therefore require some public provision for otherwise unmet basic needs\", which gives priority to those without the means to live free of dependence.","sources":["s1"]},
     "private-courts-defense": {"value":null,"rationale":"","sources":[]},
     "production-for-use": {"value":null,"rationale":"","sources":[]},
     "profit-exploitation": {"value":null,"rationale":"","sources":[]},
@@ -507,10 +457,11 @@
     "property-serves-common-good": {"value":null,"rationale":"","sources":[]},
     "proportional-representation": {"value":null,"rationale":"","sources":[]},
     "protect-kin-minorities": {"value":null,"rationale":"","sources":[]},
-    "public-access-to-information": {"value":null,"rationale":"","sources":[]},
+    "public-access-to-information": {"value":1,"rationale":"The SEP says decision-makers must present reasons for their decisions, and bureaucratic agencies must offer reasons \"that are open to public examination\", which requires access to government information.","sources":["s1"]},
     "public-money-creation": {"value":null,"rationale":"","sources":[]},
     "public-ownership": {"value":null,"rationale":"","sources":[]},
     "public-service-media": {"value":null,"rationale":"","sources":[]},
+    "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
     "punish-blasphemy": {"value":null,"rationale":"","sources":[]},
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
     "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
@@ -521,12 +472,14 @@
     "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
     "racial-pride": {"value":null,"rationale":"","sources":[]},
     "racial-segregation-law": {"value":null,"rationale":"","sources":[]},
+    "racial-superiority": {"value":null,"rationale":"","sources":[]},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
     "reason-over-faith": {"value":null,"rationale":"","sources":[]},
     "recall-officials": {"value":null,"rationale":"","sources":[]},
     "recallable-delegates": {"value":null,"rationale":"","sources":[]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
+    "recognize-territorial-claims-from-conquest": {"value":-1,"rationale":"Sidney, quoted in the SEP, says that swords were given to men \"that none might be slaves\", not to enslave others, and the SEP says republicans \"rarely advocated conquest for its own sake\". Recognising conquest as a basis for title is opposed.","sources":["s1"]},
     "reduce-immigration": {"value":null,"rationale":"","sources":[]},
     "refugee-return": {"value":null,"rationale":"","sources":[]},
     "refuse-lender-austerity": {"value":null,"rationale":"","sources":[]},
@@ -551,7 +504,7 @@
     "remove-indigenous-peoples": {"value":null,"rationale":"","sources":[]},
     "remove-other-ethnic-groups-from-country": {"value":null,"rationale":"","sources":[]},
     "rent-control": {"value":null,"rationale":"","sources":[]},
-    "replace-appointed-officials": {"value":null,"rationale":"","sources":[]},
+    "replace-appointed-officials": {"value":1,"rationale":"Machiavelli's Discourses (Book II, ch. 24) states \"That prolonged Commands brought Rome to Servitude\", which supports rotating office-holders after a limited time.","sources":["s4"]},
     "representatives-worker-pay": {"value":null,"rationale":"","sources":[]},
     "reserved-seats-excluded-groups": {"value":null,"rationale":"","sources":[]},
     "residents-only-property": {"value":null,"rationale":"","sources":[]},
@@ -565,7 +518,7 @@
     "restrict-hate-speech": {"value":null,"rationale":"","sources":[]},
     "restrict-indigenous-settlement": {"value":null,"rationale":"","sources":[]},
     "restrict-private-adult-pornography-access": {"value":null,"rationale":"","sources":[]},
-    "restrict-strikes-picketing": {"value":null,"rationale":"","sources":[]},
+    "restrict-strikes-picketing": {"value":-1,"rationale":"The SEP says \"many advocate stronger unions and workplace democracy\" to prevent employers dominating workers, which counts against legal restriction of the unions' main tool.","sources":["s1"]},
     "restrict-technology-exports-to-rivals": {"value":null,"rationale":"","sources":[]},
     "restructure-world-economy": {"value":null,"rationale":"","sources":[]},
     "results-over-ideology": {"value":null,"rationale":"","sources":[]},
@@ -574,12 +527,13 @@
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
     "reunify-divided-nation": {"value":null,"rationale":"","sources":[]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
+    "revolution-legitimate": {"value":1,"rationale":"Machiavelli argues that the dissensions between nobles and commons \"made Rome free\", and that the tumults were \"the prime cause of Rome becoming free\". This endorses popular conflict, though he does not discuss armed revolution as such.","sources":["s4"]},
     "rich-countries-aid-poor": {"value":0,"rationale":"The SEP entry reports republicans split on global redistribution: Pettit says no, Lovett yes, and Laborde in between.","sources":["s1"]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
     "right-to-secede": {"value":null,"rationale":"","sources":[]},
     "rights-where-you-live": {"value":null,"rationale":"","sources":[]},
-    "rule-by-example": {"value":null,"rationale":"","sources":[]},
+    "rule-by-example": {"value":-1,"rationale":"The SEP says that the classical republican \"empire of law\" ideal means \"in a free republic laws, not men, rule\", and that the rule of law must be \"widely regarded as clear, predictable, and legitimate\".","sources":["s1"]},
     "ruling-class-consent": {"value":null,"rationale":"","sources":[]},
     "rural-life-healthier": {"value":null,"rationale":"","sources":[]},
     "sacred-nation": {"value":null,"rationale":"","sources":[]},
@@ -590,8 +544,8 @@
     "school-vouchers": {"value":null,"rationale":"","sources":[]},
     "scripture-inerrant": {"value":null,"rationale":"","sources":[]},
     "scripture-judged-by-women": {"value":null,"rationale":"","sources":[]},
-    "second-chamber": {"value":2,"rationale":"Federalist No. 51 recommends dividing the legislature into different branches, and Harrington's Oceana has a senate beside the popular assembly.","sources":["s13","s5"]},
-    "security-forces-accountable": {"value":null,"rationale":"","sources":[]},
+    "second-chamber": {"value":null,"rationale":"","sources":[]},
+    "security-forces-accountable": {"value":1,"rationale":"The SEP says that contestation will make \"government agents wielding discretionary authority answerable\" to public purposes, which supports legal accountability of state agents.","sources":["s1"]},
     "self-interest-moral": {"value":null,"rationale":"","sources":[]},
     "self-ownership": {"value":null,"rationale":"","sources":[]},
     "self-reliance-over-aid": {"value":null,"rationale":"","sources":[]},
@@ -601,7 +555,8 @@
     "sex-ed-in-schools": {"value":null,"rationale":"","sources":[]},
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
-    "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-marital-authority": {"value":1,"rationale":"The republican program, as the SEP describes it, includes \"the elimination of sex domination\", which fits equal authority within marriage.","sources":["s1"]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":2,"rationale":"The SEP entry says legislative processes should discourage back-room bargaining for sectional interests and encourage open public deliberation, and defines corruption as advancing sectional interest against the public good.","sources":["s1"]},
@@ -611,36 +566,36 @@
     "slavery-reparations": {"value":null,"rationale":"","sources":[]},
     "small-step-social-reform": {"value":null,"rationale":"","sources":[]},
     "smash-state-machine": {"value":null,"rationale":"","sources":[]},
-    "social-market-economy": {"value":null,"rationale":"","sources":[]},
+    "social-market-economy": {"value":1,"rationale":"The SEP says that while markets as such need not involve domination, \"republicans’ enthusiasm for markets will have definite limits\" because of basic-needs deprivation, which calls for public provision.","sources":["s1"]},
     "socialism-needs-revolutionary-war": {"value":null,"rationale":"","sources":[]},
     "socialism-needs-workers-power": {"value":null,"rationale":"","sources":[]},
     "socialism-one-country": {"value":null,"rationale":"","sources":[]},
     "socialized-care": {"value":null,"rationale":"","sources":[]},
-    "socialized-markets": {"value":null,"rationale":"","sources":[]},
+    "socialized-markets": {"value":1,"rationale":"The SEP says that to prevent domination of workers by employers \"many advocate stronger unions and workplace democracy\", which fits worker control of firms.","sources":["s1"]},
     "soldiers-refuse-war": {"value":null,"rationale":"","sources":[]},
     "sovereign-above-law": {"value":-2,"rationale":"The SEP entry makes the rule of law and independence from arbitrary power the republican remedy against rulers who stand above it.","sources":["s1"]},
     "sovereign-debt-cancellation": {"value":null,"rationale":"","sources":[]},
     "soviet-state-capitalist": {"value":null,"rationale":"","sources":[]},
     "space-expansion": {"value":null,"rationale":"","sources":[]},
     "spiritual-nature": {"value":null,"rationale":"","sources":[]},
-    "state-arms-monopoly": {"value":null,"rationale":"","sources":[]},
+    "state-arms-monopoly": {"value":-1,"rationale":"Machiavelli urged that a state keep its citizens armed: \"when a country is armed as Rome was\" it is hard to subdue, and the prince should have his people \"armed and trained for war\". Barring citizens from arms runs against this, though he does not discuss private weapons as such.","sources":["s4"]},
     "state-as-business": {"value":null,"rationale":"","sources":[]},
     "state-class-instrument": {"value":null,"rationale":"","sources":[]},
     "state-directs-investment": {"value":null,"rationale":"","sources":[]},
     "state-finances-worker-businesses": {"value":null,"rationale":"","sources":[]},
-    "state-harmful": {"value":null,"rationale":"","sources":[]},
+    "state-harmful": {"value":-2,"rationale":"The SEP argues that public laws and policies need not reduce freedom if they are \"adopted and implemented in an appropriately non-arbitrary manner\", and it calls the negative-liberty view \"overly hostile to government action\". Abolishing the state is contrary to this view.","sources":["s1"]},
     "state-laws-apply-online": {"value":null,"rationale":"","sources":[]},
     "state-promotes-atheism": {"value":null,"rationale":"","sources":[]},
     "state-strengthens-encirclement": {"value":null,"rationale":"","sources":[]},
-    "state-supports-good-ways-of-life": {"value":null,"rationale":"","sources":[]},
+    "state-supports-good-ways-of-life": {"value":-1,"rationale":"The SEP says that contemporary civic republicans reject perfectionism: \"civic virtue should be understood as a strictly\" instrumental good for liberty, not as a conception of the good life the state should promote.","sources":["s1"]},
     "stay-neutral-between-blocs": {"value":null,"rationale":"","sources":[]},
-    "strong-leader": {"value":null,"rationale":"","sources":[]},
+    "strong-leader": {"value":-1,"rationale":"Machiavelli approved a dictatorship only when it was constitutional and brief: the dictator \"was not created for life, but for a fixed term\". The SEP favours \"contestatory democracy\" over concentrated authority, so a leader who bypasses checks is opposed.","sources":["s1","s4"]},
     "student-debt-relief": {"value":null,"rationale":"","sources":[]},
     "students-direct-own-learning": {"value":null,"rationale":"","sources":[]},
     "subordinate-church-to-state": {"value":null,"rationale":"","sources":[]},
-    "suppress-opposition": {"value":null,"rationale":"","sources":[]},
+    "suppress-opposition": {"value":-2,"rationale":"Machiavelli's Discourses says that those who \"condemn what was the prime cause of Rome becoming free\" misjudge the tumults between nobles and commons, which opposes suppressing political conflict.","sources":["s4"]},
     "surveillance-ok": {"value":null,"rationale":"","sources":[]},
-    "targeted-social-spending": {"value":null,"rationale":"","sources":[]},
+    "targeted-social-spending": {"value":-1,"rationale":"The SEP says republican concern about \"dependence on government aid and arbitrariness in the distribution of benefits that might point to the introduction of an unconditional basic income\", which is a universal rather than means-tested remedy.","sources":["s1"]},
     "tariffs-protect-industry": {"value":null,"rationale":"","sources":[]},
     "tax-holding-cash": {"value":null,"rationale":"","sources":[]},
     "tax-inheritance": {"value":null,"rationale":"","sources":[]},
@@ -648,7 +603,8 @@
     "taxation-theft": {"value":null,"rationale":"","sources":[]},
     "tech-solves-problems": {"value":null,"rationale":"","sources":[]},
     "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
-    "term-limits": {"value":null,"rationale":"","sources":[]},
+    "technology-design-reflects-political-interests": {"value":null,"rationale":"","sources":[]},
+    "term-limits": {"value":2,"rationale":"Machiavelli's Discourses (Book II, ch. 24) states \"That prolonged Commands brought Rome to Servitude\", so limiting how long any one person holds command is the republican lesson.","sources":["s4"]},
     "territorial-expansion": {"value":0,"rationale":"The SEP entry says classical republicans following Machiavelli advocated expansionist capacities, yet worried that imperial conquest would undermine freedom at home, so the tradition points both ways.","sources":["s1"]},
     "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
     "total-state": {"value":null,"rationale":"","sources":[]},
@@ -663,66 +619,47 @@
     "unbroken-national-continuity": {"value":null,"rationale":"","sources":[]},
     "uniform-civil-code": {"value":null,"rationale":"","sources":[]},
     "uniformed-youth": {"value":null,"rationale":"","sources":[]},
-    "unions-good": {"value":null,"rationale":"","sources":[]},
+    "unions-good": {"value":1,"rationale":"The SEP notes that \"many advocate stronger unions and workplace democracy\" as ways to limit employers' domination of workers.","sources":["s1"]},
     "unions-run-economy": {"value":null,"rationale":"","sources":[]},
     "universal-healthcare": {"value":null,"rationale":"","sources":[]},
     "universal-morality": {"value":null,"rationale":"","sources":[]},
     "unjust-law-not-binding": {"value":null,"rationale":"","sources":[]},
-    "unlimited-reelection": {"value":null,"rationale":"","sources":[]},
+    "unlimited-reelection": {"value":-2,"rationale":"Machiavelli's Discourses (Book II, ch. 24) states \"That prolonged Commands brought Rome to Servitude\", which opposes letting one officeholder stay in power without limit.","sources":["s4"]},
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
     "unreligious-rulers-fought": {"value":null,"rationale":"","sources":[]},
     "vanguard-party": {"value":null,"rationale":"","sources":[]},
+    "voluntary-union-payments-at-work": {"value":-1,"rationale":"The SEP says \"many advocate stronger unions and workplace democracy\" to prevent employers dominating workers, which cuts against making union membership optional.","sources":["s1"]},
     "vote-at-sixteen": {"value":null,"rationale":"","sources":[]},
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
     "voter-id": {"value":null,"rationale":"","sources":[]},
     "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
     "war-builds-character": {"value":null,"rationale":"","sources":[]},
-    "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
+    "war-by-public-vote": {"value":null,"rationale":"","sources":[]},
+    "wealth-concentration-endangers-liberty": {"value":1,"rationale":"The SEP says the classical republicans \"especially worried that by upsetting the domestic balance of wealth and power, imperial conquest would undermine freedom at home\".","sources":["s1"]},
     "welfare-for-citizens": {"value":null,"rationale":"","sources":[]},
-    "widespread-small-property": {"value":2,"rationale":"Harrington's agrarian law fixes a balance of landed property so that government does not alter, and holds that empire follows the balance of property.","sources":["s5"]},
-    "wife-divorce-without-consent": {"value":null,"rationale":"","sources":[]},
-    "withdraw-from-politics": {"value":null,"rationale":"","sources":[]},
+    "widespread-small-property": {"value":null,"rationale":"","sources":[]},
+    "wife-divorce-without-consent": {"value":1,"rationale":"The SEP notes that traditional family law gave wives \"circumscribed opportunities\" and dependence, and that the republican program opposes \"the elimination of sex domination\"; the SEP does not discuss divorce specifically.","sources":["s1"]},
+    "withdraw-from-politics": {"value":-2,"rationale":"The SEP defines civic virtue as \"a willingness to do one’s part in supporting the public good\", and says citizens can contest domination through collective political action.","sources":["s1"]},
     "women-distinct-values": {"value":null,"rationale":"","sources":[]},
     "women-equality-needs-economic-change": {"value":null,"rationale":"","sources":[]},
     "women-in-religious-leadership": {"value":null,"rationale":"","sources":[]},
-    "women-must-cover": {"value":null,"rationale":"","sources":[]},
+    "women-must-cover": {"value":-1,"rationale":"The SEP's republican program includes \"the elimination of sex domination\", which is opposed to laws that compel women to cover themselves.","sources":["s1"]},
     "women-organise-apart-from-men": {"value":null,"rationale":"","sources":[]},
-    "women-property-inheritance": {"value":null,"rationale":"","sources":[]},
+    "women-property-inheritance": {"value":1,"rationale":"The SEP says traditional family law \"subjected both wives and children to considerable arbitrary power\", and the republican program aims to remove such dependence; the SEP does not discuss land rights specifically.","sources":["s1"]},
     "women-suffrage": {"value":null,"rationale":"","sources":[]},
     "work-centre-of-life": {"value":null,"rationale":"","sources":[]},
     "work-for-welfare": {"value":null,"rationale":"","sources":[]},
     "worker-farmer-alliance": {"value":null,"rationale":"","sources":[]},
-    "worker-ownership": {"value":null,"rationale":"","sources":[]},
+    "worker-ownership": {"value":1,"rationale":"The SEP says \"many advocate stronger unions and workplace democracy\" as a way to prevent employers dominating workers; workplace democracy is the closest of its stated policies to worker ownership.","sources":["s1"]},
     "workers-anti-imperialist-capitalist-alliance": {"value":null,"rationale":"","sources":[]},
     "workers-councils": {"value":null,"rationale":"","sources":[]},
     "workers-nation": {"value":null,"rationale":"","sources":[]},
     "workers-own-party": {"value":null,"rationale":"","sources":[]},
     "workers-parties-campaign-reforms": {"value":null,"rationale":"","sources":[]},
-    "workplace-democracy": {"value":null,"rationale":"","sources":[]},
+    "workplace-democracy": {"value":1,"rationale":"The SEP notes that \"many advocate stronger unions and workplace democracy\" as ways to limit employers' domination of workers.","sources":["s1"]},
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
-    "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
+    "youth-equal-civil-rights": {"value":1,"rationale":"The SEP says the contemporary civic republican program is congenial to \"an expansion of children\" rights, which supports giving young people civil rights, though not necessarily equal to adults.","sources":["s1"]}
   },
-  "missingStatements": [
-    {
-      "text": "A person is not free if someone else has the power to interfere in their life arbitrarily, even if that power is never used.",
-      "value": 2,
-      "rationale": "This is the republican definition of liberty as non-domination, set out by Pettit and Skinner.",
-      "sources": [
-        "s1"
-      ],
-      "addedAs": "freedom-as-non-domination"
-    },
-    {
-      "text": "Political power should be divided among separate bodies that check one another.",
-      "value": 2,
-      "rationale": "Separation of powers and mixed government are classical republican devices that the SEP says contemporary republicans still endorse, and Federalist No. 51 argues that ambition must counteract ambition.",
-      "sources": [
-        "s1"
-      ],
-      "addedAs": "separated-powers"
-    }
-  ],
-  "notes": "Second pass (2026-11-15). Earlier answers that rested on the Wikipedia summary or inference were nulled. Kept answers rest on the SEP entry (the contemporary civic republican program of Pettit and Skinner), Machiavelli's Discourses, Machiavelli's Discourses and Harrington's Oceana (Federalist No. 51 is named by no defining source, so it is unused). Cicero's Republic is named only once by the SEP entry, so it is unused; Federalist No. 10/51 are used through the Federalist Papers title. Themes searched: liberty, law, institutions, economy and welfare, civic virtue, army, monarchy, representation, education. The classical texts and SEP are silent on most social, cultural and foreign-policy statements.",
   "reviews": [
     {
       "kind": "silence",
@@ -749,7 +686,7 @@
       "nulled": 201
     }
   ],
-  "rules": 7,
+  "rules": 8,
   "passes": [
     {
       "auditor": "claude-sonnet-5-5",
@@ -758,6 +695,11 @@
     {
       "auditor": "claude-sonnet-5-5",
       "auditedAt": "2026-11-15"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-12-01",
+      "gapException": "one key figure at most: audits listing several block other ideologies from using them (Brandon, 2026-12-01)"
     }
   ],
   "aliases": [],
@@ -765,47 +707,18 @@
     {
       "first": "Niccolò",
       "last": "Machiavelli",
-      "role": "Central thinker of the classical republican tradition in the Renaissance.",
+      "role": "Central figure of the Italian strand of the classical republican tradition, which the sources trace to his ideas.",
       "wikipedia": "https://en.wikipedia.org/wiki/Niccol%C3%B2_Machiavelli",
-      "source": "s1",
-      "quote": "Machiavelli and his fifteenth-century Italian predecessors"
-    },
-    {
-      "first": "James",
-      "last": "Harrington",
-      "role": "Source of the republican ideal of an empire of laws and not of men.",
-      "wikipedia": "https://en.wikipedia.org/wiki/James_Harrington_(author)",
-      "source": "s1",
-      "quote": "the English republicans Milton, Harrington, Sidney, and others"
-    },
-    {
-      "first": "John",
-      "last": "Milton",
-      "role": "Seventeenth-century English republican writer.",
-      "source": "s1",
-      "quote": "the English republicans Milton, Harrington, Sidney, and others"
-    },
-    {
-      "first": "Algernon",
-      "last": "Sidney",
-      "role": "English republican who wrote that swords were given to men \"that none might be slaves\".",
-      "source": "s1",
-      "quote": "the English republicans Milton, Harrington, Sidney, and others"
-    },
-    {
-      "first": "Charles",
-      "last": "Montesquieu",
-      "role": "French theorist central to both the republican and the classical liberal traditions.",
-      "source": "s1",
-      "quote": "Montesquieu and Blackstone"
-    },
-    {
-      "first": "Jean-Jacques",
-      "last": "Rousseau",
-      "role": "Swiss theorist of popular sovereignty and author of The Social Contract (1762).",
-      "wikipedia": "https://en.wikipedia.org/wiki/Jean-Jacques_Rousseau",
-      "source": "s2",
-      "quote": "the Swiss theorist Jean-Jacques Rousseau"
+      "evidence": [
+        {
+          "source": "s1",
+          "quote": "In the first sense, republicanism refers to a loose tradition or family of writers in the history of western political thought, including especially: Machiavelli and his fifteenth-century Italian predecessors"
+        },
+        {
+          "source": "s14",
+          "quote": "Here Pocock portrayed republicanism as a coherent Anglo-Italian trad-ition of thought, centred on the ideas of Machiavelli"
+        }
+      ]
     }
   ],
   "titles_for": {},
@@ -820,6 +733,123 @@
         {
           "where": "web search and a third-party PDF",
           "how": "looked for open copies or previews; ce.visuallibrary.net returned an 86-word stub"
+        }
+      ]
+    }
+  ],
+  "summary": "Republicanism holds that a free people is one where no one lives under the arbitrary power of another, so liberty means non-domination under the rule of law rather than only freedom from interference. The classical strand, from Machiavelli and the English republicans through Montesquieu to the American founders, stresses civic virtue, mixed constitutions and the danger of corruption. Its contemporary form, civic or neo-republicanism after Skinner and Pettit, argues from that ideal for public provision for basic needs, stronger unions and a contestatory, non-populist democracy.",
+  "scope": "Both senses that the Stanford Encyclopedia of Philosophy distinguishes: the classical republican family of writers (Machiavelli, the English republicans, Montesquieu, the American founders) and the contemporary civic or neo-republican doctrine of liberty as non-domination, which the entry says it primarily discusses. Excludes the narrower sense of republic as a form of government without a monarch, the civic humanist reading that the entry treats as a separate interpretation of the classical tradition, and communitarian and liberal views the entry distinguishes from it.",
+  "keyWorks": [
+    {
+      "title": "Liberty before Liberalism",
+      "author": "Quentin Skinner",
+      "authorWikipedia": "https://en.wikipedia.org/wiki/Quentin_Skinner",
+      "wikipedia": null,
+      "evidence": [
+        {
+          "source": "s14",
+          "quote": "Liberty before Liberalism had a major impact on the debate about the history of republicanism"
+        },
+        {
+          "source": "s14",
+          "quote": "Skinner’s work, including Liberty before Liberalism, constituted a critique of this view of republicanism"
+        }
+      ]
+    }
+  ],
+  "furtherReading": [
+    {
+      "title": "Republicanism (Stanford Encyclopedia of Philosophy)",
+      "url": "https://plato.stanford.edu/entries/republicanism/",
+      "note": "The fullest scholarly overview, separating the classical tradition from contemporary civic republicanism."
+    },
+    {
+      "title": "Discourses on the First Decade of Titus Livius (Machiavelli)",
+      "url": "https://www.gutenberg.org/ebooks/10827",
+      "note": "Machiavelli's own account of the republic and its liberty and virtue, the classical starting point."
+    },
+    {
+      "title": "Rethinking Liberty before Liberalism, Introduction (excerpt)",
+      "url": "https://assets.cambridge.org/97811088/44567/excerpt/9781108844567_excerpt.pdf",
+      "note": "A short scholarly guide to Skinner's neo-Roman account of freedom and the debate over republicanism."
+    }
+  ],
+  "missingStatements": [
+    {
+      "text": "A person is not free if someone else has the power to interfere in their life arbitrarily, even if that power is never used.",
+      "value": 2,
+      "rationale": "This is the republican definition of liberty as non-domination, set out by Pettit and Skinner.",
+      "sources": [
+        "s1"
+      ],
+      "addedAs": "freedom-as-non-domination"
+    },
+    {
+      "text": "Political power should be divided among separate bodies that check one another.",
+      "value": 2,
+      "rationale": "Separation of powers and mixed government are classical republican devices that the SEP says contemporary republicans still endorse, and Federalist No. 51 argues that ambition must counteract ambition.",
+      "sources": [
+        "s1"
+      ],
+      "addedAs": "separated-powers"
+    },
+    {
+      "text": "Governments should fund civic education that builds citizens' commitment to free institutions.",
+      "value": 2,
+      "rationale": "The SEP says that promoting civic virtue among citizens requires 'a fairly robust program of civics education', because citizens must be willing to defend and use republican institutions.",
+      "sources": [
+        "s1"
+      ],
+      "quotes": [
+        {
+          "text": "Promoting civic virtue on the part of the citizens in general",
+          "source": "s1",
+          "where": "section 4.3 civic virtue, line 971"
+        },
+        {
+          "text": "a fairly robust program of civics education",
+          "source": "s1",
+          "where": "section 4.3 civic virtue, line 983"
+        }
+      ]
+    },
+    {
+      "text": "Those who hold public power should be bound by settled laws rather than by their own will.",
+      "value": 2,
+      "rationale": "The SEP says that in the classical republican tradition 'laws, not men, rule', and that the rule of law is tied to republican freedom because it protects against arbitrary power.",
+      "sources": [
+        "s1"
+      ],
+      "quotes": [
+        {
+          "text": "This connection between the rule of law and freedom is a common theme",
+          "source": "s1",
+          "where": "section 2 republican freedom, line 803"
+        },
+        {
+          "text": "laws, not men, rule",
+          "source": "s1",
+          "where": "section 4.3 civic virtue and corruption, line 1000"
+        }
+      ]
+    },
+    {
+      "text": "Citizens should have an effective opportunity to contest the decisions of their representatives.",
+      "value": 2,
+      "rationale": "The SEP says contemporary civic republicans endorse 'contestatory democracy', in which properly designed institutions give citizens the effective opportunity to contest their representatives' decisions.",
+      "sources": [
+        "s1"
+      ],
+      "quotes": [
+        {
+          "text": "properly-designed democratic institutions should give citizens the",
+          "source": "s1",
+          "where": "section 3 democracy, line 888"
+        },
+        {
+          "text": "contestatory democracy",
+          "source": "s1",
+          "where": "section 3 democracy, line 886"
         }
       ]
     }
