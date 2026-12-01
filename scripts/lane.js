@@ -218,8 +218,18 @@ function earlierRequests(id) {
   if (!fs.existsSync(earlierFile(id))) return;
   const a = JSON.parse(fs.readFileSync(draft(id), "utf8")), earlier = JSON.parse(fs.readFileSync(earlierFile(id), "utf8"));
   const norm = (m) => String((m && m.text) || "").trim().toLowerCase(), own = Array.isArray(a.missingStatements) ? a.missingStatements : [];
-  const seen = new Set(earlier.map(norm));
-  a.missingStatements = [...earlier, ...own.filter((m) => !seen.has(norm(m)))];
+  // Their sources are the earlier audit's ids: each is matched to this pass's source with the same URL, and one the
+  // pass no longer has is dropped; a request left with none goes (bundism, 2026-12-01: it was put back citing s2, which
+  // this pass had dropped, and the integrated audit failed validate.js).
+  const urlOf = new Map(((committedAudit(id) || {}).sources || []).map((x) => [x.id, x.url]));
+  const now = a.sources || [], lost = [];
+  const kept = earlier.map((m) => ({ ...m, sources: [...new Set((m.sources || []).map((sid) => {
+    const u = urlOf.get(sid), same = u && now.find((x) => require("./lib").sameUrl(x.url, u));
+    return same ? same.id : !u && now.some((x) => x.id === sid) ? sid : null;
+  }).filter(Boolean))] })).filter((m) => m.sources.length || (lost.push(m.text), false));
+  if (lost.length) log(`${id}: ${lost.length} earlier missing statement(s) dropped, their sources gone from this pass: ${lost.map((t) => `"${String(t).slice(0, 60)}"`).join("; ")}`);
+  const seen = new Set(kept.map(norm));
+  a.missingStatements = [...kept, ...own.filter((m) => !seen.has(norm(m)))];
   fs.writeFileSync(draft(id), require("./lib").formatAudit(a));
 }
 function seedLaterPass(id) {

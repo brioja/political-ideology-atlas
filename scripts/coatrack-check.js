@@ -27,7 +27,8 @@ const plainName = (t) => String(t).replace(/\s*\([^)]*\)\s*$/, "").trim();
 // figure's surname tie only through "evidence" quotes.
 const COUNTS_UNTIL = 8;
 const LIB_DIR = path.join(lib.ROOT, "scratchpad", "sources");
-const norm = (s) => ` ${String(s || "").replace(/ß/g, "ss").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()} `;
+// Entities decoded first, in quote and saved copy alike: a copy saved with "&rsquo;" matches a quote typed "’" (2026-12-01).
+const norm = (s) => ` ${lib.decodeEntities(String(s || "")).replace(/ß/g, "ss").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()} `;
 const sameUrl = lib.sameUrl;
 
 function readText(file) {

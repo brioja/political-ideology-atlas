@@ -46,10 +46,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const has = (cmd) => spawnSync("sh", ["-c", `command -v ${cmd}`]).status === 0;
 
 function toText(html) {
-  return html.replace(/<(script|style|noscript)[\s\S]*?<\/\1>/gi, " ").replace(/<\/(p|li|h[1-6]|tr|div|br)\s*>/gi, "\n").replace(/<[^>]+>/g, " ")
-    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
-    .replace(/&nbsp;/g, " ").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")
-    .replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n\n").trim();
+  const t = html.replace(/<(script|style|noscript)[\s\S]*?<\/\1>/gi, " ").replace(/<\/(p|li|h[1-6]|tr|div|br)\s*>/gi, "\n").replace(/<[^>]+>/g, " ");
+  return require("./lib").decodeEntities(t).replace(/\u00a0/g, " ").replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n\n").trim();
 }
 const words = (t) => t.split(/\s+/).filter(Boolean).length;
 // Challenge and block pages: a copy that is one of these is not the document.
