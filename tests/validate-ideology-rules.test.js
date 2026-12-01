@@ -154,7 +154,7 @@ try {
   fails("defining source with no saved copy", E(base(), (a) => { a.sources[2].url = "https://example.org/not-saved"; }), /sources: s3 have no saved copy/);
   // Aliases, the key figure and key works need evidence quoted from a saved source.
   fails("alias as a bare string", E(base(), (a) => { a.aliases = [`${N} Doctrine`]; }), /alias ".*" needs evidence/);
-  fails("alias quote not in the source", E(base(), (a) => { a.aliases = [{ name: `${N}ists`, source: "s1", quote: `${N}ists believe in ${N} entirely` }]; }), /the quote isn't in s1's saved copy|its quote doesn't contain it/);
+  fails("alias quote not in the source", E(base(), (a) => { a.aliases = [{ name: `${N}ists`, source: "s1", quote: `${N}ists believe in ${N} entirely` }]; }), /the quote isn't in s1's saved copy|its quote .* doesn't contain/);
   {
     // A redirect has one target: another catalog entry's Wikipedia redirect is that entry's name, not this one's alias.
     const own = new Set([...lib.wikipediaOtherNames(subject.id), ...lib.catalog().map((e) => e.name)].map((t) => t.toLowerCase()));
@@ -204,7 +204,7 @@ try {
   }
   // Names sharing a reason and quote share an entry ("name": [...]); each is checked alone. Wikipedia's redirects
   // to the article are aliases by themselves, so a REDIRECT entry is refused.
-  fails("alias list with a name its quote lacks", E(base(), (a) => { a.aliases = [{ name: [`${N}ists`, "Qwyrbism"], reason: "SUPPORTED", source: "s1", quote: `${N}ists, or ${N}` }]; }), /alias "Qwyrbism": its quote doesn't contain it/);
+  fails("alias list with a name its quote lacks", E(base(), (a) => { a.aliases = [{ name: [`${N}ists`, "Qwyrbism"], reason: "SUPPORTED", source: "s1", quote: `${N}ists, or ${N}` }]; }), /alias "Qwyrbism": its quote .* doesn't contain the name "Qwyrbism"/);
   fails("alias list with an empty name", E(base(), (a) => { a.aliases = [{ name: [], reason: "SUPPORTED", source: "s1", quote: `${N}ists, or ${N}` }]; }), /"aliases" must be a list of entries/);
   fails("REDIRECT alias", E(base(), (a) => { a.aliases = [{ name: [`${N}ists`], reason: "REDIRECT" }]; }), /take it out; Wikipedia's redirects to the article count as aliases by themselves/);
   fails("alias from a source not in the audit", E(base(), (a) => { a.aliases = [{ name: `${N}ists`, source: "s9", quote: `${N}ists and ${N}` }]; }), /source "s9" is not in the audit/);

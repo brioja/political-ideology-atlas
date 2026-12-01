@@ -74,10 +74,14 @@ function sourceText(id, url) {
 // A hyphen kept at a line break ("Groot-\nNederland") still matches the first copy. Only quotes use it: the joined copy
 // would count names twice.
 const HYPHEN_BREAK = /(\p{L})-[ \t]*\r?\n\s*(\p{Ll})/gu;
+// The same across a page break: up to 12 lines between that are blank or don't start in lowercase (a running head
+// "PLATONISM AND MYSTICISM 81", footnotes "1 Plato, Phaedrus"), dropped from the joined copy (christian-mysticism,
+// 2026-12-01: "thou-" and "sand years" with the page's head between them).
+const PAGE_BREAK = /(\p{L})-[ \t]*\r?\n(?:[ \t]*(?:[^\p{Ll}\s][^\n]*)?\r?\n){1,12}?[ \t]*(\p{Ll})/gu;
 function quoteText(id, url) {
   const t = rawSourceText(id, url);
   if (t == null) return null;
-  const joined = t.replace(HYPHEN_BREAK, "$1$2");
+  const joined = t.replace(HYPHEN_BREAK, "$1$2").replace(PAGE_BREAK, "$1$2");
   return joined === t ? norm(t) : norm(t) + norm(joined);
 }
 
@@ -413,7 +417,9 @@ function evidence(id, audit, field, x, strict, contains) {
   if (typeof x.quote !== "string" || x.quote.trim().length < 10) return [`${label}: needs a verbatim "quote" from ${x.source}`];
   const q = norm(x.quote);
   // Say what is missing (pan-turkism, 2026-12-01: "doesn't contain it" left the session guessing).
-  if (!contains(q)) return [`${label}: its quote doesn't contain ${field === "key figure" ? `the surname "${(x && x.last) || entryName(x)}"` : field === "key work" ? `the title "${entryName(x)}"` : `the name "${entryName(x)}"`}`];
+  // Which quote, when there are several (christian-mysticism, 2026-12-01: one of two quotes named him "Denys").
+  const which = x.quote.trim().length > 60 ? `${x.quote.trim().slice(0, 60)}…` : x.quote.trim();
+  if (!contains(q)) return [`${label}: its quote "${which}" doesn't contain ${field === "key figure" ? `the surname "${(x && x.last) || entryName(x)}"` : field === "key work" ? `the title "${entryName(x)}"` : `the name "${entryName(x)}"`}`];
   const t = quoteText(id, src.url);
   if (t == null) return strict ? [`${label}: ${x.source} has no saved copy to check the quote against`] : [];
   if (!t.includes(q.trim())) return [`${label}: the quote isn't in ${x.source}'s saved copy`];

@@ -113,7 +113,7 @@ if (listFile !== draftPath && fs.existsSync(listFile)) {
   left = `; ${n} left to search in ${require("path").basename(listFile)}`;
   // The first theme left, to search next.
   const at = kept.findIndex((l) => /^## /.test(l)), end = kept.findIndex((l, i) => i > at && /^## /.test(l));
-  if (at > -1) next = `\n\nNext to search:\n${kept.slice(at, end > -1 ? end : undefined).join("\n").trimEnd()}${end > -1 ? `\n(the other themes: the statements tool)` : ""}`;
+  if (at > -1) next = `\n\nNext to search:\n${kept.slice(at, end > -1 ? end : undefined).join("\n").trimEnd()}${end > -1 ? `\n(the other themes, ${kept.slice(end).filter((l) => /^## /.test(l)).map((l) => l.slice(3).trim()).join(", ")}: the statements tool)` : ""}`;
 }
 // A replaced answer is printed in full: it is out of the draft, and the session may want to merge it into the new one.
 const show = (a) => `${a.value === null ? "null" : a.value}\t${(a.sources || []).join(",")}\t${a.rationale || ""}`;

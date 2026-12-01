@@ -222,8 +222,14 @@ const TOOLS = {
         if (parts.length && parts[parts.length - 1].length + chunk.length <= MAX_OUT) parts[parts.length - 1] += chunk;
         else parts.push(chunk);
       }
-      const n = Math.min(Math.max(1, part || 1), parts.length);
-      return { text: parts.length === 1 ? parts[0] : `${parts[n - 1].trimEnd()}\n\n[part ${n} of ${parts.length}${n < parts.length ? `: call statements with part ${n + 1} for the rest` : ""}]` };
+      if (parts.length === 1) return { text: parts[0] };
+      // Each part names what every part holds, and a part past the end says so (modernism, 2026-12-01: after its
+      // context was compacted, the session asked for parts 3 and 4, got part 2 again each time, and reported the
+      // themes of part 1 missing).
+      const themes = parts.map((t, i) => `part ${i + 1}: ${(t.match(/^## .*/gm) || []).map((h) => h.slice(3).trim()).join(", ")}`).join("; ");
+      const want = part || 1;
+      if (want < 1 || want > parts.length) return { text: `There are ${parts.length} parts (${themes}); part ${want} doesn't exist.` };
+      return { text: `${parts[want - 1].trimEnd()}\n\n[part ${want} of ${parts.length} (${themes})]` };
     },
   },
   // Several reads in one call (`reads`), each under its own heading (Brandon, 2026-11-30: read_text calls came one per
@@ -280,6 +286,19 @@ const TOOLS = {
       // Nationalism, downloaded for nationalism), and a marxists.org text from the local corpus, cited by its
       // marxists.org page (christian-communism, 2026-12-01: fetch_page sends marxists.org to the corpus).
       const books = [path.join(CORPORA, "ideology-books"), path.join(CORPORA, "people-books"), path.join(CORPORA, "reference"), path.join(CORPORA, "marxists", "text")];
+      // A file in the subject's own sources folder that no page's entry names is a leftover of earlier work: the
+      // page's own copy, or the downloaded book, is what to use (new-thought, western-marxism 2026-12-01).
+      const mine = path.join(ROOT, "scratchpad", "sources", ID);
+      if (abs && fs.existsSync(abs) && under(abs, mine)) {
+        let idx = []; try { const j = JSON.parse(fs.readFileSync(path.join(mine, "index.json"), "utf8")); idx = Array.isArray(j) ? j : j.files || []; } catch {}
+        const entry = idx.find((e) => e && e.file === path.basename(abs)), atUrl = /^https?:\/\//.test(url || "") && idx.find((e) => e && e.url && require("./lib").sameUrl(e.url, url));
+        if (atUrl) return { error: `${url} is saved already (${atUrl.file}): cite it by that URL; nothing to do` };
+        if (entry) return { error: `"${file}" is the saved copy of ${entry.url} already: cite it by that URL` };
+        const words = path.basename(abs).toLowerCase().replace(/\.txt$/, "").split(/[^a-z0-9]+/).filter((w) => w.length >= 4 && w !== "book");
+        const near = OWN.slice(1).flatMap((d) => { try { return fs.readdirSync(d).filter((n) => /\.txt$/i.test(n) && words.some((w) => n.toLowerCase().includes(w))).map((n) => path.join(d, n)); } catch { return []; } });
+        return { error: `"${file}" is a leftover from earlier work, not the saved copy of any page${near.length ? `; the downloaded book${near.length > 1 ? "s" : ""}: ${near.slice(0, 5).map((f) => path.basename(f)).join(" | ")}` : ""}. Pass a downloaded book or reference-library text as \`file\`.` };
+      }
+      if (abs && !fs.existsSync(abs)) return { error: `"${file}": no such file. Pass a downloaded book or reference-library text that is there (read_text on its folder lists them).` };
       if (!abs || !fs.existsSync(abs) || !fs.statSync(abs).isFile() || !books.some((d) => under(abs, d))) return { error: `"${file}" isn't a downloaded book or reference-library text: name a file in ${books.map((d) => d.replace(os.homedir(), "~") + "/").join(" or ")}` };
       if (!/^https?:\/\//.test(url || "")) return { error: "url: the page you cite the book by (its archive.org page, or a publisher or library catalog page you opened)" };
       return node("add-source.js", [ID, url, abs]);
@@ -367,7 +386,11 @@ async function handle(line) {
     const r = await callTool(m.params?.name, m.params?.arguments || {});
     // The statements tool pages itself by theme (above), so a part never ends mid-theme.
     const text = r.error || (m.params?.name === "statements" ? String(r.text ?? "") : cap(String(r.text ?? ""))), failed = !!r.error || (r.code !== undefined && r.code !== 0);
-    if (failed) log("tool-errors.tsv", [m.params?.name, JSON.stringify(m.params?.arguments || {}).slice(0, 500), text.slice(0, 500)]);
+    // drop_source's exit 2 is its search for a tie, shown before anything is dropped: by design, not a failure. A long
+    // message keeps its end too, where the error usually is (christian-mysticism, 2026-12-01: the log kept only a list
+    // of names searched).
+    const short = (t) => t.length <= 800 ? t : `${t.slice(0, 300)} … ${t.slice(-500)}`;
+    if (failed && !(m.params?.name === "drop_source" && r.code === 2)) log("tool-errors.tsv", [m.params?.name, JSON.stringify(m.params?.arguments || {}).slice(0, 500), short(text)]);
     return reply({ content: [{ type: "text", text }], isError: failed });
   }
   if (m.method === "ping") return reply({});
