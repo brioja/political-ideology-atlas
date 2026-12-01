@@ -411,7 +411,8 @@ function evidence(id, audit, field, x, strict, contains) {
   if (!src) return [`${label}: source "${x.source}" is not in the audit`];
   if (typeof x.quote !== "string" || x.quote.trim().length < 10) return [`${label}: needs a verbatim "quote" from ${x.source}`];
   const q = norm(x.quote);
-  if (!contains(q)) return [`${label}: its quote doesn't contain it`];
+  // Say what is missing (pan-turkism, 2026-12-01: "doesn't contain it" left the session guessing).
+  if (!contains(q)) return [`${label}: its quote doesn't contain ${field === "key figure" ? `the surname "${(x && x.last) || entryName(x)}"` : field === "key work" ? `the title "${entryName(x)}"` : `the name "${entryName(x)}"`}`];
   const t = quoteText(id, src.url);
   if (t == null) return strict ? [`${label}: ${x.source} has no saved copy to check the quote against`] : [];
   if (!t.includes(q.trim())) return [`${label}: the quote isn't in ${x.source}'s saved copy`];

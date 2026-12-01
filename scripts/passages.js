@@ -95,7 +95,8 @@ const resolve = (x) => (whole(String(x)) ? [String(x)] : String(x).split(",").fi
       // A near name (a book is often named by the slug in its brackets): the files holding it, to pick from.
       const stem = path.basename(s).replace(/\.txt$/i, "").toLowerCase();
       const near = [LIB, BOOKS].flatMap((d) => { try { return fs.readdirSync(d).filter((n) => /\.txt$/i.test(n) && n.toLowerCase().includes(stem)).map((n) => path.join(d, n)); } catch { return []; } });
-      if (near.length === 1 && stem.length >= 12) return near;
+      // One match in the subject's own folders is taken from 6 characters (dominion-theology, 2026-12-01: "James Aho").
+      if (near.length === 1 && stem.length >= 6) return near;
       console.error(`${s}: no such file or folder (not a path, and not in scratchpad/sources/${id}/ or the downloaded books)${near.length ? `; did you mean: ${near.slice(0, 5).map((f) => path.basename(f)).join(" | ")}` : "; --files with no --in lists the texts that match"}`);
       process.exit(1);
     }

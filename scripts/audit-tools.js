@@ -58,11 +58,14 @@ function checkArgs(args) {
     if (/^https?:\/\//.test(v)) continue;
     // After --in, a comma list of source ids (s2, b3) and file names: each part is checked on its own.
     if (/^--in$/.test(args[i - 1] || "") && v.includes(",") && !fs.existsSync(resolve(v))) {
-      const bad = v.split(",").filter((x) => x && !/^[a-z]\d+$/.test(x) && !readable(x));
+      const bad = v.split(",").filter((x) => x && !/^[a-z]\d+$/.test(x) && /[\/~]/.test(x) && !readable(x));
       if (bad.length) return `${bad.map((x) => `"${x}"`).join(", ")} in "${a}" isn't one of your texts: paths can name your saved sources (scratchpad/sources/${ID}/), the corpora (${CORPORA}) and your helper folder (scratchpad/helpers-${ID}/).`;
       continue;
     }
     if (/^[a-z]\d+$/.test(v)) continue; // a source id (--in s2)
+    // A bare name after --in (no slash) is resolved by passages inside the subject's own sources and books only, near
+    // names included (dominion-theology, 2026-12-01: --in "James Aho" for its downloaded Aho book).
+    if (/^--in$/.test(args[i - 1] || "") && !/[\/~]/.test(v)) continue;
     // A path: after --in or --counts, written as one (/, ~, ./, ../), or with a slash and naming something that exists.
     // A bare "." is a regex (the pilot's passages ". --lines 60-110").
     const isPath = /^--(in|counts)$/.test(args[i - 1] || "") || /^(\/|~|\.\.?\/)/.test(v) || (v.includes("/") && fs.existsSync(path.resolve(ROOT, v)));

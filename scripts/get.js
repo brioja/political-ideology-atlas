@@ -26,7 +26,8 @@ const HELP = `- \`node scripts/get.js <id> <url>\` saves a page or document into
   (\`scratchpad/sources/<id>/\`, plain text and original), trying each download agent in turn, and a Wayback Machine
   capture when none gets a good copy (\`--no-wayback\` skips that). \`--short-ok\` accepts a page under 300 words,
   \`--refresh\` fetches again, \`--agents=curl,wget\` tries only those, \`--grep "<keyword>" [--context N]\` also prints the
-  passages with the keyword, \`--print\` the whole text.\n`;
+  passages with the keyword, \`--print\` the whole text. An archive.org search
+  (\`https://archive.org/advancedsearch.php?q=title:(...)\`) prints the items found, each with its page, and saves nothing.\n`;
 "use strict";
 const fs = require("fs");
 const os = require("os");
@@ -335,6 +336,18 @@ if (require.main === module) {
   if (!id || !/^[a-z0-9-]+$/.test(id) || !/^https?:\/\//.test(url || "")) {
     console.error("usage: node scripts/get.js <audit id> <url> [--short-ok] [--refresh] [--agents=curl,wget,...]");
     process.exit(1);
+  }
+  // An archive.org search (advancedsearch.php) isn't a page to save: its matches are printed, with each item's page to
+  // fetch (dominion-theology, 2026-12-01: six searches judged landing pages for their short JSON).
+  if (/^https?:\/\/(www\.)?archive\.org\/advancedsearch\.php/i.test(url)) {
+    const u = new URL(url);
+    u.searchParams.set("output", "json");
+    if (![...u.searchParams.keys()].some((k) => k.startsWith("fl"))) for (const f of ["identifier", "title", "creator", "year"]) u.searchParams.append("fl[]", f);
+    const r = spawnSync("curl", ["-sL", "--max-time", "30", u.toString()], { encoding: "utf8" });
+    let docs; try { docs = JSON.parse(r.stdout).response.docs; } catch { console.error(`archive.org search failed: ${(r.stdout || r.stderr || "no reply").slice(0, 200)}`); process.exit(1); }
+    const one = (v) => Array.isArray(v) ? v.join("; ") : v || "";
+    console.log(docs.length ? docs.map((d) => `https://archive.org/details/${d.identifier}  ${one(d.title).slice(0, 150)}${d.creator ? ` (${one(d.creator)}${d.year ? `, ${d.year}` : ""})` : ""}`).join("\n") + "\n(search results, nothing saved: fetch an item's page to save it)" : "archive.org search: no matches");
+    process.exit(0);
   }
   const only = (args.find((a) => a.startsWith("--agents=")) || "").slice(9).split(",").filter(Boolean);
   get(id, url, { shortOk: args.includes("--short-ok"), refresh: args.includes("--refresh"), only: only.length ? only : null, noWayback: args.includes("--no-wayback") }).then((r) => {
