@@ -1,10 +1,12 @@
 {
   "id": "ismailism",
   "name": "Ismailism",
-  "auditedAt": "2026-11-24",
-  "auditor": "claude-sonnet-5-5",
-  "rules": 7,
-  "scope": "Ismailism as the defining sources present it: the branch of Shi'i Islam that follows Ismail, eldest son of the sixth imam Ja'far al-Sadiq, as his successor, centred on the doctrine of a living, hereditary imam who gives authoritative teaching (ta'lim) and esoteric interpretation (ta'wil) of the Qur'an (SAET, IIS, IEP). It covers the medieval Fatimid-era thought and state (the da'wa, the codified Ismaili law of al-Qadi al-Nu'man, the Neoplatonist da'is al-Sijistani, al-Kirmani and Nasir Khusraw), the Nizari Alamut state and its later imams, and the two surviving branches, the Nizari (Aga Khan imams, the Ismaili Constitution and the modernising institutions of the Imamat) and the Tayyibi Musta'lian. It does not take in the Druze, who separated from it, nor Twelver or Zaydi Shi'ism, nor the Qarmatians or other extinct splinters except as the sources describe them as Ismaili history.",
+  "auditedAt": "2026-12-01",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "rules": 8,
   "aliases": [
     {
       "name": [
@@ -15,87 +17,54 @@
       "quote": "philosophical Ismāʿīlism"
     }
   ],
-  "keyFigures": [
-    {
-      "first": "Aga",
-      "last": "Khan IV",
-      "role": "Forty-ninth hereditary imam of the Nizari Ismailis, builder of the Aga Khan Development Network",
-      "wikipedia": "https://en.wikipedia.org/wiki/Aga_Khan_IV",
-      "source": "s1",
-      "quote": "Shah Karim al-Husayni, Aga Khan IV."
-    },
-    {
-      "first": "Aga",
-      "last": "Khan III",
-      "role": "Forty-eighth imam of the Nizari Ismailis, who reorganised the community and first gave it a constitution",
-      "wikipedia": "https://en.wikipedia.org/wiki/Aga_Khan_III",
-      "source": "s1",
-      "quote": "Aga Khan III (1302–1376/1885–1957), led the Nizārīs as their forty-eighth imām for seventy-two years"
-    },
-    {
-      "first": "Hasan-i",
-      "last": "Sabbah",
-      "role": "Founder of the Nizari Ismaili state at Alamut and restater of the doctrine of ta'lim",
-      "wikipedia": "https://en.wikipedia.org/wiki/Hasan-i_Sabbah",
-      "source": "s1",
-      "quote": "Ḥasan-i Ṣabbāḥ, who preached the Ismāʿīlī daʿwa on behalf of the Fāṭimids within the Saljūq dominions, had emerged as the undisputed leader of the Persian Ismāʿīlīs."
-    },
-    {
-      "first": "al-Qadi",
-      "last": "al-Nu'man",
-      "role": "Foremost Fatimid jurist who codified Ismaili law",
-      "wikipedia": "https://en.wikipedia.org/wiki/Al-Qadi_al-Nu'man",
-      "source": "s1",
-      "quote": "resulted mainly from the efforts of al-Qāḍī al-Nuʿmān, the foremost Fāṭimid jurist."
-    },
-    {
-      "first": "Hamid al-Din",
-      "last": "al-Kirmani",
-      "role": "Fatimid-era Ismaili theologian-philosopher of the imamate",
-      "wikipedia": "https://en.wikipedia.org/wiki/Hamid_al-Din_al-Kirmani",
-      "source": "s1",
-      "quote": "Ḥamīd al-Dīn al-Kirmānī (d. after 411/1020), the most learned Ismāʿīlī theologian-philosopher of the Fāṭimid period"
-    },
-    {
-      "first": "Nasir",
-      "last": "Khusraw",
-      "role": "Persian poet, traveller and da'i, the best-known Ismaili writer in Persian",
-      "wikipedia": "https://en.wikipedia.org/wiki/Nasir_Khusraw",
-      "source": "s2",
-      "quote": "As Nasir Khusraw, the best known of the Ismaili writers in Persian"
-    },
-    {
-      "first": "Abu Ya'qub",
-      "last": "al-Sijistani",
-      "role": "Ismaili Neoplatonist da'i of the tenth century",
-      "wikipedia": "https://en.wikipedia.org/wiki/Abu_Ya'qub_al-Sijistani",
-      "source": "s1",
-      "quote": "Abū Yaʿqūb al-Sijistānī (d. after 361/971), had set about harmonizing their Ismāʿīlī theology"
-    }
-  ],
+  "keyFigures": [],
   "keyWorks": [
     {
       "title": "Da'a'im al-Islam",
       "author": "al-Qadi al-Nu'man",
       "wikipedia": "https://en.wikipedia.org/wiki/Da'a'im_al-Islam",
       "authorWikipedia": "https://en.wikipedia.org/wiki/Al-Qadi_al-Nu'man",
-      "source": "s1",
-      "quote": "The efforts of al-Qāḍī al-Nuʿmān culminated in the Daʿāʾim al-Islām (The Pillars of Islam)"
+      "evidence": [
+        {
+          "source": "s5",
+          "quote": "DA‘A’IM AL-ISLAM. Composed by al-Qadi al-Nu‘man (d. 363/974), this work served as the Ismaili legal compendium of the Fatimid state."
+        },
+        {
+          "source": "s1",
+          "quote": "The Daʿāʾim al-Islām has continued throughout the centuries to be used by the Ṭayyibī Ismāʿīlīs as their principal authority in legal matters"
+        }
+      ]
     },
     {
       "title": "Rasa'il Ikhwan al-Safa",
       "author": "Ikhwan al-Safa (Brethren of Purity)",
       "wikipedia": "https://en.wikipedia.org/wiki/Encyclopedia_of_the_Brethren_of_Purity",
-      "source": "s1",
-      "quote": "Rasāʾil Ikhwān al-Ṣafāʾ , generally translated as the Epistles of the Brethren of Purity"
+      "evidence": [
+        {
+          "source": "s5",
+          "quote": "most scholars are now agreed that the Rasa’il Ikhwan al-Safa’ were secretly produced around the middle of the fourth/10th century in southern Iraq by a coterie of secretaries and men of letters who were broadly affiliated with the Ismaili movement."
+        },
+        {
+          "source": "s1",
+          "quote": "affiliated with the Ismāʿīlī movement, as the group of authors who composed the otherwise anonymous Rasāʾil Ikhwān al-Ṣafāʾ"
+        }
+      ]
     },
     {
       "title": "Ismaili Constitution",
       "author": "Aga Khan IV",
       "wikipedia": "https://en.wikipedia.org/wiki/Isma'ili_Constitution",
       "authorWikipedia": "https://en.wikipedia.org/wiki/Aga_Khan_IV",
-      "source": "s4",
-      "quote": "Ismaili Constitution"
+      "evidence": [
+        {
+          "source": "s7",
+          "quote": "I will ordain a new Ismaili Constitution, which will be known as The Constitution of the Shi'a Imami Ismaili Muslims."
+        },
+        {
+          "source": "s8",
+          "quote": "The Ismaili Constitution which has gone through"
+        }
+      ]
     }
   ],
   "wikipedia": "https://en.wikipedia.org/wiki/Ismailism",
@@ -109,20 +78,44 @@
       "usedFor": "Scope, history, branches, figures and works"
     },
     {
-      "id": "s2",
-      "kind": "reference",
-      "title": "Ismaili Philosophy (Internet Encyclopedia of Philosophy)",
-      "author": "Internet Encyclopedia of Philosophy",
-      "url": "https://iep.utm.edu/ismaili/",
-      "usedFor": "Ismaili thought, ta'wil, cyclical history"
-    },
-    {
       "id": "s4",
       "kind": "secondary",
       "title": "The Ismaili community, its institutions and social conscience (IIS paper)",
       "author": "Institute of Ismaili Studies",
       "url": "https://iis.ac.uk/wp-content/uploads/2024/10/vellani_institutions-96832028.pdf",
       "usedFor": "The Ismaili Constitution and the AKDN"
+    },
+    {
+      "id": "s5",
+      "kind": "scholarly",
+      "title": "Historical Dictionary of the Ismailis (Scarecrow Press, 2012; scanned copy)",
+      "author": "Farhad Daftary",
+      "url": "https://archive.org/details/bk987",
+      "usedFor": "Da'a'im al-Islam, the Rasa'il Ikhwan al-Safa, the imamate as a source of law, and the 1986 constitution"
+    },
+    {
+      "id": "s6",
+      "kind": "scholarly",
+      "title": "The Nizari Ismailis of Pakistan: Ismailism, Islam and Westernism viewed through the Firmans 1936-1980 (MA thesis, McGill University)",
+      "author": "Diamond Rattansi",
+      "url": "https://archive.org/details/bk967",
+      "usedFor": "The imams' firmans on education, marriage, polygamy and divorce customs"
+    },
+    {
+      "id": "s7",
+      "kind": "secondary",
+      "title": "Ismaili Constitution (Ismaili Heritage website)",
+      "author": "Ismaili Heritage",
+      "url": "https://heritage.ismaili.net/node/98443",
+      "usedFor": "The constitution's preamble, the Imam's message on it, and the allegiance to the imam"
+    },
+    {
+      "id": "s8",
+      "kind": "secondary",
+      "title": "Authority without Territory (Ismaili UK magazine article, July 2015)",
+      "author": "Ismaili UK magazine",
+      "url": "https://iis.ac.uk/wp-content/uploads/2015/07/AWT-from-Ismaili-UK-Magazin-July-2015.pdf",
+      "usedFor": "The constitution as a covenant and the nature of the imam's authority"
     }
   ],
   "answers": {
@@ -209,7 +202,7 @@
     "competition-drives-progress": {"value":null,"rationale":"","sources":[]},
     "confederal-coordination": {"value":null,"rationale":"","sources":[]},
     "conscription": {"value":null,"rationale":"","sources":[]},
-    "consent-of-governed": {"value":null,"rationale":"","sources":[]},
+    "consent-of-governed": {"value":-2,"rationale":"The legitimate imam is fixed by designation, and recognising him is an absolute duty of every believer, so consent is not what makes authority legitimate. Quote: \"Recognition of the sole, legitimate imām of the time and obedience to him were made the absolute duties of every believer\".","sources":["s1"]},
     "constituent-assembly": {"value":null,"rationale":"","sources":[]},
     "constitution-recognises-indigenous-nations": {"value":null,"rationale":"","sources":[]},
     "constitutional-jury-trial": {"value":null,"rationale":"","sources":[]},
@@ -255,26 +248,28 @@
     "distribute-by-need": {"value":null,"rationale":"","sources":[]},
     "distribution-by-process": {"value":null,"rationale":"","sources":[]},
     "diversity-weakens-cohesion": {"value":null,"rationale":"","sources":[]},
-    "divine-source-of-authority": {"value":null,"rationale":"","sources":[]},
+    "divine-source-of-authority": {"value":2,"rationale":"The Ismaili imamate passes by designation instituted through divine command, and the imam is divinely guided. Daftary: \"a designation or nass instituted through divine command\". Dictionary and SAET both describe the imam as a divinely guided authority.","sources":["s5","s1"]},
     "divinely-chosen-superior-people": {"value":null,"rationale":"","sources":[]},
     "domestic-violence-symmetry": {"value":null,"rationale":"","sources":[]},
     "dominated-front": {"value":null,"rationale":"","sources":[]},
     "domination-women-nature": {"value":null,"rationale":"","sources":[]},
     "drastic-climate-action": {"value":null,"rationale":"","sources":[]},
     "duties-before-rights": {"value":null,"rationale":"","sources":[]},
-    "dynastic-succession": {"value":null,"rationale":"","sources":[]},
+    "dynastic-succession": {"value":2,"rationale":"The sources say the imamate passes from father to son by designation. Quotes: \"the imāmate would be transmitted from father to son among the descendants of ʿAlī and Fāṭima\" and \"Al-Ṣādiq had originally designated his second son Ismāʿīl\".","sources":["s1"]},
     "economic-freedom": {"value":null,"rationale":"","sources":[]},
     "economic-self-sufficiency": {"value":null,"rationale":"","sources":[]},
     "economy-in-majority-hands": {"value":null,"rationale":"","sources":[]},
     "educated-out-of-touch": {"value":null,"rationale":"","sources":[]},
-    "elective-rulers": {"value":null,"rationale":"","sources":[]},
+    "elective-rulers": {"value":-2,"rationale":"Imams are designated by their predecessors through divine command, not elected. Quotes: \"a designation or nass instituted through divine command\" (Daftary) and \"the imāmate would be transmitted from father to son\" (SAET).","sources":["s5","s1"]},
     "elite-replacement": {"value":null,"rationale":"","sources":[]},
     "emergency-suspend-protections": {"value":null,"rationale":"","sources":[]},
     "empower-international-orgs": {"value":null,"rationale":"","sources":[]},
     "encourage-eccentricity": {"value":null,"rationale":"","sources":[]},
+    "end-colonial-rule": {"value":null,"rationale":"","sources":[]},
     "end-foreign-alliances": {"value":null,"rationale":"","sources":[]},
     "end-racial-preferences": {"value":null,"rationale":"","sources":[]},
     "entrenched-bill-of-rights": {"value":null,"rationale":"","sources":[]},
+    "enumerated-powers-only": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
     "equal-moral-worth": {"value":null,"rationale":"","sources":[]},
@@ -424,6 +419,7 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":null,"rationale":"","sources":[]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
@@ -459,10 +455,11 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":1,"rationale":"The IIS account states that the quest for the Divine is meaningful only together with efforts to do good for the kin, the orphan, the needy and the vulnerable, a duty of believers generally, which includes the wealthy.","sources":["s4"]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
-    "one-spouse-at-a-time": {"value":null,"rationale":"","sources":[]},
+    "one-spouse-at-a-time": {"value":1,"rationale":"The imams' firmans restrict polygamy without outlawing it: \"Marriages with two wives is not allowed without a valid reason.\" and \"Do not marry two wives for the sake of pleasure alone.\"","sources":["s6"]},
     "online-anonymity": {"value":null,"rationale":"","sources":[]},
     "online-participation": {"value":null,"rationale":"","sources":[]},
     "open-borders": {"value":null,"rationale":"","sources":[]},
@@ -540,6 +537,7 @@
     "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
     "racial-pride": {"value":null,"rationale":"","sources":[]},
     "racial-segregation-law": {"value":null,"rationale":"","sources":[]},
+    "racial-superiority": {"value":null,"rationale":"","sources":[]},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
     "reason-over-faith": {"value":null,"rationale":"","sources":[]},
@@ -558,13 +556,13 @@
     "regulate-corporations": {"value":null,"rationale":"","sources":[]},
     "rehabilitation": {"value":null,"rationale":"","sources":[]},
     "reification": {"value":null,"rationale":"","sources":[]},
-    "reinterpret-religion": {"value":null,"rationale":"","sources":[]},
+    "reinterpret-religion": {"value":1,"rationale":"The imams' firmans were adjusted to changing times: \"As times change, so do the Firmans.\" The Ismaili response is described as \"a modernist-reformist movement\". Kept at +1 because the sources speak mostly of practice and custom rather than doctrine itself.","sources":["s6"]},
     "religion-from-peoples-character": {"value":null,"rationale":"","sources":[]},
     "religion-illusion": {"value":null,"rationale":"","sources":[]},
-    "religion-oppresses-women": {"value":null,"rationale":"","sources":[]},
+    "religion-oppresses-women": {"value":-1,"rationale":"Rattansi's thesis reports Aga Khan III placing the inequality in men's conduct rather than in religion: he said \"the Muslim Women got full and equal rights to property one thousand and three hundred years ago\" and \"accused the Muslims of Pakistan of denying equal status to women\".","sources":["s6"]},
     "religions-one-truth": {"value":null,"rationale":"","sources":[]},
     "religious-dress-in-state": {"value":null,"rationale":"","sources":[]},
-    "religious-equal-recognition": {"value":null,"rationale":"","sources":[]},
+    "religious-equal-recognition": {"value":-1,"rationale":"The community's own law rests on one authority, the imam: \"The authority of the rightful imām of the time and his teachings became the third principal source of Ismāʿīlī law\". The sources also stress pluralism of interpretation across Islam: \"has meant a plurality of interpretations of the faith and of conceptions of an ideal community\". Mixed, so -1.","sources":["s4","s1"]},
     "religious-exemptions": {"value":null,"rationale":"","sources":[]},
     "religious-nation": {"value":null,"rationale":"","sources":[]},
     "religious-offensive-war": {"value":null,"rationale":"","sources":[]},
@@ -604,7 +602,7 @@
     "ruling-class-consent": {"value":null,"rationale":"","sources":[]},
     "rural-life-healthier": {"value":null,"rationale":"","sources":[]},
     "sacred-nation": {"value":null,"rationale":"","sources":[]},
-    "sacred-ruler": {"value":null,"rationale":"","sources":[]},
+    "sacred-ruler": {"value":1,"rationale":"The imam is described as divinely guided, sinless and infallible, and the sources treat his status as the highest religious authority. Not stated in the word \"sacred\", so kept to +1. Quote: \"a divinely guided, sinless, and infallible ( maʿṣūm ) imām\".","sources":["s1"]},
     "sacrifice-heritage": {"value":null,"rationale":"","sources":[]},
     "same-sex-marriage": {"value":null,"rationale":"","sources":[]},
     "say-in-proportion-to-effect": {"value":null,"rationale":"","sources":[]},
@@ -623,6 +621,7 @@
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
@@ -683,7 +682,7 @@
     "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
     "unbreakable-encryption": {"value":null,"rationale":"","sources":[]},
     "unbroken-national-continuity": {"value":null,"rationale":"","sources":[]},
-    "uniform-civil-code": {"value":null,"rationale":"","sources":[]},
+    "uniform-civil-code": {"value":-1,"rationale":"The Ismaili constitution sets out a separate personal law for members on marriage, divorce and inheritance, and allegiance to the imam is separate from allegiance as citizens. Quotes: \"It set out rules of personal law in such matters as marriage, divorce and inheritance\" and \"the Imam-of-the-Time, which is separate from the secular allegiance they owe as citizens\".","sources":["s4"]},
     "uniformed-youth": {"value":null,"rationale":"","sources":[]},
     "unions-good": {"value":null,"rationale":"","sources":[]},
     "unions-run-economy": {"value":null,"rationale":"","sources":[]},
@@ -700,6 +699,7 @@
     "voter-id": {"value":null,"rationale":"","sources":[]},
     "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
     "war-builds-character": {"value":null,"rationale":"","sources":[]},
+    "war-by-public-vote": {"value":null,"rationale":"","sources":[]},
     "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
     "welfare-for-citizens": {"value":null,"rationale":"","sources":[]},
     "widespread-small-property": {"value":null,"rationale":"","sources":[]},
@@ -708,10 +708,10 @@
     "women-distinct-values": {"value":null,"rationale":"","sources":[]},
     "women-equality-needs-economic-change": {"value":null,"rationale":"","sources":[]},
     "women-in-religious-leadership": {"value":null,"rationale":"","sources":[]},
-    "women-must-cover": {"value":null,"rationale":"","sources":[]},
+    "women-must-cover": {"value":-2,"rationale":"Aga Khan III attacked seclusion customs as a worst vice: \"Practices of encouraging 'out-dated' customs of observing purdah\" and \"Worst vice of slavery of women in purdah, burgah and zenana\".","sources":["s6"]},
     "women-organise-apart-from-men": {"value":null,"rationale":"","sources":[]},
-    "women-property-inheritance": {"value":null,"rationale":"","sources":[]},
-    "women-suffrage": {"value":null,"rationale":"","sources":[]},
+    "women-property-inheritance": {"value":2,"rationale":"Aga Khan III said Muslim women \"got full and equal rights to property\" and used this against Western denial of inheritance rights to married women. Quote: \"the Muslim Women got full and equal rights to property\".","sources":["s6"]},
+    "women-suffrage": {"value":2,"rationale":"Aga Khan III tied women's religious equality to later \"political equality with men\" and criticised Muslims for denying women \"equal status\" by not letting them take part in national activities. Quotes: \"patriotic and political equality with men\" and \"denying equal status to women by not allowing them to participate in national\".","sources":["s6"]},
     "work-centre-of-life": {"value":null,"rationale":"","sources":[]},
     "work-for-welfare": {"value":null,"rationale":"","sources":[]},
     "worker-farmer-alliance": {"value":null,"rationale":"","sources":[]},
@@ -725,7 +725,6 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "summary": "Ismailism is the Shi'i Muslim tradition that follows Ismail son of Ja'far al-Sadiq and holds that a living, hereditary imam from the Prophet's line gives authoritative teaching and the esoteric interpretation of the Qur'an. It has a cyclical view of sacred history and a philosophical and legal tradition from the Fatimid era, and today the Nizari community is organised under the Aga Khan's Imamat and a constitution that separates spiritual allegiance to the imam from citizens' secular allegiance. Its sources give few positions on contested political questions: they stress freedom of belief, human dignity, women's participation and service to the needy.",
   "notFound": [
     {
       "work": "Full text of the Ismaili Constitution (1986)",
@@ -741,18 +740,62 @@
       ]
     }
   ],
+  "passes": [
+    {
+      "auditor": "claude-sonnet-5-5",
+      "auditedAt": "2026-11-24"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-12-01",
+      "gapException": "one key figure at most: audits listing several block other ideologies from using them (Brandon, 2026-12-01)"
+    }
+  ],
+  "scope": "Ismailism as the Ismaili Shia tradition its defining sources describe: the imamate and the esoteric interpretation (taʾwīl) of God's message, the Fatimid-era law and philosophy (al-Qadi al-Nu'man's Da'a'im al-Islam and the Rasa'il Ikhwan al-Safa), and the Tayyibi and Nizari communities' guidance by their imams, including the Nizari constitutions and firmans on personal law. Excludes the positions of Twelver and Sunni Islam, the Druze, and the Aga Khan Development Network's programmes as such, which the sources treat as institutions rather than doctrine.",
+  "summary": "Ismailism is the branch of Shia Islam whose defining sources centre on the imam as a divinely guided, sinless and infallible authority, and on the imam's esoteric interpretation (taʾwīl) of God's final message. Under the Fatimids, al-Qadi al-Nu'man's Da'a'im al-Islam was endorsed as the official legal code; the Tayyibi communities still use it, while the Nizari communities follow their living imams in legal and ritual matters. The Nizari imams have issued constitutions and firmans setting out communal and personal law, such as marriage, divorce and inheritance, and asking allegiance to the imam.",
   "furtherReading": [
     {
       "title": "Ismāʿīlī Shīʿism (St Andrews Encyclopaedia of Theology)",
       "url": "https://www.saet.ac.uk/Islam/IsmailiShiism",
-      "note": "Farhad Daftary's overview of Ismaili history, branches and thought"
+      "note": "Daftary's overview of the Ismaili branches, their doctrines and their legal tradition"
     },
     {
       "title": "Ismaili Philosophy (Internet Encyclopedia of Philosophy)",
       "url": "https://iep.utm.edu/ismaili/",
-      "note": "Introduction to Ismaili ta'wil, cosmology and cyclical history"
+      "note": "Introduction to Ismaili thought, taʾwīl and the cyclical view of history"
+    },
+    {
+      "title": "The Ismailis (Institute of Ismaili Studies)",
+      "url": "https://iis.ac.uk/the-ismailis/",
+      "note": "The Institute of Ismaili Studies' introduction to the community and its imams"
+    },
+    {
+      "title": "ISMAʿILISM (Encyclopaedia Iranica)",
+      "url": "https://www.iranicaonline.org/articles/ismailism",
+      "note": "Scholarly survey of Ismailism's history, branches and doctrines"
     }
   ],
-  "missingStatements": [],
-  "notes": "Themes searched in the five saved sources: government, society, liberty, economy, world, means. Positions on most statements are not stated; the evidence is mostly the Imamat's own account of its ethics and institutions."
+  "missingStatements": [
+    {
+      "text": "Religious law should be interpreted by a divinely guided leader.",
+      "value": 2,
+      "rationale": "Daftary's dictionary states that for the Shi'is the imam of the time is the final authority for interpreting God's ordinances, and that Ismailis followed their living imams, who interpreted the Qur'an through ta'wil; no existing statement asks who interprets religious law.",
+      "sources": [
+        "s5"
+      ],
+      "quotes": [
+        {
+          "text": "is the final authority for interpreting the ordinances of God",
+          "source": "s5",
+          "where": "bk987 dictionary, entry on Jurisprudence (file m-archive-org-details-bk987.txt, line 6616)"
+        },
+        {
+          "text": "their living imams, who presented the traditions of the Prophet and the earlier imams and also interpreted the Qur’an through ta’wil",
+          "source": "s5",
+          "where": "bk987 dictionary (file m-archive-org-details-bk987.txt, line 7242)"
+        }
+      ]
+    }
+  ],
+  "notes": "Most statements are null: the defining sources (Daftary's SAET entry, the IEP, Daftary's dictionary, the Rattansi thesis, the IIS and Ismaili Heritage pages) state doctrine on the imamate, ta'wil and personal law, not positions on the bank's political questions. The one non-null answer on a political statement comes from Aga Khan III's speeches as summarised by Rattansi. The full text of the 1986 Ismaili Constitution was not reachable (see notFound), so statements on the constitution's provisions rest on the IIS and Heritage descriptions and Daftary's dictionary. The Rattansi thesis is OCR-scanned, so quotes were checked against the saved copy and some passages were read by line."
 }
