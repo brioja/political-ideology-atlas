@@ -64,6 +64,9 @@ agents too. This file adds what matters when running audits.
 - Fix the tool failures in `scratchpad/lane-out/tool-errors.tsv` without asking: a call the tool should have
   understood (a book named by its slug, a quote split by a hyphenated line break), not a refusal of the session's
   content. Then clear the entries you've handled so the next agent doesn't fix them twice.
+- Work through `scratchpad/lane-out/session-issues.tsv` (the sessions' `report_issue`) the same way: fix tool problems,
+  take unclear instructions to the maintainer, and clear each line once it is fixed or answered. Lines left in place
+  are reported again as open.
 - Check the report for audits that weren't produced, failed tests and new `notIdeasOfWhatSocietyShouldBe` records.
   Judgment calls go to the maintainer rather than being fixed silently. Who the uncertainty rule
   includes or excludes is not one: it follows from the data, so shifts are never flagged.

@@ -35,7 +35,8 @@ a later pass's draft is not a copy of it.
   set_answers; it has no other way to the file). It holds:
   - the audit's sources, aliases, key figure and key works;
   - an empty entry for each open statement, and no other answers.
-- **`<id>.statements.txt`**: each open statement's id and text, by theme (`writeStatements`).
+- **`<id>.statements.txt`**: each open statement's id and text, by theme (`writeStatements`). The `statements` tool
+  also prints the text alone of statements named by id, answered ones included, to re-check an answer's wording.
 - **The files its messages point to**: `audits/PROMPT_LANE.md`, `audits/AUDIT_RULES.md`,
   `audits/PROMPT_IDEOLOGIES.md` or `audits/PROMPT_PEOPLE.md`.
 - **Each tool's `--help`** (`lib.cli`): the tool's usage, the only copy of it. The Tools section of PROMPT_LANE.md is

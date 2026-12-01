@@ -175,6 +175,9 @@ const CORPUS_TOOLS = ["aushansard", "congresstweets", "crec", "euspeech", "hansa
 // One read_text read: a line range of a file, a source's saved copy (by id), or a directory's listing.
 async function readOne({ path: p, from, to }) {
   // A source id (s4, b2) reads its saved copy, as passages --lines does.
+  // So does a path to it in the saved sources, as sessions guess it (scratchpad/sources/<id>/s7.txt; eurocommunism,
+  // palestinian-nationalism, northwest-territorial-imperative, 2026-11-30 and 12-01).
+  { const m = /^(?:(?:\.\/)?scratchpad\/sources\/([a-z0-9-]+)\/)?([a-z]\d+)(?:\.txt)?$/.exec(p || ""); if (m && (!m[1] || m[1] === ID) && m[0] !== m[2]) p = m[2]; }
   if (/^[a-z]\d+$/.test(p || "")) { const a = Math.max(1, from || 1); return node("passages.js", [ID, "--lines", `${a}-${to || a + 299}`, "--in", p]); }
   // A bare file name or book id is looked up among the subject's saved sources and downloaded books, as --in does.
   const own = ownFile(p || "");
@@ -201,9 +204,15 @@ const TOOLS = {
   // In parts of whole themes under MAX_OUT (2026-11-30: the whole list, about 56,000 characters, was over Claude Code's
   // own limit, which saved it to a file the session couldn't open and showed a 2 KB preview).
   statements: {
-    description: "Prints the statements file: each open statement's id and text, by theme. A statement you write with set_answers leaves it. A long list comes in parts: pass `part` for the next one.",
-    schema: { part: { type: "integer", description: "which part, from 1 (default 1)" } },
-    call: ({ part }) => {
+    description: "Prints the statements file: each open statement's id and text, by theme. A statement you write with set_answers leaves it. A long list comes in parts: pass `part` for the next one. To see the text of statements you have already answered (to re-check an answer against its wording), pass their `ids`.",
+    schema: { part: { type: "integer", description: "which part, from 1 (default 1)" }, ids: { type: "array", items: { type: "string" }, description: "statement ids whose text to print, answered or not" } },
+    call: ({ part, ids }) => {
+      // The text alone, as the statements file gives it (labor-zionism, 2026-12-01: an answered statement's wording
+      // could no longer be seen to re-check the answer).
+      if (Array.isArray(ids) && ids.length) {
+        const bank = new Map(JSON.parse(fs.readFileSync(path.join(ROOT, "statements.json"), "utf8")).statements.map((x) => [x.id, x.text]));
+        return { text: ids.map((i) => bank.has(i) ? `${i}: ${bank.get(i)}` : `${i}: no such statement`).join("\n") };
+      }
       if (!fs.existsSync(STATEMENTS)) return { text: "(no statements file: every statement is answered)" };
       const parts = [];
       for (const chunk of fs.readFileSync(STATEMENTS, "utf8").split(/(?=^## )/m)) {
@@ -264,7 +273,10 @@ const TOOLS = {
     schema: { file: { type: "string" }, url: { type: "string" } }, required: ["file", "url"],
     call: ({ file, url }) => {
       const abs = ownFile(file) || readable(file || "");
-      const books = [...OWN.slice(1), path.join(CORPORA, "reference")];
+      // Any downloaded book, whichever subject's folder it landed in (german-nationalism, 2026-12-01: Kohn's
+      // Nationalism, downloaded for nationalism), and a marxists.org text from the local corpus, cited by its
+      // marxists.org page (christian-communism, 2026-12-01: fetch_page sends marxists.org to the corpus).
+      const books = [path.join(CORPORA, "ideology-books"), path.join(CORPORA, "people-books"), path.join(CORPORA, "reference"), path.join(CORPORA, "marxists", "text")];
       if (!abs || !fs.existsSync(abs) || !fs.statSync(abs).isFile() || !books.some((d) => under(abs, d))) return { error: `"${file}" isn't a downloaded book or reference-library text: name a file in ${books.map((d) => d.replace(os.homedir(), "~") + "/").join(" or ")}` };
       if (!/^https?:\/\//.test(url || "")) return { error: "url: the page you cite the book by (its archive.org page, or a publisher or library catalog page you opened)" };
       return node("add-source.js", [ID, url, abs]);

@@ -70,10 +70,11 @@ const draftFile = () => {
 };
 const sameUrl = require("./lib").sameUrl;
 const bySid = new Map(), sidOf = new Map();
+let draftSources = [];
 {
   let sources = [], index = [];
   const df = draftFile();
-  try { sources = (JSON.parse(fs.readFileSync(df, "utf8")).sources || []); } catch {}
+  try { sources = draftSources = (JSON.parse(fs.readFileSync(df, "utf8")).sources || []); } catch {}
   try { const j = JSON.parse(fs.readFileSync(path.join(LIB, "index.json"), "utf8")); index = Array.isArray(j) ? j : j.files || []; } catch {}
   for (const s of sources) {
     const fl = index.filter((it) => it && it.file && sameUrl(it.url, s.url)).map((it) => path.join(LIB, it.file))
@@ -100,7 +101,8 @@ const resolve = (x) => (whole(String(x)) ? [String(x)] : String(x).split(",").fi
     }
     return [f];
   }
-  if (!bySid.has(s)) { console.error(`${s}: no saved copy found (not in the draft's sources, or not in scratchpad/sources/${id}/); a downloaded book is named by its file name`); process.exit(1); }
+  // A source the draft lists before its copy is saved (degrowth, japanese-nationalism, 2026-12-01) is told so.
+  if (!bySid.has(s)) { console.error(draftSources.some((x) => x.id === s) ? `${s} is in the draft but has no saved copy yet: save its page with fetch_page (a downloaded book with save_book), then search it` : `${s}: not a source in the draft; a downloaded book is named by its file name`); process.exit(1); }
   return bySid.get(s);
 });
 // A file is named by its source id, by its name alone if it's in the subject's library or books folder, else by path.
@@ -135,13 +137,14 @@ const pageAt = (marks, i) => {
 
 if (LINES) {
   // With one --in, --lines reads it, and a word given before it is ignored (`<id> Confucian --in s8 --lines 120-145`).
-  const m = /^(\d+)-(\d+)$/.exec(LINES), target = ins.length === 1 ? ins[0] : argv[1];
+  // One number reads from that line on, a page at most (clintonism, 2026-12-01: `--lines 123 s26`).
+  const m = /^(\d+)(?:-(\d+))?$/.exec(LINES), target = ins.length === 1 ? ins[0] : argv[1];
   if (!m || !target) { console.error(USAGE); process.exit(1); }
   const f = resolve(target)[0];
   if (!fs.existsSync(f)) { console.error(`no file ${f}`); process.exit(1); }
   // "." taken as the pattern lands here as a folder (a session's `<id> "." --in s1 --lines a-b`, 2026-11-29).
   if (!fs.statSync(f).isFile()) { console.error(`--lines reads one source or file, without a pattern: node scripts/passages.js ${argv[0]} --lines ${LINES} <s4 | file>`); process.exit(1); }
-  const lines = fs.readFileSync(f, "utf8").split("\n"), a = Math.max(1, +m[1]), b = Math.min(lines.length, +m[2]);
+  const lines = fs.readFileSync(f, "utf8").split("\n"), a = Math.max(1, +m[1]), b = Math.min(lines.length, m[2] ? +m[2] : lines.length);
   const marks = pageMarks(lines), out = [];
   let size = 0, i = a - 1;
   while (i < b) {
