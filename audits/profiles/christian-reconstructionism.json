@@ -1,28 +1,12 @@
 {
   "id": "christian-reconstructionism",
   "name": "Christian reconstructionism",
-  "auditedAt": "2026-11-25",
-  "auditor": "claude-sonnet-5-5",
-  "summary": "Christian reconstructionism is a Calvinist theonomic movement, founded by R. J. Rushdoony, Greg Bahnsen and Gary North, which holds that Old Testament civil law remains binding and that society should be rebuilt under Christ's lordship in every sphere. It expects gradual, postmillennial Christian dominion through regeneration, family, Christian schooling and church rather than revolution, favors a decentralized limited state and private property, and opposes statism and democracy as a source of authority.",
-  "scope": "Christian Reconstruction (Christian reconstructionism): the fundamentalist Calvinist, theonomic movement developed chiefly by R. J. Rushdoony, Greg Bahnsen and Gary North, which holds that society should be rebuilt under Christ's lordship in every sphere, that the Old Testament civil law still binds, and that this comes gradually, from the bottom up. Sources: Rushdoony's own account of Chalcedon's vision, 9Marks's descriptive paper (which separates theonomic from non-theonomic reconstructionists and takes the theonomic strand as the movement's origin and leadership), Christianity Today's two 1990 reports, and reviews of McVicar's history. It excludes the non-theonomic reconstructionists, Christian-right politics that does not adopt theonomy, and unrelated early-20th-century works titled 'Christian reconstruction' (Douglass 1909 on Southern missions; Dickinson 1913 on the social gospel), which the downloaded books turned out to be.",
-  "wikipedia": "https://en.wikipedia.org/wiki/Christian_reconstructionism",
-  "furtherReading": [
-    {
-      "title": "The Institutes of Biblical Law: A Review Article (John Frame)",
-      "url": "https://frame-poythress.org/the-institutes-of-biblical-law-a-review-article/",
-      "note": "A Reformed theologian's page-by-page account of Rushdoony's main work."
-    },
-    {
-      "title": "Christian Reconstruction: What It Is, What It Isn't (North and DeMar)",
-      "url": "https://www.exodusbooks.com/Samples/entrewave/429Free.pdf",
-      "note": "The movement's own short answers on democracy, welfare, abortion and the law."
-    },
-    {
-      "title": "Democracy as Heresy (Rodney Clapp, Christianity Today, 1987)",
-      "url": "https://christianitytoday.com/?p=128595",
-      "note": "A critical but detailed outline of what a Reconstructed society would do."
-    }
+  "auditedAt": "2026-12-02",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
   ],
+  "wikipedia": "https://en.wikipedia.org/wiki/Christian_reconstructionism",
   "sources": [
     {
       "id": "s1",
@@ -58,11 +42,11 @@
     },
     {
       "id": "s10",
-      "kind": "primary",
+      "kind": "secondary",
       "title": "Christian Reconstruction: What It Is, What It Isn't (sample chapters)",
       "author": "Gary North and Gary DeMar",
       "url": "https://www.exodusbooks.com/Samples/entrewave/429Free.pdf",
-      "usedFor": "The movement's own answers on democracy, abortion, welfare and the state, political action, and the case laws; cited by question or chapter."
+      "usedFor": "The movement's own account of its tenets (section 1): what Christian Reconstruction is, on democracy, the state, abortion, welfare and the case laws."
     },
     {
       "id": "s11",
@@ -87,6 +71,22 @@
       "author": "Timothy D. Terrell and Glenn Moots (Journal of Markets & Morality 9:1, 2006)",
       "url": "https://marketsandmorality.com/index.php/mandm/article/download/314/303",
       "usedFor": "Reconstructionist views on the state, property, taxation, the gold standard and individualism."
+    },
+    {
+      "id": "s17",
+      "kind": "secondary",
+      "title": "A Real Theocrat (review of Michael J. McVicar, Christian Reconstructionism: R. J. Rushdoony and American Religious Conservatism)",
+      "author": "First Things",
+      "url": "https://firstthings.com/a-real-theocrat/",
+      "usedFor": "Review of McVicar's study: postmillennial eschatology, the death penalty for offences and the movement's Kuyperian and Van Tillian roots."
+    },
+    {
+      "id": "s18",
+      "kind": "scholarly",
+      "title": "Christian Reconstruction: R. J. Rushdoony and American Religious Conservatism (Themelios review)",
+      "author": "The Gospel Coalition (Themelios)",
+      "url": "https://www.thegospelcoalition.org/themelios/review/christian-reconstruction-rushdoony-and-american-religious-conservatism/",
+      "usedFor": "Review of McVicar's study: the movement's figures and the theonomic core of Rushdoony's Institutes of Biblical Law."
     }
   ],
   "answers": {
@@ -94,7 +94,7 @@
     "abolish-central-banks": {"value":null,"rationale":"","sources":[]},
     "abolish-division-of-labor": {"value":null,"rationale":"","sources":[]},
     "abolish-hereditary-privilege": {"value":null,"rationale":"","sources":[]},
-    "abolish-income-tax": {"value":null,"rationale":"","sources":[]},
+    "abolish-income-tax": {"value":2,"rationale":"In the Reconstructed society tithing will substitute for income tax, and tithe agencies take over welfare services (s6, What Reconstruction Would Do); s13 gives income tax of no more than 10 percent only until government is shrunk further.","sources":["s6","s13"]},
     "abolish-ip": {"value":null,"rationale":"","sources":[]},
     "abolish-legal-marriage": {"value":null,"rationale":"","sources":[]},
     "abolish-money-wages": {"value":-2,"rationale":"Clapp reports a return to a gold or silver standard, and Chilton calls unbacked money counterfeit; Shupe adds a gold-and-silver standard and 100 percent bank reserves. Money is kept, not abolished.","sources":["s6","s13"]},
@@ -106,7 +106,7 @@
     "ageing-research-funding": {"value":null,"rationale":"","sources":[]},
     "algorithmic-government": {"value":null,"rationale":"","sources":[]},
     "alienated-labor": {"value":null,"rationale":"","sources":[]},
-    "all-land-state-owned": {"value":null,"rationale":"","sources":[]},
+    "all-land-state-owned": {"value":-2,"rationale":"The Reconstructed society will have no property tax, because such taxes imply that the state, not God, owns the earth (s6). The movement rejects state ownership of land.","sources":["s6"]},
     "allow-dual-citizenship": {"value":null,"rationale":"","sources":[]},
     "animal-suffering-matters": {"value":null,"rationale":"","sources":[]},
     "animal-use-humane": {"value":null,"rationale":"","sources":[]},
@@ -124,7 +124,7 @@
     "assisted-dying": {"value":null,"rationale":"","sources":[]},
     "automate-paid-work": {"value":null,"rationale":"","sources":[]},
     "automation-leaves-most-without-work": {"value":null,"rationale":"","sources":[]},
-    "avoid-deficit-stimulus": {"value":null,"rationale":"","sources":[]},
+    "avoid-deficit-stimulus": {"value":2,"rationale":"Gentry's list of what a theonomic approach to civic order requires says it prohibits fiat money, fractional reserve banking and deficit spending (s7).","sources":["s7"]},
     "ban-cartels": {"value":null,"rationale":"","sources":[]},
     "ban-cattle-slaughter": {"value":null,"rationale":"","sources":[]},
     "ban-extremist-parties": {"value":null,"rationale":"","sources":[]},
@@ -183,8 +183,8 @@
     "corporatist-bargaining": {"value":null,"rationale":"","sources":[]},
     "correct-racial-injustice": {"value":null,"rationale":"","sources":[]},
     "country-wealth-only-from-land": {"value":null,"rationale":"","sources":[]},
-    "courts-bound-by-majority": {"value":null,"rationale":"","sources":[]},
-    "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
+    "courts-bound-by-majority": {"value":-2,"rationale":"Reconstructionists \"do not believe that the will of the political majority is the final law in society\"; God's law is to be enforced through the democratic process, but the majority does not bind it.","sources":["s10"]},
+    "creationism-in-schools": {"value":-1,"rationale":"\"Neither do we advocate teaching\" creation science, and \"Reconstructionists do not believe that the State has the God-given authority to educate our children.\"","sources":["s10"]},
     "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
     "criminalize-homosexuality": {"value":2,"rationale":"Clapp: 'homosexuals... will be executed'; Bahnsen's list includes sodomy, for outward acts with at least two witnesses. Shupe: the system would get tougher on homosexuals.","sources":["s6","s13"]},
     "culture-before-state": {"value":2,"rationale":"North (in North and DeMar, ch. 8): 'politics fourth', after personal faith, church renewal and family renewal; Shupe: a grassroots movement of conversion rather than top-down revolution.","sources":["s10","s13"]},
@@ -209,13 +209,13 @@
     "destroy-worshipped-objects": {"value":null,"rationale":"","sources":[]},
     "diaspora-return-right": {"value":null,"rationale":"","sources":[]},
     "dictatorship-of-proletariat": {"value":null,"rationale":"","sources":[]},
-    "direct-action": {"value":null,"rationale":"","sources":[]},
+    "direct-action": {"value":-2,"rationale":"Christians have a duty to engage in and reform the political process; politics is one important mechanism of reconstructing society, and transformation is by grassroots conversion rather than revolution (s13).","sources":["s13"]},
     "direct-election-head-of-state": {"value":null,"rationale":"","sources":[]},
-    "direct-votes": {"value":null,"rationale":"","sources":[]},
+    "direct-votes": {"value":-2,"rationale":"Reconstructionists want a republic under the absolute laws of the Bible and not a democracy (s13, quoting a state party resolution); in the Reconstructed society there will be no democracy, which they regard as a heresy (s6).","sources":["s13","s6"]},
     "discourage-race-mixing": {"value":null,"rationale":"","sources":[]},
     "disparate-impact-discrimination": {"value":null,"rationale":"","sources":[]},
     "disputed-territory-plebiscite": {"value":null,"rationale":"","sources":[]},
-    "distinct-gender-roles": {"value":null,"rationale":"","sources":[]},
+    "distinct-gender-roles": {"value":2,"rationale":"The family will be ordered in a patriarchal fashion and women are not to claim priority or equality with man (s6); s13 reports a return to strict patriarchy in the family. The law-level part is a stated principle of the Old Testament law they apply, not a separate statement.","sources":["s6","s13"]},
     "distribute-by-need": {"value":null,"rationale":"","sources":[]},
     "distribution-by-process": {"value":null,"rationale":"","sources":[]},
     "diversity-weakens-cohesion": {"value":null,"rationale":"","sources":[]},
@@ -236,9 +236,11 @@
     "emergency-suspend-protections": {"value":null,"rationale":"","sources":[]},
     "empower-international-orgs": {"value":null,"rationale":"","sources":[]},
     "encourage-eccentricity": {"value":null,"rationale":"","sources":[]},
+    "end-colonial-rule": {"value":null,"rationale":"","sources":[]},
     "end-foreign-alliances": {"value":null,"rationale":"","sources":[]},
     "end-racial-preferences": {"value":null,"rationale":"","sources":[]},
     "entrenched-bill-of-rights": {"value":null,"rationale":"","sources":[]},
+    "enumerated-powers-only": {"value":2,"rationale":"In the Reconstructed society there will be no federal government (s6), and the federal government would play no part in regulating business, public education or welfare (s13). A national government limited to its expressly granted powers is the nearest stated position.","sources":["s6","s13"]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
     "equal-moral-worth": {"value":1,"rationale":"North and DeMar, Question 7: God's law requires just treatment of 'both the citizen and the stranger, the majority and the minority'. Shupe reports Rushdoony would give other religions no place in the society, so the evidence is split.","sources":["s10","s13"]},
@@ -254,13 +256,13 @@
     "expand-fossil-fuels": {"value":null,"rationale":"","sources":[]},
     "expand-nuclear": {"value":null,"rationale":"","sources":[]},
     "experts-over-public": {"value":null,"rationale":"","sources":[]},
-    "extrajudicial-killing": {"value":null,"rationale":"","sources":[]},
+    "extrajudicial-killing": {"value":-2,"rationale":"Reconstructionists hold that \"evidence will still be required to convict any person of criminal behavior\", and the Bible's protections for the accused will be applied.","sources":["s10"]},
     "family-wage": {"value":null,"rationale":"","sources":[]},
     "farm-price-support": {"value":null,"rationale":"","sources":[]},
     "femininity-compatible-with-feminism": {"value":null,"rationale":"","sources":[]},
     "filial-duty": {"value":2,"rationale":"Shupe: in a Reconstructed society old-age security is met by personal retirement plans or 'care from adult children'.","sources":["s13"]},
     "financial-transactions-tax": {"value":null,"rationale":"","sources":[]},
-    "fiscal-rules-binding": {"value":null,"rationale":"","sources":[]},
+    "fiscal-rules-binding": {"value":2,"rationale":"Gentry's theonomic approach to civic order forbids deficit spending and requires just monetary policy (s7); the law should limit government borrowing on that basis.","sources":["s7"]},
     "flat-income-tax": {"value":1,"rationale":"Clapp: tithing will substitute for the income tax; Shupe: income taxes no more than 10 percent of gross income, a single low rate.","sources":["s6","s13"]},
     "force-to-prevent-secession": {"value":null,"rationale":"","sources":[]},
     "force-without-un": {"value":null,"rationale":"","sources":[]},
@@ -283,7 +285,7 @@
     "gender-equality-agencies": {"value":null,"rationale":"","sources":[]},
     "gender-identity-recognition": {"value":null,"rationale":"","sources":[]},
     "gender-parity-bodies": {"value":null,"rationale":"","sources":[]},
-    "gender-social-construct": {"value":null,"rationale":"","sources":[]},
+    "gender-social-construct": {"value":-2,"rationale":"Rushdoony is suspicious of any blurring of sexual distinctions and orders the family patriarchally (s6); the sexes are not a social construct in their account.","sources":["s6"]},
     "gendered-self-government": {"value":null,"rationale":"","sources":[]},
     "generational-constitutional-review": {"value":null,"rationale":"","sources":[]},
     "gm-crops": {"value":null,"rationale":"","sources":[]},
@@ -337,7 +339,7 @@
     "job-guarantee": {"value":null,"rationale":"","sources":[]},
     "keep-colonial-borders": {"value":null,"rationale":"","sources":[]},
     "keep-nuclear-weapons": {"value":null,"rationale":"","sources":[]},
-    "keep-public-institutions-small": {"value":null,"rationale":"","sources":[]},
+    "keep-public-institutions-small": {"value":2,"rationale":"Rushdoony's program is a radical decentralization of government and society, with civil government increasingly replaced by society and government located at the state and local level (s1, s6).","sources":["s1","s6"]},
     "kin-peoples-union": {"value":null,"rationale":"","sources":[]},
     "labor-aristocracy": {"value":null,"rationale":"","sources":[]},
     "labour-priority-over-capital": {"value":null,"rationale":"","sources":[]},
@@ -386,16 +388,16 @@
     "mixed-constitution": {"value":null,"rationale":"","sources":[]},
     "mixed-public-service-providers": {"value":null,"rationale":"","sources":[]},
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
-    "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
+    "money-backed-by-precious-metals": {"value":2,"rationale":"The Reconstructed society will return to a gold or silver standard (s6, Economically section, citing David Chilton's view that hard money limits government); s13 says America would return to a gold and silver standard with 100 percent bank reserves.","sources":["s6","s13"]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
-    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":2,"rationale":"Rushdoony says without the Bible there is no knowledge at all and no law and order, and that the Reconstructed society will be governed by the Bible as its charter (s6).","sources":["s6"]},
     "more-religion-public": {"value":2,"rationale":"Rushdoony: it is the duty of 'the state, the school, our callings, the arts and sciences, economics, and every other sphere to be under Christ our King' ('Chalcedon's Vision', 'We Dare Not Retreat'). Shupe: every institution of every nation is to be reclaimed for Christ.","sources":["s1","s13"]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
     "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
     "nation-first": {"value":null,"rationale":"","sources":[]},
-    "national-church-status": {"value":null,"rationale":"","sources":[]},
+    "national-church-status": {"value":1,"rationale":"Reconstructionists believe the First Amendment establishment clause would be an early casualty of a Reconstructed America (s13). Their position favours a privileged religious establishment, though the national-church wording is not used.","sources":["s13"]},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
     "national-law-over-international": {"value":null,"rationale":"","sources":[]},
     "national-mission": {"value":null,"rationale":"","sources":[]},
@@ -407,7 +409,7 @@
     "nature-as-capital": {"value":null,"rationale":"","sources":[]},
     "nature-intrinsic-value": {"value":null,"rationale":"","sources":[]},
     "negative-income-tax": {"value":null,"rationale":"","sources":[]},
-    "neither-capitalism-nor-communism": {"value":null,"rationale":"","sources":[]},
+    "neither-capitalism-nor-communism": {"value":-2,"rationale":"Rushdoony's Reconstructionists favour free enterprise and individual initiative within limited government, and North calls socialist societies underdeveloped because they are socialist, demonist and cursed (s6).","sources":["s6"]},
     "never-kill-self-defence": {"value":null,"rationale":"","sources":[]},
     "night-watchman-state": {"value":-1,"rationale":"Rushdoony's state is 'limited to a ministry of justice' (Clapp), but that ministry enforces Old Testament penalties for blasphemy, Sabbath-breaking and the like, beyond protection from violence, theft and fraud.","sources":["s6","s13"]},
     "no-bailouts": {"value":null,"rationale":"","sources":[]},
@@ -415,12 +417,12 @@
     "no-central-bank": {"value":null,"rationale":"","sources":[]},
     "no-denominational-politics": {"value":null,"rationale":"","sources":[]},
     "no-duty-to-obey": {"value":null,"rationale":"","sources":[]},
-    "no-fault-divorce": {"value":null,"rationale":"","sources":[]},
+    "no-fault-divorce": {"value":-2,"rationale":"A church officer must have \"biblical grounds of divorce\" for a divorce, and must prove the charges in a church court; divorce is tied to proven fault.","sources":["s10"]},
     "no-fixed-category-of-women": {"value":null,"rationale":"","sources":[]},
     "no-foreign-bases": {"value":null,"rationale":"","sources":[]},
     "no-land-for-peace": {"value":null,"rationale":"","sources":[]},
     "no-nuclear-weapons-on-territory": {"value":null,"rationale":"","sources":[]},
-    "no-religion-state-schools": {"value":null,"rationale":"","sources":[]},
+    "no-religion-state-schools": {"value":null,"sources":[],"rationale":""},
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
@@ -428,12 +430,12 @@
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
-    "one-spouse-at-a-time": {"value":null,"rationale":"","sources":[]},
+    "one-spouse-at-a-time": {"value":2,"rationale":"Reconstructionists rely on Old Testament law with New Testament modifications, and they are, for instance, not polygamists (s6).","sources":["s6"]},
     "online-anonymity": {"value":null,"rationale":"","sources":[]},
     "online-participation": {"value":null,"rationale":"","sources":[]},
     "open-borders": {"value":null,"rationale":"","sources":[]},
     "open-government-data": {"value":null,"rationale":"","sources":[]},
-    "open-lgbt-military-service": {"value":null,"rationale":"","sources":[]},
+    "open-lgbt-military-service": {"value":-2,"rationale":"Reconstructionists want homosexual practice punished by death under biblical law (s6), and the state would execute people for homosexuality in a reconstructed America (s18). Openly gay service cannot be true under that law.","sources":["s6","s18"]},
     "opposition-only-legal-channels": {"value":null,"rationale":"","sources":[]},
     "organic-representation": {"value":null,"rationale":"","sources":[]},
     "paid-care-work": {"value":null,"rationale":"","sources":[]},
@@ -458,12 +460,12 @@
     "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
     "political-decisions-consensus": {"value":null,"rationale":"","sources":[]},
     "political-elite-corrupt": {"value":null,"rationale":"","sources":[]},
-    "political-violence-legitimate": {"value":null,"rationale":"","sources":[]},
+    "political-violence-legitimate": {"value":-2,"rationale":"Reconstructionists disavow violent revolution (s6) and describe the transformation as a majoritarian, nonviolent effort (s13).","sources":["s6","s13"]},
     "politics-spiritual-struggle": {"value":2,"rationale":"Shupe: every institution of every nation must be reclaimed for Christ 'from the grip of Satan and his humanist minions'.","sources":["s13"]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":1,"rationale":"Rushdoony: a man whose tannery spoils a neighbor's property has broken 'Thou shalt not steal'; applications of God's law protected property ('Chalcedon's Vision'). Shupe: no federal regulation of business.","sources":["s1","s13"]},
     "pool-sovereignty": {"value":null,"rationale":"","sources":[]},
-    "population-causes-poverty": {"value":null,"rationale":"","sources":[]},
+    "population-causes-poverty": {"value":-2,"rationale":"Reconstructionists believe world overpopulation is a myth (s13), and North attributes underdevelopment to socialism and sin, not population (s6).","sources":["s6","s13"]},
     "population-transfer": {"value":null,"rationale":"","sources":[]},
     "positive-liberty": {"value":null,"rationale":"","sources":[]},
     "power-shapes-accepted-knowledge": {"value":null,"rationale":"","sources":[]},
@@ -476,12 +478,12 @@
     "price-controls-essentials": {"value":null,"rationale":"","sources":[]},
     "price-controls-fight-inflation": {"value":null,"rationale":"","sources":[]},
     "price-stability-first": {"value":null,"rationale":"","sources":[]},
-    "priority-to-poor": {"value":null,"rationale":"","sources":[]},
+    "priority-to-poor": {"value":-2,"rationale":"\"Caring for the poor\" \"is not the domain of the State\", and the State is a hindrance when it develops policies to help the poor.","sources":["s10"]},
     "private-courts-defense": {"value":null,"rationale":"","sources":[]},
     "production-for-use": {"value":null,"rationale":"","sources":[]},
     "profit-exploitation": {"value":null,"rationale":"","sources":[]},
     "prohibit-child-medical-transition": {"value":null,"rationale":"","sources":[]},
-    "promote-democracy-abroad": {"value":null,"rationale":"","sources":[]},
+    "promote-democracy-abroad": {"value":-2,"rationale":"Reconstructionists regard democracy as a heresy, and in a Reconstructed society government will be republican with the Bible as the charter, not a democracy (s6).","sources":["s6"]},
     "promote-ethnic-return-migration": {"value":null,"rationale":"","sources":[]},
     "promulgated-standing-laws": {"value":2,"rationale":"North and DeMar, Question 7: the republic is one where law, not the majority, is supreme; Reconstructionists press for enforcement of God's law with one law for citizen and stranger.","sources":["s10"]},
     "pronatalist-incentives": {"value":null,"rationale":"","sources":[]},
@@ -492,7 +494,7 @@
     "proportional-representation": {"value":null,"rationale":"","sources":[]},
     "protect-kin-minorities": {"value":null,"rationale":"","sources":[]},
     "public-access-to-information": {"value":null,"rationale":"","sources":[]},
-    "public-money-creation": {"value":null,"rationale":"","sources":[]},
+    "public-money-creation": {"value":null,"sources":[],"rationale":""},
     "public-ownership": {"value":-2,"rationale":"Rushdoony says the state is 'limited to a ministry of justice, and free enterprise and individual initiative are given the freedom to develop' (Institutes, quoted in Clapp, 'What Reconstruction Would Do'); Terrell and Moots call the state's role 'severely limited'.","sources":["s6","s14"]},
     "public-service-media": {"value":null,"rationale":"","sources":[]},
     "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
@@ -506,6 +508,7 @@
     "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
     "racial-pride": {"value":null,"rationale":"","sources":[]},
     "racial-segregation-law": {"value":null,"rationale":"","sources":[]},
+    "racial-superiority": {"value":-2,"rationale":"Racial supremacy is called \"a racial supremacy as ugly and potentially oppressive as its twentieth century arch enemy, Aryanism\".","sources":["s10"]},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":-2,"rationale":"Shupe: in a Reconstructed America minimum-wage laws would be eliminated.","sources":["s13"]},
     "reason-over-faith": {"value":-2,"rationale":"Clapp reports Rushdoony saying it is blasphemous to try to prove God or the Bible and that without the Bible there is 'no knowledge at all' (presuppositional apologetics).","sources":["s6"]},
@@ -522,7 +525,7 @@
     "regional-resource-ownership": {"value":null,"rationale":"","sources":[]},
     "regional-revenue-retention": {"value":null,"rationale":"","sources":[]},
     "regulate-corporations": {"value":-2,"rationale":"Shupe: the federal government would play absolutely no part in regulating businesses.","sources":["s13"]},
-    "rehabilitation": {"value":null,"rationale":"","sources":[]},
+    "rehabilitation": {"value":-2,"rationale":"In the Reconstructed society there will be no prisons, which Rushdoony calls a defilement of our times; under biblical law men died as criminals or made restitution, and career criminals will be executed (s6).","sources":["s6"]},
     "reification": {"value":null,"rationale":"","sources":[]},
     "reinterpret-religion": {"value":-2,"rationale":"Clapp: Bahnsen argues Old Testament law applies today in 'exhaustive' and 'minutial' detail, every stroke of it.","sources":["s6"]},
     "religion-from-peoples-character": {"value":null,"rationale":"","sources":[]},
@@ -530,7 +533,7 @@
     "religion-oppresses-women": {"value":null,"rationale":"","sources":[]},
     "religions-one-truth": {"value":-2,"rationale":"DeMar and Leithart (The Reduction of Christianity, chapter on New Age humanism, pluralism section) hold to Jesus' claim 'I am the way and the truth' as the only way; Clapp reports Rushdoony opposes pluralism.","sources":["s11","s6"]},
     "religious-dress-in-state": {"value":null,"rationale":"","sources":[]},
-    "religious-equal-recognition": {"value":null,"rationale":"","sources":[]},
+    "religious-equal-recognition": {"value":-2,"rationale":"Rushdoony would give no place in a Reconstructed society to Jews, Buddhists, Muslims and others, and the Reconstructionist call is not for a republic neutral toward religion (s13).","sources":["s13"]},
     "religious-exemptions": {"value":null,"rationale":"","sources":[]},
     "religious-nation": {"value":1,"rationale":"Shupe reports Rushdoony allowing no place for other religions; Clapp reports a theocracy under Old Testament law as the model for all nations. Rushdoony also stresses regeneration by conversion rather than force.","sources":["s13","s6"]},
     "religious-offensive-war": {"value":null,"rationale":"","sources":[]},
@@ -544,7 +547,7 @@
     "resist-lawless-ruler": {"value":null,"rationale":"","sources":[]},
     "resist-oppression-despite-death": {"value":null,"rationale":"","sources":[]},
     "resources-common-ownership": {"value":null,"rationale":"","sources":[]},
-    "restore-past-order": {"value":null,"rationale":"","sources":[]},
+    "restore-past-order": {"value":1,"rationale":"Rushdoony's movement sought the restoration of the specifics of biblical law (s17) and a return to Biblical mandates (s1), and it saw the humanist statism of the present as in decay (s1).","sources":["s17","s1"]},
     "restrict-conversion": {"value":null,"rationale":"","sources":[]},
     "restrict-foreign-funding": {"value":null,"rationale":"","sources":[]},
     "restrict-freedoms-for-growth": {"value":null,"rationale":"","sources":[]},
@@ -553,7 +556,7 @@
     "restrict-private-adult-pornography-access": {"value":null,"rationale":"","sources":[]},
     "restrict-strikes-picketing": {"value":null,"rationale":"","sources":[]},
     "restrict-technology-exports-to-rivals": {"value":null,"rationale":"","sources":[]},
-    "restructure-world-economy": {"value":null,"rationale":"","sources":[]},
+    "restructure-world-economy": {"value":-1,"rationale":"North attributes Third World underdevelopment to socialism, demonism and God's curse, not to the structure of the world economy (s6).","sources":["s6"]},
     "results-over-ideology": {"value":null,"rationale":"","sources":[]},
     "return-lost-territory": {"value":null,"rationale":"","sources":[]},
     "return-to-foraging": {"value":null,"rationale":"","sources":[]},
@@ -566,7 +569,7 @@
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
     "right-to-secede": {"value":null,"rationale":"","sources":[]},
     "rights-where-you-live": {"value":null,"rationale":"","sources":[]},
-    "rule-by-example": {"value":null,"rationale":"","sources":[]},
+    "rule-by-example": {"value":-2,"rationale":"Bahnsen holds that the civil magistrate must enforce God's law, and Gentry's theonomic approach requires legal penalties such as execution and restitution (s6, s7); the movement relies on legal enforcement, not rulers' moral example.","sources":["s6","s7"]},
     "ruling-class-consent": {"value":null,"rationale":"","sources":[]},
     "rural-life-healthier": {"value":null,"rationale":"","sources":[]},
     "sacred-nation": {"value":null,"rationale":"","sources":[]},
@@ -588,7 +591,7 @@
     "sex-ed-in-schools": {"value":null,"rationale":"","sources":[]},
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
-    "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-marital-authority": {"value":-2,"rationale":"The family is to be ordered in a patriarchal fashion (s6), and strict patriarchy would return to the family (s13). Equal spousal authority is rejected.","sources":["s6","s13"]},
     "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
@@ -618,9 +621,9 @@
     "state-finances-worker-businesses": {"value":null,"rationale":"","sources":[]},
     "state-harmful": {"value":-2,"rationale":"Terrell and Moots state that Reconstructionists are not anarcho-capitalists: the argument is against the state intruding on God's sovereignty, not against civil power as such. Clapp: the state keeps a ministry of justice.","sources":["s14","s6"]},
     "state-laws-apply-online": {"value":null,"rationale":"","sources":[]},
-    "state-promotes-atheism": {"value":null,"rationale":"","sources":[]},
+    "state-promotes-atheism": {"value":-2,"rationale":"North calls government schools a humanist religion aimed at stamping out Christianity, and Reconstructionism questions the legitimacy of State-financed education (s7). The movement opposes state education promoting unbelief.","sources":["s7"]},
     "state-strengthens-encirclement": {"value":null,"rationale":"","sources":[]},
-    "state-supports-good-ways-of-life": {"value":null,"rationale":"","sources":[]},
+    "state-supports-good-ways-of-life": {"value":1,"rationale":"The civil magistrate is under obligation to enforce God's law in its social aspect (s6, quoting Bahnsen), but Terrell and Moots state that Reconstructionists hold the civil government may not criminalise all immoral behaviour, only what the Bible depicts as a civil offence, and the state's role is severely limited (s14).","sources":["s6","s14"]},
     "stay-neutral-between-blocs": {"value":null,"rationale":"","sources":[]},
     "strong-leader": {"value":null,"rationale":"","sources":[]},
     "student-debt-relief": {"value":null,"rationale":"","sources":[]},
@@ -650,7 +653,7 @@
     "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
     "unbreakable-encryption": {"value":null,"rationale":"","sources":[]},
     "unbroken-national-continuity": {"value":null,"rationale":"","sources":[]},
-    "uniform-civil-code": {"value":null,"rationale":"","sources":[]},
+    "uniform-civil-code": {"value":-2,"rationale":"The Reconstructionist call is not for a republic neutral toward religion; the First Amendment establishment clause would be an early casualty, and Rushdoony would give no place in a Reconstructed society to other religions (s13).","sources":["s13"]},
     "uniformed-youth": {"value":null,"rationale":"","sources":[]},
     "unions-good": {"value":null,"rationale":"","sources":[]},
     "unions-run-economy": {"value":null,"rationale":"","sources":[]},
@@ -659,7 +662,7 @@
     "unjust-law-not-binding": {"value":null,"rationale":"","sources":[]},
     "unlimited-reelection": {"value":null,"rationale":"","sources":[]},
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
-    "unreligious-rulers-fought": {"value":null,"rationale":"","sources":[]},
+    "unreligious-rulers-fought": {"value":-2,"rationale":"Reconstructionists disavow violent revolution and expect Christians to take over gradually, sphere by sphere (s6).","sources":["s6"]},
     "vanguard-party": {"value":null,"rationale":"","sources":[]},
     "voluntary-union-payments-at-work": {"value":null,"rationale":"","sources":[]},
     "vote-at-sixteen": {"value":null,"rationale":"","sources":[]},
@@ -667,6 +670,7 @@
     "voter-id": {"value":null,"rationale":"","sources":[]},
     "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
     "war-builds-character": {"value":null,"rationale":"","sources":[]},
+    "war-by-public-vote": {"value":null,"rationale":"","sources":[]},
     "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
     "welfare-for-citizens": {"value":null,"rationale":"","sources":[]},
     "widespread-small-property": {"value":null,"rationale":"","sources":[]},
@@ -689,42 +693,9 @@
     "workers-own-party": {"value":null,"rationale":"","sources":[]},
     "workers-parties-campaign-reforms": {"value":null,"rationale":"","sources":[]},
     "workplace-democracy": {"value":null,"rationale":"","sources":[]},
-    "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
+    "world-economy-extracts-surplus": {"value":-2,"rationale":"North attributes poverty in the Third World to its socialist, demonist and cursed ways and not to the world economy (s6); the movement rejects the claim that rich-poor transfers keep poor countries poor.","sources":["s6"]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "missingStatements": [
-    {
-      "text": "Christians have a duty to take dominion over every area of life, including government, education and the economy.",
-      "value": 2,
-      "rationale": "Rushdoony: it is the duty of the state, the school, the arts and sciences, economics and every other sphere to be under Christ; Shupe: every institution of every nation is to be reclaimed for Christ.",
-      "sources": [
-        "s1",
-        "s13"
-      ],
-      "addedAs": "more-religion-public"
-    },
-    {
-      "text": "Education is the responsibility of parents and the church, not the state.",
-      "value": 2,
-      "rationale": "Rushdoony wants health, education and welfare back in independent hands and promotes Christian and home schools; Clapp: parents will be responsible for the education of their children.",
-      "sources": [
-        "s1",
-        "s6"
-      ],
-      "declined": "Overlaps no-religion-state-schools and school-vouchers, which this audit leaves null; the position is not yet a distinct axis."
-    },
-    {
-      "text": "Old Testament civil laws and their penalties should still be applied by governments today.",
-      "value": 2,
-      "rationale": "Clapp: the Reconstructed society will form and administer law directly from the Old Testament, and Bahnsen holds the magistrate must enforce God's law; Shupe: Mosaic law is the blueprint.",
-      "sources": [
-        "s6",
-        "s13"
-      ],
-      "addedAs": "laws-from-scripture"
-    }
-  ],
-  "notes": "Strands differ: Bahnsen held biblical penalties need a Christian culture and cannot be imposed on an unwilling population, and Shupe and Clapp note that Reconstructionists disagree among themselves on many details. Later pass (2026-11-25): every answer was rebuilt from sources that name the movement, so answers that rested on inference, on Wikipedia or on Frame's review (which never names the movement) were nulled. Primary: Rushdoony's Chalcedon statement of vision and North and DeMar's 'Christian Reconstruction: What It Is, What It Isn't' (sample chapters: democracy, abortion, welfare, political action, the case laws); DeMar and Leithart, The Reduction of Christianity, read for pluralism and church-state (the 500+ page text was searched, not read through); Bahnsen's Always Ready was checked and has no theonomy content. Secondary and scholarly: Clapp's 'Democracy as Heresy' (Christianity Today 1987), Shupe (Christian Century 1989), Duncan (9Marks), Terrell and Moots on economics. Themes searched: law and penalties, democracy and republic, church and state, tax and welfare, economy and money, family and gender, schooling, race, foreign policy, pluralism, revolution. The sources read are silent on the movement's positions on foreign policy, immigration, race, unions, gun law, drugs, and most single-issue statements, so these stay null.",
   "reviews": [
     {
       "kind": "silence",
@@ -770,40 +741,16 @@
       "last": "Rushdoony",
       "role": "Founder; author of The Institutes of Biblical Law, head of the Chalcedon Foundation",
       "wikipedia": "https://en.wikipedia.org/wiki/R._J._Rushdoony",
-      "source": "s5",
-      "quote": "Reconstructionists are widely agreed that the three primary figures of the movement are R. J. Rushdoony, Greg Bahnsen, and Gary North."
-    },
-    {
-      "first": "Greg",
-      "last": "Bahnsen",
-      "role": "Exegetical theorist of theonomy (Theonomy in Christian Ethics)",
-      "wikipedia": "https://en.wikipedia.org/wiki/Greg_Bahnsen",
-      "source": "s5",
-      "quote": "Reconstructionists are widely agreed that the three primary figures of the movement are R. J. Rushdoony, Greg Bahnsen, and Gary North."
-    },
-    {
-      "first": "Gary",
-      "last": "North",
-      "role": "Economist of the movement; founder of the Institute for Christian Economics",
-      "wikipedia": "https://en.wikipedia.org/wiki/Gary_North_(economist)",
-      "source": "s5",
-      "quote": "Reconstructionists are widely agreed that the three primary figures of the movement are R. J. Rushdoony, Greg Bahnsen, and Gary North."
-    },
-    {
-      "first": "David",
-      "last": "Chilton",
-      "role": "Reconstructionist author on economics and eschatology",
-      "wikipedia": "https://en.wikipedia.org/wiki/David_Chilton",
-      "source": "s6",
-      "quote": "Reconstructionist David Chilton voices the theonomic view"
-    },
-    {
-      "first": "Gary",
-      "last": "DeMar",
-      "role": "Popular Reconstructionist author",
-      "wikipedia": "https://en.wikipedia.org/wiki/Gary_DeMar",
-      "source": "s7",
-      "quote": "we may quote popular Reconstructionist author Gary DeMar"
+      "evidence": [
+        {
+          "source": "s14",
+          "quote": "foundations of Christian Reconstruction. It was Van Til’s student, Rousas John Rushdoony (1916–2001), who gave the movement its explicit character."
+        },
+        {
+          "source": "s18",
+          "quote": "The most distinctive and controversial element in the project of Christian Reconstruction is the teaching that Rushdoony articulated in The Institutes of Biblical Law."
+        }
+      ]
     }
   ],
   "keyWorks": [
@@ -812,19 +759,19 @@
       "author": "R. J. Rushdoony",
       "wikipedia": "https://en.wikipedia.org/wiki/The_Institutes_of_Biblical_Law",
       "authorWikipedia": "https://en.wikipedia.org/wiki/R._J._Rushdoony",
-      "source": "s5",
-      "quote": "The two published volumes of his magnum opus, The Institutes of Biblical Law"
-    },
-    {
-      "title": "Theonomy in Christian Ethics",
-      "author": "Greg Bahnsen",
-      "wikipedia": null,
-      "authorWikipedia": "https://en.wikipedia.org/wiki/Greg_Bahnsen",
-      "source": "s6",
-      "quote": "In the magisterial, 619-page explication of Reconstructionist theonomy ( Theonomy in Christian Ethics )"
+      "evidence": [
+        {
+          "source": "s13",
+          "quote": "North refers to Van Til as the \"patron philosopher\" of Christian Reconstructionism. (Van Til himself has always denied that he is a Reconstructionist.) However, the movement gained no intellectual foothold until the 1973 publication of Rousas John Rushdoony’s Institutes of Biblical Law"
+        },
+        {
+          "source": "s11",
+          "quote": "Some might argue that the familiar version of Christian reconstruction was completed with R. J. Rushdoony’s book, The Institutes of Biblical Law (Nutley, NJ: Craig Press, 1973)."
+        }
+      ]
     }
   ],
-  "rules": 7,
+  "rules": 8,
   "passes": [
     {
       "auditor": "claude-sonnet-5-5",
@@ -833,6 +780,11 @@
     {
       "auditor": "claude-sonnet-5-5",
       "auditedAt": "2026-11-25"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-12-02",
+      "gapException": "more than one key figure, so each figure can belong to one ideology (Brandon, 2026-12-02)"
     }
   ],
   "notFound": [
@@ -845,7 +797,7 @@
         },
         {
           "where": "Internet Archive and vdoc.pub",
-          "how": "get.js for the full-text copies timed out or returned no text"
+          "how": "fetch_page for the full-text copies timed out or returned no text"
         }
       ]
     },
@@ -854,11 +806,164 @@
       "tried": [
         {
           "where": "Public Eye (politicalresearch.org)",
-          "how": "get.js fetch of the article, no capture"
+          "how": "fetch_page fetch of the article, no capture"
         },
         {
           "where": "Cambridge Church History",
-          "how": "get.js fetch of the review article, no capture"
+          "how": "fetch_page fetch of the review article, no capture"
+        }
+      ]
+    },
+    {
+      "work": "Bahnsen, Theonomy in Christian Ethics (as a key work, with two passages naming it and the movement by an alias)",
+      "tried": [
+        {
+          "where": "saved copies s6, s7, s10, s11 (passages search for the title)",
+          "how": "each passage names the book with 'Reconstructionist' or 'theonomy' but not with an exact alias; s11 footnotes and bibliography name the title only"
+        },
+        {
+          "where": "saved copies s17 and s18 (passages search for the title)",
+          "how": "the reviews discuss Bahnsen's theonomy without an exact alias in a passage that names the book"
+        }
+      ]
+    }
+  ],
+  "scope": "The theonomic strand of Christian reconstructionism, as its defining sources describe it: R. J. Rushdoony's The Institutes of Biblical Law (1973) and the movement's writers who apply Old Testament case law to civil society (Greg Bahnsen, Gary North, David Chilton, Gary DeMar, James Jordan). Sources: 9Marks s7 (theonomic and non-theonomic strands, key authors), Christianity Today s5 and s6, Shupe s13, Terrell and Moots s14, Chalcedon s1, North and DeMar s10, DeMar and Leithart s11, and the First Things (s17) and Themelios (s18) reviews of McVicar's study. Excludes non-theonomic reconstructionists, the wider Christian right and its political coalitions, dominion theology as a separate article, and the Douglass and Dickinson books of 1909 and 1913, which concern social Christianity and are not about this movement.",
+  "summary": "Christian reconstructionism is a Calvinist movement founded by R. J. Rushdoony, which holds that the Old Testament case laws of Moses (theonomy) remain binding and that civil government should enforce them, so that society is rebuilt under Christ's dominion. Its own writers call it theonomic and a Christian libertarianism, favouring decentralised government, the authority of family and church, and private provision of welfare and education rather than state provision. Its observers note a postmillennial expectation that Christian society will triumph before Christ returns, and a view that biblical penalties, including the death penalty, should be enshrined in law.",
+  "furtherReading": [
+    {
+      "title": "Christian reconstructionism (Wikipedia)",
+      "url": "https://en.wikipedia.org/wiki/Christian_reconstructionism",
+      "note": "Overview of the movement, its theonomy and its leading figures, with links to the sources it uses."
+    },
+    {
+      "title": "A Presbyterian Perspective: The Intellectual and Sociological Origins of the Christian Reconstructionist Movement (9Marks)",
+      "url": "https://www.9marks.org/?p=271834",
+      "note": "A scholarly account of the movement's origins, labels and theonomic and non-theonomic strands."
+    },
+    {
+      "title": "The Reconstructionist Movement on the New Christian Right (Anson Shupe, 1989)",
+      "url": "https://www.religion-online.org/?p=6436",
+      "note": "A short sociologist's summary of the movement's creed and the changes it wants in economy, family and criminal law."
+    },
+    {
+      "title": "Democracy as Heresy (Christianity Today)",
+      "url": "https://christianitytoday.com/?p=128595",
+      "note": "An accessible explanation of Reconstructionist theonomy, its view of the state and its economics."
+    }
+  ],
+  "missingStatements": [
+    {
+      "text": "Christians have a duty to take dominion over every area of life, including government, education and the economy.",
+      "value": 2,
+      "rationale": "Rushdoony: it is the duty of the state, the school, the arts and sciences, economics and every other sphere to be under Christ; Shupe: every institution of every nation is to be reclaimed for Christ.",
+      "sources": [
+        "s1",
+        "s13"
+      ],
+      "addedAs": "more-religion-public"
+    },
+    {
+      "text": "Education is the responsibility of parents and the church, not the state.",
+      "value": 2,
+      "rationale": "Rushdoony wants health, education and welfare back in independent hands and promotes Christian and home schools; Clapp: parents will be responsible for the education of their children.",
+      "sources": [
+        "s1",
+        "s6"
+      ],
+      "declined": "Overlaps no-religion-state-schools and school-vouchers, which this audit leaves null; the position is not yet a distinct axis."
+    },
+    {
+      "text": "Old Testament civil laws and their penalties should still be applied by governments today.",
+      "value": 2,
+      "rationale": "Clapp: the Reconstructed society will form and administer law directly from the Old Testament, and Bahnsen holds the magistrate must enforce God's law; Shupe: Mosaic law is the blueprint.",
+      "sources": [
+        "s6",
+        "s13"
+      ],
+      "addedAs": "laws-from-scripture"
+    },
+    {
+      "text": "The state's role should be limited to a ministry of justice.",
+      "value": 2,
+      "rationale": "Reconstructionists describe the state as limited to a ministry of justice, with economic and social life left to free enterprise, and they say they believe in a minimal state.",
+      "sources": [
+        "s6",
+        "s10"
+      ],
+      "quotes": [
+        {
+          "text": "The state is limited to a ministry of justice, and free enterprise and individual initiative are given the freedom to develop",
+          "source": "s6",
+          "where": "CT Democracy as Heresy, paragraph on Christian libertarianism (line 253)"
+        },
+        {
+          "text": "The purpose of getting involved in politics, as Reconstructionists see it, is to reduce the power of the State",
+          "source": "s10",
+          "where": "chapter Decentralized Social Order (line 4022)"
+        }
+      ]
+    },
+    {
+      "text": "Murder should be punished by death.",
+      "value": 2,
+      "rationale": "The movement's theonomic case law lists murder among capital crimes, and a theonomic approach requires the execution of murderers.",
+      "sources": [
+        "s6",
+        "s7"
+      ],
+      "quotes": [
+        {
+          "text": "Bahnsen lists 15 crimes that deserve capital punishment in the Reconstructed society. These include not only murder and rape",
+          "source": "s6",
+          "where": "CT Democracy as Heresy, paragraph on Bahnsen (line 275)"
+        },
+        {
+          "text": "A theonomic approach also forbids the release, pardoning, and paroling of murderers by requiring their execution",
+          "source": "s7",
+          "where": "9Marks, Gentry's list of theonomic positions (line 164)"
+        }
+      ]
+    },
+    {
+      "text": "Sex between men should be a capital crime.",
+      "value": 2,
+      "rationale": "The movement holds that the death penalty prescribed by Old Testament law for same-sex intercourse should be enshrined in law, and names sodomy among capital crimes.",
+      "sources": [
+        "s6",
+        "s17"
+      ],
+      "quotes": [
+        {
+          "text": "True to the letter of Old Testament Law, homosexuals, incorrigible children, adulterers, blasphemers, astrologers, and others will be executed.",
+          "source": "s6",
+          "where": "CT Democracy as Heresy, paragraph on the reconstructed society (line 239)"
+        },
+        {
+          "text": "the prescription of the death penalty for such activity should also be enshrined in law",
+          "source": "s17",
+          "where": "First Things review of McVicar, paragraph on same-sex relations (line 146)"
+        }
+      ]
+    },
+    {
+      "text": "Civil law should follow the case laws of the Old Testament.",
+      "value": 2,
+      "rationale": "Reconstructionists treat the Old Testament judicial case law as binding on the modern nation-state and as a blueprint for the theocracy all nations should be.",
+      "sources": [
+        "s6",
+        "s7"
+      ],
+      "quotes": [
+        {
+          "text": "for the theocracy all nations should be",
+          "source": "s6",
+          "where": "CT Democracy as Heresy, paragraph on the Mosaic code (line 237)"
+        },
+        {
+          "text": "appeal to the Old Covenant judicial case law as binding for the New Covenant era nation-state",
+          "source": "s7",
+          "where": "9Marks, paragraph on the theonomic approach (line 222)"
         }
       ]
     }
