@@ -1,123 +1,81 @@
 {
   "id": "idealism",
   "name": "Idealism",
-  "auditedAt": "2026-11-25",
-  "auditor": "claude-sonnet-5-5",
-  "rules": 7,
-  "scope": "Philosophical idealism as the Stanford Encyclopedia of Philosophy (s1) defines it: the metaphysical (ontological) thesis that something mental, such as mind, spirit, reason or will, is the ultimate foundation of reality, and the epistemological (formal) thesis that all knowledge of a mind-independent reality is shaped by the mind's own activity. It covers the line s1 traces from Berkeley and Kant through German idealism (Fichte, Schelling, Hegel; s2) to the British and American idealists (Green, Bradley, McTaggart, Royce; s3). The defining sources treat it as a doctrine about reality and knowledge, not as a political programme; they mention political and social content only for Hegel's political philosophy (s2) and for the British idealists as a movement in social philosophy (s1, s3), and s1 explicitly declines to pursue that. This profile therefore holds only what these sources and the listed texts state about society and politics, and the shared label 'idealism' in other senses is excluded: the popular sense of optimism or high ideals (s1 separates it), Gentile's actual idealism, Wilsonian idealism in international relations, Turkish idealism and Platonism, which have their own catalog entries, and Coudenhove-Kalergi's Practical Idealism (Pan-Europe), which uses the word for something else and is not tied to idealism by any defining source.",
-  "summary": "Idealism holds that mind or spirit, not matter, is the basis of reality, or that what we know of reality is shaped by the mind. As defining sources present it, it is a theory of being and knowledge. Where it reaches society, in Hegel's philosophy of right and in the British and American idealists' ethics and social theory, it shows up as a perfectionist, anti-utilitarian view of the individual's good as realised in a community, which these sources describe only in outline.",
+  "auditedAt": "2026-12-02",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "rules": 8,
   "aliases": [],
   "keyFigures": [
     {
       "first": "George",
       "last": "Berkeley",
-      "role": "Source of the immaterialist form of metaphysical idealism",
+      "role": "Modern paradigm of idealism: his immaterialism is the sources' model of idealism, though he did not use the name for it",
       "wikipedia": "https://en.wikipedia.org/wiki/George_Berkeley",
-      "source": "s1",
-      "quote": "Berkeley does so, and so does Kant in arguing for the transcendental"
-    },
-    {
-      "first": "Friedrich",
-      "last": "Schelling",
-      "role": "German idealist of the period after Kant",
-      "wikipedia": "https://en.wikipedia.org/wiki/Friedrich_Wilhelm_Joseph_Schelling",
-      "source": "s1",
-      "quote": "world-view that is opposed to what especially Fichte and Schelling"
-    },
-    {
-      "first": "Francis Herbert",
-      "last": "Bradley",
-      "role": "Most influential of the British Idealists",
-      "wikipedia": "https://en.wikipedia.org/wiki/F._H._Bradley",
-      "source": "s1",
-      "quote": "these years were Thomas Hill Green and Francis Herbert Bradley at"
-    },
-    {
-      "first": "John",
-      "last": "McTaggart",
-      "role": "Cambridge idealist and spiritual monist",
-      "wikipedia": "https://en.wikipedia.org/wiki/John_McTaggart_Ellis_McTaggart",
-      "source": "s1",
-      "quote": "Oxford and John McTaggart Ellis McTaggart at Cambridge, while in the"
-    },
-    {
-      "first": "Josiah",
-      "last": "Royce",
-      "role": "Most prominent American idealist",
-      "wikipedia": "https://en.wikipedia.org/wiki/Josiah_Royce",
-      "source": "s1",
-      "quote": "United States the most prominent idealist was Josiah Royce at Harvard,"
+      "evidence": [
+        {
+          "source": "s1",
+          "quote": "The modern paradigm of idealism in sense (1) might be considered to be George Berkeley’s “immaterialism”"
+        },
+        {
+          "source": "s1",
+          "quote": "Berkeley, the paradigmatic idealist in the British tradition, did not use the name for his own position, which he called rather immaterialism"
+        }
+      ]
     }
   ],
   "keyWorks": [
     {
-      "title": "Treatise Concerning the Principles of Human Knowledge",
-      "author": "George Berkeley",
-      "wikipedia": "https://en.wikipedia.org/wiki/A_Treatise_Concerning_the_Principles_of_Human_Knowledge",
-      "authorWikipedia": "https://en.wikipedia.org/wiki/George_Berkeley",
-      "source": "s1",
-      "quote": "his Treatise Concerning the Principles of Human Knowledge"
+      "title": "Lectures on the Principles of Political Obligation",
+      "author": "Thomas Hill Green",
+      "work": "s6",
+      "evidence": [
+        {
+          "source": "s1",
+          "quote": "Green also left behind a set of Lectures on the Principles of Political Obligation that form one of the crucial documents of the political and social philosophy of British idealism"
+        },
+        {
+          "source": "s8",
+          "quote": "several of Green’s writings in practical philosophy—notably, the essay “Liberal Legislation” and his Lectures on the Principles of Political Obligation —are not preceded by elaborate metaphysical discussions or arguments for absolute idealism"
+        }
+      ]
     },
     {
       "title": "Critique of Pure Reason",
       "author": "Immanuel Kant",
       "wikipedia": "https://en.wikipedia.org/wiki/Critique_of_Pure_Reason",
       "authorWikipedia": "https://en.wikipedia.org/wiki/Immanuel_Kant",
-      "source": "s1",
-      "quote": "in the first edition of his Critique of Pure Reason (1781)"
-    },
-    {
-      "title": "Phenomenology of Spirit",
-      "author": "Georg Wilhelm Friedrich Hegel",
-      "wikipedia": "https://en.wikipedia.org/wiki/The_Phenomenology_of_Spirit",
-      "authorWikipedia": "https://en.wikipedia.org/wiki/Georg_Wilhelm_Friedrich_Hegel",
-      "source": "s2",
-      "quote": "Phenomenology of Spirit (published 1807), which showed a"
-    },
-    {
-      "title": "Elements of the Philosophy of Right",
-      "author": "Georg Wilhelm Friedrich Hegel",
-      "wikipedia": "https://en.wikipedia.org/wiki/Elements_of_the_Philosophy_of_Right",
-      "authorWikipedia": "https://en.wikipedia.org/wiki/Georg_Wilhelm_Friedrich_Hegel",
-      "source": "s2",
-      "quote": "in political philosophy, Elements of the Philosophy of Right"
-    },
-    {
-      "title": "Prolegomena to Ethics",
-      "author": "Thomas Hill Green",
-      "wikipedia": null,
-      "authorWikipedia": "https://en.wikipedia.org/wiki/Thomas_Hill_Green",
-      "source": "s1",
-      "quote": "Prolegomena to Ethics , which is a polemic against",
-      "work": "s4"
+      "evidence": [
+        {
+          "source": "s1",
+          "quote": "The fountainhead for idealism in sense (2) might be the position that Immanuel Kant asserted (if not clearly in the first edition of his Critique of Pure Reason (1781)"
+        },
+        {
+          "source": "s1",
+          "quote": "Kant’s arguments for his transcendental idealism are distributed across all parts of his Critique of Pure Reason"
+        }
+      ]
     },
     {
       "title": "Appearance and Reality",
       "author": "Francis Herbert Bradley",
       "wikipedia": "https://en.wikipedia.org/wiki/Appearance_and_Reality",
       "authorWikipedia": "https://en.wikipedia.org/wiki/F._H._Bradley",
-      "source": "s3",
-      "quote": "result was Appearance and Reality (1893). But Bradley was"
+      "evidence": [
+        {
+          "source": "s1",
+          "quote": "Francis Herbert Bradley (1846–1924), however, argued for a more exclusive spiritualism, or an idealist ontology. Bradley presents his metaphysical views on the constitution and the main characteristics of reality most explicitly in Appearance and Reality: A Metaphysical Essay"
+        },
+        {
+          "source": "s3",
+          "quote": "(All quotations from here on are from Appearance and Reality , Ch. XIV.) Reality is one — but one what? Experience, he says, in a wide sense of the term: ‘Feeling, thought and volition (any groups under which we class psychological phenomena) are all the material of existence, and there is no other material, actual or even possible.’ The immediate argument he gives for this unintuitive doctrine is brief to the point of offhandedness, merely challenging the reader to think otherwise without self-contradiction; his greater concern is to make it quite clear that this experience does not belong to any individual mind, and his doctrine not a form of solipsism. But he is not quite as offhand as he appears, for he soon makes clear that he thinks the whole book to be a best-explanation argument for this objective (or absolute) idealism"
+        }
+      ]
     }
   ],
   "wikipedia": "https://en.wikipedia.org/wiki/Idealism",
-  "furtherReading": [
-    {
-      "title": "Idealism (Stanford Encyclopedia of Philosophy)",
-      "url": "https://plato.stanford.edu/entries/idealism/",
-      "note": "Scholarly overview from Berkeley to the British and American idealists"
-    },
-    {
-      "title": "Georg Wilhelm Friedrich Hegel (Stanford Encyclopedia of Philosophy)",
-      "url": "https://plato.stanford.edu/entries/hegel/",
-      "note": "The most systematic idealist, including his political philosophy"
-    },
-    {
-      "title": "Francis Herbert Bradley (Stanford Encyclopedia of Philosophy)",
-      "url": "https://plato.stanford.edu/entries/bradley/",
-      "note": "The leading British idealist and his circle"
-    }
-  ],
   "sources": [
     {
       "id": "s1",
@@ -150,6 +108,22 @@
       "author": "Thomas Hill Green",
       "url": "https://archive.org/details/cu31924014673762",
       "usedFor": "Green's account of equal rights and of the positive conditions of freedom (Book III)"
+    },
+    {
+      "id": "s6",
+      "kind": "primary",
+      "title": "Lectures on the Principles of Political Obligation (T. H. Green; Project Gutenberg edition no. 61889, reprinted from Green's Philosophical Works)",
+      "author": "Thomas Hill Green",
+      "url": "https://www.gutenberg.org/ebooks/61889",
+      "usedFor": "Green's political philosophy: the state as the basis of rights and obedience, the common good, revolution and sovereignty"
+    },
+    {
+      "id": "s8",
+      "kind": "reference",
+      "title": "Thomas Hill Green (Stanford Encyclopedia of Philosophy)",
+      "author": "Stanford Encyclopedia of Philosophy",
+      "url": "https://plato.stanford.edu/entries/green/",
+      "usedFor": "Green as founder of British idealism; his idealist politics and the common good"
     }
   ],
   "answers": {
@@ -178,7 +152,7 @@
     "antifascism-founding-value": {"value":null,"rationale":"","sources":[]},
     "apologise-for-past-wrongs": {"value":null,"rationale":"","sources":[]},
     "apostasy-punishable": {"value":null,"rationale":"","sources":[]},
-    "arbitrator-settles-disputes": {"value":null,"rationale":"","sources":[]},
+    "arbitrator-settles-disputes": {"value":1,"rationale":"Green looks to impartial settlement between nations as an ideal, though remote: \"the dream of an international court with authority resting on the consent of independent states may come to be realised\", and \"there remains the possibility of mediation in cases of dispute by disinterested governments\"","sources":["s6"]},
     "arm-foreign-insurgents": {"value":null,"rationale":"","sources":[]},
     "armed-group-creates-revolution": {"value":null,"rationale":"","sources":[]},
     "armed-resistance-to-occupation": {"value":null,"rationale":"","sources":[]},
@@ -219,7 +193,7 @@
     "civilizational-union": {"value":null,"rationale":"","sources":[]},
     "civilizing-tutelage": {"value":null,"rationale":"","sources":[]},
     "class-collaboration": {"value":null,"rationale":"","sources":[]},
-    "class-struggle-history": {"value":null,"rationale":"","sources":[]},
+    "class-struggle-history": {"value":-2,"rationale":"Hegel's teleological account of history was \"inverted\" by Karl Marx into a materialist theory, per the SEP Hegel entry, so the idealist source does not rank economic class conflict above other forces: \"an account that was later taken over by Karl Marx and “inverted” into a materialist theory of an historical development\"","sources":["s2"]},
     "class-struggle-under-socialism": {"value":null,"rationale":"","sources":[]},
     "clerical-rule": {"value":null,"rationale":"","sources":[]},
     "close-ties-china": {"value":null,"rationale":"","sources":[]},
@@ -236,7 +210,7 @@
     "competition-drives-progress": {"value":null,"rationale":"","sources":[]},
     "confederal-coordination": {"value":null,"rationale":"","sources":[]},
     "conscription": {"value":null,"rationale":"","sources":[]},
-    "consent-of-governed": {"value":null,"rationale":"","sources":[]},
+    "consent-of-governed": {"value":1,"rationale":"Green's principle is that political authority rests on will rather than force: \"Will, not force, is the basis of the state\"","sources":["s6"]},
     "constituent-assembly": {"value":null,"rationale":"","sources":[]},
     "constitution-recognises-indigenous-nations": {"value":null,"rationale":"","sources":[]},
     "constitutional-jury-trial": {"value":null,"rationale":"","sources":[]},
@@ -251,11 +225,11 @@
     "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
     "culture-before-state": {"value":null,"rationale":"","sources":[]},
-    "cultures-equal-different": {"value":null,"rationale":"","sources":[]},
+    "cultures-equal-different": {"value":-1,"rationale":"The SEP Hegel entry calls Hegel's account of history \"clearly Eurocentric\" with his own philosophy as culmination: \"Hegel’s is a clearly Eurocentric account of history\"","sources":["s2"]},
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
-    "death-penalty": {"value":null,"rationale":"","sources":[]},
-    "decent-living-guarantee": {"value":null,"rationale":"","sources":[]},
+    "death-penalty": {"value":-1,"rationale":"Green allows capital punishment only under narrow conditions: \"Capital punishment is justifiable only (a) if it can be shown to be necessary to the maintenance of society, (b) if there is reason to suppose the criminal to be permanently incapable of rights\"","sources":["s6"]},
+    "decent-living-guarantee": {"value":1,"rationale":"Green's view of the state includes positive duties: \"positive duties to provide resources and opportunities for individual self-realization\"","sources":["s8"]},
     "decide-locally": {"value":null,"rationale":"","sources":[]},
     "defeat-communism": {"value":null,"rationale":"","sources":[]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
@@ -299,9 +273,11 @@
     "emergency-suspend-protections": {"value":null,"rationale":"","sources":[]},
     "empower-international-orgs": {"value":null,"rationale":"","sources":[]},
     "encourage-eccentricity": {"value":null,"rationale":"","sources":[]},
+    "end-colonial-rule": {"value":null,"rationale":"","sources":[]},
     "end-foreign-alliances": {"value":null,"rationale":"","sources":[]},
     "end-racial-preferences": {"value":null,"rationale":"","sources":[]},
     "entrenched-bill-of-rights": {"value":null,"rationale":"","sources":[]},
+    "enumerated-powers-only": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
     "equal-moral-worth": {"value":2,"rationale":"Green's Prolegomena to Ethics, Book III ch. III (Duty to Humanity, section 210-212), welcomes equality before the law for every sane adult human being and holds that no one should seek the good of himself or others by means that hinder the good of others, or measure the good of different persons by different standards.","sources":["s4"]},
@@ -340,7 +316,7 @@
     "free-trade": {"value":null,"rationale":"","sources":[]},
     "free-trade-promotes-peace": {"value":null,"rationale":"","sources":[]},
     "freedom-as-non-domination": {"value":null,"rationale":"","sources":[]},
-    "freedom-is-self-government-of-desire": {"value":null,"rationale":"","sources":[]},
+    "freedom-is-self-government-of-desire": {"value":1,"rationale":"Green defines freedom as self-determined action from motive: \"all action from motive is essentially free or self-determined action\"","sources":["s4"]},
     "freedom-to-discriminate": {"value":null,"rationale":"","sources":[]},
     "future-generations": {"value":null,"rationale":"","sources":[]},
     "gender-equality-agencies": {"value":null,"rationale":"","sources":[]},
@@ -431,7 +407,7 @@
     "markets-allocate-better": {"value":null,"rationale":"","sources":[]},
     "martyrs-honoured": {"value":null,"rationale":"","sources":[]},
     "mass-culture-pacifies": {"value":null,"rationale":"","sources":[]},
-    "material-conditions-drive-history": {"value":null,"rationale":"","sources":[]},
+    "material-conditions-drive-history": {"value":-2,"rationale":"The SEP Hegel entry describes Hegel's history as a teleological account that Marx later \"inverted\" into a materialist theory, so the source places history's motive force outside economic organisation: \"an account that was later taken over by Karl Marx and “inverted” into a materialist theory of an historical development\"","sources":["s2"]},
     "material-over-identity": {"value":null,"rationale":"","sources":[]},
     "maximum-personal-income": {"value":null,"rationale":"","sources":[]},
     "means-match-ends": {"value":null,"rationale":"","sources":[]},
@@ -448,7 +424,7 @@
     "minority-veto": {"value":null,"rationale":"","sources":[]},
     "mixed-constitution": {"value":null,"rationale":"","sources":[]},
     "mixed-public-service-providers": {"value":null,"rationale":"","sources":[]},
-    "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
+    "monarchy-legitimate": {"value":-1,"rationale":"The SEP Hegel entry rejects reading Hegel's monarch as symbolic: \"To declare that for Hegel the monarch plays only a symbolic role here is to miss the fundamentally idealist complexion of his political philosophy\"","sources":["s2"]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
     "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
@@ -472,12 +448,12 @@
     "negative-income-tax": {"value":null,"rationale":"","sources":[]},
     "neither-capitalism-nor-communism": {"value":null,"rationale":"","sources":[]},
     "never-kill-self-defence": {"value":null,"rationale":"","sources":[]},
-    "night-watchman-state": {"value":null,"rationale":"","sources":[]},
+    "night-watchman-state": {"value":-2,"rationale":"Hegel's state is not limited to protection; the SEP says the economy was \"contained within an over-arching institutional framework of the state, and its social effects offset by welfarist intervention\". Green likewise defines the state as \"a society in which the rights of men already associated in families and tribes are defined and harmonised\" (s6)","sources":["s2","s6"]},
     "no-bailouts": {"value":null,"rationale":"","sources":[]},
     "no-business-privileges": {"value":null,"rationale":"","sources":[]},
     "no-central-bank": {"value":null,"rationale":"","sources":[]},
     "no-denominational-politics": {"value":null,"rationale":"","sources":[]},
-    "no-duty-to-obey": {"value":null,"rationale":"","sources":[]},
+    "no-duty-to-obey": {"value":-1,"rationale":"Green holds that the individual \"ought as a rule to obey it\" even where judging a law not for the common good, and that this duty is not absolute: it \"does not carry with it an obligation under all conditions to conform to the law of his state\"","sources":["s6"]},
     "no-fault-divorce": {"value":null,"rationale":"","sources":[]},
     "no-fixed-category-of-women": {"value":null,"rationale":"","sources":[]},
     "no-foreign-bases": {"value":null,"rationale":"","sources":[]},
@@ -503,7 +479,7 @@
     "parents-choose-intersex-surgery": {"value":null,"rationale":"","sources":[]},
     "parliament-supreme": {"value":null,"rationale":"","sources":[]},
     "parliamentary-road-socialism": {"value":null,"rationale":"","sources":[]},
-    "participatory-democracy": {"value":null,"rationale":"","sources":[]},
+    "participatory-democracy": {"value":1,"rationale":"Green holds that citizens must take part in public affairs: \"he must take a personal part in the work of the state\", and that the common interest is kept alive only \"unless the people participates directly in legislation\"","sources":["s6"]},
     "party-commands-army": {"value":null,"rationale":"","sources":[]},
     "party-controls-media": {"value":null,"rationale":"","sources":[]},
     "party-discipline-binding": {"value":null,"rationale":"","sources":[]},
@@ -551,12 +527,12 @@
     "property-franchise": {"value":null,"rationale":"","sources":[]},
     "property-fundamental": {"value":null,"rationale":"","sources":[]},
     "property-sabotage-justified": {"value":null,"rationale":"","sources":[]},
-    "property-serves-common-good": {"value":null,"rationale":"","sources":[]},
+    "property-serves-common-good": {"value":1,"rationale":"Green grounds the right of property in common interest: \"The ground is the same as that of the right of life, of which property is the instrument, viz. the consciousness of a common interest to which each man recognises every other man as contributing\"","sources":["s6"]},
     "proportional-representation": {"value":null,"rationale":"","sources":[]},
     "protect-kin-minorities": {"value":null,"rationale":"","sources":[]},
     "public-access-to-information": {"value":null,"rationale":"","sources":[]},
     "public-money-creation": {"value":null,"rationale":"","sources":[]},
-    "public-ownership": {"value":null,"rationale":"","sources":[]},
+    "public-ownership": {"value":-1,"rationale":"Hegel did not favour the socialisation of the means of production: the SEP says Marx took the market's effects as grounds to \"socialise the means of production. Hegel, however, did not draw this conclusion.\"","sources":["s2"]},
     "public-service-media": {"value":null,"rationale":"","sources":[]},
     "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
     "punish-blasphemy": {"value":null,"rationale":"","sources":[]},
@@ -569,9 +545,10 @@
     "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
     "racial-pride": {"value":null,"rationale":"","sources":[]},
     "racial-segregation-law": {"value":null,"rationale":"","sources":[]},
+    "racial-superiority": {"value":null,"rationale":"","sources":[]},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
-    "reason-over-faith": {"value":null,"rationale":"","sources":[]},
+    "reason-over-faith": {"value":1,"rationale":"Hegel holds that philosophy treats the same content as religion in \"a more developed way than that which was achievable in the imagistic representational form of religion\"","sources":["s2"]},
     "recall-officials": {"value":null,"rationale":"","sources":[]},
     "recallable-delegates": {"value":null,"rationale":"","sources":[]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
@@ -623,7 +600,7 @@
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
     "reunify-divided-nation": {"value":null,"rationale":"","sources":[]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
-    "revolution-legitimate": {"value":null,"rationale":"","sources":[]},
+    "revolution-legitimate": {"value":1,"rationale":"Green accepts revolution in some cases: he \"justifies revolution when it is the act of the whole community\"","sources":["s6"]},
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
@@ -655,14 +632,14 @@
     "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
-    "single-common-good": {"value":null,"rationale":"","sources":[]},
+    "single-common-good": {"value":1,"rationale":"Green's political philosophy insists on the common good: \"insistence that laws and institutions serve the common good\"","sources":["s8"]},
     "single-official-language": {"value":null,"rationale":"","sources":[]},
     "single-unit-for-people": {"value":null,"rationale":"","sources":[]},
     "slavery-not-civil-war-cause": {"value":null,"rationale":"","sources":[]},
     "slavery-reparations": {"value":null,"rationale":"","sources":[]},
     "small-step-social-reform": {"value":null,"rationale":"","sources":[]},
     "smash-state-machine": {"value":null,"rationale":"","sources":[]},
-    "social-market-economy": {"value":null,"rationale":"","sources":[]},
+    "social-market-economy": {"value":1,"rationale":"Hegel's economy was to be market-based but held within the state: \"its social effects offset by welfarist intervention\"","sources":["s2"]},
     "socialism-needs-revolutionary-war": {"value":null,"rationale":"","sources":[]},
     "socialism-needs-workers-power": {"value":null,"rationale":"","sources":[]},
     "socialism-one-country": {"value":null,"rationale":"","sources":[]},
@@ -679,7 +656,7 @@
     "state-class-instrument": {"value":null,"rationale":"","sources":[]},
     "state-directs-investment": {"value":null,"rationale":"","sources":[]},
     "state-finances-worker-businesses": {"value":null,"rationale":"","sources":[]},
-    "state-harmful": {"value":null,"rationale":"","sources":[]},
+    "state-harmful": {"value":-2,"rationale":"Green treats the state as the basis of rights and political order: \"Will, not force, is the basis of the state\" and \"A state, then, is not an aggregate of individuals under a sovereign, but a society in which the rights of men already associated in families and tribes are defined and harmonised\"","sources":["s6"]},
     "state-laws-apply-online": {"value":null,"rationale":"","sources":[]},
     "state-promotes-atheism": {"value":null,"rationale":"","sources":[]},
     "state-strengthens-encirclement": {"value":null,"rationale":"","sources":[]},
@@ -719,7 +696,7 @@
     "unions-run-economy": {"value":null,"rationale":"","sources":[]},
     "universal-healthcare": {"value":null,"rationale":"","sources":[]},
     "universal-morality": {"value":null,"rationale":"","sources":[]},
-    "unjust-law-not-binding": {"value":null,"rationale":"","sources":[]},
+    "unjust-law-not-binding": {"value":-1,"rationale":"Green's position is qualified: the individual \"ought as a rule to obey\" even a law judged not for the common good, and the duty to obey \"does not carry with it an obligation under all conditions to conform to the law of his state\"","sources":["s6"]},
     "unlimited-reelection": {"value":null,"rationale":"","sources":[]},
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
     "unreligious-rulers-fought": {"value":null,"rationale":"","sources":[]},
@@ -729,12 +706,13 @@
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
     "voter-id": {"value":null,"rationale":"","sources":[]},
     "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
-    "war-builds-character": {"value":null,"rationale":"","sources":[]},
+    "war-builds-character": {"value":-1,"rationale":"Green concedes that \"virtue may be called out by war\", but holds that war remains a wrong: \"it remains a wrong all the same\"","sources":["s6"]},
+    "war-by-public-vote": {"value":null,"rationale":"","sources":[]},
     "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
     "welfare-for-citizens": {"value":null,"rationale":"","sources":[]},
     "widespread-small-property": {"value":null,"rationale":"","sources":[]},
     "wife-divorce-without-consent": {"value":null,"rationale":"","sources":[]},
-    "withdraw-from-politics": {"value":null,"rationale":"","sources":[]},
+    "withdraw-from-politics": {"value":-2,"rationale":"Green holds that a loyal subject must also take part in the state's affairs: \"That if he is to be an intelligent patriot as well as a loyal subject, he must take a personal part in the work of the state\"","sources":["s6"]},
     "women-distinct-values": {"value":null,"rationale":"","sources":[]},
     "women-equality-needs-economic-change": {"value":null,"rationale":"","sources":[]},
     "women-in-religious-leadership": {"value":null,"rationale":"","sources":[]},
@@ -755,5 +733,29 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "missingStatements": []
+  "passes": [
+    {
+      "auditor": "claude-sonnet-5-5",
+      "auditedAt": "2026-11-25"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-12-02",
+      "gapException": "more than one key figure, so each figure can belong to one ideology (Brandon, 2026-12-02)"
+    }
+  ],
+  "summary": "Idealism holds that the mind or the ideal is central to reality or to knowledge. Its forms run from Berkeley's immaterialism, on which only ideas and minds exist, through Kant's transcendental idealism, which treats space and time as features of the mind's representations, to the German idealists' Absolute or Spirit and the British and American idealists' spiritual monism. Its political ideas are few and come mainly from Hegel's political philosophy and Green's account of freedom; its sources state no position on most political questions.",
+  "scope": "Philosophical idealism as the defining sources describe it: the view that reality or knowledge is in some sense mental or spiritual, in the forms they name. These are Berkeley's immaterialism (s1), Kant's transcendental idealism (s1), the German idealists Fichte, Schelling and Hegel (s1, s2), and the British and American idealists Green, Bradley, McTaggart and Royce (s1, s3). The profile covers their doctrines of mind, reality and knowledge, and political or social ideas only where the defining sources tie them to this idealism: Hegel's political philosophy, which s2 calls 'fundamentally idealist', and Green's positive account of freedom (s1, s4). It excludes idealism in other senses that share the word: 'national idealism' (Coomaraswamy's essays), 'practical idealism' (Coudenhove-Kalergi's programme for a European union), 'historical idealism' and idealism as the pursuit of ideals.",
+  "furtherReading": [
+    {
+      "title": "Idealism (Stanford Encyclopedia of Philosophy)",
+      "url": "https://plato.stanford.edu/entries/idealism/",
+      "note": "Survey of the senses of idealism, from Berkeley and Kant to the German, British and American idealists."
+    },
+    {
+      "title": "Idealism (Britannica)",
+      "url": "https://www.britannica.com/topic/idealism",
+      "note": "Short encyclopedia entry on metaphysical and epistemological idealism and its basic doctrines."
+    }
+  ]
 }
