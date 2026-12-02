@@ -1,23 +1,12 @@
 {
   "id": "alt-lite",
   "name": "Alt-lite",
-  "auditedAt": "2026-11-25",
-  "auditor": "claude-sonnet-5-5",
-  "summary": "A loose, mostly online and American right-wing current that emerged in 2016-2017 and is defined against both mainstream conservatism and the white-nationalist alt-right. Scholars and the ADL describe it as Trump-supporting, anti-political-correctness, anti-immigration (especially Muslim and illegal immigration), anti-feminist, committed to free speech and to the superiority of Western culture, while avoiding explicit white-identity politics. Critics dispute how sincere the distance from white nationalism is.",
-  "scope": "The 2016-2018 American 'alt-lite' milieu as George Hawley (Making Sense of the Alt-Right; The Alt-Right: What Everyone Needs to Know) and the ADL ('From Alt Right to Alt Lite') describe it: right-wing figures and outlets (Milo Yiannopoulos, Gavin McInnes and the Proud Boys, Mike Cernovich, Paul Joseph Watson, Lauren Southern; Breitbart for a time) who share much of the alt-right's immigration and anti-political-correctness stance but stop short of white nationalism. The label was coined by the alt-right as a pejorative and almost none of those labelled use it for themselves. It excludes the white-nationalist alt-right proper, mainstream conservatism and the later splits of groups such as the Proud Boys.",
-  "wikipedia": "https://en.wikipedia.org/wiki/Alt-lite",
-  "furtherReading": [
-    {
-      "title": "From Alt Right to Alt Lite: Naming the Hate (ADL)",
-      "url": "https://www.adl.org/resources/backgrounder/alt-right-alt-lite-naming-hate",
-      "note": "The ADL's guide to who counts as alt-lite and how it differs from the alt-right."
-    },
-    {
-      "title": "An Establishment Conservative's Guide to the Alt-Right (Breitbart)",
-      "url": "https://www.breitbart.com/tech/2016/03/29/an-establishment-conservatives-guide-to-the-alt-right/",
-      "note": "2016 article by Bokhari and Yiannopoulos from which the alt-lite later distinguished itself."
-    }
+  "auditedAt": "2026-12-02",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
   ],
+  "wikipedia": "https://en.wikipedia.org/wiki/Alt-lite",
   "sources": [
     {
       "id": "s3",
@@ -199,9 +188,11 @@
     "emergency-suspend-protections": {"value":null,"rationale":"","sources":[]},
     "empower-international-orgs": {"value":null,"rationale":"","sources":[]},
     "encourage-eccentricity": {"value":null,"rationale":"","sources":[]},
+    "end-colonial-rule": {"value":null,"rationale":"","sources":[]},
     "end-foreign-alliances": {"value":null,"rationale":"","sources":[]},
     "end-racial-preferences": {"value":null,"rationale":"","sources":[]},
     "entrenched-bill-of-rights": {"value":null,"rationale":"","sources":[]},
+    "enumerated-powers-only": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
     "equal-moral-worth": {"value":null,"rationale":"","sources":[]},
@@ -324,7 +315,7 @@
     "local-veto-new-housing": {"value":null,"rationale":"","sources":[]},
     "long-naturalization-wait": {"value":null,"rationale":"","sources":[]},
     "majority-settlement": {"value":null,"rationale":"","sources":[]},
-    "male-disadvantage-attention": {"value":null,"rationale":"","sources":[]},
+    "male-disadvantage-attention": {"value":1,"rationale":"The essay names \"the crisis of white males – especially young white males – in the west became obvious\" as a neglected concern while feminism is \"obsessed with trivialities\".","sources":["s3"]},
     "mandatory-environmental-reporting": {"value":null,"rationale":"","sources":[]},
     "mandatory-sentences": {"value":null,"rationale":"","sources":[]},
     "market-under-party-rule": {"value":null,"rationale":"","sources":[]},
@@ -351,6 +342,7 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":null,"rationale":"","sources":[]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
@@ -386,6 +378,7 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
@@ -432,7 +425,7 @@
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
     "preserve-contested-monuments": {"value":null,"rationale":"","sources":[]},
-    "preserve-national-culture": {"value":null,"rationale":"","sources":[]},
+    "preserve-national-culture": {"value":1,"rationale":"Hawley writes that \"The Alt-Lite believes in the superiority of Western culture and values\", and the Breitbart essay welcomes \"grassroots appetite for more robust protection of the western European and American way of life\".","sources":["s7","s3"]},
     "press-owned-by-wealth": {"value":null,"rationale":"","sources":[]},
     "price-controls-essentials": {"value":null,"rationale":"","sources":[]},
     "price-controls-fight-inflation": {"value":null,"rationale":"","sources":[]},
@@ -460,13 +453,14 @@
     "punish-blasphemy": {"value":null,"rationale":"","sources":[]},
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
     "race-based-immigration-restrictions": {"value":-2,"rationale":"Hawley: the alt-lite avoids explicitly racial arguments on immigration, arguing from economics or culture.","sources":["s8"]},
-    "race-social-construct": {"value":null,"rationale":"","sources":[]},
+    "race-social-construct": {"value":-1,"rationale":"Hawley writes that the Alt-Lite \"may believe in biological racial differences but does not necessarily endorse racial separatism\", which runs against the claim that racial categories have no scientific basis.","sources":["s7"]},
     "racial-community-economic-control": {"value":null,"rationale":"","sources":[]},
     "racial-franchise": {"value":null,"rationale":"","sources":[]},
-    "racial-group-interests": {"value":null,"rationale":"","sources":[]},
+    "racial-group-interests": {"value":-2,"rationale":"Hawley reports that Yiannopoulos \"expressed his contempt for all forms of identity politics\", which covers racial groups organising to defend their interests.","sources":["s8"]},
     "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
     "racial-pride": {"value":null,"rationale":"","sources":[]},
     "racial-segregation-law": {"value":null,"rationale":"","sources":[]},
+    "racial-superiority": {"value":null,"rationale":"","sources":[]},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
     "reason-over-faith": {"value":null,"rationale":"","sources":[]},
@@ -548,8 +542,9 @@
     "settler-state-colonial": {"value":null,"rationale":"","sources":[]},
     "sex-ed-in-schools": {"value":null,"rationale":"","sources":[]},
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
-    "shared-human-nature": {"value":null,"rationale":"","sources":[]},
+    "shared-human-nature": {"value":1,"rationale":"The essay says the Establishment should have \"argue for common humanity in the face of black and feminist identity politics\".","sources":["s3"]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
@@ -607,7 +602,7 @@
     "traditional-family": {"value":null,"rationale":"","sources":[]},
     "treaties-binding": {"value":null,"rationale":"","sources":[]},
     "troops-home-from-abroad": {"value":null,"rationale":"","sources":[]},
-    "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
+    "turn-back-illegal-migrants": {"value":1,"rationale":"Hawley says \"The Alt-Lite’s critique of immigration tends to focus on legality\", which supports limits on illegal entry without stating the at-once border turn-back the statement describes.","sources":["s7"]},
     "unbreakable-encryption": {"value":null,"rationale":"","sources":[]},
     "unbroken-national-continuity": {"value":null,"rationale":"","sources":[]},
     "uniform-civil-code": {"value":null,"rationale":"","sources":[]},
@@ -615,7 +610,7 @@
     "unions-good": {"value":null,"rationale":"","sources":[]},
     "unions-run-economy": {"value":null,"rationale":"","sources":[]},
     "universal-healthcare": {"value":null,"rationale":"","sources":[]},
-    "universal-morality": {"value":null,"rationale":"","sources":[]},
+    "universal-morality": {"value":1,"rationale":"The Breitbart essay by Milo Yiannopoulos and Allum Bokhari says the Establishment should have argued \"for universal values in the face of left-wing moral relativism\".","sources":["s3"]},
     "unjust-law-not-binding": {"value":null,"rationale":"","sources":[]},
     "unlimited-reelection": {"value":null,"rationale":"","sources":[]},
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
@@ -627,6 +622,7 @@
     "voter-id": {"value":null,"rationale":"","sources":[]},
     "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
     "war-builds-character": {"value":null,"rationale":"","sources":[]},
+    "war-by-public-vote": {"value":null,"rationale":"","sources":[]},
     "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
     "welfare-for-citizens": {"value":null,"rationale":"","sources":[]},
     "widespread-small-property": {"value":null,"rationale":"","sources":[]},
@@ -652,8 +648,6 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "missingStatements": [],
-  "notes": "Themes searched: immigration, Islam, free speech, Western culture, race and ethnic nationalism, Israel, feminism, economics, foreign policy, Trump, media. Hawley (2017, 2019) and the ADL record positions on the first seven only; most economic and institutional statements are null because the sources say members differ and no program exists. Earlier answers that rested on Wikipedia or on sources about the alt-right or Proud Boys were nulled. The New Yorker, Newsweek and LA Times pieces cited by Wikipedia were not retrievable (404, no Wayback capture).",
   "reviews": [
     {
       "kind": "silence",
@@ -709,45 +703,22 @@
     {
       "first": "Milo",
       "last": "Yiannopoulos",
-      "role": "Provocateur and Breitbart editor, the most significant alt-lite figure of 2016",
+      "role": "Provocateur and Breitbart editor, the alt-lite figure Hawley calls most significant in 2016",
       "wikipedia": "https://en.wikipedia.org/wiki/Milo_Yiannopoulos",
-      "source": "s7",
-      "quote": "Yiannopoulos’s ideological moorings are ultimately"
-    },
-    {
-      "first": "Gavin",
-      "last": "McInnes",
-      "role": "Vice co-founder and founder of the Proud Boys, frequently categorized as alt-lite",
-      "wikipedia": "https://en.wikipedia.org/wiki/Gavin_McInnes",
-      "source": "s7",
-      "quote": "Gavin McInnes is another figure frequently categorized as"
-    },
-    {
-      "first": "Mike",
-      "last": "Cernovich",
-      "role": "Pro-Trump blogger who moved from the alt-right to the alt-lite",
-      "wikipedia": "https://en.wikipedia.org/wiki/Mike_Cernovich",
-      "source": "s9",
-      "quote": "Some former alt right cheerleaders, including Mike Cernovich, migrated to the alt lite"
-    },
-    {
-      "first": "Paul Joseph",
-      "last": "Watson",
-      "role": "Infowars editor and YouTuber classed with the alt-lite",
-      "wikipedia": "https://en.wikipedia.org/wiki/Paul_Joseph_Watson",
-      "source": "s7",
-      "quote": "Paul Joseph Watson, Lauren"
+      "evidence": [
+        {
+          "source": "s7",
+          "quote": "Breitbart, which employed Yiannopoulos until early 2017, may have been properly labeled as an Alt-Lite venue for a time"
+        },
+        {
+          "source": "s8",
+          "quote": "was always a critic of Milo Yiannopoulos and others in the Alt-Lite"
+        }
+      ]
     }
   ],
-  "keyWorks": [
-    {
-      "title": "An Establishment Conservative's Guide to the Alt-Right",
-      "work": "s3",
-      "source": "s7",
-      "quote": "His 2016 article “An Establishment Conservative’s Guide to the Alt-Right,” co-"
-    }
-  ],
-  "rules": 7,
+  "keyWorks": [],
+  "rules": 8,
   "passes": [
     {
       "auditor": "claude-sonnet-5-5",
@@ -756,6 +727,95 @@
     {
       "auditor": "claude-sonnet-5-5",
       "auditedAt": "2026-11-25"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-12-02",
+      "gapException": "more than one key figure, so each figure can belong to one ideology (Brandon, 2026-12-02)"
+    }
+  ],
+  "summary": "The alt-lite, as George Hawley and the ADL describe it, is a loosely defined right-wing current from 2016 onward whose figures sit close to the alt-right on immigration, Islam and race but reject open white nationalism. They describe themselves as anti-political-correctness, unequivocal defenders of free speech, Trump supporters and more libertarian than the alt-right, and they say the West's culture and values are superior. They disavow ethnonationalism and anti-Semitism. The term appeared in mid-2016; its figures do not use it as a self-description, and the alt-right uses it as a derogatory label.",
+  "scope": "The strand is the 2016–2017 online and media current that Hawley (Making Sense of the Alt-Right, ch. 6 'The Alt-Lite'; The Alt-Right, ch. 'The Alt-Lite') and the ADL call alt-lite, with figures Milo Yiannopoulos, Gavin McInnes, Mike Cernovich, Paul Joseph Watson and Lauren Southern, and the 2016 Breitbart essay that introduced the alt-right to a mainstream audience. It excludes the alt-right proper (open white nationalism, Richard Spencer, the Daily Stormer), the Proud Boys as an organisation, and the wider conservative readership of Breitbart.",
+  "furtherReading": [
+    {
+      "title": "From Alt Right to Alt Lite: Naming the Hate",
+      "url": "https://www.adl.org/resources/backgrounder/alt-right-alt-lite-naming-hate",
+      "note": "ADL backgrounder on how the alt-lite differs from the alt-right and who is named with it."
+    },
+    {
+      "title": "Gavin McInnes And Others Distance Themselves From \"Alt-Right\" Label",
+      "url": "https://theintercept.com/2017/09/21/gavin-mcinnes-alt-right-proud-boys-richard-spencer-charlottesville/",
+      "note": "The Intercept on the 'alt-light' label, the split with the alt-right after Charlottesville, and why McInnes rejected the alt-right name."
+    },
+    {
+      "title": "Alt-right | Meaning, Examples, Origin, & Personalities | Britannica",
+      "url": "https://www.britannica.com/topic/alt-right",
+      "note": "Encyclopedia entry on the alt-right; notes that older alt-right members derisively called later arrivals 'alt-lite'."
+    }
+  ],
+  "missingStatements": [
+    {
+      "text": "Immigration should be restricted.",
+      "value": 2,
+      "rationale": "Hawley's chapter on the Alt-Lite describes its critique of immigration and says McInnes supports immigration restrictions; Yiannopoulos is described as making many anti-immigrant remarks.",
+      "sources": [
+        "s7",
+        "s8"
+      ],
+      "quotes": [
+        {
+          "text": "The Alt-Lite’s critique of immigration tends to focus on legality",
+          "source": "s7",
+          "where": "ch. 6 'The Alt-Lite', line 5301"
+        },
+        {
+          "text": "supports immigration restrictions",
+          "source": "s8",
+          "where": "ch. 'The Alt-Lite' McInnes passage, line 7870"
+        }
+      ]
+    },
+    {
+      "text": "Feminism does more harm than good.",
+      "value": 2,
+      "rationale": "Yiannopoulos's catchphrase calls feminism a cancer, and Hawley says McInnes has expressed hostility to feminism.",
+      "sources": [
+        "s7",
+        "s8"
+      ],
+      "quotes": [
+        {
+          "text": "“Feminism is cancer” is one of his catchphrases",
+          "source": "s7",
+          "where": "ch. 6 'The Alt-Lite', lines 5338-5339"
+        },
+        {
+          "text": "expressed hostility to feminism",
+          "source": "s8",
+          "where": "ch. 'The Alt-Lite' McInnes passage, lines 7867-7868"
+        }
+      ]
+    },
+    {
+      "text": "Political correctness does more harm than good.",
+      "value": 2,
+      "rationale": "Hawley says the figures identified with the Alt-Lite attack political correctness, and the Breitbart essay faults the Left for stomping on free expression.",
+      "sources": [
+        "s7",
+        "s3"
+      ],
+      "quotes": [
+        {
+          "text": "attack political correctness",
+          "source": "s7",
+          "where": "ch. 6 'The Alt-Lite', line 5410"
+        },
+        {
+          "text": "pompously stomping on free expression",
+          "source": "s3",
+          "where": "article text, line 212"
+        }
+      ]
     }
   ]
 }
