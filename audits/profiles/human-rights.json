@@ -1,10 +1,12 @@
 {
   "id": "human-rights",
   "name": "Human rights",
-  "auditedAt": "2026-11-24",
-  "auditor": "claude-sonnet-5-5",
-  "rules": 7,
-  "scope": "Human rights as the Stanford and Internet Encyclopedias of Philosophy, Britannica and the UN's own accounts define them: moral rights held by every person simply as a human being, protected by national and international law, and codified since 1948 in the Universal Declaration of Human Rights and the two 1966 covenants (the International Bill of Human Rights), with their philosophical grounding in natural-rights theory (Locke) and Kantian dignity and agency (Kant, Gewirth, Shue, Griffin). It covers the doctrine that individuals hold universal civil, political, economic, social and cultural rights, and the international system built on it. It excludes the work of particular NGOs, parties or governments that invoke human rights, other ideologies' own rights doctrines (liberalism, socialism) except where these sources tie them to human rights, and critics of human rights.",
+  "auditedAt": "2026-12-02",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "rules": 8,
   "aliases": [],
   "keyFigures": [
     {
@@ -12,67 +14,79 @@
       "last": "Kant",
       "role": "Source of the equality and moral-autonomy themes in justifications of human rights",
       "wikipedia": "https://en.wikipedia.org/wiki/Immanuel_Kant",
-      "source": "s2",
-      "quote": "The 18th. Century German philosopher, Immanuel Kant provides such an account."
-    },
-    {
-      "first": "Alan",
-      "last": "Gewirth",
-      "role": "Grounds basic human rights in rationally purposive agency",
-      "wikipedia": "https://en.wikipedia.org/wiki/Alan_Gewirth",
-      "source": "s2",
-      "quote": "The moral philosopher Alan Gewirth (1978, 1982) has further developed upon such themes."
-    },
-    {
-      "first": "Henry",
-      "last": "Shue",
-      "role": "Argues human rights protect basic rights to security and subsistence",
-      "wikipedia": "https://en.wikipedia.org/wiki/Henry_Shue",
-      "source": "s1",
-      "quote": "Henry Shue suggests that human rights concern the"
-    },
-    {
-      "first": "James",
-      "last": "Griffin",
-      "role": "Grounds human rights in personhood (agency and autonomy)",
-      "wikipedia": "https://en.wikipedia.org/wiki/James_Griffin_(philosopher)",
-      "source": "s1",
-      "quote": "As James Griffin says, human rights should be understood as"
+      "evidence": [
+        {
+          "source": "s2",
+          "quote": "Kant bestows upon contemporary human rights’ theory the ideal of a potentially universal community of rational individuals"
+        },
+        {
+          "source": "s2",
+          "quote": "Kant provides a means for justifying human rights as the basis for self-determination"
+        },
+        {
+          "source": "s2",
+          "quote": "Many of the central themes first expressed within Kant’s moral philosophy remain highly prominent in contemporary philosophical justifications of human rights"
+        }
+      ]
     }
   ],
   "keyWorks": [
     {
       "title": "Universal Declaration of Human Rights",
       "work": "s4",
-      "source": "s2",
-      "quote": "The Universal Declaration of Human Rights (UDHR) was adopted by the UN General Assembly on 10th. December 1948"
+      "evidence": [
+        {
+          "source": "s4",
+          "quote": "Proclaims this Universal Declaration of Human Rights as a common standard of achievement for all peoples and all nations"
+        },
+        {
+          "source": "s8",
+          "quote": "The Universal Declaration of Human Rights (UDHR), adopted by the UN General Assembly in 1948, was the first legal document to set out the fundamental human rights to be universally protected."
+        }
+      ]
     },
     {
       "title": "International Covenant on Civil and Political Rights",
       "work": "s5",
-      "source": "s7",
-      "quote": "the International Covenant on Civil and Political Rights and its two Optional Protocols"
+      "evidence": [
+        {
+          "source": "s7",
+          "quote": "The UDHR, together with the International Covenant on Civil and Political Rights and its two Optional Protocols (on the complaints procedure and on the death penalty) and the International Covenant on Economic, Social and Cultural Rights and its Optional Protocol, form the so-called International Bill of Human Rights"
+        },
+        {
+          "source": "s1",
+          "quote": "European Convention on Human Rights and in Article 8 of the International Covenant on Civil and Political Rights exists because these treaties establish it"
+        }
+      ]
     },
     {
       "title": "International Covenant on Economic, Social and Cultural Rights",
       "work": "s6",
-      "source": "s7",
-      "quote": "The International Covenant on Economic, Social and Cultural Rights entered into force in 1976"
+      "evidence": [
+        {
+          "source": "s7",
+          "quote": "The UDHR, together with the International Covenant on Civil and Political Rights and its two Optional Protocols (on the complaints procedure and on the death penalty) and the International Covenant on Economic, Social and Cultural Rights and its Optional Protocol, form the so-called International Bill of Human Rights"
+        },
+        {
+          "source": "s2",
+          "quote": "As I noted earlier, the UDHR has been further supplemented by such documents as the European Convention for the Protection of Human Rights and Fundamental Freedoms (1953) and the International Covenant on Economic, Social and Cultural Rights (1966)."
+        }
+      ]
     },
     {
       "title": "Declaration of the Rights of Man and the Citizen",
       "author": "French National Assembly",
       "wikipedia": "https://en.wikipedia.org/wiki/Declaration_of_the_Rights_of_Man_and_of_the_Citizen",
-      "source": "s1",
-      "quote": "the French Declaration of the Rights of Man and the Citizen (1789)"
-    },
-    {
-      "title": "Two Treatises of Government",
-      "author": "John Locke",
-      "wikipedia": "https://en.wikipedia.org/wiki/Two_Treatises_of_Government",
-      "authorWikipedia": "https://en.wikipedia.org/wiki/John_Locke",
-      "source": "s2",
-      "quote": "Two Treatises of Government (1688)"
+      "evidence": [
+        {
+          "source": "s1",
+          "quote": "The least controversial family of human rights is civil and political rights. These rights are familiar from historic bills of rights such as the French Declaration of the Rights of Man and the Citizen (1789)"
+        },
+        {
+          "source": "s2",
+          "quote": "enshrined in such documents as the United States’ Declaration of Independence and the French National Assembly’s Declaration of the Rights of Man and Citizen. Similarly, the concept of individual rights continued to resound throughout the 19th. Century exemplified by Mary Wollstencraft’s Vindication of the Rights of Women and other political movements to extend political suffrage to sections of society who had been denied the possession of political and civil rights. The concept of rights had become a vehicle for effecting political change. Though one could argue that the conceptual prerequisites for the defence of human rights had long been in place, a full Declaration of the doctrine of human rights only finally occurred during the 20th. Century"
+        }
+      ]
     }
   ],
   "wikipedia": "https://en.wikipedia.org/wiki/Human_rights",
@@ -132,6 +146,14 @@
       "author": "Office of the UN High Commissioner for Human Rights",
       "url": "https://www.ohchr.org/en/what-are-human-rights",
       "usedFor": "Universality, inalienability and indivisibility of human rights"
+    },
+    {
+      "id": "s10",
+      "kind": "scholarly",
+      "title": "Universal Human Rights in Theory and Practice (Cornell University Press, 2013)",
+      "author": "Jack Donnelly",
+      "url": "https://archive.org/details/donnelly-jack-universal-human-rights-in-theory-and-practice-2013-cornell-university-press-libgen.li",
+      "usedFor": "Scholarly account of the concept, justification and history of human rights, including Kant's political theory and the 1789 Declaration"
     }
   ],
   "answers": {
@@ -172,13 +194,13 @@
     "avoid-deficit-stimulus": {"value":null,"rationale":"","sources":[]},
     "ban-cartels": {"value":null,"rationale":"","sources":[]},
     "ban-cattle-slaughter": {"value":null,"rationale":"","sources":[]},
-    "ban-extremist-parties": {"value":null,"rationale":"","sources":[]},
+    "ban-extremist-parties": {"value":1,"rationale":"UDHR art. 30: \"Nothing in this Declaration may be interpreted as implying for any State, group or person any right to engage in any activity or to perform any act aimed at the destruction of any of the rights and freedoms set forth herein.\" The text denies a right to destroy rights; it does not mention parties or the constitutional order, so the support is indirect.","sources":["s4"]},
     "ban-interest": {"value":null,"rationale":"","sources":[]},
     "ban-patents-on-life": {"value":null,"rationale":"","sources":[]},
     "ban-spanking": {"value":null,"rationale":"","sources":[]},
     "basic-income": {"value":null,"rationale":"","sources":[]},
     "bound-labor": {"value":-2,"rationale":"UDHR Article 4 bars slavery and servitude and Article 13 gives freedom of movement and residence; ICCPR Article 8 bars servitude and forced labour. Forbidding farmers to leave an estate contradicts them.","sources":["s4","s5"]},
-    "boycott-minority-shops": {"value":null,"rationale":"","sources":[]},
+    "boycott-minority-shops": {"value":-2,"rationale":"UDHR art. 2: \"Everyone is entitled to all the rights and freedoms set forth in this Declaration, without distinction of any kind, such as race, colour, sex, language, religion, political or other opinion, national or social origin, property, birth or other status.\" Refusing to shop at a religious minority's stores is a distinction on grounds of religion.","sources":["s4"]},
     "budget-needs-parliament": {"value":null,"rationale":"","sources":[]},
     "build-apartments-freely": {"value":null,"rationale":"","sources":[]},
     "bypass-parties-groups": {"value":null,"rationale":"","sources":[]},
@@ -191,7 +213,7 @@
     "central-planning": {"value":null,"rationale":"","sources":[]},
     "change-traditions-that-no-longer-suit": {"value":null,"rationale":"","sources":[]},
     "character-from-environment": {"value":null,"rationale":"","sources":[]},
-    "charity-over-state-aid": {"value":null,"rationale":"","sources":[]},
+    "charity-over-state-aid": {"value":-1,"rationale":"Donnelly: \"economic and social rights are systematically violated in significant measure because they still are seen as not really matters of basic rights but considerations of justice, charity, or utility.\" He treats social provision as a matter of rights rather than charity; he does not compare charity with state programmes on effectiveness.","sources":["s10"]},
     "church-by-bishops": {"value":null,"rationale":"","sources":[]},
     "citizens-assembly": {"value":null,"rationale":"","sources":[]},
     "citizenship-by-descent": {"value":null,"rationale":"","sources":[]},
@@ -226,12 +248,12 @@
     "cooperative-communities": {"value":null,"rationale":"","sources":[]},
     "corporate-influence": {"value":null,"rationale":"","sources":[]},
     "corporatist-bargaining": {"value":null,"rationale":"","sources":[]},
-    "correct-racial-injustice": {"value":null,"rationale":"","sources":[]},
+    "correct-racial-injustice": {"value":1,"rationale":"Donnelly: \"Equal protection requires active efforts to insure that members of all groups enjoy the\" rights they formally hold, and \"At minimum this requires efforts to assure that people are not excluded from goods, services, and opportunities.\" The text does not speak of historical racial injustice in particular, so this is a lean.","sources":["s10"]},
     "country-wealth-only-from-land": {"value":null,"rationale":"","sources":[]},
-    "courts-bound-by-majority": {"value":null,"rationale":"","sources":[]},
+    "courts-bound-by-majority": {"value":-2,"rationale":"Human-rights doctrine as Dworkin's \"rights as trumps\": \"a minority’s possession of rights against discriminatory treatment should trump any and all considerations of the possible benefits that the majority would derive from discriminating against the minority group.\"","sources":["s2"]},
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
     "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
-    "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
+    "criminalize-homosexuality": {"value":-2,"rationale":"Donnelly, ch. 16 on sexual minorities: \"discrimination against sexual minorities cannot be justified from a human rights perspective,\" and \"They are human beings exercising their rights of personal autonomy to behave as they choose, and to associate, in public and private, with whom they choose.\" He also describes criminalising intimate behaviour as part of the discrimination he opposes: \"In many countries, the intimate behavior and loving relationships of sexual minorities are defined as crimes.\"","sources":["s10"]},
     "culture-before-state": {"value":null,"rationale":"","sources":[]},
     "cultures-equal-different": {"value":null,"rationale":"","sources":[]},
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
@@ -247,7 +269,7 @@
     "delink-world-market": {"value":null,"rationale":"","sources":[]},
     "democracy-becomes-oligarchy": {"value":null,"rationale":"","sources":[]},
     "democracy-best": {"value":null,"rationale":"","sources":[]},
-    "democracy-is-procedure": {"value":null,"rationale":"","sources":[]},
+    "democracy-is-procedure": {"value":-1,"rationale":"Donnelly: the Universal Declaration model \"must reflect a robust conception of democratic political control\". He treats fair procedures as one part of democracy, not the whole, so the support against the statement is partial.","sources":["s10"]},
     "democracy-needs-political-clash": {"value":null,"rationale":"","sources":[]},
     "democratic-peace": {"value":null,"rationale":"","sources":[]},
     "dense-cities": {"value":null,"rationale":"","sources":[]},
@@ -256,7 +278,7 @@
     "dictatorship-of-proletariat": {"value":null,"rationale":"","sources":[]},
     "direct-action": {"value":null,"rationale":"","sources":[]},
     "direct-election-head-of-state": {"value":null,"rationale":"","sources":[]},
-    "direct-votes": {"value":null,"rationale":"","sources":[]},
+    "direct-votes": {"value":0,"rationale":"ICCPR art. 25: citizens have the right \"To take part in the conduct of public affairs, directly or through freely chosen representatives\". The text accepts direct and representative participation alike and does not prefer direct votes on major laws.","sources":["s5"]},
     "discourage-race-mixing": {"value":-2,"rationale":"UDHR Article 16(1) gives men and women of full age the right to marry and found a family without any limitation due to race, nationality or religion; official discouragement of marriages across racial lines runs against it.","sources":["s4"]},
     "disparate-impact-discrimination": {"value":null,"rationale":"","sources":[]},
     "disputed-territory-plebiscite": {"value":null,"rationale":"","sources":[]},
@@ -265,12 +287,12 @@
     "distribution-by-process": {"value":null,"rationale":"","sources":[]},
     "diversity-weakens-cohesion": {"value":null,"rationale":"","sources":[]},
     "divine-source-of-authority": {"value":null,"rationale":"","sources":[]},
-    "divinely-chosen-superior-people": {"value":null,"rationale":"","sources":[]},
+    "divinely-chosen-superior-people": {"value":-2,"rationale":"Donnelly: \"Liberal neutrality, however, is not—cannot be—neutral with respect to claims that some groups of human beings are categorically superior\" to others, \"and thus have different basic rights.\" The statement claims one people is superior to all others, which the source rejects.","sources":["s10"]},
     "domestic-violence-symmetry": {"value":null,"rationale":"","sources":[]},
     "dominated-front": {"value":null,"rationale":"","sources":[]},
     "domination-women-nature": {"value":null,"rationale":"","sources":[]},
     "drastic-climate-action": {"value":null,"rationale":"","sources":[]},
-    "duties-before-rights": {"value":null,"rationale":"","sources":[]},
+    "duties-before-rights": {"value":-2,"rationale":"Donnelly: \"One has the same human rights whether or not one discharges one’s duties to society.\" Rights are not conditional on duties to the community.","sources":["s10"]},
     "dynastic-succession": {"value":null,"rationale":"","sources":[]},
     "economic-freedom": {"value":null,"rationale":"","sources":[]},
     "economic-self-sufficiency": {"value":null,"rationale":"","sources":[]},
@@ -278,12 +300,14 @@
     "educated-out-of-touch": {"value":null,"rationale":"","sources":[]},
     "elective-rulers": {"value":null,"rationale":"","sources":[]},
     "elite-replacement": {"value":null,"rationale":"","sources":[]},
-    "emergency-suspend-protections": {"value":null,"rationale":"","sources":[]},
+    "emergency-suspend-protections": {"value":0,"rationale":"ICCPR art. 4 permits derogation in a declared public emergency only \"to the extent strictly required by the exigencies of the situation\", and lists rights that may not be derogated from. The text allows emergency measures but limits them strictly; it does not name defeating internal enemies as a purpose.","sources":["s5"]},
     "empower-international-orgs": {"value":null,"rationale":"","sources":[]},
     "encourage-eccentricity": {"value":null,"rationale":"","sources":[]},
+    "end-colonial-rule": {"value":2,"rationale":"ICCPR art. 1: \"All peoples have the right of self-determination. By virtue of that right they freely determine their political status and freely pursue their economic, social and cultural development.\"","sources":["s5"]},
     "end-foreign-alliances": {"value":null,"rationale":"","sources":[]},
-    "end-racial-preferences": {"value":null,"rationale":"","sources":[]},
-    "entrenched-bill-of-rights": {"value":null,"rationale":"","sources":[]},
+    "end-racial-preferences": {"value":-1,"rationale":"Donnelly: \"Equal protection requires active efforts to insure that members of all groups enjoy the\" rights they formally hold, and he describes \"affirmative action\" as a stronger form of equal protection. The source supports active measures for disadvantaged groups, so it leans against abolishing race-based affirmative action; the text does not mention race-based preferences in terms.","sources":["s10"]},
+    "entrenched-bill-of-rights": {"value":1,"rationale":"Donnelly: \"Limited government should not, however, be confused with government limited by the human rights of its citizens\". The text supports government limited by rights; it does not address whether the bill must be hard to amend.","sources":["s10"]},
+    "enumerated-powers-only": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
     "equal-moral-worth": {"value":2,"rationale":"UDHR Article 7: all are equal before the law and entitled without discrimination to equal protection; Article 1 says all are born equal in dignity and rights. Covenant Article 26 repeats it.","sources":["s4","s5"]},
@@ -308,10 +332,10 @@
     "fiscal-rules-binding": {"value":null,"rationale":"","sources":[]},
     "flat-income-tax": {"value":null,"rationale":"","sources":[]},
     "force-to-prevent-secession": {"value":null,"rationale":"","sources":[]},
-    "force-without-un": {"value":null,"rationale":"","sources":[]},
-    "foreign-land-ownership": {"value":null,"rationale":"","sources":[]},
+    "force-without-un": {"value":-1,"rationale":"Donnelly on unauthorized armed intervention: \"Interventions not authorized by the Security Council may undermine respect for international law and order even if they have genuinely humanitarian motivations and consequences.\" He also calls the moral case for humanitarian intervention one that \"should not be ignored,\" so the position is mixed, leaning against optional Council approval.","sources":["s10"]},
+    "foreign-land-ownership": {"value":-1,"rationale":"UDHR art. 17: \"Everyone has the right to own property alone as well as in association with others.\" UDHR art. 2: \"Everyone is entitled to all the rights and freedoms set forth in this Declaration, without distinction of any kind, such as race, colour, sex, language, religion, political or other opinion, national or social origin, property, birth or other status.\" Read together, a ban on foreigners owning land is a distinction the text does not allow. The text does not mention land purchase by foreigners specifically.","sources":["s4"]},
     "foreign-partition-plot": {"value":null,"rationale":"","sources":[]},
-    "foreign-policy-non-interference": {"value":null,"rationale":"","sources":[]},
+    "foreign-policy-non-interference": {"value":0,"rationale":"Donnelly: \"Nonintervention is the duty correlative to the rights of sovereignty,\" and \"The legal presumption against intervention, however, can be overcome.\" He treats nonintervention as the legal default but holds that humanitarian intervention can be justified, so the position is mixed.","sources":["s10"]},
     "foreign-residents-local-vote": {"value":null,"rationale":"","sources":[]},
     "foreign-takeover-block": {"value":null,"rationale":"","sources":[]},
     "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[]},
@@ -337,7 +361,7 @@
     "government-nudges": {"value":null,"rationale":"","sources":[]},
     "gradual-change": {"value":null,"rationale":"","sources":[]},
     "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
-    "harm-principle": {"value":null,"rationale":"","sources":[]},
+    "harm-principle": {"value":1,"rationale":"Donnelly: \"Personal liberty, especially the liberty to choose and pursue one’s own life, clearly is entailed by the idea of equal respect. For the state to interfere in matters of personal morality would be to treat the life plans and values of some as superior to others.\" He defends personal liberty against state interference in personal morality but does not state the harm test itself, so the support is partial.","sources":["s10"]},
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
     "hereditarian-race": {"value":null,"rationale":"","sources":[]},
@@ -373,13 +397,13 @@
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":-2,"rationale":"UDHR Article 16(1) says marriage is a right without any limitation due to race, nationality or religion; a law restricting marriage between religions contradicts it.","sources":["s4"]},
     "internal-colonialism": {"value":null,"rationale":"","sources":[]},
-    "international-criminal-courts": {"value":null,"rationale":"","sources":[]},
+    "international-criminal-courts": {"value":1,"rationale":"Donnelly: \"The ICC, which was created in 2002, is a permanent tribunal that provides individual criminal liability for genocide, crimes against humanity, and war crimes. The symbolic significance of individual accountability for particularly egregious, systematic violations of human rights is undoubtedly great.\" He also calls the wider regime \"very odd\" and says it lacks a clear institutional focus, so support is qualified.","sources":["s10"]},
     "internet-shutdowns": {"value":null,"rationale":"","sources":[]},
     "intersecting-oppressions": {"value":null,"rationale":"","sources":[]},
     "intervene-in-bloc": {"value":null,"rationale":"","sources":[]},
     "islam-incompatible": {"value":null,"rationale":"","sources":[]},
     "jewish-state-israel": {"value":null,"rationale":"","sources":[]},
-    "job-guarantee": {"value":null,"rationale":"","sources":[]},
+    "job-guarantee": {"value":1,"rationale":"ICESCR art. 6(1): the States \"recognize the right to work, which includes the right of everyone to the opportunity to gain his living by work which he freely chooses or accepts, and will take appropriate steps to safeguard this right.\" The covenant commits states to safeguard work, not to act as employer of last resort.","sources":["s6"]},
     "keep-colonial-borders": {"value":null,"rationale":"","sources":[]},
     "keep-nuclear-weapons": {"value":null,"rationale":"","sources":[]},
     "keep-public-institutions-small": {"value":null,"rationale":"","sources":[]},
@@ -419,13 +443,13 @@
     "means-match-ends": {"value":null,"rationale":"","sources":[]},
     "media-academia-power": {"value":null,"rationale":"","sources":[]},
     "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
-    "military-force-beyond-defence": {"value":null,"rationale":"","sources":[]},
-    "military-force-for-human-rights": {"value":null,"rationale":"","sources":[]},
+    "military-force-beyond-defence": {"value":1,"rationale":"Donnelly: \"The moral arguments for humanitarian intervention, however, should not be ignored.\" He treats force against genocide as a purpose beyond national defence that can be justified, though he treats unauthorised intervention as problematic.","sources":["s10"]},
+    "military-force-for-human-rights": {"value":-1,"rationale":"Donnelly: \"Current norms of state sovereignty prohibit states from acting coercively abroad against virtually all violations of human rights—genocide being the exception that proves the rule.\" He also says foreign states are \"not even at liberty to use more than persuasive means on behalf of foreign victims.\" Force is treated as allowed only against genocide.","sources":["s10"]},
     "military-guardian-role": {"value":null,"rationale":"","sources":[]},
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
     "military-superiority": {"value":null,"rationale":"","sources":[]},
     "minority-conspiracy": {"value":null,"rationale":"","sources":[]},
-    "minority-language-support": {"value":null,"rationale":"","sources":[]},
+    "minority-language-support": {"value":1,"rationale":"ICCPR art. 27: \"In those States in which ethnic, religious or linguistic minorities exist, persons belonging to such minorities shall not be denied the right, in community with the other members of their group, to enjoy their own culture, to profess and practise their own religion, or to use their own language.\" The text protects use of minority languages but does not require public support.","sources":["s5"]},
     "minority-territorial-autonomy": {"value":null,"rationale":"","sources":[]},
     "minority-veto": {"value":null,"rationale":"","sources":[]},
     "mixed-constitution": {"value":null,"rationale":"","sources":[]},
@@ -433,6 +457,7 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":null,"rationale":"","sources":[]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
@@ -441,19 +466,19 @@
     "nation-first": {"value":null,"rationale":"","sources":[]},
     "national-church-status": {"value":null,"rationale":"","sources":[]},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
-    "national-law-over-international": {"value":null,"rationale":"","sources":[]},
+    "national-law-over-international": {"value":-2,"rationale":"\"The moral justification of human rights is thought to precede considerations of strict national sovereignty.\" and \"Appeals to national sovereignty should not provide a legitimate means for nation-states to permanently opt out of their fundamental human rights-based commitments.\" The text does not name constitutional precedence specifically, but it rejects sovereignty as a means of opting out.","sources":["s2"]},
     "national-mission": {"value":null,"rationale":"","sources":[]},
     "national-rebirth": {"value":null,"rationale":"","sources":[]},
     "national-resource-control": {"value":2,"rationale":"ICCPR and ICESCR Article 1(2): peoples may, for their own ends, freely dispose of their natural wealth and resources.","sources":["s5","s6"]},
-    "national-self-determination": {"value":null,"rationale":"","sources":[]},
-    "native-born-offices": {"value":null,"rationale":"","sources":[]},
+    "national-self-determination": {"value":1,"rationale":"ICCPR art. 1: \"All peoples have the right of self-determination. By virtue of that right they freely determine their political status\". Donnelly accepts \"the right of peoples to self-determination\" as the one recognised group human right. The sources do not say that a people which regards itself as a nation has a right to a state of its own, so the support is partial.","sources":["s5","s10"]},
+    "native-born-offices": {"value":-1,"rationale":"ICCPR art. 25: citizens have the right \"(c) To have access, on general terms of equality, to public service in his country.\" A reservation of offices for native-born citizens departs from general equality of access.","sources":["s5"]},
     "natural-rulers": {"value":-2,"rationale":"UDHR Article 21(2) gives everyone the right of equal access to public service in their country, and Article 2 bars distinction by birth; reserving government to those born with an aptitude contradicts that.","sources":["s4"]},
     "nature-as-capital": {"value":null,"rationale":"","sources":[]},
     "nature-intrinsic-value": {"value":null,"rationale":"","sources":[]},
     "negative-income-tax": {"value":null,"rationale":"","sources":[]},
     "neither-capitalism-nor-communism": {"value":null,"rationale":"","sources":[]},
     "never-kill-self-defence": {"value":null,"rationale":"","sources":[]},
-    "night-watchman-state": {"value":null,"rationale":"","sources":[]},
+    "night-watchman-state": {"value":-2,"rationale":"Donnelly: \"A liberalism compatible with the Universal Declaration model must be strongly egalitarian, must actively embrace an extensive system of economic and social rights, and must reflect a robust conception of democratic political control.\" A state limited to protection from physical violence is rejected.","sources":["s10"]},
     "no-bailouts": {"value":null,"rationale":"","sources":[]},
     "no-business-privileges": {"value":null,"rationale":"","sources":[]},
     "no-central-bank": {"value":null,"rationale":"","sources":[]},
@@ -468,6 +493,7 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":-2,"rationale":"UDHR Article 21(3) says the will of the people shall be expressed in periodic and genuine elections, and ICCPR Article 25(b) guarantees the right to vote and be elected; replacing elections by lotteries contradicts that.","sources":["s4","s5"]},
     "one-party-rule": {"value":-2,"rationale":"UDHR Article 21(3) bases government on genuine periodic elections by universal suffrage and Article 20 protects freedom of association; ICCPR Article 25 guarantees the right to vote and be elected. An exclusive right to lead for one party contradicts these.","sources":["s4","s5"]},
@@ -476,7 +502,7 @@
     "online-participation": {"value":null,"rationale":"","sources":[]},
     "open-borders": {"value":null,"rationale":"","sources":[]},
     "open-government-data": {"value":null,"rationale":"","sources":[]},
-    "open-lgbt-military-service": {"value":null,"rationale":"","sources":[]},
+    "open-lgbt-military-service": {"value":1,"rationale":"Donnelly quotes a list of discriminations against gay people, including \"forbids us from serving our country in the armed forces,\" and writes that the description \"remains largely accurate.\" He treats the armed-forces ban as discrimination; \"The moral and conceptual case for extending nondiscrimination protection to gay men, lesbians, and other sexual minorities is overwhelming.\"","sources":["s10"]},
     "opposition-only-legal-channels": {"value":null,"rationale":"","sources":[]},
     "organic-representation": {"value":null,"rationale":"","sources":[]},
     "paid-care-work": {"value":null,"rationale":"","sources":[]},
@@ -524,7 +550,7 @@
     "production-for-use": {"value":null,"rationale":"","sources":[]},
     "profit-exploitation": {"value":null,"rationale":"","sources":[]},
     "prohibit-child-medical-transition": {"value":null,"rationale":"","sources":[]},
-    "promote-democracy-abroad": {"value":null,"rationale":"","sources":[]},
+    "promote-democracy-abroad": {"value":0,"rationale":"Donnelly: \"international human rights norms require democratic government,\" and \"The struggle for liberal democracy is a struggle for human rights.\" But he criticises \"unilateral universalism\" in US foreign policy as \"perverse,\" so the source does not clearly endorse governments promoting democracy abroad.","sources":["s10"]},
     "promote-ethnic-return-migration": {"value":null,"rationale":"","sources":[]},
     "promulgated-standing-laws": {"value":2,"rationale":"UDHR preamble: human rights should be protected by the rule of law; Article 11(2) bars penalties under law not in force at the time; Article 10 gives hearings before independent and impartial tribunals.","sources":["s4"]},
     "pronatalist-incentives": {"value":null,"rationale":"","sources":[]},
@@ -534,21 +560,22 @@
     "property-serves-common-good": {"value":null,"rationale":"","sources":[]},
     "proportional-representation": {"value":null,"rationale":"","sources":[]},
     "protect-kin-minorities": {"value":null,"rationale":"","sources":[]},
-    "public-access-to-information": {"value":null,"rationale":"","sources":[]},
+    "public-access-to-information": {"value":1,"rationale":"ICCPR art. 19(2): \"freedom to seek, receive and impart information and ideas of all kinds.\" The text does not name government records, so this is a lean from a general right to information.","sources":["s5"]},
     "public-money-creation": {"value":null,"rationale":"","sources":[]},
     "public-ownership": {"value":null,"rationale":"","sources":[]},
     "public-service-media": {"value":null,"rationale":"","sources":[]},
     "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
     "punish-blasphemy": {"value":null,"rationale":"","sources":[]},
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
-    "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
-    "race-social-construct": {"value":null,"rationale":"","sources":[]},
+    "race-based-immigration-restrictions": {"value":-2,"rationale":"UDHR art. 2: \"Everyone is entitled to all the rights and freedoms set forth in this Declaration, without distinction of any kind, such as race, colour, sex, language, religion, political or other opinion, national or social origin, property, birth or other status.\" Restricting immigration by race is a distinction of the kind the text rules out.","sources":["s4"]},
+    "race-social-construct": {"value":1,"rationale":"Donnelly, footnote on sexual minorities: \"although, of course, racial identity is largely socially constructed.\" The text does not address scientific basis, so this is a lean from a passing remark.","sources":["s10"]},
     "racial-community-economic-control": {"value":null,"rationale":"","sources":[]},
     "racial-franchise": {"value":-2,"rationale":"UDHR Article 21(3) requires elections by universal and equal suffrage, and Article 2 bars distinction by race; a vote limited to one ethnic group contradicts both.","sources":["s4"]},
     "racial-group-interests": {"value":null,"rationale":"","sources":[]},
     "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
     "racial-pride": {"value":null,"rationale":"","sources":[]},
     "racial-segregation-law": {"value":-2,"rationale":"UDHR Article 2 grants every right without distinction of race, and Article 7 gives equal protection against discrimination; ICCPR Article 26 requires the law to prohibit discrimination on grounds such as race. A law enforcing segregation contradicts these.","sources":["s4","s5"]},
+    "racial-superiority": {"value":-2,"rationale":"UDHR art. 1: \"All human beings are born free and equal in dignity and rights.\"","sources":["s4"]},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":1,"rationale":"ICESCR Article 7(a)(ii) requires remuneration giving all workers a decent living for themselves and their families; it names no legal minimum wage, so the support is for the substance.","sources":["s6","s4"]},
     "reason-over-faith": {"value":null,"rationale":"","sources":[]},
@@ -557,7 +584,7 @@
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
     "recognize-territorial-claims-from-conquest": {"value":null,"rationale":"","sources":[]},
     "reduce-immigration": {"value":null,"rationale":"","sources":[]},
-    "refugee-return": {"value":null,"rationale":"","sources":[]},
+    "refugee-return": {"value":1,"rationale":"UDHR art. 13(2): \"Everyone has the right to leave any country, including his own, and to return to his country.\" The text grants a right to return to one's country; it does not mention former homes.","sources":["s4"]},
     "refuse-lender-austerity": {"value":null,"rationale":"","sources":[]},
     "refuse-to-join-illegitimate-government": {"value":null,"rationale":"","sources":[]},
     "region-keeps-system": {"value":null,"rationale":"","sources":[]},
@@ -582,7 +609,7 @@
     "rent-control": {"value":null,"rationale":"","sources":[]},
     "replace-appointed-officials": {"value":null,"rationale":"","sources":[]},
     "representatives-worker-pay": {"value":null,"rationale":"","sources":[]},
-    "reserved-seats-excluded-groups": {"value":null,"rationale":"","sources":[]},
+    "reserved-seats-excluded-groups": {"value":1,"rationale":"Donnelly: \"Equal protection requires active efforts to insure that members of all groups enjoy the\" rights they formally hold, and in its stronger forms \"affirmative action\" seeks full incorporation of targeted groups. The text does not mention reserved seats in elected bodies, so this is a lean, not a direct answer.","sources":["s10"]},
     "residents-only-property": {"value":null,"rationale":"","sources":[]},
     "resist-lawless-ruler": {"value":null,"rationale":"","sources":[]},
     "resist-oppression-despite-death": {"value":null,"rationale":"","sources":[]},
@@ -590,11 +617,11 @@
     "restore-past-order": {"value":null,"rationale":"","sources":[]},
     "restrict-conversion": {"value":-2,"rationale":"UDHR Article 18 includes the freedom to change one's religion or belief, and ICCPR Article 18(2) bars coercion impairing it; legal restriction of conversion contradicts them.","sources":["s4","s5"]},
     "restrict-foreign-funding": {"value":null,"rationale":"","sources":[]},
-    "restrict-freedoms-for-growth": {"value":null,"rationale":"","sources":[]},
+    "restrict-freedoms-for-growth": {"value":-2,"rationale":"Donnelly, section \"Development-Rights Tradeoffs\": \"Such arguments, however, are tragically misguided.\" and \"Categorical tradeoffs, however, are almost always unnecessary and often positively harmful.\" He says human-rights tradeoffs \"are not development imperatives but policy choices\".","sources":["s10"]},
     "restrict-hate-speech": {"value":1,"rationale":"ICCPR Article 20(2): advocacy of national, racial or religious hatred that incites discrimination, hostility or violence shall be prohibited by law. The covenant restricts incitement, narrower than all hate speech, while protecting expression otherwise.","sources":["s5"]},
     "restrict-indigenous-settlement": {"value":null,"rationale":"","sources":[]},
     "restrict-private-adult-pornography-access": {"value":null,"rationale":"","sources":[]},
-    "restrict-strikes-picketing": {"value":null,"rationale":"","sources":[]},
+    "restrict-strikes-picketing": {"value":-1,"rationale":"ICESCR: \"(d) The right to strike, provided that it is exercised in conformity with the laws of the particular country.\" The covenant protects the right to strike and allows only restrictions \"prescribed by law\", so it does not endorse restricting strikes generally.","sources":["s6"]},
     "restrict-technology-exports-to-rivals": {"value":null,"rationale":"","sources":[]},
     "restructure-world-economy": {"value":null,"rationale":"","sources":[]},
     "results-over-ideology": {"value":null,"rationale":"","sources":[]},
@@ -607,7 +634,7 @@
     "rich-countries-aid-poor": {"value":1,"rationale":"ICESCR Article 2(1) commits each state to act through international assistance and cooperation, especially economic and technical, to realise the rights; it states a duty of states to cooperate, not a specific duty on rich states to give substantial aid.","sources":["s6"]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
-    "right-to-secede": {"value":null,"rationale":"","sources":[]},
+    "right-to-secede": {"value":-1,"rationale":"Donnelly: \"the so-called right of peoples to self-determination is, in practice, a right of peoples subject to colonization by a geographically noncontiguous and culturally or ethnically distinct power.\" On this reading the right is limited to colonial peoples, not regions within a state, so the text leans against a general right to secede; the text does not address secession directly.","sources":["s10"]},
     "rights-where-you-live": {"value":null,"rationale":"","sources":[]},
     "rule-by-example": {"value":null,"rationale":"","sources":[]},
     "ruling-class-consent": {"value":null,"rationale":"","sources":[]},
@@ -615,9 +642,9 @@
     "sacred-nation": {"value":null,"rationale":"","sources":[]},
     "sacred-ruler": {"value":null,"rationale":"","sources":[]},
     "sacrifice-heritage": {"value":null,"rationale":"","sources":[]},
-    "same-sex-marriage": {"value":null,"rationale":"","sources":[]},
+    "same-sex-marriage": {"value":1,"rationale":"Donnelly quotes a list of discriminations against gay people, including \"Our society forbids gay people to marry,\" and writes, \"Sadly, although twenty years old, this description remains largely accurate.\" He treats the marriage ban as discrimination, and says \"The moral and conceptual case for extending nondiscrimination protection to gay men, lesbians, and other sexual minorities is overwhelming.\"","sources":["s10"]},
     "say-in-proportion-to-effect": {"value":null,"rationale":"","sources":[]},
-    "school-vouchers": {"value":null,"rationale":"","sources":[]},
+    "school-vouchers": {"value":1,"rationale":"ICESCR art. 13(3): States undertake \"to have respect for the liberty of parents and, when applicable, legal guardians to choose for their children schools, other than those established by the public authorities\". The text supports parental choice of non-state schools but does not mention vouchers.","sources":["s6"]},
     "scripture-inerrant": {"value":null,"rationale":"","sources":[]},
     "scripture-judged-by-women": {"value":null,"rationale":"","sources":[]},
     "second-chamber": {"value":null,"rationale":"","sources":[]},
@@ -630,8 +657,9 @@
     "settler-state-colonial": {"value":null,"rationale":"","sources":[]},
     "sex-ed-in-schools": {"value":null,"rationale":"","sources":[]},
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
-    "shared-human-nature": {"value":null,"rationale":"","sources":[]},
+    "shared-human-nature": {"value":2,"rationale":"Donnelly: \"The source of human rights is man’s moral nature, which is only loosely linked to scientifically ascertainable needs\"; he treats the \"human nature\" that grounds human rights as \"a prescriptive moral account of human possibility\".","sources":["s10"]},
     "shared-marital-authority": {"value":2,"rationale":"UDHR Article 16(1) gives men and women equal rights as to marriage, during marriage and at its dissolution; ICCPR Article 23(4) requires equality of rights and responsibilities of spouses.","sources":["s4","s5"]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
@@ -662,7 +690,7 @@
     "state-laws-apply-online": {"value":null,"rationale":"","sources":[]},
     "state-promotes-atheism": {"value":-2,"rationale":"ICCPR Article 18(4) requires respect for parents' liberty to ensure their children's religious and moral education in line with their own convictions, and Article 18 protects freedom of belief; state education that promotes atheism contradicts it.","sources":["s5","s4"]},
     "state-strengthens-encirclement": {"value":null,"rationale":"","sources":[]},
-    "state-supports-good-ways-of-life": {"value":null,"rationale":"","sources":[]},
+    "state-supports-good-ways-of-life": {"value":-2,"rationale":"Donnelly, on equal concern and respect: \"It must not constrain liberty on the ground that one citizen’s conception of the good life is nobler or superior to another’s.\" He adds that \"For the state to interfere in matters of personal morality would be to treat the life plans and values of some as superior to others.\"","sources":["s10"]},
     "stay-neutral-between-blocs": {"value":null,"rationale":"","sources":[]},
     "strong-leader": {"value":null,"rationale":"","sources":[]},
     "student-debt-relief": {"value":null,"rationale":"","sources":[]},
@@ -709,10 +737,11 @@
     "voter-id": {"value":null,"rationale":"","sources":[]},
     "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
     "war-builds-character": {"value":null,"rationale":"","sources":[]},
+    "war-by-public-vote": {"value":null,"rationale":"","sources":[]},
     "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
     "welfare-for-citizens": {"value":-1,"rationale":"UDHR Article 22 gives everyone, as a member of society, the right to social security, and ICESCR Article 2(2) bars discrimination by national origin. ICESCR Article 2(3) lets developing countries limit economic rights for non-nationals, so the rejection is not absolute.","sources":["s4","s6"]},
     "widespread-small-property": {"value":null,"rationale":"","sources":[]},
-    "wife-divorce-without-consent": {"value":null,"rationale":"","sources":[]},
+    "wife-divorce-without-consent": {"value":1,"rationale":"UDHR art. 16(1) gives men and women of full age the right to marry, and \"They are entitled to equal rights as to marriage, during marriage and at its dissolution.\" This supports equal rights at dissolution but does not specifically address divorce without a husband's consent.","sources":["s4"]},
     "withdraw-from-politics": {"value":null,"rationale":"","sources":[]},
     "women-distinct-values": {"value":null,"rationale":"","sources":[]},
     "women-equality-needs-economic-change": {"value":null,"rationale":"","sources":[]},
@@ -734,30 +763,54 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "summary": "Human rights is the doctrine that every person holds basic rights simply as a human being, regardless of citizenship, birth, sex, race or religion, and that states must protect them under law. Its core texts, the Universal Declaration and the two 1966 covenants, cover civil and political rights (life, freedom from torture, fair trial, expression, religion, political participation) and economic, social and cultural rights (work, fair pay, health, education, an adequate standard of living). It treats the rights as universal, inalienable and indivisible, and also protects the self-determination of peoples. Philosophers justify them through natural rights, human dignity and agency.",
-  "notFound": [],
+  "notFound": [
+    {
+      "work": "Two Treatises of Government (Locke), as a key work of human rights",
+      "tried": [
+        {
+          "where": "defining sources s1 (SEP) and s2 (IEP)",
+          "how": "searched for the title and 'Treatises'; the IEP names it in its Locke paragraph and the SEP only in its bibliography, and neither passage names human rights"
+        },
+        {
+          "where": "scholarly books in the local library (Donnelly 2013, Gewirth 1978)",
+          "how": "searched for 'Two Treatises', 'Second Treatise' and 'Treatises of Government'; Donnelly has no mention, and Gewirth cites Locke's secs. 7-13 only in a footnote"
+        }
+      ]
+    }
+  ],
+  "passes": [
+    {
+      "auditor": "claude-sonnet-5-5",
+      "auditedAt": "2026-11-24"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-12-02",
+      "gapException": "more than one key figure, so each figure can belong to one ideology (Brandon, 2026-12-02)"
+    }
+  ],
+  "summary": "Human rights is the doctrine that every human being has basic moral entitlements simply because they are human: universal, inalienable, and not conditional on recognition by any state. Its defining sources ground these rights in human dignity, equality and moral autonomy, with Kant's account of rational agency as a main justification, and record their codification in the Universal Declaration of Human Rights and the two UN Covenants, on civil and political rights and on economic, social and cultural rights.",
+  "scope": "The doctrine of human rights as the philosophical and reference literature defines it (Stanford and Internet Encyclopedias of Philosophy, Britannica, Donnelly's scholarly account) and as the UN instruments state it: the claim that all human beings hold universal, inalienable rights that states must respect and protect and, for economic, social and cultural rights, progressively fulfil. It covers the moral doctrine and its legal codification (the Universal Declaration, the Covenants, the regional conventions the defining sources name beside them). Locke's natural-rights theory is its historical precursor, not a source the defining sources tie to the title. It excludes rights that exist only in one national constitution or statute, the rights claims of particular movements (civil rights, women's rights, animal rights) unless the defining sources treat them as human rights, and the country-specific dossiers and abuse reports by advocates, parties or governments, which record violations rather than state the doctrine.",
   "furtherReading": [
     {
       "title": "Human Rights (Stanford Encyclopedia of Philosophy)",
       "url": "https://plato.stanford.edu/entries/rights-human/",
-      "note": "The standard philosophical overview of what human rights are and how they are justified"
+      "note": "A philosophical overview of what human rights are, their grounds, content and critics."
     },
     {
       "title": "Human Rights (Internet Encyclopedia of Philosophy)",
       "url": "https://iep.utm.edu/hum-rts/",
-      "note": "A readable history and survey of justifications"
-    },
-    {
-      "title": "Universal Declaration of Human Rights",
-      "url": "https://www.un.org/en/about-us/universal-declaration-of-human-rights",
-      "note": "The founding text in full"
+      "note": "The history from natural rights to the UN instruments, and the main philosophical justifications."
     },
     {
       "title": "What are human rights? (OHCHR)",
       "url": "https://www.ohchr.org/en/what-are-human-rights",
-      "note": "A short UN explanation of the principles"
+      "note": "The UN human rights office's short account of universality, inalienability and indivisibility."
+    },
+    {
+      "title": "Human rights (Britannica)",
+      "url": "https://www.britannica.com/topic/human-rights",
+      "note": "A reference entry on the concept, its history and the UN human-rights system."
     }
-  ],
-  "missingStatements": [],
-  "notes": "Answers rest on the UDHR and the two covenants' texts and on SEP/IEP. The Declaration and covenants take no side on many policy questions, which are left null. The ICCPR and ICESCR permit limits on some rights in emergencies or by law, so statements about such limits are null."
+  ]
 }
