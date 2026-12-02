@@ -60,7 +60,9 @@ function judge(file, { shortOk, status } = {}) {
   const head = fs.readFileSync(file).subarray(0, 5).toString("latin1");
   if (head === "%PDF-") {
     const txt = file + ".txt";
-    try { execFileSync("pdftotext", ["-layout", file, txt], { stdio: "ignore" }); } catch { return { ok: false, why: "unreadable PDF" }; }
+    // Reading order, not -layout: -layout interleaved a two-column page line by line, so right quotes failed
+    // (african-socialism, sexism, 2026-12-02).
+    try { execFileSync("pdftotext", [file, txt], { stdio: "ignore" }); } catch { return { ok: false, why: "unreadable PDF" }; }
     const text = fs.readFileSync(txt, "utf8"); fs.rmSync(txt);
     return { ok: true, kind: "pdf", text, why: words(text) < 50 ? "a scan (no text layer)" : "" };
   }

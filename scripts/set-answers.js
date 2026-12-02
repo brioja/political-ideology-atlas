@@ -18,7 +18,7 @@
 // The driver puts them all back when the session ends (lane.js restoreSettled).
 // Each quote in a known answer's rationale ("..." or “...”, three words or more) is checked against the saved copies of
 // the sources the answer cites, as check-quotes.js does, and one not found is printed (the answers are written anyway);
-// and the output ends with the next statements left to search, the first theme's (Brandon, 2026-11-30: sessions ran
+// and the output ends with the next statements left to search, up to 25 of the first theme's (Brandon, 2026-11-30: sessions ran
 // check_quotes before each set_answers and the statements tool after it, a turn each).
 const HELP = `- \`node scripts/set-answers.js <draft> <file | ->\` writes answers into the draft, one per line:
   \`id<TAB>value<TAB>s1,s2<TAB>rationale\` (value -2..2 or null). It checks each line and writes nothing if one fails.
@@ -61,7 +61,9 @@ function closest(sid) {
 const errors = [], answers = {};
 for (const e of entries) {
   const value = e.value === "null" || e.value === null || e.value === "" ? null : Number(e.value);
-  const sources = Array.isArray(e.sources) ? e.sources : String(e.sources || "").split(",").map((s) => s.trim()).filter(Boolean);
+  const sources = (Array.isArray(e.sources) ? e.sources : String(e.sources || "").split(",")).map((s) => String(s).trim())
+    // "none" or "-" for a row without a source (eco-socialism, 2026-12-02: 74 null rows refused for "none").
+    .filter((s) => s && !/^(none|-|—|n\/a)$/i.test(s));
   const rationale = String(e.rationale || "").trim();
   const bad = [];
   if (!statements.has(e.sid)) { const near = closest(e.sid); bad.push(`no statement "${e.sid}"${near ? `; did you mean "${near}"?` : ""}`); }
@@ -120,7 +122,11 @@ if (listFile !== draftPath && fs.existsSync(listFile)) {
   left = `; ${n} left to search in ${require("path").basename(listFile)}`;
   // The first theme left, to search next.
   const at = kept.findIndex((l) => /^## /.test(l)), end = kept.findIndex((l, i) => i > at && /^## /.test(l));
-  if (at > -1) next = `\n\nNext to search:\n${kept.slice(at, end > -1 ? end : undefined).join("\n").trimEnd()}${end > -1 ? `\n(the other themes, ${kept.slice(end).filter((l) => /^## /.test(l)).map((l) => l.slice(3).trim()).join(", ")}: the statements tool)` : ""}`;
+  // At most NEXT_MAX of them (african-socialism, 2026-12-02: a theme of 130 statements, about 3,500 tokens, came back
+  // after every call); the statements tool lists the rest.
+  const theme = kept.slice(at, end > -1 ? end : undefined).filter((l) => l.trim()), NEXT_MAX = 25;
+  const more = theme.length - 1 - NEXT_MAX;
+  if (at > -1) next = `\n\nNext to search:\n${theme.slice(0, NEXT_MAX + 1).join("\n")}${more > 0 ? `\n(${more} more in this theme: the statements tool)` : ""}${end > -1 ? `\n(the other themes, ${kept.slice(end).filter((l) => /^## /.test(l)).map((l) => l.slice(3).trim()).join(", ")}: the statements tool)` : ""}`;
 }
 // A replaced answer is printed in full: it is out of the draft, and the session may want to merge it into the new one.
 const show = (a) => `${a.value === null ? "null" : a.value}\t${(a.sources || []).join(",")}\t${a.rationale || ""}`;

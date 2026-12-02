@@ -66,10 +66,6 @@ function checkArgs(args) {
       if (bad.length) return `${bad.map((x) => `"${x}"`).join(", ")} in "${a}" isn't one of your texts: paths can name your saved sources (scratchpad/sources/${ID}/), the corpora (${CORPORA}) and your helper folder (scratchpad/helpers-${ID}/).`;
       continue;
     }
-    // --counts takes a file of patterns, or - for them in the input (anabaptism, 2026-12-01: "--counts --brief 10"
-    // after the patterns read --brief as the file).
-    if (/^--counts$/.test(args[i - 1] || "") && /^--/.test(v)) return `--counts takes a file of patterns, one per line (or - with them as input), not "${a}": to search the patterns given as arguments, leave --counts out.`;
-    if (/^--counts$/.test(a) && i === args.length - 1) return "--counts takes a file of patterns, one per line: to search the patterns given as arguments, leave --counts out.";
     if (/^[a-z]\d+$/.test(v)) continue; // a source id (--in s2)
     // A bare name after --in (no slash) is resolved by passages inside the subject's own sources and books only, near
     // names included (dominion-theology, 2026-12-01: --in "James Aho" for its downloaded Aho book).

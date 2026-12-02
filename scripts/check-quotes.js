@@ -10,7 +10,7 @@ const HELP = `- \`node scripts/check-quotes.js <draft> <file | ->\` checks quote
   sources is checked by its URL in place of the id (\`https://...<TAB>quote\`).\n`;
 // checker(id, draft) is the same check for set-answers.js, which runs it on the quotes in each rationale it writes.
 const fs = require("fs"), path = require("path");
-const { norm, quoteText } = require("./coatrack-check");
+const { quoteNorm, quoteText } = require("./coatrack-check");
 
 // Returns check(sid, quote): null if the quote is in that source's saved copy, else why not.
 function checker(id, draft) {
@@ -24,7 +24,7 @@ function checker(id, draft) {
     if (quote.length < 10) return "quote missing or under 10 characters";
     const t = textOf(src.url);
     if (t == null) return `no saved copy of ${src.url}`;
-    const q = norm(quote).trim();
+    const q = quoteNorm(quote).trim();
     if (t.includes(q)) return null;
     const words = q.split(" ");
     let n = 0;

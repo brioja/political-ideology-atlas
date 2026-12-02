@@ -24,7 +24,7 @@
 // to see where a source speaks of something before reading it.
 // --files lists only the match count per file, most first, to choose where to look.
 // --counts takes one pattern per line ("label: regex", or a bare regex) and prints, for each, the matching lines or
-// records and the files with most, to choose which statements to search first.
+// records and the files with most, to choose which statements to search first. A bare --counts counts the regexes given.
 // --lines prints lines a to b of a source (by id) or file, paragraphs joined, each headed by its first line number,
 // up to about 8,000 characters (it says where to go on from).
 const HELP = `- \`node scripts/passages.js <id> <regex> [<regex> ...] [--in <dir | file | s2,s5>]\` prints the paragraphs that match
@@ -36,7 +36,8 @@ const HELP = `- \`node scripts/passages.js <id> <regex> [<regex> ...] [--in <dir
   (\`--brief 20\` for more); \`--files\` counts matches per file. \`--lines 120-180 <s4 | file>\` reads a stretch of
   a text. Use these instead of reading whole texts.
   In \`.jsonl\` records (speech dumps) \`--from\`/\`--to YYYY\` keep a date range. \`--counts <file>\` takes one
-  \`label: regex\` per line (one per statement, say) and prints how often each matches, to choose what to search first.
+  \`label: regex\` per line (one per statement, say) and prints how often each matches, to choose what to search first;
+  a bare \`--counts\` does that for the regexes given.
   \`--context N\` (lines either side, default 4) and \`--chars N\` (default 1,200) size a passage; the regex is
   case-insensitive unless \`--case\`.\n`;
 require("./lib").cli(HELP, ["--in", "--page", "--brief", "--files", "--lines", "--from", "--to", "--counts", "--context", "--chars", "--case"]);
@@ -53,6 +54,9 @@ let BRIEF = 0;
 { const i = argv.indexOf("--brief"); if (i > -1) { const n = /^\d+$/.test(argv[i + 1] || "") ? +argv[i + 1] : 5; BRIEF = Math.max(1, n); argv.splice(i, /^\d+$/.test(argv[i + 1] || "") ? 2 : 1); } }
 const CONTEXT = +opt("--context", 4), PAGE = Math.max(1, +opt("--page", 1));
 let CHARS = Math.max(100, +opt("--chars", 1200));
+// A bare --counts (last, or before another option) counts the patterns given as arguments (anabaptism 2026-12-01,
+// christian-anarchism 2026-12-02: "--counts" after the patterns was refused, though what it asked was plain).
+{ const i = argv.indexOf("--counts"); if (i > -1 && (i === argv.length - 1 || /^--/.test(argv[i + 1]))) argv.splice(i, 1, "--counts", "@args"); }
 const FROM = opt("--from", ""), TO = opt("--to", ""), COUNTS = opt("--counts", null), LINES = opt("--lines", null);
 const [id, pattern] = argv;
 const USAGE = "usage: node scripts/passages.js <id> <regex> [<regex> ...] [--in <dir | file | s2,s5> ...] [--brief [N]] [--context N] [--chars N] [--page N] [--from YYYY] [--to YYYY] [--files] [--case]\n       node scripts/passages.js <id> --counts <patterns-file | -> [--in ...]\n       node scripts/passages.js <id> --lines <a-b> <s4 | file>";
@@ -88,7 +92,18 @@ const BOOKS = path.join(os.homedir(), ".cache", "political-ideology-atlas", "cor
 const ID_RE = /^[a-z]\d+$/;
 // A file whose own name holds commas (book titles do) is taken whole.
 const whole = (x) => [home(x), path.join(LIB, x), path.join(BOOKS, x)].find((f) => fs.existsSync(f));
-const resolve = (x) => (whole(String(x)) ? [String(x)] : String(x).split(",").filter(Boolean)).flatMap((s) => {
+// Parts that only together name a file are joined back (christian-zionism, 2026-12-02: a book named "..., Christian
+// Zionism, And Evangelical Literalism (.txt" given with ",s5" after it).
+const parts = (x) => {
+  const p = String(x).split(","), out = [];
+  for (let i = 0; i < p.length; i++) {
+    let j = p.length;
+    while (j > i + 1 && !whole(p.slice(i, j).join(","))) j--;
+    out.push(p.slice(i, j).join(",")); i = j - 1;
+  }
+  return out.filter(Boolean);
+};
+const resolve = (x) => (whole(String(x)) ? [String(x)] : parts(x)).flatMap((s) => {
   if (!ID_RE.test(s)) {
     const f = [home(s), path.join(LIB, s), path.join(BOOKS, s)].find((f) => fs.existsSync(f));
     if (!f) {
@@ -202,8 +217,8 @@ const cut = (text, re) => {
 };
 
 if (COUNTS) {
-  if (COUNTS !== "-" && !fs.existsSync(COUNTS)) { console.error(`${COUNTS}: no such file. --counts reads its patterns from a file, one per line ("label: regex" or a bare regex).`); process.exit(1); }
-  const pats = fs.readFileSync(COUNTS === "-" ? 0 : COUNTS, "utf8").split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"))
+  if (COUNTS !== "-" && COUNTS !== "@args" && !fs.existsSync(COUNTS)) { console.error(`${COUNTS}: no such file. --counts reads its patterns from a file, one per line ("label: regex" or a bare regex).`); process.exit(1); }
+  const pats = (COUNTS === "@args" ? argv.slice(1) : fs.readFileSync(COUNTS === "-" ? 0 : COUNTS, "utf8").split("\n")).map((l) => l.trim()).filter((l) => l && !l.startsWith("#"))
     .map((l) => { const m = /^([\w-]+):\s+(.+)$/.exec(l); return m ? { label: m[1], re: regex(m[2]) } : { label: l, re: regex(l) }; });
   const loaded = files.map((f) => [f, units(f)]);
   for (const { label, re } of pats) {

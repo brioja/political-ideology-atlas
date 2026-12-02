@@ -72,16 +72,27 @@ function sourceText(id, url) {
 // What a quote is checked against: the saved copy, and again with words hyphenated across a line break joined
 // ("Bour-\ngondische" as "Bourgondische"; greater-netherlands, 2026-11-30: the quote failed though the words were there).
 // A hyphen kept at a line break ("Groot-\nNederland") still matches the first copy. Only quotes use it: the joined copy
-// would count names twice.
-const HYPHEN_BREAK = /(\p{L})-[ \t]*\r?\n\s*(\p{Ll})/gu;
+// would count names twice. An OCR copy may read the hyphen as ¬ or " ("declara\"" then "tion"; economic-system, 2026-12-02).
+const HYPHEN_BREAK = /(\p{L})[-¬"][ \t]*\r?\n\s*(\p{Ll})/gu;
 // The same across a page break: up to 12 lines between that are blank or don't start in lowercase (a running head
 // "PLATONISM AND MYSTICISM 81", footnotes "1 Plato, Phaedrus"), dropped from the joined copy (christian-mysticism,
 // 2026-12-01: "thou-" and "sand years" with the page's head between them).
-const PAGE_BREAK = /(\p{L})-[ \t]*\r?\n(?:[ \t]*(?:[^\p{Ll}\s][^\n]*)?\r?\n){1,12}?[ \t]*(\p{Ll})/gu;
+const PAGE_BREAK = /(\p{L})[-¬"][ \t]*\r?\n(?:[ \t]*(?:[^\p{Ll}\s][^\n]*)?\r?\n){1,12}?[ \t]*(\p{Ll})/gu;
+// The joined copy also drops what sits inside a sentence without being part of it (anti-fascism, christian-anarchism,
+// african-socialism, sexism, halakha, 2026-12-02: right quotes failed on these): footnote marks ("Land.[18] Verfechter"),
+// page numbers on their own line, the running head after a PDF's page break (a form feed, then lines that are blank
+// or don't start in lowercase), and HTML tags left in a saved text ("a <i>milchemet mitzvah</i>").
+const FOOTNOTE_MARK = /\[\d{1,3}\]/g;
+const NUMBER_LINE = /^[ \t]*\d{1,4}[ \t]*$/gm;
+const PAGE_HEAD = /\f(?:[ \t]*(?:[^\p{Ll}\s][^\n]{0,80})?\r?\n){0,6}/gu;
+const TAG = /<\/?[a-z][a-z0-9]*(?:\s[^<>]*)?>/gi;
+// A quote is normalized without its footnote marks too, so "Christianarchy” [31] or" matches the joined copy.
+const quoteNorm = (quote) => norm(String(quote || "").replace(FOOTNOTE_MARK, ""));
 function quoteText(id, url) {
   const t = rawSourceText(id, url);
   if (t == null) return null;
-  const joined = t.replace(HYPHEN_BREAK, "$1$2").replace(PAGE_BREAK, "$1$2");
+  const joined = t.replace(TAG, "").replace(FOOTNOTE_MARK, "").replace(PAGE_HEAD, "\n").replace(NUMBER_LINE, "")
+    .replace(HYPHEN_BREAK, "$1$2").replace(PAGE_BREAK, "$1$2");
   return joined === t ? norm(t) : norm(t) + norm(joined);
 }
 
@@ -415,7 +426,7 @@ function evidence(id, audit, field, x, strict, contains) {
   const src = (audit.sources || []).find((s) => s.id === x.source);
   if (!src) return [`${label}: source "${x.source}" is not in the audit`];
   if (typeof x.quote !== "string" || x.quote.trim().length < 10) return [`${label}: needs a verbatim "quote" from ${x.source}`];
-  const q = norm(x.quote);
+  const q = quoteNorm(x.quote);
   // Say what is missing (pan-turkism, 2026-12-01: "doesn't contain it" left the session guessing).
   // Which quote, when there are several (christian-mysticism, 2026-12-01: one of two quotes named him "Denys").
   const which = x.quote.trim().length > 60 ? `${x.quote.trim().slice(0, 60)}…` : x.quote.trim();
@@ -736,4 +747,4 @@ function check(id, full, { strict = false, pass = false } = {}) {
   return { problems, unchecked, warnings };
 }
 
-module.exports = { DEFINING, ideologyUnnamed, workNames, namesWork, namesFigure, setWorkRedirectsForTests, workRedirectsUrl, figureEvidence, claims, setClaimsForTests, CLAIMS_FILE, figuresTaken, personKey, entryName, setProfilesForTests, setAliasPagesForTests, setTranslationNamesForTests, translationNames, countedTranslations, prefetchAliasPages, aliasPage, namesakeOf, isNamesake, samePerson, reservedFor, check, norm, separately, forms, mentions, sourceText, quoteText, isWikipedia, isName, namesTaken, isSpelling, isEponym, isEponymAlias, ALIAS_REASONS, plainName, sourceNames, namesLeft };
+module.exports = { DEFINING, ideologyUnnamed, workNames, namesWork, namesFigure, setWorkRedirectsForTests, workRedirectsUrl, figureEvidence, claims, setClaimsForTests, CLAIMS_FILE, figuresTaken, personKey, entryName, setProfilesForTests, setAliasPagesForTests, setTranslationNamesForTests, translationNames, countedTranslations, prefetchAliasPages, aliasPage, namesakeOf, isNamesake, samePerson, reservedFor, check, norm, separately, forms, mentions, sourceText, quoteText, quoteNorm, isWikipedia, isName, namesTaken, isSpelling, isEponym, isEponymAlias, ALIAS_REASONS, plainName, sourceNames, namesLeft };
