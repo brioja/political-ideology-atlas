@@ -1,10 +1,12 @@
 {
   "id": "christian-zionism",
   "name": "Christian Zionism",
-  "auditedAt": "2026-11-25",
-  "auditor": "claude-sonnet-5-5",
-  "rules": 7,
-  "scope": "Christian Zionism as the sources define it: a theological and political movement of Christians (chiefly Anglophone Protestants, from 16th-17th century Puritan restorationism, through Shaftesbury and Blackstone in the 19th century, to the post-1948 and post-1967 evangelical and dispensationalist support for the State of Israel of Falwell, Lindsey and Hagee's Christians United for Israel) that supports a Jewish return to the land of Israel and, in its modern forms, support for the Jewish state, on readings of biblical prophecy and the Abrahamic promise (Britannica; Lewis via Finn's review; Phillips; Crome on pre-1900 restorationism). It covers both strands the sources name: restorationism in general (Lewis distinguishes it from dispensationalism) and dispensational premillennialism as one particular, now dominant, form. It does not take in Jewish Zionism itself (Herzl's secular movement), Christian critics of the movement (the critics' view only shows it is an ideology), or Christian support for Israel with no theological basis that the sources don't tie to the movement.",
+  "auditedAt": "2026-12-02",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "rules": 8,
   "aliases": [],
   "keyFigures": [
     {
@@ -12,82 +14,34 @@
       "last": "Shaftesbury",
       "role": "19th-century British evangelical statesman, called the leading Christian Zionist of his century",
       "wikipedia": "https://en.wikipedia.org/wiki/Anthony_Ashley-Cooper,_7th_Earl_of_Shaftesbury",
-      "source": "s1",
-      "quote": "British social leader Lord Shaftesbury was a strong proponent of returning the Jews to Palestine"
-    },
-    {
-      "first": "William",
-      "last": "Blackstone",
-      "role": "American dispensationalist evangelist, author of the Blackstone Memorial",
-      "wikipedia": "https://en.wikipedia.org/wiki/William_Eugene_Blackstone",
-      "source": "s1",
-      "quote": "William Blackstone, who wrote what became known as the Blackstone Memorial"
-    },
-    {
-      "first": "John Nelson",
-      "last": "Darby",
-      "role": "Originator of the dispensationalism that shaped much of the movement",
-      "wikipedia": "https://en.wikipedia.org/wiki/John_Nelson_Darby",
-      "source": "s3",
-      "quote": "John Nelson Darby ’s (1800-1882) particular form of premillennialism"
-    },
-    {
-      "first": "Jerry",
-      "last": "Falwell",
-      "role": "Evangelical leader who made support for Israel central to the Christian right",
-      "wikipedia": "https://en.wikipedia.org/wiki/Jerry_Falwell",
-      "source": "s3",
-      "quote": "Dispensationalists such as Jerry Falwell were central to the rise of the New Christian Right in the 1980s."
-    },
-    {
-      "first": "John",
-      "last": "Hagee",
-      "role": "Founder of Christians United for Israel",
-      "wikipedia": "https://en.wikipedia.org/wiki/John_Hagee",
-      "source": "s3",
-      "quote": "the most well-known face of dispensationalist Christian Zionism has been Texas pastor John Hagee"
-    },
-    {
-      "first": "Hal",
-      "last": "Lindsey",
-      "role": "Prophecy writer whose bestseller made the movement's reading of prophecy popular",
-      "wikipedia": "https://en.wikipedia.org/wiki/Hal_Lindsey",
-      "source": "s5",
-      "quote": "In 1970, Hal Lindsey published what would become an evangelical bestseller"
+      "evidence": [
+        {
+          "source": "s6",
+          "quote": "Christian Zionist lobbying played a significant role in shaping the declaration, with figures like Lord Shaftesbury and William Blackstone advocating"
+        },
+        {
+          "source": "s1",
+          "quote": "In England Christian Zionist ideas were spurred by Christian interest in biblical archeology and love for things Jewish—philosemitism—which influenced culture and government in the mid-19th and early 20th centuries. One popular book was George Eliot ’s anti-anti-Semitic Daniel Deronda (1876), which details the eponymous Jewish character’s journey to Palestine. British social leader Lord Shaftesbury was a strong proponent of returning the Jews to Palestine"
+        }
+      ]
     }
   ],
   "keyWorks": [
-    {
-      "title": "The Blackstone Memorial",
-      "author": "William Eugene Blackstone",
-      "wikipedia": "https://en.wikipedia.org/wiki/Blackstone_Memorial",
-      "authorWikipedia": "https://en.wikipedia.org/wiki/William_Eugene_Blackstone",
-      "source": "s1",
-      "quote": "the Blackstone Memorial"
-    },
-    {
-      "title": "Jesus Is Coming",
-      "author": "William Eugene Blackstone",
-      "wikipedia": null,
-      "authorWikipedia": "https://en.wikipedia.org/wiki/William_Eugene_Blackstone",
-      "source": "s4",
-      "quote": "best-selling book Jesus Is Coming"
-    },
     {
       "title": "The Late Great Planet Earth",
       "author": "Hal Lindsey",
       "wikipedia": "https://en.wikipedia.org/wiki/The_Late_Great_Planet_Earth",
       "authorWikipedia": "https://en.wikipedia.org/wiki/Hal_Lindsey",
-      "source": "s5",
-      "quote": "The Late Great Planet Earth"
-    },
-    {
-      "title": "The Scofield Reference Bible",
-      "author": "C. I. Scofield",
-      "wikipedia": "https://en.wikipedia.org/wiki/Scofield_Reference_Bible",
-      "authorWikipedia": "https://en.wikipedia.org/wiki/Cyrus_I._Scofield",
-      "source": "s3",
-      "quote": "the publication of The Scofield Reference Bible"
+      "evidence": [
+        {
+          "source": "s6",
+          "quote": "Christian Zionists, such as in Hal Lindsey's The Late Great Planet Earth, cite harmonious scriptures for end-times Israel"
+        },
+        {
+          "source": "s6",
+          "quote": "per Hal Lindsey's The Late Great Planet Earth.*>* Christian Zionists harmonize"
+        }
+      ]
     }
   ],
   "wikipedia": "https://en.wikipedia.org/wiki/Christian_Zionism",
@@ -117,23 +71,22 @@
       "usedFor": "Definition, Darby, dispensationalism, Falwell, Hagee"
     },
     {
-      "id": "s4",
+      "id": "s6",
       "kind": "secondary",
-      "title": "Mapmakers for God (review of Lewis, Goldman, Spector etc.; The Christian Century)",
-      "author": "The Christian Century",
-      "url": "https://www.christiancentury.org/reviews/2010-09/mapmakers-god",
-      "usedFor": "Shaftesbury, Blackstone, Hagee, Lindsey"
+      "title": "The Bible, Prophecy, and Gaza: Deconstructing Dispensationalism, Christian Zionism, and Evangelical Literalism",
+      "author": "Mohammad M. Mandurah",
+      "url": "https://archive.org/details/mandurah-m.-m.-the-bible-prophecy-and-gaza.-deconstructing-dispensationalism-chr",
+      "usedFor": "Key work The Late Great Planet Earth; Christian Zionism as the name of the movement; Shaftesbury and Blackstone"
     },
     {
-      "id": "s5",
+      "id": "s7",
       "kind": "secondary",
-      "title": "The Course of Christian Zionism (Christianity Today)",
-      "author": "Christianity Today",
-      "url": "https://www.christianitytoday.com/2012/06/mainline-christian-zionism/",
-      "usedFor": "Lindsey, Falwell"
+      "title": "Understanding Christian Zionism: Israel's Place in the Purposes of God",
+      "author": "Paul R. Wilkinson",
+      "url": "https://archive.org/details/understanding-christian-zionism-israels-place-in-the-purposes-of-god-by-paul-r.-",
+      "usedFor": "An adherent's account of Christian Zionist tenets: Land, Jewish people and Jerusalem; eternal ownership; literal hermeneutic; land for peace; aliyah"
     }
   ],
-  "summary": "Christian Zionism is a religious and political movement, mainly of Anglophone Protestants, that supports the return of Jews to the land of Israel and, since 1948, support for the Jewish state. It rests on readings of biblical prophecy and God's promise to Abraham, and in its dispensationalist form treats Jewish return as a step toward the Second Coming; it rejects supersessionism. Its defining sources record little about other political questions.",
   "answers": {
     "abolish-armed-forces": {"value":null,"rationale":"","sources":[]},
     "abolish-central-banks": {"value":null,"rationale":"","sources":[]},
@@ -155,7 +108,7 @@
     "allow-dual-citizenship": {"value":null,"rationale":"","sources":[]},
     "animal-suffering-matters": {"value":null,"rationale":"","sources":[]},
     "animal-use-humane": {"value":null,"rationale":"","sources":[]},
-    "annexed-territory-occupation": {"value":null,"rationale":"","sources":[]},
+    "annexed-territory-occupation": {"value":-1,"rationale":"Wilkinson rejects the description of Israel's presence as occupation (\"the fallacy of Israel’s occupation\"), grounding its hold on the land in God's oath instead. The statement is general, so the value is -1.","sources":["s7"]},
     "anonymous-payments": {"value":null,"rationale":"","sources":[]},
     "antifascism-founding-value": {"value":null,"rationale":"","sources":[]},
     "apologise-for-past-wrongs": {"value":null,"rationale":"","sources":[]},
@@ -281,9 +234,11 @@
     "emergency-suspend-protections": {"value":null,"rationale":"","sources":[]},
     "empower-international-orgs": {"value":null,"rationale":"","sources":[]},
     "encourage-eccentricity": {"value":null,"rationale":"","sources":[]},
+    "end-colonial-rule": {"value":null,"rationale":"","sources":[]},
     "end-foreign-alliances": {"value":null,"rationale":"","sources":[]},
     "end-racial-preferences": {"value":null,"rationale":"","sources":[]},
     "entrenched-bill-of-rights": {"value":null,"rationale":"","sources":[]},
+    "enumerated-powers-only": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
     "equal-moral-worth": {"value":null,"rationale":"","sources":[]},
@@ -342,11 +297,11 @@
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
     "hereditarian-race": {"value":null,"rationale":"","sources":[]},
     "heritable-defect-limits": {"value":null,"rationale":"","sources":[]},
-    "historical-land-claim": {"value":null,"rationale":"","sources":[]},
+    "historical-land-claim": {"value":1,"rationale":"The movement's claim to the land rests on a divine promise, not a historical tie, but it treats the Jews' title as stronger than that of others living there: ownership \"was eternally guaranteed on the basis of God’s unilateral oath\" (Wilkinson). Set at +1 because the basis is theological.","sources":["s1","s7"]},
     "history-own-civilization": {"value":null,"rationale":"","sources":[]},
     "holocaust-denial": {"value":null,"rationale":"","sources":[]},
-    "homeland-cultural-centre": {"value":null,"rationale":"","sources":[]},
-    "homeland-spiritual-bond": {"value":null,"rationale":"","sources":[]},
+    "homeland-cultural-centre": {"value":-2,"rationale":"The LSE account of dispensationalist belief names \"the necessity of all living Jews gathering in Israel\" and holds that \"Jews will return to the land of Israel\", so the priority is gathering the people to the homeland, not diaspora culture.","sources":["s3"]},
+    "homeland-spiritual-bond": {"value":2,"rationale":"Christian Zionists hold that the Land of Israel, the Jewish people and Jerusalem are \"inextricably bonded together\" (Wilkinson), and the movement reads the region as \"a sacred land promised to the Jews by God\" (Britannica).","sources":["s1","s7"]},
     "homestead-ownership": {"value":null,"rationale":"","sources":[]},
     "human-caused-global-warming": {"value":null,"rationale":"","sources":[]},
     "human-decline-since-golden-age": {"value":null,"rationale":"","sources":[]},
@@ -433,6 +388,7 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":null,"rationale":"","sources":[]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
@@ -445,7 +401,7 @@
     "national-mission": {"value":null,"rationale":"","sources":[]},
     "national-rebirth": {"value":null,"rationale":"","sources":[]},
     "national-resource-control": {"value":null,"rationale":"","sources":[]},
-    "national-self-determination": {"value":null,"rationale":"","sources":[]},
+    "national-self-determination": {"value":2,"rationale":"Wilkinson describes the aim as a \"political restoration of the Jews to their own land and to their own nationality\", and CDAMM says Blackstone's 1891 memorial was \"appealing on the basis of national self-determination\".","sources":["s7","s2"]},
     "native-born-offices": {"value":null,"rationale":"","sources":[]},
     "natural-rulers": {"value":null,"rationale":"","sources":[]},
     "nature-as-capital": {"value":null,"rationale":"","sources":[]},
@@ -462,12 +418,13 @@
     "no-fault-divorce": {"value":null,"rationale":"","sources":[]},
     "no-fixed-category-of-women": {"value":null,"rationale":"","sources":[]},
     "no-foreign-bases": {"value":null,"rationale":"","sources":[]},
-    "no-land-for-peace": {"value":null,"rationale":"","sources":[]},
+    "no-land-for-peace": {"value":2,"rationale":"Wilkinson, reviewing Dave Hunt's book, compares land for peace to the appeasement of Hitler (\"Drawing parallels between the “land for peace” appeasement of Hitler\"). He also holds that ownership of the Land was eternally guaranteed by God's unilateral oath, so the Land is not for trading away.","sources":["s7"]},
     "no-nuclear-weapons-on-territory": {"value":null,"rationale":"","sources":[]},
     "no-religion-state-schools": {"value":null,"rationale":"","sources":[]},
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
@@ -549,6 +506,7 @@
     "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
     "racial-pride": {"value":null,"rationale":"","sources":[]},
     "racial-segregation-law": {"value":null,"rationale":"","sources":[]},
+    "racial-superiority": {"value":null,"rationale":"","sources":[]},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
     "reason-over-faith": {"value":null,"rationale":"","sources":[]},
@@ -608,7 +566,7 @@
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
     "right-to-secede": {"value":null,"rationale":"","sources":[]},
-    "rights-where-you-live": {"value":null,"rationale":"","sources":[]},
+    "rights-where-you-live": {"value":-2,"rationale":"CDAMM says \"Shaftesbury worried that allowing Jews to sit in Parliament would discourage their return to Palestine\", so the movement's founding figure ranked return to the homeland above equal rights where Jews lived.","sources":["s2"]},
     "rule-by-example": {"value":null,"rationale":"","sources":[]},
     "ruling-class-consent": {"value":null,"rationale":"","sources":[]},
     "rural-life-healthier": {"value":null,"rationale":"","sources":[]},
@@ -618,7 +576,7 @@
     "same-sex-marriage": {"value":null,"rationale":"","sources":[]},
     "say-in-proportion-to-effect": {"value":null,"rationale":"","sources":[]},
     "school-vouchers": {"value":null,"rationale":"","sources":[]},
-    "scripture-inerrant": {"value":null,"rationale":"","sources":[]},
+    "scripture-inerrant": {"value":1,"rationale":"Darby's Christian Zionism rests on his \"high view of Scripture\" and a consistently literal hermeneutic (Wilkinson). The sources do not use the word inerrant, so the value is +1.","sources":["s7"]},
     "scripture-judged-by-women": {"value":null,"rationale":"","sources":[]},
     "second-chamber": {"value":null,"rationale":"","sources":[]},
     "security-forces-accountable": {"value":null,"rationale":"","sources":[]},
@@ -632,6 +590,7 @@
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
@@ -709,6 +668,7 @@
     "voter-id": {"value":null,"rationale":"","sources":[]},
     "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
     "war-builds-character": {"value":null,"rationale":"","sources":[]},
+    "war-by-public-vote": {"value":null,"rationale":"","sources":[]},
     "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
     "welfare-for-citizens": {"value":null,"rationale":"","sources":[]},
     "widespread-small-property": {"value":null,"rationale":"","sources":[]},
@@ -734,18 +694,34 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "missingStatements": [],
+  "passes": [
+    {
+      "auditor": "claude-sonnet-5-5",
+      "auditedAt": "2026-11-25"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-12-02",
+      "gapException": "more than one key figure, so each figure can belong to one ideology (Brandon, 2026-12-02)"
+    }
+  ],
+  "summary": "Christian Zionism is a Christian movement holding that biblical texts give the Jews a divine claim to Palestine, and that Christians should support the Jewish return there and the state of Israel. Its modern form, centred on dispensational premillennialism in the United States, joins that theology to political campaigning for Israel. Its roots lie in nineteenth-century British evangelical philo-Semitism, with Lord Shaftesbury as a leading figure, and in the restorationist movement before 1900.",
+  "scope": "Christian Zionism as a Christian theology and political movement: the belief that biblical prophecy gives the Jews a claim to Palestine, and that Christians should back Jewish return and the state of Israel. Covers its 19th-century British origins (Shaftesbury, premillennialism, restorationism before 1900), its American dispensationalist strand (Darby, Blackstone, Scofield, and later Falwell, Hagee and Lindsey) and its political lobbying. Excludes Jewish Zionism (Herzl and the Zionist Organisation), Israeli government policy, and non-Christian supporters of Zionism; critics of the movement are not used to answer for it.",
   "furtherReading": [
     {
       "title": "Christian Zionism (Britannica)",
       "url": "https://www.britannica.com/topic/Christian-Zionism",
-      "note": "Short encyclopedia overview of the movement"
+      "note": "Short encyclopedia entry on the movement's origins, dispensationalism and the Blackstone Memorial."
     },
     {
       "title": "Praying for the Peace of Jerusalem? An Introduction to American Christian Zionism",
       "url": "https://blogs.lse.ac.uk/religionglobalsociety/2021/08/praying-for-the-peace-of-jerusalem-an-introduction-to-american-christian-zionism",
-      "note": "Readable account of the dispensationalist roots"
+      "note": "Readable introduction to the American dispensationalist strand and its political role."
+    },
+    {
+      "title": "Christian Restorationism Prior to 1900",
+      "url": "https://www.cdamm.org/articles/christian-restorationism-prior-to-1900",
+      "note": "Scholarly overview of the restorationist roots of the movement before dispensationalism took hold."
     }
-  ],
-  "notes": "Searched: Britannica, Crome's essay on pre-1900 restorationism, Phillips (LSE), Christian Century and Christianity Today reviews, Finn's review of Lewis, for all themes (government, economy, society, world, culture). Only the Jewish state and Jewish return are stated as the movement's own positions; Sizer's thesis was blocked (bot check) and is not cited. Reports of what Falwell, Lindsey or Hagee said are individuals' words, not stated tenets."
+  ]
 }
