@@ -1,38 +1,40 @@
 {
   "id": "sexism",
   "name": "Sexism",
-  "auditedAt": "2026-11-07",
-  "auditor": "claude-sonnet-5-5",
-  "rules": 4,
-  "summary": "Sexism is prejudice, stereotyping or discrimination based on a person's sex or gender, most often directed at women and girls. Scholarship treats it as an attitude with hostile and benevolent forms (Glick and Fiske: paternalism, gender differentiation, heterosexuality), not as a programme with stated positions on how to run a society.",
-  "scope": "The family of attitudes the reference and scholarly works define under the name 'sexism': prejudice or discrimination on the basis of sex or gender, in its hostile and benevolent forms. Nothing is taken from patriarchy, misogyny, machismo, anti-gender movements or any movement's texts; the defining sources state no programme, so the profile holds no answers.",
-  "wikipedia": "https://en.wikipedia.org/wiki/Sexism",
-  "furtherReading": [
-    {
-      "title": "Sexism (Springer reference entry)",
-      "url": "https://rd.springer.com/referenceworkentry/10.1007/978-3-319-16999-6_446-1",
-      "note": "A short scholarly definition of sexism."
-    },
-    {
-      "title": "The Ambivalent Sexism Inventory (Glick and Fiske, 1996)",
-      "url": "https://collaborate.princeton.edu/en/publications/the-ambivalent-sexism-inventory-differentiating-hostile-and-benev/",
-      "note": "The abstract of the standard account of hostile and benevolent sexism."
-    },
-    {
-      "title": "Feminist Perspectives on Sex and Gender (SEP)",
-      "url": "https://plato.stanford.edu/entries/feminism-gender/",
-      "note": "How feminist philosophers use the idea of sexist injustice."
-    }
+  "auditedAt": "2026-12-02",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
   ],
+  "rules": 8,
+  "wikipedia": "https://en.wikipedia.org/wiki/Sexism",
   "sources": [
     {
-      "id": "s3",
-      "kind": "scholarly",
+      "id": "s4",
+      "kind": "reference",
       "evidence": "words",
-      "title": "Feminist Perspectives on Sex and Gender (Stanford Encyclopedia of Philosophy)",
-      "author": "Mari Mikkola",
-      "url": "https://plato.stanford.edu/entries/feminism-gender/",
-      "usedFor": "Checked for any stated sexist programme; it treats sexism only as the injustice feminists oppose."
+      "title": "Sexism",
+      "author": "Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/topic/sexism",
+      "usedFor": "Defines sexism as a belief that one sex is superior to or more valuable than another, and describes women relegated to the domestic realm and held less capable than men."
+    },
+    {
+      "id": "s5",
+      "kind": "reference",
+      "evidence": "words",
+      "title": "Ambivalent Sexism (encyclopedia entry, PDF copy)",
+      "author": "Joshua B. Grubbs",
+      "url": "https://pages.nyu.edu/jackson/sex.and.gender/Readings/AmbivalentSexism-Sage17.pdf",
+      "usedFor": "Describes sexism as based on traditional gender norms, expecting women to submit to male dominance, and the hostile and benevolent forms of sexism."
+    },
+    {
+      "id": "s7",
+      "kind": "secondary",
+      "evidence": "words",
+      "title": "'Down Girl' tackles misogyny in the #MeToo era (Cornell Chronicle report on Kate Manne's Down Girl)",
+      "author": "Linda B. Glaser",
+      "url": "https://www.news.cornell.edu/stories/2018/01/down-girl-tackles-misogyny-metoo-era",
+      "usedFor": "Reports Kate Manne's account of sexism as the belief system that justifies and rationalizes treating women as inferior to men. Secondary: it reports Manne's book, not her text."
     }
   ],
   "answers": {
@@ -76,10 +78,12 @@
     "ban-extremist-parties": {"value":null,"rationale":"","sources":[]},
     "ban-interest": {"value":null,"rationale":"","sources":[]},
     "ban-patents-on-life": {"value":null,"rationale":"","sources":[]},
+    "ban-spanking": {"value":null,"rationale":"","sources":[]},
     "basic-income": {"value":null,"rationale":"","sources":[]},
     "bound-labor": {"value":null,"rationale":"","sources":[]},
     "boycott-minority-shops": {"value":null,"rationale":"","sources":[]},
     "budget-needs-parliament": {"value":null,"rationale":"","sources":[]},
+    "build-apartments-freely": {"value":null,"rationale":"","sources":[]},
     "bypass-parties-groups": {"value":null,"rationale":"","sources":[]},
     "capital-controls": {"value":null,"rationale":"","sources":[]},
     "capitalism-adapts": {"value":null,"rationale":"","sources":[]},
@@ -129,12 +133,14 @@
     "country-wealth-only-from-land": {"value":null,"rationale":"","sources":[]},
     "courts-bound-by-majority": {"value":null,"rationale":"","sources":[]},
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
+    "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
     "culture-before-state": {"value":null,"rationale":"","sources":[]},
     "cultures-equal-different": {"value":null,"rationale":"","sources":[]},
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
+    "decent-living-guarantee": {"value":null,"rationale":"","sources":[]},
     "decide-locally": {"value":null,"rationale":"","sources":[]},
     "defeat-communism": {"value":null,"rationale":"","sources":[]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
@@ -157,7 +163,7 @@
     "discourage-race-mixing": {"value":null,"rationale":"","sources":[]},
     "disparate-impact-discrimination": {"value":null,"rationale":"","sources":[]},
     "disputed-territory-plebiscite": {"value":null,"rationale":"","sources":[]},
-    "distinct-gender-roles": {"value":null,"rationale":"","sources":[]},
+    "distinct-gender-roles": {"value":1,"rationale":"The sexist view holds that \"women and men are opposite, with widely different and complementary roles\" (Britannica, Sexism). Manne's account of sexism treats women \"as particularly well-suited to playing feminine social roles, involving giving sympathy, care, nurture and reproduction\" (Cornell Chronicle report). The sources state different roles for each sex but say nothing specific about legislation.","sources":["s4","s7"]},
     "distribute-by-need": {"value":null,"rationale":"","sources":[]},
     "distribution-by-process": {"value":null,"rationale":"","sources":[]},
     "diversity-weakens-cohesion": {"value":null,"rationale":"","sources":[]},
@@ -178,15 +184,18 @@
     "emergency-suspend-protections": {"value":null,"rationale":"","sources":[]},
     "empower-international-orgs": {"value":null,"rationale":"","sources":[]},
     "encourage-eccentricity": {"value":null,"rationale":"","sources":[]},
+    "end-colonial-rule": {"value":null,"rationale":"","sources":[]},
     "end-foreign-alliances": {"value":null,"rationale":"","sources":[]},
     "end-racial-preferences": {"value":null,"rationale":"","sources":[]},
     "entrenched-bill-of-rights": {"value":null,"rationale":"","sources":[]},
+    "enumerated-powers-only": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
     "equal-moral-worth": {"value":null,"rationale":"","sources":[]},
     "equal-outcomes": {"value":null,"rationale":"","sources":[]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
     "ethnic-nation": {"value":null,"rationale":"","sources":[]},
+    "ethnicity-statistics": {"value":null,"rationale":"","sources":[]},
     "every-country-ready-for-democracy": {"value":null,"rationale":"","sources":[]},
     "evolved-behavioural-sex-differences": {"value":null,"rationale":"","sources":[]},
     "exclude-trans-women-women-only-spaces": {"value":null,"rationale":"","sources":[]},
@@ -207,8 +216,10 @@
     "force-without-un": {"value":null,"rationale":"","sources":[]},
     "foreign-land-ownership": {"value":null,"rationale":"","sources":[]},
     "foreign-partition-plot": {"value":null,"rationale":"","sources":[]},
+    "foreign-policy-non-interference": {"value":null,"rationale":"","sources":[]},
     "foreign-residents-local-vote": {"value":null,"rationale":"","sources":[]},
     "foreign-takeover-block": {"value":null,"rationale":"","sources":[]},
+    "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[]},
     "four-day-week": {"value":null,"rationale":"","sources":[]},
     "free-basic-services-for-all": {"value":null,"rationale":"","sources":[]},
     "free-economic-experiment": {"value":null,"rationale":"","sources":[]},
@@ -222,7 +233,7 @@
     "gender-equality-agencies": {"value":null,"rationale":"","sources":[]},
     "gender-identity-recognition": {"value":null,"rationale":"","sources":[]},
     "gender-parity-bodies": {"value":null,"rationale":"","sources":[]},
-    "gender-social-construct": {"value":null,"rationale":"","sources":[]},
+    "gender-social-construct": {"value":-1,"rationale":"The sexist view attributes gender roles to nature: \"Although women are seen as naturally fit for domestic work and are superb at being caretakers\" (Britannica, Sexism). Manne's account treats women as \"particularly well-suited to playing feminine social roles\" (Cornell Chronicle report). This runs against gender as primarily a social construct.","sources":["s4","s7"]},
     "gendered-self-government": {"value":null,"rationale":"","sources":[]},
     "generational-constitutional-review": {"value":null,"rationale":"","sources":[]},
     "gm-crops": {"value":null,"rationale":"","sources":[]},
@@ -230,6 +241,7 @@
     "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
     "gradual-change": {"value":null,"rationale":"","sources":[]},
+    "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":null,"rationale":"","sources":[]},
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
@@ -261,6 +273,7 @@
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
+    "initiating-nondefensive-force-unjustified": {"value":null,"rationale":"","sources":[]},
     "institutions-fit-civilization": {"value":null,"rationale":"","sources":[]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":null,"rationale":"","sources":[]},
@@ -311,6 +324,8 @@
     "means-match-ends": {"value":null,"rationale":"","sources":[]},
     "media-academia-power": {"value":null,"rationale":"","sources":[]},
     "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
+    "military-force-beyond-defence": {"value":null,"rationale":"","sources":[]},
+    "military-force-for-human-rights": {"value":null,"rationale":"","sources":[]},
     "military-guardian-role": {"value":null,"rationale":"","sources":[]},
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
     "military-superiority": {"value":null,"rationale":"","sources":[]},
@@ -323,10 +338,12 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":null,"rationale":"","sources":[]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
+    "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
     "nation-first": {"value":null,"rationale":"","sources":[]},
     "national-church-status": {"value":null,"rationale":"","sources":[]},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
@@ -357,6 +374,7 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
@@ -390,6 +408,7 @@
     "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
     "political-decisions-consensus": {"value":null,"rationale":"","sources":[]},
     "political-elite-corrupt": {"value":null,"rationale":"","sources":[]},
+    "political-violence-legitimate": {"value":null,"rationale":"","sources":[]},
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
@@ -397,6 +416,7 @@
     "population-causes-poverty": {"value":null,"rationale":"","sources":[]},
     "population-transfer": {"value":null,"rationale":"","sources":[]},
     "positive-liberty": {"value":null,"rationale":"","sources":[]},
+    "power-shapes-accepted-knowledge": {"value":null,"rationale":"","sources":[]},
     "power-sharing-divided-societies": {"value":null,"rationale":"","sources":[]},
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
@@ -425,6 +445,7 @@
     "public-money-creation": {"value":null,"rationale":"","sources":[]},
     "public-ownership": {"value":null,"rationale":"","sources":[]},
     "public-service-media": {"value":null,"rationale":"","sources":[]},
+    "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
     "punish-blasphemy": {"value":null,"rationale":"","sources":[]},
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
     "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
@@ -435,12 +456,14 @@
     "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
     "racial-pride": {"value":null,"rationale":"","sources":[]},
     "racial-segregation-law": {"value":null,"rationale":"","sources":[]},
+    "racial-superiority": {"value":null,"rationale":"","sources":[]},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
     "reason-over-faith": {"value":null,"rationale":"","sources":[]},
     "recall-officials": {"value":null,"rationale":"","sources":[]},
     "recallable-delegates": {"value":null,"rationale":"","sources":[]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
+    "recognize-territorial-claims-from-conquest": {"value":null,"rationale":"","sources":[]},
     "reduce-immigration": {"value":null,"rationale":"","sources":[]},
     "refugee-return": {"value":null,"rationale":"","sources":[]},
     "refuse-lender-austerity": {"value":null,"rationale":"","sources":[]},
@@ -488,6 +511,7 @@
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
     "reunify-divided-nation": {"value":null,"rationale":"","sources":[]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
+    "revolution-legitimate": {"value":null,"rationale":"","sources":[]},
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
@@ -515,7 +539,8 @@
     "sex-ed-in-schools": {"value":null,"rationale":"","sources":[]},
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
-    "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-marital-authority": {"value":-1,"rationale":"Sexism is described as based on traditional gender norms, and women are \"expected to submit to male dominance\"; benevolent sexism holds that \"a woman’s place is in the home\" (Grubbs, Ambivalent Sexism, PDF pp. 2-3). Equal spousal authority is opposed to that position.","sources":["s5"]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
@@ -562,14 +587,18 @@
     "taxation-theft": {"value":null,"rationale":"","sources":[]},
     "tech-solves-problems": {"value":null,"rationale":"","sources":[]},
     "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
+    "technology-design-reflects-political-interests": {"value":null,"rationale":"","sources":[]},
     "term-limits": {"value":null,"rationale":"","sources":[]},
     "territorial-expansion": {"value":null,"rationale":"","sources":[]},
+    "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
     "total-state": {"value":null,"rationale":"","sources":[]},
     "totalitarianisms-equivalent": {"value":null,"rationale":"","sources":[]},
     "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
     "traditional-family": {"value":null,"rationale":"","sources":[]},
     "treaties-binding": {"value":null,"rationale":"","sources":[]},
+    "troops-home-from-abroad": {"value":null,"rationale":"","sources":[]},
+    "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
     "unbreakable-encryption": {"value":null,"rationale":"","sources":[]},
     "unbroken-national-continuity": {"value":null,"rationale":"","sources":[]},
     "uniform-civil-code": {"value":null,"rationale":"","sources":[]},
@@ -583,17 +612,19 @@
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
     "unreligious-rulers-fought": {"value":null,"rationale":"","sources":[]},
     "vanguard-party": {"value":null,"rationale":"","sources":[]},
+    "voluntary-union-payments-at-work": {"value":null,"rationale":"","sources":[]},
     "vote-at-sixteen": {"value":null,"rationale":"","sources":[]},
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
     "voter-id": {"value":null,"rationale":"","sources":[]},
     "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
     "war-builds-character": {"value":null,"rationale":"","sources":[]},
+    "war-by-public-vote": {"value":null,"rationale":"","sources":[]},
     "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
     "welfare-for-citizens": {"value":null,"rationale":"","sources":[]},
     "widespread-small-property": {"value":null,"rationale":"","sources":[]},
     "wife-divorce-without-consent": {"value":null,"rationale":"","sources":[]},
     "withdraw-from-politics": {"value":null,"rationale":"","sources":[]},
-    "women-distinct-values": {"value":null,"rationale":"","sources":[]},
+    "women-distinct-values": {"value":1,"rationale":"Britannica describes the sexist view that \"Women are relegated to the domestic realm of nurturance and emotions\" and that \"women are seen as naturally fit for domestic work and are superb at being caretakers\". Manne's account treats women \"as particularly well-suited to playing feminine social roles, involving giving sympathy, care, nurture and reproduction\" (Cornell Chronicle report). The sources give a view of women's natural caring aptitude; they give no average-based claim.","sources":["s4","s7"]},
     "women-equality-needs-economic-change": {"value":null,"rationale":"","sources":[]},
     "women-in-religious-leadership": {"value":null,"rationale":"","sources":[]},
     "women-must-cover": {"value":null,"rationale":"","sources":[]},
@@ -613,8 +644,108 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "missingStatements": [],
-  "notes": "Searched: reference and scholarly definitions of sexism (Springer reference entry, Glick and Fiske, SEP on sex and gender and on feminist political philosophy); no scholarly work found that presents sexism as a body of doctrine with stated positions on policy, government, economy or world affairs, and no primary texts or programmes tied to it by a defining source. Wikipedia's article describes it as an attitude and, in passing, an ideology of one sex's superiority; it is not a defining source. Every answer is null; the uncertainty rule fails by construction. The ASI's full text and Frye's essay 'Sexism' were not available in open form.",
   "aliases": [],
-  "keyFigures": []
+  "keyFigures": [],
+  "passes": [
+    {
+      "auditor": "claude-sonnet-5-5",
+      "auditedAt": "2026-11-07"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-12-02"
+    }
+  ],
+  "scope": "Sexism as a set of ideas: the belief that the sexes are unequal in value or status, and that women should hold a fixed, subordinate place (in the home, in care and sympathy roles, under male authority in public life). Covers the gender-traditional attitudes that defining sources describe, in their hostile and benevolent forms, as the reference works, scholarship and critical studies of sexism state them. Excludes feminist accounts of sexism as an injustice to be opposed, the philosophical debate over the concepts of sex and gender, and the anti-sexist positions opposed to it.",
+  "summary": "Sexism holds that one sex is superior to, or more valuable than, the other, and that women are weaker, less capable and fit for fixed, subordinate roles. Defining sources describe it as a fundamentally antiegalitarian, gender-traditional attitude that places men in positions of authority in the home, the community and government, and expects women to submit to male dominance. It takes a hostile form, which opposes gender equality, and a benevolent form, which casts women as fair, pure and fragile and in need of protection while still confining them. The sources treat it as a belief system that justifies treating women as inferior to men.",
+  "keyWorks": [],
+  "furtherReading": [
+    {
+      "title": "Sexism (Britannica)",
+      "url": "https://www.britannica.com/topic/sexism",
+      "note": "A short reference entry on sexism as a belief in the superiority of one sex and its gender roles."
+    },
+    {
+      "title": "Ambivalent Sexism Revisited (Glick and Fiske, 2011)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3896071",
+      "note": "The authors of the ambivalent sexism theory on its hostile and benevolent forms, and on why it is gender-traditional."
+    },
+    {
+      "title": "Ambivalent Sexism (encyclopedia entry, PDF)",
+      "url": "https://pages.nyu.edu/jackson/sex.and.gender/Readings/AmbivalentSexism-Sage17.pdf",
+      "note": "A short reference entry on the hostile and benevolent forms of sexism and the gender norms behind them."
+    },
+    {
+      "title": "'Down Girl' tackles misogyny in the #MeToo era",
+      "url": "https://www.news.cornell.edu/stories/2018/01/down-girl-tackles-misogyny-metoo-era",
+      "note": "A news report on Kate Manne's account of sexism as a belief system that justifies treating women as inferior."
+    }
+  ],
+  "notFound": [
+    {
+      "work": "Frye, Marilyn, The Politics of Reality (1983)",
+      "tried": [
+        {
+          "where": "archive.org item page",
+          "how": "Opened the item page (saved as archive-org-details-politicsofrealit00frye.txt); the page holds no full text."
+        },
+        {
+          "where": "archive.org full-text download (djvu.txt)",
+          "how": "Fetched the djvu text; refused (403/401) on all download agents."
+        },
+        {
+          "where": "Wayback Machine",
+          "how": "Looked for a capture of the full text; none found."
+        }
+      ]
+    },
+    {
+      "work": "Manne, Kate, Down Girl (2018), book text",
+      "tried": [
+        {
+          "where": "Web search",
+          "how": "Searched for an open copy of the book text; no full text found, only publisher and retailer pages and reviews."
+        },
+        {
+          "where": "Cornell Chronicle report on the book",
+          "how": "Opened and used as a secondary report only (s7)."
+        }
+      ]
+    },
+    {
+      "work": "Oxford Research Encyclopedia essay on sexism (author code BEESYA)",
+      "tried": [
+        {
+          "where": "dc2.philarchive.org/rec/BEESYA",
+          "how": "Fetched the record; refused with 403 on all download agents."
+        },
+        {
+          "where": "Web search for the Oxford Research Encyclopedia essay",
+          "how": "Found only the same PhilArchive record; the encyclopedia's own page did not appear in results."
+        }
+      ]
+    }
+  ],
+  "missingStatements": [
+    {
+      "text": "Men should hold positions of authority over women in the home, the community and government.",
+      "value": 1,
+      "rationale": "Sexism is described as based on gender norms that place men in positions of authority over women in the home, the community and government, and that expect women to submit to male dominance. No statement in the bank covers authority over women in public life; shared-marital-authority covers the home only.",
+      "sources": [
+        "s5"
+      ],
+      "quotes": [
+        {
+          "text": "places men in a position of authority over the",
+          "source": "s5",
+          "where": "Grubbs, Ambivalent Sexism, PDF pp. 2-3"
+        },
+        {
+          "text": "expected to submit to male dominance",
+          "source": "s5",
+          "where": "Grubbs, Ambivalent Sexism, PDF pp. 2-3"
+        }
+      ]
+    }
+  ]
 }
