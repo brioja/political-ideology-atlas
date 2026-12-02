@@ -1,6 +1,6 @@
 // The evidence quotes for key works and key figures, collected as they come up (scripts/coatrack-check.js; Brandon,
 // 2026-11-27). Each quote names the work or person and the ideology:
-// - a work by its title, the title's head (before a colon or bracket), or its Wikipedia article's title and the
+// - a work by its title, the title's head (before a colon or bracket), either without a leading "The", "A" or "An", or its Wikipedia article's title and the
 //   redirects to it (not to a section): a nickname none of them contain ("Orbán's Constitution" for the Fundamental
 //   Law of Hungary) doesn't name it;
 // - a person by their surname;
@@ -31,7 +31,7 @@ const CASES = [
     { quote: "Orbán's Constitution entrenched illiberal democracy in Hungary", work: false, ideology: true, why: "not a redirect either" },
   ] },
   { ideology: "Illiberal democracy", work: { title: "The Fundamental Law of Hungary" }, quotes: [
-    { quote: "Orbán's Fundamental Law of Hungary set out illiberal democracy", work: false, ideology: true, why: "no article, so only the title" },
+    { quote: "Orbán's Fundamental Law of Hungary set out illiberal democracy", work: true, ideology: true, why: "the title without its leading article, article or not" },
   ] },
   { ideology: "Illiberal democracy", work: { title: "Fundamental Law of Hungary: The 2011 Text" }, quotes: [
     { quote: "the Fundamental Law of Hungary set out illiberal democracy", work: true, ideology: true, why: "the title's head" },

@@ -130,6 +130,9 @@ const titleHeads = (t) => {
   const heads = [raw.split(/[,:;(\u2013\u2014]| - /)[0]];
   const m = raw.match(/^[^(]*\(([^)]+)\)/);
   if (m) heads.push(m[1]);
+  // Without a leading article too: "Autobiography of a Catholic Anarchist" names "The Autobiography of a Catholic
+  // Anarchist", with or without a Wikipedia article (christian-anarchism, eco-socialism, 2026-12-02).
+  for (const h of [...heads]) { const bare = h.replace(/^\s*(the|an?)\s+/i, ""); if (bare !== h) heads.push(bare); }
   return heads.map(norm).filter((h) => h.trim().split(" ").length >= 2);
 };
 // How a rationale names a source: the head of its title (as above), its author (two words or more, without a
