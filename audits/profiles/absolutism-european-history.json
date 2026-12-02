@@ -1,35 +1,12 @@
 {
   "id": "absolutism-european-history",
   "name": "Absolutism (European history)",
-  "auditedAt": "2026-11-23",
+  "auditedAt": "2026-12-02",
   "auditor": [
-    "claude-sonnet-5-5"
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
   ],
-  "summary": "Absolutism holds that sovereign power should rest wholly in a monarch, unrestrained by legislatures, churches or social elites. It is justified by divine right and by the theory that sovereignty is indivisible and perpetual, though classic theorists still bind the ruler to natural and divine law. In practice it centralised law, built standing armies and bureaucracies, subordinated the church and favoured mercantilist economics.",
-  "scope": "Classical European absolutism of roughly 1600 to 1789: monarchical power that is not subject to regularized challenge by church, legislature, nobility or courts, justified by divine right of kings and by indivisible sovereignty (Britannica, s5, s6, s8). Its defining sources name Louis XIV as the epitome, Bossuet and James I as its theorists and, with the dispute noted by the Stanford Encyclopedia, Bodin (s2). Britannica notes the same label is also used for modern dictators (s5) and for Hobbes's pragmatic case; this audit covers the early modern European doctrine only, and excludes enlightened absolutism and modern dictatorships.",
   "wikipedia": "https://en.wikipedia.org/wiki/Absolutism_(European_history)",
-  "furtherReading": [
-    {
-      "title": "Absolutism (European history)",
-      "url": "https://en.wikipedia.org/wiki/Absolutism_(European_history)",
-      "note": "Overview of the doctrine, its features and historians' debates over it."
-    },
-    {
-      "title": "Jean Bodin (Stanford Encyclopedia of Philosophy)",
-      "url": "https://plato.stanford.edu/entries/bodin/",
-      "note": "Scholarly account of the theory of sovereignty behind absolutism."
-    },
-    {
-      "title": "Bossuet, Politics Drawn from the Very Words of Holy Scripture (excerpts)",
-      "url": "https://courses.washington.edu/hsteu302/Bossuet%20text.htm",
-      "note": "The classic statement of divine-right monarchy."
-    },
-    {
-      "title": "James VI and I, The True Law of Free Monarchies (excerpts)",
-      "url": "https://sourcebooks.web.fordham.edu/mod/james1-trew2.asp",
-      "note": "A king's own case for royal authority above parliament."
-    }
-  ],
   "sources": [
     {
       "id": "s2",
@@ -111,6 +88,22 @@
       "url": "https://www.britannica.com/biography/James-I-king-of-England-and-Scotland",
       "usedFor": "James I as advocate of royal absolutism; The True Lawe of Free Monarchies.",
       "evidence": "words"
+    },
+    {
+      "id": "s12",
+      "kind": "scholarly",
+      "title": "Absolutism in Central Europe",
+      "author": "Peter H. Wilson",
+      "url": "https://archive.org/download/wilson_absolutism_central_europe/wilson_absolutism_central_europe_djvu.txt",
+      "usedFor": "Scholarly account of absolutism as a form of European monarchy, how contemporaries defined it, and its later decline."
+    },
+    {
+      "id": "s13",
+      "kind": "scholarly",
+      "title": "Absolutism in Seventeenth-Century Europe (ed. John Miller)",
+      "author": "John Miller (ed.)",
+      "url": "https://archive.org/download/miller_absolutism_seventeenth_century_europe/miller_absolutism_seventeenth_century_europe_djvu.txt",
+      "usedFor": "Scholarly collection on absolutism in 17th-century Europe; practice as realisation of monarchical theory."
     }
   ],
   "answers": {
@@ -217,7 +210,7 @@
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":1,"rationale":"James says the king has power over the life and death of every subject, and Bossuet cites the ruler's sword as God's to execute wrath on evildoers.","sources":["s3","s4"]},
     "decent-living-guarantee": {"value":null,"rationale":"","sources":[]},
-    "decide-locally": {"value":null,"rationale":"","sources":[]},
+    "decide-locally": {"value":-1,"rationale":"Britannica defines absolutism as \"unlimited centralized authority and absolute sovereignty\"; Miller: \"Absolutism, as a system of government involving a centralisation of power, a uniformity of law, and executive rather than judicialist principles of administration\". Wilson notes some consultation survived, so -1.","sources":["s5","s13"]},
     "defeat-communism": {"value":null,"rationale":"","sources":[]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
     "defend-planned-state": {"value":null,"rationale":"","sources":[]},
@@ -249,7 +242,7 @@
     "dominated-front": {"value":null,"rationale":"","sources":[]},
     "domination-women-nature": {"value":null,"rationale":"","sources":[]},
     "drastic-climate-action": {"value":null,"rationale":"","sources":[]},
-    "duties-before-rights": {"value":null,"rationale":"","sources":[]},
+    "duties-before-rights": {"value":2,"rationale":"Bossuet: \"the only protection of individuals against the public authority should be their innocence\"; Wilson: \"Absolutism implied not only the monarch’s power to command but the subject’s duty to obey.\"","sources":["s3","s12"]},
     "dynastic-succession": {"value":1,"rationale":"Britannica records that appeal to God added sanction to hereditary right, and Filmer's divine-right argument has Charles I rule as Adam's eldest heir.","sources":["s6","s8"]},
     "economic-freedom": {"value":null,"rationale":"","sources":[]},
     "economic-self-sufficiency": {"value":null,"rationale":"","sources":[]},
@@ -257,12 +250,14 @@
     "educated-out-of-touch": {"value":null,"rationale":"","sources":[]},
     "elective-rulers": {"value":-1,"rationale":"Britannica records that appeal to God added sanction to hereditary right and that the elective principle withered as heredity was established, and Filmer's divine-right case makes the king a hereditary father of the realm.","sources":["s6","s8"]},
     "elite-replacement": {"value":null,"rationale":"","sources":[]},
-    "emergency-suspend-protections": {"value":null,"rationale":"","sources":[]},
+    "emergency-suspend-protections": {"value":1,"rationale":"Wilson: the absolute prince \"could override the law in the interests of expediency during an emergency\"; Miller: \"public necessity, which is the most powerful and surest law\". Neither names defeating internal enemies, so only +1.","sources":["s12","s13"]},
     "empower-international-orgs": {"value":-2,"rationale":"Bodin's sovereignty includes conduct of war and international relations and is absolute, so enforcement by an outside body is excluded.","sources":["s2"]},
     "encourage-eccentricity": {"value":null,"rationale":"","sources":[]},
+    "end-colonial-rule": {"value":null,"rationale":"","sources":[]},
     "end-foreign-alliances": {"value":null,"rationale":"","sources":[]},
     "end-racial-preferences": {"value":null,"rationale":"","sources":[]},
     "entrenched-bill-of-rights": {"value":-2,"rationale":"James holds the king is above the law and Britannica says absolutism admits no judicial or legislative check, so a charter limiting the ruler is excluded.","sources":["s4","s5"]},
+    "enumerated-powers-only": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
     "equal-moral-worth": {"value":-2,"rationale":"James holds that the king is above the law, which cannot be squared with equal rights before the law for all people.","sources":["s4"]},
@@ -412,6 +407,7 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":1,"rationale":"Bossuet says there is something religious in the respect due a prince and that the service of God and respect for kings are bound together.","sources":["s3"]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
@@ -447,6 +443,7 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
@@ -528,6 +525,7 @@
     "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
     "racial-pride": {"value":null,"rationale":"","sources":[]},
     "racial-segregation-law": {"value":null,"rationale":"","sources":[]},
+    "racial-superiority": {"value":null,"rationale":"","sources":[]},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
     "reason-over-faith": {"value":null,"rationale":"","sources":[]},
@@ -552,7 +550,7 @@
     "religion-oppresses-women": {"value":null,"rationale":"","sources":[]},
     "religions-one-truth": {"value":null,"rationale":"","sources":[]},
     "religious-dress-in-state": {"value":null,"rationale":"","sources":[]},
-    "religious-equal-recognition": {"value":null,"rationale":"","sources":[]},
+    "religious-equal-recognition": {"value":-2,"rationale":"Bodin wanted \"one religion for all the faithful\" as the condition for civil agreement; the SEP reads his programme as \"Bodin’s program of concord—not permanent religious tolerance.\"","sources":["s2"]},
     "religious-exemptions": {"value":null,"rationale":"","sources":[]},
     "religious-nation": {"value":null,"rationale":"","sources":[]},
     "religious-offensive-war": {"value":null,"rationale":"","sources":[]},
@@ -564,7 +562,7 @@
     "reserved-seats-excluded-groups": {"value":null,"rationale":"","sources":[]},
     "residents-only-property": {"value":null,"rationale":"","sources":[]},
     "resist-lawless-ruler": {"value":-2,"rationale":"Bodin holds that against an absolute sovereign no resistance by law or arms is ever permissible, even for cruel and impious deeds, and Bossuet calls any attack on the king sacrilege.","sources":["s2","s3"]},
-    "resist-oppression-despite-death": {"value":null,"rationale":"","sources":[]},
+    "resist-oppression-despite-death": {"value":-2,"rationale":"Bodin: against an absolute sovereign it is \"in no circumstances permissible\" to attempt anything against his life, \"either by process of law or force of arms, even though he has committed all the evil, impious and cruel deeds imaginable.\" Wilson on Bossuet: \"subjects owe their prince complete obedience\".","sources":["s2","s12"]},
     "resources-common-ownership": {"value":null,"rationale":"","sources":[]},
     "restore-past-order": {"value":null,"rationale":"","sources":[]},
     "restrict-conversion": {"value":null,"rationale":"","sources":[]},
@@ -611,6 +609,7 @@
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":1,"rationale":"James says the health of the commonwealth is the king's chief law and Bossuet says royal power is given for the good of the people.","sources":["s3","s4"]},
@@ -647,7 +646,7 @@
     "student-debt-relief": {"value":null,"rationale":"","sources":[]},
     "students-direct-own-learning": {"value":null,"rationale":"","sources":[]},
     "subordinate-church-to-state": {"value":1,"rationale":"Britannica says the new national monarchs asserted authority in matters of both church and state and tended to become heads of church as well as state, as Henry VIII did.","sources":["s6","s8"]},
-    "suppress-opposition": {"value":null,"rationale":"","sources":[]},
+    "suppress-opposition": {"value":1,"rationale":"Miller: the monarchical theorists insisted that all subjects obey their sovereign \"whatever their opinion of his policies, because dissent was the first step towards anarchy.\"","sources":["s13"]},
     "surveillance-ok": {"value":null,"rationale":"","sources":[]},
     "targeted-social-spending": {"value":null,"rationale":"","sources":[]},
     "tariffs-protect-industry": {"value":null,"rationale":"","sources":[]},
@@ -677,7 +676,7 @@
     "unions-run-economy": {"value":null,"rationale":"","sources":[]},
     "universal-healthcare": {"value":null,"rationale":"","sources":[]},
     "universal-morality": {"value":1,"rationale":"Bodin binds every sovereign, including those of France, Spain, Turkey and Persia, to natural and divine law.","sources":["s2"]},
-    "unjust-law-not-binding": {"value":null,"rationale":"","sources":[]},
+    "unjust-law-not-binding": {"value":-2,"rationale":"Wilson: \"subjects owe their prince complete obedience\", and \"While Bossuet limited justified disobedience solely on religious grounds if the prince broke the commandments\", so unjust laws in general still bind.","sources":["s12"]},
     "unlimited-reelection": {"value":null,"rationale":"","sources":[]},
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
     "unreligious-rulers-fought": {"value":-2,"rationale":"Bodin says it is in no circumstances permissible to act against an absolute king even if he has committed all the impious and cruel deeds imaginable.","sources":["s2"]},
@@ -688,6 +687,7 @@
     "voter-id": {"value":null,"rationale":"","sources":[]},
     "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
     "war-builds-character": {"value":null,"rationale":"","sources":[]},
+    "war-by-public-vote": {"value":null,"rationale":"","sources":[]},
     "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
     "welfare-for-citizens": {"value":null,"rationale":"","sources":[]},
     "widespread-small-property": {"value":null,"rationale":"","sources":[]},
@@ -713,8 +713,6 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "missingStatements": [],
-  "notes": "Enlightened absolutism (see its own profile) would differ on religion, serfdom and reason. Historians such as Mettam doubt the real power of absolutist monarchs, but the profile follows the doctrine.",
   "reviews": [
     {
       "kind": "silence",
@@ -762,61 +760,42 @@
   "aliases": [],
   "keyFigures": [
     {
-      "first": "Louis",
-      "last": "XIV",
-      "role": "King of France whom the sources present as the epitome of absolutism",
-      "wikipedia": "https://en.wikipedia.org/wiki/Louis_XIV",
-      "source": "s5",
-      "quote": "whose absolutism was epitomized by Louis XIV"
-    },
-    {
       "first": "Jacques-Bénigne",
       "last": "Bossuet",
-      "role": "Bishop and theorist of the divine right of kings who defended royal absolutism",
+      "role": "Bishop and theorist of the divine right of kings whose Politique defended royal absolutism; the sources call him a great theoretician of royal absolutism",
       "wikipedia": "https://en.wikipedia.org/wiki/Jacques-B%C3%A9nigne_Bossuet",
-      "source": "s9",
-      "quote": "Bossuet served as bishop of Condom and later as bishop of Meaux"
-    },
-    {
-      "first": "James",
-      "last": "I",
-      "role": "King of England and Scotland, advocate of royal absolutism and author of The True Lawe of Free Monarchies",
-      "wikipedia": "https://en.wikipedia.org/wiki/James_VI_and_I",
-      "source": "s10",
-      "quote": "James I (born June 19, 1566"
-    },
-    {
-      "first": "Jean",
-      "last": "Bodin",
-      "role": "Theorist of indivisible sovereignty, often read as a theorist of absolutism (the entry disputes that reading)",
-      "wikipedia": "https://en.wikipedia.org/wiki/Jean_Bodin",
-      "source": "s2",
-      "quote": "consider Bodin as a theoretician of absolutism"
+      "evidence": [
+        {
+          "source": "s9",
+          "quote": "Bossuet served as bishop of Condom and later as bishop of Meaux. As tutor to the king’s eldest son, he published against Protestantism. His political work, Politique tirée des propres paroles de l’Écriture sainte , defended royal absolutism and earned him a reputation as a theorist of the divine right of kings."
+        },
+        {
+          "source": "s9",
+          "quote": "His major political work, the Politique tirée des propres paroles de l’Écriture sainte (“Statecraft Drawn from the Very Words of the Holy Scriptures”)—which uses the Bible as evidence of divine authority for the power of kings—earned Bossuet his reputation as a great theoretician of royal absolutism."
+        }
+      ]
     }
   ],
   "keyWorks": [
     {
       "title": "Politique tirée des propres paroles de l’Écriture sainte",
+      "author": "Jacques-Bénigne Bossuet",
+      "wikipedia": "https://en.wikipedia.org/wiki/Politics_Drawn_from_the_Very_Words_of_Holy_Scripture",
+      "authorWikipedia": "https://en.wikipedia.org/wiki/Jacques-B%C3%A9nigne_Bossuet",
       "work": "s3",
-      "source": "s9",
-      "quote": "Politique tirée des propres paroles de l’Écriture sainte , defended royal absolutism"
-    },
-    {
-      "title": "The True Lawe of Free Monarchies",
-      "work": "s4",
-      "source": "s10",
-      "quote": "The True Lawe of Free Monarchies (1598)"
-    },
-    {
-      "title": "Six Books of the Commonwealth",
-      "author": "Jean Bodin",
-      "wikipedia": "https://en.wikipedia.org/wiki/The_Six_Books_of_the_Republic",
-      "authorWikipedia": "https://en.wikipedia.org/wiki/Jean_Bodin",
-      "source": "s2",
-      "quote": "his Six Books of the Commonwealth"
+      "evidence": [
+        {
+          "source": "s9",
+          "quote": "Bossuet served as bishop of Condom and later as bishop of Meaux. As tutor to the king’s eldest son, he published against Protestantism. His political work, Politique tirée des propres paroles de l’Écriture sainte , defended royal absolutism and earned him a reputation as a theorist of the divine right of kings."
+        },
+        {
+          "source": "s9",
+          "quote": "His major political work, the Politique tirée des propres paroles de l’Écriture sainte (“Statecraft Drawn from the Very Words of the Holy Scriptures”)—which uses the Bible as evidence of divine authority for the power of kings—earned Bossuet his reputation as a great theoretician of royal absolutism."
+        }
+      ]
     }
   ],
-  "rules": 7,
+  "rules": 8,
   "passes": [
     {
       "auditor": "claude-sonnet-5-5",
@@ -825,6 +804,137 @@
     {
       "auditor": "claude-sonnet-5-5",
       "auditedAt": "2026-11-23"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-12-02",
+      "gapException": "more than one key figure, so each figure can belong to one ideology (Brandon, 2026-12-02)"
+    }
+  ],
+  "summary": "Absolutism names the form of monarchy in which a ruler holds unlimited, centralized sovereign power, answerable to no earthly authority and, in its theory, drawing that authority from God. The defining sources place it chiefly in early modern Europe, above all France under Louis XIV, where kings subdued estates, church and provinces through standing armies and bureaucracy. Its theorists, such as Bodin and Bossuet, held that sovereignty was indivisible and that kings could not be called to account by their subjects.",
+  "scope": "This profile represents absolutism as a form of monarchy in early modern Europe, mainly the 17th and 18th centuries (Beloff's 'Age of Absolutism', 1660-1815, with Britannica and Wilson on Central Europe), as defined by the reference works and the scholarship (Beloff, Wilson, Miller), and its theory as set out in Bodin's sovereignty and Bossuet's Politique. It takes the sources' account of unlimited, centralized, unaccountable royal power, and excludes later dictatorships and monarchies that the sources do not describe as absolutist.",
+  "furtherReading": [
+    {
+      "title": "Absolutism | Definition, History, & Examples (Britannica)",
+      "url": "https://www.britannica.com/topic/absolutism-political-system",
+      "note": "Short reference definition of absolutism and its European setting."
+    },
+    {
+      "title": "Divine right of kings (Britannica)",
+      "url": "https://www.britannica.com/topic/divine-right-of-kings",
+      "note": "Explains the divine-right doctrine that defended monarchical absolutism."
+    },
+    {
+      "title": "The Age Of Absolutism 1660-1815 (Beloff, archive.org)",
+      "url": "https://archive.org/details/ageofabsolutism1012656mbp",
+      "note": "Full-text scholarly survey of the period, from Beloff's 1962 book."
+    },
+    {
+      "title": "Jean Bodin (Stanford Encyclopedia of Philosophy)",
+      "url": "https://plato.stanford.edu/entries/bodin/",
+      "note": "Scholarly entry on Bodin's theory of sovereignty and its later reading as absolutism."
+    }
+  ],
+  "notes": "Key figure: Bossuet only; evidence is two passages from s9 (Britannica), each naming him and royal absolutism, and his Politique is the key work with the same two passages. Dropped as key figures: Louis XIV (only one passage, s5 line 312, names him with absolutism), James I (s10 names him with absolutism, but The True Lawe of Free Monarchies is named once, without absolutism; s4 is therefore untied and removed) and Bodin (the SEP says historians ascribed absolutism to him, but it disputes that reading). Dropped as key works: The True Lawe of Free Monarchies and Six Books of the Commonwealth (no two passages each name the title with absolutism). Aliases: 'Age of Absolutism' is already a Wikipedia redirect to the article, so not listed; 'absolute monarchy' is its own article (Q184558), so not an alias. Answers: 8 statements answered from s2, s3, s5, s12, s13 (Bodin, Bossuet, Britannica, Wilson, Miller); the rest are null, because the sources state no position on them (they describe practice such as mercantilism, standing armies and serfdom, which are not stated as the ideology's positions). Four missing statements proposed in missingStatements.",
+  "missingStatements": [
+    {
+      "text": "Subjects should obey their ruler even when they disagree with the ruler's policies.",
+      "value": 2,
+      "rationale": "Absolutist theorists held that all subjects must obey the sovereign whatever their opinion of his policies, and that dissent was the first step towards anarchy; Wilson on Bossuet puts it as complete obedience.",
+      "sources": [
+        "s12",
+        "s13"
+      ],
+      "quotes": [
+        {
+          "text": "subjects owe their prince complete obedience",
+          "source": "s12",
+          "where": "Wilson, Absolutism in Central Europe, obedience section (Bossuet quoted)"
+        },
+        {
+          "text": "insisted that all subjects should obey their sovereign, whatever their opinion of his policies, because dissent was the first step towards anarchy.",
+          "source": "s13",
+          "where": "Miller ed., p.50-51 (monarchical theorists)"
+        }
+      ]
+    },
+    {
+      "text": "Rulers should answer to no earthly authority for their actions.",
+      "value": 2,
+      "rationale": "Bossuet: the prince need render account of his acts to no one but God; Britannica defines divine right as the doctrine that kings could not be held accountable for their actions by any earthly authority such as a parliament.",
+      "sources": [
+        "s3",
+        "s8"
+      ],
+      "quotes": [
+        {
+          "text": "The prince need render account of his acts to no one.",
+          "source": "s3",
+          "where": "Bossuet, Politics Drawn from the Very Words of Holy Scripture, excerpt, lines 64-65"
+        },
+        {
+          "text": "could not therefore be held accountable for their actions by any earthly authority",
+          "source": "s8",
+          "where": "Britannica, Divine right of kings, lead paragraph"
+        }
+      ]
+    },
+    {
+      "text": "A ruler's authority comes from God rather than from the people.",
+      "value": 2,
+      "rationale": "Bossuet: kings' power comes from on high and God gives the power; Britannica: the divine-right theory asserted that kings derived their authority from God.",
+      "sources": [
+        "s3",
+        "s5"
+      ],
+      "quotes": [
+        {
+          "text": "It is God who gives you the power.",
+          "source": "s3",
+          "where": "Bossuet excerpt, lines 40-41"
+        },
+        {
+          "text": "asserted that kings derived their authority from God.",
+          "source": "s5",
+          "where": "Britannica, Absolutism (political system), divine right paragraph"
+        }
+      ]
+    },
+    {
+      "text": "A ruler should not be bound by the positive laws he or his predecessors have made.",
+      "value": 2,
+      "rationale": "Bodin: a sovereign is 'not bound' by the civil or positive laws his predecessors promulgated, though still bound by natural and divine law; Britannica: absolutism set the king above the law, subject only to God.",
+      "sources": [
+        "s2",
+        "s7"
+      ],
+      "quotes": [
+        {
+          "text": "For Bodin a sovereign is “not bound” ( absolutus ) by the civil or positive laws which he or his predecessors had promulgated.",
+          "source": "s2",
+          "where": "SEP Bodin, section on sovereignty"
+        },
+        {
+          "text": "set the king above the law, subject only to God",
+          "source": "s7",
+          "where": "Britannica, History of Europe: Major forms of absolutism"
+        }
+      ]
+    }
+  ],
+  "notFound": [
+    {
+      "work": "Perry Anderson, Lineages of the Absolutist State",
+      "tried": [
+        {
+          "where": "archive.org djvu text",
+          "how": "fetch_page with every download agent: HTTP 401 from each"
+        },
+        {
+          "where": "Wayback Machine capture",
+          "how": "fetch_page fallback: no capture available"
+        }
+      ]
     }
   ]
 }
