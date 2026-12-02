@@ -1,42 +1,13 @@
 {
   "id": "anti-federalists",
   "name": "Anti-Federalists",
-  "auditedAt": "2026-11-25",
-  "auditor": "claude-sonnet-5-5",
-  "summary": "The Anti-Federalists opposed ratifying the 1787 US Constitution as drafted, fearing it would consolidate the states into one distant national government. They held that free republics must be small, that representatives should be numerous, close to and dependent on ordinary citizens, and that rulers, standing armies and federal taxing power threaten liberty unless limited by explicit rights. Their pressure helped produce the Bill of Rights.",
-  "scope": "The 1787-88 opponents of ratifying the US Constitution, as the defining sources present them: Storing and Dry's collection of the Anti-Federalist writings (the Brutus and Federal Farmer essays, Centinel, Agrippa, the Pennsylvania minority's Dissent, the speeches of Patrick Henry and Melancton Smith), the Encyclopedia of Federalism, and the Bill of Rights Institute essay after Storing. These sources describe 'a philosophy about government' and a preferred structure of society: a confederation of largely self-governing states, small republics with numerous representatives close to the people, and written guarantees of rights, with leaders such as Patrick Henry, George Mason, Richard Henry Lee and Melancton Smith. It covers the ratification-era debate (1787-89) and the Anti-Federalist Party the Encyclopedia of Federalism dates to 1789-1800 is left out as a later party; economic, social and modern questions were mostly not addressed in these texts.",
-  "wikipedia": "https://en.wikipedia.org/wiki/Anti-Federalists",
-  "furtherReading": [
-    {
-      "title": "Brutus No. 1 (National Constitution Center)",
-      "url": "https://constitutioncenter.org/the-constitution/historic-document-library/detail/brutus-essay-no-1",
-      "note": "The classic argument that a free republic cannot span a large country."
-    },
-    {
-      "title": "Federal Farmer No. 11 (Teaching American History)",
-      "url": "https://teachingamericanhistory.org/document/federal-farmer-no-11/",
-      "note": "Case for rotation in office and recall of legislators."
-    },
-    {
-      "title": "What the Anti-Federalists Were For (Bill of Rights Institute)",
-      "url": "https://billofrightsinstitute.org/essays/what-the-anti-federalists-were-for/",
-      "note": "Accessible account of their positive political vision."
-    },
-    {
-      "title": "Anti-Federalists (Encyclopedia of Federalism)",
-      "url": "https://encyclopedia.federalism.org/index.php/Anti-Federalists",
-      "note": "Short overview of their small-republic theory and proposed amendments."
-    }
+  "auditedAt": "2026-12-02",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
   ],
+  "wikipedia": "https://en.wikipedia.org/wiki/Anti-Federalists",
   "sources": [
-    {
-      "id": "s1",
-      "kind": "reference",
-      "title": "Anti-Federalists",
-      "author": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Anti-Federalists",
-      "usedFor": "Overview, figures, bill of rights, state autonomy, judiciary, taxation concerns"
-    },
     {
       "id": "s2",
       "kind": "primary",
@@ -52,14 +23,6 @@
       "author": "Federal Farmer (1788)",
       "url": "https://teachingamericanhistory.org/document/federal-farmer-no-11/",
       "usedFor": "Rotation, recall, dependence of representatives"
-    },
-    {
-      "id": "s4",
-      "kind": "primary",
-      "title": "Federal Farmer No. 16",
-      "author": "Federal Farmer (1788)",
-      "url": "https://www.constitution.org/1-Constitution/afp/fedfar16.htm",
-      "usedFor": "Bill of rights, jury, press, search, taxation"
     },
     {
       "id": "s5",
@@ -92,13 +55,29 @@
       "author": "Joseph R. Gotchy",
       "url": "https://archive.org/details/micro_IA41152941_0278",
       "usedFor": "Teaching unit on the Anti-Federalists and the bill of rights"
+    },
+    {
+      "id": "s9",
+      "kind": "reference",
+      "title": "Anti-Federalists | History, Beliefs, & Facts",
+      "author": "Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/topic/Anti-Federalists",
+      "usedFor": "Definition: a loose coalition opposing a strong central government; feared upper-class dominance and inadequate separation of powers; later Jeffersonian Republicans"
+    },
+    {
+      "id": "s10",
+      "kind": "scholarly",
+      "title": "The Contest over the Ratification of the Federal Constitution in the State of Massachusetts",
+      "author": "Samuel B. Harding (1896)",
+      "url": "https://archive.org/details/contestoverrati00hardgoog",
+      "usedFor": "Massachusetts Anti-Federalist objections: annual elections, rotation, the President's election, property-based apportionment and suffrage"
     }
   ],
   "answers": {
     "abolish-armed-forces": {"value":null,"rationale":"","sources":[]},
     "abolish-central-banks": {"value":null,"rationale":"","sources":[]},
     "abolish-division-of-labor": {"value":null,"rationale":"","sources":[]},
-    "abolish-hereditary-privilege": {"value":null,"rationale":"","sources":[]},
+    "abolish-hereditary-privilege": {"value":2,"rationale":"Storing's list of proposed amendments says \"No hereditary honors, or orders of nobility, ought to be allowed\" (s7). The Pennsylvania minority's proposals say that \"no man, or set of men, are entitled to exclusive or separate emoluments and privileges from the community\" (s8).","sources":["s7","s8"]},
     "abolish-income-tax": {"value":null,"rationale":"","sources":[]},
     "abolish-ip": {"value":null,"rationale":"","sources":[]},
     "abolish-legal-marriage": {"value":null,"rationale":"","sources":[]},
@@ -124,22 +103,22 @@
     "arm-foreign-insurgents": {"value":null,"rationale":"","sources":[]},
     "armed-group-creates-revolution": {"value":null,"rationale":"","sources":[]},
     "armed-resistance-to-occupation": {"value":null,"rationale":"","sources":[]},
-    "arms-reduction": {"value":null,"rationale":"","sources":[]},
+    "arms-reduction": {"value":1,"rationale":"The Pennsylvania minority's proposals state that \"Standing Armies, in time of peace, should be avoided as dangerous to liberty\" (s8). Keeping armaments to the minimum needed is supported, though the sources prefer a militia to a minimum standing force, so +1.","sources":["s8"]},
     "assimilate-immigrants": {"value":null,"rationale":"","sources":[]},
     "assisted-dying": {"value":null,"rationale":"","sources":[]},
     "automate-paid-work": {"value":null,"rationale":"","sources":[]},
     "automation-leaves-most-without-work": {"value":null,"rationale":"","sources":[]},
     "avoid-deficit-stimulus": {"value":null,"rationale":"","sources":[]},
-    "ban-cartels": {"value":null,"rationale":"","sources":[]},
+    "ban-cartels": {"value":1,"rationale":"Storing's text reprints the proposal that the Congress \"ought to be restrained from creating any monopolies\" (s7). Monopolies are opposed, but cartels are not named, so the answer is only +1.","sources":["s7"]},
     "ban-cattle-slaughter": {"value":null,"rationale":"","sources":[]},
-    "ban-extremist-parties": {"value":null,"rationale":"","sources":[]},
+    "ban-extremist-parties": {"value":-1,"rationale":"Storing's text reprints the principle that \"the people, by express acts, may alter or abolish them\" (s7), an Anti-Federal right to alter or abolish the constitution. Banning parties that seek to abolish the constitutional order runs against it, but the sources do not discuss parties, so -1.","sources":["s7"]},
     "ban-interest": {"value":null,"rationale":"","sources":[]},
     "ban-patents-on-life": {"value":null,"rationale":"","sources":[]},
     "ban-spanking": {"value":null,"rationale":"","sources":[]},
     "basic-income": {"value":null,"rationale":"","sources":[]},
     "bound-labor": {"value":null,"rationale":"","sources":[]},
     "boycott-minority-shops": {"value":null,"rationale":"","sources":[]},
-    "budget-needs-parliament": {"value":null,"rationale":"","sources":[]},
+    "budget-needs-parliament": {"value":2,"rationale":"Antifederalist objection: \"the people are not to be taxed but by representatives chosen immediately by themselves\" (s8), and the purse was given to Congress \"without a check, limitation, or control\" (s8), which supports prior approval by an elected legislature.","sources":["s8"]},
     "build-apartments-freely": {"value":null,"rationale":"","sources":[]},
     "bypass-parties-groups": {"value":null,"rationale":"","sources":[]},
     "capital-controls": {"value":null,"rationale":"","sources":[]},
@@ -150,7 +129,7 @@
     "central-bank-independence": {"value":null,"rationale":"","sources":[]},
     "central-planning": {"value":null,"rationale":"","sources":[]},
     "change-traditions-that-no-longer-suit": {"value":null,"rationale":"","sources":[]},
-    "character-from-environment": {"value":null,"rationale":"","sources":[]},
+    "character-from-environment": {"value":1,"rationale":"The Anti-Federalist text in s8 explains differences in attitudes to liberty: \"it is the effect of education, a series of notions impressed upon the minds of the people by examples, percepts and declarations\" (s8). This is an environmental explanation, though it does not address innate nature directly; +1.","sources":["s8"]},
     "charity-over-state-aid": {"value":null,"rationale":"","sources":[]},
     "church-by-bishops": {"value":null,"rationale":"","sources":[]},
     "citizens-assembly": {"value":null,"rationale":"","sources":[]},
@@ -176,19 +155,19 @@
     "common-currency": {"value":null,"rationale":"","sources":[]},
     "communal-electorates": {"value":null,"rationale":"","sources":[]},
     "competition-drives-progress": {"value":null,"rationale":"","sources":[]},
-    "confederal-coordination": {"value":null,"rationale":"","sources":[]},
+    "confederal-coordination": {"value":1,"rationale":"The Encyclopedia of Federalism says that for the Anti-Federalists \"concentrating power at the local and state levels (consistent with the precepts of small republics) creates societies in which people are freer\" (s5). Local power is the stated preference, but the statement's joint-council structure is not named, so +1.","sources":["s5"]},
     "conscription": {"value":null,"rationale":"","sources":[]},
     "consent-of-governed": {"value":2,"rationale":"Brutus No. 1 says that in every free government the people must give their assent to the laws, and that this is the true criterion between a free government and an arbitrary one.","sources":["s2"]},
     "constituent-assembly": {"value":null,"rationale":"","sources":[]},
     "constitution-recognises-indigenous-nations": {"value":null,"rationale":"","sources":[]},
-    "constitutional-jury-trial": {"value":null,"rationale":"","sources":[]},
+    "constitutional-jury-trial": {"value":2,"rationale":"The Pennsylvania minority's proposed bill of rights asks that \"the ancient trial by Jury is preferable to any other, and ought to be held sacred\" (s8). Gotchy quotes the Anti-Federalist demand that \"in all criminal cases, the trial by jury shall be preserved\" to be written into the Constitution (s8). Storing's text objects that \"trial by jury in civil cases is taken away\" (s7).","sources":["s8","s7"]},
     "consumerism-harmful": {"value":null,"rationale":"","sources":[]},
     "cooperative-communities": {"value":null,"rationale":"","sources":[]},
     "corporate-influence": {"value":null,"rationale":"","sources":[]},
     "corporatist-bargaining": {"value":null,"rationale":"","sources":[]},
     "correct-racial-injustice": {"value":null,"rationale":"","sources":[]},
     "country-wealth-only-from-land": {"value":null,"rationale":"","sources":[]},
-    "courts-bound-by-majority": {"value":null,"rationale":"","sources":[]},
+    "courts-bound-by-majority": {"value":-1,"rationale":"Gotchy's text includes the Anti-Federalist argument for \"the efficacy of a bill of rights in controlling abuses of power\" (s8). A bill of rights limiting even majority decisions is the stated aim, but this is only a partial match, so -1.","sources":["s8"]},
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
     "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
@@ -230,20 +209,22 @@
     "dominated-front": {"value":null,"rationale":"","sources":[]},
     "domination-women-nature": {"value":null,"rationale":"","sources":[]},
     "drastic-climate-action": {"value":null,"rationale":"","sources":[]},
-    "duties-before-rights": {"value":null,"rationale":"","sources":[]},
-    "dynastic-succession": {"value":null,"rationale":"","sources":[]},
+    "duties-before-rights": {"value":-2,"rationale":"The same writing says \"Men, therefore, agree to enter into society, that by the united force of many the rights of each individual may be protected and secured.\" (s7): society and government exist to secure individual rights, not to rank duties above them. -2.","sources":["s7"]},
+    "dynastic-succession": {"value":-2,"rationale":"The Pennsylvania minority's proposals hold that offices should not pass by inheritance, since the offices of \"Magistrate, Legislator, or Judge\" ought not to be \"not being descendible\" (s8).","sources":["s8"]},
     "economic-freedom": {"value":null,"rationale":"","sources":[]},
     "economic-self-sufficiency": {"value":null,"rationale":"","sources":[]},
     "economy-in-majority-hands": {"value":null,"rationale":"","sources":[]},
     "educated-out-of-touch": {"value":null,"rationale":"","sources":[]},
-    "elective-rulers": {"value":null,"rationale":"","sources":[]},
+    "elective-rulers": {"value":1,"rationale":"Massachusetts Antifederalists proposed \"that the President be chosen annually from the several States in succession\" (Harding, s10), so they wanted the head of state elected, with rotation; they also objected to the electoral college, so the answer is only +1.","sources":["s10"]},
     "elite-replacement": {"value":null,"rationale":"","sources":[]},
-    "emergency-suspend-protections": {"value":null,"rationale":"","sources":[]},
+    "emergency-suspend-protections": {"value":-1,"rationale":"Gotchy's reprinted Anti-Federalist argument values \"the eternal & unremitting force of the habeas corpus laws\" (s8). This opposes suspending ordinary protections, but the sources do not speak to emergencies, so -1.","sources":["s8"]},
     "empower-international-orgs": {"value":null,"rationale":"","sources":[]},
     "encourage-eccentricity": {"value":null,"rationale":"","sources":[]},
+    "end-colonial-rule": {"value":null,"rationale":"","sources":[]},
     "end-foreign-alliances": {"value":null,"rationale":"","sources":[]},
     "end-racial-preferences": {"value":null,"rationale":"","sources":[]},
-    "entrenched-bill-of-rights": {"value":2,"rationale":"Federal Farmer No. 16 presses for declared rights such as jury trial placed beyond the legislature, and the Pennsylvania minority's proposed amendments in Storing and Dry (pp. 206-207) list rights to be secured against Congress.","sources":["s4","s7"]},
+    "entrenched-bill-of-rights": {"value":2,"rationale":"Patrick Henry in Gotchy's reprinted debate objects that the Constitution gives power \"without a Bill of Rights--without a check, limitation, or control\" (s8). Gotchy presents the Anti-Federalist case that a bill of rights should limit government power.","sources":["s8"]},
+    "enumerated-powers-only": {"value":2,"rationale":"The Federal Farmer's argument, as reprinted in Storing, is that \"particular enumerated powers only are given, that all others are not given, but reserved\" (s7). Gotchy quotes the Anti-Federalist objection to powers \"not expressly granted to the federal government\" (s8).","sources":["s7","s8"]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
     "equal-moral-worth": {"value":null,"rationale":"","sources":[]},
@@ -281,7 +262,7 @@
     "free-public-college": {"value":null,"rationale":"","sources":[]},
     "free-trade": {"value":null,"rationale":"","sources":[]},
     "free-trade-promotes-peace": {"value":null,"rationale":"","sources":[]},
-    "freedom-as-non-domination": {"value":null,"rationale":"","sources":[]},
+    "freedom-as-non-domination": {"value":2,"rationale":"Storing's text reprints the Anti-Federal distinction that \"in arbitrary governments the governors are invested with powers of acting according to their own wills, without any\" check (s7). The objection to arbitrary government holds that subjection to such power is itself the loss of liberty, whatever it does.","sources":["s7"]},
     "freedom-is-self-government-of-desire": {"value":null,"rationale":"","sources":[]},
     "freedom-to-discriminate": {"value":null,"rationale":"","sources":[]},
     "future-generations": {"value":null,"rationale":"","sources":[]},
@@ -298,7 +279,7 @@
     "gradual-change": {"value":null,"rationale":"","sources":[]},
     "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":null,"rationale":"","sources":[]},
-    "head-commands-forces": {"value":null,"rationale":"","sources":[]},
+    "head-commands-forces": {"value":-1,"rationale":"Storing's text quotes Patrick Henry's fear that the President could \"at the head of his army beat down every opposition\" (s7). Anti-Federalists feared an executive with command over the army.","sources":["s7"]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
     "hereditarian-race": {"value":null,"rationale":"","sources":[]},
     "heritable-defect-limits": {"value":null,"rationale":"","sources":[]},
@@ -342,7 +323,7 @@
     "job-guarantee": {"value":null,"rationale":"","sources":[]},
     "keep-colonial-borders": {"value":null,"rationale":"","sources":[]},
     "keep-nuclear-weapons": {"value":null,"rationale":"","sources":[]},
-    "keep-public-institutions-small": {"value":null,"rationale":"","sources":[]},
+    "keep-public-institutions-small": {"value":2,"rationale":"The Bill of Rights Institute, after Storing, states that \"only in the small republic can we get the voluntary attachment that free government needs to be successful\" (s6). The Anti-Federalist defence of the small republic is the basis for the view that public institutions work best in small units.","sources":["s6"]},
     "kin-peoples-union": {"value":null,"rationale":"","sources":[]},
     "labor-aristocracy": {"value":null,"rationale":"","sources":[]},
     "labour-priority-over-capital": {"value":null,"rationale":"","sources":[]},
@@ -359,7 +340,7 @@
     "legalize-sex-work": {"value":null,"rationale":"","sources":[]},
     "limit-campaign-donations": {"value":null,"rationale":"","sources":[]},
     "limit-growth": {"value":null,"rationale":"","sources":[]},
-    "limit-guns": {"value":null,"rationale":"","sources":[]},
+    "limit-guns": {"value":-2,"rationale":"The Pennsylvania minority's proposed bill of rights includes that the people have a right \"to bear arms for the defence of themselves and their own state, or the United States, or for the purpose of killing game\" (s7). Gun ownership is protected by the Anti-Federalists, so strict limits are opposed.","sources":["s7"]},
     "limit-population": {"value":null,"rationale":"","sources":[]},
     "local-essentials-public": {"value":null,"rationale":"","sources":[]},
     "local-production": {"value":null,"rationale":"","sources":[]},
@@ -378,10 +359,10 @@
     "maximum-personal-income": {"value":null,"rationale":"","sources":[]},
     "means-match-ends": {"value":null,"rationale":"","sources":[]},
     "media-academia-power": {"value":null,"rationale":"","sources":[]},
-    "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
-    "military-force-beyond-defence": {"value":null,"rationale":"","sources":[]},
+    "member-state-blocks-federal-overreach": {"value":1,"rationale":"Britannica's entry calls the Anti-Federalists the first in a long line of states' rights advocates and says they feared \"loss of immediate control over local affairs\" (s9). The sources support state power against the national government, but not a stated state veto over national laws, so the answer is +1.","sources":["s9"]},
+    "military-force-beyond-defence": {"value":-1,"rationale":"The Pennsylvania minority's proposals describe the militia as \"the proper, natural, and safe defense of a free State\" (s8). Military force is defined by them as defensive, which opposes purposes beyond defence, but this is a partial match, so -1.","sources":["s8"]},
     "military-force-for-human-rights": {"value":null,"rationale":"","sources":[]},
-    "military-guardian-role": {"value":null,"rationale":"","sources":[]},
+    "military-guardian-role": {"value":-2,"rationale":"The Virginia-derived declaration reprinted in s8 says \"the military should be under strict subordination to, and governed by, the civil power\", which rejects the armed forces as guardians of the constitutional order. -2.","sources":["s8"]},
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
     "military-superiority": {"value":null,"rationale":"","sources":[]},
     "minority-conspiracy": {"value":null,"rationale":"","sources":[]},
@@ -390,9 +371,10 @@
     "minority-veto": {"value":null,"rationale":"","sources":[]},
     "mixed-constitution": {"value":null,"rationale":"","sources":[]},
     "mixed-public-service-providers": {"value":null,"rationale":"","sources":[]},
-    "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
+    "monarchy-legitimate": {"value":-1,"rationale":"Gotchy's reprinted Anti-Federalist case says offices \"ought not to be\" hereditary, and that the offices of \"Magistrate, Legislator, or Judge\" are not \"descendible\" (s8). The Bill of Rights Institute, after Storing, contrasts a republic of \"citizens, not subjects\" with a monarchy, where \"a king has subjects\" (s6). A hereditary monarch is opposed, though the sources do not address a ceremonial role, so -1.","sources":["s8","s6"]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":null,"rationale":"","sources":[]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
@@ -415,7 +397,7 @@
     "never-kill-self-defence": {"value":null,"rationale":"","sources":[]},
     "night-watchman-state": {"value":null,"rationale":"","sources":[]},
     "no-bailouts": {"value":null,"rationale":"","sources":[]},
-    "no-business-privileges": {"value":null,"rationale":"","sources":[]},
+    "no-business-privileges": {"value":2,"rationale":"The Pennsylvania minority's proposals object that \"with regard to monopolies they are justly classed among the greatest nuisances\" (s8), and that under the general clause \"the Congress may grant monopolies in trade and commerce\" (s8). Storing's text reprints the proposal that \"They ought to be restrained from creating any monopolies\" (s7).","sources":["s8","s7"]},
     "no-central-bank": {"value":null,"rationale":"","sources":[]},
     "no-denominational-politics": {"value":null,"rationale":"","sources":[]},
     "no-duty-to-obey": {"value":null,"rationale":"","sources":[]},
@@ -428,6 +410,7 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
@@ -441,11 +424,11 @@
     "organic-representation": {"value":null,"rationale":"","sources":[]},
     "paid-care-work": {"value":null,"rationale":"","sources":[]},
     "parents-choose-intersex-surgery": {"value":null,"rationale":"","sources":[]},
-    "parliament-supreme": {"value":null,"rationale":"","sources":[]},
+    "parliament-supreme": {"value":1,"rationale":"Brutus contrasts England, where \"The judges in England are under the controul of the leigislature\", with the new Constitution, where \"The judges are supreme—and no law, explanatory of the constitution, will be binding on them.\" (s7). The objection favours legislative over judicial supremacy, so +1.","sources":["s7"]},
     "parliamentary-road-socialism": {"value":null,"rationale":"","sources":[]},
     "participatory-democracy": {"value":null,"rationale":"","sources":[]},
     "party-commands-army": {"value":null,"rationale":"","sources":[]},
-    "party-controls-media": {"value":null,"rationale":"","sources":[]},
+    "party-controls-media": {"value":-2,"rationale":"The Pennsylvania minority's proposed bill of rights states that \"the freedom of the Press is one of the greatest bulwarks of liberty\" and that it \"can never be restrained but by despotic Governments\" (s8). Storing's text objects that the Constitution has \"made no provision for the liberty of the press, that grand palladium of freedom\" (s7). Government control of the press is opposed.","sources":["s8","s7"]},
     "party-discipline-binding": {"value":null,"rationale":"","sources":[]},
     "party-own-road": {"value":null,"rationale":"","sources":[]},
     "patriarchy-structural": {"value":null,"rationale":"","sources":[]},
@@ -453,7 +436,7 @@
     "patriotism-serves-workers": {"value":null,"rationale":"","sources":[]},
     "pay-for-effort": {"value":null,"rationale":"","sources":[]},
     "pay-off-national-debt": {"value":null,"rationale":"","sources":[]},
-    "people-in-arms": {"value":null,"rationale":"","sources":[]},
+    "people-in-arms": {"value":2,"rationale":"The Pennsylvania minority wrote that \"a well-regulated Militia\" \"trained to arms, is the proper, natural, and safe defense of a free State\" (s8). It adds that \"Standing Armies, in time of peace, should be avoided as dangerous to liberty\" (s8). Storing's text calls a standing army \"that grand engine of oppression\" (s7).","sources":["s8","s7"]},
     "person-over-state": {"value":null,"rationale":"","sources":[]},
     "personal-loyalty-rule": {"value":null,"rationale":"","sources":[]},
     "personal-possessions-private": {"value":null,"rationale":"","sources":[]},
@@ -465,7 +448,7 @@
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
-    "pool-sovereignty": {"value":null,"rationale":"","sources":[]},
+    "pool-sovereignty": {"value":-1,"rationale":"Storing's Anti-Federalist writings object that \"particular enumerated powers only are given, that all others are not given, but reserved\" to the states, and that \"States and sovereign powers are the only proper agents\" for a union. These are arguments about the American federal union, not about supranational pooling in Europe, so the answer is a partial -1.","sources":["s7"]},
     "population-causes-poverty": {"value":null,"rationale":"","sources":[]},
     "population-transfer": {"value":null,"rationale":"","sources":[]},
     "positive-liberty": {"value":null,"rationale":"","sources":[]},
@@ -488,8 +471,8 @@
     "promote-ethnic-return-migration": {"value":null,"rationale":"","sources":[]},
     "promulgated-standing-laws": {"value":null,"rationale":"","sources":[]},
     "pronatalist-incentives": {"value":null,"rationale":"","sources":[]},
-    "property-franchise": {"value":null,"rationale":"","sources":[]},
-    "property-fundamental": {"value":null,"rationale":"","sources":[]},
+    "property-franchise": {"value":-1,"rationale":"Harding reports an Antifederalist writer's warning that \"the rule of apportionment of representatives according to property, must and will apply to electors\" (s10). They opposed property-based rules for representation and electors, though no source calls for an absolute property qualification, so -1.","sources":["s10"]},
+    "property-fundamental": {"value":1,"rationale":"Agrippa's letters in Storing's collection say \"free countries are most friendly to commerce and to the rights of property\" (s7). Property rights are valued, but the sources do not say they should be hard to override, so +1.","sources":["s7"]},
     "property-sabotage-justified": {"value":null,"rationale":"","sources":[]},
     "property-serves-common-good": {"value":null,"rationale":"","sources":[]},
     "proportional-representation": {"value":null,"rationale":"","sources":[]},
@@ -509,11 +492,12 @@
     "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
     "racial-pride": {"value":null,"rationale":"","sources":[]},
     "racial-segregation-law": {"value":null,"rationale":"","sources":[]},
+    "racial-superiority": {"value":null,"rationale":"","sources":[]},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
     "reason-over-faith": {"value":null,"rationale":"","sources":[]},
-    "recall-officials": {"value":null,"rationale":"","sources":[]},
-    "recallable-delegates": {"value":null,"rationale":"","sources":[]},
+    "recall-officials": {"value":2,"rationale":"Federal Farmer No. 11 proposes that the Constitution should \"establish a right to recall members, and a rotation among them\" (s3). Its introduction describes the Federal Farmer's dependence of representatives on voters as a distinction from \"Anti-Federalists' notions of representation\" (s3).","sources":["s3"]},
+    "recallable-delegates": {"value":2,"rationale":"Federal Farmer No. 11 proposes that the Constitution should \"establish a right to recall members, and a rotation among them\" (s3). Storing's text on the Anti-Federalist critique says that \"senators should be recallable\" (s7).","sources":["s3","s7"]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
     "recognize-territorial-claims-from-conquest": {"value":null,"rationale":"","sources":[]},
     "reduce-immigration": {"value":null,"rationale":"","sources":[]},
@@ -533,7 +517,7 @@
     "religion-oppresses-women": {"value":null,"rationale":"","sources":[]},
     "religions-one-truth": {"value":null,"rationale":"","sources":[]},
     "religious-dress-in-state": {"value":null,"rationale":"","sources":[]},
-    "religious-equal-recognition": {"value":null,"rationale":"","sources":[]},
+    "religious-equal-recognition": {"value":1,"rationale":"The reprinted declaration says \"all men {are equally entitled to the free} exercise of religion\" (s8). This supports equal religious entitlement but does not address legal interpretation of doctrine; +1.","sources":["s8"]},
     "religious-exemptions": {"value":null,"rationale":"","sources":[]},
     "religious-nation": {"value":null,"rationale":"","sources":[]},
     "religious-offensive-war": {"value":null,"rationale":"","sources":[]},
@@ -544,8 +528,8 @@
     "representatives-worker-pay": {"value":null,"rationale":"","sources":[]},
     "reserved-seats-excluded-groups": {"value":null,"rationale":"","sources":[]},
     "residents-only-property": {"value":null,"rationale":"","sources":[]},
-    "resist-lawless-ruler": {"value":null,"rationale":"","sources":[]},
-    "resist-oppression-despite-death": {"value":null,"rationale":"","sources":[]},
+    "resist-lawless-ruler": {"value":2,"rationale":"Storing's note on the Anti-Federal arguments says that a bill of rights sets the standard \"by which rulers can be held to the terms of the contract and the people justified in their resistance\" (s7). Storing's text also reprints the principle that \"the people, by express acts, may alter or abolish them\" (s7).","sources":["s7"]},
+    "resist-oppression-despite-death": {"value":1,"rationale":"Storing's Anti-Federalist writings hold \"the people justified in their resistance\" (s7), but do not speak of resistance at the cost of life as a duty. +1.","sources":["s7"]},
     "resources-common-ownership": {"value":null,"rationale":"","sources":[]},
     "restore-past-order": {"value":null,"rationale":"","sources":[]},
     "restrict-conversion": {"value":null,"rationale":"","sources":[]},
@@ -563,7 +547,7 @@
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
     "reunify-divided-nation": {"value":null,"rationale":"","sources":[]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
-    "revolution-legitimate": {"value":null,"rationale":"","sources":[]},
+    "revolution-legitimate": {"value":2,"rationale":"The reprinted declaration holds that \"a majority of the community hath an indubitable, unalienable, and indefeasible right, to reform, alter, or abolish it\" (s8), and Storing's Anti-Federalist writings hold that \"the people justified in their resistance\" (s7). +2.","sources":["s8","s7"]},
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
@@ -576,22 +560,23 @@
     "sacred-ruler": {"value":null,"rationale":"","sources":[]},
     "sacrifice-heritage": {"value":null,"rationale":"","sources":[]},
     "same-sex-marriage": {"value":null,"rationale":"","sources":[]},
-    "say-in-proportion-to-effect": {"value":null,"rationale":"","sources":[]},
+    "say-in-proportion-to-effect": {"value":1,"rationale":"Britannica lists among the Anti-Federalist fears the \"loss of immediate control over local affairs\" (s9), which supports decisions made close to those they affect; +1.","sources":["s9"]},
     "school-vouchers": {"value":null,"rationale":"","sources":[]},
     "scripture-inerrant": {"value":null,"rationale":"","sources":[]},
     "scripture-judged-by-women": {"value":null,"rationale":"","sources":[]},
-    "second-chamber": {"value":null,"rationale":"","sources":[]},
+    "second-chamber": {"value":-1,"rationale":"Storing's text reprints the Anti-Federal objection \"that the Senate will become the nucleus of a permanent aristocracy\" (s7). The sources criticise the Senate's design, though one note says \"While Senate is useful, some revisions should be made\" (s7), so the answer is only -1.","sources":["s7"]},
     "security-forces-accountable": {"value":null,"rationale":"","sources":[]},
     "self-interest-moral": {"value":null,"rationale":"","sources":[]},
     "self-ownership": {"value":null,"rationale":"","sources":[]},
     "self-reliance-over-aid": {"value":null,"rationale":"","sources":[]},
     "separate-church-state": {"value":null,"rationale":"","sources":[]},
-    "separated-powers": {"value":null,"rationale":"","sources":[]},
+    "separated-powers": {"value":2,"rationale":"Britannica's entry says the Anti-Federalists feared \"inadequate separation of powers\" (s9). Patrick Henry's speech in Storing's collection asks \"Where are your checks in this Government?\" (s7). Dividing power among checking bodies is what they demanded.","sources":["s9","s7"]},
     "settler-state-colonial": {"value":null,"rationale":"","sources":[]},
     "sex-ed-in-schools": {"value":null,"rationale":"","sources":[]},
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
-    "shared-human-nature": {"value":null,"rationale":"","sources":[]},
+    "shared-human-nature": {"value":2,"rationale":"The Anti-Federalist writing reprinted in s7 grounds rights in \"certain inherent rights pertaining to all mankind in a state of natural liberty\" (s7). +2.","sources":["s7"]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
@@ -599,7 +584,7 @@
     "single-unit-for-people": {"value":null,"rationale":"","sources":[]},
     "slavery-not-civil-war-cause": {"value":null,"rationale":"","sources":[]},
     "slavery-reparations": {"value":null,"rationale":"","sources":[]},
-    "small-step-social-reform": {"value":null,"rationale":"","sources":[]},
+    "small-step-social-reform": {"value":1,"rationale":"Storing's Anti-Federalist writing defends established institutions: \"it is the genius of the common law to resist innovation\" (s7). +1.","sources":["s7"]},
     "smash-state-machine": {"value":null,"rationale":"","sources":[]},
     "social-market-economy": {"value":null,"rationale":"","sources":[]},
     "socialism-needs-revolutionary-war": {"value":null,"rationale":"","sources":[]},
@@ -624,12 +609,12 @@
     "state-strengthens-encirclement": {"value":null,"rationale":"","sources":[]},
     "state-supports-good-ways-of-life": {"value":null,"rationale":"","sources":[]},
     "stay-neutral-between-blocs": {"value":null,"rationale":"","sources":[]},
-    "strong-leader": {"value":null,"rationale":"","sources":[]},
+    "strong-leader": {"value":-2,"rationale":"Patrick Henry's speech in Storing's collection warns: \"Your President may easily become King\" and asks \"Where are your checks in this Government?\" (s7). The Anti-Federalists fear executive power that escapes checks.","sources":["s7"]},
     "student-debt-relief": {"value":null,"rationale":"","sources":[]},
     "students-direct-own-learning": {"value":null,"rationale":"","sources":[]},
-    "subordinate-church-to-state": {"value":null,"rationale":"","sources":[]},
-    "suppress-opposition": {"value":null,"rationale":"","sources":[]},
-    "surveillance-ok": {"value":null,"rationale":"","sources":[]},
+    "subordinate-church-to-state": {"value":-1,"rationale":"The Virginia-derived declaration reprinted in s8 says religion \"can be directed only by reason and conviction, not by force or violence\" (s8), which rejects state direction of religious bodies. -1.","sources":["s8"]},
+    "suppress-opposition": {"value":-2,"rationale":"The Pennsylvania minority's proposals hold that the freedom of the press \"can never be restrained but by despotic Governments\" (s8). Storing's text calls the liberty of the press \"that grand palladium of freedom\" (s7). Suppressing political opposition is rejected.","sources":["s8","s7"]},
+    "surveillance-ok": {"value":-1,"rationale":"Storing's text reprints the Anti-Federal demand \"that all persons shall have a right to be secure from all unreasonable searches and seizures of their persons, houses, papers, or possessions\" (s7). That is a general objection to intrusive state searches, not a view on terrorism, so the answer is -1.","sources":["s7"]},
     "targeted-social-spending": {"value":null,"rationale":"","sources":[]},
     "tariffs-protect-industry": {"value":null,"rationale":"","sources":[]},
     "tax-holding-cash": {"value":null,"rationale":"","sources":[]},
@@ -640,8 +625,8 @@
     "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
     "technology-design-reflects-political-interests": {"value":null,"rationale":"","sources":[]},
     "term-limits": {"value":2,"rationale":"Federal Farmer No. 11 argues for rotation: no member to serve more than a set time in a given period, as under the Confederation, so that officeholders return to the people.","sources":["s3"]},
-    "territorial-expansion": {"value":null,"rationale":"","sources":[]},
-    "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
+    "territorial-expansion": {"value":-1,"rationale":"Brutus No. 1 argues that \"a free republic cannot long subsist over a country of the great extent of these states\" (s2). Anti-Federalists held that a large territory was incompatible with a free republic, which runs against expansion of territory.","sources":["s2"]},
+    "torture-always-illegal": {"value":1,"rationale":"Storing's text reprints the Anti-Federal bill-of-rights demand that \"nor cruel nor unusual punishments inflicted\" be prohibited (s7). The sources do not mention torture itself, so the answer is only +1.","sources":["s7"]},
     "total-state": {"value":null,"rationale":"","sources":[]},
     "totalitarianisms-equivalent": {"value":null,"rationale":"","sources":[]},
     "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
@@ -659,7 +644,7 @@
     "universal-healthcare": {"value":null,"rationale":"","sources":[]},
     "universal-morality": {"value":null,"rationale":"","sources":[]},
     "unjust-law-not-binding": {"value":null,"rationale":"","sources":[]},
-    "unlimited-reelection": {"value":null,"rationale":"","sources":[]},
+    "unlimited-reelection": {"value":-2,"rationale":"Storing's outline of the Federal Farmer's view on the executive says the chief concern \"should be to avoid perpetuation of power in any man or family. Thus should not be reeligible.\" (s7).","sources":["s7"]},
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
     "unreligious-rulers-fought": {"value":null,"rationale":"","sources":[]},
     "vanguard-party": {"value":null,"rationale":"","sources":[]},
@@ -669,11 +654,12 @@
     "voter-id": {"value":null,"rationale":"","sources":[]},
     "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
     "war-builds-character": {"value":null,"rationale":"","sources":[]},
-    "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
+    "war-by-public-vote": {"value":null,"rationale":"","sources":[]},
+    "wealth-concentration-endangers-liberty": {"value":1,"rationale":"Britannica's entry says the Anti-Federalists feared \"upper-class dominance\" (s9). This is a stated fear of concentrated power among the rich, though the sources do not say wealth as such endangers liberty, so the answer is only +1.","sources":["s9"]},
     "welfare-for-citizens": {"value":null,"rationale":"","sources":[]},
     "widespread-small-property": {"value":null,"rationale":"","sources":[]},
     "wife-divorce-without-consent": {"value":null,"rationale":"","sources":[]},
-    "withdraw-from-politics": {"value":null,"rationale":"","sources":[]},
+    "withdraw-from-politics": {"value":-2,"rationale":"The Bill of Rights Institute essay after Storing says \"Citizens must have the habit of participating in government\" (s6), and that democratic citizenship \"is active\". -2.","sources":["s6"]},
     "women-distinct-values": {"value":null,"rationale":"","sources":[]},
     "women-equality-needs-economic-change": {"value":null,"rationale":"","sources":[]},
     "women-in-religious-leadership": {"value":null,"rationale":"","sources":[]},
@@ -694,38 +680,6 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "missingStatements": [
-    {
-      "text": "A free republic can survive only over a small territory.",
-      "value": 2,
-      "rationale": "Brutus, following Montesquieu, argues a free republic cannot span a vast country, and this is the movement's defining argument.",
-      "sources": [
-        "s2",
-        "s6"
-      ],
-      "addedAs": "decide-locally"
-    },
-    {
-      "text": "A written bill of rights should limit what government may do.",
-      "value": 2,
-      "rationale": "Federal Farmer and the broader movement demanded explicit guarantees such as jury trial and a free press, leading to the Bill of Rights.",
-      "sources": [
-        "s4",
-        "s1"
-      ],
-      "addedAs": "entrenched-bill-of-rights"
-    },
-    {
-      "text": "Officials should be required to rotate out of office after a limited time.",
-      "value": 2,
-      "rationale": "Federal Farmer No. 11 argues for rotation of legislators and a right of recall.",
-      "sources": [
-        "s3"
-      ],
-      "addedAs": "unlimited-reelection"
-    }
-  ],
-  "notes": "Adherents differed on slavery, religion and commerce; the profile reflects the shared structural positions. Authorship of Brutus and Federal Farmer is uncertain.",
   "reviews": [
     {
       "kind": "silence",
@@ -770,83 +724,25 @@
       "nulled": 147
     }
   ],
-  "rules": 7,
+  "rules": 8,
   "aliases": [],
-  "keyFigures": [
-    {
-      "first": "Patrick",
-      "last": "Henry",
-      "role": "Virginia orator and leading opponent of the Constitution",
-      "wikipedia": "https://en.wikipedia.org/wiki/Patrick_Henry",
-      "source": "s8",
-      "quote": "Patrick Henry's oratorical gift that was used so effectively"
-    },
-    {
-      "first": "George",
-      "last": "Mason",
-      "role": "Virginia Anti-Federalist who called for a bill of rights",
-      "wikipedia": "https://en.wikipedia.org/wiki/George_Mason",
-      "source": "s8",
-      "quote": "the Anti-Federalists, like George Mason and Richard Henry Lee, are calling for a bill of rights"
-    },
-    {
-      "first": "Richard Henry",
-      "last": "Lee",
-      "role": "Virginia Anti-Federalist; once credited with the Federal Farmer letters",
-      "wikipedia": "https://en.wikipedia.org/wiki/Richard_Henry_Lee",
-      "source": "s8",
-      "quote": "Originally there was some credit given to Richard Henry Lee for their"
-    },
-    {
-      "first": "Melancton",
-      "last": "Smith",
-      "role": "Leading New York Anti-Federalist; advocate of representation by the middling sort",
-      "wikipedia": "https://en.wikipedia.org/wiki/Melancton_Smith",
-      "source": "s6",
-      "quote": "As Anti-Federalist Melancton Smith put it, representation is best when it comes from"
-    }
-  ],
+  "keyFigures": [],
   "keyWorks": [
     {
-      "title": "Brutus Essays",
-      "work": "s2",
-      "source": "s2",
-      "quote": "scholars have long debated the author of the Brutus Essays"
-    },
-    {
-      "title": "Letters from the Federal Farmer",
-      "work": "s3",
-      "source": "s3",
-      "quote": "the “Letters from the Federal Farmer” was the first series of critiques"
-    },
-    {
-      "title": "Letters from the Federal Farmer to the Republican",
-      "work": "s4",
-      "source": "s8",
-      "quote": "letters from the Federal Farmer to the Republican (20 January"
-    },
-    {
-      "title": "Centinel, Letter I",
+      "title": "Centinel",
       "author": "Samuel Bryan",
       "wikipedia": "https://en.wikipedia.org/wiki/Letters_of_Centinel",
       "authorWikipedia": "https://en.wikipedia.org/wiki/Samuel_Bryan",
-      "source": "s7",
-      "quote": "Centinel, Letter I"
-    },
-    {
-      "title": "Letters of Agrippa",
-      "author": "James Winthrop",
-      "wikipedia": null,
-      "authorWikipedia": "https://en.wikipedia.org/wiki/James_Winthrop",
-      "source": "s7",
-      "quote": "Letters of Agrippa, I-XI"
-    },
-    {
-      "title": "Dissent of the Pennsylvania Minority",
-      "author": "The minority of the Pennsylvania ratifying convention",
-      "wikipedia": null,
-      "source": "s5",
-      "quote": "Dissent of the Pennsylvania Minority"
+      "evidence": [
+        {
+          "source": "s7",
+          "quote": "The most prolific and one of the best known of the Anti-Federalist essayists was the Centinel"
+        },
+        {
+          "source": "s8",
+          "quote": "Centinel (Anti-Federalist)"
+        }
+      ]
     }
   ],
   "passes": [
@@ -857,6 +753,80 @@
     {
       "auditor": "claude-sonnet-5-5",
       "auditedAt": "2026-11-25"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-12-02",
+      "gapException": "more than one key figure, so each figure can belong to one ideology (Brandon, 2026-12-02)"
+    }
+  ],
+  "summary": "The Anti-Federalists were a loose coalition of opponents of the 1787 Constitution who wanted a bill of rights and feared a strong central government. Their case is set out in essays and pamphlets such as Brutus, Centinel, the Federal Farmer and the Pennsylvania minority's address, and in state ratification debates. They held that republics must be small, that representatives should be recallable and rotated, that standing armies endangered liberty, and that powers not expressly granted should be reserved to the states and the people.",
+  "scope": "The Anti-Federalist opposition to the Constitution in the ratification debates of 1787-1788 and the bill-of-rights campaign that followed, as stated in the defining sources: Storing's collection of Anti-Federalist writings (Brutus, the Federal Farmer, Centinel, Agrippa, the Pennsylvania minority, and speeches such as Patrick Henry's), Gotchy's teaching unit, Harding's account of Massachusetts ratification, the Britannica and Encyclopedia of Federalism entries, and the Bill of Rights Institute essay. It excludes the later Jeffersonian Republican party as such and the Federalist case the Anti-Federalists answered.",
+  "furtherReading": [
+    {
+      "title": "Anti-Federalists (Britannica)",
+      "url": "https://www.britannica.com/topic/Anti-Federalists",
+      "note": "A short reference entry on the coalition, its fears of central power and its later role in the Jeffersonian party."
+    },
+    {
+      "title": "Anti-Federalists (Encyclopedia of Federalism)",
+      "url": "https://encyclopedia.federalism.org/index.php/Anti-Federalists",
+      "note": "Reference entry on the Anti-Federalist case for small republics, local power and amendments."
+    },
+    {
+      "title": "What the Anti-Federalists Were For (Bill of Rights Institute)",
+      "url": "https://billofrightsinstitute.org/essays/what-the-anti-federalists-were-for/",
+      "note": "An essay after Herbert Storing on the positive case the Anti-Federalists made for their views."
+    }
+  ],
+  "notFound": [
+    {
+      "work": "Richard Main, The Antifederalists: Critics of the Constitution, 1781-1788 (Main's book, archive.org antifederalistsc00main)",
+      "tried": [
+        {
+          "where": "archive.org details page (antifederalistsc00main)",
+          "how": "fetch_page; the saved copy holds only the archive.org page chrome, no text"
+        },
+        {
+          "where": "archive.org djvu text stream (antifederalistsc00main_djvu.txt)",
+          "how": "fetch_page; the saved copy holds only the archive.org page chrome, no text"
+        }
+      ]
+    },
+    {
+      "work": "Robert A. Rutland, The Ordeal of the Constitution: The Antifederalists and the Ratification Struggle of 1787-1788 (archive.org ordealofconstitu0000rutl)",
+      "tried": [
+        {
+          "where": "archive.org details page (ordealofconstitu0000rutl)",
+          "how": "fetch_page; the saved copy holds only the archive.org page chrome, no text"
+        },
+        {
+          "where": "archive.org djvu text stream (ordealofconstitu0000rutl_djvu.txt)",
+          "how": "fetch_page; the saved copy holds only the archive.org page chrome, no text"
+        }
+      ]
+    }
+  ],
+  "notes": "keyFigures is empty on purpose. Storing's introduction says Patrick Henry 'wrote no Anti-Federalist pamphlet or essay' (s7), so no single thinker is the ideology's figure; Henry, Mason, Lee and Smith are named as participants in s6 and s8 but not presented as its thought. keyWorks: only Centinel passes the two-quote rule with a title both quotes contain. Brutus (s2) fails because the only s2 passage naming the Brutus Essays is one sentence, and Storing's 'The essays of Brutus' quote does not contain that title; Federal Farmer letters (s3, s7) and the Pennsylvania Dissent (s8, s5) have no second passage naming the title and the ideology together; Agrippa (s7) has no passage naming both. Those texts are still used as sources where they name the ideology (s2:253, s3 introduction, s8 Pennsylvania minority items). s4 (Federal Farmer No. 16) was removed: no passage names the ideology, and no key work could tie it. Four books: Storing (s7, a scholarly collection; defining, since its introduction treats the Anti-Federalists as its subject); Gotchy (s8, a secondary teaching unit that names the Anti-Federalists throughout; used as defining for the bill-of-rights case); Harding (s10, The Contest over the Ratification of the Federal Constitution in the State of Massachusetts, 1896, a scholarly monograph that uses 'Antifederalist' throughout; used for the Massachusetts objections on annual elections, rotation and property-based suffrage; cited by line in the saved copy because the tool gave no page numbers); Main and Rutland (notFound: the archive.org copies hold only page chrome, so no answer rests on them). Libby's book was not checked and is not used. Ginsberg textbook not used (catalog page not opened). Statements: all answered. Many null answers, mainly in the society, world, means, culture and globalism themes, rest on keyword checks across the saved sources (s2-s10) rather than a full reading of each statement's passages; a later pass could read those themes more closely.",
+  "missingStatements": [
+    {
+      "text": "A free republic can survive only over a small territory.",
+      "value": 2,
+      "rationale": "Brutus, following Montesquieu, argues a free republic cannot span a vast country, and this is the movement's defining argument.",
+      "sources": [
+        "s2",
+        "s6"
+      ],
+      "addedAs": "decide-locally"
+    },
+    {
+      "text": "Officials should be required to rotate out of office after a limited time.",
+      "value": 2,
+      "rationale": "Federal Farmer No. 11 argues for rotation of legislators and a right of recall.",
+      "sources": [
+        "s3"
+      ],
+      "addedAs": "unlimited-reelection"
     }
   ]
 }
