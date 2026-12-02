@@ -1,69 +1,47 @@
 {
   "id": "globalization",
   "name": "Globalization",
-  "auditedAt": "2026-11-24",
-  "auditor": "claude-sonnet-5-5",
-  "rules": 7,
-  "scope": "Globalization as the defining sources present it: the process of growing worldwide integration and interdependence of economies, politics and cultures (Stanford Encyclopedia, Britannica, IMF), and the position of those who welcome it and want it extended: freer trade and capital movement, open markets and supranational institutions, with the reform-minded strand (Stiglitz) and the cosmopolitan strand (Held, Habermas) that want it managed or democratised. The sources present it as contested between its proponents and its opponents (the anti-globalization movement, nationalists, populists). Excluded: the opposing positions (critics answer nothing), globalism in Steger's sense and the antisemitic use of 'globalist' (own entries), and the alter- and anti-globalization movements (own entries).",
-  "aliases": [],
-  "keyFigures": [
-    {
-      "first": "Jagdish",
-      "last": "Bhagwati",
-      "role": "Economist who wrote the case for globalization against its critics",
-      "wikipedia": "https://en.wikipedia.org/wiki/Jagdish_Bhagwati",
-      "source": "s5",
-      "quote": "Professor Bhagwati, a Columbia University economist"
-    },
-    {
-      "first": "Joseph",
-      "last": "Stiglitz",
-      "role": "Economist who argues globalization must be reformed to work",
-      "wikipedia": "https://en.wikipedia.org/wiki/Joseph_Stiglitz",
-      "source": "s7",
-      "quote": "Stiglitz’s book takes a different tone and argues that globalization creates financial instability"
-    },
-    {
-      "first": "Martin",
-      "last": "Wolf",
-      "role": "Financial Times economist who defends liberal global integration",
-      "wikipedia": "https://en.wikipedia.org/wiki/Martin_Wolf",
-      "source": "s7",
-      "quote": "Martin Wolf is an editor at the Financial Times"
-    },
-    {
-      "first": "David",
-      "last": "Held",
-      "role": "Theorist of globalization and cosmopolitan democracy",
-      "wikipedia": "https://en.wikipedia.org/wiki/David_Held",
-      "source": "s1",
-      "quote": "the late David Held (1995)"
-    }
+  "auditedAt": "2026-12-02",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
   ],
+  "rules": 8,
+  "aliases": [],
+  "keyFigures": [],
   "keyWorks": [
     {
       "title": "In Defense of Globalization",
       "author": "Jagdish Bhagwati",
       "wikipedia": null,
       "authorWikipedia": "https://en.wikipedia.org/wiki/Jagdish_Bhagwati",
-      "source": "s8",
-      "quote": "Jagdish Bhagwati, in In Defense of Globalization"
+      "work": "s12",
+      "evidence": [
+        {
+          "source": "s5",
+          "quote": "In Defense of Globalization , written by Jagdish Bhagwati, is a welcome, recent addition to the discussion."
+        },
+        {
+          "source": "s8",
+          "quote": "Jagdish Bhagwati, in In Defense of Globalization , displays a number of aspects in which the globalization debate has ended. While explicitly framing his argument as a defense of globalization"
+        }
+      ]
     },
     {
-      "title": "Globalization and Its Discontents",
-      "author": "Joseph Stiglitz",
-      "wikipedia": "https://en.wikipedia.org/wiki/Globalization_and_Its_Discontents",
-      "authorWikipedia": "https://en.wikipedia.org/wiki/Joseph_Stiglitz",
-      "source": "s7",
-      "quote": "Globalization and Its Discontents"
-    },
-    {
-      "title": "Making Globalization Work",
-      "author": "Joseph Stiglitz",
-      "wikipedia": "https://en.wikipedia.org/wiki/Making_Globalization_Work",
-      "authorWikipedia": "https://en.wikipedia.org/wiki/Joseph_Stiglitz",
-      "source": "s8",
-      "quote": "Making Globalization Work"
+      "title": "Why Globalization Works",
+      "author": "Martin Wolf",
+      "wikipedia": null,
+      "authorWikipedia": "https://en.wikipedia.org/wiki/Martin_Wolf",
+      "evidence": [
+        {
+          "source": "s9",
+          "quote": "His book, Why Globalization Works , provides an excellent summary of economists' fundamental case for open markets, and for the global economic integration that results."
+        },
+        {
+          "source": "s10",
+          "quote": "Mr. Wolf’s new book, Why Globalization Works, is the fullest and most sophisticated treatment to date of the case for globalization."
+        }
+      ]
     }
   ],
   "wikipedia": "https://en.wikipedia.org/wiki/Globalization",
@@ -115,12 +93,36 @@
       "author": "Harvard Law Review",
       "url": "https://harvardlawreview.org/print/vol-121/the-end-of-the-globalization-debate-a-review-essay/",
       "usedFor": "Bhagwati, Stiglitz, Sassen on the globalization debate"
+    },
+    {
+      "id": "s9",
+      "kind": "secondary",
+      "title": "Why Globalization Works (review of Martin Wolf's book)",
+      "author": "Federal Reserve Bank of Minneapolis",
+      "url": "https://www.minneapolisfed.org/article/2006/why-globalization-works",
+      "usedFor": "Wolf's three points: liberal markets, liberal democracy and government's role in globalization; his view of critics and of the Doha round"
+    },
+    {
+      "id": "s10",
+      "kind": "secondary",
+      "title": "Why Globalization Works (Yale University Press book page)",
+      "author": "Yale University Press",
+      "url": "https://yalebooks.yale.edu/book/9780300251739",
+      "usedFor": "Publisher's description of Wolf's book and reviewers' account of it as a case for globalization"
+    },
+    {
+      "id": "s12",
+      "kind": "primary",
+      "title": "In Defense of Globalization (Oxford University Press, 2004; full text, archive.org)",
+      "author": "Jagdish Bhagwati",
+      "url": "https://archive.org/details/JagdishBhagwatiInDefenseOfGlobalizationOxfordUniversityPress2004",
+      "usedFor": "Bhagwati's own statement of the case for globalization, its social chapters and its position on labour standards"
     }
   ],
   "answers": {
     "abolish-armed-forces": {"value":null,"rationale":"","sources":[]},
     "abolish-central-banks": {"value":null,"rationale":"","sources":[]},
-    "abolish-division-of-labor": {"value":null,"rationale":"","sources":[]},
+    "abolish-division-of-labor": {"value":-1,"rationale":"The IMF brief credits markets with efficiency gains: \"Markets promote efficiency through competition and the division of labor\".","sources":["s3"]},
     "abolish-hereditary-privilege": {"value":null,"rationale":"","sources":[]},
     "abolish-income-tax": {"value":null,"rationale":"","sources":[]},
     "abolish-ip": {"value":null,"rationale":"","sources":[]},
@@ -167,11 +169,11 @@
     "bypass-parties-groups": {"value":null,"rationale":"","sources":[]},
     "capital-controls": {"value":0,"rationale":"Words against words: the IMF brief lists pervasive capital controls among the closed-economy obstacles that globalization overcame, while Stiglitz, a key figure, argues that loosening capital controls in poor countries invites harmful hot money.","sources":["s3","s7"]},
     "capitalism-adapts": {"value":null,"rationale":"","sources":[]},
-    "capitalism-causes-war": {"value":null,"rationale":"","sources":[]},
-    "capitalism-progressive": {"value":null,"rationale":"","sources":[]},
+    "capitalism-causes-war": {"value":-1,"rationale":"The review reports that Wolf \"notes that all advanced market economies share the basic values of liberal democracy, and rarely go to war with each other\".","sources":["s9"]},
+    "capitalism-progressive": {"value":1,"rationale":"The review reports Wolf's case that \"there is almost no part of the globe where standards of living are not significantly higher than they were two centuries ago\" and that \"Liberal markets are a powerful, and moral, force for raising standards of living\".","sources":["s9"]},
     "censor-art-for-virtue": {"value":null,"rationale":"","sources":[]},
     "central-bank-independence": {"value":null,"rationale":"","sources":[]},
-    "central-planning": {"value":null,"rationale":"","sources":[]},
+    "central-planning": {"value":-2,"rationale":"Wolf quotes Havel within his case: \"the only economic system that works is a market economy\".","sources":["s9"]},
     "change-traditions-that-no-longer-suit": {"value":null,"rationale":"","sources":[]},
     "character-from-environment": {"value":null,"rationale":"","sources":[]},
     "charity-over-state-aid": {"value":null,"rationale":"","sources":[]},
@@ -227,12 +229,12 @@
     "defend-planned-state": {"value":null,"rationale":"","sources":[]},
     "defensive-jihad-duty": {"value":null,"rationale":"","sources":[]},
     "deference-to-leading-power": {"value":null,"rationale":"","sources":[]},
-    "delink-world-market": {"value":null,"rationale":"","sources":[]},
+    "delink-world-market": {"value":-2,"rationale":"The IMF brief says: \"Encouraging this trend, not reversing it, is the best course for promoting growth, development and poverty reduction.\"","sources":["s3"]},
     "democracy-becomes-oligarchy": {"value":null,"rationale":"","sources":[]},
     "democracy-best": {"value":null,"rationale":"","sources":[]},
     "democracy-is-procedure": {"value":null,"rationale":"","sources":[]},
     "democracy-needs-political-clash": {"value":null,"rationale":"","sources":[]},
-    "democratic-peace": {"value":null,"rationale":"","sources":[]},
+    "democratic-peace": {"value":1,"rationale":"The review reports that Wolf \"notes that all advanced market economies share the basic values of liberal democracy, and rarely go to war with each other\".","sources":["s9"]},
     "dense-cities": {"value":null,"rationale":"","sources":[]},
     "destroy-worshipped-objects": {"value":null,"rationale":"","sources":[]},
     "diaspora-return-right": {"value":null,"rationale":"","sources":[]},
@@ -256,7 +258,7 @@
     "duties-before-rights": {"value":null,"rationale":"","sources":[]},
     "dynastic-succession": {"value":null,"rationale":"","sources":[]},
     "economic-freedom": {"value":null,"rationale":"","sources":[]},
-    "economic-self-sufficiency": {"value":null,"rationale":"","sources":[]},
+    "economic-self-sufficiency": {"value":-1,"rationale":"The Claremont review reports that Wolf \"notes that there is no example in the last half-century of a nation growing rich through protectionism\".","sources":["s7"]},
     "economy-in-majority-hands": {"value":null,"rationale":"","sources":[]},
     "educated-out-of-touch": {"value":null,"rationale":"","sources":[]},
     "elective-rulers": {"value":null,"rationale":"","sources":[]},
@@ -264,9 +266,11 @@
     "emergency-suspend-protections": {"value":null,"rationale":"","sources":[]},
     "empower-international-orgs": {"value":null,"rationale":"","sources":[]},
     "encourage-eccentricity": {"value":null,"rationale":"","sources":[]},
+    "end-colonial-rule": {"value":null,"rationale":"","sources":[]},
     "end-foreign-alliances": {"value":null,"rationale":"","sources":[]},
     "end-racial-preferences": {"value":null,"rationale":"","sources":[]},
     "entrenched-bill-of-rights": {"value":null,"rationale":"","sources":[]},
+    "enumerated-powers-only": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
     "equal-moral-worth": {"value":null,"rationale":"","sources":[]},
@@ -393,7 +397,7 @@
     "mandatory-environmental-reporting": {"value":null,"rationale":"","sources":[]},
     "mandatory-sentences": {"value":null,"rationale":"","sources":[]},
     "market-under-party-rule": {"value":null,"rationale":"","sources":[]},
-    "markets-allocate-better": {"value":null,"rationale":"","sources":[]},
+    "markets-allocate-better": {"value":1,"rationale":"Wolf's case: \"Liberal markets are a powerful, and moral, force for raising standards of living\"; the IMF brief: \"Markets promote efficiency through competition and the division of labor\".","sources":["s9","s3"]},
     "martyrs-honoured": {"value":null,"rationale":"","sources":[]},
     "mass-culture-pacifies": {"value":null,"rationale":"","sources":[]},
     "material-conditions-drive-history": {"value":null,"rationale":"","sources":[]},
@@ -416,6 +420,7 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":null,"rationale":"","sources":[]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
@@ -431,12 +436,12 @@
     "national-self-determination": {"value":null,"rationale":"","sources":[]},
     "native-born-offices": {"value":null,"rationale":"","sources":[]},
     "natural-rulers": {"value":null,"rationale":"","sources":[]},
-    "nature-as-capital": {"value":null,"rationale":"","sources":[]},
+    "nature-as-capital": {"value":1,"rationale":"Bhagwati writes that \"Growth that devastates the environment is surely not being correctly measured\" and that \"environmentalists are right to argue that growth rates\" must be adjusted for environmental damage.","sources":["s12"]},
     "nature-intrinsic-value": {"value":null,"rationale":"","sources":[]},
     "negative-income-tax": {"value":null,"rationale":"","sources":[]},
     "neither-capitalism-nor-communism": {"value":null,"rationale":"","sources":[]},
     "never-kill-self-defence": {"value":null,"rationale":"","sources":[]},
-    "night-watchman-state": {"value":null,"rationale":"","sources":[]},
+    "night-watchman-state": {"value":-2,"rationale":"The review summarises Wolf's three points, including that \"governments play an essential role in obtaining the benefits of economic integration\".","sources":["s9"]},
     "no-bailouts": {"value":null,"rationale":"","sources":[]},
     "no-business-privileges": {"value":null,"rationale":"","sources":[]},
     "no-central-bank": {"value":null,"rationale":"","sources":[]},
@@ -451,13 +456,14 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
     "one-spouse-at-a-time": {"value":null,"rationale":"","sources":[]},
     "online-anonymity": {"value":null,"rationale":"","sources":[]},
     "online-participation": {"value":null,"rationale":"","sources":[]},
-    "open-borders": {"value":null,"rationale":"","sources":[]},
+    "open-borders": {"value":1,"rationale":"Bhagwati writes that \"international migration is an economically and socially benign form of globalization\", while also saying \"There is clearly prudence in proceeding with caution\".","sources":["s12"]},
     "open-government-data": {"value":null,"rationale":"","sources":[]},
     "open-lgbt-military-service": {"value":null,"rationale":"","sources":[]},
     "opposition-only-legal-channels": {"value":null,"rationale":"","sources":[]},
@@ -532,6 +538,7 @@
     "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
     "racial-pride": {"value":null,"rationale":"","sources":[]},
     "racial-segregation-law": {"value":null,"rationale":"","sources":[]},
+    "racial-superiority": {"value":null,"rationale":"","sources":[]},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
     "reason-over-faith": {"value":null,"rationale":"","sources":[]},
@@ -539,7 +546,7 @@
     "recallable-delegates": {"value":null,"rationale":"","sources":[]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
     "recognize-territorial-claims-from-conquest": {"value":null,"rationale":"","sources":[]},
-    "reduce-immigration": {"value":null,"rationale":"","sources":[]},
+    "reduce-immigration": {"value":-1,"rationale":"Bhagwati writes that \"international migration is an economically and socially benign form of globalization\" and that anti-globalization sentiments on the right \"extend easily to anti- immigration attitudes\".","sources":["s12"]},
     "refugee-return": {"value":null,"rationale":"","sources":[]},
     "refuse-lender-austerity": {"value":null,"rationale":"","sources":[]},
     "refuse-to-join-illegitimate-government": {"value":null,"rationale":"","sources":[]},
@@ -573,7 +580,7 @@
     "restore-past-order": {"value":null,"rationale":"","sources":[]},
     "restrict-conversion": {"value":null,"rationale":"","sources":[]},
     "restrict-foreign-funding": {"value":null,"rationale":"","sources":[]},
-    "restrict-freedoms-for-growth": {"value":null,"rationale":"","sources":[]},
+    "restrict-freedoms-for-growth": {"value":-1,"rationale":"The review reports Wolf's view that \"liberal democracy is the only form of government that generates prosperity and stability\".","sources":["s9"]},
     "restrict-hate-speech": {"value":null,"rationale":"","sources":[]},
     "restrict-indigenous-settlement": {"value":null,"rationale":"","sources":[]},
     "restrict-private-adult-pornography-access": {"value":null,"rationale":"","sources":[]},
@@ -615,6 +622,7 @@
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
@@ -624,7 +632,7 @@
     "slavery-reparations": {"value":null,"rationale":"","sources":[]},
     "small-step-social-reform": {"value":null,"rationale":"","sources":[]},
     "smash-state-machine": {"value":null,"rationale":"","sources":[]},
-    "social-market-economy": {"value":null,"rationale":"","sources":[]},
+    "social-market-economy": {"value":1,"rationale":"The review reports Wolf's case that \"Liberal markets are a powerful, and moral, force for raising standards of living\" and that governments should \"provide public goods, address market failures and assist the poor\".","sources":["s9"]},
     "socialism-needs-revolutionary-war": {"value":null,"rationale":"","sources":[]},
     "socialism-needs-workers-power": {"value":null,"rationale":"","sources":[]},
     "socialism-one-country": {"value":null,"rationale":"","sources":[]},
@@ -632,14 +640,14 @@
     "socialized-markets": {"value":null,"rationale":"","sources":[]},
     "soldiers-refuse-war": {"value":null,"rationale":"","sources":[]},
     "sovereign-above-law": {"value":null,"rationale":"","sources":[]},
-    "sovereign-debt-cancellation": {"value":null,"rationale":"","sources":[]},
+    "sovereign-debt-cancellation": {"value":1,"rationale":"The IMF brief supports debt relief for poor countries: \"debt relief if necessary\", and the IMF is \"contributing to debt relief through the initiative for the heavily indebted poor countries\".","sources":["s3"]},
     "soviet-state-capitalist": {"value":null,"rationale":"","sources":[]},
     "space-expansion": {"value":null,"rationale":"","sources":[]},
     "spiritual-nature": {"value":null,"rationale":"","sources":[]},
     "state-arms-monopoly": {"value":null,"rationale":"","sources":[]},
     "state-as-business": {"value":null,"rationale":"","sources":[]},
     "state-class-instrument": {"value":null,"rationale":"","sources":[]},
-    "state-directs-investment": {"value":null,"rationale":"","sources":[]},
+    "state-directs-investment": {"value":-1,"rationale":"The review reports Wolf's view that \"Governments must resist the temptation, he says, to intervene in markets too aggressively\".","sources":["s9"]},
     "state-finances-worker-businesses": {"value":null,"rationale":"","sources":[]},
     "state-harmful": {"value":null,"rationale":"","sources":[]},
     "state-laws-apply-online": {"value":null,"rationale":"","sources":[]},
@@ -665,9 +673,9 @@
     "term-limits": {"value":null,"rationale":"","sources":[]},
     "territorial-expansion": {"value":null,"rationale":"","sources":[]},
     "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
-    "total-state": {"value":null,"rationale":"","sources":[]},
+    "total-state": {"value":-1,"rationale":"The review reports Wolf's view that \"Governments must resist the temptation, he says, to intervene in markets too aggressively\".","sources":["s9"]},
     "totalitarianisms-equivalent": {"value":null,"rationale":"","sources":[]},
-    "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
+    "trade-labor-env-standards": {"value":-2,"rationale":"Bhagwati describes a group that \"wants trade sanctions under WTO auspices through the adoption of the WTO Social Clause\" and writes \"My own sympathies lie with the latter position\", which is the non-sanctions approach at the ILO.","sources":["s12"]},
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
     "traditional-family": {"value":null,"rationale":"","sources":[]},
     "treaties-binding": {"value":null,"rationale":"","sources":[]},
@@ -690,15 +698,16 @@
     "vote-at-sixteen": {"value":null,"rationale":"","sources":[]},
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
     "voter-id": {"value":null,"rationale":"","sources":[]},
-    "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
+    "wages-fall-to-bare-minimum": {"value":-1,"rationale":"The review reports Wolf's point that \"there is almost no part of the globe where standards of living are not significantly higher than they were two centuries ago\".","sources":["s9"]},
     "war-builds-character": {"value":null,"rationale":"","sources":[]},
+    "war-by-public-vote": {"value":null,"rationale":"","sources":[]},
     "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
     "welfare-for-citizens": {"value":null,"rationale":"","sources":[]},
     "widespread-small-property": {"value":null,"rationale":"","sources":[]},
     "wife-divorce-without-consent": {"value":null,"rationale":"","sources":[]},
     "withdraw-from-politics": {"value":null,"rationale":"","sources":[]},
     "women-distinct-values": {"value":null,"rationale":"","sources":[]},
-    "women-equality-needs-economic-change": {"value":null,"rationale":"","sources":[]},
+    "women-equality-needs-economic-change": {"value":-1,"rationale":"The Minneapolis review reports that \"On gender discrimination, Bhagwati argues that worldwide competition makes discrimination too expensive to sustain.\"","sources":["s5"]},
     "women-in-religious-leadership": {"value":null,"rationale":"","sources":[]},
     "women-must-cover": {"value":null,"rationale":"","sources":[]},
     "women-organise-apart-from-men": {"value":null,"rationale":"","sources":[]},
@@ -714,28 +723,43 @@
     "workers-own-party": {"value":null,"rationale":"","sources":[]},
     "workers-parties-campaign-reforms": {"value":null,"rationale":"","sources":[]},
     "workplace-democracy": {"value":null,"rationale":"","sources":[]},
-    "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
+    "world-economy-extracts-surplus": {"value":-2,"rationale":"The Claremont review reports Wolf's argument that the problem \"is not that they are exploited by multinationals, but rather that they are ignored by them\".","sources":["s7"]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "summary": "Globalization names the growing integration of the world's economies, politics and cultures, and the case for it. Its defenders (Bhagwati, Wolf, the IMF) hold that open trade and capital flows raise growth and cut poverty; reformers such as Stiglitz want it managed so it works for the poor, and cosmopolitans want global democratic institutions to match it. Nationalists, populists and the anti-globalization movement oppose it.",
   "notFound": [],
-  "missingStatements": [],
+  "passes": [
+    {
+      "auditor": "claude-sonnet-5-5",
+      "auditedAt": "2026-11-24"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-12-02",
+      "gapException": "more than one key figure, so each figure can belong to one ideology (Brandon, 2026-12-02)"
+    }
+  ],
+  "summary": "Globalization, as a political position, is the case that deeper integration of national economies, markets and societies through trade, foreign investment, capital and labour flows and the institutions that govern them is beneficial and should not be reversed. The IMF's 2000 issues brief, Jagdish Bhagwati's In Defense of Globalization and Martin Wolf's Why Globalization Works state it, while conceding that its benefits must be managed and its distribution and risks addressed. Its critics, the anti-globalization movement and those who call for a different globalization, are not part of this profile.",
+  "scope": "The pro-globalization position: that deeper economic integration of countries (trade, foreign direct investment, capital and labour flows) and the governance that goes with it are beneficial and should be pursued, as the IMF's 2000 brief, Bhagwati and Wolf state it and as the Minneapolis Fed, Harvard Law Review and Claremont reviews describe it. It excludes the anti-globalization movement and its critics; Stiglitz, whom the Claremont review calls one who 'attacks globalization' (s7); Held's cosmopolitan democracy; and 'globalism' as an ideology (a separate article, Wikipedia's 'Globalism'). Britannica and the Stanford Encyclopedia define globalization as a process without taking a side, and are used for its definition and the debate's shape, not for answers.",
   "furtherReading": [
+    {
+      "title": "Globalization",
+      "url": "https://www.britannica.com/topic/globalization",
+      "note": "Britannica's reference entry: the definition, the claimed benefits of globalization and the case against it."
+    },
     {
       "title": "Globalization (Stanford Encyclopedia of Philosophy)",
       "url": "https://plato.stanford.edu/entries/globalization/",
-      "note": "Scholarly overview of concepts and debates"
+      "note": "A philosophical survey of what globalization is, its contested uses and the cosmopolitan and nationalist positions on it."
     },
     {
-      "title": "Globalization (Britannica)",
-      "url": "https://www.britannica.com/topic/globalization",
-      "note": "Short encyclopedia entry on benefits and criticism"
-    },
-    {
-      "title": "Globalization: Threat or Opportunity? (IMF)",
+      "title": "Globalization: Threat or Opportunity? An IMF Issues Brief",
       "url": "https://www.imf.org/external/np/exr/ib/2000/041200to.htm",
-      "note": "An institution's case for globalization"
+      "note": "The IMF's 2000 account of globalization and its case for open economies."
+    },
+    {
+      "title": "A Compelling Case for Globalization (Knowledge at Wharton)",
+      "url": "https://knowledge.wharton.upenn.edu/article/a-compelling-case-for-globalization/",
+      "note": "A business-school summary of Bhagwati's defence of globalization and its critics."
     }
-  ],
-  "notes": "Most statements are null: the sources define the process and the case for it, and speak to few of the test's positions. Stiglitz and the cosmopolitan strand are the reason for the capital-controls split and the low-confidence sovereignty answer."
+  ]
 }
