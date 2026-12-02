@@ -1,10 +1,12 @@
 {
   "id": "soft-left",
   "name": "Soft left",
-  "auditedAt": "2026-11-25",
-  "auditor": "claude-sonnet-5-5",
-  "rules": 7,
-  "scope": "The soft left of the British Labour Party: the tendency that split from the Bennite hard left in 1981 (Tribune Group, Labour Co-ordinating Committee), keeping traditional left aims (public ownership, unilateral disarmament, trade union rights) while accepting electoral pragmatism, pluralism and constitutional reform (Young s1, Gilbert s2, Lawson s3); and its post-2015 successors (Compass, Open Labour, the 'open left'), described as the space between the Labour left and right (Davies s7, PoliticsHome s6, Lawson s3). Excludes the Bennite hard left, the Labour right and New Labour, and the Australian Ferguson Left.",
+  "auditedAt": "2026-12-02",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "rules": 8,
   "aliases": [
     {
       "name": [
@@ -19,42 +21,22 @@
     {
       "first": "Neil",
       "last": "Kinnock",
-      "role": "Soft-left leader of the Labour Party from 1983",
+      "role": "Leading figure of the soft left, Labour leader 1983-1992",
       "wikipedia": "https://en.wikipedia.org/wiki/Neil_Kinnock",
-      "source": "s4",
-      "quote": "Kinnock was a leading figure on the soft left, close to his predecessor, Michael Foot."
-    },
-    {
-      "first": "Robin",
-      "last": "Cook",
-      "role": "1980s soft-left MP and NEC member",
-      "wikipedia": "https://en.wikipedia.org/wiki/Robin_Cook",
-      "source": "s3",
-      "quote": "figures such as Bryan Gould, Peter Hain, Robin Cook and Clare Short"
-    },
-    {
-      "first": "Clare",
-      "last": "Short",
-      "role": "1980s soft-left MP and NEC member",
-      "wikipedia": "https://en.wikipedia.org/wiki/Clare_Short",
-      "source": "s3",
-      "quote": "figures such as Bryan Gould, Peter Hain, Robin Cook and Clare Short"
-    },
-    {
-      "first": "David",
-      "last": "Blunkett",
-      "role": "1980s soft-left leader of Sheffield council and NEC member",
-      "wikipedia": "https://en.wikipedia.org/wiki/David_Blunkett",
-      "source": "s1",
-      "quote": "such as Gordon Brown, Jack Straw, Michael Meacher, David Blunkett and John Prescott,"
-    },
-    {
-      "first": "Michael",
-      "last": "Meacher",
-      "role": "1980s soft-left MP and NEC member",
-      "wikipedia": "https://en.wikipedia.org/wiki/Michael_Meacher",
-      "source": "s1",
-      "quote": "such as Gordon Brown, Jack Straw, Michael Meacher, David Blunkett and John Prescott,"
+      "evidence": [
+        {
+          "source": "s4",
+          "quote": "Kinnock was a leading figure on the soft left, close to his predecessor, Michael Foot."
+        },
+        {
+          "source": "s2",
+          "quote": "it is the soft left, and at least two of its leaders (Neil Kinnock and Ed Miliband) have been identified with it."
+        },
+        {
+          "source": "s1",
+          "quote": "the soft-left was of particular strategic importance to Neil Kinnock's leadership"
+        }
+      ]
     }
   ],
   "keyWorks": [],
@@ -106,29 +88,9 @@
       "author": "PoliticsHome",
       "url": "https://www.politicshome.com/thehouse/article/labour-party-jargon-buster",
       "usedFor": "Glossary definitions of soft left, open left, Tribune"
-    },
-    {
-      "id": "s7",
-      "kind": "scholarly",
-      "title": "The role of youth and student wings in shaping Social Democratic Parliamentarians in Germany and Great Britain (PhD thesis)",
-      "author": "Luke John Davies, Aston University",
-      "url": "https://publications.aston.ac.uk/id/eprint/42466/1/DAVIES_LUKE_JOHN_050461228_2020.pdf",
-      "usedFor": "Place of the soft left among Labour's four factions"
     }
   ],
   "wikipedia": "https://en.wikipedia.org/wiki/Soft_left",
-  "furtherReading": [
-    {
-      "title": "Without the soft left, Labour is doomed to splinter",
-      "url": "https://www.theguardian.com/commentisfree/2015/jul/24/soft-left-labour-splinter-party",
-      "note": "A soft-left thinker on what the tendency stood for"
-    },
-    {
-      "title": "Labour Party Jargon Buster",
-      "url": "https://www.politicshome.com/thehouse/article/labour-party-jargon-buster",
-      "note": "Short glossary entries on soft left, open left and Tribune"
-    }
-  ],
   "answers": {
     "abolish-armed-forces": {"value":null,"rationale":"","sources":[]},
     "abolish-central-banks": {"value":null,"rationale":"","sources":[]},
@@ -159,7 +121,7 @@
     "arm-foreign-insurgents": {"value":null,"rationale":"","sources":[]},
     "armed-group-creates-revolution": {"value":null,"rationale":"","sources":[]},
     "armed-resistance-to-occupation": {"value":null,"rationale":"","sources":[]},
-    "arms-reduction": {"value":null,"rationale":"","sources":[]},
+    "arms-reduction": {"value":1,"rationale":"Tribune, the soft-left paper, \"regularly declared the need for reductions in defence spending\" (Young thesis); the rationale leaves out the later Labour retention of Trident.","sources":["s1"]},
     "assimilate-immigrants": {"value":null,"rationale":"","sources":[]},
     "assisted-dying": {"value":null,"rationale":"","sources":[]},
     "automate-paid-work": {"value":null,"rationale":"","sources":[]},
@@ -276,9 +238,11 @@
     "emergency-suspend-protections": {"value":null,"rationale":"","sources":[]},
     "empower-international-orgs": {"value":null,"rationale":"","sources":[]},
     "encourage-eccentricity": {"value":null,"rationale":"","sources":[]},
+    "end-colonial-rule": {"value":null,"rationale":"","sources":[]},
     "end-foreign-alliances": {"value":-1,"rationale":"The soft left wanted a 'non-nuclear Britain within NATO': it kept the alliance while rejecting nuclear weapons and US bases.","sources":["s1"]},
     "end-racial-preferences": {"value":null,"rationale":"","sources":[]},
     "entrenched-bill-of-rights": {"value":null,"rationale":"","sources":[]},
+    "enumerated-powers-only": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
     "equal-moral-worth": {"value":null,"rationale":"","sources":[]},
@@ -314,7 +278,7 @@
     "free-basic-services-for-all": {"value":null,"rationale":"","sources":[]},
     "free-economic-experiment": {"value":null,"rationale":"","sources":[]},
     "free-public-college": {"value":null,"rationale":"","sources":[]},
-    "free-trade": {"value":null,"rationale":"","sources":[]},
+    "free-trade": {"value":1,"rationale":"Soft-left Tribune no longer kept its \"'isolationist' instruments of import and credit controls\"; New Labour \"supporting the growth of the European single market\" (Young thesis).","sources":["s1"]},
     "free-trade-promotes-peace": {"value":null,"rationale":"","sources":[]},
     "freedom-as-non-domination": {"value":null,"rationale":"","sources":[]},
     "freedom-is-self-government-of-desire": {"value":null,"rationale":"","sources":[]},
@@ -376,7 +340,7 @@
     "jewish-state-israel": {"value":null,"rationale":"","sources":[]},
     "job-guarantee": {"value":null,"rationale":"","sources":[]},
     "keep-colonial-borders": {"value":null,"rationale":"","sources":[]},
-    "keep-nuclear-weapons": {"value":null,"rationale":"","sources":[]},
+    "keep-nuclear-weapons": {"value":1,"rationale":"After 1988 Kinnock dropped unilateralism and Labour's later programme committed it to \"the retention of Trident and Polaris\"; the 1980s unilateralist position was superseded.","sources":["s1"]},
     "keep-public-institutions-small": {"value":null,"rationale":"","sources":[]},
     "kin-peoples-union": {"value":null,"rationale":"","sources":[]},
     "labor-aristocracy": {"value":null,"rationale":"","sources":[]},
@@ -457,9 +421,9 @@
     "no-duty-to-obey": {"value":null,"rationale":"","sources":[]},
     "no-fault-divorce": {"value":null,"rationale":"","sources":[]},
     "no-fixed-category-of-women": {"value":null,"rationale":"","sources":[]},
-    "no-foreign-bases": {"value":null,"rationale":"","sources":[]},
+    "no-foreign-bases": {"value":1,"rationale":"Tribune in 1988-9 still advocated \"closure of American bases\" (Young thesis), though Kinnock's 1987 programme only suspended removal pending talks.","sources":["s1"]},
     "no-land-for-peace": {"value":null,"rationale":"","sources":[]},
-    "no-nuclear-weapons-on-territory": {"value":null,"rationale":"","sources":[]},
+    "no-nuclear-weapons-on-territory": {"value":-1,"rationale":"Mature position: Labour's post-1988 programme committed it to \"the retention of Trident and Polaris\", so nuclear systems stay based on British territory; the 1980s non-nuclear stance was superseded.","sources":["s1"]},
     "no-religion-state-schools": {"value":null,"rationale":"","sources":[]},
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
@@ -546,6 +510,7 @@
     "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
     "racial-pride": {"value":null,"rationale":"","sources":[]},
     "racial-segregation-law": {"value":null,"rationale":"","sources":[]},
+    "racial-superiority": {"value":null,"rationale":"","sources":[]},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
     "reason-over-faith": {"value":null,"rationale":"","sources":[]},
@@ -639,7 +604,7 @@
     "slavery-reparations": {"value":null,"rationale":"","sources":[]},
     "small-step-social-reform": {"value":null,"rationale":"","sources":[]},
     "smash-state-machine": {"value":null,"rationale":"","sources":[]},
-    "social-market-economy": {"value":null,"rationale":"","sources":[]},
+    "social-market-economy": {"value":1,"rationale":"Tribune, by the late 1980s, recognised \"a genuine role for private enterprise and markets\" alongside a mixed economy (Young thesis), abandoning its \"import and credit controls\".","sources":["s1"]},
     "socialism-needs-revolutionary-war": {"value":null,"rationale":"","sources":[]},
     "socialism-needs-workers-power": {"value":null,"rationale":"","sources":[]},
     "socialism-one-country": {"value":null,"rationale":"","sources":[]},
@@ -661,7 +626,7 @@
     "state-promotes-atheism": {"value":null,"rationale":"","sources":[]},
     "state-strengthens-encirclement": {"value":null,"rationale":"","sources":[]},
     "state-supports-good-ways-of-life": {"value":null,"rationale":"","sources":[]},
-    "stay-neutral-between-blocs": {"value":null,"rationale":"","sources":[]},
+    "stay-neutral-between-blocs": {"value":-1,"rationale":"Labour's leadership stayed committed to NATO after 1987: \"a British commitment to NATO should be veiled\", not neutrality between rival blocs.","sources":["s1"]},
     "strong-leader": {"value":null,"rationale":"","sources":[]},
     "student-debt-relief": {"value":null,"rationale":"","sources":[]},
     "students-direct-own-learning": {"value":null,"rationale":"","sources":[]},
@@ -707,6 +672,7 @@
     "voter-id": {"value":null,"rationale":"","sources":[]},
     "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
     "war-builds-character": {"value":null,"rationale":"","sources":[]},
+    "war-by-public-vote": {"value":null,"rationale":"","sources":[]},
     "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
     "welfare-for-citizens": {"value":null,"rationale":"","sources":[]},
     "widespread-small-property": {"value":null,"rationale":"","sources":[]},
@@ -732,7 +698,6 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "summary": "The soft left is the Labour Party tendency between the Bennite hard left and the Labour right, formed in 1981. It keeps democratic-socialist aims (a larger public and social ownership, planning, trade union rights, nuclear disarmament in the 1980s) but pairs them with electoral pragmatism, pluralism and constitutional reform, and accepts a mixed economy. Its positions on Europe and nuclear weapons shifted over time.",
   "notFound": [
     {
       "work": "Open Labour position paper",
@@ -748,6 +713,82 @@
       ]
     }
   ],
-  "missingStatements": [],
-  "notes": "Sources are mostly about the 1980s soft left (Tribune Group, LCC); modern Open Labour/Compass positions are thinly sourced, so most statements are null. Positions that changed over time (EU, nuclear weapons, nationalisation) are recorded as stated, with a split where they point opposite ways."
+  "passes": [
+    {
+      "auditor": "claude-sonnet-5-5",
+      "auditedAt": "2026-11-25"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-12-02",
+      "gapException": "more than one key figure, so each figure can belong to one ideology (Brandon, 2026-12-02)"
+    }
+  ],
+  "summary": "The soft left is a faction of the British Labour Party that emerged in the early 1980s as a moderate alternative to the Bennite hard left. Organised through the Tribune Group of MPs and the Labour Co-ordinating Committee, it kept traditional left principles such as public ownership, unilateral disarmament, trade union rights and economic planning through the 1980s, while favouring electoral pragmatism and working with party leaders such as Neil Kinnock. After 1988 Kinnock's leadership dropped unilateralism, and the Policy Review abandoned planning; Tribune then accepted a mixed economy with a role for markets. Its defining sources treat it as a centre-left tendency that stresses pluralism and democratic reform, and name Compass and Open Labour as its later heirs.",
+  "scope": "The soft left as a tendency inside the UK Labour Party: its emergence around 1981, its 1980s base in the Tribune Group, the Tribune newspaper and the Labour Co-ordinating Committee, and the later Compass and Open Labour strands that its defining sources name as heirs. Excludes the Bennite hard left (Campaign Group, Corbynism), the Trotskyist groups, the old Labour right, the Blairites and New Labour, and Labour's official manifesto or leadership positions except where the soft left's own sources state them.",
+  "furtherReading": [
+    {
+      "title": "Neal Lawson, 'Without the soft left, Labour is doomed to splinter' (The Guardian, 2015)",
+      "url": "https://www.theguardian.com/commentisfree/2015/jul/24/soft-left-labour-splinter-party",
+      "note": "A soft-left thinker's own account of the tendency's values, history and figures."
+    },
+    {
+      "title": "Jeremy Gilbert, Europe at a Crossroads: Trials of the Left (Near Futures Online)",
+      "url": "https://nearfuturesonline.org/wp-content/uploads/2016/01/Gilbert_05-1.pdf",
+      "note": "Places the soft left among Labour's four currents and sets out its strategy and constitutional stance."
+    },
+    {
+      "title": "Open Labour, 'In Defence of Soft Left'",
+      "url": "https://openlabour.org/in-defence-of-soft-left/",
+      "note": "The Open Labour group's own defence of the term, on the tendency's values."
+    },
+    {
+      "title": "Ross Young, The Labour Party and the Labour Left: Party Transformation and the Decline of Factionalism 1979-97 (DPhil thesis, Oxford)",
+      "url": "https://ora.ox.ac.uk/objects/uuid:6e09469d-854f-420c-8167-c755b1b919f1/download_file?file_format=application%2Fpdf&safe_filename=602322115.pdf",
+      "note": "Detailed account of the 1980s soft left, its Tribune base and its policy positions."
+    }
+  ],
+  "missingStatements": [
+    {
+      "text": "The government should take a stake in the major industrial and financial sectors of the economy.",
+      "value": 1,
+      "rationale": "The thesis records Tribune's 1985-86 social ownership proposals, which called for government to take a stake, full or partial, in the major industrial and financial sectors; this is one of the soft left's traditional economic principles, softened from full nationalisation.",
+      "sources": [
+        "s1"
+      ],
+      "quotes": [
+        {
+          "text": "an extension of social ownership with the government taking a stake",
+          "source": "s1",
+          "where": "thesis p.99-100, Tribune Sept 1986 blueprint, line 3955"
+        },
+        {
+          "text": "economic power must be made publicly accountable through an extension of social ownership",
+          "source": "s1",
+          "where": "thesis p.89-90, Tribune 1985 re-launch statement, line 3923"
+        }
+      ]
+    },
+    {
+      "text": "Britain should remain a member of the European Union.",
+      "value": 1,
+      "rationale": "Gilbert says the soft left was never happy about leaving the EU, and the thesis records Tribune in 1990 urging a bolder pro-European stance, after its 1980s push to leave the EEC; the later pro-European position is taken as the mature one.",
+      "sources": [
+        "s2",
+        "s1"
+      ],
+      "quotes": [
+        {
+          "text": "The soft left was never happy about the idea of leaving the EU",
+          "source": "s2",
+          "where": "Gilbert p.4-5, line 175"
+        },
+        {
+          "text": "Tribune responded to the NEC's statement on Europe, published in December 1990, by claiming that it 'should have been bolder' in its pro-European stance.",
+          "source": "s1",
+          "where": "thesis p.106-107, line 4289"
+        }
+      ]
+    }
+  ]
 }
