@@ -7,7 +7,7 @@
 // Denies WebFetch to those hosts, shell downloads from them (curl, wget, python...), and yt-dlp run directly.
 const RULES = [
   { host: /\b(?:[a-z-]+\.)?(?:m\.)?(wikipedia|wikidata|wikimedia)\.org\b/i, tool: "scripts/wiki.js",
-    how: 'Use the cached tool: `node scripts/wiki.js "<title or URL>"` (plain text), `--html`, `--search "<words>"`, or `--wikidata Q123`.' },
+    how: 'Use the cached tool: `node scripts/wiki.js "<title or URL>"` (plain text), `--html` or `--search "<words>"`.' },
   { host: /\b(?:www\.|m\.)?(youtube\.com|youtu\.be)\b/i, tool: "scripts/yt.js",
     how: 'Use the cached, paced tool: `node scripts/yt.js "<video URL or id>"` (captions) or `node scripts/yt.js --search "<words>" [N]`.' },
   { host: /\b(?:www\.)?gutenberg\.org\b/i, tool: "scripts/gutenberg.js",

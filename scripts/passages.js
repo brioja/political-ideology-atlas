@@ -2,23 +2,24 @@
 // pages of capped size (Brandon, 2026-11-27: lane sessions read whole sources, 20–40 kB per call carried on every
 // later turn, or wrote their own grep, keyword-in-context, page-finding and line-reading helpers, one set per session).
 //   node scripts/passages.js <id> <regex> [<regex> ...] [--in <dir | file | s2,s5> ...] [--brief [N]] [--context N] [--chars N]
-//                            [--page N] [--from YYYY[-MM-DD]] [--to YYYY[-MM-DD]] [--files] [--case]
-//   node scripts/passages.js <id> --counts <patterns-file | -> [--in ...] [--from ...] [--to ...]
+//                            [--page N] [--files]
+//   node scripts/passages.js <id> --counts <patterns-file | -> [--in ...]
 //   node scripts/passages.js <id> --lines <a-b> <s4 | file>
 // Searches scratchpad/sources/<id>/ and ~/.cache/political-ideology-atlas/corpora/ideology-books/<id>/ (the .txt, .md
 // and .jsonl files); --in searches only the paths, files and source ids (s2,s5) it names instead (a corpus folder, a
 // reference book). A source's saved copy is found through the newest
 // draft of <id> (scratchpad/lane-out/*/<id>.json, else the published audit), and labelled with its id ("s4:120" is
 // s4's line 120); other files of those folders by their name alone.
-// The regex is case-insensitive unless --case.
+// The regex is case-insensitive. --case, --from and --to were taken out (2026-12-02: 5, 0 and 2 uses in 355 sessions),
+// so the help the sessions read is shorter.
 // Several regexes (each a bare regex or "label: regex", a statement id say) are searched one after another in one call,
 // each under its own heading and paged on its own (a share of the page each), so a session searches a theme's statements in one turn rather than one per turn
 // (Brandon, 2026-11-30: Hindutva's session made 106 passages calls, most of them alone in a turn).
 // A passage is the paragraph holding the match (text between blank lines), cut to --context lines (default 4) either
 // side of it when a paragraph runs long (books without paragraph breaks), and to --chars characters (default 1,200)
 // around the match, its lines joined and words split by a line-end hyphen rejoined. In a .jsonl file (one record per
-// line, such as a speech dump) a passage is a record's "text" around the match, headed by its date, speaker and title;
-// --from and --to keep records dated in that range. In a book whose text keeps its page numbers (a running head with
+// line, such as a speech dump) a passage is a record's "text" around the match, headed by its date, speaker and title.
+// In a book whose text keeps its page numbers (a running head with
 // the number, a number alone on a line, or PDF page breaks) each passage names the pages it lies between ("p.41-42").
 // --brief prints one line per match, about 250 characters, at most N per file (default 5) and the count left over:
 // to see where a source speaks of something before reading it.
@@ -34,13 +35,11 @@ const HELP = `- \`node scripts/passages.js <id> <regex> [<regex> ...] [--in <dir
   statements together (\`<id> "death-penalty: capital punishment|execution" "military-superiority: army|navy" --brief\`).
   \`--in s2,s5\`, \`--in <file>\` or \`--in <folder>\` searches only those. \`--brief\` gives one line per match, five per file
   (\`--brief 20\` for more); \`--files\` counts matches per file. \`--lines 120-180 <s4 | file>\` reads a stretch of
-  a text. Use these instead of reading whole texts.
-  In \`.jsonl\` records (speech dumps) \`--from\`/\`--to YYYY\` keep a date range. \`--counts <file>\` takes one
-  \`label: regex\` per line (one per statement, say) and prints how often each matches, to choose what to search first;
-  a bare \`--counts\` does that for the regexes given.
-  \`--context N\` (lines either side, default 4) and \`--chars N\` (default 1,200) size a passage; the regex is
-  case-insensitive unless \`--case\`.\n`;
-require("./lib").cli(HELP, ["--in", "--page", "--brief", "--files", "--lines", "--from", "--to", "--counts", "--context", "--chars", "--case"]);
+  a text. Use these instead of reading whole texts. \`--counts <file>\` takes one \`label: regex\` per line (one per
+  statement, say) and prints how often each matches, to choose what to search first; a bare \`--counts\` does that for
+  the regexes given. \`--context N\` (lines either side, default 4) and \`--chars N\` (default 1,200) size a passage;
+  the regex is case-insensitive.\n`;
+require("./lib").cli(HELP, ["--in", "--page", "--brief", "--files", "--lines", "--counts", "--context", "--chars"]);
 const fs = require("fs"), path = require("path"), os = require("os");
 const ROOT = path.join(__dirname, "..");
 const PAGE_BYTES = 8000;
@@ -49,7 +48,7 @@ const flag = (k) => { const i = argv.indexOf(k); if (i < 0) return false; argv.s
 const opt = (k, d) => { const i = argv.indexOf(k); if (i < 0) return d; const v = argv[i + 1]; argv.splice(i, 2); return v; };
 const ins = [];
 for (let i; (i = argv.indexOf("--in")) > -1;) { ins.push(argv[i + 1]); argv.splice(i, 2); }
-const FILES = flag("--files"), CASE = flag("--case");
+const FILES = flag("--files");
 let BRIEF = 0;
 { const i = argv.indexOf("--brief"); if (i > -1) { const n = /^\d+$/.test(argv[i + 1] || "") ? +argv[i + 1] : 5; BRIEF = Math.max(1, n); argv.splice(i, /^\d+$/.test(argv[i + 1] || "") ? 2 : 1); } }
 const CONTEXT = +opt("--context", 4), PAGE = Math.max(1, +opt("--page", 1));
@@ -57,11 +56,13 @@ let CHARS = Math.max(100, +opt("--chars", 1200));
 // A bare --counts (last, or before another option) counts the patterns given as arguments (anabaptism 2026-12-01,
 // christian-anarchism 2026-12-02: "--counts" after the patterns was refused, though what it asked was plain).
 { const i = argv.indexOf("--counts"); if (i > -1 && (i === argv.length - 1 || /^--/.test(argv[i + 1]))) argv.splice(i, 1, "--counts", "@args"); }
-const FROM = opt("--from", ""), TO = opt("--to", ""), COUNTS = opt("--counts", null), LINES = opt("--lines", null);
+const COUNTS = opt("--counts", null), LINES = opt("--lines", null);
 const [id, pattern] = argv;
-const USAGE = "usage: node scripts/passages.js <id> <regex> [<regex> ...] [--in <dir | file | s2,s5> ...] [--brief [N]] [--context N] [--chars N] [--page N] [--from YYYY] [--to YYYY] [--files] [--case]\n       node scripts/passages.js <id> --counts <patterns-file | -> [--in ...]\n       node scripts/passages.js <id> --lines <a-b> <s4 | file>";
-if (!id || (!pattern && !COUNTS && !LINES)) { console.error(USAGE); process.exit(1); }
-const regex = (p) => { try { return new RegExp(p, CASE ? "" : "i"); } catch (e) { console.error(`bad regex ${p}: ${e.message}`); process.exit(1); } };
+const USAGE = "usage: node scripts/passages.js <id> <regex> [<regex> ...] [--in <dir | file | s2,s5> ...] [--brief [N]] [--context N] [--chars N] [--page N] [--files]\n       node scripts/passages.js <id> --counts <patterns-file | -> [--in ...]\n       node scripts/passages.js <id> --lines <a-b> <s4 | file>";
+if (!id) { console.error(USAGE); process.exit(1); }
+// Options with no pattern said only "usage: ..." (2026-12-02: about 15 calls such as "--in s1,s2 --brief 12"): say what is missing.
+if (!pattern && !COUNTS && !LINES) { console.error(`no pattern to search for: give one or more regexes with the options ("label: regex" --in s2 --brief), or --lines a-b <s4 | file> to read a stretch`); process.exit(1); }
+const regex = (p) => { try { return new RegExp(p, "i"); } catch (e) { console.error(`bad regex ${p}: ${e.message}`); process.exit(1); } };
 const home = (p) => p.replace(/^~(?=\/|$)/, os.homedir());
 
 // The draft's sources and their saved copies: source id -> files, file -> source id.
@@ -157,8 +158,8 @@ const pageAt = (marks, i) => {
 
 if (LINES) {
   // With one --in, --lines reads it, and a word given before it is ignored (`<id> Confucian --in s8 --lines 120-145`).
-  // One number reads from that line on, a page at most (clintonism, 2026-12-01: `--lines 123 s26`).
-  const m = /^(\d+)(?:-(\d+))?$/.exec(LINES), target = ins.length === 1 ? ins[0] : argv[1];
+  // A range may be written a-b, a,b or a:b (apartheid, 2026-12-02: "160,166"). One number reads from that line on, a page at most (clintonism, 2026-12-01: `--lines 123 s26`).
+  const m = /^(\d+)(?:[-,:\u2013](\d+))?$/.exec(LINES), target = ins.length === 1 ? ins[0] : argv[1];
   if (!m || !target) { console.error(USAGE); process.exit(1); }
   const f = resolve(target)[0];
   if (!fs.existsSync(f)) { console.error(`no file ${f}`); process.exit(1); }
@@ -194,9 +195,8 @@ const walk = (p) => {
 roots.forEach(walk);
 if (!files.length) { console.log(`no texts in ${roots.map((r) => r.replace(os.homedir(), "~")).join(", ")}`); process.exit(0); }
 
-// Each file as units to search: a text's lines, or a .jsonl file's records (dated in --from..--to).
+// Each file as units to search: a text's lines, or a .jsonl file's records.
 const norm = (t) => t.replace(/[\d\W_]+/g, " ").trim().toLowerCase();
-const inRange = (d) => !d || ((!FROM || d >= FROM) && (!TO || d.slice(0, TO.length) <= TO));
 function units(f) {
   const raw = fs.readFileSync(f, "utf8");
   if (!/\.jsonl$/i.test(f)) return { raw, lines: raw.split("\n") };
@@ -206,7 +206,7 @@ function units(f) {
     let r; try { r = JSON.parse(l); } catch { return; }
     const text = String(r.text || r.content || r.body || "");
     const date = String(r.date || "");
-    if (text && inRange(date)) records.push({ line: i + 1, text, head: [date, r.speaker, r.title].filter(Boolean).join(" · ") });
+    if (text) records.push({ line: i + 1, text, head: [date, r.speaker, r.title].filter(Boolean).join(" · ") });
   });
   return { raw, records };
 }

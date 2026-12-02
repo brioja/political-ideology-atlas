@@ -35,7 +35,9 @@ function cli(help, options = []) {
   if (args.includes("--help") || args.includes("-h")) { process.stdout.write(help.replace(/\n?$/, "\n")); process.exit(0); }
   const known = (a) => options.some((o) => o.endsWith("=") ? a.startsWith(o) : a === o);
   const bad = args.filter((a) => /^--[a-z]/.test(a) && !known(a));
-  if (bad.length) { process.stderr.write(`unknown option ${bad.join(", ")}\n\n${help.replace(/\n?$/, "\n")}`); process.exit(1); }
+  // The options alone, not the whole help (2026-12-02): the help is in the tool's description already, and a page of it
+  // after a one-word slip buried what was wrong.
+  if (bad.length) { process.stderr.write(`unknown option ${bad.join(", ")}: the options are ${options.map((o) => o.replace(/=$/, "=...")).join(", ")} (--help for what each does)\n`); process.exit(1); }
   return args;
 }
 // English Wikipedia views are summed over 12 full months ending in an odd-numbered month (Jan, Mar,

@@ -208,6 +208,9 @@ async function readOne({ path: p, from, to }) {
   if (abs.endsWith(".gz")) buf = require("zlib").gunzipSync(buf);
   let body = buf.toString("utf8");
   if (DOCS.some((f) => abs === path.join(ROOT, "audits", f))) body = toolNames(body);
+  // The Tools section repeats the tools' own descriptions (2026-12-02: 196 of 207 sessions read it, about 4,000
+  // characters seen twice).
+  if (abs === path.join(ROOT, "audits", "PROMPT_LANE.md")) body = body.replace(/(## Tools\n\n)((?:[-\s] .*\n|  .*\n)+)/, "$1Each tool's description gives its usage.\n");
   const lines = body.split("\n"), a = Math.max(1, from || 1), b = Math.min(lines.length, to || a + 299);
   return { text: `${p}, lines ${a}-${b} of ${lines.length}\n` + lines.slice(a - 1, b).map((l, i) => `${a + i}\t${l}`).join("\n") };
 }
@@ -274,9 +277,12 @@ const TOOLS = {
   // Titles joined with "|" and no option are a lookup of several titles (greater-finland, 2026-11-30): --info.
   wikipedia: { help: "wiki.js", description: "Pass the title or URL and options as args.\n\n", schema: { args: ARGS }, required: ["args"], call: ({ args }) => node("wiki.js", args.length === 1 && /\|/.test(args[0]) && !/^(-|https?:)/.test(args[0]) ? ["--info", args[0]] : args) },
   gutenberg: { help: "gutenberg.js", description: "Pass the arguments in the usage above as args.\n\n", schema: { args: ARGS }, required: ["args"], call: ({ args }) => node("gutenberg.js", args) },
-  youtube: { help: "yt.js", description: "Pass the arguments in the usage above as args.\n\n", schema: { args: ARGS }, required: ["args"], call: ({ args }) => node("yt.js", args) },
-  tie_source: { help: "tie-source.js", description: bound("the source id as args (the draft's folder and --people are added)"), schema: { args: ARGS }, required: ["args"], call: ({ args }) => node("tie-source.js", [ID, ...args, ...draftDir, ...peopleFlag]) },
-  drop_source: { help: "drop-source.js", description: bound("the source id and options as args (the draft's folder and --people are added)"), schema: { args: ARGS }, required: ["args"], call: ({ args }) => node("drop-source.js", [ID, ...args, ...draftDir, ...peopleFlag]) },
+  // Described here rather than by their --help (2026-12-02): that names --dir and --people, which the server adds, and
+  // drop-source's --null-all, the driver's cleanup (sessions passed --dir 20 times and --null-all 21). Keep these in
+  // step with the scripts' help.
+  tie_source: { description: "Looks for a way to tie a source to the subject (the \"isn't tied to the ideology\" error): where its saved copy names the subject, passages in the saved pages and local corpora that name it near a name of the subject, and how often the defining sources name it by title. It lists what it finds, with quotes; whether one really ties the source is yours to judge. Pass the source id as args.", schema: { args: ARGS }, required: ["args"], call: ({ args }) => node("tie-source.js", [ID, ...args, ...draftDir, ...peopleFlag]) },
+  drop_source: { description: "Takes a source that can't be tied to the subject out of the answers. It runs tie_source first and stops if that finds anything; add --none-fit once you've read what it found and none of it ties the source. An answer with other sources keeps its value and rationale; one the source alone supported is nulled. It lists every rationale that still names the source, to rewrite from the sources the answer cites. Pass the source id (and --none-fit) as args.", schema: { args: ARGS }, required: ["args"],
+    call: ({ args }) => args.includes("--null-all") ? { error: "--null-all is the driver's cleanup, not this tool's: pass the source id, and --none-fit once you've read what tie_source found" } : node("drop-source.js", [ID, ...args, ...draftDir, ...peopleFlag]) },
   corpus: {
     description: `Searches a local corpus with its lookup tool (the corpora's README.md, read with read_text, says what each holds): ${CORPUS_TOOLS.join(", ")}. Pass args ["--help"] for a tool's usage.`,
     schema: { tool: { type: "string", enum: CORPUS_TOOLS }, args: { type: "array", items: { type: "string" } } }, required: ["tool", "args"],
@@ -326,6 +332,8 @@ const TOOLS = {
     },
   },
 };
+// YouTube captions are for people audits (speeches, interviews): no ideology session used them in 207 (2026-12-02).
+if (PEOPLE) TOOLS.youtube = { help: "yt.js", description: "Pass the arguments in the usage above as args.\n\n", schema: { args: ARGS }, required: ["args"], call: ({ args }) => node("yt.js", args) };
 // Only for an ideology with no color yet; the driver's first message says so and gives the format.
 let hasColor = true; try { hasColor = !!JSON.parse(fs.readFileSync(path.join(ROOT, "audits", "ideology-colors.json"), "utf8"))[ID]; } catch {}
 if (!PEOPLE && !hasColor) TOOLS.set_color = {

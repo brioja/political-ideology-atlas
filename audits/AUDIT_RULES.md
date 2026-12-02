@@ -33,9 +33,9 @@ words; don't paste long passages.
   the original and cite that. Wikipedia is a tertiary source, so never a source: it isn't listed in
   `sources`, and no answer, alias, key figure or key work cites it: a Wikipedia source is removed after the session, and every answer citing it is left unanswered. Wikipedia doesn't decide a subject's scope or what it holds either: it serves for notability (the
   catalog), aliases (its redirects), the reader's `wikipedia` link and finding leads, and what it says about scope or
-  membership counts only through the scholarship or data it cites. Read Wikipedia and Wikidata only with
-  `node scripts/wiki.js "<title or URL>"` (cached; `--search`, `--wikidata Q123`), never by fetching them
-  directly: their rate limits stop runs (a project hook blocks direct fetches). The same goes for YouTube
+  membership counts only through the scholarship or data it cites. Read Wikipedia only with
+  `node scripts/wiki.js "<title or URL>"` (cached; `--search`), never by fetching it
+  directly: its rate limits stop runs (a project hook blocks direct fetches). The same goes for YouTube
   (`node scripts/yt.js`, captions and search, paced) and Project Gutenberg (`node scripts/gutenberg.js`, its
   mirror, as its robot policy requires).
 - Prefer a publisher's, author's, library's or archive's own copy (university repositories, publisher

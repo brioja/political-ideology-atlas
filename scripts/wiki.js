@@ -5,13 +5,11 @@
 //   node scripts/wiki.js --html "<title or URL>"                   the rendered article HTML (links, references)
 //   node scripts/wiki.js --links "<title or URL>"                  its "See also" links and infobox "Ideology" rows, as JSON
 //   node scripts/wiki.js --info "<title>|<title>|..."              canonical title, infobox types, disambiguation, Wikidata id
-//   node scripts/wiki.js --wikidata Q12345                         the Wikidata item (labels, aliases, claims) as JSON
 //   node scripts/wiki.js --search "<words>"                        article titles matching the words
 //   node scripts/wiki.js --redirects "<title or URL>"              every redirect to the article, with the section it
 //                                                                  points to and its "R from …" categories (alternative
 //                                                                  name, subtopic, misspelling…), to judge which are other names
-//   node scripts/wiki.js --commons "File:<name>"                   a Commons file: where it redirects, and its log
-//                                                                  (renames, deletions), as JSON
+// --wikidata and --commons were taken out (2026-12-02: no session used them in 355), so the help sessions read is shorter.
 // Wikipedia is for leads only (audits/AUDIT_RULES.md section 2): follow its citations to the originals.
 //
 // As a library (require("./wiki")), the same reading for scripts, so each one doesn't rediscover Wikipedia's quirks
@@ -29,8 +27,7 @@
 //                           boxes: infobox types from the article's Infobox templates ("political party", "person").
 const HELP = `- \`node scripts/wiki.js "<title or URL>"\` prints a Wikipedia article as plain text, from the project's cache.
   \`--html\` gives the rendered HTML, \`--links\` its "See also" links and infobox "Ideology" rows, \`--info
-  "<title>|<title>"\` canonical titles and infobox types, \`--search "<words>"\` matching titles, \`--wikidata Q123\` a
-  Wikidata item, \`--commons "File:<name>"\` a Commons file's redirects and log.
+  "<title>|<title>"\` canonical titles and infobox types, \`--search "<words>"\` matching titles.
 - \`node scripts/wiki.js --redirects "<article>"\` lists the redirects to an article with their categories
   (alternative name, subtopic and so on).\n`;
 "use strict";
@@ -91,22 +88,9 @@ async function pageInfo(titles) {
 module.exports = { apiUrl, titleOf, articleHtml, htmlToText, linkTitles, seeAlso, infoboxRow, pageInfo };
 
 async function main() {
-  require("./lib").cli(HELP, ["--html", "--links", "--info", "--search", "--wikidata", "--commons", "--redirects"]);
+  require("./lib").cli(HELP, ["--html", "--links", "--info", "--search", "--redirects"]);
   const [flag, arg] = process.argv[2] && process.argv[2].startsWith("--") ? [process.argv[2], process.argv[3]] : [null, process.argv[2]];
-  if (!arg) { console.error("usage: node scripts/wiki.js [--html | --links | --info | --redirects | --wikidata | --search | --commons] <title, URL, Q-id, words or File:name>"); process.exit(1); }
-  if (flag === "--commons") {
-    const t = String(arg).replace(/^https?:\/\/commons\.wikimedia\.org\/wiki\//, "").replace(/_/g, " ");
-    const page = await cached(apiUrl({ action: "query", redirects: "1", titles: t, prop: "imageinfo", iiprop: "url" }, "commons.wikimedia.org"));
-    const log = await cached(apiUrl({ action: "query", list: "logevents", letitle: t, lelimit: "10" }, "commons.wikimedia.org"));
-    console.log(JSON.stringify({ page: page.query, log: (log.query.logevents || []).map((e) => ({ when: e.timestamp, type: e.type, action: e.action,
-      comment: e.comment, target: e.params && e.params.target_title })) }, null, 1));
-    return;
-  }
-  if (flag === "--wikidata") {
-    const r = await cached(apiUrl({ action: "wbgetentities", ids: arg, props: "labels|aliases|descriptions|claims|sitelinks", languages: "en" }, "www.wikidata.org"));
-    console.log(JSON.stringify(r.entities && r.entities[arg], null, 1));
-    return;
-  }
+  if (!arg) { console.error("usage: node scripts/wiki.js [--html | --links | --info | --redirects | --search] <title, URL or words>"); process.exit(1); }
   if (flag === "--search") {
     const r = await cached(apiUrl({ action: "query", list: "search", srsearch: arg, srlimit: "20" }));
     for (const s of r.query.search) console.log(s.title);
