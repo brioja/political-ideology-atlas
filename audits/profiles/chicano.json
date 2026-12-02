@@ -1,61 +1,66 @@
 {
   "id": "chicano",
   "name": "Chicano",
-  "auditedAt": "2026-11-24",
-  "auditor": "claude-sonnet-5-5",
-  "rules": 7,
-  "scope": "Chicano as a political identity and movement (El Movimiento, Chicanismo) of Mexican Americans from the 1960s: cultural nationalism and self-determination, rejection of assimilation, pride in Indigenous and Mexican heritage, Aztlán as a spiritual homeland, community control of schools, institutions and land, farmworker and land-grant struggles, and Chicano studies. Defined by the sources through the Plan Espiritual de Aztlán (1969) and the Plan de Santa Barbara (1969), and the movement's figures (Gonzales, Chavez, Huerta, Tijerina). It covers the ethnic identity and movement as a whole, not the broader Mexican-American or Hispanic/Latino categories, and not Chicana feminism, Chicano literature or other catalog entries that have their own subjects.",
+  "auditedAt": "2026-12-02",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "rules": 8,
   "aliases": [],
   "keyFigures": [
     {
       "first": "Rodolfo",
       "last": "Gonzales",
-      "role": "Poet and activist, founder of the Crusade for Justice; convened the 1969 Denver youth conference that issued the Plan Espiritual de Aztlán",
+      "role": "Poet and activist; founder of the Crusade for Justice, whose 1969 Denver conference drafted El Plan Espiritual de Aztlán; the sources tie him to the nationalist ideology of the Chicano Movement",
       "wikipedia": "https://en.wikipedia.org/wiki/Rodolfo_Gonzales",
-      "source": "s4",
-      "quote": "a parallel effort, led by poet and activist Rodolfo “Corky” Gonzales, organized Mexican-American students across the country."
-    },
-    {
-      "first": "César",
-      "last": "Chávez",
-      "role": "Co-founder of the United Farm Workers, leader of the farmworker struggle in the Chicano Movement",
-      "wikipedia": "https://en.wikipedia.org/wiki/C%C3%A9sar_Ch%C3%A1vez",
-      "source": "s4",
-      "quote": "César Chávez and Dolores Huerta co-founded the National Farm Workers Association"
-    },
-    {
-      "first": "Dolores",
-      "last": "Huerta",
-      "role": "Co-founder of the United Farm Workers and negotiator in the farmworker struggle",
-      "wikipedia": "https://en.wikipedia.org/wiki/Dolores_Huerta",
-      "source": "s4",
-      "quote": "César Chávez and Dolores Huerta co-founded the National Farm Workers Association"
-    },
-    {
-      "first": "Reies",
-      "last": "López Tijerina",
-      "role": "Led the Chicano land-grant reclamation movement through La Alianza Federal de Mercedes",
-      "wikipedia": "https://en.wikipedia.org/wiki/Reies_Tijerina",
-      "source": "s4",
-      "quote": "civil rights activist Reies López Tijerina led the push to reclaim land confiscated by anglo settlers"
+      "evidence": [
+        {
+          "source": "s6",
+          "quote": "organized by the CFJ’s founder, Rodolfo “Corky” Gonzales, just one month earlier. More than 1,000 young people, most from California, participated in the Denver conference, engaging in the most intense celebration of Chicanismo (Chicano political ideological activity) to date."
+        },
+        {
+          "source": "s1",
+          "quote": "Chicanos established a strong political presence and agenda in the United States through the leadership of Rodolfo “Corky” Gonzales, Cesar Chavez , and Dolores Huerta ."
+        }
+      ]
     }
   ],
   "keyWorks": [
     {
       "title": "El Plan Espiritual de Aztlán",
       "work": "s3",
-      "source": "s5",
-      "quote": "Chicano cultural nationalism was clearly expressed in the 1968 El Plan Espiritual de Aztlán"
+      "author": "First National Chicano Youth Liberation Conference",
+      "wikipedia": "https://en.wikipedia.org/wiki/Plan_Espiritual_de_Aztl%C3%A1n",
+      "evidence": [
+        {
+          "source": "s5",
+          "quote": "Chicano cultural nationalism was clearly expressed in the 1968 El Plan Espiritual de Aztlán, written by the Denver, Colorado based Crusade for Justice, an ethnic Mexican civil rights and educational organization founded by Corky Gonzalez."
+        },
+        {
+          "source": "s6",
+          "quote": "The most enduring concept that came out of this meeting was El Plan Espiritual de Aztlán (The Spiritual Plan of Aztlán), which proposed Chicano cultural separatism, if not a separate geo-political state"
+        }
+      ]
     },
     {
       "title": "El Plan de Santa Barbara",
+      "work": "s7",
       "author": "Chicano Coordinating Council on Higher Education",
       "wikipedia": "https://en.wikipedia.org/wiki/Plan_de_Santa_B%C3%A1rbara",
-      "source": "s5",
-      "quote": "El Plan de Santa Barbara, A Chicano Plan for Higher Education was written by the Chicano Coordinating Council on Higher Education"
+      "evidence": [
+        {
+          "source": "s5",
+          "quote": "El Plan de Santa Barbara, A Chicano Plan for Higher Education was written by the Chicano Coordinating Council on Higher Education"
+        },
+        {
+          "source": "s6",
+          "quote": "The most tangible and important accomplishment of the conference was the formulation of El Plan de Santa Barbara . The plan articulated the most resounding rejection of Mexican-American assimilationist ideology to date. Young Chicano activists insisted that older leaders of the “Mexican American Generation,” active from the 1930s to the 1950s, had followed a strategy to gain civil rights objectives through litigation, electoral power, and diplomatic appeals (and sometimes by claiming to be white), and that these approaches had not been successful. The framers of the plan advocated “Chicanismo,” or a Chicano-centered ideology."
+        }
+      ]
     }
   ],
-  "wikipedia": "https://en.wikipedia.org/wiki/Chicano",
+  "wikipedia": "https://en.wikipedia.org/wiki/Chicanismo",
   "sources": [
     {
       "id": "s1",
@@ -71,7 +76,7 @@
       "title": "El Plan Espiritual de Aztlán (1969), Wikisource copy",
       "author": "First National Chicano Youth Liberation Conference",
       "url": "https://en.wikisource.org/wiki/Plan_Espiritual_de_Aztlán",
-      "usedFor": "The movement's founding manifesto (nationalism, self-determination, community control)"
+      "usedFor": "The movement's founding manifesto (nationalism, self-determination, community control, self-defence, cooperatives, independent party)"
     },
     {
       "id": "s4",
@@ -79,7 +84,7 @@
       "title": "How the Chicano Movement Fought for Change",
       "author": "Karen Juanita Carrillo, HISTORY",
       "url": "https://www.history.com/articles/chicano-movement",
-      "usedFor": "Movement overview, leaders and aims"
+      "usedFor": "Movement overview; Aztlán as spiritual homeland; the Denver student conference"
     },
     {
       "id": "s5",
@@ -87,7 +92,7 @@
       "title": "The Ideology and Goals of The Chicano Civil Rights Movement, 1968-1969",
       "author": "SJSU Digital Exhibits (Before Silicon Valley)",
       "url": "https://exhibits.sjsu.edu/s/b4sv/item/3445",
-      "usedFor": "Account of the movement's ideology and its two plans"
+      "usedFor": "Account of the movement's cultural nationalism, the Plan's goals and the Plan de Santa Barbara"
     },
     {
       "id": "s6",
@@ -95,7 +100,15 @@
       "title": "El Plan de Santa Barbara (Encyclopedia of Race and Racism)",
       "author": "F. Arturo Rosales, Encyclopedia.com",
       "url": "https://encyclopedia.com/social-sciences/encyclopedias-almanacs-transcripts-and-maps/el-plan-de-santa-barbara",
-      "usedFor": "Chicanismo, rejection of assimilation, Chicano studies"
+      "usedFor": "Chicanismo, rejection of assimilation, the Plan de Santa Barbara, Aztlán as separatist region"
+    },
+    {
+      "id": "s7",
+      "kind": "primary",
+      "title": "El Plan de Santa Barbara (condensed text, USC Scalar)",
+      "author": "Chicano Coordinating Council on Higher Education",
+      "url": "https://scalar.usc.edu/works/colorado-chicano-movement/media/plan%20de%20SB%20condensed.pdf",
+      "usedFor": "The Plan de Santa Barbara's own text: self-determination, cultural nationalism, community control of schools, the critique of assimilation"
     }
   ],
   "answers": {
@@ -119,7 +132,7 @@
     "allow-dual-citizenship": {"value":null,"rationale":"","sources":[]},
     "animal-suffering-matters": {"value":null,"rationale":"","sources":[]},
     "animal-use-humane": {"value":null,"rationale":"","sources":[]},
-    "annexed-territory-occupation": {"value":null,"rationale":"","sources":[]},
+    "annexed-territory-occupation": {"value":1,"rationale":"The Plan calls for \"Self-Defense against the occupying forces of the oppressors.\"","sources":["s3"]},
     "anonymous-payments": {"value":null,"rationale":"","sources":[]},
     "antifascism-founding-value": {"value":null,"rationale":"","sources":[]},
     "apologise-for-past-wrongs": {"value":null,"rationale":"","sources":[]},
@@ -164,7 +177,7 @@
     "civilians-legitimate-targets": {"value":null,"rationale":"","sources":[]},
     "civilizational-union": {"value":null,"rationale":"","sources":[]},
     "civilizing-tutelage": {"value":null,"rationale":"","sources":[]},
-    "class-collaboration": {"value":null,"rationale":"","sources":[]},
+    "class-collaboration": {"value":1,"rationale":"The Plan says \"Nationalism as the key to organization transcends all religious, political, class, and economic factions or boundaries.\"","sources":["s3"]},
     "class-struggle-history": {"value":null,"rationale":"","sources":[]},
     "class-struggle-under-socialism": {"value":null,"rationale":"","sources":[]},
     "clerical-rule": {"value":null,"rationale":"","sources":[]},
@@ -196,13 +209,13 @@
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
     "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
-    "culture-before-state": {"value":null,"rationale":"","sources":[]},
+    "culture-before-state": {"value":1,"rationale":"The Plan de Santa Barbara says \"Chicanismo is a concept that integrates self-awareness with cultural identity, a necessary step in developing political consciousness.\"","sources":["s7"]},
     "cultures-equal-different": {"value":null,"rationale":"","sources":[]},
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
     "decent-living-guarantee": {"value":null,"rationale":"","sources":[]},
-    "decide-locally": {"value":null,"rationale":"","sources":[]},
+    "decide-locally": {"value":1,"rationale":"The Plan demands \"Community control of our schools, our teachers, our administrators, our counselors, and our programs,\" and says \"The institutions belong to the people.\"","sources":["s3"]},
     "defeat-communism": {"value":null,"rationale":"","sources":[]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
     "defend-planned-state": {"value":null,"rationale":"","sources":[]},
@@ -245,9 +258,11 @@
     "emergency-suspend-protections": {"value":null,"rationale":"","sources":[]},
     "empower-international-orgs": {"value":null,"rationale":"","sources":[]},
     "encourage-eccentricity": {"value":null,"rationale":"","sources":[]},
+    "end-colonial-rule": {"value":2,"rationale":"The Plan de Santa Barbara says \"the self-determination of our community is now the only acceptable mandate for social and political action\" and describes \"domestic colonialism\" of the barrios.","sources":["s7"]},
     "end-foreign-alliances": {"value":null,"rationale":"","sources":[]},
     "end-racial-preferences": {"value":null,"rationale":"","sources":[]},
     "entrenched-bill-of-rights": {"value":null,"rationale":"","sources":[]},
+    "enumerated-powers-only": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
     "equal-moral-worth": {"value":null,"rationale":"","sources":[]},
@@ -307,11 +322,11 @@
     "hereditarian-race": {"value":null,"rationale":"","sources":[]},
     "heritable-defect-limits": {"value":null,"rationale":"","sources":[]},
     "historical-land-claim": {"value":1,"rationale":"The Plan grounds its claim to Aztlán in the people's ancestral origin there and the 'brutal gringo invasion', though it also says the land belongs to those who work it.","sources":["s3"]},
-    "history-own-civilization": {"value":null,"rationale":"","sources":[]},
+    "history-own-civilization": {"value":1,"rationale":"The Plan says \"EDUCATION must be relative to our people, i.e., history, culture, bilingual education, contributions, etc.\" It does not say school history should centre on the nation as a whole.","sources":["s3"]},
     "holocaust-denial": {"value":null,"rationale":"","sources":[]},
     "homeland-cultural-centre": {"value":null,"rationale":"","sources":[]},
-    "homeland-spiritual-bond": {"value":null,"rationale":"","sources":[]},
-    "homestead-ownership": {"value":null,"rationale":"","sources":[]},
+    "homeland-spiritual-bond": {"value":2,"rationale":"The students \"embraced the concept of Aztlán as a spiritual homeland\" and drafted El Plan Espiritual De Aztlán on that basis (HISTORY). Land \"held important economic and spiritual significance among Chicanos\" (HISTORY).","sources":["s4"]},
+    "homestead-ownership": {"value":1,"rationale":"The Plan says \"Aztlán belongs to those who plant the seeds, water the fields, and gather the crops and not to the foreign Europeans\"; this is use-based ownership, though not the \"first\" use the statement names.","sources":["s3"]},
     "human-caused-global-warming": {"value":null,"rationale":"","sources":[]},
     "human-decline-since-golden-age": {"value":null,"rationale":"","sources":[]},
     "human-enhancement": {"value":null,"rationale":"","sources":[]},
@@ -320,7 +335,7 @@
     "immigration-favours-shared-culture": {"value":null,"rationale":"","sources":[]},
     "in-work-tax-credits": {"value":null,"rationale":"","sources":[]},
     "income-for-work-not-ownership": {"value":null,"rationale":"","sources":[]},
-    "independence-needs-economic-change": {"value":null,"rationale":"","sources":[]},
+    "independence-needs-economic-change": {"value":1,"rationale":"The Plan says \"social, economic, cultural, and political independence is the only road to total liberation from oppression, exploitation, and racism.\"","sources":["s3"]},
     "independent-nuclear-deterrent": {"value":null,"rationale":"","sources":[]},
     "independent-unions": {"value":null,"rationale":"","sources":[]},
     "indigenous-internal-justice": {"value":null,"rationale":"","sources":[]},
@@ -328,7 +343,7 @@
     "indigenous-political-leadership": {"value":null,"rationale":"","sources":[]},
     "indirect-election": {"value":null,"rationale":"","sources":[]},
     "individual-pension-accounts": {"value":null,"rationale":"","sources":[]},
-    "individual-rights-only": {"value":null,"rationale":"","sources":[]},
+    "individual-rights-only": {"value":-2,"rationale":"The Plan de Santa Barbara says \"the self-determination of our community is now the only acceptable mandate for social and political action,\" so collective rights are asserted.","sources":["s7"]},
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
@@ -336,7 +351,7 @@
     "institutions-fit-civilization": {"value":null,"rationale":"","sources":[]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":null,"rationale":"","sources":[]},
-    "internal-colonialism": {"value":null,"rationale":"","sources":[]},
+    "internal-colonialism": {"value":1,"rationale":"The Plan de Santa Barbara states: \"The result of this domestic colonialism is that the barrios and colonias are dependent communities with no institutional power base.\"","sources":["s7"]},
     "international-criminal-courts": {"value":null,"rationale":"","sources":[]},
     "internet-shutdowns": {"value":null,"rationale":"","sources":[]},
     "intersecting-oppressions": {"value":null,"rationale":"","sources":[]},
@@ -397,6 +412,7 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":null,"rationale":"","sources":[]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
@@ -408,8 +424,8 @@
     "national-law-over-international": {"value":null,"rationale":"","sources":[]},
     "national-mission": {"value":null,"rationale":"","sources":[]},
     "national-rebirth": {"value":null,"rationale":"","sources":[]},
-    "national-resource-control": {"value":null,"rationale":"","sources":[]},
-    "national-self-determination": {"value":null,"rationale":"","sources":[]},
+    "national-resource-control": {"value":1,"rationale":"The Plan says the nation \"will make its own decisions on the usage of our lands.\"","sources":["s3"]},
+    "national-self-determination": {"value":1,"rationale":"The Plan declares \"the independence of our mestizo nation\" and the Plan de Santa Barbara makes self-determination the mandate for action; the statement is general, so the answer is +1.","sources":["s3","s7"]},
     "native-born-offices": {"value":null,"rationale":"","sources":[]},
     "natural-rulers": {"value":null,"rationale":"","sources":[]},
     "nature-as-capital": {"value":null,"rationale":"","sources":[]},
@@ -432,6 +448,7 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
@@ -447,7 +464,7 @@
     "parents-choose-intersex-surgery": {"value":null,"rationale":"","sources":[]},
     "parliament-supreme": {"value":null,"rationale":"","sources":[]},
     "parliamentary-road-socialism": {"value":null,"rationale":"","sources":[]},
-    "participatory-democracy": {"value":null,"rationale":"","sources":[]},
+    "participatory-democracy": {"value":1,"rationale":"The Plan de Santa Barbara says \"students must demand a say in the recruitment and selection of all directors and assistant directors of student-initiated programs.\"","sources":["s7"]},
     "party-commands-army": {"value":null,"rationale":"","sources":[]},
     "party-controls-media": {"value":null,"rationale":"","sources":[]},
     "party-discipline-binding": {"value":null,"rationale":"","sources":[]},
@@ -465,7 +482,7 @@
     "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
     "political-decisions-consensus": {"value":null,"rationale":"","sources":[]},
     "political-elite-corrupt": {"value":null,"rationale":"","sources":[]},
-    "political-violence-legitimate": {"value":null,"rationale":"","sources":[]},
+    "political-violence-legitimate": {"value":1,"rationale":"The Plan says \"SELF-DEFENSE of the community must rely on the combined strength of the people,\" and Encyclopedia.com says the plan specified a commitment to physical action, such as unionizing or striving for a separate country.","sources":["s3","s6"]},
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
@@ -478,7 +495,7 @@
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
     "preserve-contested-monuments": {"value":null,"rationale":"","sources":[]},
-    "preserve-national-culture": {"value":null,"rationale":"","sources":[]},
+    "preserve-national-culture": {"value":2,"rationale":"The Plan's cultural nationalism stresses \"pride in Mexican culture\" (SJSU exhibit), and the Plan itself says \"Our culture unites and educates the family of La Raza towards liberation with one heart and one mind.\"","sources":["s3","s5"]},
     "press-owned-by-wealth": {"value":null,"rationale":"","sources":[]},
     "price-controls-essentials": {"value":null,"rationale":"","sources":[]},
     "price-controls-fight-inflation": {"value":null,"rationale":"","sources":[]},
@@ -495,7 +512,7 @@
     "property-franchise": {"value":null,"rationale":"","sources":[]},
     "property-fundamental": {"value":null,"rationale":"","sources":[]},
     "property-sabotage-justified": {"value":null,"rationale":"","sources":[]},
-    "property-serves-common-good": {"value":null,"rationale":"","sources":[]},
+    "property-serves-common-good": {"value":1,"rationale":"The Plan says \"Land and realty ownership will be acquired by the community for the people's welfare.\"","sources":["s3"]},
     "proportional-representation": {"value":null,"rationale":"","sources":[]},
     "protect-kin-minorities": {"value":null,"rationale":"","sources":[]},
     "public-access-to-information": {"value":null,"rationale":"","sources":[]},
@@ -507,12 +524,13 @@
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
     "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
     "race-social-construct": {"value":null,"rationale":"","sources":[]},
-    "racial-community-economic-control": {"value":null,"rationale":"","sources":[]},
+    "racial-community-economic-control": {"value":1,"rationale":"The Plan's struggle \"must be for the control of our barrios, campos, pueblos, lands, our economy, our culture, and our political life.\"","sources":["s3"]},
     "racial-franchise": {"value":null,"rationale":"","sources":[]},
     "racial-group-interests": {"value":1,"rationale":"The Plan makes nationalism the common denominator for organizing La Raza and calls for independent political action and an independent Chicano party to defend its interests.","sources":["s3"]},
     "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
     "racial-pride": {"value":2,"rationale":"Britannica says the movement fostered 'Brown pride' and the term Chicano became a symbol of pride, and the Plan declares 'we are a bronze people with a bronze culture' and 'Por La Raza todo'.","sources":["s1","s3"]},
     "racial-segregation-law": {"value":null,"rationale":"","sources":[]},
+    "racial-superiority": {"value":null,"rationale":"","sources":[]},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
     "reason-over-faith": {"value":null,"rationale":"","sources":[]},
@@ -526,7 +544,7 @@
     "refuse-to-join-illegitimate-government": {"value":null,"rationale":"","sources":[]},
     "region-keeps-system": {"value":null,"rationale":"","sources":[]},
     "regional-powers-revocable": {"value":null,"rationale":"","sources":[]},
-    "regional-resource-ownership": {"value":null,"rationale":"","sources":[]},
+    "regional-resource-ownership": {"value":1,"rationale":"The Plan's aim is \"driving the exploiter out of our communities, our pueblos, and our lands and by controlling and developing our own talents, sweat, and resources.\"","sources":["s3"]},
     "regional-revenue-retention": {"value":null,"rationale":"","sources":[]},
     "regulate-corporations": {"value":null,"rationale":"","sources":[]},
     "rehabilitation": {"value":null,"rationale":"","sources":[]},
@@ -562,16 +580,16 @@
     "restrict-technology-exports-to-rivals": {"value":null,"rationale":"","sources":[]},
     "restructure-world-economy": {"value":null,"rationale":"","sources":[]},
     "results-over-ideology": {"value":null,"rationale":"","sources":[]},
-    "return-lost-territory": {"value":null,"rationale":"","sources":[]},
+    "return-lost-territory": {"value":1,"rationale":"The Plan speaks of \"reclaiming the land of their birth,\" though its claim is by a people rather than a state.","sources":["s3"]},
     "return-to-foraging": {"value":null,"rationale":"","sources":[]},
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
-    "reunify-divided-nation": {"value":null,"rationale":"","sources":[]},
+    "reunify-divided-nation": {"value":1,"rationale":"The Plan says \"We do not recognize capricious frontiers on the bronze continent,\" rejecting the border that divides the people.","sources":["s3"]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
     "revolution-legitimate": {"value":null,"rationale":"","sources":[]},
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
-    "right-to-secede": {"value":null,"rationale":"","sources":[]},
+    "right-to-secede": {"value":1,"rationale":"The Plan \"proposed Chicano cultural separatism, if not a separate geo-political state\" (ENCYCLOPEDIA.COM).","sources":["s6"]},
     "rights-where-you-live": {"value":null,"rationale":"","sources":[]},
     "rule-by-example": {"value":null,"rationale":"","sources":[]},
     "ruling-class-consent": {"value":null,"rationale":"","sources":[]},
@@ -596,6 +614,7 @@
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
@@ -617,7 +636,7 @@
     "soviet-state-capitalist": {"value":null,"rationale":"","sources":[]},
     "space-expansion": {"value":null,"rationale":"","sources":[]},
     "spiritual-nature": {"value":null,"rationale":"","sources":[]},
-    "state-arms-monopoly": {"value":null,"rationale":"","sources":[]},
+    "state-arms-monopoly": {"value":-1,"rationale":"The Plan says \"SELF-DEFENSE of the community must rely on the combined strength of the people,\" so arms outside state forces are not barred.","sources":["s3"]},
     "state-as-business": {"value":null,"rationale":"","sources":[]},
     "state-class-instrument": {"value":null,"rationale":"","sources":[]},
     "state-directs-investment": {"value":null,"rationale":"","sources":[]},
@@ -673,11 +692,12 @@
     "voter-id": {"value":null,"rationale":"","sources":[]},
     "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
     "war-builds-character": {"value":null,"rationale":"","sources":[]},
+    "war-by-public-vote": {"value":null,"rationale":"","sources":[]},
     "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
     "welfare-for-citizens": {"value":null,"rationale":"","sources":[]},
     "widespread-small-property": {"value":null,"rationale":"","sources":[]},
     "wife-divorce-without-consent": {"value":null,"rationale":"","sources":[]},
-    "withdraw-from-politics": {"value":null,"rationale":"","sources":[]},
+    "withdraw-from-politics": {"value":-2,"rationale":"The Plan \"commits all levels of Chicano society\" to La Causa, making political engagement central.","sources":["s3"]},
     "women-distinct-values": {"value":null,"rationale":"","sources":[]},
     "women-equality-needs-economic-change": {"value":null,"rationale":"","sources":[]},
     "women-in-religious-leadership": {"value":null,"rationale":"","sources":[]},
@@ -692,30 +712,67 @@
     "workers-anti-imperialist-capitalist-alliance": {"value":null,"rationale":"","sources":[]},
     "workers-councils": {"value":null,"rationale":"","sources":[]},
     "workers-nation": {"value":null,"rationale":"","sources":[]},
-    "workers-own-party": {"value":null,"rationale":"","sources":[]},
+    "workers-own-party": {"value":1,"rationale":"The Plan calls for the \"Creation of an independent local, regional, and national political party,\" for a Chicano constituency, not specifically workers.","sources":["s3"]},
     "workers-parties-campaign-reforms": {"value":null,"rationale":"","sources":[]},
     "workplace-democracy": {"value":null,"rationale":"","sources":[]},
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "summary": "Chicano is the identity and political movement (El Movimiento, Chicanismo) of Mexican Americans from the 1960s. It rests on cultural nationalism, pride in Indigenous and Mexican heritage, rejection of assimilation, self-determination, community control of schools, institutions and land, and restitution for past oppression, set out in the Plan Espiritual de Aztlán and the Plan de Santa Barbara.",
+  "passes": [
+    {
+      "auditor": "claude-sonnet-5-5",
+      "auditedAt": "2026-11-24"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-12-02",
+      "gapException": "more than one key figure, so each figure can belong to one ideology (Brandon, 2026-12-02)"
+    }
+  ],
+  "summary": "Chicanismo is the cultural-nationalist ideology of the 1960s and early 1970s Chicano Movement. It holds that Mexican Americans form a distinct people with their own culture and ancestral homeland (Aztlán), that the community should decide its own affairs through self-determination and community control of schools and institutions, and that assimilation into Anglo society should be rejected. Its two founding plans also call for self-defence, cooperative economic action, and an independent political party outside the two-party system.",
+  "scope": "The cultural-nationalist strand of the Chicano Movement (Chicanismo, also called Chicano nationalism) of the 1960s and early 1970s, as set out in El Plan Espiritual de Aztlán (1969) and El Plan de Santa Barbara (1969) and in the scholarship that defines the ideology (García 1997, Luevano 1973, Rosales in Encyclopedia.com, Flores). It excludes the wider Mexican-American and Hispanic identity, the Chicano Studies discipline as an academic field, later Chicana feminism (Xicanisma), and the movement's non-nationalist currents.",
   "furtherReading": [
     {
       "title": "Chicano (Britannica)",
       "url": "https://www.britannica.com/topic/Chicano",
-      "note": "Short encyclopedia overview of the identity and movement"
+      "note": "Encyclopaedia entry on the identity and the Chicano Movement's slogans and leaders"
     },
     {
-      "title": "How the Chicano Movement Fought for Change",
-      "url": "https://www.history.com/articles/chicano-movement",
-      "note": "Readable account of the movement's leaders and aims"
+      "title": "Chicanismo: The Forging of a Militant Ethos among Mexican Americans (University of Arizona Press)",
+      "url": "https://uapress.arizona.edu/book/chicanismo",
+      "note": "Ignacio García's 1997 intellectual history of the ideology and its philosophical strands"
     },
     {
-      "title": "El Plan Espiritual de Aztlán",
-      "url": "https://en.wikisource.org/wiki/Plan_Espiritual_de_Aztlán",
-      "note": "The movement's 1969 manifesto in full"
+      "title": "El Plan de Santa Barbara (condensed text, USC Scalar)",
+      "url": "https://scalar.usc.edu/works/colorado-chicano-movement/media/plan%20de%20SB%20condensed.pdf",
+      "note": "The 1969 manifesto's own text, on cultural nationalism, self-determination and community control of education"
+    },
+    {
+      "title": "El Plan de Santa Barbara (Encyclopedia.com)",
+      "url": "https://encyclopedia.com/social-sciences/encyclopedias-almanacs-transcripts-and-maps/el-plan-de-santa-barbara",
+      "note": "Rosales's encyclopedia entry on the plan, Chicanismo and the rejection of assimilation"
     }
   ],
-  "missingStatements": [],
-  "notes": "Themes searched: economy, government, society, world, liberty, culture, ecology, technology, means, globalism, against the Plan Espiritual de Aztlán, the Plan de Santa Barbara entry, Flores, Britannica, Handbook of Texas, HISTORY and the SJSU exhibit. The sources are brief and speak mainly to identity, land, education, labor and political organisation, so most statements are null. Oxford Research Encyclopedia and the Plan de Santa Barbara's own text could not be fetched."
+  "missingStatements": [
+    {
+      "text": "An ethnic minority should form its own independent political party rather than work through the established parties.",
+      "value": 2,
+      "rationale": "The Plan calls for an independent political party and rejects the two-party system as one institution with two heads, so the sources state the position in two places.",
+      "sources": [
+        "s3"
+      ],
+      "quotes": [
+        {
+          "text": "Creation of an independent local, regional, and national political party.",
+          "source": "s3",
+          "where": "El Plan Espiritual de Aztlán, Action, item 6"
+        },
+        {
+          "text": "POLITICAL LIBERATION can only come through indepen-dent action on our part, since the two-party system is the same animal with two heads that feed from the same trough",
+          "source": "s3",
+          "where": "El Plan Espiritual de Aztlán, Organizational Goals, item 7"
+        }
+      ]
+    }
+  ]
 }
