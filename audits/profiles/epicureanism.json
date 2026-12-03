@@ -1,89 +1,99 @@
 {
   "id": "epicureanism",
   "name": "Epicureanism",
-  "auditedAt": "2026-11-24",
-  "auditor": "claude-sonnet-5-5",
-  "rules": 7,
-  "summary": "Epicureanism is the Hellenistic philosophy of Epicurus (341-270 BCE) and his followers: pleasure, understood as freedom from bodily pain and mental disturbance, is the highest good, reached through limited desires, prudence, friendship and freedom from fear of the gods and death. Its political ideas are a by-product: justice is a compact not to harm or be harmed, laws are useful insofar as they secure that, and the wise person usually keeps out of public life.",
-  "scope": "The ancient philosophical school founded by Epicurus in Athens (the Garden) and continued by Metrodorus, Hermarchus, Philodemus, Lucretius and Diogenes of Oenoanda, as the defining sources (Stanford Encyclopedia, IEP, Britannica, DeWitt, the Oxford Handbook, Klein) describe it, with Epicurus's own surviving texts (the three letters, the Principal Doctrines, the Vatican Sayings, collected in the Penguin Art of Happiness) and Lucretius's De rerum natura as its canonical works. Only what the school itself holds counts: hedonist ethics, the social contract view of justice, advice to avoid politics, friendship, and the physics and theology that support them. It excludes the modern word 'epicure' (fine-food lover), later hedonisms (Bentham's utilitarianism, which Britannica compares), and the Stoic and Cyrenaic schools it is contrasted with.",
+  "auditedAt": "2026-12-03",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "rules": 8,
   "aliases": [],
   "keyFigures": [
     {
       "last": "Epicurus",
-      "role": "Founder of the Garden school and namesake of Epicureanism",
+      "role": "Founder of the Garden school whose teachings the sources present as the basis of Epicureanism",
       "wikipedia": "https://en.wikipedia.org/wiki/Epicurus",
-      "source": "s3",
-      "quote": "Epicureanism is a philosophy derived from the teachings of Epicurus"
-    },
-    {
-      "last": "Lucretius",
-      "role": "Roman Epicurean poet who set out Epicurean physics and ethics in De rerum natura",
-      "wikipedia": "https://en.wikipedia.org/wiki/Lucretius",
-      "source": "s2",
-      "quote": "Lucretius was an Epicurean who wrote De Rerum Natura"
-    },
-    {
-      "last": "Philodemus",
-      "role": "Epicurean philosopher of the first century BCE whose writings survive at Herculaneum",
-      "wikipedia": "https://en.wikipedia.org/wiki/Philodemus",
-      "source": "s1",
-      "quote": "the working collection of Philodemus, an Epicurean philosopher from Syria"
+      "evidence": [
+        {
+          "source": "s3",
+          "quote": "Epicureanism is a philosophy derived from the teachings of Epicurus"
+        },
+        {
+          "source": "s2",
+          "quote": "After Epicurus’ death, Epicureanism continued to flourish as a philosophical movement."
+        }
+      ]
     }
   ],
   "keyWorks": [
     {
-      "title": "Principal Doctrines",
+      "title": "Letter to Herodotus",
       "work": "s4",
-      "source": "s2",
-      "quote": "It also includes the Principal Doctrines, 40 sayings which deal mainly with ethical matters."
+      "wikipedia": null,
+      "author": "Epicurus",
+      "authorWikipedia": "https://en.wikipedia.org/wiki/Epicurus",
+      "evidence": [
+        {
+          "source": "s1",
+          "quote": "The Letter to Herodotus is an epitome of Epicurean doctrine"
+        },
+        {
+          "source": "s4",
+          "quote": "The present Letter to Herodotus , also known as The Minor Epitome , was intended for advanced students of Epicureanism"
+        }
+      ]
     },
     {
       "title": "Letter to Menoeceus",
       "work": "s4",
-      "source": "s2",
-      "quote": "the Letter to Menoeceus, which summarizes his ethics"
-    },
-    {
-      "title": "Letter to Herodotus",
-      "work": "s4",
-      "source": "s2",
-      "quote": "the Letter to Herodotus, which summarizes his metaphysics"
-    },
-    {
-      "title": "On Nature",
-      "author": "Epicurus",
       "wikipedia": null,
+      "author": "Epicurus",
       "authorWikipedia": "https://en.wikipedia.org/wiki/Epicurus",
-      "source": "s1",
-      "quote": "his major treatise, On Nature"
+      "evidence": [
+        {
+          "source": "s1",
+          "quote": "the Letter to Menoeceus offers a précis of Epicurean ethics"
+        },
+        {
+          "source": "s6",
+          "quote": "The Letter to Menoeceus 123 offers a concise summary of the Epicurean view."
+        }
+      ]
     },
     {
       "title": "De rerum natura",
       "author": "Lucretius",
       "wikipedia": "https://en.wikipedia.org/wiki/De_rerum_natura",
       "authorWikipedia": "https://en.wikipedia.org/wiki/Lucretius",
-      "source": "s2",
-      "quote": "Lucretius was an Epicurean who wrote De Rerum Natura"
+      "evidence": [
+        {
+          "source": "s2",
+          "quote": "Lucretius was an Epicurean who wrote De Rerum Natura"
+        },
+        {
+          "source": "s7",
+          "quote": "the Epicurean “errors” in the De rerum natura pose no danger"
+        }
+      ]
+    },
+    {
+      "title": "Key Doctrines",
+      "author": "Epicurus",
+      "wikipedia": "https://en.wikipedia.org/wiki/Principal_Doctrines",
+      "authorWikipedia": "https://en.wikipedia.org/wiki/Epicurus",
+      "evidence": [
+        {
+          "source": "s7",
+          "quote": "Diogenes Laertius transcribes also a selection of forty Epicurean maxims (139–54), the Key Doctrines (138)."
+        },
+        {
+          "source": "s7",
+          "quote": "familiar Epicurean texts, such as the Letter to Menoeceus and the Key Doctrines"
+        }
+      ]
     }
   ],
   "wikipedia": "https://en.wikipedia.org/wiki/Epicureanism",
-  "furtherReading": [
-    {
-      "title": "Epicurus (Stanford Encyclopedia of Philosophy)",
-      "url": "https://plato.stanford.edu/entries/epicurus/",
-      "note": "Scholarly overview of the school's physics, ethics and politics"
-    },
-    {
-      "title": "Epicurus (Internet Encyclopedia of Philosophy)",
-      "url": "https://iep.utm.edu/epicur/",
-      "note": "Accessible account of the ethics, death and the gods"
-    },
-    {
-      "title": "Epicureanism (Britannica)",
-      "url": "https://www.britannica.com/topic/Epicureanism",
-      "note": "Short introduction"
-    }
-  ],
   "sources": [
     {
       "id": "s1",
@@ -124,6 +134,30 @@
       "author": "Norman Wentworth DeWitt",
       "url": "https://openlibrary.org/search?q=epicurus+and+his+philosophy+dewitt",
       "usedFor": "Scholarship on the school and its social and political views"
+    },
+    {
+      "id": "s6",
+      "kind": "scholarly",
+      "title": "The Cambridge Companion to Epicureanism",
+      "author": "James Warren (ed.)",
+      "url": "https://archive.org/details/the-cambridge-companion-to-epicureanism",
+      "usedFor": "Epicurean letters and the Letter to Menoeceus; scholarly account of the school"
+    },
+    {
+      "id": "s7",
+      "kind": "scholarly",
+      "title": "The Oxford Handbook of Epicurus and Epicureanism",
+      "author": "Oxford University Press (handbook)",
+      "url": "https://openlibrary.org/search?q=oxford+handbook+of+epicurus+and+epicureanism",
+      "usedFor": "Key Doctrines, Letter to Menoeceus, De rerum natura and the Epicurean texts"
+    },
+    {
+      "id": "s8",
+      "kind": "primary",
+      "title": "Titus Lucretius Carus, his six books of Epicurean philosophy, done into English verse, with notes",
+      "author": "Lucretius (trans. Thomas Creech, 1712)",
+      "url": "https://archive.org/details/bim_eighteenth-century_titus-lucretius-carus-h_lucretius-carus-titus_1712",
+      "usedFor": "Lucretius's De rerum natura in English verse: peace over war, religion and fear"
     }
   ],
   "answers": {
@@ -210,12 +244,12 @@
     "competition-drives-progress": {"value":null,"rationale":"","sources":[]},
     "confederal-coordination": {"value":null,"rationale":"","sources":[]},
     "conscription": {"value":null,"rationale":"","sources":[]},
-    "consent-of-governed": {"value":null,"rationale":"","sources":[]},
+    "consent-of-governed": {"value":1,"rationale":"The IEP calls Epicurus \"one of the first philosophers to give a well-developed contractarian theory of justice\" and says \"Justice exists only where there are such agreements\" (s2); Leading Doctrine 33 calls justice \"a kind of agreement not to harm or be harmed\" (s4). The source ties the legitimacy of law to agreement, though it does not discuss rulers' authority directly.","sources":["s2","s4"]},
     "constituent-assembly": {"value":null,"rationale":"","sources":[]},
     "constitution-recognises-indigenous-nations": {"value":null,"rationale":"","sources":[]},
     "constitutional-jury-trial": {"value":null,"rationale":"","sources":[]},
     "consumerism-harmful": {"value":2,"rationale":"The Epicurean sayings in the Penguin collection hold that the desire for wealth beyond natural needs is limitless and self-defeating, and the Penguin introduction lists pursuing wealth, fame and power as harmful in their consequences.","sources":["s4"]},
-    "cooperative-communities": {"value":null,"rationale":"","sources":[]},
+    "cooperative-communities": {"value":-1,"rationale":"Epicurus refused to pool friends' property: it is not right to \"deposit their property in a common fund\" (s4), and he \"did not accept the principle that the possessions of friends should be held in common\" (s6).","sources":["s4","s6"]},
     "corporate-influence": {"value":null,"rationale":"","sources":[]},
     "corporatist-bargaining": {"value":null,"rationale":"","sources":[]},
     "correct-racial-injustice": {"value":null,"rationale":"","sources":[]},
@@ -225,7 +259,7 @@
     "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
     "culture-before-state": {"value":null,"rationale":"","sources":[]},
-    "cultures-equal-different": {"value":null,"rationale":"","sources":[]},
+    "cultures-equal-different": {"value":0,"rationale":"The sources point both ways. DeWitt: \"Epicureanism was the first world philosophy, being acceptable to both Greek and barbarian\", and Diogenes of Oenoanda says \"so-called foreigners really are not, for in relation to each section of the earth, each has its own fatherland\" (s6). But DeWitt also records that \"Epicurus even went so far as to declare that only those who spoke Greek were capable of philosophizing\" (s5).","sources":["s5","s6"]},
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
@@ -256,7 +290,7 @@
     "distribute-by-need": {"value":null,"rationale":"","sources":[]},
     "distribution-by-process": {"value":null,"rationale":"","sources":[]},
     "diversity-weakens-cohesion": {"value":null,"rationale":"","sources":[]},
-    "divine-source-of-authority": {"value":null,"rationale":"","sources":[]},
+    "divine-source-of-authority": {"value":-2,"rationale":"The gods, the SEP says, \"do not interest themselves in human affairs\" (s1), and Leading Doctrine 1 says the divine \"has no concerns of its own, nor does it make trouble for others\" (s4); a god who grounds political authority would contradict that.","sources":["s1","s4"]},
     "divinely-chosen-superior-people": {"value":null,"rationale":"","sources":[]},
     "domestic-violence-symmetry": {"value":null,"rationale":"","sources":[]},
     "dominated-front": {"value":null,"rationale":"","sources":[]},
@@ -273,12 +307,14 @@
     "emergency-suspend-protections": {"value":null,"rationale":"","sources":[]},
     "empower-international-orgs": {"value":null,"rationale":"","sources":[]},
     "encourage-eccentricity": {"value":null,"rationale":"","sources":[]},
+    "end-colonial-rule": {"value":null,"rationale":"","sources":[]},
     "end-foreign-alliances": {"value":null,"rationale":"","sources":[]},
     "end-racial-preferences": {"value":null,"rationale":"","sources":[]},
     "entrenched-bill-of-rights": {"value":null,"rationale":"","sources":[]},
+    "enumerated-powers-only": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
-    "equal-moral-worth": {"value":null,"rationale":"","sources":[]},
+    "equal-moral-worth": {"value":1,"rationale":"Justice is \"the same for all\" in its general meaning: \"In its general meaning, justice is the same for all because of its utility in the relations of men to each other\" (s4); \"Justice is the same for all, for it is a kind of advantage in the life they share with one another\" (s5). The text adds that the specific application to countries does not make the same thing just for all, so the value is mild.","sources":["s4","s5"]},
     "equal-outcomes": {"value":null,"rationale":"","sources":[]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
     "ethnic-nation": {"value":null,"rationale":"","sources":[]},
@@ -314,7 +350,7 @@
     "free-trade": {"value":null,"rationale":"","sources":[]},
     "free-trade-promotes-peace": {"value":null,"rationale":"","sources":[]},
     "freedom-as-non-domination": {"value":null,"rationale":"","sources":[]},
-    "freedom-is-self-government-of-desire": {"value":null,"rationale":"","sources":[]},
+    "freedom-is-self-government-of-desire": {"value":1,"rationale":"Epicurus taught that freedom from fear comes through limiting desires: \"by limiting one’s desires and by banishing the fear of the gods and of death\" (s2); \"In addition, we consider limitation of the appetites a major good\" (s4). The sources don't equate freedom with self-government of desire, so the value is mild.","sources":["s2","s4"]},
     "freedom-to-discriminate": {"value":null,"rationale":"","sources":[]},
     "future-generations": {"value":null,"rationale":"","sources":[]},
     "gender-equality-agencies": {"value":null,"rationale":"","sources":[]},
@@ -329,7 +365,7 @@
     "government-nudges": {"value":null,"rationale":"","sources":[]},
     "gradual-change": {"value":null,"rationale":"","sources":[]},
     "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
-    "harm-principle": {"value":null,"rationale":"","sources":[]},
+    "harm-principle": {"value":1,"rationale":"Epicurus calls justice \"a utilitarian pledge of men not to harm each other or be harmed\" (Leading Doctrine 31, s4), and \"a kind of agreement not to harm or be harmed\" (Leading Doctrine 33, s4); the stated basis of law is harm avoidance, not a wider remit.","sources":["s4"]},
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
     "hereditarian-race": {"value":null,"rationale":"","sources":[]},
@@ -360,7 +396,7 @@
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
-    "initiating-nondefensive-force-unjustified": {"value":null,"rationale":"","sources":[]},
+    "initiating-nondefensive-force-unjustified": {"value":1,"rationale":"Penguin Epicurus (openlibrary, Principal Doctrines, Epicurus' justice section): \"Justice was never an entity in itself. It is a kind of agreement not to harm or be harmed\" — justice is defined as not harming others, so initiating harm is treated as unjust; the source does not address defence explicitly.","sources":["s4"]},
     "institutions-fit-civilization": {"value":null,"rationale":"","sources":[]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":null,"rationale":"","sources":[]},
@@ -383,7 +419,7 @@
     "land-use-tenure": {"value":null,"rationale":"","sources":[]},
     "land-value-tax": {"value":null,"rationale":"","sources":[]},
     "language-defines-nation": {"value":null,"rationale":"","sources":[]},
-    "laws-from-scripture": {"value":null,"rationale":"","sources":[]},
+    "laws-from-scripture": {"value":-2,"rationale":"Epicurean law rests on human agreement: \"the laws in this case were just as long as they were useful to the community of citizens\" and \"Justice was never an entity in itself. It is a kind of agreement not to harm or be harmed\".","sources":["s4"]},
     "leader-cult": {"value":null,"rationale":"","sources":[]},
     "left-right-obsolete": {"value":null,"rationale":"","sources":[]},
     "legal-duty-to-work": {"value":null,"rationale":"","sources":[]},
@@ -403,7 +439,7 @@
     "mandatory-sentences": {"value":null,"rationale":"","sources":[]},
     "market-under-party-rule": {"value":null,"rationale":"","sources":[]},
     "markets-allocate-better": {"value":null,"rationale":"","sources":[]},
-    "martyrs-honoured": {"value":null,"rationale":"","sources":[]},
+    "martyrs-honoured": {"value":-1,"rationale":"Cambridge Companion to Epicureanism (archive.org, p.108), on Philodemus's On Death: \"Soldiers falling gloriously in battle 'are killed like farm animals in the ranks'\" — the relabelling of soldiers' glorious deaths is criticised, not honoured.","sources":["s6"]},
     "mass-culture-pacifies": {"value":null,"rationale":"","sources":[]},
     "material-conditions-drive-history": {"value":null,"rationale":"","sources":[]},
     "material-over-identity": {"value":null,"rationale":"","sources":[]},
@@ -425,12 +461,13 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
-    "more-religion-public": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":-1,"rationale":"Epicurus grounds justice in \"a kind of agreement not to harm or be harmed\" (Leading Doctrine 33, s4), and the SEP says the gods \"do not interest themselves in human affairs\" (s1); on this account justice does not need religious belief.","sources":["s1","s4"]},
+    "more-religion-public": {"value":-2,"rationale":"Penguin Epicurus text: Epicureans waged \"the Epicurean war against superstition, fear, and popular religion\", and popular religion is \"fear-producing and hence destructive of ataraxia\".","sources":["s4"]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
     "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
-    "nation-first": {"value":null,"rationale":"","sources":[]},
+    "nation-first": {"value":-1,"rationale":"Cambridge Companion to Epicureanism (archive.org, p.54-56 and p.108, Diogenes of Oinoanda): \"the entire earth is the single fatherland of all and the world is one home\" — a later Epicurean cosmopolitanism that rejects putting one's own country first. Epicurus himself is described as less than fully cosmopolitan, so the stance is weaker for the founder.","sources":["s6"]},
     "national-church-status": {"value":null,"rationale":"","sources":[]},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
     "national-law-over-international": {"value":null,"rationale":"","sources":[]},
@@ -460,6 +497,7 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
@@ -475,7 +513,7 @@
     "parents-choose-intersex-surgery": {"value":null,"rationale":"","sources":[]},
     "parliament-supreme": {"value":null,"rationale":"","sources":[]},
     "parliamentary-road-socialism": {"value":null,"rationale":"","sources":[]},
-    "participatory-democracy": {"value":null,"rationale":"","sources":[]},
+    "participatory-democracy": {"value":-1,"rationale":"The SEP entry says Epicurus's system \"included advice on the proper attitude toward politics (avoid it where possible)\" (s1); Leading Doctrine 14 names \"withdrawal from the mass of people\" as the simplest security (s4). The advice is to the wise, so the answer is mild.","sources":["s1","s4"]},
     "party-commands-army": {"value":null,"rationale":"","sources":[]},
     "party-controls-media": {"value":null,"rationale":"","sources":[]},
     "party-discipline-binding": {"value":null,"rationale":"","sources":[]},
@@ -541,6 +579,7 @@
     "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
     "racial-pride": {"value":null,"rationale":"","sources":[]},
     "racial-segregation-law": {"value":null,"rationale":"","sources":[]},
+    "racial-superiority": {"value":null,"rationale":"","sources":[]},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
     "reason-over-faith": {"value":null,"rationale":"","sources":[]},
@@ -568,7 +607,7 @@
     "religious-equal-recognition": {"value":null,"rationale":"","sources":[]},
     "religious-exemptions": {"value":null,"rationale":"","sources":[]},
     "religious-nation": {"value":null,"rationale":"","sources":[]},
-    "religious-offensive-war": {"value":null,"rationale":"","sources":[]},
+    "religious-offensive-war": {"value":-2,"rationale":"The Penguin text lists \"killings, poisonings, burnings at the stake, holy wars, exterminations of whole populations\" as a \"list of sanctified crimes\" done in the name of religion; the Epicurean criticism of popular religion is \"found in all the Epicurean documents that are still extant\".","sources":["s4"]},
     "remove-indigenous-peoples": {"value":null,"rationale":"","sources":[]},
     "remove-other-ethnic-groups-from-country": {"value":null,"rationale":"","sources":[]},
     "rent-control": {"value":null,"rationale":"","sources":[]},
@@ -614,7 +653,7 @@
     "scripture-judged-by-women": {"value":null,"rationale":"","sources":[]},
     "second-chamber": {"value":null,"rationale":"","sources":[]},
     "security-forces-accountable": {"value":null,"rationale":"","sources":[]},
-    "self-interest-moral": {"value":null,"rationale":"","sources":[]},
+    "self-interest-moral": {"value":1,"rationale":"The IEP calls Epicurus's ethics \"a form of egoistic hedonism\" in which \"one should calculate what is in one's long-term self-interest\" (s2). DeWitt disputes the \"egoistic\" label, calling him \"an altruistic hedonist\" (p.7-8, s5), but still treats pleasure as the goal, so the answer is mild.","sources":["s2","s5"]},
     "self-ownership": {"value":null,"rationale":"","sources":[]},
     "self-reliance-over-aid": {"value":null,"rationale":"","sources":[]},
     "separate-church-state": {"value":null,"rationale":"","sources":[]},
@@ -624,8 +663,9 @@
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
-    "simple-living": {"value":null,"rationale":"","sources":[]},
+    "simple-living": {"value":2,"rationale":"Epicurus ties security to needs: \"Nature's wealth is restricted and easily won\" (Leading Doctrine 15, s4), and Britannica says Epicureans \"advocated minimizing desires, living simply\" (s3).","sources":["s4","s3"]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
     "single-official-language": {"value":null,"rationale":"","sources":[]},
     "single-unit-for-people": {"value":null,"rationale":"","sources":[]},
@@ -644,7 +684,7 @@
     "sovereign-debt-cancellation": {"value":null,"rationale":"","sources":[]},
     "soviet-state-capitalist": {"value":null,"rationale":"","sources":[]},
     "space-expansion": {"value":null,"rationale":"","sources":[]},
-    "spiritual-nature": {"value":null,"rationale":"","sources":[]},
+    "spiritual-nature": {"value":-1,"rationale":"DeWitt says that since philosophy heals the soul, \"the necessity for its involvement with politics was nonexistent\" (p.26-27, s5); politics is not the route to spiritual needs for Epicurus.","sources":["s5"]},
     "state-arms-monopoly": {"value":null,"rationale":"","sources":[]},
     "state-as-business": {"value":null,"rationale":"","sources":[]},
     "state-class-instrument": {"value":null,"rationale":"","sources":[]},
@@ -674,11 +714,11 @@
     "term-limits": {"value":null,"rationale":"","sources":[]},
     "territorial-expansion": {"value":null,"rationale":"","sources":[]},
     "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
-    "total-state": {"value":null,"rationale":"","sources":[]},
+    "total-state": {"value":-2,"rationale":"DeWitt says Epicurus \"knew that a certain modicum of governmental control was a necessity but he rejected utterly the doctrine of Protagoras, Plato, and Aristotle that the state was in the place of a parent and that the laws were educators\" (p.26-27); a state directing every area of life contradicts that.","sources":["s5"]},
     "totalitarianisms-equivalent": {"value":null,"rationale":"","sources":[]},
     "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
-    "traditional-family": {"value":null,"rationale":"","sources":[]},
+    "traditional-family": {"value":-1,"rationale":"Cambridge Companion to Epicureanism (archive.org, Epicureanism chapter, p.108): \"They discourage starting a family and engaging in politics, and they deny that justice exists by nature\" — Epicureans discourage starting a family, opposing the claim that traditional family is the foundation of a healthy society.","sources":["s6"]},
     "treaties-binding": {"value":null,"rationale":"","sources":[]},
     "troops-home-from-abroad": {"value":null,"rationale":"","sources":[]},
     "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
@@ -689,7 +729,7 @@
     "unions-good": {"value":null,"rationale":"","sources":[]},
     "unions-run-economy": {"value":null,"rationale":"","sources":[]},
     "universal-healthcare": {"value":null,"rationale":"","sources":[]},
-    "universal-morality": {"value":null,"rationale":"","sources":[]},
+    "universal-morality": {"value":1,"rationale":"Leading Doctrine 36 says \"In its general meaning, justice is the same for all\", though its application to countries differs (s4).","sources":["s4"]},
     "unjust-law-not-binding": {"value":null,"rationale":"","sources":[]},
     "unlimited-reelection": {"value":null,"rationale":"","sources":[]},
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
@@ -700,7 +740,8 @@
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
     "voter-id": {"value":null,"rationale":"","sources":[]},
     "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
-    "war-builds-character": {"value":null,"rationale":"","sources":[]},
+    "war-builds-character": {"value":-2,"rationale":"Lucretius asks Venus to end war: \"Let Wars tumultuous noiſe and labours ceaſe\" (s8); the Epicurean critique of war glory: \"Soldiers falling gloriously in battle\" are killed like farm animals (s6).","sources":["s8","s6"]},
+    "war-by-public-vote": {"value":null,"rationale":"","sources":[]},
     "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
     "welfare-for-citizens": {"value":null,"rationale":"","sources":[]},
     "widespread-small-property": {"value":null,"rationale":"","sources":[]},
@@ -710,10 +751,10 @@
     "women-equality-needs-economic-change": {"value":null,"rationale":"","sources":[]},
     "women-in-religious-leadership": {"value":null,"rationale":"","sources":[]},
     "women-must-cover": {"value":null,"rationale":"","sources":[]},
-    "women-organise-apart-from-men": {"value":null,"rationale":"","sources":[]},
+    "women-organise-apart-from-men": {"value":-1,"rationale":"The Garden was mixed-sex: \"the Garden, which included women and slaves as members\", and \"More women are associated with Epicurus’ Garden than are recorded for any other ‘school’\". The sources show women in the same community as men, not organised apart.","sources":["s6"]},
     "women-property-inheritance": {"value":null,"rationale":"","sources":[]},
     "women-suffrage": {"value":null,"rationale":"","sources":[]},
-    "work-centre-of-life": {"value":null,"rationale":"","sources":[]},
+    "work-centre-of-life": {"value":-1,"rationale":"Leading Doctrine 27 calls friendship \"by far the most important\" thing wisdom provides for happiness, and Leading Doctrine 21 says there is \"no need for enterprises that entail the struggle for success\" (s4).","sources":["s4"]},
     "work-for-welfare": {"value":null,"rationale":"","sources":[]},
     "worker-farmer-alliance": {"value":null,"rationale":"","sources":[]},
     "worker-ownership": {"value":null,"rationale":"","sources":[]},
@@ -726,6 +767,49 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "missingStatements": [],
-  "notes": "Searched the four supplied books (the Penguin collection of Epicurus's own texts, DeWitt, the Oxford Handbook, Klein) and the Stanford, IEP and Britannica articles for politics, justice and law, wealth and desire, religion and the gods, death, friendship and the state. Epicurean politics is a by-product of its ethics: the sources give a position on only a few statements, so the rest are null."
+  "passes": [
+    {
+      "auditor": "claude-sonnet-5-5",
+      "auditedAt": "2026-11-24"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-12-03",
+      "gapException": "more than one key figure, so each figure can belong to one ideology (Brandon, 2026-12-02)"
+    }
+  ],
+  "scope": "Epicureanism as the school founded by Epicurus and continued by his followers (the Garden communities, Lucretius, Philodemus), as the defining sources present it: SEP (s1), IEP (s2) and Britannica (s3) on Epicurus and the school, with Epicurus's own letters and Principal Doctrines (s4), DeWitt (s5), the Cambridge Companion (s6) and the Oxford Handbook (s7). It covers the ethics (pleasure as freedom from pain, limited desires, friendship), the physics and theology, and the social and political views the school attributes to Epicurus: withdrawal from public life, law and justice as a compact, and the gods' indifference to human affairs. It excludes the later Stoic and Cynic schools and modern hedonist theories that merely share Epicurus's name for pleasure.",
+  "summary": "Epicureanism is the philosophy founded by Epicurus, which holds that the good life consists in pleasure understood as freedom from pain and disturbance. Its followers were taught to limit their desires, to keep friendships, and to withdraw from public life, and they held that the gods do not concern themselves with human affairs and that death is nothing to us. On justice and law it is contractarian: justice is a compact not to harm or be harmed, and laws are just only so far as they are useful.",
+  "furtherReading": [
+    {
+      "title": "Epicurus (Stanford Encyclopedia of Philosophy)",
+      "url": "https://plato.stanford.edu/entries/epicurus/",
+      "note": "A full scholarly entry on Epicurus's life, writings, physics, ethics and politics."
+    },
+    {
+      "title": "Epicurus (Internet Encyclopedia of Philosophy)",
+      "url": "https://iep.utm.edu/epicur/",
+      "note": "A shorter overview of Epicurus's philosophy and the Epicurean school, with a reading list."
+    },
+    {
+      "title": "Epicureanism (Encyclopaedia Britannica)",
+      "url": "https://www.britannica.com/topic/Epicureanism",
+      "note": "A short reference entry on the school's teachings and its withdrawal from public life."
+    }
+  ],
+  "notFound": [
+    {
+      "work": "On Nature (Epicurus)",
+      "tried": [
+        {
+          "where": "s4 Penguin Epicurus text",
+          "how": "searched for On Nature passages naming Epicureanism; found only the Major Epitome note, not a second passage naming both"
+        },
+        {
+          "where": "s6 Cambridge Companion and s7 Oxford Handbook",
+          "how": "searched for On Nature with Epicurean terms in the same passage; found mentions of the book but no passage naming it as Epicurean canon"
+        }
+      ]
+    }
+  ]
 }
