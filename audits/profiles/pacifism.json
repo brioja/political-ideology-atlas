@@ -1,27 +1,12 @@
 {
   "id": "pacifism",
   "name": "Pacifism",
-  "auditedAt": "2026-11-26",
-  "auditor": "claude-sonnet-5-5",
-  "summary": "Pacifism opposes war and, in its stronger forms, all killing and violence, holding that disputes and injustices should be met by nonviolent means such as persuasion, noncooperation and civil disobedience. It ranges from absolute pacifism, which rules out violence even in self-defence, to contingent or pragmatic forms that reject war but allow some personal defence. Its roots are religious (Christian non-resistance, ahimsa) and it has liberal, anarchist and institutional variants.",
-  "wikipedia": "https://en.wikipedia.org/wiki/Pacifism",
-  "furtherReading": [
-    {
-      "title": "Pacifism (Stanford Encyclopedia of Philosophy)",
-      "url": "https://plato.stanford.edu/entries/pacifism/",
-      "note": "Careful guide to the main forms of pacifism and the arguments for and against."
-    },
-    {
-      "title": "The Kingdom of God Is Within You (Tolstoy)",
-      "url": "https://www.gutenberg.org/cache/epub/4602/pg4602.txt",
-      "note": "Tolstoy's classic Christian case for non-resistance, which influenced Gandhi."
-    },
-    {
-      "title": "Nonviolence (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Nonviolence",
-      "note": "Overview of nonviolent philosophy and methods from Gandhi to Sharp."
-    }
+  "auditedAt": "2026-12-03",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
   ],
+  "wikipedia": "https://en.wikipedia.org/wiki/Pacifism",
   "sources": [
     {
       "id": "s2",
@@ -80,7 +65,7 @@
     "abolish-money-wages": {"value":null,"sources":[],"rationale":""},
     "abolish-police-prisons": {"value":null,"sources":[],"rationale":""},
     "abolish-rental-housing": {"value":null,"sources":[],"rationale":""},
-    "abolish-wage-labour": {"value":null,"sources":[],"rationale":""},
+    "abolish-wage-labour": {"value":1,"rationale":"Holmes names the solution to labour problems as \"by co-operation, democracy, elimination of master and servant, abolition of wages and profits\". The statement is about wage labour, which Holmes does not name exactly, so the value is weak.","sources":["s8"]},
     "abortion-legal": {"value":null,"sources":[],"rationale":""},
     "accelerate-technology": {"value":null,"sources":[],"rationale":""},
     "ageing-research-funding": {"value":null,"sources":[],"rationale":""},
@@ -97,9 +82,9 @@
     "apostasy-punishable": {"value":null,"sources":[],"rationale":""},
     "arbitrator-settles-disputes": {"value":1,"rationale":"The Internet Encyclopedia of Philosophy defines pacifism as the view that arbitration should be used to resolve disputes, and Britannica says pacifist organisations called for special courts to hear international conflicts.","sources":["s6","s5"]},
     "arm-foreign-insurgents": {"value":-2,"rationale":"Britannica defines pacifism as principled opposition to war and violence as a means of settling disputes, and arming insurgents to fight a government is a means of waging war.","sources":["s5"]},
-    "armed-group-creates-revolution": {"value":null,"sources":[],"rationale":""},
+    "armed-group-creates-revolution": {"value":-2,"rationale":"Huxley's Encyclopaedia holds violent revolution cannot succeed: \"there is good reason to believe that a genuine revolution can never be carried out violently.\" It also says \"the more violence, the less revolution.\"","sources":["s7"]},
     "armed-resistance-to-occupation": {"value":0,"rationale":"The Stanford entry says absolute pacifists reject even military action against dictators, while contingent pacifists accept some defensive force and others propose a nonviolent army for national defence.","sources":["s2"]},
-    "arms-reduction": {"value":null,"sources":[],"rationale":""},
+    "arms-reduction": {"value":1,"rationale":"Holmes argues that arming creates insecurity: \"To arm is to raise up arms against you\" and \"To disarm yourself, however, is to disarm your neighbour\". Huxley's Encyclopaedia says \"Instruments of murder are always instruments of murder.\" The statement's safety premise is rejected, so the value leans toward reduction.","sources":["s8","s7"]},
     "assimilate-immigrants": {"value":null,"sources":[],"rationale":""},
     "assisted-dying": {"value":null,"sources":[],"rationale":""},
     "automate-paid-work": {"value":null,"sources":[],"rationale":""},
@@ -110,7 +95,7 @@
     "ban-extremist-parties": {"value":null,"sources":[],"rationale":""},
     "ban-interest": {"value":null,"sources":[],"rationale":""},
     "ban-patents-on-life": {"value":null,"sources":[],"rationale":""},
-    "ban-spanking": {"value":null,"sources":[],"rationale":""},
+    "ban-spanking": {"value":1,"rationale":"Holmes calls corporal punishment a barbarity that is disappearing: \"the twin barbarity of corporal punishment\" and \"the use of force always fails of its appointed purpose.\" No legal ban is stated.","sources":["s8"]},
     "basic-income": {"value":null,"sources":[],"rationale":""},
     "bound-labor": {"value":null,"sources":[],"rationale":""},
     "boycott-minority-shops": {"value":null,"sources":[],"rationale":""},
@@ -119,24 +104,24 @@
     "bypass-parties-groups": {"value":null,"sources":[],"rationale":""},
     "capital-controls": {"value":null,"sources":[],"rationale":""},
     "capitalism-adapts": {"value":null,"sources":[],"rationale":""},
-    "capitalism-causes-war": {"value":null,"sources":[],"rationale":""},
-    "capitalism-progressive": {"value":null,"sources":[],"rationale":""},
+    "capitalism-causes-war": {"value":2,"rationale":"Huxley's Encyclopaedia says \"The capitalist system is essentially militaristic.\" and that trust conflicts \"are the preliminaries of military warfare between nations\". Holmes says \"war can never be abolished until the capitalistic system of domestic and foreign competitive exploitation is first abolished\".","sources":["s7","s8"]},
+    "capitalism-progressive": {"value":-1,"rationale":"Huxley says \"The capitalist system is essentially militaristic\", and Holmes describes \"the ruthless power of capitalism, in defiance of every statute of law and every precept of morality, has abused and tortured\" workers. Both sources judge capitalism by its harms, so neither takes it to be a progressive force.","sources":["s7","s8"]},
     "censor-art-for-virtue": {"value":null,"sources":[],"rationale":""},
     "central-bank-independence": {"value":null,"sources":[],"rationale":""},
     "central-planning": {"value":null,"sources":[],"rationale":""},
     "change-traditions-that-no-longer-suit": {"value":null,"sources":[],"rationale":""},
-    "character-from-environment": {"value":null,"sources":[],"rationale":""},
+    "character-from-environment": {"value":1,"rationale":"Huxley's Encyclopaedia stresses environment in character: \"It is impossible to suppose that such groups possess innate qualities except by completely ignoring the effect of environment upon character.\" Stated of groups, not of individuals, so the value is weak.","sources":["s7"]},
     "charity-over-state-aid": {"value":null,"sources":[],"rationale":""},
     "church-by-bishops": {"value":null,"sources":[],"rationale":""},
     "citizens-assembly": {"value":null,"sources":[],"rationale":""},
     "citizenship-by-descent": {"value":null,"sources":[],"rationale":""},
-    "civil-disobedience-accept-penalty": {"value":null,"sources":[],"rationale":""},
+    "civil-disobedience-accept-penalty": {"value":2,"rationale":"Holmes praises the Non-Conformists who refused and accepted punishment: they \"took their punishment without a whimper\" and \"Nothing could shake their conviction\". Britannica describes pacifist conscientious objectors who \"have been willing to suffer the criminal or civil penalties that followed.\"","sources":["s8","s5"]},
     "civil-marriage": {"value":null,"sources":[],"rationale":""},
     "civilians-legitimate-targets": {"value":-2,"rationale":"The Stanford entry says pacifists hold that killing noncombatants in war is always wrong, going beyond even the just war tradition's noncombatant immunity.","sources":["s2"]},
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
-    "civilizing-tutelage": {"value":null,"sources":[],"rationale":""},
-    "class-collaboration": {"value":null,"sources":[],"rationale":""},
-    "class-struggle-history": {"value":null,"sources":[],"rationale":""},
+    "civilizing-tutelage": {"value":-2,"rationale":"Huxley's Encyclopaedia rejects imperialism outright: \"The truth of the matter would seem to be that any imperialism, including our own, is bad.\" A claim that advanced societies may rule others is the imperialism it rejects.","sources":["s7"]},
+    "class-collaboration": {"value":null,"rationale":"","sources":[]},
+    "class-struggle-history": {"value":-1,"rationale":"Huxley's Encyclopaedia says \"There is, therefore, no economic reason for the class struggle.\" and \"This lust for power is the principal source of evil\". It does not rank class conflict over every other force in history.","sources":["s7"]},
     "class-struggle-under-socialism": {"value":null,"sources":[],"rationale":""},
     "clerical-rule": {"value":null,"sources":[],"rationale":""},
     "close-ties-china": {"value":null,"sources":[],"rationale":""},
@@ -147,18 +132,18 @@
     "colonial-reparations": {"value":null,"sources":[],"rationale":""},
     "colonial-socialism-democratic-stage": {"value":null,"sources":[],"rationale":""},
     "colonial-treaties-void": {"value":null,"sources":[],"rationale":""},
-    "colonies-serve-metropole": {"value":null,"sources":[],"rationale":""},
+    "colonies-serve-metropole": {"value":-2,"rationale":"Huxley's Encyclopaedia rejects imperialism outright: \"The truth of the matter would seem to be that any imperialism, including our own, is bad.\" Governing overseas territories for the ruling country's benefit is that imperialism.","sources":["s7"]},
     "common-currency": {"value":null,"sources":[],"rationale":""},
     "communal-electorates": {"value":null,"sources":[],"rationale":""},
     "competition-drives-progress": {"value":null,"sources":[],"rationale":""},
     "confederal-coordination": {"value":null,"sources":[],"rationale":""},
     "conscription": {"value":-2,"rationale":"The Stanford entry says conscription runs counter to respect for persons, a deontological pacifist argument, and Tolstoy's refusal of military service rejects compulsory service.","sources":["s2"]},
-    "consent-of-governed": {"value":null,"sources":[],"rationale":""},
+    "consent-of-governed": {"value":2,"rationale":"Holmes says government should rest \"not upon the force of armed soldiery, but upon the consent of free citizens\".","sources":["s8"]},
     "constituent-assembly": {"value":null,"sources":[],"rationale":""},
     "constitution-recognises-indigenous-nations": {"value":null,"sources":[],"rationale":""},
     "constitutional-jury-trial": {"value":null,"sources":[],"rationale":""},
     "consumerism-harmful": {"value":null,"sources":[],"rationale":""},
-    "cooperative-communities": {"value":null,"sources":[],"rationale":""},
+    "cooperative-communities": {"value":1,"rationale":"Huxley's Encyclopaedia says \"Co-operation is applied pacifism. The more widely the application can be made the better.\" It does not mention property held in common or the community form.","sources":["s7"]},
     "corporate-influence": {"value":null,"sources":[],"rationale":""},
     "corporatist-bargaining": {"value":null,"sources":[],"rationale":""},
     "correct-racial-injustice": {"value":null,"sources":[],"rationale":""},
@@ -171,13 +156,13 @@
     "cultures-equal-different": {"value":null,"sources":[],"rationale":""},
     "customary-chiefs-lawmaking": {"value":null,"sources":[],"rationale":""},
     "cut-consumption-tax": {"value":null,"sources":[],"rationale":""},
-    "death-penalty": {"value":null,"sources":[],"rationale":""},
+    "death-penalty": {"value":-2,"rationale":"Holmes rejects state killing as a means of control: \"Capital punishment has never stayed the hand of a\" murderer, and the methods of force \"have never been anything but colossal failures.\"","sources":["s8"]},
     "decent-living-guarantee": {"value":null,"sources":[],"rationale":""},
     "decide-locally": {"value":2,"rationale":"The Encyclopaedia says democratic principles need authority decentralized as far as possible and that executive power must be decentralized, with local and professional self-government (articles 'Political Implications of Pacifism', 'Class War').","sources":["s7"]},
     "defeat-communism": {"value":null,"sources":[],"rationale":""},
     "defeat-own-government-war": {"value":null,"sources":[],"rationale":""},
     "defend-planned-state": {"value":null,"sources":[],"rationale":""},
-    "defensive-jihad-duty": {"value":null,"sources":[],"rationale":""},
+    "defensive-jihad-duty": {"value":-2,"rationale":"Huxley's Encyclopaedia repudiates war even in self-defence: pacifism \"repudiates the war method as much when used in Self-Defence or in support of the League and Collective Security as in actual aggression.\" Armed resistance to invasion as a duty is the war method it repudiates.","sources":["s7"]},
     "deference-to-leading-power": {"value":null,"sources":[],"rationale":""},
     "delink-world-market": {"value":null,"sources":[],"rationale":""},
     "democracy-becomes-oligarchy": {"value":null,"sources":[],"rationale":""},
@@ -188,7 +173,7 @@
     "dense-cities": {"value":null,"sources":[],"rationale":""},
     "destroy-worshipped-objects": {"value":null,"sources":[],"rationale":""},
     "diaspora-return-right": {"value":null,"sources":[],"rationale":""},
-    "dictatorship-of-proletariat": {"value":null,"sources":[],"rationale":""},
+    "dictatorship-of-proletariat": {"value":-2,"rationale":"Huxley's Encyclopaedia says that a violent revolution \"if the revolution is to slaughter efficiently, it must be organized on a military basis, that is, it must become a fascist dictatorship.\" It rejects violent revolution and the dictatorship it would need.","sources":["s7"]},
     "direct-action": {"value":null,"sources":[],"rationale":""},
     "direct-election-head-of-state": {"value":null,"sources":[],"rationale":""},
     "direct-votes": {"value":null,"sources":[],"rationale":""},
@@ -216,9 +201,11 @@
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
     "empower-international-orgs": {"value":1,"rationale":"Britannica says pacifist advocates often assume war cannot be abandoned until the world community is organised so that it can enforce justice among its members.","sources":["s5"]},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
+    "end-colonial-rule": {"value":1,"rationale":"Huxley's Encyclopaedia rejects imperialism: \"The truth of the matter would seem to be that any imperialism, including our own, is bad.\" Colonised self-government is implied but not stated.","sources":["s7"]},
     "end-foreign-alliances": {"value":1,"rationale":"Holmes says peace will not be found through alliances offensive and defensive or balances of power, and the Encyclopaedia says collective security is a system of opposed alliances (New Wars for Old, ch. 'A Statement of the Problem', p. 32; article 'Sanctions').","sources":["s8","s7"]},
     "end-racial-preferences": {"value":null,"sources":[],"rationale":""},
     "entrenched-bill-of-rights": {"value":null,"sources":[],"rationale":""},
+    "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":-2,"rationale":"The Encyclopaedia treats conscription of men, and the coming conscription of women, as state-imposed slavery that pacifists must resist (articles 'Liberty', 'Women in Modern War, Position of').","sources":["s7"]},
     "equal-moral-worth": {"value":null,"sources":[],"rationale":""},
@@ -243,10 +230,10 @@
     "fiscal-rules-binding": {"value":null,"sources":[],"rationale":""},
     "flat-income-tax": {"value":null,"sources":[],"rationale":""},
     "force-to-prevent-secession": {"value":-2,"rationale":"Britannica defines pacifism as principled opposition to war and violence as a means of settling disputes; using military force to keep a region in a country is such use.","sources":["s5"]},
-    "force-without-un": {"value":null,"sources":[],"rationale":""},
+    "force-without-un": {"value":-2,"rationale":"Huxley's Encyclopaedia repudiates war \"in support of the League and Collective Security as in actual aggression.\" Military action abroad under collective-security approval is the war method it rejects.","sources":["s7"]},
     "foreign-land-ownership": {"value":null,"sources":[],"rationale":""},
     "foreign-partition-plot": {"value":null,"sources":[],"rationale":""},
-    "foreign-policy-non-interference": {"value":null,"sources":[],"rationale":""},
+    "foreign-policy-non-interference": {"value":2,"rationale":"The IEP says pacifists \"reject war or interventions across borders\", which supports non-interference as the default.","sources":["s6"]},
     "foreign-residents-local-vote": {"value":null,"sources":[],"rationale":""},
     "foreign-takeover-block": {"value":null,"sources":[],"rationale":""},
     "former-empire-equal-treatment": {"value":null,"sources":[],"rationale":""},
@@ -254,7 +241,7 @@
     "free-basic-services-for-all": {"value":null,"sources":[],"rationale":""},
     "free-economic-experiment": {"value":null,"sources":[],"rationale":""},
     "free-public-college": {"value":null,"sources":[],"rationale":""},
-    "free-trade": {"value":null,"sources":[],"rationale":""},
+    "free-trade": {"value":2,"rationale":"Huxley's Encyclopaedia says trade barriers are harmful: \"Quotas and restrictions add their effect to tariffs in strangling international trade\" and \"Such a policy is an invitation to other nations to attack us.\"","sources":["s7"]},
     "free-trade-promotes-peace": {"value":1,"rationale":"The Encyclopaedia calls the tariff war a potent cause of international friction leading to armed conflict, urges lowering tariff barriers, and lists removal of barriers to international trade among pacifism's political implications (articles 'Economic Warfare', 'Political Implications of Pacifism').","sources":["s7"]},
     "freedom-as-non-domination": {"value":null,"sources":[],"rationale":""},
     "freedom-is-self-government-of-desire": {"value":null,"sources":[],"rationale":""},
@@ -275,10 +262,10 @@
     "harm-principle": {"value":null,"sources":[],"rationale":""},
     "head-commands-forces": {"value":null,"sources":[],"rationale":""},
     "head-of-state-dissolves-parliament": {"value":null,"sources":[],"rationale":""},
-    "hereditarian-race": {"value":null,"sources":[],"rationale":""},
+    "hereditarian-race": {"value":-2,"rationale":"Huxley's Encyclopaedia denies innate group differences: \"It is impossible to suppose that such groups possess innate qualities except by completely ignoring the effect of environment upon character.\" Heritable average ability differences between racial groups are the innate qualities it rejects.","sources":["s7"]},
     "heritable-defect-limits": {"value":null,"sources":[],"rationale":""},
     "historical-land-claim": {"value":null,"sources":[],"rationale":""},
-    "history-own-civilization": {"value":null,"sources":[],"rationale":""},
+    "history-own-civilization": {"value":-1,"rationale":"Huxley's Encyclopaedia criticises history teaching that favours one's country: \"The art of distorting history in favour of one's own country or race has been carried to extraordinary lengths under the dictatorships.\"","sources":["s7"]},
     "holocaust-denial": {"value":null,"sources":[],"rationale":""},
     "homeland-cultural-centre": {"value":null,"sources":[],"rationale":""},
     "homeland-spiritual-bond": {"value":null,"sources":[],"rationale":""},
@@ -336,7 +323,7 @@
     "limit-growth": {"value":null,"sources":[],"rationale":""},
     "limit-guns": {"value":1,"rationale":"Holmes presents loaded revolvers kept in bureau drawers as evidence of insecurity and looks to a disarmed citizenry (New Wars for Old, ch. 'A Statement of the Problem', pp. 30-33).","sources":["s8"]},
     "limit-population": {"value":null,"sources":[],"rationale":""},
-    "local-essentials-public": {"value":null,"sources":[],"rationale":""},
+    "local-essentials-public": {"value":1,"rationale":"Huxley counts municipal services for transport, light, water and roads as \"examples of full-blown socialism already at work\" (publicly run essential services), which supports public ownership of essential local services.","sources":["s7"]},
     "local-production": {"value":null,"sources":[],"rationale":""},
     "local-veto-new-housing": {"value":null,"sources":[],"rationale":""},
     "long-naturalization-wait": {"value":null,"sources":[],"rationale":""},
@@ -348,7 +335,7 @@
     "markets-allocate-better": {"value":null,"sources":[],"rationale":""},
     "martyrs-honoured": {"value":null,"sources":[],"rationale":""},
     "mass-culture-pacifies": {"value":null,"sources":[],"rationale":""},
-    "material-conditions-drive-history": {"value":null,"sources":[],"rationale":""},
+    "material-conditions-drive-history": {"value":-1,"rationale":"Huxley gives the psychological factor priority: \"This lust for power is the principal source of evil\", and \"there is, therefore, no economic reason for the class struggle\". The source puts a non-economic cause ahead of economic organisation as the driver of conflict.","sources":["s7"]},
     "material-over-identity": {"value":null,"sources":[],"rationale":""},
     "maximum-personal-income": {"value":null,"sources":[],"rationale":""},
     "means-match-ends": {"value":2,"rationale":"The Stanford entry says the Gandhi-King approach stresses coordination between means and ends: peaceful means must be used in pursuit of peace and justice.","sources":["s2"]},
@@ -356,7 +343,7 @@
     "member-state-blocks-federal-overreach": {"value":null,"sources":[],"rationale":""},
     "military-force-beyond-defence": {"value":-1,"rationale":"The Stanford entry says contingent pacifists accept at most defence of self and the innocent, and pacifists reject wars fought for a just social order.","sources":["s2"]},
     "military-force-for-human-rights": {"value":-1,"rationale":"The Stanford entry says pacifists hold that only nonviolent means fit the end of human rights and maximal pacifists reject military action even against human-rights violations, while noting that some pacifists accept intervention.","sources":["s2"]},
-    "military-guardian-role": {"value":null,"sources":[],"rationale":""},
+    "military-guardian-role": {"value":-1,"rationale":"Huxley's Encyclopaedia opposes military control of civilians: \"they offer a golden opportunity for imposing military control on the civil population.\" The statement's guardian role is not named, so the value is weak.","sources":["s7"]},
     "military-organisation-revolutionary-party": {"value":-2,"rationale":"The Encyclopaedia says a revolution that is to slaughter efficiently must be organised on a military basis and so becomes a fascist dictatorship, and calls a bloody revolution a contradiction in terms (article 'Revolution').","sources":["s7"]},
     "military-superiority": {"value":-2,"rationale":"The Stanford entry says pacifists reject the peace of deterrence as the product of an increase in armaments and counts arms races and the money spent preparing for war among the harms of the war system.","sources":["s2"]},
     "minority-conspiracy": {"value":null,"sources":[],"rationale":""},
@@ -414,7 +401,7 @@
     "open-borders": {"value":null,"sources":[],"rationale":""},
     "open-government-data": {"value":null,"sources":[],"rationale":""},
     "open-lgbt-military-service": {"value":null,"sources":[],"rationale":""},
-    "opposition-only-legal-channels": {"value":null,"sources":[],"rationale":""},
+    "opposition-only-legal-channels": {"value":-1,"rationale":"Holmes praises German socialists who, when the 1878 anti-socialist law cut off every legal means, kept to nonviolence and built an underground movement: \"the German socialists stood steadfast against resort to violence. Instead of fighting, they gave themselves to the development of an underground socialist movement\". Holmes treats the underground nonviolent movement as exemplary, which cuts against working only through legal channels.","sources":["s8"]},
     "organic-representation": {"value":null,"sources":[],"rationale":""},
     "paid-care-work": {"value":null,"sources":[],"rationale":""},
     "parents-choose-intersex-surgery": {"value":null,"sources":[],"rationale":""},
@@ -426,7 +413,7 @@
     "party-discipline-binding": {"value":null,"sources":[],"rationale":""},
     "party-own-road": {"value":null,"sources":[],"rationale":""},
     "patriarchy-structural": {"value":null,"sources":[],"rationale":""},
-    "patriotic-education": {"value":null,"sources":[],"rationale":""},
+    "patriotic-education": {"value":-1,"rationale":"Huxley's Encyclopaedia links schooling in the armed forces with a \"training in nationalistic fervour\": \"Military discipline and training in the use of arms is accompanied by a training in nationalistic fervour.\" The statement's wording is not addressed directly.","sources":["s7"]},
     "patriotism-serves-workers": {"value":null,"sources":[],"rationale":""},
     "pay-for-effort": {"value":null,"sources":[],"rationale":""},
     "pay-off-national-debt": {"value":null,"sources":[],"rationale":""},
@@ -458,22 +445,22 @@
     "price-stability-first": {"value":null,"sources":[],"rationale":""},
     "priority-to-poor": {"value":null,"sources":[],"rationale":""},
     "private-courts-defense": {"value":null,"sources":[],"rationale":""},
-    "production-for-use": {"value":null,"sources":[],"rationale":""},
-    "profit-exploitation": {"value":null,"sources":[],"rationale":""},
+    "production-for-use": {"value":1,"rationale":"Huxley's Encyclopaedia praises a \"non-competitive, non-exploiting, non-profit-making economic activity\" in the co-operative movement. It does not give the general rule for production.","sources":["s7"]},
+    "profit-exploitation": {"value":1,"rationale":"Huxley says the wealthier classes \"live by the exploitation of their fellows\" and that employers' economic power over employees causes friction; Holmes describes \"an economic system based upon exploitation of labour at home and consumers abroad\". Both locate exploitation in the economic system, which supports the claim that profit rests on exploiting workers.","sources":["s7","s8"]},
     "prohibit-child-medical-transition": {"value":null,"sources":[],"rationale":""},
     "promote-democracy-abroad": {"value":null,"sources":[],"rationale":""},
     "promote-ethnic-return-migration": {"value":null,"sources":[],"rationale":""},
     "promulgated-standing-laws": {"value":null,"sources":[],"rationale":""},
     "pronatalist-incentives": {"value":null,"sources":[],"rationale":""},
     "property-franchise": {"value":null,"sources":[],"rationale":""},
-    "property-fundamental": {"value":null,"sources":[],"rationale":""},
+    "property-fundamental": {"value":-1,"rationale":"Huxley says \"To place limitations on personal wealth and the private ownership of the means of production is desirable\", so the source does not treat private property as a fundamental right that should be hard to override.","sources":["s7"]},
     "property-sabotage-justified": {"value":null,"sources":[],"rationale":""},
     "property-serves-common-good": {"value":null,"sources":[],"rationale":""},
     "proportional-representation": {"value":null,"sources":[],"rationale":""},
     "protect-kin-minorities": {"value":null,"sources":[],"rationale":""},
     "public-access-to-information": {"value":null,"sources":[],"rationale":""},
     "public-money-creation": {"value":null,"sources":[],"rationale":""},
-    "public-ownership": {"value":null,"sources":[],"rationale":""},
+    "public-ownership": {"value":1,"rationale":"Huxley calls the state and municipal services \"examples of full-blown socialism already at work\" and says limits on \"the private ownership of the means of production is desirable\". Huxley's support is for public ownership of essential services (transport, light, water, roads) rather than every major industry, so this is a partial endorsement.","sources":["s7"]},
     "public-service-media": {"value":null,"sources":[],"rationale":""},
     "publish-international-agreements": {"value":1,"rationale":"The Encyclopaedia cites the secret treaties of 1915-17 as showing that once war starts all considerations of justice vanish, and points readers to the Union of Democratic Control's work against them (article 'Secret Treaties').","sources":["s7"]},
     "punish-blasphemy": {"value":null,"sources":[],"rationale":""},
@@ -486,6 +473,7 @@
     "racial-oppression-before-sexism": {"value":null,"sources":[],"rationale":""},
     "racial-pride": {"value":null,"sources":[],"rationale":""},
     "racial-segregation-law": {"value":null,"sources":[],"rationale":""},
+    "racial-superiority": {"value":-2,"rationale":"Huxley's Encyclopaedia treats racialism as erroneous and denies innate group qualities: \"It is impossible to suppose that such groups possess innate qualities except by completely ignoring the effect of environment upon character.\"","sources":["s7"]},
     "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
     "raise-minimum-wage": {"value":null,"sources":[],"rationale":""},
     "reason-over-faith": {"value":null,"sources":[],"rationale":""},
@@ -493,7 +481,7 @@
     "recallable-delegates": {"value":null,"sources":[],"rationale":""},
     "recognise-genocide": {"value":null,"sources":[],"rationale":""},
     "recognize-territorial-claims-from-conquest": {"value":null,"sources":[],"rationale":""},
-    "reduce-immigration": {"value":null,"sources":[],"rationale":""},
+    "reduce-immigration": {"value":-1,"rationale":"Holmes praises America as \"the gathering place of all the tribes of earth\" where \"all national antipathies, hereditary hatreds, race prejudices disappear\". That is a view in favour of open, mixed immigration rather than tight restriction.","sources":["s8"]},
     "refugee-return": {"value":null,"sources":[],"rationale":""},
     "refuse-lender-austerity": {"value":null,"sources":[],"rationale":""},
     "refuse-to-join-illegitimate-government": {"value":null,"sources":[],"rationale":""},
@@ -501,8 +489,8 @@
     "regional-powers-revocable": {"value":null,"sources":[],"rationale":""},
     "regional-resource-ownership": {"value":null,"sources":[],"rationale":""},
     "regional-revenue-retention": {"value":null,"sources":[],"rationale":""},
-    "regulate-corporations": {"value":null,"sources":[],"rationale":""},
-    "rehabilitation": {"value":null,"sources":[],"rationale":""},
+    "regulate-corporations": {"value":1,"rationale":"Huxley notes attempts \"to modify the militaristic character of capitalism, to limit opportunities for private profit-making and to protect the consuming public\", and treats these as steps forward. The source backs limits on business for public protection, though not strictly in those words.","sources":["s7"]},
+    "rehabilitation": {"value":1,"rationale":"Holmes criticises reliance on force for \"the control and reform of criminals\": \"such methods have never been anything but colossal failures.\" The statement's shift from punishment to rehabilitation is only partly covered, so the value is weak.","sources":["s8"]},
     "reification": {"value":null,"sources":[],"rationale":""},
     "reinterpret-religion": {"value":null,"sources":[],"rationale":""},
     "religion-from-peoples-character": {"value":null,"sources":[],"rationale":""},
@@ -521,7 +509,7 @@
     "representatives-worker-pay": {"value":null,"sources":[],"rationale":""},
     "reserved-seats-excluded-groups": {"value":null,"sources":[],"rationale":""},
     "residents-only-property": {"value":null,"sources":[],"rationale":""},
-    "resist-lawless-ruler": {"value":null,"sources":[],"rationale":""},
+    "resist-lawless-ruler": {"value":1,"rationale":"Huxley endorses resistance to oppression by non-violent means: \"It is by the use of non-violent tactics, including the refusal to work, to pay taxes, to buy certain classes of goods that the masses can resist oppression most effectively.\" The source does not address the constitutional qualifier, so this rests on the right to resist by nonviolent means.","sources":["s7"]},
     "resist-oppression-despite-death": {"value":0,"rationale":"The Stanford entry says most pacifists actively resist evil nonviolently and absolute pacifism may require self-sacrifice, while Tolstoy holds that the only deliverance from violence is its submissive endurance.","sources":["s2"]},
     "resources-common-ownership": {"value":null,"sources":[],"rationale":""},
     "restore-past-order": {"value":null,"sources":[],"rationale":""},
@@ -540,14 +528,14 @@
     "return-to-pre-conversion-religion": {"value":null,"sources":[],"rationale":""},
     "reunify-divided-nation": {"value":null,"sources":[],"rationale":""},
     "revive-national-language": {"value":null,"sources":[],"rationale":""},
-    "revolution-legitimate": {"value":null,"sources":[],"rationale":""},
+    "revolution-legitimate": {"value":1,"rationale":"Split by means in the source: it rejects violent revolution (\"Pacifists reject the revolutionary's theory that violence and tyranny are justified when used for a good cause.\") but favours nonviolent social revolution (\"The organization of non-violent action in favour of a genuine social revolution would not be very difficult in England.\")","sources":["s7"]},
     "rich-countries-aid-poor": {"value":null,"sources":[],"rationale":""},
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
     "right-to-secede": {"value":null,"sources":[],"rationale":""},
     "rights-where-you-live": {"value":null,"sources":[],"rationale":""},
-    "rule-by-example": {"value":null,"sources":[],"rationale":""},
-    "ruling-class-consent": {"value":null,"sources":[],"rationale":""},
+    "rule-by-example": {"value":1,"rationale":"Huxley's Encyclopaedia says \"Experience shows that the forces which accomplish most are psychological forces — the force of persuasion, the force of loyalty, the force of social tradition, the force of good example and the like.\" It is about force in general, not government.","sources":["s7"]},
+    "ruling-class-consent": {"value":null,"rationale":"","sources":[]},
     "rural-life-healthier": {"value":null,"sources":[],"rationale":""},
     "sacred-nation": {"value":-2,"rationale":"The Encyclopaedia calls the deification of the country idolatry that is philosophically absurd and disastrous, and says the nation is not a person with a will of its own (articles 'Patriotism', 'Prestige and National Honour').","sources":["s7"]},
     "sacred-ruler": {"value":null,"sources":[],"rationale":""},
@@ -599,7 +587,7 @@
     "state-harmful": {"value":null,"sources":[],"rationale":""},
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
     "state-promotes-atheism": {"value":null,"sources":[],"rationale":""},
-    "state-strengthens-encirclement": {"value":null,"sources":[],"rationale":""},
+    "state-strengthens-encirclement": {"value":-2,"rationale":"Huxley's Encyclopaedia says \"The defence of Socialism against Fascism by military means entails the transformation of the socialist community into a fascist community.\" Strengthening state power for defence is what it rejects.","sources":["s7"]},
     "state-supports-good-ways-of-life": {"value":null,"sources":[],"rationale":""},
     "stay-neutral-between-blocs": {"value":1,"rationale":"Holmes rejects alliances and balances of power as ways to peace, and the Encyclopaedia describes collective security as opposed alliances that make a war between two groups of allied powers (New Wars for Old, ch. 'A Statement of the Problem', p. 32; article 'Sanctions').","sources":["s8","s7"]},
     "strong-leader": {"value":-2,"rationale":"The Encyclopaedia says the power any one individual can wield must be strictly limited, and that pacifism is incompatible with any form of tyranny (article 'Political Implications of Pacifism').","sources":["s7"]},
@@ -647,7 +635,8 @@
     "voter-id": {"value":null,"sources":[],"rationale":""},
     "wages-fall-to-bare-minimum": {"value":null,"sources":[],"rationale":""},
     "war-builds-character": {"value":-2,"rationale":"Britannica lists the moral and spiritual degradation war brings among the central arguments for pacifism, and the Stanford entry counts war's damage to culture and political life among its harms.","sources":["s5","s2"]},
-    "wealth-concentration-endangers-liberty": {"value":null,"sources":[],"rationale":""},
+    "war-by-public-vote": {"value":null,"sources":[],"rationale":""},
+    "wealth-concentration-endangers-liberty": {"value":1,"rationale":"Huxley's Encyclopaedia says \"The economic power in the hands of individuals must be limited and the principle of co-operation extended.\" It does not name liberty or the concentration of wealth as such.","sources":["s7"]},
     "welfare-for-citizens": {"value":null,"sources":[],"rationale":""},
     "widespread-small-property": {"value":null,"sources":[],"rationale":""},
     "wife-divorce-without-consent": {"value":null,"sources":[],"rationale":""},
@@ -665,24 +654,13 @@
     "worker-ownership": {"value":null,"sources":[],"rationale":""},
     "workers-anti-imperialist-capitalist-alliance": {"value":null,"sources":[],"rationale":""},
     "workers-councils": {"value":null,"sources":[],"rationale":""},
-    "workers-nation": {"value":null,"sources":[],"rationale":""},
+    "workers-nation": {"value":-1,"rationale":"Holmes says patriotism \"cannot be regarded as a complete and perfect virtue in itself, but only one step onward in the development of that final virtue, which is the sentiment not of country but of humanity\". Huxley says an \"idolatrous love of one's country is always accompanied by dislike and contempt of other people's countries\", though he accepts that some devotion to one's own community is inevitable. Both place wider human solidarity above national loyalty, so national solidarity should not come first.","sources":["s7","s8"]},
     "workers-own-party": {"value":null,"sources":[],"rationale":""},
     "workers-parties-campaign-reforms": {"value":null,"sources":[],"rationale":""},
     "workplace-democracy": {"value":1,"rationale":"The Encyclopaedia calls industrial organizations miniature dictatorships and wants decentralization into self-governing groups in all trades and professions (article 'Political Implications of Pacifism').","sources":["s7"]},
     "world-economy-extracts-surplus": {"value":null,"sources":[],"rationale":""},
     "youth-equal-civil-rights": {"value":null,"sources":[],"rationale":""}
   },
-  "missingStatements": [
-    {
-      "text": "No war is morally justified.",
-      "value": 2,
-      "rationale": "Absolute and most principled pacifists hold that war is always wrong, though contingent pacifists reject only particular wars.",
-      "sources": [
-        "s2"
-      ],
-      "addedAs": "political-violence-legitimate"
-    }
-  ],
   "reviews": [
     {
       "kind": "silence",
@@ -715,7 +693,7 @@
       "nulled": 153
     }
   ],
-  "rules": 7,
+  "rules": 8,
   "passes": [
     {
       "auditor": "claude-sonnet-5-5",
@@ -729,6 +707,11 @@
       "auditor": "claude-sonnet-5-5",
       "auditedAt": "2026-11-26",
       "gapException": "Re-audit of an ideology that fell off the site after its sources were dropped, run with the 11-26 lane fixes (Brandon, 2026-11-26)"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-12-03",
+      "gapException": "more than one key figure, so each figure can belong to one ideology (Brandon, 2026-12-02)"
     }
   ],
   "aliases": [],
@@ -736,20 +719,168 @@
     {
       "first": "Martin Luther",
       "last": "King",
-      "role": "Pacifist theorist and practitioner of nonviolent resistance",
+      "role": "Practitioner and theorist of nonviolent resistance, presented by the sources as a pacifist alongside Gandhi",
       "wikipedia": "https://en.wikipedia.org/wiki/Martin_Luther_King_Jr.",
-      "source": "s2",
-      "quote": "(King 1986, 18)"
-    },
-    {
-      "first": "Jane",
-      "last": "Addams",
-      "role": "Feminist and democratic pacifist, founder of the Women's International League for Peace and Freedom",
-      "wikipedia": "https://en.wikipedia.org/wiki/Jane_Addams",
-      "source": "s2",
-      "quote": "Nobel Peace Prize winner Jane Addams is a prominent figure here."
+      "evidence": [
+        {
+          "source": "s5",
+          "quote": "Pacifists advocate for nonviolent resistance, demonstrated by Gandhi and Martin Luther King, Jr., though its effectiveness varies depending on the adversary."
+        },
+        {
+          "source": "s5",
+          "quote": "Pacifists may use nonviolent resistance, such as the tactics employed by Gandhi and Martin Luther King, Jr., which can be effective"
+        },
+        {
+          "source": "s2",
+          "quote": "The religious foundation of absolute pacifism is often tied to the idea that there is merit in suffering violence without retaliating. As Martin Luther King Jr. puts this, “unearned suffering is redemptive” (King 1986, 18)."
+        }
+      ]
     }
   ],
-  "scope": "Pacifism as the Stanford Encyclopedia (s2), Britannica (s5) and the Internet Encyclopedia of Philosophy (s6) define it: opposition to war and, in its absolute form, to all violence, ranging from absolute pacifism through contingent or conditional pacifism to pragmatic and nonviolent-resistance forms, with religious, liberal, feminist and institutional variants. Gandhian nonviolence and the Tolstoyan movement are separate ideologies with their own entries and are not taken as part of this scope.",
-  "keyWorks": []
+  "keyWorks": [],
+  "summary": "Pacifism holds that war, and violence as a means of settling disputes, is wrong and cannot be justified by the ends it serves. Its principled form holds that waging war by a state and taking part in war by an individual are wrong under any circumstances, so pacifists often refuse military service. Nonviolent resistance is the method pacifists use to act on this commitment, and the tradition also opposes armaments, conscription and imperial rule.",
+  "scope": "Pacifism as the principled opposition to war, and to violence as a means of settling disputes. The defining sources state the core: 'Pacifism entails the belief that waging war by a state and participating in war by an individual are wrong under any circumstances' (Britannica, s5), and 'pacifism rejects war as an acceptable means for obtaining peace' (Stanford Encyclopedia of Philosophy, s2). Its principled and absolute strands are covered; the Peace Pledge Union's 1937 Encyclopaedia of Pacifism (s7, ed. Huxley) and John Haynes Holmes's 1916 statement of 'radical pacifism' (s8) are primary texts that present the position as their own. Excluded: just-war theory, which the SEP treats as a rival tradition; nonviolence as a separate movement except where pacifists adopt it; and anti-violence programme books that do not define pacifism.",
+  "furtherReading": [
+    {
+      "title": "Pacifism",
+      "url": "https://plato.stanford.edu/entries/pacifism/",
+      "note": "Stanford Encyclopedia of Philosophy entry by Andrew Fiala: the forms of pacifism, its arguments and objections."
+    },
+    {
+      "title": "Pacifism",
+      "url": "https://iep.utm.edu/pacifism/",
+      "note": "Internet Encyclopedia of Philosophy entry defining pacifism and its place in arbitration and international relations."
+    },
+    {
+      "title": "Pacifism",
+      "url": "https://www.britannica.com/topic/pacifism",
+      "note": "Britannica overview of pacifism's definition, history and political role."
+    },
+    {
+      "title": "An Encyclopaedia of Pacifism (1937), ed. Aldous Huxley",
+      "url": "https://archive.org/details/in.ernet.dli.2015.216101",
+      "note": "The Peace Pledge Union's encyclopaedia, a primary statement of the pacifist position on war, force, conscription and revolution."
+    }
+  ],
+  "missingStatements": [
+    {
+      "text": "No war is morally justified.",
+      "value": 2,
+      "rationale": "Absolute and most principled pacifists hold that war is always wrong, though contingent pacifists reject only particular wars.",
+      "sources": [
+        "s2"
+      ],
+      "addedAs": "political-violence-legitimate"
+    },
+    {
+      "text": "Waging war is morally wrong.",
+      "value": -2,
+      "rationale": "Pacifism holds that waging war, by a state or by an individual taking part, is wrong under any circumstances, and that war is never an acceptable means of obtaining peace.",
+      "sources": [
+        "s5",
+        "s7",
+        "s2"
+      ],
+      "quotes": [
+        {
+          "text": "Pacifism entails the belief that waging war by a state and participating in war by an individual are wrong under any circumstances.",
+          "source": "s5",
+          "where": "Britannica, pacifism entry, line 297"
+        },
+        {
+          "text": "Its verdict against war is absolute",
+          "source": "s7",
+          "where": "huxley-encyclopaedia-of-pacifism.txt, line 3722"
+        },
+        {
+          "text": "pacifism rejects war as an acceptable means for obtaining peace",
+          "source": "s2",
+          "where": "SEP pacifism entry, line 149"
+        }
+      ]
+    },
+    {
+      "text": "Military service should be compulsory for citizens.",
+      "value": -2,
+      "rationale": "Huxley calls conscription 'military slavery' and Fiala's SEP entry says the idea of conscription runs counter to respect for persons; the pacifist position rejects compulsory military service.",
+      "sources": [
+        "s7",
+        "s2"
+      ],
+      "quotes": [
+        {
+          "text": "Conscription, or military slavery, is universal on the Continent of",
+          "source": "s7",
+          "where": "huxley-encyclopaedia-of-pacifism.txt, line 2470"
+        },
+        {
+          "text": "The idea of conscription seems to run counter to the idea of respect for persons.",
+          "source": "s2",
+          "where": "SEP pacifism entry, line 1255"
+        }
+      ]
+    },
+    {
+      "text": "Using violence in self-defence is justified.",
+      "value": -2,
+      "rationale": "Holmes rejects self-defence as a ground for violence, saying any violence can be justified on that ground, and Huxley rejects war even when used in self-defence; the early Christians are described as not lifting the sword in self-defence.",
+      "sources": [
+        "s8",
+        "s7"
+      ],
+      "quotes": [
+        {
+          "text": "Any form of violence can be justified on this ground.",
+          "source": "s8",
+          "where": "holmes-new-wars-for-old.txt, line 2451"
+        },
+        {
+          "text": "repudiates the war method as much when used in Self-Defence",
+          "source": "s7",
+          "where": "huxley-encyclopaedia-of-pacifism.txt, line 3722"
+        }
+      ]
+    },
+    {
+      "text": "Nonviolent resistance is a legitimate way to oppose injustice.",
+      "value": 2,
+      "rationale": "Huxley says the masses can resist oppression most effectively by non-violent tactics, and Holmes speaks of the perfect efficacy of the pacifist method of attack; the pacifist position endorses nonviolent resistance as the proper way to resist.",
+      "sources": [
+        "s7",
+        "s8"
+      ],
+      "quotes": [
+        {
+          "text": "It is by the use of non-violent tactics, including the refusal to work, to pay taxes, to buy certain classes of goods that the masses can resist oppression most effectively.",
+          "source": "s7",
+          "where": "huxley-encyclopaedia-of-pacifism.txt, line 4278"
+        },
+        {
+          "text": "illustrations of the perfect efficacy of the pacifist method of attack",
+          "source": "s8",
+          "where": "holmes-new-wars-for-old.txt, line 8696"
+        }
+      ]
+    },
+    {
+      "text": "International disputes should be settled by arbitration rather than force.",
+      "value": 2,
+      "rationale": "The IEP entry says pacifism calls for arbitration, surrender or migration to resolve disputes, and that conflicts should be dealt with through arbitration and compromise rather than violent means.",
+      "sources": [
+        "s6"
+      ],
+      "quotes": [
+        {
+          "text": "arbitration, surrender, or migration should be used to resolve disputes",
+          "source": "s6",
+          "where": "IEP pacifism entry, line 63"
+        },
+        {
+          "text": "conflicts which may arise should be dealt with through arbitration and compromise rather than with recourse to violent means",
+          "source": "s6",
+          "where": "IEP pacifism entry, line 101"
+        }
+      ]
+    }
+  ]
 }
