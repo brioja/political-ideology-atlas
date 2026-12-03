@@ -1,10 +1,11 @@
 {
   "id": "pragmatism",
   "name": "Pragmatism",
-  "auditedAt": "2026-11-09",
+  "auditedAt": "2026-12-03",
   "auditor": [
     "claude-sonnet-5-5",
-    "claude-opus-5-5"
+    "claude-opus-5-5",
+    "claude-haiku-5-5"
   ],
   "passes": [
     {
@@ -14,61 +15,34 @@
     {
       "auditor": "claude-opus-5-5",
       "auditedAt": "2026-11-09"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-12-03",
+      "gapException": "more than one key figure, so each figure can belong to one ideology (Brandon, 2026-12-02)"
     }
   ],
-  "rules": 5,
-  "summary": "Pragmatism is the philosophical tradition founded in the United States by Peirce, James and Dewey, which clarifies ideas by their practical consequences and treats knowledge and values as fallible results of inquiry. Its political side, chiefly Dewey's, holds that democracy is a way of life of shared inquiry and communication to be extended into workplaces and schools, rejects laissez-faire individualism and fixed natural rights, and favours experimental social reform through publicity, law and education. Its founders disagree on religion and war.",
-  "scope": "Classical American pragmatism as the Stanford and Internet Encyclopedias define it: Peirce, James and Dewey, with its political philosophy chiefly Dewey's (The Public and Its Problems, Democracy and Education, the Ethics written with Tufts, and his later liberalism as the Stanford entries report it) and James's popular essays. Neopragmatism (Rorty, Brandom), legal pragmatism, the second-generation reformers taken separately and the everyday sense of being 'pragmatic' are left out. Where James and Dewey take opposite positions the answer is a split.",
+  "rules": 8,
   "aliases": [],
   "keyFigures": [
     {
-      "first": "Charles Sanders",
-      "last": "Peirce",
-      "role": "Originator of the pragmatic maxim",
-      "wikipedia": "https://en.wikipedia.org/wiki/Charles_Sanders_Peirce",
-      "source": "s3",
-      "quote": "Charles Sanders Peirce (1839–1914), who first defined and defended the view"
-    },
-    {
-      "first": "William",
-      "last": "James",
-      "role": "Popularised pragmatism and its theory of truth",
-      "wikipedia": "https://en.wikipedia.org/wiki/William_James",
-      "source": "s3",
-      "quote": "his close friend and colleague William James (1842–1910), who further developed and ably popularized it"
-    },
-    {
       "first": "John",
       "last": "Dewey",
-      "role": "Pragmatist philosopher who developed its democratic and educational politics",
+      "role": "Pragmatist philosopher whose democratic, social and educational writings the defining sources present as the political strand of pragmatism",
       "wikipedia": "https://en.wikipedia.org/wiki/John_Dewey",
-      "source": "s3",
-      "quote": "under the immense influence of John Dewey (1859–1952)"
+      "evidence": [
+        {
+          "source": "s3",
+          "quote": "turned pragmatist philosophy more explicitly towards politics, education and other dimensions of social improvement, under the immense influence of John Dewey (1859–1952)"
+        },
+        {
+          "source": "s6",
+          "quote": "Although much of Dewey’s political writing is prompted by specific issues, his overall orientation is deeply shaped by his pragmatism"
+        }
+      ]
     }
   ],
   "wikipedia": "https://en.wikipedia.org/wiki/Pragmatism",
-  "furtherReading": [
-    {
-      "title": "Pragmatism (Stanford Encyclopedia of Philosophy)",
-      "url": "https://plato.stanford.edu/entries/pragmatism/",
-      "note": "A scholarly introduction to Peirce, James, Dewey and pragmatism's later revival."
-    },
-    {
-      "title": "Dewey's Political Philosophy (Stanford Encyclopedia of Philosophy)",
-      "url": "https://plato.stanford.edu/entries/dewey-political/",
-      "note": "Pragmatism's main political thinker on liberalism, freedom and democracy."
-    },
-    {
-      "title": "Pragmatism, by William James (Project Gutenberg)",
-      "url": "https://www.gutenberg.org/ebooks/5116",
-      "note": "James's popular lectures setting out the pragmatic method."
-    },
-    {
-      "title": "The Public and Its Problems, by John Dewey (Project Gutenberg)",
-      "url": "https://www.gutenberg.org/ebooks/71000",
-      "note": "Dewey's account of democracy, publics and experts."
-    }
-  ],
   "sources": [
     {
       "id": "s1",
@@ -107,15 +81,6 @@
       "usedFor": "Dewey's political thought, education, ethics and A Common Faith."
     },
     {
-      "id": "s5",
-      "kind": "reference",
-      "evidence": "words",
-      "title": "Pragmatism",
-      "author": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Pragmatism",
-      "usedFor": "Leads only; cited in earlier versions kept in review history."
-    },
-    {
       "id": "s6",
       "kind": "scholarly",
       "evidence": "words",
@@ -123,6 +88,14 @@
       "author": "Stanford Encyclopedia of Philosophy (Festenstein)",
       "url": "https://plato.stanford.edu/entries/dewey-political/",
       "usedFor": "Liberalism, freedom, democracy, experts, workers' rights and the socialized economy in Dewey's pragmatism."
+    },
+    {
+      "id": "s7",
+      "kind": "reference",
+      "title": "Pragmatism (Internet Encyclopedia of Philosophy)",
+      "author": "Internet Encyclopedia of Philosophy",
+      "url": "https://iep.utm.edu/pragmati/",
+      "usedFor": "Definition of pragmatism, its founders, and Dewey's preference for 'instrumentalism' as the name of his version."
     },
     {
       "id": "s8",
@@ -170,13 +143,13 @@
       "usedFor": "James's defence of religious faith."
     },
     {
-      "id": "s14",
+      "id": "s15",
       "kind": "primary",
       "evidence": "words",
-      "title": "Memories and Studies (The Moral Equivalent of War)",
-      "author": "William James",
-      "url": "https://www.gutenberg.org/ebooks/20768",
-      "usedFor": "James on war, pacifism, outlawing war and civic conscription of youth."
+      "title": "Human Nature and Conduct (John Dewey)",
+      "author": "John Dewey",
+      "url": "https://www.gutenberg.org/ebooks/41386",
+      "usedFor": "Dewey on habit, custom, social institutions, industry and the state."
     }
   ],
   "answers": {
@@ -220,10 +193,12 @@
     "ban-extremist-parties": {"value":null,"rationale":"","sources":[]},
     "ban-interest": {"value":null,"rationale":"","sources":[]},
     "ban-patents-on-life": {"value":null,"rationale":"","sources":[]},
+    "ban-spanking": {"value":null,"rationale":"","sources":[]},
     "basic-income": {"value":-1,"rationale":"The Ethics holds that everyone who receives from others should render some service, and that aid should come with self-help.","sources":["s12"]},
     "bound-labor": {"value":-2,"rationale":"The Ethics counts the emancipation of bodily movement from subjection to the will of others as the core of the history of personal liberty.","sources":["s12"]},
     "boycott-minority-shops": {"value":null,"rationale":"","sources":[]},
     "budget-needs-parliament": {"value":null,"rationale":"","sources":[]},
+    "build-apartments-freely": {"value":null,"rationale":"","sources":[]},
     "bypass-parties-groups": {"value":-1,"rationale":"The Ethics grants parties value in concentrating public opinion and calls for reforming and regulating party machinery, not bypassing it.","sources":["s12"]},
     "capital-controls": {"value":null,"rationale":"","sources":[]},
     "capitalism-adapts": {"value":null,"rationale":"","sources":[]},
@@ -273,13 +248,15 @@
     "country-wealth-only-from-land": {"value":null,"rationale":"","sources":[]},
     "courts-bound-by-majority": {"value":0,"rationale":"The Ethics regrets that courts are masters over the popular legislature, yet Dewey holds that majority rule is never merely majority rule and depends on minorities' chance to persuade; the sources point both ways.","sources":["s12","s2"]},
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
+    "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
     "culture-before-state": {"value":null,"rationale":"","sources":[]},
     "cultures-equal-different": {"value":-1,"rationale":"Democracy and Education ranks savage and civilized groups, explaining backward institutions rather than inferior capacities.","sources":["s10"]},
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":-1,"rationale":"The Ethics says capital punishment underlines society's failure to socialize its members and to face responsibility for the causes of crime.","sources":["s12"]},
-    "decide-locally": {"value":null,"rationale":"","sources":[]},
+    "decent-living-guarantee": {"value":null,"rationale":"","sources":[]},
+    "decide-locally": {"value":1,"rationale":"Dewey: \"Democracy must begin at home, and its home is the neighborly community.\"","sources":["s2"]},
     "defeat-communism": {"value":null,"rationale":"","sources":[]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
     "defend-planned-state": {"value":null,"rationale":"","sources":[]},
@@ -313,7 +290,7 @@
     "drastic-climate-action": {"value":null,"rationale":"","sources":[]},
     "duties-before-rights": {"value":0,"rationale":"The Ethics holds that rights and obligations are strictly correlative, neither coming before the other.","sources":["s12"]},
     "dynastic-succession": {"value":-2,"rationale":"Dewey held democracy to be a way of life resting on shared inquiry by all, which is incompatible with hereditary rule.","sources":["s2","s4"]},
-    "economic-freedom": {"value":null,"rationale":"","sources":[]},
+    "economic-freedom": {"value":-1,"rationale":"Dewey says mere release from outside control is \"formal and empty\" and that effective freedom requires \"positive control of the resources necessary to carry purposes into effect\"; he does not treat freedom of economic choice as the basis of political freedom.","sources":["s12"]},
     "economic-self-sufficiency": {"value":null,"rationale":"","sources":[]},
     "economy-in-majority-hands": {"value":null,"rationale":"","sources":[]},
     "educated-out-of-touch": {"value":1,"rationale":"Dewey argues that a specialised class of experts and high-brows is shut off from knowledge of the needs it is supposed to serve.","sources":["s2"]},
@@ -322,15 +299,18 @@
     "emergency-suspend-protections": {"value":null,"rationale":"","sources":[]},
     "empower-international-orgs": {"value":1,"rationale":"The Ethics calls an international state of federated humanity with its own laws and courts a small step forward, not a dream.","sources":["s12"]},
     "encourage-eccentricity": {"value":0,"rationale":"The Ethics wants a social order that encourages individual experiments since every advance begins in a minority of one, yet also expects education to leave the eccentric gradually to dwindle.","sources":["s12"]},
+    "end-colonial-rule": {"value":1,"rationale":"William James's chronology records that he \"Becomes active member of the Anti-Imperialist League, opposing U. S. policy in Philippines\".","sources":["s8"]},
     "end-foreign-alliances": {"value":null,"rationale":"","sources":[]},
     "end-racial-preferences": {"value":null,"rationale":"","sources":[]},
     "entrenched-bill-of-rights": {"value":-1,"rationale":"The Ethics says there are no absolute rights exempt from social restriction and criticises American constitutions for their distrust of popular cooperative action.","sources":["s12"]},
+    "enumerated-powers-only": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
     "equal-moral-worth": {"value":2,"rationale":"The Ethics calls the worth and dignity of every human being fundamental and embedded in democratic theory, and wants the poor to have real equality before the law.","sources":["s12"]},
     "equal-outcomes": {"value":-1,"rationale":"The Ethics calls it just to treat people unequally so far as their efforts are unequal, while equalising their start as far as possible.","sources":["s12"]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
     "ethnic-nation": {"value":-2,"rationale":"Dewey measures a democratic society by how far it overcomes barriers of class and race to free interaction, and he welcomes the mixing of races and religions in common schools.","sources":["s6","s10"]},
+    "ethnicity-statistics": {"value":null,"rationale":"","sources":[]},
     "every-country-ready-for-democracy": {"value":null,"rationale":"","sources":[]},
     "evolved-behavioural-sex-differences": {"value":null,"rationale":"","sources":[]},
     "exclude-trans-women-women-only-spaces": {"value":null,"rationale":"","sources":[]},
@@ -351,16 +331,18 @@
     "force-without-un": {"value":null,"rationale":"","sources":[]},
     "foreign-land-ownership": {"value":null,"rationale":"","sources":[]},
     "foreign-partition-plot": {"value":null,"rationale":"","sources":[]},
+    "foreign-policy-non-interference": {"value":null,"rationale":"","sources":[]},
     "foreign-residents-local-vote": {"value":null,"rationale":"","sources":[]},
     "foreign-takeover-block": {"value":null,"rationale":"","sources":[]},
+    "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[]},
     "four-day-week": {"value":null,"rationale":"","sources":[]},
     "free-basic-services-for-all": {"value":null,"rationale":"","sources":[]},
     "free-economic-experiment": {"value":1,"rationale":"Dewey treats institutions such as private property as questions for experimental inquiry under given conditions, and his democratic ideal as no institutional blueprint.","sources":["s6"]},
     "free-public-college": {"value":null,"rationale":"","sources":[]},
     "free-trade": {"value":null,"rationale":"","sources":[]},
     "free-trade-promotes-peace": {"value":null,"rationale":"","sources":[]},
-    "freedom-as-non-domination": {"value":null,"rationale":"","sources":[]},
-    "freedom-is-self-government-of-desire": {"value":null,"rationale":"","sources":[]},
+    "freedom-as-non-domination": {"value":1,"rationale":"Dewey defines external freedom as \"freedom from subjection to the will and control of others\", and contrasts it with the position of \"prisoner, slave, and serf, who have to carry out the will of others\".","sources":["s12"]},
+    "freedom-is-self-government-of-desire": {"value":1,"rationale":"Dewey describes effective freedom as requiring \"mental equipment with the trained powers of initiative and reflection requisite for free preference and for circumspect and far-seeing desires\".","sources":["s12"]},
     "freedom-to-discriminate": {"value":null,"rationale":"","sources":[]},
     "future-generations": {"value":1,"rationale":"The Ethics faults private management of forests and water power for ignoring the welfare of future generations.","sources":["s12"]},
     "gender-equality-agencies": {"value":null,"rationale":"","sources":[]},
@@ -374,13 +356,14 @@
     "government-encourage-intercultural-contact": {"value":1,"rationale":"Democracy and Education wants schools where youth of different races, religions and customs intermingle to create a broader environment for all.","sources":["s10"]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
     "gradual-change": {"value":1,"rationale":"The Ethics values free expression as the method of graduated and steady reconstruction instead of explosive change.","sources":["s12"]},
+    "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":null,"rationale":"","sources":[]},
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
     "hereditarian-race": {"value":-1,"rationale":"Democracy and Education holds that native differences in capacity are not enough to account for differences between peoples' cultures, which institutions explain.","sources":["s10"]},
     "heritable-defect-limits": {"value":null,"rationale":"","sources":[]},
     "historical-land-claim": {"value":null,"rationale":"","sources":[]},
-    "history-own-civilization": {"value":null,"rationale":"","sources":[]},
+    "history-own-civilization": {"value":-1,"rationale":"Dewey sets a \"conflict of a nationalistic and a wider social aim\" as a fundamental problem of education in a democratic society and speaks of \"the reconciliation of national loyalty, of patriotism, with superior devotion to the things which unite men in common ends\".","sources":["s10"]},
     "holocaust-denial": {"value":null,"rationale":"","sources":[]},
     "homeland-cultural-centre": {"value":null,"rationale":"","sources":[]},
     "homeland-spiritual-bond": {"value":null,"rationale":"","sources":[]},
@@ -405,6 +388,7 @@
     "industrial-civilization-disaster": {"value":-1,"rationale":"The Ethics holds that science and invention are making possible a society with greater freedom and power for all, with public goods placing much of what makes life worth living within everyone's reach.","sources":["s12"]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
+    "initiating-nondefensive-force-unjustified": {"value":null,"rationale":"","sources":[]},
     "institutions-fit-civilization": {"value":null,"rationale":"","sources":[]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":null,"rationale":"","sources":[]},
@@ -455,6 +439,8 @@
     "means-match-ends": {"value":null,"rationale":"","sources":[]},
     "media-academia-power": {"value":null,"rationale":"","sources":[]},
     "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
+    "military-force-beyond-defence": {"value":null,"rationale":"","sources":[]},
+    "military-force-for-human-rights": {"value":null,"rationale":"","sources":[]},
     "military-guardian-role": {"value":null,"rationale":"","sources":[]},
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
     "military-superiority": {"value":null,"rationale":"","sources":[]},
@@ -467,10 +453,12 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":0,"rationale":"James wants religious faiths to express themselves freely in the market-place as their experimental test, while Dewey seeks a secular common faith freed from religious institutions; the founders split.","sources":["s13","s4"]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
+    "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
     "nation-first": {"value":-1,"rationale":"The Ethics says the national state cannot be the final step toward an inclusive common good, since states still face one another with distrust and hatred.","sources":["s12"]},
     "national-church-status": {"value":null,"rationale":"","sources":[]},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
@@ -501,6 +489,7 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":-2,"rationale":"Dewey tied democracy to open communication and participation by all, which rules out party monopoly.","sources":["s2","s4"]},
@@ -530,10 +519,11 @@
     "person-over-state": {"value":1,"rationale":"The Ethics rejects the formula that subordinates the good of the part to the good of the whole, and Democracy and Education criticises subordinating individuals to the national state.","sources":["s12","s10"]},
     "personal-loyalty-rule": {"value":-2,"rationale":"The Ethics treats the shift from obedience to a personal ruler to obedience to an office representing the nation as what made government a moral act.","sources":["s12"]},
     "personal-possessions-private": {"value":null,"rationale":"","sources":[]},
-    "physical-labour-duty": {"value":1,"rationale":"James proposes conscripting the whole youthful population for some years of hard work in mines, fleets, road-building and the like.","sources":["s14"]},
+    "physical-labour-duty": {"value":null,"rationale":"","sources":[]},
     "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
     "political-decisions-consensus": {"value":null,"rationale":"","sources":[]},
     "political-elite-corrupt": {"value":null,"rationale":"","sources":[]},
+    "political-violence-legitimate": {"value":null,"rationale":"","sources":[]},
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
@@ -541,6 +531,7 @@
     "population-causes-poverty": {"value":null,"rationale":"","sources":[]},
     "population-transfer": {"value":null,"rationale":"","sources":[]},
     "positive-liberty": {"value":2,"rationale":"Dewey defines liberty today as liberation from material insecurity and from the coercions that keep multitudes from the cultural resources at hand, a positive and not merely negative freedom.","sources":["s6"]},
+    "power-shapes-accepted-knowledge": {"value":null,"rationale":"","sources":[]},
     "power-sharing-divided-societies": {"value":null,"rationale":"","sources":[]},
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
@@ -552,7 +543,7 @@
     "price-stability-first": {"value":null,"rationale":"","sources":[]},
     "priority-to-poor": {"value":null,"rationale":"","sources":[]},
     "private-courts-defense": {"value":null,"rationale":"","sources":[]},
-    "production-for-use": {"value":null,"rationale":"","sources":[]},
+    "production-for-use": {"value":1,"rationale":"Dewey on socialists' aim that industry \"should cease to be regulated by desire for private profit and should function for the benefit of producers and consumers, instead of being sidetracked to the advantage of financiers and stockholders\", and on production divorced from ends: \"Those who fix the \\\"ends\\\" for production are in control\".","sources":["s2","s15"]},
     "profit-exploitation": {"value":null,"rationale":"","sources":[]},
     "prohibit-child-medical-transition": {"value":null,"rationale":"","sources":[]},
     "promote-democracy-abroad": {"value":null,"rationale":"","sources":[]},
@@ -569,6 +560,7 @@
     "public-money-creation": {"value":null,"rationale":"","sources":[]},
     "public-ownership": {"value":1,"rationale":"The Ethics says public lighting, water works, parks, libraries and schools have proved better than private provision, and the Stanford entry reports Dewey's later case for a socialized economy.","sources":["s12","s6"]},
     "public-service-media": {"value":null,"rationale":"","sources":[]},
+    "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
     "punish-blasphemy": {"value":-2,"rationale":"The Ethics counts freedom of conscience and of worship among the liberties won against spiritual authority.","sources":["s12"]},
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
     "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
@@ -579,12 +571,14 @@
     "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
     "racial-pride": {"value":null,"rationale":"","sources":[]},
     "racial-segregation-law": {"value":-2,"rationale":"Dewey wants schools where youth of different races and religions intermingle, and judges societies by how far they remove barriers of race to free interaction.","sources":["s10","s6"]},
+    "racial-superiority": {"value":null,"rationale":"","sources":[]},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
     "reason-over-faith": {"value":0,"rationale":"James defends the right to religious faith ahead of evidence in The Will to Believe, while Dewey asks for devotion to intelligence and rejects supernatural belief; the founders split.","sources":["s13","s4"]},
     "recall-officials": {"value":null,"rationale":"","sources":[]},
     "recallable-delegates": {"value":null,"rationale":"","sources":[]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
+    "recognize-territorial-claims-from-conquest": {"value":null,"rationale":"","sources":[]},
     "reduce-immigration": {"value":null,"rationale":"","sources":[]},
     "refugee-return": {"value":null,"rationale":"","sources":[]},
     "refuse-lender-austerity": {"value":null,"rationale":"","sources":[]},
@@ -626,12 +620,13 @@
     "restrict-strikes-picketing": {"value":-1,"rationale":"The Stanford entry reports Dewey arguing for workers' right to take strike action.","sources":["s6"]},
     "restrict-technology-exports-to-rivals": {"value":null,"rationale":"","sources":[]},
     "restructure-world-economy": {"value":null,"rationale":"","sources":[]},
-    "results-over-ideology": {"value":2,"rationale":"Judging ideas by practical consequences is the pragmatic maxim itself.","sources":["s1","s3","s5"]},
+    "results-over-ideology": {"value":2,"rationale":"Dewey's standard is consequences: \"the measure of the worth of any social institution, economic, domestic, political, legal, religious, is its effect in enlarging and improving experience\" (s6 quoting Democracy and Education), and he rejects \"ready-made principles to be imposed upon particulars\" (s6, Reconstruction in Philosophy).","sources":["s6","s12"]},
     "return-lost-territory": {"value":null,"rationale":"","sources":[]},
     "return-to-foraging": {"value":null,"rationale":"","sources":[]},
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
     "reunify-divided-nation": {"value":null,"rationale":"","sources":[]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
+    "revolution-legitimate": {"value":null,"rationale":"","sources":[]},
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
@@ -660,6 +655,7 @@
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":-1,"rationale":"Dewey rejects a priori assumptions about human nature and treats such concepts as fallible and open to reconstruction.","sources":["s4"]},
     "shared-marital-authority": {"value":2,"rationale":"The Ethics rejects the husband's authority as a person and holds that relations founded on equality are no less stable than those founded on subordination.","sources":["s12"]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":-1,"rationale":"Dewey treated moral problems as conflicts of goods needing ongoing inquiry, not a single reasoned good.","sources":["s3","s4"]},
@@ -667,7 +663,7 @@
     "single-unit-for-people": {"value":null,"rationale":"","sources":[]},
     "slavery-not-civil-war-cause": {"value":null,"rationale":"","sources":[]},
     "slavery-reparations": {"value":null,"rationale":"","sources":[]},
-    "small-step-social-reform": {"value":null,"rationale":"","sources":[]},
+    "small-step-social-reform": {"value":-1,"rationale":"Dewey treats reverence for an inherited state form as an obstacle: \"The belief in political fixity, of the sanctity of some form of state consecrated by the efforts of our fathers and hallowed by tradition, is one of the stumbling-blocks in the way of orderly and directed change\".","sources":["s2"]},
     "smash-state-machine": {"value":null,"rationale":"","sources":[]},
     "social-market-economy": {"value":null,"rationale":"","sources":[]},
     "socialism-needs-revolutionary-war": {"value":null,"rationale":"","sources":[]},
@@ -706,14 +702,18 @@
     "taxation-theft": {"value":-2,"rationale":"The Ethics holds that there are no absolute rights and that even bought land is held subject to public registration and taxation.","sources":["s12"]},
     "tech-solves-problems": {"value":null,"rationale":"","sources":[]},
     "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
+    "technology-design-reflects-political-interests": {"value":null,"rationale":"","sources":[]},
     "term-limits": {"value":null,"rationale":"","sources":[]},
-    "territorial-expansion": {"value":-1,"rationale":"James was an active member of the Anti-Imperialist League against US policy in the Philippines and mocks the claim that nations must expand or shrink.","sources":["s8","s14"]},
+    "territorial-expansion": {"value":null,"rationale":"","sources":[]},
+    "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
     "total-state": {"value":-2,"rationale":"The Ethics rejects the collectivist formula that subordinates the individual to a static social whole and says a just order does not aim at intellectual and moral subordination.","sources":["s12"]},
     "totalitarianisms-equivalent": {"value":null,"rationale":"","sources":[]},
     "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
     "traditional-family": {"value":null,"rationale":"","sources":[]},
     "treaties-binding": {"value":null,"rationale":"","sources":[]},
+    "troops-home-from-abroad": {"value":null,"rationale":"","sources":[]},
+    "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
     "unbreakable-encryption": {"value":null,"rationale":"","sources":[]},
     "unbroken-national-continuity": {"value":null,"rationale":"","sources":[]},
     "uniform-civil-code": {"value":null,"rationale":"","sources":[]},
@@ -721,17 +721,19 @@
     "unions-good": {"value":1,"rationale":"The Stanford entry reports that Dewey argued for strengthening workers' rights to form and join unions and to strike.","sources":["s6"]},
     "unions-run-economy": {"value":null,"rationale":"","sources":[]},
     "universal-healthcare": {"value":null,"rationale":"","sources":[]},
-    "universal-morality": {"value":-1,"rationale":"Dewey rejected fixed objective moral authority and treated values as experimental hypotheses, though he did not embrace relativism.","sources":["s3","s5"]},
+    "universal-morality": {"value":-2,"rationale":"Dewey rejects absolutism: \"A second sort of absolutism that Dewey rejects is the idea that there is a fixed and ahistorical standard of social evaluation\", and \"Moral theories are generated in contingent historical circumstances\".","sources":["s6"]},
     "unjust-law-not-binding": {"value":null,"rationale":"","sources":[]},
     "unlimited-reelection": {"value":null,"rationale":"","sources":[]},
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
     "unreligious-rulers-fought": {"value":null,"rationale":"","sources":[]},
     "vanguard-party": {"value":null,"rationale":"","sources":[]},
+    "voluntary-union-payments-at-work": {"value":null,"rationale":"","sources":[]},
     "vote-at-sixteen": {"value":null,"rationale":"","sources":[]},
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
     "voter-id": {"value":null,"rationale":"","sources":[]},
     "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
-    "war-builds-character": {"value":0,"rationale":"James grants that war has been the only force that disciplines a whole community, while the Ethics dismisses the claim that war prevents moral degeneration as unmitigated nonsense.","sources":["s14","s12"]},
+    "war-builds-character": {"value":null,"rationale":"","sources":[]},
+    "war-by-public-vote": {"value":null,"rationale":"","sources":[]},
     "wealth-concentration-endangers-liberty": {"value":1,"rationale":"The Ethics says great fortunes exert pressure on politics and that society must ask how much power may safely be left to any individual.","sources":["s12"]},
     "welfare-for-citizens": {"value":null,"rationale":"","sources":[]},
     "widespread-small-property": {"value":null,"rationale":"","sources":[]},
@@ -757,7 +759,6 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "missingStatements": [],
   "reviews": [
     {
       "kind": "silence",
@@ -796,5 +797,44 @@
       "nulled": 1
     }
   ],
-  "notes": "Later pass (search traffic: closest ideology of James Talarico, pre-rules audit) bringing the audit to rules 5; every statement checked, candidates included. Read in full or searched by theme: the Stanford entries on pragmatism, Dewey, Dewey's political philosophy and James; the Internet Encyclopedia entries on pragmatism and Dewey; James's Pragmatism, The Will to Believe and Memories and Studies (The Moral Equivalent of War); Dewey's The Public and Its Problems, Democracy and Education, Reconstruction in Philosophy, Human Nature and Conduct, German Philosophy and Politics; Dewey and Tufts's Ethics (1908), whose Part III covers rights, punishment, the state, parties, the economic order, property, taxation, the family and international federation. Themes searched: economy, government, liberty, society, world (war, nationalism, international organisation), culture and religion, ecology, technology and means. Dewey's later political books (Liberalism and Social Action, Individualism Old and New, Freedom and Culture, A Common Faith) are lending-only on archive.org, so they are used through the Stanford entries. The Ethics expressly declines to argue the initiative, referendum, recall, divorce law and the closed shop, which stay null; Seager's appended programme of social legislation is not used. James and Dewey split on religious faith and on war, which are answered 0. Most earlier answers were inferences from Dewey's general democratic ideal and are null; IEP notes Dewey's social theory is programmatic rather than substantive, so many specific policy statements stay null. The local corpora hold no further pragmatist political texts beyond those listed."
+  "summary": "Pragmatism is a philosophical tradition that began in the United States around 1870 with Charles Sanders Peirce and William James, and treats language and thought as tools for inquiry, prediction and action. Its second generation, led by John Dewey and Jane Addams, turned it towards politics and education: democracy as a social ideal, a critique of laissez-faire liberal individualism, and support for a socialised economy. The profile rests on the political, social and educational writings of Dewey and on the scholarship on the tradition.",
+  "scope": "The classical American pragmatism of Peirce, James and Dewey (c. 1870 to the 1950s), represented through the political, social and educational writings of John Dewey (the key figure) and through the texts of James and Peirce only where the defining sources tie them to the tradition. Excludes neopragmatism (Rorty, Putnam, Quine's analytic pragmatism), C. I. Lewis's conceptual pragmatism, French pragmatism (Boltanski, Latour), Peirce's own renamed 'pragmaticism', and the later influence of pragmatist ideas in other fields where no political position is stated. Psychology and education texts count only where they state a political or social position.",
+  "furtherReading": [
+    {
+      "title": "Pragmatism (Stanford Encyclopedia of Philosophy)",
+      "url": "https://plato.stanford.edu/entries/pragmatism/",
+      "note": "Scholarly overview of the tradition, its founders and its later political and educational strands."
+    },
+    {
+      "title": "Dewey's Political Philosophy (Stanford Encyclopedia of Philosophy)",
+      "url": "https://plato.stanford.edu/entries/dewey-political/",
+      "note": "How Dewey's pragmatism shaped his views on democracy, liberalism, the economy and experts."
+    },
+    {
+      "title": "Pragmatism (Internet Encyclopedia of Philosophy)",
+      "url": "https://iep.utm.edu/pragmati/",
+      "note": "A shorter reference account of the movement and its main figures."
+    },
+    {
+      "title": "Pragmatism, a New Name for Some Old Ways of Thinking (William James), Project Gutenberg",
+      "url": "https://www.gutenberg.org/ebooks/5116",
+      "note": "James's 1907 lectures, the text that popularised the name."
+    }
+  ],
+  "keyWorks": [
+    {
+      "title": "Pragmatism: A New Name for Some Old Ways of Thinking",
+      "work": "s1",
+      "evidence": [
+        {
+          "source": "s3",
+          "quote": "When William James published a series of lectures on ‘Pragmatism: A New Name for Some Old Ways of Thinking’ in 1907, he began by identifying ‘The Present Dilemma in Philosophy’ (1907: 9ff), a fundamental and apparently irresoluble clash between two ways of thinking, which he promised pragmatism would overcome."
+        },
+        {
+          "source": "s7",
+          "quote": "James went on to publish The Will to Believe and Other Essays in Popular Philosophy (1896), The Varieties of Religious Experience (1902), Pragmatism: A New Name for Some Old Ways of Thinking (1907), and The Meaning of Truth: A Sequel to Pragmatism (1909)."
+        }
+      ]
+    }
+  ]
 }
