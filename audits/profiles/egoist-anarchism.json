@@ -1,28 +1,12 @@
 {
   "id": "egoist-anarchism",
   "name": "Egoist anarchism",
-  "auditedAt": "2026-11-25",
-  "auditor": "claude-sonnet-5-5",
-  "summary": "Egoist anarchism, drawn from Max Stirner's The Ego and Its Own, makes the unique individual's own interest the only standard and denies that state, society, morality, God or humanity has any claim on them. It holds that right is only power, that property is what one can take and keep, and that individuals should deal with each other in shifting voluntary unions of egoists instead of under law or any ruler. It rejects both the state and the moral and collective creeds of liberals, nationalists and communists as spooks.",
-  "scope": "Egoist anarchism (anarcho-egoism): the anarchist strand that starts from Max Stirner's The Ego and Its Own (1844), as the defining sources present it: Stirner's rejection of the state, morality and society as 'spooks' over the unique individual, his union of egoists, the egoist anarchism of Benjamin Tucker's circle after he dropped natural rights, James L. Walker's The Philosophy of Egoism, Dora Marsden's 'egoist anarchism', and Sidney E. Parker's later Stirnerite individualism (SEP; D'Amato on Parker; Parker's own essays). Excludes natural-rights individualism (Spooner, early Tucker), anarcho-capitalism and rational (Randian) egoism, Nietzschean might-makes-right writers, and illegalism as a practice (Parry's book on the Bonnot gang describes it, not egoist anarchism by name). Parker himself later held egoism and anarchism irreconcilable, so the label is contested among egoists.",
-  "wikipedia": "https://en.wikipedia.org/wiki/Egoist_anarchism",
-  "furtherReading": [
-    {
-      "title": "Max Stirner (Stanford Encyclopedia of Philosophy)",
-      "url": "https://plato.stanford.edu/entries/max-stirner/",
-      "note": "Scholarly guide to ownness, the union of egoists and Stirner's attack on liberalism and humanism."
-    },
-    {
-      "title": "The Ego and Its Own (Project Gutenberg)",
-      "url": "https://www.gutenberg.org/files/34580/34580-h/34580-h.htm",
-      "note": "The founding text, free online."
-    },
-    {
-      "title": "The Philosophy of Egoism (James L. Walker)",
-      "url": "https://theanarchistlibrary.org/library/james-l-walker-the-philosophy-of-egoism",
-      "note": "A short, clear egoist book that is easier to read than Stirner."
-    }
+  "auditedAt": "2026-12-03",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
   ],
+  "wikipedia": "https://en.wikipedia.org/wiki/Egoist_anarchism",
   "sources": [
     {
       "id": "s1",
@@ -49,12 +33,36 @@
       "usedFor": "Ownness, the union of egoists, denial of political obligation, critique of liberalism, humanism and religion; Stirner's followers (Walker, Marsden, Tucker)."
     },
     {
-      "id": "s5",
+      "id": "s6",
+      "kind": "scholarly",
+      "title": "Max Stirner's Dialectical Egoism: A New Interpretation",
+      "author": "John F. Welsh (Lexington Books, 2010)",
+      "url": "https://archive.org/download/JohnF.WelshMaxStirnersDialecticalEgoismANewInterpretation/John%20F.%20Welsh%20-%20Max%20Stirner%27s%20Dialectical%20Egoism%20-%20A%20New%20Interpretation.pdf",
+      "usedFor": "Scholarly account of Stirner and of Walker's egoist anarchism (chapter 5, Walker: 'egoistic anarchist'; the book's publication history of The Philosophy of Egoism)."
+    },
+    {
+      "id": "s8",
       "kind": "secondary",
-      "title": "Sidney Parker, Egoist: Against All Systems",
-      "author": "David S. D'Amato (Libertarianism.org)",
-      "url": "https://www.libertarianism.org/columns/sidney-parker-egoist-against-all-systems",
-      "usedFor": "What egoist anarchism holds as against libertarianism: rejection of all morality and systems, society as enemy of the individual, union of egoists, Tucker, Marsden, Walker."
+      "title": "James L. Walker, Philosopher of Egoism",
+      "author": "David S. D'Amato (Libertarianism.org, 2020)",
+      "url": "https://www.libertarianism.org/articles/james-l-walker-philosopher-egoism",
+      "usedFor": "Walker's egoist anarchism in Liberty: its relation to Stirner, contract, and its distinction from the natural-rights anarchism of Tucker's critics."
+    },
+    {
+      "id": "s9",
+      "kind": "primary",
+      "title": "The Philosophy of Egoism (1905 edition, facsimile scan)",
+      "author": "James L. Walker (ed. Katherine Walker; scan on archive.org)",
+      "url": "https://archive.org/details/JamesL.WalkerThePhilosophyOfEgoismimposedForZinePrinting",
+      "usedFor": "Walker's own text, including the Replogle biographical sketch crediting Walker with the name Egoistic Anarchism."
+    },
+    {
+      "id": "s10",
+      "kind": "scholarly",
+      "title": "From Feminism to Egoism: A Part from Max Stirner's Dialectical Egoism",
+      "author": "John F. Welsh (The Anarchist Library, 2017; from a 2010 text)",
+      "url": "https://theanarchistlibrary.org/library/john-f-welsh-from-feminism-to-egoism.muse",
+      "usedFor": "Dora Marsden's egoist critique of suffragism and feminism in The Freewoman, The New Freewoman and The Egoist: the guild doctrine, marriage and state protection of women, women's property, and the freewoman."
     }
   ],
   "answers": {
@@ -63,7 +71,7 @@
     "abolish-division-of-labor": {"value":-1,"rationale":"Stirner criticises the communists' claims about labor but has no program on division of labor; voluntary exchange of services in Walker is compatible with it.","sources":["s1"]},
     "abolish-hereditary-privilege": {"value":1,"rationale":"Stirner attacks inherited rank as sacred, but he also denies equal rights; egoists would end privilege backed by law and take what they can from it.","sources":["s1"]},
     "abolish-income-tax": {"value":null,"rationale":"","sources":[]},
-    "abolish-ip": {"value":null,"rationale":"","sources":[]},
+    "abolish-ip": {"value":1,"rationale":"D'Amato: Walker \"offers familiar libertarian broadsides against intellectual property\" and \"exposes the absurdities that define intellectual property law\" (s8, paragraph 28). Walker's own book does not discuss IP in the scan, so this rests on D'Amato's account of his Liberty writings.","sources":["s8"]},
     "abolish-legal-marriage": {"value":1,"rationale":"Stirner traces the marriage law's penalty to the fixed idea of sacred marriage (Part II, 'My Power'), and Walker (ch. on marriage) calls the social sanction behind it 'not Egoism, but its opposite'.","sources":["s1","s2"]},
     "abolish-money-wages": {"value":-1,"rationale":"Stirner attacks communism as setting up a new sacred claim and says the producer enjoys what they take; Walker assumes contract and exchange, so abolition of wages is no goal.","sources":["s1"]},
     "abolish-police-prisons": {"value":1,"rationale":"Stirner attacks punishment and the state's monopoly of force, and Walker allows self-defence by individuals, so safety would come from voluntary arrangements.","sources":["s1","s2"]},
@@ -146,7 +154,7 @@
     "constitution-recognises-indigenous-nations": {"value":-2,"rationale":"Stirner rejects constitutions and collective nations as claims over the individual (Part II, 'My Intercourse'; 'My Power', on nationality).","sources":["s1"]},
     "constitutional-jury-trial": {"value":-2,"rationale":"Stirner lists trial by jury among the causes liberals make 'sacred' (Part I, 'Wheels in the Head'), and he rejects a constitution as a ruling arrangement (Part II, 'My Intercourse', the insurgent 'strives to become constitutionless').","sources":["s1"]},
     "consumerism-harmful": {"value":null,"rationale":"","sources":[]},
-    "cooperative-communities": {"value":null,"rationale":"","sources":[]},
+    "cooperative-communities": {"value":-2,"rationale":"Stirner rejects communal ownership: \"According to the Communists' opinion the commune should be proprietor. On the contrary, I am proprietor\" (Part Two, Gutenberg lines 9348–9400, on communism), and calls the community of goods a \"mind of dependence\" (same passage). D'Amato says Walker \"contemplates a union of egoists as against a society of men\" (s8, paragraph 27), a voluntary union rather than a community holding property in common.","sources":["s1","s8"]},
     "corporate-influence": {"value":null,"rationale":"","sources":[]},
     "corporatist-bargaining": {"value":-2,"rationale":"State-recognized bodies that fix wages and prices subordinate individuals to a collective and the state.","sources":["s1"]},
     "correct-racial-injustice": {"value":null,"rationale":"","sources":[]},
@@ -168,7 +176,7 @@
     "defensive-jihad-duty": {"value":-2,"rationale":"Egoists deny any religious or moral duty binding the individual (Walker), though resisting invaders for one's own interest is allowed; the statement's obligation is what is rejected.","sources":["s1","s2"]},
     "deference-to-leading-power": {"value":-2,"rationale":"Stirner rejects any sacred authority above the ego, so ritual submission and tribute to a leading power is ruled out.","sources":["s1","s3"]},
     "delink-world-market": {"value":-1,"rationale":"State policy of national economic separation is a collective program egoists reject; they have no position on trade ties except free contact.","sources":["s1"]},
-    "democracy-becomes-oligarchy": {"value":null,"rationale":"","sources":[]},
+    "democracy-becomes-oligarchy": {"value":1,"rationale":"Walker held that the few who rule \"popes, kings, presidents, legislators, judges, and generals\" rule only because \"other people are in confusion\" (D'Amato, paragraph on Walker's view of rulers). He also says republicans \"set up an aristocracy of office-holders and of wealth\" (The Philosophy of Egoism, p. 51). Walker holds that power ends up with a few, but \"inevitably\" is not his word.","sources":["s8","s9"]},
     "democracy-best": {"value":-2,"rationale":"Stirner calls democracy \"anthropocracy\" and denies that even a unanimous vote binds the egoist; majority rule is another ruling power.","sources":["s1"]},
     "democracy-is-procedure": {"value":-2,"rationale":"Stirner rejects the state and representative government as a ruler over the unique one, so a government elected in free votes is no less a despotism.","sources":["s1"]},
     "democracy-needs-political-clash": {"value":null,"rationale":"","sources":[]},
@@ -194,7 +202,7 @@
     "domination-women-nature": {"value":null,"rationale":"","sources":[]},
     "drastic-climate-action": {"value":-2,"rationale":"Drastic government action is state coercion in service of a collective cause; egoists would not accept it as binding, though they might choose to act for their own reasons.","sources":["s1"]},
     "duties-before-rights": {"value":-2,"rationale":"Walker: \"Moralistic Duty is the hardened dregs of fear\"; Stirner denies duties to community.","sources":["s2"]},
-    "dynastic-succession": {"value":null,"rationale":"","sources":[]},
+    "dynastic-succession": {"value":-2,"rationale":"Walker in the chapter on aristocracy: \"a reflecting man must despise an hereditary system\", because to pass power to one son \"he must consent to place his other sons in an inferior position\" (scan, around lines 2595–2601).","sources":["s9"]},
     "economic-freedom": {"value":1,"rationale":"Egoists want no state rule over exchange, which is close to this; but Stirner treats freedom as less than ownness and makes no claim about political freedom's dependence.","sources":["s2"]},
     "economic-self-sufficiency": {"value":-2,"rationale":"An imperial bloc closed to trade serves the state and nation at the individual's expense.","sources":["s1"]},
     "economy-in-majority-hands": {"value":-2,"rationale":"Stirner rejects nationalism and holds that the state is despotism, so a national-majority claim over economic life has no standing.","sources":["s1","s3"]},
@@ -204,9 +212,11 @@
     "emergency-suspend-protections": {"value":-2,"rationale":"A state is a despotism with no right to anything, so the egoist denies it any emergency claim on individuals; protections are only worth what power backs them.","sources":["s1"]},
     "empower-international-orgs": {"value":null,"rationale":"","sources":[]},
     "encourage-eccentricity": {"value":2,"rationale":"Stirner's ownness is uniqueness against conformity and custom, which he treats as a spook as binding as law.","sources":["s1"]},
+    "end-colonial-rule": {"value":null,"rationale":"","sources":[]},
     "end-foreign-alliances": {"value":1,"rationale":"Alliances and foreign garrisons serve states; ending them reduces state power, though egoists would want to end the states.","sources":["s1"]},
     "end-racial-preferences": {"value":0,"rationale":"Egoists oppose state use of race in either direction and also state anti-discrimination programs; split.","sources":["s1"]},
     "entrenched-bill-of-rights": {"value":-2,"rationale":"Stirner denies rights exist beyond power; a written bill is another sacred law over the ego.","sources":["s1"]},
+    "enumerated-powers-only": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":-2,"rationale":"Stirner denies that nature, humanity or any cause is owed the ego's interest, so freedom does not yield to an environmental duty.","sources":["s1","s2"]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
     "equal-moral-worth": {"value":-1,"rationale":"Stirner rejects \"Man\" and equality as sacred ideals and holds that each is unique with only the rights they can take; he denies equal rights as a moral claim.","sources":["s1"]},
@@ -242,10 +252,10 @@
     "free-basic-services-for-all": {"value":-2,"rationale":"Stirner treats the State as a sacred fixed idea claiming the individual's obedience and denies it any claim over him (Part II, 'My Power' and 'My Intercourse', on right, law and the State).","sources":["s1"]},
     "free-economic-experiment": {"value":null,"rationale":"","sources":[]},
     "free-public-college": {"value":null,"rationale":"","sources":[]},
-    "free-trade": {"value":null,"rationale":"","sources":[]},
+    "free-trade": {"value":1,"rationale":"D'Amato: Walker \"understood the manifold benefits of trade and the division and specialization of labor\", and \"anarchists favor the freest possible conception of free trade\" (s8, paragraph 28). The source does not say free trade benefits everyone in the long run, so the value is weaker than full agreement.","sources":["s8"]},
     "free-trade-promotes-peace": {"value":null,"rationale":"","sources":[]},
     "freedom-as-non-domination": {"value":0,"rationale":"Egoists reject domination, but treat freedom as less important than ownness and say that the power to interfere matters as power, not as a right; split.","sources":["s3"]},
-    "freedom-is-self-government-of-desire": {"value":null,"rationale":"","sources":[]},
+    "freedom-is-self-government-of-desire": {"value":1,"rationale":"Walker identifies egoism with \"interior liberty\" (scan, around line 2519) and says that learned habits of inquiry \"give the intellect mastery of itself and of the emotions which had enslaved it\" (scan, around lines 1052–1055). He does not say freedom is only this, so the answer is weak.","sources":["s9"]},
     "freedom-to-discriminate": {"value":2,"rationale":"Voluntary association in both directions is the egoist's basis; Walker holds no one may be compelled in contract or union, so owners and others may refuse.","sources":["s2"]},
     "future-generations": {"value":-2,"rationale":"Duty to humanity or posterity is a moral spook for Stirner; the egoist owes nothing to anyone and acts only from own interest.","sources":["s1","s3"]},
     "gender-equality-agencies": {"value":-2,"rationale":"Egoists reject the state and its bureaucracies of any kind, so a state agency for any goal has no legitimacy.","sources":["s1"]},
@@ -291,7 +301,7 @@
     "industrial-civilization-disaster": {"value":-1,"rationale":"Egoism has no critique of industrial civilization as such; a spook-centered analysis does not fit, though some individualists were hostile to modern society.","sources":["s1"]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":1,"rationale":"Egoists favour shifting voluntary unions with no permanent organisation or binding duty.","sources":["s1","s3"]},
-    "initiating-nondefensive-force-unjustified": {"value":null,"rationale":"","sources":[]},
+    "initiating-nondefensive-force-unjustified": {"value":-1,"rationale":"Stirner: \"Morality is incompatible with egoism\" (Part Two, Gutenberg line 6538); Walker: \"Egoism, on the contrary, regards conscience as superstition\" (scan, around line 2238). Neither addresses force directly; the egoist rejects the moral wrongness the statement asserts.","sources":["s1","s9"]},
     "institutions-fit-civilization": {"value":null,"rationale":"","sources":[]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":-2,"rationale":"Stirner rejects religion and the state's claim to regulate unions of individuals, so a law restricting marriage between faiths is an unjustified imposition.","sources":["s1","s3"]},
@@ -333,7 +343,7 @@
     "mandatory-environmental-reporting": {"value":-2,"rationale":"Stirner treats the State as a sacred fixed idea claiming the individual's obedience and denies it any claim over him (Part II, 'My Power' and 'My Intercourse', on right, law and the State).","sources":["s1"]},
     "mandatory-sentences": {"value":null,"rationale":"","sources":[]},
     "market-under-party-rule": {"value":null,"rationale":"","sources":[]},
-    "markets-allocate-better": {"value":null,"rationale":"","sources":[]},
+    "markets-allocate-better": {"value":1,"rationale":"Walker defines anarchy as \"the regulation of business altogether by voluntary and mutual contract\" (The Philosophy of Egoism, p. 14). This favours voluntary exchange over state regulation of business; the source makes no direct comparison of how well markets and governments allocate resources.","sources":["s9"]},
     "martyrs-honoured": {"value":-2,"rationale":"Stirner treats the nation and sacrifice for causes as spooks, so sacred honours for national dead are fixed-idea veneration.","sources":["s1","s3"]},
     "mass-culture-pacifies": {"value":1,"rationale":"Stirner sees conformity to the sacred and public opinion as binding people; he does not argue about modern media.","sources":["s1"]},
     "material-conditions-drive-history": {"value":-1,"rationale":"Stirner presents history as the history of ideas possessing people, yet the egoist rejects the determinism of material forces over the unique ego.","sources":["s1"]},
@@ -342,7 +352,7 @@
     "means-match-ends": {"value":null,"rationale":"","sources":[]},
     "media-academia-power": {"value":0,"rationale":"Egoists have no position; Stirner attacked humanist and liberal intellectuals as ideologues but did not weigh their power against elected officials.","sources":["s1"]},
     "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
-    "military-force-beyond-defence": {"value":null,"rationale":"","sources":[]},
+    "military-force-beyond-defence": {"value":-1,"rationale":"Walker lists as unacceptable \"a community or political or social state which departs from the rule of self-defence and self-aggrandizement\" (The Philosophy of Egoism, p. 22). He opposes force beyond self-defence, but does not address national defence policy directly.","sources":["s9"]},
     "military-force-for-human-rights": {"value":-2,"rationale":"Stirner scorns causes of 'Man' and 'humanity' as spooks (Part I, 'The Free', humane liberalism), so no state owes force abroad for human rights.","sources":["s1"]},
     "military-guardian-role": {"value":-2,"rationale":"The military ruling as guardian of order is a state despotism.","sources":["s1"]},
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
@@ -375,11 +385,11 @@
     "nature-as-capital": {"value":null,"rationale":"","sources":[]},
     "nature-intrinsic-value": {"value":-1,"rationale":"Stirner treats the world as property to use and denies sacred essences; he would not grant nature value apart from the owner's interest.","sources":["s1"]},
     "negative-income-tax": {"value":null,"rationale":"","sources":[]},
-    "neither-capitalism-nor-communism": {"value":null,"rationale":"","sources":[]},
+    "neither-capitalism-nor-communism": {"value":1,"rationale":"Stirner calls communism a dependence that \"is itself again a State\" (Part Two, \"The Owner\": \"what it intends is itself again a State\"). D'Amato says Walker \"regarded the capitalist economy as a system of monopoly and 'organized plunder'\" (s8). Each system is rejected, though neither source names a positive basis for society.","sources":["s1","s8"]},
     "never-kill-self-defence": {"value":-2,"rationale":"Walker rejects moral duty and allows self-defence, and Stirner holds that no moral law binds the individual, so killing an attacker is not wrong.","sources":["s2","s1"]},
     "night-watchman-state": {"value":-2,"rationale":"Even a minimal state is a despotism for Stirner; egoists want none.","sources":["s1"]},
     "no-bailouts": {"value":1,"rationale":"State aid taken from taxpayers to prop up firms is an exaction; egoists oppose it though from anti-statism not market principle.","sources":["s1"]},
-    "no-business-privileges": {"value":null,"rationale":"","sources":[]},
+    "no-business-privileges": {"value":1,"rationale":"D'Amato: Walker was \"Ever opposed to monopoly privileges and protections\" and regarded the capitalist economy as a system of monopoly and \"organized plunder\" (s8, paragraph 28).","sources":["s8"]},
     "no-central-bank": {"value":null,"rationale":"","sources":[]},
     "no-denominational-politics": {"value":null,"rationale":"","sources":[]},
     "no-duty-to-obey": {"value":2,"rationale":"Stirner and Walker deny any moral or political obligation to obey law as such; only power and interest bind.","sources":["s1","s3"]},
@@ -392,7 +402,7 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":-2,"rationale":"Duty of the privileged is moral obligation, rejected by Walker and Stirner alike.","sources":["s2"]},
     "nonpartisan-head-of-state": {"value":-2,"rationale":"A head of state as symbol of national unity is a sacred national figure egoists reject.","sources":["s1"]},
-    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":1,"rationale":"D'Amato: Walker \"offers a classic libertarian argument against professional licensure\", noting that such protections are \"soon abused for professional interest\" (s8, paragraph 28); Walker's own text in the scan does not discuss licensing.","sources":["s8"]},
     "office-by-exam": {"value":-2,"rationale":"Competitive exams fill the machinery of the state, which egoists oppose.","sources":["s1"]},
     "offices-by-lottery": {"value":-1,"rationale":"Offices are still ruling positions; egoists would not choose rulers by any method, though lottery is less offensive than election.","sources":["s1"]},
     "one-party-rule": {"value":-2,"rationale":"Rule by a party guided by an ideology is the sort of possession by a fixed idea and despotism Stirner attacks.","sources":["s1"]},
@@ -415,16 +425,16 @@
     "party-own-road": {"value":0,"rationale":"Egoists reject communist parties and their lines; the issue is an intra-Marxist question.","sources":["s1"]},
     "patriarchy-structural": {"value":null,"rationale":"","sources":[]},
     "patriotic-education": {"value":-2,"rationale":"Teaching loyalty and pride toward the nation is instruction in a spook, and Stirner says the patriot's sacrifice profits only the nation.","sources":["s1"]},
-    "patriotism-serves-workers": {"value":null,"rationale":"","sources":[]},
+    "patriotism-serves-workers": {"value":-1,"rationale":"In the opening section \"All Things are Nothing to Me\", Stirner writes of the nation: \"The patriots fall in bloody battle or in the fight with hunger and want; what does the nation care for that?\" He presents the nation as using up its devoted patriots, not serving them; working people are not named as such.","sources":["s1"]},
     "pay-for-effort": {"value":null,"rationale":"","sources":[]},
     "pay-off-national-debt": {"value":null,"rationale":"","sources":[]},
     "people-in-arms": {"value":null,"rationale":"","sources":[]},
     "person-over-state": {"value":0,"rationale":"Split: the state serves nobody on the egoist view, but egoists themselves treat others as means to their own ends.","sources":["s1"]},
     "personal-loyalty-rule": {"value":-2,"rationale":"Rule on oaths of loyalty makes the follower a possession of the lord; egoists reject allegiance to any ruler, though they may form unions of mutual interest.","sources":["s1"]},
-    "personal-possessions-private": {"value":null,"rationale":"","sources":[]},
+    "personal-possessions-private": {"value":-1,"rationale":"Stirner's objection is to common ownership: the commune should not be proprietor, \"I am proprietor\" (Part Two, Gutenberg lines 9348–9400). He accepts that personal goods belong to the owner, but rejects holding production in common, so the statement is only partly agreed with and the answer is a mild disagreement.","sources":["s1"]},
     "physical-labour-duty": {"value":-2,"rationale":"Walker (ch. on duty) rejects duty as slavery of the mind, and Stirner rejects any 'calling' that man must serve (Part I, 'Wheels in the Head').","sources":["s1","s2"]},
     "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
-    "political-decisions-consensus": {"value":null,"rationale":"","sources":[]},
+    "political-decisions-consensus": {"value":-1,"rationale":"The SEP entry says that even in a direct democracy where a collective decision \"had been made unanimously, Stirner denies that the egoist would be bound by the result\" (Stanford Encyclopedia, \"Max Stirner\", section on political obligation). That rejects being bound by collective agreement, including unanimity, but does not discuss decision thresholds as such.","sources":["s3"]},
     "political-elite-corrupt": {"value":1,"rationale":"Egoists see rulers as pursuing their own interests under moral pretexts, but they would not mourn corruption since all government is despotism.","sources":["s1"]},
     "political-violence-legitimate": {"value":null,"rationale":"","sources":[]},
     "politics-spiritual-struggle": {"value":-2,"rationale":"Stirner mocks the spooks and fixed ideas that cast politics as a struggle for sacred causes and holds that only the individual's interest counts.","sources":["s1","s3"]},
@@ -451,7 +461,7 @@
     "prohibit-child-medical-transition": {"value":-2,"rationale":"Stirner treats the State as a sacred fixed idea claiming the individual's obedience and denies it any claim over him (Part II, 'My Power' and 'My Intercourse', on right, law and the State). A law prohibiting a conduct as a crime is such a claim.","sources":["s1"]},
     "promote-democracy-abroad": {"value":-2,"rationale":"Stirner treats democracy as one more rule by a sacred idea over the individual (Part II, 'My Power', on supreme might), so a state spreading it abroad has no claim he accepts.","sources":["s1"]},
     "promote-ethnic-return-migration": {"value":-2,"rationale":"Stirner treats the State as a sacred fixed idea claiming the individual's obedience and denies it any claim over him (Part II, 'My Power' and 'My Intercourse', on right, law and the State). He also treats nationality as a spook (Part II, 'My Power').","sources":["s1"]},
-    "promulgated-standing-laws": {"value":null,"rationale":"","sources":[]},
+    "promulgated-standing-laws": {"value":-1,"rationale":"Walker rejects the law's claim to a monopoly: \"the monopoly of administration of justice\" (The Philosophy of Egoism, p. 49), and says the man who does himself justice \"is declared by the law to be guilty of a crime\". He opposes rulers acting through a delegated authority of judges, but addresses no further detail of how rulers should govern.","sources":["s9"]},
     "pronatalist-incentives": {"value":null,"rationale":"","sources":[]},
     "property-franchise": {"value":null,"rationale":"","sources":[]},
     "property-fundamental": {"value":-1,"rationale":"Stirner rejects property as a sacred right (\"what you have the power to be you have the right to\"), holding that property is only what one can take and keep, so no right that is hard to override.","sources":["s1"]},
@@ -474,6 +484,7 @@
     "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
     "racial-pride": {"value":-1,"rationale":"Stirner's critique of nationalism covers pride in nation or race as an attachment to a spook.","sources":["s1"]},
     "racial-segregation-law": {"value":-2,"rationale":"State classification and separation by race is the state ordering people's lives, which egoists reject in all forms.","sources":["s1"]},
+    "racial-superiority": {"value":null,"rationale":"","sources":[]},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
     "reason-over-faith": {"value":0,"rationale":"Stirner attacks religion but also treats reason and truth as sacred ideas that possess people; he opposes faith and the worship of reason alike.","sources":["s1"]},
@@ -509,8 +520,8 @@
     "representatives-worker-pay": {"value":-1,"rationale":"Egoists reject representation, but if rulers exist they would not defend high pay; no position beyond the rejection of rule.","sources":["s1"]},
     "reserved-seats-excluded-groups": {"value":-2,"rationale":"Stirner treats the State as a sacred fixed idea claiming the individual's obedience and denies it any claim over him (Part II, 'My Power' and 'My Intercourse', on right, law and the State). Seats reserved by law are such a claim.","sources":["s1"]},
     "residents-only-property": {"value":null,"rationale":"","sources":[]},
-    "resist-lawless-ruler": {"value":null,"rationale":"","sources":[]},
-    "resist-oppression-despite-death": {"value":null,"rationale":"","sources":[]},
+    "resist-lawless-ruler": {"value":1,"rationale":"Stirner writes that a law is \"only my order, to which in the next moment I can refuse obedience\" (Part Two, \"The Owner\", law section). This is a general right to refuse any ruler's law, not a point specific to constitutional violations.","sources":["s1"]},
+    "resist-oppression-despite-death": {"value":-2,"rationale":"Walker: duty is a fixed idea that \"furnishes the plainest evidence that Duty is mental slavery\" (scan, around lines 2150–2161), and \"Egoists do not accept the state of mind of a Christian martyr as being normal\" (scan, around line 2683). D'Amato says Walker's egoists \"are not really duty bound to adhere to such frameworks\" (s8, paragraph 23).","sources":["s9","s8"]},
     "resources-common-ownership": {"value":-1,"rationale":"Stirner holds that property is what one can take and keep, so no equal claim of everyone to resources exists.","sources":["s1","s2"]},
     "restore-past-order": {"value":-2,"rationale":"Stirner scorns the sacred and tradition; a lost social order is another spook, and egoism rejects fixed orders.","sources":["s1"]},
     "restrict-conversion": {"value":-2,"rationale":"Laws on belief are state orders, and Stirner denies that anyone should be bound by religion or its guardians.","sources":["s1"]},
@@ -522,7 +533,7 @@
     "restrict-strikes-picketing": {"value":-2,"rationale":"Egoists oppose state commands on association and action; strikes and pickets are what individuals may choose to do, so a legal restriction is another order.","sources":["s1"]},
     "restrict-technology-exports-to-rivals": {"value":-2,"rationale":"Stirner treats the State as a sacred fixed idea claiming the individual's obedience and denies it any claim over him (Part II, 'My Power' and 'My Intercourse', on right, law and the State).","sources":["s1"]},
     "restructure-world-economy": {"value":null,"rationale":"","sources":[]},
-    "results-over-ideology": {"value":null,"rationale":"","sources":[]},
+    "results-over-ideology": {"value":1,"rationale":"Walker's egoist decides each case \"on the principle of economy or of strategy\", asking whether \"the game is worth the powder\" (scan, around lines 2352–2359). This concerns how an individual judges acts, not policy, so the answer is weak.","sources":["s9"]},
     "return-lost-territory": {"value":-2,"rationale":"Territorial claims for a nation are a sacred cause egoists reject.","sources":["s1"]},
     "return-to-foraging": {"value":-1,"rationale":"Egoism has no program on foraging; some egoists, like Novatore, were hostile to civilization but Stirner and Walker were not.","sources":["s1"]},
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
@@ -566,7 +577,7 @@
     "slavery-not-civil-war-cause": {"value":null,"rationale":"","sources":[]},
     "slavery-reparations": {"value":-2,"rationale":"Stirner denies that any moral debt or right binds persons, and rejects the State as the holder of rights to give or compensate (Part II, 'My Power').","sources":["s1"]},
     "small-step-social-reform": {"value":-2,"rationale":"Stirner says insurrection sets no hopes on institutions and does not let itself be arranged (Part II, 'My Intercourse', Revolution and insurrection); he does not respect the established as such.","sources":["s1"]},
-    "smash-state-machine": {"value":null,"rationale":"","sources":[]},
+    "smash-state-machine": {"value":2,"rationale":"Stirner: \"Therefore we two, the State and I, are enemies,\" and he would \"annihilate\" the State and form in its place the Union of Egoists (Part Two, Gutenberg lines 6544–6548). Walker defines anarchy as \"the regulation of business altogether by voluntary and mutual contract\" (scan, around lines 657–661).","sources":["s1","s9"]},
     "social-market-economy": {"value":-2,"rationale":"Egoists reject the state's role in either regulation or welfare in favour of voluntary contract (Walker); social protection through the state is the compulsion they deny.","sources":["s1","s2"]},
     "socialism-needs-revolutionary-war": {"value":null,"rationale":"","sources":[]},
     "socialism-needs-workers-power": {"value":0,"rationale":"Stirner rejects both state and communist creeds as spooks, so the definition of socialism is not his concern.","sources":["s1"]},
@@ -624,7 +635,7 @@
     "unions-run-economy": {"value":null,"rationale":"","sources":[]},
     "universal-healthcare": {"value":-2,"rationale":"Stirner never addressed health care; a tax-funded state service rests on a state he calls a despotism, so an egoist would have care arranged by voluntary contract or union.","sources":["s1"]},
     "universal-morality": {"value":-2,"rationale":"Walker: \"I appeal to no Moral law of the world. I recognize none\"; Stirner treats universal truths as spooks.","sources":["s2"]},
-    "unjust-law-not-binding": {"value":null,"rationale":"","sources":[]},
+    "unjust-law-not-binding": {"value":2,"rationale":"Stirner holds that a law over human action is \"always a declaration of will, and so an order\", even one I gave myself, \"to which in the next moment I can refuse obedience\" (Part Two, Gutenberg lines 7090–7104, the section on law).","sources":["s1"]},
     "unlimited-reelection": {"value":null,"rationale":"","sources":[]},
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
     "unreligious-rulers-fought": {"value":null,"rationale":"","sources":[]},
@@ -635,7 +646,8 @@
     "voter-id": {"value":-2,"rationale":"Egoists reject the state and its claims of citizenship, so a state ID and citizenship requirement for voting has no legitimacy for them.","sources":["s1"]},
     "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
     "war-builds-character": {"value":-1,"rationale":"War for a nation serves a spook, and the patriot's sacrifice profits the nation, but egoists glorify neither peace nor sacrifice; Walker also accepts self-defense.","sources":["s1"]},
-    "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
+    "war-by-public-vote": {"value":null,"rationale":"","sources":[]},
+    "wealth-concentration-endangers-liberty": {"value":1,"rationale":"In the same passage Walker says republicans \"set up an aristocracy of office-holders and of wealth\" and that \"Equal liberty remains entirely unknown\" (The Philosophy of Egoism, p. 51). He treats concentrated wealth as a threat to liberty, not as a specific statement about wealth's size.","sources":["s9"]},
     "welfare-for-citizens": {"value":-1,"rationale":"Egoists reject citizenship as a source of claims and oppose the state, but they have no principled position on who gets benefits; they oppose welfare as state coercion.","sources":["s1"]},
     "widespread-small-property": {"value":-1,"rationale":"Egoists hold property by might, with no principle favoring wide distribution; some individualist-anarchists wanted small property, but Stirner mocked the right.","sources":["s1"]},
     "wife-divorce-without-consent": {"value":null,"rationale":"","sources":[]},
@@ -644,10 +656,10 @@
     "women-equality-needs-economic-change": {"value":null,"rationale":"","sources":[]},
     "women-in-religious-leadership": {"value":null,"rationale":"","sources":[]},
     "women-must-cover": {"value":-2,"rationale":"Laws on dress based on religion or custom bind the individual by a moral command.","sources":["s1"]},
-    "women-organise-apart-from-men": {"value":null,"rationale":"","sources":[]},
+    "women-organise-apart-from-men": {"value":-1,"rationale":"Welsh on Marsden: \"She ridicules the notions that women should view themselves as a guild\". Marsden opposes the suffragist \"guild monopoly of their sex\" that Welsh quotes as \"women should create a guild monopoly of their sex\".","sources":["s10"]},
     "women-property-inheritance": {"value":null,"rationale":"","sources":[]},
     "women-suffrage": {"value":0,"rationale":"Stirner held that no one has rights beyond their power and rejected state office and voting alike, so equal rights to vote and hold office are not a demand he makes.","sources":["s3"]},
-    "work-centre-of-life": {"value":null,"rationale":"","sources":[]},
+    "work-centre-of-life": {"value":-1,"rationale":"In Part One, \"The Spook\", Stirner says the communist would \"convert you to the faith that labor is man's destiny and calling\", treating the labour principle as a faith he rejects. He does not discuss work's place in life in general.","sources":["s1"]},
     "work-for-welfare": {"value":-1,"rationale":"Conditions imposed by state commands are rejected as orders; but egoists recognize no right to welfare either.","sources":["s1"]},
     "worker-farmer-alliance": {"value":null,"rationale":"","sources":[]},
     "worker-ownership": {"value":-1,"rationale":"Stirner scorns communist and socialist claims that the earth belongs to those who till it; ownership belongs to whoever can take it, so collective worker ownership is not a principle, though voluntary unions may do it.","sources":["s1"]},
@@ -660,39 +672,6 @@
     "world-economy-extracts-surplus": {"value":0,"rationale":"A dependency theory is outside egoism, which has no account of the world economy; Stirner would blame states and the sacred, not structures.","sources":["s1"]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "missingStatements": [
-    {
-      "text": "Rights are nothing more than what a person has the power to take and defend.",
-      "value": 2,
-      "rationale": "Stirner writes that what you have the power to be you have the right to, and Walker that he has a right to do what he can take and openly keep.",
-      "sources": [
-        "s1",
-        "s2"
-      ],
-      "declined": "Specific to egoist/might-is-right thought; individual-rights-only and self-interest-moral capture the substance."
-    },
-    {
-      "text": "No one has a moral duty to put the interests of others before their own.",
-      "value": 2,
-      "rationale": "Walker calls moralistic duty the hardened dregs of fear and Stirner denies that any cause is owed his concern.",
-      "sources": [
-        "s1",
-        "s2"
-      ],
-      "addedAs": "self-interest-moral"
-    },
-    {
-      "text": "An agreement or association should bind its members only for as long as each of them still wants it.",
-      "value": 2,
-      "rationale": "Stirner's union of egoists is renewed by each member's present will, and he denies that a past decision binds the present self.",
-      "sources": [
-        "s1",
-        "s3"
-      ],
-      "addedAs": "minority-veto"
-    }
-  ],
-  "notes": "Egoism is a philosophy of the individual more than a political program, so many policy answers are inferred (low). Tucker-style contract anarchists and Nietzschean might-makes-right writers would answer some economic and violence items differently.",
   "reviews": [
     {
       "kind": "silence",
@@ -743,48 +722,17 @@
       "nulled": 7
     }
   ],
-  "rules": 7,
-  "aliases": [],
-  "keyFigures": [
+  "rules": 8,
+  "aliases": [
     {
-      "first": "James",
-      "last": "Walker",
-      "role": "Egoist anarchist writer in Liberty, author of The Philosophy of Egoism",
-      "wikipedia": "https://en.wikipedia.org/wiki/James_L._Walker",
-      "source": "s3",
-      "quote": "In America, James L Walker"
-    },
-    {
-      "first": "Dora",
-      "last": "Marsden",
-      "role": "English egoist who defended 'egoist anarchism' against Tucker",
-      "wikipedia": "https://en.wikipedia.org/wiki/Dora_Marsden",
-      "source": "s3",
-      "quote": "his ideas influenced Dora Marsden"
-    },
-    {
-      "first": "Sidney",
-      "last": "Parker",
-      "role": "20th-century English Stirnerite egoist and editor of egoist journals",
-      "wikipedia": "https://en.wikipedia.org/wiki/Sidney_Parker_(anarchist)",
-      "source": "s5",
-      "quote": "The writer, publisher, and archivist Sidney E. Parker"
+      "name": "Egoistic anarchism",
+      "reason": "SPELLING",
+      "source": "s6",
+      "quote": "His egoistic anarchism is a return to nature and authenticity"
     }
   ],
-  "keyWorks": [
-    {
-      "title": "The Ego and Its Own",
-      "work": "s1",
-      "source": "s3",
-      "quote": "The Ego and Its Own is difficult to assess, but"
-    },
-    {
-      "title": "The Philosophy of Egoism",
-      "work": "s2",
-      "source": "s3",
-      "quote": "author of The Philosophy of Egoism was interested in, and"
-    }
-  ],
+  "keyFigures": [],
+  "keyWorks": [],
   "passes": [
     {
       "auditor": "claude-sonnet-5-5",
@@ -793,6 +741,67 @@
     {
       "auditor": "claude-sonnet-5-5",
       "auditedAt": "2026-11-25"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-12-03",
+      "gapException": "more than one key figure, so each figure can belong to one ideology (Brandon, 2026-12-02)"
+    }
+  ],
+  "summary": "Egoist anarchism is a school of anarchist thought that grew out of Max Stirner's The Ego and His Own (1844). It puts the individual's own interests and uniqueness at the centre, rejects moral duty, the state and society as binding authorities, and imagines a voluntary union of egoists in their place. In the English-speaking world it was developed by James L. Walker and the Liberty circle around Benjamin Tucker, and later by Dora Marsden and Sidney Parker.",
+  "scope": "Egoist anarchism as the anarchist school that takes Stirner's egoism as its basis, as the sources present it: Stirner himself, and the American and British egoists who called their position egoist anarchism (Walker, the Liberty egoists, Marsden, Parker), per the SEP entry, Pak, Welsh and D'Amato. Excludes general ethical or psychological egoism, the wider individualist anarchism of natural-rights thinkers, Nietzsche's own politics, the French illegalists (a related movement, per Parry, not part of this school's statements) and the later Deleuze-based schizo-anarchism that Pak mentions.",
+  "furtherReading": [
+    {
+      "title": "Max Stirner (Stanford Encyclopedia of Philosophy)",
+      "url": "https://plato.stanford.edu/entries/max-stirner/",
+      "note": "Scholarly entry on Stirner, whose egoism egoist anarchism grew from, with a section on the American and British egoists."
+    },
+    {
+      "title": "History of Egoist Anarchism (Faruk Pak)",
+      "url": "https://theanarchistlibrary.org/library/faruk-pak-history-of-egoist-anarchism",
+      "note": "Short history of the school from Stirner to Tucker, Walker and later theorists."
+    },
+    {
+      "title": "Max Stirner's Dialectical Egoism: A New Interpretation (John F. Welsh)",
+      "url": "https://archive.org/download/JohnF.WelshMaxStirnersDialecticalEgoismANewInterpretation/John%20F.%20Welsh%20-%20Max%20Stirner%27s%20Dialectical%20Egoism%20-%20A%20New%20Interpretation.pdf",
+      "note": "Book-length scholarly study of Stirner and of Walker's egoist anarchism (chapter 5)."
+    },
+    {
+      "title": "The Philosophy of Egoism (James L. Walker), Anarchist Library",
+      "url": "https://theanarchistlibrary.org/library/james-l-walker-the-philosophy-of-egoism",
+      "note": "Walker's founding exposition of the American egoist anarchist position, online."
+    }
+  ],
+  "missingStatements": [
+    {
+      "text": "Rights are nothing more than what a person has the power to take and defend.",
+      "value": 2,
+      "rationale": "Stirner writes that what you have the power to be you have the right to, and Walker that he has a right to do what he can take and openly keep.",
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "declined": "Specific to egoist/might-is-right thought; individual-rights-only and self-interest-moral capture the substance."
+    },
+    {
+      "text": "No one has a moral duty to put the interests of others before their own.",
+      "value": 2,
+      "rationale": "Walker calls moralistic duty the hardened dregs of fear and Stirner denies that any cause is owed his concern.",
+      "sources": [
+        "s1",
+        "s2"
+      ],
+      "addedAs": "self-interest-moral"
+    },
+    {
+      "text": "An agreement or association should bind its members only for as long as each of them still wants it.",
+      "value": 2,
+      "rationale": "Stirner's union of egoists is renewed by each member's present will, and he denies that a past decision binds the present self.",
+      "sources": [
+        "s1",
+        "s3"
+      ],
+      "addedAs": "minority-veto"
     }
   ]
 }
