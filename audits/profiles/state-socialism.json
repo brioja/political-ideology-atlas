@@ -1,8 +1,11 @@
 {
   "id": "state-socialism",
   "name": "State socialism",
-  "auditedAt": "2026-11-25",
-  "auditor": "claude-sonnet-5-5",
+  "auditedAt": "2026-12-03",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
   "passes": [
     {
       "auditor": "claude-sonnet-5-5",
@@ -11,74 +14,18 @@
     {
       "auditor": "claude-sonnet-5-5",
       "auditedAt": "2026-11-25"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-12-03",
+      "gapException": "more than one key figure, so each figure can belong to one ideology (Brandon, 2026-12-02)"
     }
   ],
-  "rules": 7,
-  "summary": "State socialism holds that socialism is achieved and run through the state: public ownership of the means of production, usually coordinated by a central economic plan, in place of private ownership and market allocation. Its strands differ on how the state is won (Lassalle's universal suffrage, Bolshevik revolution) and on how democratic it is, but share the view that the state is an instrument of social transformation rather than something to abolish at once.",
-  "scope": "The defining sources use \"state socialism\" for the view that socialism, or the collective ends it serves, is to be pursued through the existing state and its economic functions: the state owning and running the larger part of the economy (Walling and Laidler, \"State Socialism means a preponderance of economic activities 'of the government, by the government, and for the government'\"), in place of abolishing the state (Dawson: \"Socialism would abolish the existing political order altogether, while State Socialism would use the State\"). Strands the sources name: the German academic school of Adolph Wagner and Gustav Schmoller (Dawson), Fabian collectivism as the British counterpart (Draper), and, in recent scholarship, the Soviet-bloc regimes it calls state-socialist (Hincu; Bohus and others). Excluded: Bismarck's social-insurance legislation as such (its own catalog entry, State Socialism (Germany)), Lassalleanism, Marxism-Leninism and Stalinism, which have their own entries and namesakes, and the libertarian, council-communist and market-socialist critics who use the term only to reject it.",
+  "rules": 8,
   "aliases": [],
-  "keyFigures": [
-    {
-      "first": "Adolph",
-      "last": "Wagner",
-      "role": "Foremost scientific representative of State Socialism in Germany",
-      "wikipedia": "https://en.wikipedia.org/wiki/Adolph_Wagner_(economist)",
-      "source": "s1",
-      "quote": "Adolph Wagner, the foremost scientific representative of State Socialism in Germany"
-    },
-    {
-      "first": "Gustav",
-      "last": "Schmoller",
-      "role": "Leading scientific exponent of State Socialism in Germany",
-      "wikipedia": "https://en.wikipedia.org/wiki/Gustav_von_Schmoller",
-      "source": "s1",
-      "quote": "Or, quoting from an academic colleague of that writer, Schmoller, State Socialism purposes"
-    },
-    {
-      "first": "Sidney",
-      "last": "Webb",
-      "role": "Fabian whose socialism Draper calls the British equivalent of German state-socialism",
-      "wikipedia": "https://en.wikipedia.org/wiki/Sidney_Webb,_1st_Baron_Passfield",
-      "source": "s6",
-      "quote": "the British equivalent of German state-socialism is - Fabianism, the socialism of Sidney Webb"
-    }
-  ],
-  "keyWorks": [
-    {
-      "title": "Lehrbuch der politischen Ökonomie",
-      "author": "Adolph Wagner",
-      "wikipedia": null,
-      "authorWikipedia": "https://en.wikipedia.org/wiki/Adolph_Wagner_(economist)",
-      "source": "s1",
-      "quote": "Wagner's views are fully set forth in his \"Lehrbuch der politischen Okonomie\""
-    },
-    {
-      "title": "Über einige Grundfragen des Rechts und der Volkswirthschaft",
-      "author": "Gustav Schmoller",
-      "wikipedia": null,
-      "authorWikipedia": "https://en.wikipedia.org/wiki/Gustav_von_Schmoller",
-      "source": "s1",
-      "quote": "Uber einige Grundfragen des Rechts und der Volkswirthschaft,\" a reply to"
-    }
-  ],
+  "keyFigures": [],
+  "keyWorks": [],
   "wikipedia": "https://en.wikipedia.org/wiki/State_socialism",
-  "furtherReading": [
-    {
-      "title": "Hal Draper, The Two Souls of Socialism, ch. 5: Lassalle and State Socialism",
-      "url": "https://www.marxists.org/archive/draper/1966/twosouls/5-lassalle.htm",
-      "note": "A critic's account of state socialism as socialism handed down by the existing state."
-    },
-    {
-      "title": "Walling and Laidler, State Socialism, Pro and Con (1917)",
-      "url": "https://archive.org/details/cu31924032455200",
-      "note": "Source book on government ownership, with a chapter defining the term."
-    },
-    {
-      "title": "Dawson, Bismarck and State Socialism (1891)",
-      "url": "https://archive.org/details/bismarckstatesoc00daws",
-      "note": "Opening chapter sets out the theory of the German state-socialist school."
-    }
-  ],
   "sources": [
     {
       "id": "s1",
@@ -119,6 +66,14 @@
       "author": "Sidney Webb (1898)",
       "url": "https://archive.org/details/problemsmodernin00webb",
       "usedFor": "'Socialism: True and False': the self-governing workshop and the Collectivist ideal"
+    },
+    {
+      "id": "s9",
+      "kind": "secondary",
+      "title": "The Two Souls of Socialism, ch. 5: Lassalle and State Socialism",
+      "author": "Hal Draper (1966)",
+      "url": "https://www.marxists.org/archive/draper/1966/twosouls/5-lassalle.htm",
+      "usedFor": "Lassalle as the prototype of the state-socialist, who wants socialism handed down by the existing state; contrasted with Marx"
     }
   ],
   "answers": {
@@ -224,7 +179,7 @@
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
-    "decent-living-guarantee": {"value":null,"rationale":"","sources":[]},
+    "decent-living-guarantee": {"value":1,"rationale":"Draper ch. 5 quotes Lassalle that the state \"will achieve for each one of us what none of us could achieve for himself\". Draper ch. 6 gives the tendency's maxim: \"State, take hold of things!\" The answer is +1, as the sources do not address living standards directly.","sources":["s9","s6"]},
     "decide-locally": {"value":null,"rationale":"","sources":[]},
     "defeat-communism": {"value":null,"rationale":"","sources":[]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
@@ -268,9 +223,11 @@
     "emergency-suspend-protections": {"value":null,"rationale":"","sources":[]},
     "empower-international-orgs": {"value":null,"rationale":"","sources":[]},
     "encourage-eccentricity": {"value":null,"rationale":"","sources":[]},
+    "end-colonial-rule": {"value":null,"rationale":"","sources":[]},
     "end-foreign-alliances": {"value":null,"rationale":"","sources":[]},
     "end-racial-preferences": {"value":null,"rationale":"","sources":[]},
     "entrenched-bill-of-rights": {"value":null,"rationale":"","sources":[]},
+    "enumerated-powers-only": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
     "equal-moral-worth": {"value":null,"rationale":"","sources":[]},
@@ -322,7 +279,7 @@
     "god-not-male": {"value":null,"rationale":"","sources":[]},
     "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
-    "gradual-change": {"value":null,"rationale":"","sources":[]},
+    "gradual-change": {"value":1,"rationale":"Draper ch. 6 says the Fabians guided social development toward collectivism \"with the inevitability of gradualness\". Walling and Laidler (introduction XIX-XX) say governmental regulation \"proceeds gradually to such extensive organization of the industry as a whole\" as the way to State Socialism. Two places, so +1.","sources":["s6","s2"]},
     "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":null,"rationale":"","sources":[]},
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
@@ -388,7 +345,7 @@
     "limit-growth": {"value":null,"rationale":"","sources":[]},
     "limit-guns": {"value":null,"rationale":"","sources":[]},
     "limit-population": {"value":null,"rationale":"","sources":[]},
-    "local-essentials-public": {"value":null,"rationale":"","sources":[]},
+    "local-essentials-public": {"value":1,"rationale":"Walling and Laidler (introduction I) count municipalization as a step toward State Socialism: economic functions \"nationalized or municipalized\". Draper ch. 6 describes the tendency's socialism as \"state intervention (national or municipal)\".","sources":["s2","s6"]},
     "local-production": {"value":null,"rationale":"","sources":[]},
     "local-veto-new-housing": {"value":null,"rationale":"","sources":[]},
     "long-naturalization-wait": {"value":null,"rationale":"","sources":[]},
@@ -424,7 +381,7 @@
     "more-religion-public": {"value":null,"rationale":"","sources":[]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
-    "municipal-property": {"value":null,"rationale":"","sources":[]},
+    "municipal-property": {"value":-1,"rationale":"Draper ch. 6 says Fabian socialism was \"purely in terms of state intervention (national or municipal)\". Walling and Laidler say collectivism or State Socialism arrives when the economy is \"nationalized or municipalized\". The national state is accepted as an owner, so excluding it runs against the ideology.","sources":["s6","s2"]},
     "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
     "nation-first": {"value":null,"rationale":"","sources":[]},
     "national-church-status": {"value":null,"rationale":"","sources":[]},
@@ -441,7 +398,7 @@
     "negative-income-tax": {"value":null,"rationale":"","sources":[]},
     "neither-capitalism-nor-communism": {"value":null,"rationale":"","sources":[]},
     "never-kill-self-defence": {"value":null,"rationale":"","sources":[]},
-    "night-watchman-state": {"value":null,"rationale":"","sources":[]},
+    "night-watchman-state": {"value":-2,"rationale":"Walling and Laidler (introduction I) say \"State  Socialism  means a preponderance of economic activities\" of government, and that State Socialism is \"the policy of extending the economic functions of the State\". A state limited to protection from violence rejects that programme.","sources":["s2"]},
     "no-bailouts": {"value":null,"rationale":"","sources":[]},
     "no-business-privileges": {"value":null,"rationale":"","sources":[]},
     "no-central-bank": {"value":null,"rationale":"","sources":[]},
@@ -471,7 +428,7 @@
     "paid-care-work": {"value":null,"rationale":"","sources":[]},
     "parents-choose-intersex-surgery": {"value":null,"rationale":"","sources":[]},
     "parliament-supreme": {"value":null,"rationale":"","sources":[]},
-    "parliamentary-road-socialism": {"value":null,"rationale":"","sources":[]},
+    "parliamentary-road-socialism": {"value":1,"rationale":"Draper ch. 6 says the Fabians aimed to \"influence the real leaders in all spheres Tory or Liberal\" and to \"permeate the existing institutions of society\", working through the parliamentary and municipal state rather than by revolution. Answer +1 because the sources show the road through the existing state but do not name parliament in terms.","sources":["s6"]},
     "participatory-democracy": {"value":null,"rationale":"","sources":[]},
     "party-commands-army": {"value":null,"rationale":"","sources":[]},
     "party-controls-media": {"value":null,"rationale":"","sources":[]},
@@ -538,6 +495,7 @@
     "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
     "racial-pride": {"value":null,"rationale":"","sources":[]},
     "racial-segregation-law": {"value":null,"rationale":"","sources":[]},
+    "racial-superiority": {"value":null,"rationale":"","sources":[]},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":1,"rationale":"Webb, Industrial Democracy, 'The National Minimum': a statesman will have to expand the Factory Acts \"into a systematic and comprehensive Labor Code, prescribing the minimum conditions under which the community can afford to allow industry to be carried on; and including not merely definite precautions of sanitation and safety, and maximum hours of toil, but also a minimum of weekly earnings.\" The passage does not say the minimum must cover living costs.","sources":["s7"]},
     "reason-over-faith": {"value":null,"rationale":"","sources":[]},
@@ -630,10 +588,10 @@
     "slavery-not-civil-war-cause": {"value":null,"rationale":"","sources":[]},
     "slavery-reparations": {"value":null,"rationale":"","sources":[]},
     "small-step-social-reform": {"value":null,"rationale":"","sources":[]},
-    "smash-state-machine": {"value":null,"rationale":"","sources":[]},
+    "smash-state-machine": {"value":-2,"rationale":"Draper ch. 5 says Lassalle aims \"to get socialism handed down by the existing state\" and that he defends \"The immemorial vestal fire of all civilization, the State\". The ideology keeps the existing state's institutions as its vehicle and does not replace them.","sources":["s9"]},
     "social-market-economy": {"value":null,"rationale":"","sources":[]},
-    "socialism-needs-revolutionary-war": {"value":null,"rationale":"","sources":[]},
-    "socialism-needs-workers-power": {"value":null,"rationale":"","sources":[]},
+    "socialism-needs-revolutionary-war": {"value":-1,"rationale":"Draper ch. 6 says the Fabians' socialism was guided by the \"inevitability of gradualness\", and ch. 5 says Lassalle aims \"to get socialism handed down by the existing state\". The route is through the existing state, not an armed revolution, so -1.","sources":["s6","s9"]},
+    "socialism-needs-workers-power": {"value":-1,"rationale":"Draper ch. 5 says Lassalle \"aims to get socialism handed down by the existing state\". Draper ch. 6 calls the Fabian tendency \"a Socialism-from-Above\". On this view socialism comes from the state, not from the working class holding power itself, so the answer is -1.","sources":["s9","s6"]},
     "socialism-one-country": {"value":null,"rationale":"","sources":[]},
     "socialized-care": {"value":null,"rationale":"","sources":[]},
     "socialized-markets": {"value":null,"rationale":"","sources":[]},
@@ -646,9 +604,9 @@
     "state-arms-monopoly": {"value":null,"rationale":"","sources":[]},
     "state-as-business": {"value":null,"rationale":"","sources":[]},
     "state-class-instrument": {"value":null,"rationale":"","sources":[]},
-    "state-directs-investment": {"value":null,"rationale":"","sources":[]},
+    "state-directs-investment": {"value":1,"rationale":"Walling and Laidler (introduction I) define State Socialism as \"the policy of extending the economic functions of the State\". Draper ch. 6 describes the socialism of this tendency as \"equivalent merely to state intervention in economic and social life\". Strategic investment is not named, so the answer is +1, not +2.","sources":["s2","s6"]},
     "state-finances-worker-businesses": {"value":null,"rationale":"","sources":[]},
-    "state-harmful": {"value":null,"rationale":"","sources":[]},
+    "state-harmful": {"value":-2,"rationale":"Draper ch. 5 (Lassalle and State Socialism) says Lassalle aims \"to get socialism handed down by the existing state\" and that he defends the state: \"The immemorial vestal fire of all civilization, the State, I defend with you against those modern barbarians\". The position is to keep the state as the vehicle of socialism, not to abolish it.","sources":["s9"]},
     "state-laws-apply-online": {"value":null,"rationale":"","sources":[]},
     "state-promotes-atheism": {"value":null,"rationale":"","sources":[]},
     "state-strengthens-encirclement": {"value":null,"rationale":"","sources":[]},
@@ -672,7 +630,7 @@
     "term-limits": {"value":null,"rationale":"","sources":[]},
     "territorial-expansion": {"value":null,"rationale":"","sources":[]},
     "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
-    "total-state": {"value":null,"rationale":"","sources":[]},
+    "total-state": {"value":1,"rationale":"Draper ch. 6 describes this tendency's socialism as \"equivalent merely to state intervention in economic and social life\", and says the Fabians guided \"social development toward its collectivist goal\". The sources extend state action to social life, not explicitly to every area, so +1 rather than +2.","sources":["s6"]},
     "totalitarianisms-equivalent": {"value":null,"rationale":"","sources":[]},
     "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
@@ -699,6 +657,7 @@
     "voter-id": {"value":null,"rationale":"","sources":[]},
     "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
     "war-builds-character": {"value":null,"rationale":"","sources":[]},
+    "war-by-public-vote": {"value":null,"rationale":"","sources":[]},
     "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
     "welfare-for-citizens": {"value":null,"rationale":"","sources":[]},
     "widespread-small-property": {"value":null,"rationale":"","sources":[]},
@@ -762,6 +721,46 @@
       "nulled": 216
     }
   ],
-  "missingStatements": [],
-  "notes": "Strands diverge: Lassallean and democratic or Fabian state socialists accept parliamentary routes and reject one-party rule; Soviet-type regimes held a party-led dictatorship. Critics (libertarian socialists, council communists, some Trotskyists) call Soviet-type systems state capitalism, which adherents reject. This pass answers only from Dawson on Wagner and Schmoller, Walling and Laidler's definition, and Sidney Webb's Industrial Democracy and Problems of Modern Industry. Searched and found nothing that settles a statement: Webb's History of Trade Unionism, English Local Government and Beatrice Webb's Soviet Communism (volume I), and Rau's Lehrbuch der politischen Oekonomie (1837), which is not Wagner's Lehrbuch. The earlier pass's answers rested on Lassalle, Lenin, Stalin and the 1936 Constitution, which the defining sources do not tie to the term, and on Wikipedia; they are nulled."
+  "summary": "State socialism is the strand of socialism that expects the existing state to bring socialism in, by taking over and running the economy (nationalising industry, municipalising services, directing investment) rather than abolishing the state first. Its sources name Lassalle in Germany and the Fabians, with Sidney Webb, in Britain as its clearest exponents, and contrast it with Marx's view that the working class must abolish the state.",
+  "scope": "The socialist strand of 'state socialism': the view that the existing state should take over ownership and operation of the economy, by nationalisation or municipalisation, as the route to socialism, as Hal Draper and the 1917 Walling and Laidler collection present it, with Lassalle and the British Fabians as its exponents. Excludes the German 'State Socialism' of Bismarck's social legislation and the Wagner and Schmoller school (a social-policy doctrine that is not a socialist one), and critics' books on the idea, which do not answer for it.",
+  "furtherReading": [
+    {
+      "title": "The Two Souls of Socialism, ch. 5: Lassalle and State Socialism",
+      "url": "https://www.marxists.org/archive/draper/1966/twosouls/5-lassalle.htm",
+      "note": "Hal Draper's account of Lassalle as the prototype of the state-socialist, set against Marx."
+    },
+    {
+      "title": "The Two Souls of Socialism, ch. 6: The Fabian Model",
+      "url": "https://www.marxists.org/archive/draper/1966/twosouls/6-fabians.htm",
+      "note": "How the British Fabians defined socialism as state intervention, with Sidney Webb as their leading figure."
+    },
+    {
+      "title": "State Socialism, Pro and Con (1917), ed. Walling and Laidler",
+      "url": "https://archive.org/details/cu31924032455200",
+      "note": "A 1917 collection of documents and selections defining State Socialism and its relation to democracy and Socialism."
+    }
+  ],
+  "missingStatements": [
+    {
+      "text": "The government should own and operate the largest economic enterprises.",
+      "value": 2,
+      "rationale": "Walling and Laidler (introduction, pp. vii-viii) define State Socialism as the policy of extending the economic functions of the state until the government operates them: 'State Socialism means a preponderance of economic activities' of the government. No current statement asks whether the state should own and run the big enterprises; state-directs-investment asks only about investment direction.",
+      "sources": [
+        "s2"
+      ],
+      "quotes": [
+        {
+          "text": "the policy of extending the economic functions of the State",
+          "source": "s2",
+          "where": "introduction I, p. vii (cu31924032455200.txt lines 343-345)"
+        },
+        {
+          "text": "State Socialism means a preponderance of economic activities",
+          "source": "s2",
+          "where": "introduction I, p. viii (cu31924032455200.txt lines 386-387)"
+        }
+      ]
+    }
+  ],
+  "notes": "Sources are thin: s2 (Walling and Laidler, 1917, an editors' collection whose introduction defines State Socialism), s6 and s9 (Hal Draper, 1966, a Marxist critic whose chapters describe the tendency's tenets; his evaluation is not used). No key figure or key work is claimed: Dawson (German State Socialism) was dropped as a different sense; Lassalle is reserved in namesakes.json and Webb had one qualifying passage only. Russell's German Social Democracy (Vollmar's 'State-Socialism' wing) was read in the maintainer library but has no catalogue URL, so it is not cited. Many statements are null because these sources state no position on them. The earlier set-aside answers that cited the dropped s1 (class-collaboration, revolution-legitimate, restrict-strikes-picketing, tax-inheritance, unions-good, workers-nation, raise-minimum-wage, worker-ownership) could not be rewritten here because they are settled from an earlier pass."
 }
