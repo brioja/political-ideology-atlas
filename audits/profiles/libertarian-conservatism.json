@@ -1,28 +1,12 @@
 {
   "id": "libertarian-conservatism",
   "name": "Libertarian conservatism",
-  "auditedAt": "2026-11-24",
-  "auditor": "claude-sonnet-5-5",
-  "summary": "Libertarian conservatism pursues conservative ends, such as moral order, religion and constitutional government, through liberty and free markets rather than through state power. It favors minimal government, free-market capitalism with privatization and often Austrian-school monetary views, and treats economic freedom as bound up with political freedom. It is mostly American, and the tension between liberty and virtue is its recurring fault line.",
-  "scope": "The 'conservatarian' strand the defining sources describe: American right-wing people who, in Charles C.W. Cooke's words, feel conservative around libertarians and libertarian around conservatives (Reason, The Week, Carolina Journal). They split from libertarians on immigration, foreign policy and sometimes abortion, and from traditional conservatives on federalism, same-sex marriage and drugs (Reason interview), and The American Conservative traces the idea to the Buckley and Frank Meyer fusion of traditional ends with free means. It excludes anarcho-capitalist paleolibertarianism and traditionalist conservatism that wants the state to enforce virtue.",
-  "wikipedia": "https://en.wikipedia.org/wiki/Libertarian_conservatism",
-  "furtherReading": [
-    {
-      "title": "Conservatarians Rising? (Reason interview with Charles C.W. Cooke)",
-      "url": "https://reason.com/2015/06/20/conservatarians-rising/",
-      "note": "Short Q&A defining a conservatarian"
-    },
-    {
-      "title": "A New Birth of Fusionism (The American Conservative)",
-      "url": "https://www.theamericanconservative.com/a-new-birth-of-fusionism/",
-      "note": "Places conservatarianism in the fusionist lineage"
-    },
-    {
-      "title": "The only home for libertarians is on the right (The Week)",
-      "url": "https://theweek.com/articles/543852/only-home-libertarians-right",
-      "note": "Argues the case for the combination"
-    }
+  "auditedAt": "2026-12-03",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
   ],
+  "wikipedia": "https://en.wikipedia.org/wiki/Libertarian_conservatism",
   "sources": [
     {
       "id": "s5",
@@ -63,10 +47,34 @@
       "author": "Carolina Journal",
       "url": "https://www.carolinajournal.com/friday-interview-uniting-conservatarians-around-common-goals/",
       "usedFor": "Cooke on the term and common ground"
+    },
+    {
+      "id": "s13",
+      "kind": "secondary",
+      "title": "The only home for libertarians is on the right",
+      "author": "The Week US",
+      "url": "https://theweek.com/articles/543852/only-home-libertarians-right",
+      "usedFor": "Cooke's The Conservatarian Manifesto and its 'conservatarian' sensibility, as a review of the book"
+    },
+    {
+      "id": "s14",
+      "kind": "primary",
+      "title": "Can Libertarians and Conservatives Coexist? An Interview With Charles C.W. Cooke (The Federalist)",
+      "author": "David Harsanyi, The Federalist (interview with Charles C.W. Cooke)",
+      "url": "https://thefederalist.com/2015/03/10/can-libertarians-and-conservatives-coexist-an-interview-with-charles-c-w-cooke/",
+      "usedFor": "Cooke's own answers on federalism, drug legalisation, gay marriage, abortion, immigration, foreign policy and defence spending"
+    },
+    {
+      "id": "s15",
+      "kind": "primary",
+      "title": "Conservative Author: Shifting More Power To States Would Alleviate Political Disputes (CBS Philadelphia, interview with Charles C.W. Cooke)",
+      "author": "CBS Philadelphia (Rich Zeoli interview with Charles C.W. Cooke)",
+      "url": "https://www.cbsnews.com/amp/philadelphia/news/conservative-author-shifting-more-power-to-states-would-alleviate-political-disputes",
+      "usedFor": "Cooke's own words on federalism, social issues and gay marriage, from a February 2015 interview"
     }
   ],
   "answers": {
-    "abolish-armed-forces": {"value":null,"rationale":"","sources":[]},
+    "abolish-armed-forces": {"value":-2,"rationale":"Cooke says \"the United States has to stay stronger than everyone else\" and that defence spending is \"a response to\" the US world role (s14).","sources":["s14"]},
     "abolish-central-banks": {"value":null,"rationale":"","sources":[]},
     "abolish-division-of-labor": {"value":null,"rationale":"","sources":[]},
     "abolish-hereditary-privilege": {"value":null,"rationale":"","sources":[]},
@@ -127,7 +135,7 @@
     "citizens-assembly": {"value":null,"rationale":"","sources":[]},
     "citizenship-by-descent": {"value":null,"rationale":"","sources":[]},
     "civil-disobedience-accept-penalty": {"value":null,"rationale":"","sources":[]},
-    "civil-marriage": {"value":null,"rationale":"","sources":[]},
+    "civil-marriage": {"value":1,"rationale":"Cooke says he is \"not convinced that we are able to replace marriage with a series of private contracts\" (s14), so the state should keep sanctioning marriage.","sources":["s14"]},
     "civilians-legitimate-targets": {"value":null,"rationale":"","sources":[]},
     "civilizational-union": {"value":null,"rationale":"","sources":[]},
     "civilizing-tutelage": {"value":null,"rationale":"","sources":[]},
@@ -162,7 +170,7 @@
     "courts-bound-by-majority": {"value":null,"rationale":"","sources":[]},
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
     "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
-    "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
+    "criminalize-homosexuality": {"value":-2,"rationale":"Cooke says \"I'm in favor of gay marriage\" (s15) and that refusing to \"positively sanction a marriage between two men or two women is animus in and of itself\" (s14).","sources":["s15","s14"]},
     "culture-before-state": {"value":null,"rationale":"","sources":[]},
     "cultures-equal-different": {"value":null,"rationale":"","sources":[]},
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
@@ -212,9 +220,11 @@
     "emergency-suspend-protections": {"value":null,"rationale":"","sources":[]},
     "empower-international-orgs": {"value":null,"rationale":"","sources":[]},
     "encourage-eccentricity": {"value":null,"rationale":"","sources":[]},
+    "end-colonial-rule": {"value":null,"rationale":"","sources":[]},
     "end-foreign-alliances": {"value":null,"rationale":"","sources":[]},
     "end-racial-preferences": {"value":null,"rationale":"","sources":[]},
     "entrenched-bill-of-rights": {"value":1,"rationale":"Cooke wants the right to defend the Constitution as written, changing it through the Article V amendment process, and says protections of fundamental rights are best secured at the national level, not left to local politics.","sources":["s6","s7"]},
+    "enumerated-powers-only": {"value":1,"rationale":"Cooke wants the federal government's role \"limited to certain questions, the military, some social spending, civil rights and so forth\" (s15), and says the federal government \"should get out\" of many questions (s14).","sources":["s15","s14"]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
     "equal-moral-worth": {"value":null,"rationale":"","sources":[]},
@@ -284,7 +294,7 @@
     "human-enhancement": {"value":null,"rationale":"","sources":[]},
     "humans-entitled-to-use-animals": {"value":null,"rationale":"","sources":[]},
     "immigrants-learn-language": {"value":null,"rationale":"","sources":[]},
-    "immigration-favours-shared-culture": {"value":null,"rationale":"","sources":[]},
+    "immigration-favours-shared-culture": {"value":1,"rationale":"Cooke says \"We wish to hold on to America as it existed\" and that newcomers must be familiar with \"the precepts of the political system and with some American history\" (s14).","sources":["s14"]},
     "in-work-tax-credits": {"value":null,"rationale":"","sources":[]},
     "income-for-work-not-ownership": {"value":null,"rationale":"","sources":[]},
     "independence-needs-economic-change": {"value":null,"rationale":"","sources":[]},
@@ -350,7 +360,7 @@
     "means-match-ends": {"value":null,"rationale":"","sources":[]},
     "media-academia-power": {"value":null,"rationale":"","sources":[]},
     "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
-    "military-force-beyond-defence": {"value":null,"rationale":"","sources":[]},
+    "military-force-beyond-defence": {"value":1,"rationale":"Cooke argues that \"when America steps backward it invites others to fill the void\" and that the United States \"has to stay stronger than everyone else\" (s14).","sources":["s14"]},
     "military-force-for-human-rights": {"value":null,"rationale":"","sources":[]},
     "military-guardian-role": {"value":null,"rationale":"","sources":[]},
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
@@ -364,6 +374,7 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":null,"rationale":"","sources":[]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
@@ -399,13 +410,14 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
     "one-spouse-at-a-time": {"value":null,"rationale":"","sources":[]},
     "online-anonymity": {"value":null,"rationale":"","sources":[]},
     "online-participation": {"value":null,"rationale":"","sources":[]},
-    "open-borders": {"value":null,"rationale":"","sources":[]},
+    "open-borders": {"value":-2,"rationale":"Cooke writes that \"the role of the existing polity is to decide who can join it\" (s14).","sources":["s14"]},
     "open-government-data": {"value":null,"rationale":"","sources":[]},
     "open-lgbt-military-service": {"value":null,"rationale":"","sources":[]},
     "opposition-only-legal-channels": {"value":null,"rationale":"","sources":[]},
@@ -480,6 +492,7 @@
     "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
     "racial-pride": {"value":null,"rationale":"","sources":[]},
     "racial-segregation-law": {"value":null,"rationale":"","sources":[]},
+    "racial-superiority": {"value":null,"rationale":"","sources":[]},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
     "reason-over-faith": {"value":null,"rationale":"","sources":[]},
@@ -547,7 +560,7 @@
     "sacred-ruler": {"value":null,"rationale":"","sources":[]},
     "sacrifice-heritage": {"value":null,"rationale":"","sources":[]},
     "same-sex-marriage": {"value":1,"rationale":"Conservatarians side with libertarians on gay marriage; Cooke argues conservatives should accept it because suppressing a change that arose organically does little good, while holding there is no constitutional right to it and leaving the details to the states.","sources":["s6","s7","s8","s9"]},
-    "say-in-proportion-to-effect": {"value":null,"rationale":"","sources":[]},
+    "say-in-proportion-to-effect": {"value":1,"rationale":"Cooke favours \"permitting each state or locality to make as many decisions locally as possible\" (s15).","sources":["s15"]},
     "school-vouchers": {"value":null,"rationale":"","sources":[]},
     "scripture-inerrant": {"value":null,"rationale":"","sources":[]},
     "scripture-judged-by-women": {"value":null,"rationale":"","sources":[]},
@@ -563,6 +576,7 @@
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
@@ -595,7 +609,7 @@
     "state-strengthens-encirclement": {"value":null,"rationale":"","sources":[]},
     "state-supports-good-ways-of-life": {"value":null,"rationale":"","sources":[]},
     "stay-neutral-between-blocs": {"value":null,"rationale":"","sources":[]},
-    "strong-leader": {"value":null,"rationale":"","sources":[]},
+    "strong-leader": {"value":-1,"rationale":"Cooke says \"The very notion that Americans would be putting all of our stock in one person in the executive branch is in and of itself a problem\" (s14).","sources":["s14"]},
     "student-debt-relief": {"value":null,"rationale":"","sources":[]},
     "students-direct-own-learning": {"value":null,"rationale":"","sources":[]},
     "subordinate-church-to-state": {"value":null,"rationale":"","sources":[]},
@@ -613,13 +627,13 @@
     "term-limits": {"value":null,"rationale":"","sources":[]},
     "territorial-expansion": {"value":null,"rationale":"","sources":[]},
     "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
-    "total-state": {"value":null,"rationale":"","sources":[]},
+    "total-state": {"value":-2,"rationale":"Cooke says federal power should be \"limited to certain questions\" and that each state or locality should make \"as many decisions locally as possible\" (s15).","sources":["s15","s14"]},
     "totalitarianisms-equivalent": {"value":null,"rationale":"","sources":[]},
     "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
     "traditional-family": {"value":null,"rationale":"","sources":[]},
     "treaties-binding": {"value":null,"rationale":"","sources":[]},
-    "troops-home-from-abroad": {"value":null,"rationale":"","sources":[]},
+    "troops-home-from-abroad": {"value":-1,"rationale":"Cooke argues that \"when America steps backward it invites others to fill the void\", opposing a pullback from the US world role (s14).","sources":["s14"]},
     "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
     "unbreakable-encryption": {"value":null,"rationale":"","sources":[]},
     "unbroken-national-continuity": {"value":null,"rationale":"","sources":[]},
@@ -640,8 +654,9 @@
     "voter-id": {"value":null,"rationale":"","sources":[]},
     "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
     "war-builds-character": {"value":null,"rationale":"","sources":[]},
+    "war-by-public-vote": {"value":null,"rationale":"","sources":[]},
     "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
-    "welfare-for-citizens": {"value":null,"rationale":"","sources":[]},
+    "welfare-for-citizens": {"value":1,"rationale":"Cooke says of a \"sink or swim\" approach for newcomers: \"I don't have so much of a problem with that\" (s5), though he doubts the public would accept it.","sources":["s5"]},
     "widespread-small-property": {"value":null,"rationale":"","sources":[]},
     "wife-divorce-without-consent": {"value":null,"rationale":"","sources":[]},
     "withdraw-from-politics": {"value":null,"rationale":"","sources":[]},
@@ -665,8 +680,6 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "missingStatements": [],
-  "notes": "The defining sources are journalism and reviews of Charles C.W. Cooke's The Conservatarian Manifesto, so answers rest on the positions they report him taking; the group is split with libertarians on immigration, foreign policy and abortion, and with traditional conservatives on federalism, gay marriage and drugs. Reviewers note the book gives little attention to economics and religion, so those statements are null.",
   "reviews": [
     {
       "kind": "silence",
@@ -703,26 +716,26 @@
     {
       "first": "Charles C.W.",
       "last": "Cooke",
-      "role": "National Review writer and author of The Conservatarian Manifesto",
+      "role": "National Review writer and author of The Conservatarian Manifesto, presented by the sources as the spokesman for conservatarianism",
       "wikipedia": "https://en.wikipedia.org/wiki/Charles_C._W._Cooke",
-      "source": "s5",
-      "quote": "Charles C.W. Cooke is a writer at National Review and author of The Conservatarian Manifesto"
-    },
-    {
-      "first": "Frank",
-      "last": "Meyer",
-      "role": "National Review editor whose fusionism the sources present as the lineage of conservative-libertarian synthesis",
-      "wikipedia": "https://en.wikipedia.org/wiki/Frank_Meyer_(political_philosopher)",
-      "source": "s6",
-      "quote": "Its founder William F. Buckley Jr., an editor Frank Meyer, and their acolytes promoted the idea of a conservatism based upon a synthesis between pursuing traditional value ends and utilizing free means to do so."
-    },
-    {
-      "first": "William F.",
-      "last": "Buckley",
-      "role": "Founder of National Review, whose fusionism the sources present as the lineage of conservatarianism",
-      "wikipedia": "https://en.wikipedia.org/wiki/William_F._Buckley_Jr.",
-      "source": "s6",
-      "quote": "Its founder William F. Buckley Jr., an editor Frank Meyer, and their acolytes promoted the idea of a conservatism"
+      "evidence": [
+        {
+          "source": "s5",
+          "quote": "Charles C.W. Cooke is a writer at National Review and author of The Conservatarian Manifesto"
+        },
+        {
+          "source": "s8",
+          "quote": "This book also makes Cooke a spokesman for what he argues is a growing political trend in the United States: the titular conservatarians"
+        },
+        {
+          "source": "s7",
+          "quote": "Cooke doesn’t claim credit for coining the term “conservatarian.”"
+        },
+        {
+          "source": "s6",
+          "quote": "The differences between this refrain and conservatarianism, Cooke insists, are fundamental and"
+        }
+      ]
     }
   ],
   "keyWorks": [
@@ -731,12 +744,24 @@
       "author": "Charles C.W. Cooke",
       "wikipedia": null,
       "authorWikipedia": "https://en.wikipedia.org/wiki/Charles_C._W._Cooke",
-      "source": "s5",
-      "quote": "author of The Conservatarian Manifesto"
+      "evidence": [
+        {
+          "source": "s6",
+          "quote": "Charles C.W. Cooke’s The Conservatarian Manifesto is a delightful call for a fusion of conserva(tive) and (liber)tarian ideals"
+        },
+        {
+          "source": "s7",
+          "quote": "The Conservatarian Manifesto defends familiar general perspectives rather than urging precise policies."
+        },
+        {
+          "source": "s13",
+          "quote": "The talented National Review writer Charles C.W. Cooke has a new book out, The Conservatarian Manifesto"
+        }
+      ]
     }
   ],
   "aliases": [],
-  "rules": 7,
+  "rules": 8,
   "passes": [
     {
       "auditor": "claude-sonnet-5-5",
@@ -745,6 +770,30 @@
     {
       "auditor": "claude-sonnet-5-5",
       "auditedAt": "2026-11-24"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-12-03",
+      "gapException": "more than one key figure, so each figure can belong to one ideology (Brandon, 2026-12-02)"
+    }
+  ],
+  "summary": "Libertarian conservatism, which its defining sources also call conservatarianism, combines the libertarian case for free markets, limited government and individual liberty with a conservative stress on tradition, morality and duty. The sources present it as a fusion of the two, with a preference for federalism and decentralised government and for keeping the state out of economic life, while holding to traditional moral positions on some social questions. Its most prominent recent statement is Charles C.W. Cooke's The Conservatarian Manifesto (2015).",
+  "scope": "The conservative-libertarian synthesis as the defining sources state it: the libertarian case for economic freedom and limited government combined with conservative values of tradition, morality and duty, under the names 'conservatarian' and 'conservatarianism' (s5, s6, s7, s8, s13), with Cooke's The Conservatarian Manifesto as its main statement. Excludes conservatism or libertarianism taken alone, and the wider right-libertarian and anarcho-capitalist positions, which the sources do not tie to this synthesis.",
+  "furtherReading": [
+    {
+      "title": "Conservatarians Rising? (Reason interview with Charles C.W. Cooke)",
+      "url": "https://reason.com/2015/06/20/conservatarians-rising/",
+      "note": "Cooke on what a conservatarian is and where the camp splits from each side"
+    },
+    {
+      "title": "A New Birth of Fusionism (review of The Conservatarian Manifesto)",
+      "url": "https://www.theamericanconservative.com/a-new-birth-of-fusionism/",
+      "note": "Review placing the book in the Buckley and Meyer fusionist lineage"
+    },
+    {
+      "title": "The Conservatarian Manifesto (review)",
+      "url": "https://fedsoc.org/fedsoc-review/the-conservatarian-manifesto",
+      "note": "Review of the book's conservative-libertarian programme"
     }
   ]
 }
