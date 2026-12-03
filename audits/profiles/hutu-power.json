@@ -1,43 +1,20 @@
 {
   "id": "hutu-power",
   "name": "Hutu Power",
-  "auditedAt": "2026-11-24",
+  "auditedAt": "2026-12-03",
   "auditor": [
-    "claude-sonnet-5-5"
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
   ],
-  "summary": "Hutu Power is an ethnic supremacist ideology of Rwanda and Burundi that claims the Hutu majority has the right to rule and to dominate the Tutsi and Twa, portraying Tutsi as foreign invaders and a common enemy. It was the main ideology of the Third Republic and fed the 1994 genocide, with Hutu who opposed it also targeted. It combined majority-rule rhetoric with a one-party state, anti-feudal fear of Tutsi restoration and calls for segregation.",
-  "scope": "Hutu Power as the sources present it: the movement of 1993-1994 that gave the name (HRW, ICTR), the CDR-led Hutu supremacist extremism of the Habyarimana era (1973-1994) with its Kangura and RTLM propaganda and the 1990 Ten Commandments of the Hutu, and the Hutu supremacist magazine and radio campaign that carried it. It excludes later denial or diaspora strands, and many answers on non-ethnic policy are not stated by these sources.",
   "wikipedia": "https://en.wikipedia.org/wiki/Hutu_Power",
-  "furtherReading": [
-    {
-      "title": "Hutu Power",
-      "url": "https://en.wikipedia.org/wiki/Hutu_Power",
-      "note": "Overview of the ideology, its origins and its role in the genocide."
-    },
-    {
-      "title": "Hutu Ten Commandments",
-      "url": "https://en.wikipedia.org/wiki/Hutu_Ten_Commandments",
-      "note": "Describes the 1990 Kangura text that set out the ideology's rules."
-    },
-    {
-      "title": "Leave None to Tell the Story (Human Rights Watch)",
-      "url": "https://www.hrw.org/reports/1999/03/01/leave-none-tell-story",
-      "note": "Definitive account of how the regime and its propaganda led to genocide."
-    },
-    {
-      "title": "Bahutu Manifesto",
-      "url": "https://en.wikipedia.org/wiki/Bahutu_Manifesto",
-      "note": "Short article on the 1957 text that founded Hutu nationalism."
-    }
-  ],
   "sources": [
     {
-      "id": "s3",
-      "kind": "scholarly",
-      "title": "Leave None to Tell the Story: Genocide in Rwanda (ch. 'Propaganda and Practice')",
-      "author": "Human Rights Watch / FIDH",
-      "url": "https://www.hrw.org/reports/1999/rwanda/Geno1-3-10.htm",
-      "usedFor": "HRW account of Kangura, RTLM and the Ten Commandments."
+      "id": "s4",
+      "kind": "secondary",
+      "title": "ICTR Trial Chamber Summary, Nahimana, Barayagwiza and Ngeze (Media case)",
+      "author": "International Criminal Tribunal for Rwanda",
+      "url": "https://hrlibrary.umn.edu/instree/ICTR/BARAYAGWIZA_ICTR-99-52/TRIAL_CHAMBER_Summary.html",
+      "usedFor": "Judicial record quoting Kangura and RTLM, the Ten Commandments, and CDR's Hutu Power role."
     },
     {
       "id": "s5",
@@ -56,12 +33,12 @@
       "usedFor": "Scholarly account of Hutu Power extremism, the Ten Commandments and the Bahutu Manifesto."
     },
     {
-      "id": "s4",
+      "id": "s7",
       "kind": "secondary",
-      "title": "ICTR Trial Chamber Summary, Nahimana, Barayagwiza and Ngeze (Media case)",
-      "author": "International Criminal Tribunal for Rwanda",
-      "url": "https://hrlibrary.umn.edu/instree/ICTR/BARAYAGWIZA_ICTR-99-52/TRIAL_CHAMBER_Summary.html",
-      "usedFor": "Judicial record quoting Kangura and RTLM, the Ten Commandments, and CDR's Hutu Power role."
+      "title": "We Wish to Inform You That Tomorrow We Will Be Killed With Our Families: Stories from Rwanda",
+      "author": "Philip Gourevitch",
+      "url": "https://archive.org/details/we-wish-to-inform-you-that-tomorrow-we-will-be-killed-with-our-families-stories-",
+      "usedFor": "Hutu Power as the movement's name in Rwanda; Ngeze and the Ten Commandments; Karamira as Hutu Power leader; Mugesera as Hutu Power ideologue"
     }
   ],
   "answers": {
@@ -131,7 +108,7 @@
     "civilizational-union": {"value":null,"rationale":"","sources":[]},
     "civilizing-tutelage": {"value":null,"rationale":"","sources":[]},
     "class-collaboration": {"value":null,"rationale":"","sources":[]},
-    "class-struggle-history": {"value":null,"rationale":"","sources":[]},
+    "class-struggle-history": {"value":-1,"rationale":"The HRW chapter presents the core conflict as \"between the Hutu people and the Tutsi, not between political groups\" (s5). Hutu Power frames history in ethnic rather than class terms, which cuts against class conflict as the primary force. Not stated as a rejection of Marxism.","sources":["s5"]},
     "class-struggle-under-socialism": {"value":null,"rationale":"","sources":[]},
     "clerical-rule": {"value":null,"rationale":"","sources":[]},
     "close-ties-china": {"value":null,"rationale":"","sources":[]},
@@ -211,15 +188,17 @@
     "emergency-suspend-protections": {"value":null,"rationale":"","sources":[]},
     "empower-international-orgs": {"value":null,"rationale":"","sources":[]},
     "encourage-eccentricity": {"value":null,"rationale":"","sources":[]},
+    "end-colonial-rule": {"value":null,"rationale":"","sources":[]},
     "end-foreign-alliances": {"value":null,"rationale":"","sources":[]},
     "end-racial-preferences": {"value":null,"rationale":"","sources":[]},
     "entrenched-bill-of-rights": {"value":null,"rationale":"","sources":[]},
+    "enumerated-powers-only": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
     "equal-moral-worth": {"value":-2,"rationale":"The Commandments treat the Tutsi as a dishonest common enemy and Hutu who side with them as traitors, so they deny equal standing (s4, s6).","sources":["s4","s6"]},
     "equal-outcomes": {"value":null,"rationale":"","sources":[]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
-    "ethnic-nation": {"value":null,"rationale":"","sources":[]},
+    "ethnic-nation": {"value":1,"rationale":"Hutu Power treats the nation as the Hutu majority's to govern and says Tutsi are outsiders. The ICTR summary quotes Kangura calling for strategic positions to be \"entrusted to the Hutu\" (s4), and the HRW chapter quotes Bagosora that \"the Hutu are the legitimate possessors of the region\" (s5). This leans toward an ethnic-majority nation but does not state the principle in those words.","sources":["s4","s5"]},
     "ethnicity-statistics": {"value":null,"rationale":"","sources":[]},
     "every-country-ready-for-democracy": {"value":null,"rationale":"","sources":[]},
     "evolved-behavioural-sex-differences": {"value":null,"rationale":"","sources":[]},
@@ -272,7 +251,7 @@
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
     "hereditarian-race": {"value":null,"rationale":"","sources":[]},
     "heritable-defect-limits": {"value":null,"rationale":"","sources":[]},
-    "historical-land-claim": {"value":null,"rationale":"","sources":[]},
+    "historical-land-claim": {"value":2,"rationale":"Bagosora: \"the Hutu are the legitimate possessors of the region\"; Hintjens: the Bahutu claimed \"this claim of historical legitimacy\", which ignored the prior claims of the Batwa.","sources":["s5","s6"]},
     "history-own-civilization": {"value":null,"rationale":"","sources":[]},
     "holocaust-denial": {"value":null,"rationale":"","sources":[]},
     "homeland-cultural-centre": {"value":null,"rationale":"","sources":[]},
@@ -290,8 +269,8 @@
     "independent-nuclear-deterrent": {"value":null,"rationale":"","sources":[]},
     "independent-unions": {"value":null,"rationale":"","sources":[]},
     "indigenous-internal-justice": {"value":null,"rationale":"","sources":[]},
-    "indigenous-land-authority": {"value":null,"rationale":"","sources":[]},
-    "indigenous-political-leadership": {"value":null,"rationale":"","sources":[]},
+    "indigenous-land-authority": {"value":1,"rationale":"The HRW chapter quotes Bagosora that \"the Hutu are the legitimate possessors of the region\" and calls Tutsi \"naturalised nilotic immigrants\" (s5). Hintjens describes Hutu Power's claim of \"the only authentic indigenous leadership of Rwanda\" (s6). This supports indigenous-authority claims, applied to the Hutu rather than to indigenous peoples in general.","sources":["s5","s6"]},
+    "indigenous-political-leadership": {"value":1,"rationale":"Hintjens: the Bahutu elite \"came to regard itself as the only authentic indigenous leadership of Rwanda\"; Bagosora's essay calls Tutsi \"naturalised nilotic immigrants\" who tried to impose their supremacy over \"the rightful local inhabitants\".","sources":["s6","s5"]},
     "indirect-election": {"value":null,"rationale":"","sources":[]},
     "individual-pension-accounts": {"value":null,"rationale":"","sources":[]},
     "individual-rights-only": {"value":null,"rationale":"","sources":[]},
@@ -363,6 +342,7 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":null,"rationale":"","sources":[]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
@@ -398,6 +378,7 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
@@ -440,7 +421,7 @@
     "population-transfer": {"value":2,"rationale":"Mugesera's 1992 speech told Tutsi to be sent back to Ethiopia by way of the Nyabarongo river, as Hintjens reports (s6).","sources":["s6"]},
     "positive-liberty": {"value":null,"rationale":"","sources":[]},
     "power-shapes-accepted-knowledge": {"value":null,"rationale":"","sources":[]},
-    "power-sharing-divided-societies": {"value":null,"rationale":"","sources":[]},
+    "power-sharing-divided-societies": {"value":-2,"rationale":"The CDR called on Hutu to rise up against the president and prime minister for their \"acceptance of the Arusha Accords\" (s4), and Hutu Power leaders \"cried treason\" over the Accords (s7).","sources":["s4","s7"]},
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
     "preserve-contested-monuments": {"value":null,"rationale":"","sources":[]},
@@ -455,7 +436,7 @@
     "profit-exploitation": {"value":null,"rationale":"","sources":[]},
     "prohibit-child-medical-transition": {"value":null,"rationale":"","sources":[]},
     "promote-democracy-abroad": {"value":null,"rationale":"","sources":[]},
-    "promote-ethnic-return-migration": {"value":null,"rationale":"","sources":[]},
+    "promote-ethnic-return-migration": {"value":1,"rationale":"Mugesera, a leading Hutu Power politician, said all Tutsi should be sent \"back home to Ethiopia\" (s6); this is a politician's call, not a state policy, so the value is modest.","sources":["s6"]},
     "promulgated-standing-laws": {"value":null,"rationale":"","sources":[]},
     "pronatalist-incentives": {"value":null,"rationale":"","sources":[]},
     "property-franchise": {"value":null,"rationale":"","sources":[]},
@@ -473,12 +454,13 @@
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
     "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
     "race-social-construct": {"value":-1,"rationale":"Hutu Power treated Hutu and Tutsi as distinct races with fixed traits, not as social categories (s6, s4).","sources":["s6","s4"]},
-    "racial-community-economic-control": {"value":null,"rationale":"","sources":[]},
+    "racial-community-economic-control": {"value":1,"rationale":"The Ten Commandments entrust strategic economic positions to the Hutu and cast Hutu who enter business with Tutsi as traitors (s4); the majority \"was called on to cut off all business ties with the minority\" (s6).","sources":["s4","s6"]},
     "racial-franchise": {"value":null,"rationale":"","sources":[]},
     "racial-group-interests": {"value":2,"rationale":"CDR held that each ethnic group has its own fixed interests and called for Hutu solidarity against the Tutsi (s4).","sources":["s4"]},
     "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
     "racial-pride": {"value":null,"rationale":"","sources":[]},
     "racial-segregation-law": {"value":null,"rationale":"","sources":[]},
+    "racial-superiority": {"value":1,"rationale":"Hintjens describes the Ten Commandments as first published in \"the Rwandan Hutu supremacist magazine, Kangura\"; the source states the supremacist framing but not an explicit claim of inherent racial superiority.","sources":["s6"]},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
     "reason-over-faith": {"value":null,"rationale":"","sources":[]},
@@ -562,6 +544,7 @@
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
@@ -583,7 +566,7 @@
     "soviet-state-capitalist": {"value":null,"rationale":"","sources":[]},
     "space-expansion": {"value":null,"rationale":"","sources":[]},
     "spiritual-nature": {"value":null,"rationale":"","sources":[]},
-    "state-arms-monopoly": {"value":null,"rationale":"","sources":[]},
+    "state-arms-monopoly": {"value":-1,"rationale":"Nahimana \"incited the youth to organize self-defence groups\" (s4); Hutu Power was to be implemented by a popular army and \"popular self-defense or civilian self-defense\" with firearms distributed to civilians (s5).","sources":["s4","s5"]},
     "state-as-business": {"value":null,"rationale":"","sources":[]},
     "state-class-instrument": {"value":null,"rationale":"","sources":[]},
     "state-directs-investment": {"value":null,"rationale":"","sources":[]},
@@ -639,6 +622,7 @@
     "voter-id": {"value":null,"rationale":"","sources":[]},
     "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
     "war-builds-character": {"value":null,"rationale":"","sources":[]},
+    "war-by-public-vote": {"value":null,"rationale":"","sources":[]},
     "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
     "welfare-for-citizens": {"value":null,"rationale":"","sources":[]},
     "widespread-small-property": {"value":null,"rationale":"","sources":[]},
@@ -664,8 +648,6 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "missingStatements": [],
-  "notes": "The Ten Commandments of the Hutu are read only as the ICTR and HRW summarise them and as Hintjens describes them; the Kangura No. 6 text is listed under notFound. Policy answers outside ethnic dominance are null: the sources do not state them. Adherents were split between formal multiparty democracy (Hutu Power 1993) and the earlier single-party state.",
   "reviews": [
     {
       "kind": "silence",
@@ -719,38 +701,20 @@
   "aliases": [],
   "keyFigures": [
     {
-      "first": "Hassan",
-      "last": "Ngeze",
-      "role": "Editor of Kangura, which published the Ten Commandments of the Hutu",
-      "wikipedia": "https://en.wikipedia.org/wiki/Hassan_Ngeze",
-      "source": "s4",
-      "quote": "Hassan Ngeze was the owner, founder and editor of Kangura"
-    },
-    {
       "first": "Léon",
       "last": "Mugesera",
-      "role": "Hutu Power politician whose 1992 speech heralded the genocide",
+      "role": "Hutu Power politician and propagandist whose November 1992 speech called for Tutsi to be sent away",
       "wikipedia": "https://en.wikipedia.org/wiki/L%C3%A9on_Mugesera",
-      "source": "s6",
-      "quote": "a leading Hutu power politician, Leon Mugesera"
-    },
-    {
-      "first": "Froduald",
-      "last": "Karamira",
-      "role": "Voice of the Hutu Power rally of October 1993",
-      "wikipedia": "https://en.wikipedia.org/wiki/Froduald_Karamira",
-      "source": "s5",
-      "quote": "In his speech, Karamira had criticized the president"
-    }
-  ],
-  "keyWorks": [
-    {
-      "title": "Ten Commandments of the Hutu",
-      "source": "s6",
-      "quote": "Ten Commandments of the Hutu",
-      "author": "Hassan Ngeze (Kangura No. 6, December 1990)",
-      "authorWikipedia": "https://en.wikipedia.org/wiki/Hassan_Ngeze",
-      "wikipedia": "https://en.wikipedia.org/wiki/Hutu_Ten_Commandments"
+      "evidence": [
+        {
+          "source": "s6",
+          "quote": "a leading Hutu power politician, Leon Mugesera"
+        },
+        {
+          "source": "s7",
+          "quote": "the Hutu Power ideologue Leon Mugesera"
+        }
+      ]
     }
   ],
   "notFound": [
@@ -772,7 +736,7 @@
       ]
     }
   ],
-  "rules": 7,
+  "rules": 8,
   "passes": [
     {
       "auditor": "claude-sonnet-5-5",
@@ -781,6 +745,69 @@
     {
       "auditor": "claude-sonnet-5-5",
       "auditedAt": "2026-11-24"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-12-03",
+      "gapException": "more than one key figure, so each figure can belong to one ideology (Brandon, 2026-12-02)"
+    }
+  ],
+  "summary": "Hutu Power was the ethnic-supremacist extremist movement of Rwanda's Hutu majority in 1990–1994. It presented Tutsi as foreign, as enemies to be excluded from power, and as a threat to Hutu survival. It was carried by Kangura, the Ten Commandments of the Hutu, the CDR, RTLM, Léon Mugesera's 1992 speech and the Hutu Power rally of October 1993, and its propaganda and militias were central to the 1994 genocide.",
+  "scope": "Hutu Power as an ethnic-supremacist, anti-Tutsi extremist ideology of Rwanda's Hutu majority, c.1990–1994, centred on Kangura, the Ten Commandments of the Hutu, the CDR, RTLM, Mugesera's 1992 speech, Karamira's 1993 rally and opposition to the Arusha Accords. Excludes the 1957 Bahutu Manifesto and PARMEHUTU, and the Habyarimana-era MRND as such, unless a source ties a position to Hutu Power.",
+  "furtherReading": [
+    {
+      "title": "Choosing War (Leave None to Tell the Story: Genocide in Rwanda)",
+      "url": "https://www.hrw.org/reports/1999/rwanda/Geno1-3-11.htm",
+      "note": "Human Rights Watch/FIDH chapter on the formation of Hutu Power in 1993 and its coalition with the MRND and CDR."
+    },
+    {
+      "title": "ICTR Trial Chamber Summary, Nahimana, Barayagwiza and Ngeze (Media case)",
+      "url": "https://hrlibrary.umn.edu/instree/ICTR/BARAYAGWIZA_ICTR-99-52/TRIAL_CHAMBER_Summary.html",
+      "note": "The tribunal's summary of how Kangura, RTLM and the Ten Commandments of the Hutu spread anti-Tutsi propaganda."
+    }
+  ],
+  "missingStatements": [
+    {
+      "text": "Members of different ethnic groups should not marry each other.",
+      "value": 2,
+      "rationale": "Hutu Power's Ten Commandments make marriage to a Tutsi woman a betrayal of the Hutu, and Gourevitch reports the same rule. Two separate sources state the position, so it is answered +2.",
+      "sources": [
+        "s4",
+        "s7"
+      ],
+      "quotes": [
+        {
+          "text": "deems a traitor any Hutu man who marries a Tutsi woman",
+          "source": "s4",
+          "where": "s4, line 221 (paragraph 14, the Ten Commandments)"
+        },
+        {
+          "text": "Hutu men who married, befriended, or employed a Tutsi woman",
+          "source": "s7",
+          "where": "s7, line 3224"
+        }
+      ]
+    },
+    {
+      "text": "Public offices should be reserved for members of the largest ethnic group.",
+      "value": 2,
+      "rationale": "The Ten Commandments require that strategic political, economic and military positions be entrusted to the Hutu, the majority group, and Gourevitch reports the same demand. Two separate sources state the position, so it is answered +2.",
+      "sources": [
+        "s4",
+        "s7"
+      ],
+      "quotes": [
+        {
+          "text": "strategic political, economic and military positions be entrusted to the Hutu",
+          "source": "s4",
+          "where": "s4, line 226"
+        },
+        {
+          "text": "Hutus should control ‘‘all strategic positions, political, administrative, economic, military, and security.’",
+          "source": "s7",
+          "where": "s7, line 3231"
+        }
+      ]
     }
   ]
 }
