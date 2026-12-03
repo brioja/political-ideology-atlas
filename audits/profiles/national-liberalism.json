@@ -1,52 +1,16 @@
 {
   "id": "national-liberalism",
   "name": "National liberalism",
-  "auditedAt": "2026-11-25",
-  "auditor": "claude-sonnet-5-5",
-  "summary": "National liberalism fuses liberal demands for constitutional government, rule of law and a free economy with the project of building a strong nation-state. Its motto in Germany was that national unity and freedom must be won together by the same means, through gradual, constitutional reform rather than revolution. In practice it was a party of the educated and propertied middle class and big business, which backed a monarchical constitution, strong national power, the Kulturkampf against clerical influence, and, increasingly, military and colonial expansion.",
+  "auditedAt": "2026-12-03",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
   "wikipedia": "https://en.wikipedia.org/wiki/National_liberalism",
-  "rules": 7,
-  "scope": "The German National Liberal Party of 1867 to 1918 (Bennigsen, Lasker, Miquel; later Bassermann and early Stresemann), based on its June 1867 founding programme and the scholarship and reference accounts of the party. Mulej treats this party as the prime example of Central European 'national liberalism': liberal demands for constitutional order, civil liberties and equality before the law joined to nation-building, with the state as central as liberty. It excludes other national-liberal traditions (Austrian, Nordic, Romanian, Israeli, Korean and others) and the later nationalist drift after 1890, which Mulej describes as the 'national' overtaking the 'liberal'. The National Liberal Federations of Britain, Canada and India are separate liberal party organisations that share only the name and are out of scope.",
+  "rules": 8,
   "aliases": [],
-  "keyFigures": [
-    {
-      "first": "Rudolf",
-      "last": "von Bennigsen",
-      "role": "Leader of the German National Liberal Party and co-founder of the Nationalverein",
-      "wikipedia": "https://en.wikipedia.org/wiki/Rudolf_von_Bennigsen",
-      "source": "s6",
-      "quote": "under the leadership of Rudolf von Bennigsen"
-    },
-    {
-      "first": "Johannes",
-      "last": "von Miquel",
-      "role": "Co-leader of the National Liberals in the 1870s",
-      "wikipedia": "https://en.wikipedia.org/wiki/Johannes_von_Miquel",
-      "source": "s6",
-      "quote": "under the leadership of Rudolf von Bennigsen and Johannes von Miquel"
-    },
-    {
-      "first": "Eduard",
-      "last": "Lasker",
-      "role": "Lead drafter of the National Liberal programme and its legal-reform spokesman",
-      "wikipedia": "https://en.wikipedia.org/wiki/Eduard_Lasker",
-      "source": "s9",
-      "quote": "Lasker was a deputy in the Prussian diet from 1865 to 1879"
-    }
-  ],
+  "keyFigures": [],
   "keyWorks": [],
-  "furtherReading": [
-    {
-      "title": "National Liberal Party Founding Program, June 12, 1867 (GHDI)",
-      "url": "https://germanhistorydocs.org/en/forging-an-empire-bismarckian-germany-1866-1890/national-liberal-party-founding-program-june-12-1867.pdf",
-      "note": "The party's founding programme in English translation."
-    },
-    {
-      "title": "National Liberals and their progeny (Oskar Mulej, Acta Poloniae Historica 111, 2015)",
-      "url": "http://rcin.org.pl/Content/56895/WA303_77550_A295-APH-R-111_Mulej.pdf",
-      "note": "Scholarly account of national liberalism in Central Europe, 1867-1918."
-    }
-  ],
   "sources": [
     {
       "id": "s1",
@@ -57,20 +21,12 @@
       "usedFor": "Unity and freedom together, constitutional and legal demands, suffrage, unitary central power, military service, reform of estates."
     },
     {
-      "id": "s6",
-      "kind": "reference",
-      "title": "National Liberal Party (Britannica)",
-      "author": "Britannica Editors",
-      "url": "https://www.britannica.com/topic/National-Liberal-Party-political-party-Germany",
-      "usedFor": "Party history: Bismarck support, parliamentary ministry demand, 1879-80 split."
-    },
-    {
       "id": "s7",
       "kind": "scholarly",
-      "title": "National Liberals and their Progeny (Wayback copy of the PDF)",
+      "title": "National Liberals and Their Progeny: Approaching the Peculiar Developments in Central European Liberal Party Traditions, 1867-1918",
       "author": "Oskar Mulej, Acta Poloniae Historica 111 (2015)",
-      "url": "http://rcin.org.pl/Content/56895/WA303_77550_A295-APH-R-111_Mulej.pdf",
-      "usedFor": "What national liberalism held: state and liberty, protectionism, secularism, the nationalist turn."
+      "url": "https://www.aph-ihpan.edu.pl/images/APH111/111_03_Mulej.pdf",
+      "usedFor": "Defining scholarly account of national liberalism as a Central European liberal tradition joined to nation-building: its constitutional, economic, religious and nationalist positions."
     },
     {
       "id": "s8",
@@ -89,7 +45,6 @@
       "usedFor": "Lasker's legal unification work, free trade, 1878 secession."
     }
   ],
-  "notes": "Draft for the scope phase; answers follow. The committed answers cited Wikipedia and LeMO and are to be redone from s1-s5. LeMO (Deutsches Historisches Museum) was saved but dropped: it says 'Nationalliberale', not the ideology's name. Books downloaded for this pass (National Liberal Federations of Britain, Canada, India; 1876 Centennial Congress of Liberals) are about other organisations and never use 'national liberalism', so are not defining sources.",
   "answers": {
     "abolish-armed-forces": {"value":null,"rationale":"","sources":[]},
     "abolish-central-banks": {"value":null,"rationale":"","sources":[]},
@@ -194,7 +149,7 @@
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
     "decent-living-guarantee": {"value":null,"rationale":"","sources":[]},
-    "decide-locally": {"value":null,"rationale":"","sources":[]},
+    "decide-locally": {"value":-1,"rationale":"Mulej describes the national liberals as \"statists, centralists, opponents of free trade\" for whom the category of the state occupied an equal or more central place than liberty.","sources":["s7"]},
     "defeat-communism": {"value":null,"rationale":"","sources":[]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
     "defend-planned-state": {"value":null,"rationale":"","sources":[]},
@@ -237,9 +192,11 @@
     "emergency-suspend-protections": {"value":null,"rationale":"","sources":[]},
     "empower-international-orgs": {"value":null,"rationale":"","sources":[]},
     "encourage-eccentricity": {"value":null,"rationale":"","sources":[]},
+    "end-colonial-rule": {"value":null,"rationale":"","sources":[]},
     "end-foreign-alliances": {"value":null,"rationale":"","sources":[]},
     "end-racial-preferences": {"value":null,"rationale":"","sources":[]},
     "entrenched-bill-of-rights": {"value":null,"rationale":"","sources":[]},
+    "enumerated-powers-only": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
     "equal-moral-worth": {"value":2,"rationale":"The programme looks to general suffrage to clear away the remnants of the estates system and make guaranteed equality before the law a reality, and demands that everyone answer for their actions.","sources":["s1"]},
@@ -291,7 +248,7 @@
     "god-not-male": {"value":null,"rationale":"","sources":[]},
     "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
-    "gradual-change": {"value":null,"rationale":"","sources":[]},
+    "gradual-change": {"value":1,"rationale":"Mulej lists among the national liberal traditions \"cultural and economic progress through education and gradual social reform\".","sources":["s7"]},
     "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":null,"rationale":"","sources":[]},
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
@@ -320,7 +277,7 @@
     "indigenous-political-leadership": {"value":null,"rationale":"","sources":[]},
     "indirect-election": {"value":null,"rationale":"","sources":[]},
     "individual-pension-accounts": {"value":null,"rationale":"","sources":[]},
-    "individual-rights-only": {"value":null,"rationale":"","sources":[]},
+    "individual-rights-only": {"value":-1,"rationale":"Mulej says nations were typically perceived as \"collective individuals\" and that liberty \"for the nation\" was the liberals' core ideal, so groups are treated as bearers of liberty.","sources":["s7"]},
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
@@ -339,7 +296,7 @@
     "keep-colonial-borders": {"value":null,"rationale":"","sources":[]},
     "keep-nuclear-weapons": {"value":null,"rationale":"","sources":[]},
     "keep-public-institutions-small": {"value":null,"rationale":"","sources":[]},
-    "kin-peoples-union": {"value":null,"rationale":"","sources":[]},
+    "kin-peoples-union": {"value":1,"rationale":"Mulej says \"national emancipation and unification\" was the core of liberty as the liberals understood it, and that national unifications were \"projects pursued primarily by the liberals\".","sources":["s7"]},
     "labor-aristocracy": {"value":null,"rationale":"","sources":[]},
     "labour-priority-over-capital": {"value":null,"rationale":"","sources":[]},
     "labour-theory-of-value": {"value":null,"rationale":"","sources":[]},
@@ -390,7 +347,7 @@
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
     "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
-    "more-religion-public": {"value":null,"rationale":"","sources":[]},
+    "more-religion-public": {"value":-1,"rationale":"Mulej describes the \"strong secularist orientation\" of national liberalism in Catholic lands, opposing the universalist church as an obstacle to social modernization.","sources":["s7"]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
@@ -507,6 +464,7 @@
     "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
     "racial-pride": {"value":null,"rationale":"","sources":[]},
     "racial-segregation-law": {"value":null,"rationale":"","sources":[]},
+    "racial-superiority": {"value":null,"rationale":"","sources":[]},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
     "reason-over-faith": {"value":null,"rationale":"","sources":[]},
@@ -583,7 +541,7 @@
     "self-interest-moral": {"value":null,"rationale":"","sources":[]},
     "self-ownership": {"value":null,"rationale":"","sources":[]},
     "self-reliance-over-aid": {"value":null,"rationale":"","sources":[]},
-    "separate-church-state": {"value":null,"rationale":"","sources":[]},
+    "separate-church-state": {"value":1,"rationale":"Mulej describes a \"strong secularist orientation\" in national liberalism in Catholic lands, where the universalist church was seen as a danger to the national idea.","sources":["s7"]},
     "separated-powers": {"value":1,"rationale":"The programme demands full parliamentary budget control, legal responsibility of ministers and officials, an independent judiciary and mutual respect between the Reichstag and the Prussian Landtag, setting bodies against one another as checks.","sources":["s1"]},
     "settler-state-colonial": {"value":null,"rationale":"","sources":[]},
     "sex-ed-in-schools": {"value":null,"rationale":"","sources":[]},
@@ -607,7 +565,7 @@
     "socialized-care": {"value":null,"rationale":"","sources":[]},
     "socialized-markets": {"value":null,"rationale":"","sources":[]},
     "soldiers-refuse-war": {"value":null,"rationale":"","sources":[]},
-    "sovereign-above-law": {"value":null,"rationale":"","sources":[]},
+    "sovereign-above-law": {"value":-2,"rationale":"Mulej says the national liberal traditions had a \"strict adherence to the principles of constitutionalism, Rechtsstaat and equality before law\", which excludes a ruler standing above the law.","sources":["s7"]},
     "sovereign-debt-cancellation": {"value":null,"rationale":"","sources":[]},
     "soviet-state-capitalist": {"value":null,"rationale":"","sources":[]},
     "space-expansion": {"value":null,"rationale":"","sources":[]},
@@ -615,7 +573,7 @@
     "state-arms-monopoly": {"value":null,"rationale":"","sources":[]},
     "state-as-business": {"value":null,"rationale":"","sources":[]},
     "state-class-instrument": {"value":null,"rationale":"","sources":[]},
-    "state-directs-investment": {"value":null,"rationale":"","sources":[]},
+    "state-directs-investment": {"value":-1,"rationale":"Mulej says the national liberals usually advocated a \"relatively free economic order inside their countries, marked by a relative absence of state intervention\", though some neo-mercantilist doctrines also appeared.","sources":["s7"]},
     "state-finances-worker-businesses": {"value":null,"rationale":"","sources":[]},
     "state-harmful": {"value":-2,"rationale":"Mulej finds that for Central European national liberals the state occupied at least as central a place as liberty, and the programme's goal is a unified German state with power and freedom.","sources":["s1","s7"]},
     "state-laws-apply-online": {"value":null,"rationale":"","sources":[]},
@@ -668,6 +626,7 @@
     "voter-id": {"value":null,"rationale":"","sources":[]},
     "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
     "war-builds-character": {"value":null,"rationale":"","sources":[]},
+    "war-by-public-vote": {"value":null,"rationale":"","sources":[]},
     "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
     "welfare-for-citizens": {"value":null,"rationale":"","sources":[]},
     "widespread-small-property": {"value":null,"rationale":"","sources":[]},
@@ -693,7 +652,6 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "missingStatements": [],
   "reviews": [
     {
       "kind": "silence",
@@ -746,6 +704,40 @@
     {
       "auditor": "claude-sonnet-5-5",
       "auditedAt": "2026-11-25"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-12-03",
+      "gapException": "more than one key figure, so each figure can belong to one ideology (Brandon, 2026-12-02)"
+    }
+  ],
+  "summary": "National liberalism is the name for a distinctly Central European strand of nineteenth-century liberalism, in which liberal ideals of constitutional order, civil liberties and equality before law were joined to national unification and nation-building. Its proponents treated the nation as a collective individual whose liberty mattered, favoured a strong and centralising state, opposed free trade while usually backing a relatively free domestic economic order, and were strongly secularist where the Catholic church was powerful. From the 1870s the national element increasingly prevailed over the liberal one, and by 1900 nationalism had visibly overtaken liberalism in the region.",
+  "scope": "The national liberal traditions of the Central European lands of Austria-Hungary, mainly the German, Czech and Slovene lands of the Cisleithanian half, from 1867 to the First World War, with notes on the German Empire, Hungary, Poland and the Balkans, and on their nationalist heirs, as Oskar Mulej presents them. Excludes the programme and biographies of the German National Liberal Party and its leaders (Bennigsen, Miquel, Lasker), which describe a party rather than the ideology and are not used as sources for its positions.",
+  "notFound": [
+    {
+      "work": "Maciej Janowski, 'Wavering Friendship: liberal and national ideas in nineteenth century East-Central Europe', Ab Imperio 3-4 (2000)",
+      "tried": [
+        {
+          "where": "web search",
+          "how": "WebSearch for the title and author: catalogue records and works citing it, no full text"
+        },
+        {
+          "where": "HEBIS library catalogue (hds.hebis.de)",
+          "how": "fetched the catalogue record: a record page with no text of the article"
+        }
+      ]
+    }
+  ],
+  "furtherReading": [
+    {
+      "title": "National Liberals and Their Progeny: Approaching the Peculiar Developments in Central European Liberal Party Traditions, 1867-1918 (Acta Poloniae Historica 111, 2015)",
+      "url": "https://www.aph-ihpan.edu.pl/images/APH111/111_03_Mulej.pdf",
+      "note": "Full article on national liberal traditions in Central Europe and their nationalist turn."
+    },
+    {
+      "title": "National Liberal Heirs of the Old Austria: 'Deviations' in Liberal Party Traditions, 1867-1918 (IWM)",
+      "url": "https://www.iwm.at/publications/5-junior-visiting-fellows-conferences/vol-xxxiii/national-liberal-heirs-of-the-old-austria",
+      "note": "Short abstract of the same author's paper on the national and liberal components of national liberalism in Cisleithania."
     }
   ]
 }
