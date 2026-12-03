@@ -375,7 +375,9 @@ async function callTool(name, input) {
   const SID_PATH = new RegExp(`^(?:\\./)?scratchpad/sources/${ID}/([a-z]\\d+)$`);
   if (Array.isArray(input.args)) input = { ...input, args: input.args.map((x) => (typeof x === "string" && SID_PATH.test(x) ? x.match(SID_PATH)[1] : x)) };
   if (Array.isArray(input.args)) input = { ...input, args: input.args.flatMap((x, i, all) => all[i - 1] === "--in" && String(x).includes(",") && !fs.existsSync(resolve(String(x))) && !ownFile(x) ? String(x).split(",").filter(Boolean).flatMap((y, j) => (j ? ["--in", y] : [y])) : [x]) };
-  if (Array.isArray(input.args)) input = { ...input, args: noDir(input.args).map((x) => (ownFile(x) || fs.existsSync(resolve(String(x))) ? [String(x)] : String(x).split(",")).map((y) => { if (!y) return y; const r = resolve(y); return r !== path.resolve(ROOT, y) && !/^~/.test(y) ? r : ownFile(y) || y; }).join(",")) };
+  // A bare source id ("s14") stays an id: its saved copy (s14.txt) would otherwise make it a path, which tie_source and
+  // drop_source don't take (pragmatism, 2026-12-03: "has no source .../s14.txt").
+  if (Array.isArray(input.args)) input = { ...input, args: noDir(input.args).map((x) => /^[a-z]\d+$/.test(String(x)) ? x : (ownFile(x) || fs.existsSync(resolve(String(x))) ? [String(x)] : String(x).split(",")).map((y) => { if (!y) return y; const r = resolve(y); return r !== path.resolve(ROOT, y) && !/^~/.test(y) ? r : ownFile(y) || y; }).join(",")) };
   const args = [...(input.args || [])];
   const bad = name === "wikipedia" || name === "youtube" || name === "gutenberg" || name === "fetch_page" ? "" : checkArgs(args);
   if (bad) return { error: bad };
