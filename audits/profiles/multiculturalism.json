@@ -1,11 +1,12 @@
 {
   "id": "multiculturalism",
   "name": "Multiculturalism",
-  "auditedAt": "2026-11-20",
+  "auditedAt": "2026-12-03",
   "auditor": [
-    "claude-sonnet-5-5"
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
   ],
-  "rules": 7,
+  "rules": 8,
   "passes": [
     {
       "auditor": "claude-sonnet-5-5",
@@ -14,38 +15,28 @@
     {
       "auditor": "claude-sonnet-5-5",
       "auditedAt": "2026-11-20"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-12-03",
+      "gapException": "more than one key figure, so each figure can belong to one ideology (Brandon, 2026-12-02)"
     }
   ],
-  "summary": "Multiculturalism holds that a state should recognise and accommodate its cultural, ethnic, linguistic and religious diversity rather than require minorities to assimilate. It combines equal citizenship with group-sensitive measures such as language support, religious accommodation and, for national minorities and indigenous peoples, self-government. Critics argue it undermines cohesion, national identity or gender equality; adherents dispute this.",
   "notFound": [
     {
       "work": "Australian and Victorian multicultural policy statements (civic principles on democracy, rule of law, national language)",
       "tried": [
         {
           "where": "Australian Department of Home Affairs and DSS multicultural pages",
-          "how": "scripts/get.js on each page, every download agent refused or returned no text"
+          "how": "fetch_page on each page, every download agent refused or returned no text"
         },
         {
           "where": "Victorian legislation site and Federal Register of Legislation",
-          "how": "scripts/get.js on the Multicultural Victoria Act 2011 page and a Federal Register series page; the first was refused, the second was an unrelated Act"
-        }
-      ]
-    },
-    {
-      "work": "Kymlicka, Multicultural Citizenship (1995), and Taylor, Multiculturalism and the Politics of Recognition (1992), full text",
-      "tried": [
-        {
-          "where": "archive.org",
-          "how": "full-text search by title and fetch of a djvu text"
-        },
-        {
-          "where": "publisher and library pages",
-          "how": "Oxford Reference page opened; only a paywalled stub"
+          "how": "fetch_page on the Multicultural Victoria Act 2011 page and a Federal Register series page; the first was refused, the second was an unrelated Act"
         }
       ]
     }
   ],
-  "scope": "Multiculturalism as a normative public philosophy and policy in Western liberal democracies, as the Stanford and Internet Encyclopedias of Philosophy define it (rejecting assimilation and defending group-differentiated rights, from Taylor, Kymlicka and Parekh) and as the Canadian Multiculturalism Act enacts it. It excludes the merely descriptive sense of demographic diversity, and the sources say little on economic questions.",
   "aliases": [],
   "keyFigures": [
     {
@@ -53,44 +44,19 @@
       "last": "Kymlicka",
       "role": "Liberal theorist of group-differentiated minority rights",
       "wikipedia": "https://en.wikipedia.org/wiki/Will_Kymlicka",
-      "source": "s2",
-      "quote": "Will Kymlicka has developed the most influential liberal theory of multiculturalism"
-    },
-    {
-      "first": "Charles",
-      "last": "Taylor",
-      "role": "Philosopher of the politics of recognition",
-      "wikipedia": "https://en.wikipedia.org/wiki/Charles_Taylor_(philosopher)",
-      "source": "s4",
-      "quote": "Some of the philosophers who defend a multicultural citizenship are Taylor, Kymlicka and Shachar."
-    },
-    {
-      "first": "Bhikhu",
-      "last": "Parekh",
-      "role": "Theorist of intercultural dialogue and multicultural justice",
-      "wikipedia": "https://en.wikipedia.org/wiki/Bhikhu_Parekh",
-      "source": "s2",
-      "quote": "Bhikhu Parekh contends that liberal theory cannot provide an impartial framework"
+      "evidence": [
+        {
+          "source": "s2",
+          "quote": "Will Kymlicka has developed the most influential liberal theory of multiculturalism by marrying the liberal values of autonomy and equality"
+        },
+        {
+          "source": "s2",
+          "quote": "what the leading theorist of multiculturalism Will Kymlicka has called “group-differentiated rights” (1995)"
+        }
+      ]
     }
   ],
   "wikipedia": "https://en.wikipedia.org/wiki/Multiculturalism",
-  "furtherReading": [
-    {
-      "title": "Multiculturalism (Stanford Encyclopedia of Philosophy)",
-      "url": "https://plato.stanford.edu/entries/multiculturalism/",
-      "note": "Scholarly overview of Kymlicka, Taylor, Parekh and their critics."
-    },
-    {
-      "title": "Canadian Multiculturalism Act",
-      "url": "https://laws-lois.justice.gc.ca/eng/acts/c-18.7/FullText.html",
-      "note": "The official policy text that made multiculturalism national law."
-    },
-    {
-      "title": "Multiculturalism (Internet Encyclopedia of Philosophy)",
-      "url": "https://iep.utm.edu/multicul/",
-      "note": "Accessible account of multicultural policy, Taylor and Kymlicka."
-    }
-  ],
   "sources": [
     {
       "id": "s1",
@@ -127,6 +93,15 @@
       "author": "Encyclopaedia Britannica",
       "url": "https://www.britannica.com/topic/multiculturalism",
       "usedFor": "The definition of multiculturalism and the past exclusion it compensates."
+    },
+    {
+      "id": "s6",
+      "kind": "primary",
+      "evidence": "words",
+      "title": "Multicultural Citizenship: A Liberal Theory of Minority Rights (1995), text on archive.org",
+      "author": "Will Kymlicka",
+      "url": "https://archive.org/details/learnislampdfenglishbookmulticulturalcitizenshipaliberaltheoryofminorityrightsoxfordpoliticaltheory",
+      "usedFor": "Kymlicka's own full statement of multicultural citizenship: the case for group-differentiated minority rights and the value of cultural membership (the book's introduction and final chapter)."
     }
   ],
   "answers": {
@@ -184,12 +159,12 @@
     "censor-art-for-virtue": {"value":null,"rationale":"","sources":[]},
     "central-bank-independence": {"value":null,"rationale":"","sources":[]},
     "central-planning": {"value":null,"rationale":"","sources":[]},
-    "change-traditions-that-no-longer-suit": {"value":null,"rationale":"","sources":[]},
+    "change-traditions-that-no-longer-suit": {"value":2,"rationale":"Kymlicka: \"Liberals are committed to supporting the right of individuals to decide for themselves which aspects of their cultural heritage are worth passing on\".","sources":["s6"]},
     "character-from-environment": {"value":null,"rationale":"","sources":[]},
     "charity-over-state-aid": {"value":null,"rationale":"","sources":[]},
     "church-by-bishops": {"value":null,"rationale":"","sources":[]},
     "citizens-assembly": {"value":null,"rationale":"","sources":[]},
-    "citizenship-by-descent": {"value":null,"rationale":"","sources":[]},
+    "citizenship-by-descent": {"value":-1,"rationale":"Kymlicka says \"Such descent-based approaches to national membership have obvious racist overtones, and are manifestly unjust\", and that national membership should be open to anyone \"who is willing to learn the language and history of the society\". The passage concerns national membership, not birth citizenship as such.","sources":["s6"]},
     "civil-disobedience-accept-penalty": {"value":null,"rationale":"","sources":[]},
     "civil-marriage": {"value":null,"rationale":"","sources":[]},
     "civilians-legitimate-targets": {"value":null,"rationale":"","sources":[]},
@@ -228,7 +203,7 @@
     "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
     "culture-before-state": {"value":null,"rationale":"","sources":[]},
-    "cultures-equal-different": {"value":null,"rationale":"","sources":[]},
+    "cultures-equal-different": {"value":2,"rationale":"SEP: Taylor argues that \"we should adopt the presumption of the equal worth of all cultures\".","sources":["s2"]},
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
@@ -258,7 +233,7 @@
     "distinct-gender-roles": {"value":null,"rationale":"","sources":[]},
     "distribute-by-need": {"value":null,"rationale":"","sources":[]},
     "distribution-by-process": {"value":null,"rationale":"","sources":[]},
-    "diversity-weakens-cohesion": {"value":null,"rationale":"","sources":[]},
+    "diversity-weakens-cohesion": {"value":-1,"rationale":"The SEP reports that \"Kymlicka and Banting question the generalizability\" of the evidence for the claim, and that Arneil argues \"it is not diversity itself that leads to changes in trust and civic engagement\".","sources":["s2"]},
     "divine-source-of-authority": {"value":null,"rationale":"","sources":[]},
     "divinely-chosen-superior-people": {"value":null,"rationale":"","sources":[]},
     "domestic-violence-symmetry": {"value":null,"rationale":"","sources":[]},
@@ -276,9 +251,11 @@
     "emergency-suspend-protections": {"value":null,"rationale":"","sources":[]},
     "empower-international-orgs": {"value":null,"rationale":"","sources":[]},
     "encourage-eccentricity": {"value":null,"rationale":"","sources":[]},
+    "end-colonial-rule": {"value":null,"rationale":"","sources":[]},
     "end-foreign-alliances": {"value":null,"rationale":"","sources":[]},
     "end-racial-preferences": {"value":-1,"rationale":"The SEP lists affirmative action among the assistance measures claimed in the name of multiculturalism.","sources":["s2"]},
     "entrenched-bill-of-rights": {"value":null,"rationale":"","sources":[]},
+    "enumerated-powers-only": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
     "equal-moral-worth": {"value":2,"rationale":"Section 3(1)(e) of the Act commits the government to ensure that all individuals receive equal treatment and equal protection under the law, while respecting and valuing their diversity.","sources":["s1"]},
@@ -324,7 +301,7 @@
     "gender-identity-recognition": {"value":null,"rationale":"","sources":[]},
     "gender-parity-bodies": {"value":null,"rationale":"","sources":[]},
     "gender-social-construct": {"value":null,"rationale":"","sources":[]},
-    "gendered-self-government": {"value":null,"rationale":"","sources":[]},
+    "gendered-self-government": {"value":1,"rationale":"Kymlicka writes that \"some minority cultures discriminate against girls in the provision of education, and deny women the right to vote or hold office\" and that \"they are inconsistent with any system of minority rights that appeals to individual freedom or personal autonomy\".","sources":["s6"]},
     "generational-constitutional-review": {"value":null,"rationale":"","sources":[]},
     "gm-crops": {"value":null,"rationale":"","sources":[]},
     "god-not-male": {"value":null,"rationale":"","sources":[]},
@@ -347,7 +324,7 @@
     "human-decline-since-golden-age": {"value":null,"rationale":"","sources":[]},
     "human-enhancement": {"value":null,"rationale":"","sources":[]},
     "humans-entitled-to-use-animals": {"value":null,"rationale":"","sources":[]},
-    "immigrants-learn-language": {"value":null,"rationale":"","sources":[]},
+    "immigrants-learn-language": {"value":1,"rationale":"Kymlicka writes that \"there is strong evidence that immigrants are more likely to learn English if use of their mother tongue is not discouraged\", and that national membership should be open to anyone \"who is willing to learn the language and history of the society\".","sources":["s6"]},
     "immigration-favours-shared-culture": {"value":null,"rationale":"","sources":[]},
     "in-work-tax-credits": {"value":null,"rationale":"","sources":[]},
     "income-for-work-not-ownership": {"value":null,"rationale":"","sources":[]},
@@ -428,6 +405,7 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":null,"rationale":"","sources":[]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
@@ -440,7 +418,7 @@
     "national-mission": {"value":null,"rationale":"","sources":[]},
     "national-rebirth": {"value":null,"rationale":"","sources":[]},
     "national-resource-control": {"value":null,"rationale":"","sources":[]},
-    "national-self-determination": {"value":null,"rationale":"","sources":[]},
+    "national-self-determination": {"value":-1,"rationale":"Kymlicka notes UN declarations say all peoples are entitled to self-determination as an independent state, then says \"it would be destabilizing, and indeed impossible, to fulfil\" that principle, and that \"not all peoples want their own state\".","sources":["s6"]},
     "native-born-offices": {"value":-2,"rationale":"The Act gives Canadians of all origins an equal opportunity to obtain employment and advancement in federal institutions (3(2)(a)) and recites that all Canadians, by birth or by choice, enjoy equal status and the same rights.","sources":["s1"]},
     "natural-rulers": {"value":null,"rationale":"","sources":[]},
     "nature-as-capital": {"value":null,"rationale":"","sources":[]},
@@ -463,6 +441,7 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
@@ -536,7 +515,7 @@
     "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
     "punish-blasphemy": {"value":null,"rationale":"","sources":[]},
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
-    "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
+    "race-based-immigration-restrictions": {"value":-2,"rationale":"Kymlicka writes that \"National membership should be open in principle to anyone, regardless of race or colour\", and that descent-based national membership is \"manifestly unjust\".","sources":["s6"]},
     "race-social-construct": {"value":null,"rationale":"","sources":[]},
     "racial-community-economic-control": {"value":null,"rationale":"","sources":[]},
     "racial-franchise": {"value":-2,"rationale":"The Act promotes the full and equitable participation of individuals and communities of all origins in all aspects of Canadian society and aims at equality of all Canadians in political life (preamble, 3(1)(c)), so an ethnic franchise contradicts it.","sources":["s1"]},
@@ -544,6 +523,7 @@
     "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
     "racial-pride": {"value":null,"rationale":"","sources":[]},
     "racial-segregation-law": {"value":-2,"rationale":"The Act commits the government to equal treatment under the law for all and to full and equitable participation of individuals of all origins in every aspect of society (3(1)(c), 3(1)(e)), which legal segregation by race contradicts.","sources":["s1"]},
+    "racial-superiority": {"value":null,"rationale":"","sources":[]},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
     "reason-over-faith": {"value":null,"rationale":"","sources":[]},
@@ -556,7 +536,7 @@
     "refuse-lender-austerity": {"value":null,"rationale":"","sources":[]},
     "refuse-to-join-illegitimate-government": {"value":null,"rationale":"","sources":[]},
     "region-keeps-system": {"value":null,"rationale":"","sources":[]},
-    "regional-powers-revocable": {"value":null,"rationale":"","sources":[]},
+    "regional-powers-revocable": {"value":-1,"rationale":"Kymlicka argues that a minority's self-government \"would be severely weakened if some external body could unilaterally revise or revoke its powers, without consulting the minority or securing its consent\".","sources":["s6"]},
     "regional-resource-ownership": {"value":null,"rationale":"","sources":[]},
     "regional-revenue-retention": {"value":null,"rationale":"","sources":[]},
     "regulate-corporations": {"value":null,"rationale":"","sources":[]},
@@ -587,7 +567,7 @@
     "restrict-foreign-funding": {"value":null,"rationale":"","sources":[]},
     "restrict-freedoms-for-growth": {"value":null,"rationale":"","sources":[]},
     "restrict-hate-speech": {"value":null,"rationale":"","sources":[]},
-    "restrict-indigenous-settlement": {"value":null,"rationale":"","sources":[]},
+    "restrict-indigenous-settlement": {"value":1,"rationale":"Kymlicka, endnote 5 on restrictions that could be challenged as breaching equality rights: \"as could restrictions on the mobility rights of non-Indians into Indian reserves\"; he states \"it is a mistake to interpret equality rights as precluding such policies\".","sources":["s6"]},
     "restrict-private-adult-pornography-access": {"value":null,"rationale":"","sources":[]},
     "restrict-strikes-picketing": {"value":null,"rationale":"","sources":[]},
     "restrict-technology-exports-to-rivals": {"value":null,"rationale":"","sources":[]},
@@ -602,7 +582,7 @@
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
-    "right-to-secede": {"value":null,"rationale":"","sources":[]},
+    "right-to-secede": {"value":1,"rationale":"Kymlicka writes \"Perhaps we should be more willing to consider secession\" and that \"It is difficult to see why liberals should automatically oppose such peaceful, liberal secessions.\" This leans toward allowing secession but does not state a right.","sources":["s6"]},
     "rights-where-you-live": {"value":null,"rationale":"","sources":[]},
     "rule-by-example": {"value":null,"rationale":"","sources":[]},
     "ruling-class-consent": {"value":null,"rationale":"","sources":[]},
@@ -627,6 +607,7 @@
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
@@ -682,7 +663,7 @@
     "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
     "traditional-family": {"value":null,"rationale":"","sources":[]},
-    "treaties-binding": {"value":null,"rationale":"","sources":[]},
+    "treaties-binding": {"value":1,"rationale":"Kymlicka calls treaties a common means of regulating dominant–minority relations: \"Treaties are a common means of regulating the interaction between dominant groups and national minorities\". He argues a minority's self-government would be weakened if powers could be revised \"without consulting the minority or securing its consent\".","sources":["s6"]},
     "troops-home-from-abroad": {"value":null,"rationale":"","sources":[]},
     "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
     "unbreakable-encryption": {"value":null,"rationale":"","sources":[]},
@@ -704,6 +685,7 @@
     "voter-id": {"value":null,"rationale":"","sources":[]},
     "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
     "war-builds-character": {"value":null,"rationale":"","sources":[]},
+    "war-by-public-vote": {"value":null,"rationale":"","sources":[]},
     "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
     "welfare-for-citizens": {"value":null,"rationale":"","sources":[]},
     "widespread-small-property": {"value":null,"rationale":"","sources":[]},
@@ -715,7 +697,7 @@
     "women-must-cover": {"value":null,"rationale":"","sources":[]},
     "women-organise-apart-from-men": {"value":null,"rationale":"","sources":[]},
     "women-property-inheritance": {"value":null,"rationale":"","sources":[]},
-    "women-suffrage": {"value":null,"rationale":"","sources":[]},
+    "women-suffrage": {"value":1,"rationale":"Kymlicka writes that some minority cultures \"deny women the right to vote or hold office\" and that such measures \"are inconsistent with any system of minority rights that appeals to individual freedom or personal autonomy.\"","sources":["s6"]},
     "work-centre-of-life": {"value":null,"rationale":"","sources":[]},
     "work-for-welfare": {"value":null,"rationale":"","sources":[]},
     "worker-farmer-alliance": {"value":null,"rationale":"","sources":[]},
@@ -729,8 +711,6 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "missingStatements": [],
-  "notes": "Rebuilt under rules 7 from the Canadian Multiculturalism Act, the Stanford and Internet Encyclopedias of Philosophy and Britannica. The sources address cultural, religious, linguistic, minority-rights, indigenous and equal-citizenship questions only, and are silent on economic, institutional, foreign-policy, ecological and technology themes, so those are null. Earlier answers that rested on inference or on adherents splitting were nulled with a review history. Liberal multiculturalists (Kymlicka) and critics such as Kukathas disagree on internal restrictions, so no answer rests on them.",
   "reviews": [
     {
       "kind": "silence",
@@ -767,6 +747,116 @@
       "reviewer": "claude-sonnet-5-5",
       "reviewedAt": "2026-11-20",
       "nulled": 69
+    }
+  ],
+  "summary": "Multiculturalism is a normative ideal for Western liberal democracies. It rejects the 'melting pot' and holds that minority groups defined by ethnicity, nationality or religion should keep distinctive identities and practices, with recognition and positive accommodation, including group-differentiated rights. Its most influential liberal theory is Will Kymlicka's; Charles Taylor's politics of recognition and Bhikhu Parekh's work are also cited by the defining sources. Canada's Multiculturalism Act states it as federal policy.",
+  "scope": "Multiculturalism as a normative political ideal in Western liberal democracies, as the Stanford and Internet Encyclopedias of Philosophy and Britannica define it: members of minority groups defined by ethnicity, nationality or religion should be recognised and positively accommodated, not expected to assimilate into the dominant culture. The profile follows the liberal strand (Kymlicka's multicultural citizenship, Taylor's politics of recognition, Parekh's rethinking of multiculturalism) and the Canadian federal policy stated in the Canadian Multiculturalism Act. It excludes the use of 'multicultural' to describe a society's diversity alone, multicultural curricula as such, the broader inclusion movements for women, LGBTQ people and disabled people unless framed as ethnic, national or religious claims, and critics' arguments against multiculturalism.",
+  "keyWorks": [
+    {
+      "title": "Multicultural Citizenship: A Liberal Theory of Minority Rights",
+      "work": "s6",
+      "author": "Will Kymlicka",
+      "wikipedia": null,
+      "evidence": [
+        {
+          "source": "s6",
+          "quote": "In the final chapter, I make some concluding speculations about the future of multicultural citizenship. Many people, of all political stripes, have hoped and assumed that ethnic and national identities were a transient phase of human history. These parochial allegiances were supposed to fade as the world becomes increasingly integrated both economically and politically. In reality, ‘globalization’ has often created more room for minorities to maintain a distinct identity and group life. Globalization has made the myth of a culturally homogeneous state even more unrealistic, and has forced the majority within each state to be more open to pluralism and diversity. The nature of ethnic and national identities is changing in a world of free trade and global communications, but the challenge of multiculturalism is here to stay."
+        },
+        {
+          "source": "s2",
+          "quote": "In his later book, Multicultural Citizenship (1995), Kymlicka drops the Rawlsian scaffolding"
+        }
+      ]
+    }
+  ],
+  "furtherReading": [
+    {
+      "title": "Multiculturalism (Stanford Encyclopedia of Philosophy)",
+      "url": "https://plato.stanford.edu/entries/multiculturalism/",
+      "note": "Scholarly overview of the normative theory, its liberal strands and its critics."
+    },
+    {
+      "title": "Multiculturalism (Internet Encyclopedia of Philosophy)",
+      "url": "https://iep.utm.edu/multicul/",
+      "note": "Shorter philosophical overview of multicultural policy, Taylor's politics of recognition and Kymlicka's multicultural citizenship."
+    },
+    {
+      "title": "Multiculturalism (Britannica)",
+      "url": "https://www.britannica.com/topic/multiculturalism",
+      "note": "Reference definition of multiculturalism and the past exclusion it responds to."
+    },
+    {
+      "title": "Canadian Multiculturalism Act (R.S.C. 1985, c. 24 (4th Supp.))",
+      "url": "https://laws-lois.justice.gc.ca/eng/acts/c-18.7/FullText.html",
+      "note": "The Canadian statute that makes multiculturalism federal policy, for its declared text."
+    }
+  ],
+  "missingStatements": [
+    {
+      "text": "Immigrants should assimilate fully into the majority culture.",
+      "value": -2,
+      "rationale": "Multiculturalism rejects the expectation that minority members give up their heritage to join the dominant culture; the SEP and Kymlicka both describe the rejection of assimilation as the core of the policy shift.",
+      "sources": [
+        "s2",
+        "s6"
+      ],
+      "quotes": [
+        {
+          "text": "rejecting the ideal of the melting pot in which members of minority groups are expected to assimilate into the dominant culture",
+          "source": "s2",
+          "where": "SEP introduction, line 74"
+        },
+        {
+          "text": "rejected the assimilationist model",
+          "source": "s6",
+          "where": "learnislamp.txt line 939, Chapter 1 on immigrant policy in Canada, the US and Australia"
+        },
+        {
+          "text": "reduce some of the external pressures on them to assimilate",
+          "source": "s6",
+          "where": "learnislamp.txt lines 2245-2246, on polyethnic policy"
+        }
+      ]
+    },
+    {
+      "text": "Minority groups should be exempt from general laws that conflict with their religious practices.",
+      "value": 2,
+      "rationale": "Kymlicka's polyethnic rights include exemptions from general laws that disadvantage religious practices, and he argues dominant institutions should accommodate them.",
+      "sources": [
+        "s6"
+      ],
+      "quotes": [
+        {
+          "text": "Without these exemptions, certain groups would be disadvantaged",
+          "source": "s6",
+          "where": "learnislamp.txt lines 4958-4964, Chapter on hard cases"
+        },
+        {
+          "text": "polyethnic rights protect specific religious and cultural practices",
+          "source": "s6",
+          "where": "learnislamp.txt lines 2083-2088, on the three forms of group-differentiated rights"
+        }
+      ]
+    },
+    {
+      "text": "Minority communities should have the power to require their members to follow the group's practices.",
+      "value": -2,
+      "rationale": "Kymlicka rejects internal restrictions: he denies that groups are entitled to impose practices on members who do not wish to maintain them.",
+      "sources": [
+        "s6"
+      ],
+      "quotes": [
+        {
+          "text": "denying that groups are entitled to impose practices on members who do not wish to maintain them",
+          "source": "s6",
+          "where": "learnislamp.txt lines 2246-2249, on polyethnic rights"
+        },
+        {
+          "text": "will not justify (except under extreme circumstances) internal restrictions",
+          "source": "s6",
+          "where": "learnislamp.txt lines 7601-7605, on the two limits on minority rights"
+        }
+      ]
     }
   ]
 }
