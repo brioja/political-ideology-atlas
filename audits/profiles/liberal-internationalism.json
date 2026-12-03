@@ -1,8 +1,11 @@
 {
   "id": "liberal-internationalism",
   "name": "Liberal internationalism",
-  "auditedAt": "2026-11-26",
-  "auditor": "claude-sonnet-5-5",
+  "auditedAt": "2026-12-03",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
   "passes": [
     {
       "auditor": "claude-sonnet-5-5",
@@ -16,80 +19,35 @@
       "auditor": "claude-sonnet-5-5",
       "auditedAt": "2026-11-26",
       "gapException": "Re-audit of an ideology that fell off the site after its sources were dropped, run with the 11-26 lane fixes (Brandon, 2026-11-26)"
-    }
-  ],
-  "rules": 7,
-  "summary": "Liberal internationalism is the tradition, running from Wilson's Fourteen Points through the post-1945 order, that seeks an open, loosely rules-based international order in which liberal democracies cooperate through institutions, open trade, collective security and shared sovereignty instead of balance-of-power politics or empire. Its scholarly defenders (above all Ikenberry) present it as a third way between anarchy and hierarchy that rests on democratic government by consent, interdependence and binding commitments. It says little about most domestic economic, social and cultural questions, and its own sources differ on how far its domestic programme reaches.",
-  "notFound": [
-    {
-      "work": "G. John Ikenberry, 'The end of liberal international order?' (International Affairs 94:1, 2018), full text",
-      "tried": [
-        {
-          "where": "Princeton author site (gji3.scholar.princeton.edu/document/130)",
-          "how": "fetched the page; it answered with a Cloudflare challenge, which was not worked around"
-        },
-        {
-          "where": "Chatham House issue PDFs (chathamhouse.org/sites/default/files/images/ia/)",
-          "how": "tried the file names INTA94_1_*_241_Ikenberry and the issue abstracts PDF; they returned another article or an unusable page"
-        }
-      ]
     },
     {
-      "work": "G. John Ikenberry, 'Liberal Internationalism 3.0' (Perspectives on Politics 7:1, 2009), full text",
-      "tried": [
-        {
-          "where": "Cambridge Core PDF link",
-          "how": "fetched the PDF address; the server returned a bot-check HTML page, which was not worked around"
-        },
-        {
-          "where": "Princeton author site (gji3.scholar.princeton.edu/document/103)",
-          "how": "found by web search, same Cloudflare challenge"
-        }
-      ]
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-12-03",
+      "gapException": "more than one key figure, so each figure can belong to one ideology (Brandon, 2026-12-02)"
     }
   ],
+  "rules": 8,
+  "notFound": [],
   "aliases": [],
   "keyFigures": [
     {
-      "first": "G. John",
-      "last": "Ikenberry",
-      "role": "Scholar described as the leading proponent and theorist of liberal internationalism and the liberal international order",
-      "wikipedia": "https://en.wikipedia.org/wiki/G._John_Ikenberry",
-      "source": "s5",
-      "quote": "G. John Ikenberry, A World Safe for Democracy: Liberal Internationalism and the Crises of Global Order"
-    },
-    {
       "first": "Woodrow",
       "last": "Wilson",
-      "role": "US president whose Fourteen Points and wartime addresses are seen as the origin of American liberal internationalism",
+      "role": "Its originator in the defining sources: often seen as the author of American liberal internationalism, whose wartime programme the sources treat as its founding statement",
       "wikipedia": "https://en.wikipedia.org/wiki/Woodrow_Wilson",
-      "source": "s7",
-      "quote": "Woodrow Wilson, often seen as the author of American liberal internationalism,"
+      "evidence": [
+        {
+          "source": "s5",
+          "quote": "Indeed, the book tries to argue that there are very deep roots to liberal internationalism. We sometimes trace it to Woodrow Wilson."
+        },
+        {
+          "source": "s7",
+          "quote": "Woodrow Wilson, often seen as the author of American liberal internationalism,"
+        }
+      ]
     }
   ],
   "wikipedia": "https://en.wikipedia.org/wiki/Liberal_internationalism",
-  "furtherReading": [
-    {
-      "title": "The case for liberal internationalism: G. John Ikenberry on the CFR podcast",
-      "url": "https://www.cfr.org/podcasts/presidents-inbox/new-us-grand-strategy-case-liberal-internationalism-g-john-ikenberry",
-      "note": "The tradition's leading scholar defines it and answers critics in plain speech."
-    },
-    {
-      "title": "Liberal internationalism: historical trajectory and current prospects (Beate Jahn)",
-      "url": "https://www.chathamhouse.org/sites/default/files/images/ia/INTA94_1_4_231_Jahn.pdf",
-      "note": "A critical history of the tradition from the nineteenth century to the Trump era."
-    },
-    {
-      "title": "Democratic Internationalism (Deudney and Ikenberry, CFR)",
-      "url": "https://assets.cfr.org/images/IIGG_WorkingPaper11_Deudney_Ikenberry/IIGG_WorkingPaper11_Deudney_Ikenberry.pdf",
-      "note": "A liberal internationalist programme for the twenty-first century."
-    },
-    {
-      "title": "President Woodrow Wilson's Fourteen Points (Avalon Project)",
-      "url": "https://avalon.law.yale.edu/20th_century/wilson14.asp",
-      "note": "Wilson's founding statement of the programme."
-    }
-  ],
   "sources": [
     {
       "id": "s2",
@@ -137,15 +95,6 @@
       "usedFor": "A critical account of what liberal internationalism holds and did; Wilson as its author; its policy record."
     },
     {
-      "id": "s10",
-      "kind": "primary",
-      "evidence": "words",
-      "title": "Atlantic Charter (14 August 1941)",
-      "author": "Franklin D. Roosevelt and Winston Churchill",
-      "url": "https://avalon.law.yale.edu/wwii/atlantic.asp",
-      "usedFor": "Named by Deudney and Ikenberry as a founding statement of liberal order."
-    },
-    {
       "id": "s12",
       "kind": "primary",
       "evidence": "words",
@@ -162,6 +111,24 @@
       "author": "Cornelia Baciu, Falk Ostermann and Wolfgang Wagner",
       "url": "https://cogitatiopress.com/politicsandgovernance/article/download/7865/3634",
       "usedFor": "A scholarly definition of liberal interventionism: the use of armed force to advance liberal norms and values, with the human protection norm."
+    },
+    {
+      "id": "s14",
+      "kind": "scholarly",
+      "evidence": "words",
+      "title": "Liberal Internationalism 3.0: America and the Dilemmas of Liberal World Order (G. John Ikenberry, Perspectives on Politics 7:1, 2009), copy via Princeton (JSTOR text)",
+      "author": "G. John Ikenberry",
+      "url": "https://gji3.scholar.princeton.edu/document/103",
+      "usedFor": "Ikenberry's three versions of liberal internationalism (1.0 Wilsonian, 2.0 Cold War, 3.0 post-hegemonic), and the dimensions of the doctrine."
+    },
+    {
+      "id": "s15",
+      "kind": "scholarly",
+      "evidence": "words",
+      "title": "The end of liberal international order? (G. John Ikenberry, International Affairs 94:1, 2018), copy via Princeton",
+      "author": "G. John Ikenberry",
+      "url": "https://gji3.scholar.princeton.edu/document/130",
+      "usedFor": "Ikenberry's account of the Wilsonian vision (open trade, self-determination, the League of Nations) and the post-1945 liberal order, and of the doctrine's crisis."
     }
   ],
   "answers": {
@@ -185,7 +152,7 @@
     "allow-dual-citizenship": {"value":null,"sources":[],"rationale":""},
     "animal-suffering-matters": {"value":null,"sources":[],"rationale":""},
     "animal-use-humane": {"value":null,"sources":[],"rationale":""},
-    "annexed-territory-occupation": {"value":1,"rationale":"The Atlantic Charter wants sovereign rights restored to those forcibly deprived of them and no territorial changes against peoples' freely expressed wishes, which is the principle behind this statement.","sources":["s10","s12"]},
+    "annexed-territory-occupation": {"value":1,"rationale":"Wilson's 1918 statement of principle holds that governments derive their powers from \"the consent of the governed,\" and that \"no right anywhere exists to hand peoples about from sovereignty to sovereignty\"; this implies that annexation without consent lacks right, though it does not use the phrase \"unlawful occupation.\"","sources":["s12"]},
     "anonymous-payments": {"value":null,"sources":[],"rationale":""},
     "antifascism-founding-value": {"value":null,"sources":[],"rationale":""},
     "apologise-for-past-wrongs": {"value":null,"sources":[],"rationale":""},
@@ -229,7 +196,7 @@
     "civil-marriage": {"value":null,"sources":[],"rationale":""},
     "civilians-legitimate-targets": {"value":null,"sources":[],"rationale":""},
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
-    "civilizing-tutelage": {"value":-1,"rationale":"Deudney and Ikenberry credit the tradition with historic opposition to empires and support for decolonization, and the Atlantic Charter wants self-government restored; Jahn records that earlier liberal thinkers backed empire, which the later tradition left behind.","sources":["s6","s10","s7"]},
+    "civilizing-tutelage": {"value":null,"rationale":"","sources":[]},
     "class-collaboration": {"value":null,"sources":[],"rationale":""},
     "class-struggle-history": {"value":null,"sources":[],"rationale":""},
     "class-struggle-under-socialism": {"value":null,"sources":[],"rationale":""},
@@ -242,7 +209,7 @@
     "colonial-reparations": {"value":null,"sources":[],"rationale":""},
     "colonial-socialism-democratic-stage": {"value":null,"sources":[],"rationale":""},
     "colonial-treaties-void": {"value":null,"sources":[],"rationale":""},
-    "colonies-serve-metropole": {"value":-1,"rationale":"Wilson's Point V requires that colonial claims give the interests of the populations concerned equal weight, and the Atlantic Charter asks for equal access to trade and raw materials for all states.","sources":["s2","s10"]},
+    "colonies-serve-metropole": {"value":-2,"rationale":"Wilson describes overseas territories as trusts: \"Porto Rico, Hawaii, the Philippines, are ours, indeed, but not ours to do what we please with.\" Deudney and Ikenberry say the liberal internationalist program continued \"the historical U.S. opposition to empires\" and the dismantling of European empires.","sources":["s12","s6"]},
     "common-currency": {"value":null,"sources":[],"rationale":""},
     "communal-electorates": {"value":null,"sources":[],"rationale":""},
     "competition-drives-progress": {"value":null,"sources":[],"rationale":""},
@@ -263,13 +230,13 @@
     "criminalize-genocide-denial": {"value":null,"sources":[],"rationale":""},
     "criminalize-homosexuality": {"value":null,"sources":[],"rationale":""},
     "culture-before-state": {"value":null,"sources":[],"rationale":""},
-    "cultures-equal-different": {"value":null,"sources":[],"rationale":""},
+    "cultures-equal-different": {"value":1,"rationale":"Ikenberry describes Wilson-era liberal internationalism as \"built around civilizational, racial and cultural hierarchies\" and says that after the 1940s \"Universal rights and protections became more central to the ideological vision\". The sources reject that hierarchy; they do not use the statement's wording.","sources":["s15"]},
     "customary-chiefs-lawmaking": {"value":null,"sources":[],"rationale":""},
     "cut-consumption-tax": {"value":null,"sources":[],"rationale":""},
     "death-penalty": {"value":null,"sources":[],"rationale":""},
     "decent-living-guarantee": {"value":null,"sources":[],"rationale":""},
     "decide-locally": {"value":null,"sources":[],"rationale":""},
-    "defeat-communism": {"value":null,"sources":[],"rationale":""},
+    "defeat-communism": {"value":1,"rationale":"Deudney and Ikenberry say the strategy \"placed high priority not only on anticommunism and containment,\" and say the effort to \"defeat the international communist movement and the Soviet Union eliminated a major new form of imperialism\"; containment and coexistence are also part of the record, so the answer is moderate.","sources":["s6"]},
     "defeat-own-government-war": {"value":null,"sources":[],"rationale":""},
     "defend-planned-state": {"value":null,"sources":[],"rationale":""},
     "defensive-jihad-duty": {"value":null,"sources":[],"rationale":""},
@@ -289,21 +256,21 @@
     "direct-votes": {"value":null,"sources":[],"rationale":""},
     "discourage-race-mixing": {"value":null,"sources":[],"rationale":""},
     "disparate-impact-discrimination": {"value":null,"sources":[],"rationale":""},
-    "disputed-territory-plebiscite": {"value":1,"sources":["s10","s2"],"rationale":"The Atlantic Charter (points 2 and 3) wants no territorial changes that do not accord with the freely expressed wishes of the peoples concerned and respects every people’s right to choose its form of government; Fourteen Points XI and XIII draw frontiers by nationality and allegiance. Neither text names a vote, so the answer is agree, not strongly agree."},
+    "disputed-territory-plebiscite": {"value":null,"sources":[],"rationale":""},
     "distinct-gender-roles": {"value":null,"sources":[],"rationale":""},
     "distribute-by-need": {"value":null,"sources":[],"rationale":""},
     "distribution-by-process": {"value":null,"sources":[],"rationale":""},
     "diversity-weakens-cohesion": {"value":null,"sources":[],"rationale":""},
-    "divine-source-of-authority": {"value":null,"sources":[],"rationale":""},
+    "divine-source-of-authority": {"value":-2,"rationale":"Deudney and Ikenberry say \"At the core of liberal internationalism is a commitment to liberal democracy—the conviction that government derives authority from the consent of the governed\". This locates the source of authority in the governed, not in God, so the answer is clearly against.","sources":["s6"]},
     "divinely-chosen-superior-people": {"value":null,"sources":[],"rationale":""},
     "domestic-violence-symmetry": {"value":null,"sources":[],"rationale":""},
     "dominated-front": {"value":null,"sources":[],"rationale":""},
     "domination-women-nature": {"value":null,"sources":[],"rationale":""},
-    "drastic-climate-action": {"value":null,"sources":[],"rationale":""},
+    "drastic-climate-action": {"value":1,"rationale":"Deudney and Ikenberry write that \"Solving the cascade of emerging global problems, perhaps most notably climate change, will depend on the globalization of regulatory state capacities\". They call for action on climate change but do not say \"drastic\" action.","sources":["s6"]},
     "duties-before-rights": {"value":null,"sources":[],"rationale":""},
     "dynastic-succession": {"value":null,"sources":[],"rationale":""},
     "economic-freedom": {"value":null,"sources":[],"rationale":""},
-    "economic-self-sufficiency": {"value":-2,"rationale":"The Atlantic Charter seeks access on equal terms for all states to the world's trade and raw materials, and Deudney and Ikenberry commend the open door for trade against exclusive spheres.","sources":["s10","s6"]},
+    "economic-self-sufficiency": {"value":-2,"rationale":"Deudney and Ikenberry list the liberal internationalist program as continuing \"the historical U.S. opposition to empires\" and as advancing \"free trade through the General Agreement on Tariffs and Trade (GATT) regime\"; they say that autarchic, statist development \"retarded the rate of economic growth among poor countries\". The closed colonial bloc itself is not named, but both the anti-empire and free-trade commitments run against it.","sources":["s6"]},
     "economy-in-majority-hands": {"value":null,"sources":[],"rationale":""},
     "educated-out-of-touch": {"value":null,"sources":[],"rationale":""},
     "elective-rulers": {"value":null,"sources":[],"rationale":""},
@@ -311,9 +278,11 @@
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
     "empower-international-orgs": {"value":1,"sources":["s2","s12"],"rationale":"Fourteen Points II allows the seas to be closed “by international action for the enforcement of international covenants” and XIV asks for an association of nations with mutual guarantees; Wilson’s Senate address of 22 January 1917 (President Wilson’s Addresses) wants a concert of power in which “rights must be based upon the common strength” and says there is “no entangling alliance in a concert of power”. The texts do not name the United Nations, so the answer is agree."},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
+    "end-colonial-rule": {"value":2,"rationale":"Deudney and Ikenberry say liberal internationalism \"continued the historical U.S. opposition to empires, support for decolonization and national self-determination,\" and describe US insistence that Britain, France and the Netherlands dismantle their empires; they qualify this only where decolonisation would bring communist rule.","sources":["s6"]},
     "end-foreign-alliances": {"value":0,"rationale":"Wilson's 1917 address asks nations to avoid entangling alliances that feed competitions of power in favour of a concert of power, while Ikenberry presents alliances such as NATO and security partnerships as the order's core.","sources":["s12","s5"]},
     "end-racial-preferences": {"value":null,"sources":[],"rationale":""},
     "entrenched-bill-of-rights": {"value":null,"sources":[],"rationale":""},
+    "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
     "equal-moral-worth": {"value":null,"sources":[],"rationale":""},
@@ -341,7 +310,7 @@
     "force-without-un": {"value":null,"sources":[],"rationale":""},
     "foreign-land-ownership": {"value":null,"sources":[],"rationale":""},
     "foreign-partition-plot": {"value":null,"sources":[],"rationale":""},
-    "foreign-policy-non-interference": {"value":null,"sources":[],"rationale":""},
+    "foreign-policy-non-interference": {"value":-1,"rationale":"Baciu, Ostermann and Wagner write that \"liberal interventionism became a pillar of the LIO in the 1990s\", so intervention rather than non-interference is the default in this tradition. Jahn criticises US policy for making \"frequent interventions in their internal affairs\", so the sources are divided and the answer is only mildly against.","sources":["s13","s7"]},
     "foreign-residents-local-vote": {"value":null,"sources":[],"rationale":""},
     "foreign-takeover-block": {"value":null,"sources":[],"rationale":""},
     "former-empire-equal-treatment": {"value":null,"sources":[],"rationale":""},
@@ -403,7 +372,7 @@
     "interest-free-mutual-credit": {"value":null,"sources":[],"rationale":""},
     "interfaith-marriage-restriction": {"value":null,"sources":[],"rationale":""},
     "internal-colonialism": {"value":null,"sources":[],"rationale":""},
-    "international-criminal-courts": {"value":null,"sources":[],"rationale":""},
+    "international-criminal-courts": {"value":1,"rationale":"Jahn criticises US policy as \"high-handed\" for its \"willingness to reject treaties\", naming \"the Rome Statute of the International Criminal Court\" among them. This supports the court indirectly; the sources do not say leaders should be tried there.","sources":["s7"]},
     "internet-shutdowns": {"value":null,"sources":[],"rationale":""},
     "intersecting-oppressions": {"value":null,"sources":[],"rationale":""},
     "intervene-in-bloc": {"value":-2,"rationale":"Wilson proposed that no nation should extend its polity over any other, and Deudney and Ikenberry call for leading by collaboration rather than threats and coercion.","sources":["s12","s6"]},
@@ -411,7 +380,7 @@
     "jewish-state-israel": {"value":null,"sources":[],"rationale":""},
     "job-guarantee": {"value":null,"sources":[],"rationale":""},
     "keep-colonial-borders": {"value":null,"sources":[],"rationale":""},
-    "keep-nuclear-weapons": {"value":null,"sources":[],"rationale":""},
+    "keep-nuclear-weapons": {"value":-1,"rationale":"The liberal internationalist program included \"the pursuit of international arms control\" and sought a world in which \"arms control, disarmament, and collective security would come to moderate and hopefully eventually replace warmaking\". Nothing in the sources addresses states facing nuclear rivals keeping their arsenals.","sources":["s6"]},
     "keep-public-institutions-small": {"value":null,"sources":[],"rationale":""},
     "kin-peoples-union": {"value":null,"sources":[],"rationale":""},
     "labor-aristocracy": {"value":null,"sources":[],"rationale":""},
@@ -440,7 +409,7 @@
     "mandatory-environmental-reporting": {"value":null,"sources":[],"rationale":""},
     "mandatory-sentences": {"value":null,"sources":[],"rationale":""},
     "market-under-party-rule": {"value":null,"sources":[],"rationale":""},
-    "markets-allocate-better": {"value":null,"sources":[],"rationale":""},
+    "markets-allocate-better": {"value":1,"rationale":"Deudney and Ikenberry describe the liberal internationalist program as \"centered on political democracy, market capitalism, free trade, human rights, national self-determination, and international law and organization\", and say that \"autarchic and comprehensively statist development retarded the rate of economic growth among poor countries\". The sources do not compare markets with government allocation in those words, so the answer is mildly for.","sources":["s6"]},
     "martyrs-honoured": {"value":null,"sources":[],"rationale":""},
     "mass-culture-pacifies": {"value":null,"sources":[],"rationale":""},
     "material-conditions-drive-history": {"value":null,"sources":[],"rationale":""},
@@ -453,7 +422,7 @@
     "military-force-for-human-rights": {"value":1,"sources":["s13"],"rationale":"Scholarship defines liberal interventionism as the use of armed force to advance liberal norms and values, and traces its human protection norm from the 1990s; the strand is part of the tradition though not all of it."},
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
     "military-organisation-revolutionary-party": {"value":null,"sources":[],"rationale":""},
-    "military-superiority": {"value":null,"sources":[],"rationale":""},
+    "military-superiority": {"value":-1,"rationale":"Deudney and Ikenberry say that the United States \"will lead by collaboration and reciprocal agreement rather than rely on preponderance, threats, and coercion\", and criticise \"a traditional view of the world in which military power matters most\". They do not address keeping up with rivals' forces directly, so the answer is only mildly against.","sources":["s6"]},
     "minority-conspiracy": {"value":null,"sources":[],"rationale":""},
     "minority-language-support": {"value":null,"sources":[],"rationale":""},
     "minority-territorial-autonomy": {"value":null,"sources":[],"rationale":""},
@@ -476,7 +445,7 @@
     "national-mission": {"value":-1,"rationale":"Deudney and Ikenberry say the era of American exceptionalism is over and that the United States should downplay its exceptionalist self-image, which cuts against a special national mission to spread its government.","sources":["s6"]},
     "national-rebirth": {"value":null,"sources":[],"rationale":""},
     "national-resource-control": {"value":null,"sources":[],"rationale":""},
-    "national-self-determination": {"value":1,"rationale":"Deudney and Ikenberry say the United States vigorously promoted national self-determination as a foundational principle of world order, and the Atlantic Charter respects every people's right to choose its form of government.","sources":["s6","s10"]},
+    "national-self-determination": {"value":1,"rationale":"Deudney and Ikenberry list \"support for decolonization and national self-determination\" as part of the liberal internationalist program. The sources do not state a universal right of every self-identified nation to its own state; Ikenberry's history says Wilson recognised only new nations from collapsed empires, so the answer is mildly for.","sources":["s6"]},
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
     "natural-rulers": {"value":null,"sources":[],"rationale":""},
     "nature-as-capital": {"value":null,"sources":[],"rationale":""},
@@ -540,7 +509,7 @@
     "pool-sovereignty": {"value":1,"rationale":"Deudney and Ikenberry call European integration the realisation of liberal internationalist visions for a region of liberal democratic states with regional political and economic integration, and urge a single EU voice in global institutions.","sources":["s6"]},
     "population-causes-poverty": {"value":null,"sources":[],"rationale":""},
     "population-transfer": {"value":null,"sources":[],"rationale":""},
-    "positive-liberty": {"value":1,"rationale":"Deudney and Ikenberry count Roosevelt's freedom from want among the rights and freedoms of liberal internationalism, and the Atlantic Charter hopes for all men to live free from fear and want.","sources":["s6","s10"]},
+    "positive-liberty": {"value":null,"rationale":"","sources":[]},
     "power-shapes-accepted-knowledge": {"value":null,"sources":[],"rationale":""},
     "power-sharing-divided-societies": {"value":null,"sources":[],"rationale":""},
     "precautionary-principle": {"value":null,"sources":[],"rationale":""},
@@ -581,13 +550,14 @@
     "racial-oppression-before-sexism": {"value":null,"sources":[],"rationale":""},
     "racial-pride": {"value":null,"sources":[],"rationale":""},
     "racial-segregation-law": {"value":null,"sources":[],"rationale":""},
+    "racial-superiority": {"value":-2,"rationale":"Jahn writes that \"traditional identities based on the superiority of particular nations, races, genders, religions or sexualities are delegitimated by the globalization of human rights\". Ikenberry says the Wilson-era liberal internationalism \"was built around civilizational, racial and cultural hierarchies\", and that in the 1940s \"Universal rights and protections became more central to the ideological vision\".","sources":["s7","s15"]},
     "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
     "raise-minimum-wage": {"value":null,"sources":[],"rationale":""},
     "reason-over-faith": {"value":null,"sources":[],"rationale":""},
     "recall-officials": {"value":null,"sources":[],"rationale":""},
     "recallable-delegates": {"value":null,"sources":[],"rationale":""},
     "recognise-genocide": {"value":null,"sources":[],"rationale":""},
-    "recognize-territorial-claims-from-conquest": {"value":-2,"sources":["s10"],"rationale":"The Atlantic Charter says the powers seek no territorial aggrandizement and want no territorial changes without the freely expressed wishes of the peoples concerned, which excludes conquest as a basis for claims."},
+    "recognize-territorial-claims-from-conquest": {"value":-2,"rationale":"Wilson's Fourteen Points say \"The day of conquest and aggrandizement is gone by,\" which rejects conquest as a ground for claims; his 1918 address repeats that the United States \"will never again seek one additional foot of territory by conquest.\"","sources":["s2","s12"]},
     "reduce-immigration": {"value":-1,"rationale":"Deudney and Ikenberry describe America's immigrant networks as an asset for building community among democracies and warn that backlash movements narrowing American identity would lose it.","sources":["s6"]},
     "refugee-return": {"value":null,"sources":[],"rationale":""},
     "refuse-lender-austerity": {"value":null,"sources":[],"rationale":""},
@@ -596,7 +566,7 @@
     "regional-powers-revocable": {"value":null,"sources":[],"rationale":""},
     "regional-resource-ownership": {"value":null,"sources":[],"rationale":""},
     "regional-revenue-retention": {"value":null,"sources":[],"rationale":""},
-    "regulate-corporations": {"value":null,"sources":[],"rationale":""},
+    "regulate-corporations": {"value":1,"rationale":"Deudney and Ikenberry's equity agenda \"requires effective regulation of financial institutions and offshore tax havens\". The statement concerns corporations generally and the source names financial institutions, so the answer is mildly for.","sources":["s6"]},
     "rehabilitation": {"value":null,"sources":[],"rationale":""},
     "reification": {"value":null,"sources":[],"rationale":""},
     "reinterpret-religion": {"value":null,"sources":[],"rationale":""},
@@ -628,7 +598,7 @@
     "restrict-private-adult-pornography-access": {"value":null,"sources":[],"rationale":""},
     "restrict-strikes-picketing": {"value":null,"sources":[],"rationale":""},
     "restrict-technology-exports-to-rivals": {"value":null,"sources":[],"rationale":""},
-    "restructure-world-economy": {"value":null,"sources":[],"rationale":""},
+    "restructure-world-economy": {"value":1,"rationale":"Ikenberry says the global multilateral institutions \"need to be reformed to reflect this new global reality\", with the rising non-Western developing world in view; Deudney and Ikenberry propose \"extending permanent seats to rising democracies\" on the UN Security Council. The sources call for reform toward rising developing democracies, not a restructuring stated in those words.","sources":["s15","s6"]},
     "results-over-ideology": {"value":1,"rationale":"Deudney and Ikenberry describe the tradition's pragmatism as adapting policies and institutions to practical problems without commitment to any specific regulatory scheme.","sources":["s6"]},
     "return-lost-territory": {"value":null,"sources":[],"rationale":""},
     "return-to-foraging": {"value":null,"sources":[],"rationale":""},
@@ -656,16 +626,16 @@
     "security-forces-accountable": {"value":null,"sources":[],"rationale":""},
     "self-interest-moral": {"value":null,"sources":[],"rationale":""},
     "self-ownership": {"value":null,"sources":[],"rationale":""},
-    "self-reliance-over-aid": {"value":null,"sources":[],"rationale":""},
+    "self-reliance-over-aid": {"value":-1,"rationale":"Liberal internationalism lists \"international development and decolonization\" among its positive aims (s6) and \"development aid integrating newly independent states into the liberal capitalist camp\" among its means (s7). The sources favour outside development assistance but do not address whether poor countries should rely less on foreign money.","sources":["s6","s7"]},
     "separate-church-state": {"value":null,"sources":[],"rationale":""},
     "separated-powers": {"value":null,"sources":[],"rationale":""},
-    "settler-state-colonial": {"value":null,"sources":[],"rationale":""},
+    "settler-state-colonial": {"value":1,"rationale":"Deudney and Ikenberry write that \"the European-American settler colony imperialistically expanded across the North American continent\". This characterises one settler state as an imperial expansion, though the statement is general, so the answer is mildly for.","sources":["s6"]},
     "sex-ed-in-schools": {"value":null,"sources":[],"rationale":""},
     "sex-socially-constructed": {"value":null,"sources":[],"rationale":""},
     "shared-human-nature": {"value":null,"sources":[],"rationale":""},
     "shared-marital-authority": {"value":null,"sources":[],"rationale":""},
     "shared-state-rival-peoples": {"value":null,"sources":[],"rationale":""},
-    "shut-down-tax-havens": {"value":null,"sources":[],"rationale":""},
+    "shut-down-tax-havens": {"value":1,"rationale":"In Deudney and Ikenberry's \"equity agenda\", which they call the first priority of democratic internationalism, \"It requires effective regulation of financial institutions and offshore tax havens.\" The source asks for regulation of tax havens, not their closure.","sources":["s6"]},
     "simple-living": {"value":null,"sources":[],"rationale":""},
     "single-common-good": {"value":null,"sources":[],"rationale":""},
     "single-official-language": {"value":null,"sources":[],"rationale":""},
@@ -681,7 +651,7 @@
     "socialized-care": {"value":null,"sources":[],"rationale":""},
     "socialized-markets": {"value":null,"sources":[],"rationale":""},
     "soldiers-refuse-war": {"value":null,"sources":[],"rationale":""},
-    "sovereign-above-law": {"value":null,"sources":[],"rationale":""},
+    "sovereign-above-law": {"value":-1,"rationale":"Jahn says a democratic internationalist power must \"abide by international law and respect human rights at home if it wants to spread them abroad\", and criticises US violations of international law. The sources do not address domestic rulers' immunity from law directly, so the answer is mildly against.","sources":["s7","s6"]},
     "sovereign-debt-cancellation": {"value":null,"sources":[],"rationale":""},
     "soviet-state-capitalist": {"value":null,"sources":[],"rationale":""},
     "space-expansion": {"value":null,"sources":[],"rationale":""},
@@ -689,7 +659,7 @@
     "state-arms-monopoly": {"value":null,"sources":[],"rationale":""},
     "state-as-business": {"value":null,"sources":[],"rationale":""},
     "state-class-instrument": {"value":null,"sources":[],"rationale":""},
-    "state-directs-investment": {"value":null,"sources":[],"rationale":""},
+    "state-directs-investment": {"value":-1,"rationale":"Deudney and Ikenberry say that \"autarchic and comprehensively statist development retarded the rate of economic growth among poor countries virtually wherever it was attempted\". They criticise state-directed development without addressing strategic-industry investment specifically, so the answer is mildly against.","sources":["s6"]},
     "state-finances-worker-businesses": {"value":null,"sources":[],"rationale":""},
     "state-harmful": {"value":null,"sources":[],"rationale":""},
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
@@ -706,15 +676,15 @@
     "targeted-social-spending": {"value":null,"sources":[],"rationale":""},
     "tariffs-protect-industry": {"value":-2,"rationale":"Wilson's Point III calls for removing economic barriers and equal trade terms among associated nations, and Ikenberry presents lower protectionism as what developing countries want from the order.","sources":["s2","s5"]},
     "tax-holding-cash": {"value":null,"sources":[],"rationale":""},
-    "tax-inheritance": {"value":null,"sources":[],"rationale":""},
-    "tax-the-wealthy": {"value":null,"sources":[],"rationale":""},
+    "tax-inheritance": {"value":1,"rationale":"Deudney and Ikenberry's equity agenda requires \"heavy taxation of large estates\". This is a domestic economic position within their program and only partly matches the statement's focus on inheritances.","sources":["s6"]},
+    "tax-the-wealthy": {"value":1,"rationale":"Deudney and Ikenberry's \"equity agenda\", which they call the first priority of democratic internationalism, says \"the equity agenda requires the restoration of progressive income taxation and heavy taxation of large estates\". This is a domestic economic position within their program, so the answer is mildly for.","sources":["s6"]},
     "taxation-theft": {"value":null,"sources":[],"rationale":""},
     "tech-solves-problems": {"value":null,"sources":[],"rationale":""},
     "tech-with-ancestral-values": {"value":null,"sources":[],"rationale":""},
     "technology-design-reflects-political-interests": {"value":null,"sources":[],"rationale":""},
     "term-limits": {"value":null,"sources":[],"rationale":""},
-    "territorial-expansion": {"value":-2,"rationale":"The Atlantic Charter says its countries seek no aggrandizement, territorial or other, and Wilson declared that the day of conquest and aggrandizement is gone by.","sources":["s10","s2"]},
-    "torture-always-illegal": {"value":null,"sources":[],"rationale":""},
+    "territorial-expansion": {"value":-2,"rationale":"Wilson's Fourteen Points say \"The day of conquest and aggrandizement is gone by,\" and his 1918 address says the United States \"will never again seek one additional foot of territory by conquest.\"","sources":["s2","s12"]},
+    "torture-always-illegal": {"value":1,"rationale":"Ikenberry lists \"environment, torture and human rights\" among the issues on which liberal internationalism stands and which the then-president's statements threatened. The sources do not state a blanket legal ban, so the answer is only mildly for.","sources":["s15"]},
     "total-state": {"value":null,"sources":[],"rationale":""},
     "totalitarianisms-equivalent": {"value":1,"rationale":"Deudney and Ikenberry name fascism and communism together as the two lethal adversaries that threatened to extinguish liberal capitalist democracy.","sources":["s6"]},
     "trade-labor-env-standards": {"value":null,"sources":[],"rationale":""},
@@ -727,7 +697,7 @@
     "unbroken-national-continuity": {"value":null,"sources":[],"rationale":""},
     "uniform-civil-code": {"value":null,"sources":[],"rationale":""},
     "uniformed-youth": {"value":null,"sources":[],"rationale":""},
-    "unions-good": {"value":null,"sources":[],"rationale":""},
+    "unions-good": {"value":1,"rationale":"Deudney and Ikenberry's equity agenda calls for \"greater roles for workers and their unions in corporate governance\". The source does not say unions benefit workers in general, so the answer is mildly for.","sources":["s6"]},
     "unions-run-economy": {"value":null,"sources":[],"rationale":""},
     "universal-healthcare": {"value":null,"sources":[],"rationale":""},
     "universal-morality": {"value":null,"sources":[],"rationale":""},
@@ -742,6 +712,7 @@
     "voter-id": {"value":null,"sources":[],"rationale":""},
     "wages-fall-to-bare-minimum": {"value":null,"sources":[],"rationale":""},
     "war-builds-character": {"value":null,"sources":[],"rationale":""},
+    "war-by-public-vote": {"value":null,"sources":[],"rationale":""},
     "wealth-concentration-endangers-liberty": {"value":null,"sources":[],"rationale":""},
     "welfare-for-citizens": {"value":null,"sources":[],"rationale":""},
     "widespread-small-property": {"value":null,"sources":[],"rationale":""},
@@ -767,6 +738,86 @@
     "world-economy-extracts-surplus": {"value":null,"sources":[],"rationale":""},
     "youth-equal-civil-rights": {"value":null,"sources":[],"rationale":""}
   },
+  "reviews": [
+    {
+      "kind": "silence",
+      "reviewer": "scripts/silence-to-null.js",
+      "reviewedAt": "2026-10-29",
+      "nulled": 40
+    },
+    {
+      "kind": "inference",
+      "reviewer": "scripts/inference-to-null.js",
+      "reviewedAt": "2026-10-30",
+      "nulled": 227
+    },
+    {
+      "kind": "unsourced",
+      "reviewer": "scripts/unsourced-to-null.js",
+      "reviewedAt": "2026-11-02",
+      "nulled": 1
+    },
+    {
+      "kind": "nulling",
+      "reviewer": "claude-opus-5-5",
+      "reviewedAt": "2026-11-11",
+      "nulled": 1
+    },
+    {
+      "kind": "nulling",
+      "reviewer": "claude-opus-5-5",
+      "reviewedAt": "2026-11-12",
+      "nulled": 1
+    },
+    {
+      "kind": "nulling",
+      "reviewer": "claude-sonnet-5-5",
+      "reviewedAt": "2026-11-12",
+      "nulled": 187
+    }
+  ],
+  "summary": "Liberal internationalism is a foreign-policy doctrine holding that states should cooperate through international institutions and rules, keep trade and exchange open, and promote liberal democracy. Its defining sources trace it to Woodrow Wilson's programme after the First World War and to the American-led order built after 1945, and Ikenberry describes a later, post-hegemonic version. Its critics argue it tends toward military intervention, a tendency the sources themselves record as a departure from its ideals in places.",
+  "scope": "The foreign-policy doctrine of liberal internationalism as its defining scholarship and Wilson's texts set it out: the Wilsonian origin, the post-1945 American-led order, and the accounts of Ikenberry and Deudney (s5, s6, s7, s14, s15), with Wilson's wartime statements (s2, s12) as the key figure's texts. It covers the doctrine's positions on international institutions and rules, open trade, cooperative security and liberal democracy. It excludes domestic liberalism, the liberal international order as a historical system (which the Wikipedia article treats as a separate topic), and the separate doctrine of Wilsonianism.",
+  "keyWorks": [
+    {
+      "title": "A World Safe for Democracy: Liberal Internationalism and the Crises of Global Order",
+      "author": "G. John Ikenberry",
+      "wikipedia": null,
+      "authorWikipedia": "https://en.wikipedia.org/wiki/G._John_Ikenberry",
+      "evidence": [
+        {
+          "source": "s5",
+          "quote": "for that very reason I wrote this book, A World Safe for Democracy, trying to reconstruct the ideas and the agendas, the projects of liberal internationalism across 250 years."
+        },
+        {
+          "source": "s13",
+          "quote": "Ikenberry, G. J. (2020). A world safe for democracy: Liberal internationalism and the crises of global order."
+        }
+      ]
+    }
+  ],
+  "furtherReading": [
+    {
+      "title": "A New U.S. Grand Strategy: The Case for Liberal Internationalism, With G. John Ikenberry",
+      "url": "https://www.cfr.org/podcasts/presidents-inbox/new-us-grand-strategy-case-liberal-internationalism-g-john-ikenberry",
+      "note": "Ikenberry defines the doctrine in his own words in a short CFR interview."
+    },
+    {
+      "title": "Liberal internationalism: historical trajectory and current prospects (Beate Jahn, International Affairs 2018)",
+      "url": "https://www.chathamhouse.org/sites/default/files/images/ia/INTA94_1_4_231_Jahn.pdf",
+      "note": "A critical account of the doctrine's history, its Wilsonian origin and its recent crisis."
+    },
+    {
+      "title": "Democratic Internationalism: An American Grand Strategy for a Post-exceptionalist Era (Deudney and Ikenberry, CFR, 2012)",
+      "url": "https://assets.cfr.org/images/IIGG_WorkingPaper11_Deudney_Ikenberry/IIGG_WorkingPaper11_Deudney_Ikenberry.pdf",
+      "note": "The authors' programme for a renewed liberal internationalism, with its history of the tradition."
+    },
+    {
+      "title": "The end of liberal international order? (G. John Ikenberry, International Affairs 2018)",
+      "url": "https://gji3.scholar.princeton.edu/document/130",
+      "note": "Ikenberry's account of the liberal order and the Wilsonian and post-1945 versions of liberal internationalism."
+    }
+  ],
   "missingStatements": [
     {
       "text": "A powerful country should accept restraints on its own actions from international institutions.",
@@ -834,44 +885,5 @@
         }
       ]
     }
-  ],
-  "reviews": [
-    {
-      "kind": "silence",
-      "reviewer": "scripts/silence-to-null.js",
-      "reviewedAt": "2026-10-29",
-      "nulled": 40
-    },
-    {
-      "kind": "inference",
-      "reviewer": "scripts/inference-to-null.js",
-      "reviewedAt": "2026-10-30",
-      "nulled": 227
-    },
-    {
-      "kind": "unsourced",
-      "reviewer": "scripts/unsourced-to-null.js",
-      "reviewedAt": "2026-11-02",
-      "nulled": 1
-    },
-    {
-      "kind": "nulling",
-      "reviewer": "claude-opus-5-5",
-      "reviewedAt": "2026-11-11",
-      "nulled": 1
-    },
-    {
-      "kind": "nulling",
-      "reviewer": "claude-opus-5-5",
-      "reviewedAt": "2026-11-12",
-      "nulled": 1
-    },
-    {
-      "kind": "nulling",
-      "reviewer": "claude-sonnet-5-5",
-      "reviewedAt": "2026-11-12",
-      "nulled": 187
-    }
-  ],
-  "scope": "Liberal internationalism as its defining sources use the name: the foreign-policy tradition, traced from Wilson's Fourteen Points and the Atlantic Charter to the post-1945 order, in which liberal democracies build an open, rules-based international order through institutions, open trade, collective security, alliances and shared sovereignty, rather than balance-of-power politics or empire (Ikenberry and Deudney, s5 and s6; Jahn, s7; Deudney's review of Liberal Leviathan, s3; Wikipedia's article only as a lead). The name also covers liberal interventionism, the strand that backs military or humanitarian intervention abroad for liberal ends (Wikipedia redirect). Its scope is foreign policy and world order; the sources say little on most domestic economic, social or cultural questions, so those stay unanswered. Critics' accounts (Jahn) count only as far as they describe what the tradition holds."
+  ]
 }
