@@ -1,11 +1,12 @@
 {
   "id": "shia-islamism",
   "name": "Shia Islamism",
-  "auditedAt": "2026-11-27",
-  "auditor": "claude-sonnet-5-5",
+  "auditedAt": "2026-12-03",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
   "rules": 8,
-  "summary": "Shia Islamism is the implementation of Twelver Shia Islam in politics, wanting public life and law organised around an Islamic vision. It includes Khomeinism, which gives supreme authority to a qualified jurist, and Iraqi movements such as the Dawa Party, which taught rule of the people and, in part, rejects clerical rule. The branches share the aim of an Islamic order but split on clerical rule, democracy and relations with Iran.",
-  "scope": "Shia Islamism as the defining sources use the label: Islamism rooted in Shia Islam, which the scholarship treats as more clerical than the Sunni kind (Valbjørn and Gunning, citing Roy and Louër; s4) and as shaped since 1979 by the Islamic Republic of Iran as a working model of an Islamic state (POMEPS, s6). The sources count as its branches the followers of velayat-e faqih (Khomeini and Iran’s state, Hizbullah), the Shirazi network, Iraq’s Hizb al-Dawa (the first Shia Islamist party, formed in Najaf in 1957 around Baqir al-Sadr; s2), SCIRI/ISCI and the Sadrists, and Shia Islamist groups in Kuwait, Bahrain, Saudi Arabia, Afghanistan and Pakistan (s4). Its formative period is the 1950s–60s in Iraq, when Baqir al-Sadr (Usus al-Dawla al-Islamiyya) and Taqi al-Mudarrisi drew on Sunni Islamists such as al-Banna, Mawdudi and Qutb and disputed whether clerics or the people hold sovereignty in an Islamic state (s5). It excludes Sunni Islamism, Shia religious quietism and non-political Shia Islam, and Shia politics with no Islamist aim; Khomeini’s doctrine of rule by the jurist has its own profile (Khomeinism), though s4 and s6 treat it as one branch of Shia Islamism.",
   "aliases": [
     {
       "name": [
@@ -40,28 +41,12 @@
       "wikipedia": "https://en.wikipedia.org/wiki/Muhammad_Baqir_al-Sadr",
       "evidence": [
         {
-          "source": "s4",
-          "quote": "During the 1960s and 1970s, Shia Islamist scholars such as Khomeini and Baqir al-Sadr drew on Sunni Islamists such as al- Banna and Mawdudi and promoted a pan-Islamic vision."
+          "source": "s5",
+          "quote": "two central actors in the formative period of Shi‘i Islamism in Iraq: Muḥammad Bāqir al-Ṣadr (1935–80) and Muḥammad Taqī al-Mudarrisī (b. 1945) and their earliest political writings in which they set out their visions of an Islamic state. Both figures were among the first Shi‘i activists to engage theoretically with the nature of an Islamic state and established and headed the two of the most prominent Islamist movements stemming from Iraq. Bāqir al-Ṣadr was the chief ideologue of Ḥizb al-Da‘wa al-Islāmiyya (Party of the Islamic Call) which he founded with other activists in 1957/58. His Usus al-Dawla al-Islāmiyya (Principles of the Islamic State), written around the time when the party was founded, became its first programmatic text."
         },
         {
           "source": "s5",
           "quote": "The article suggests that understanding the genesis of Shi‘i Islamism in the 1950s and 1960s requires a systematic reflection on the organisational and ideological connections that existed between Sunni and Shi‘i Islamists. Footnote 139 The earliest ideological formulations of Bāqir al-Ṣadr and Taqī al-Mudarrisī engage with the conceptual repertoire"
-        }
-      ]
-    },
-    {
-      "first": "Muhammad Taqi",
-      "last": "al-Mudarrisi",
-      "role": "Iraqi Shia cleric and main ideologue of the Vanguard Missionaries movement (later the Islamic Action Organisation); argued for absolute clerical rule in an Islamic state",
-      "wikipedia": "https://en.wikipedia.org/wiki/Mohammad_Taqi_al-Modarresi",
-      "evidence": [
-        {
-          "source": "s5",
-          "quote": "The article suggests that understanding the genesis of Shi‘i Islamism in the 1950s and 1960s requires a systematic reflection on the organisational and ideological connections that existed between Sunni and Shi‘i Islamists. Footnote 139 The earliest ideological formulations of Bāqir al-Ṣadr and Taqī al-Mudarrisī engage with the conceptual repertoire"
-        },
-        {
-          "source": "s5",
-          "quote": "after the death of Khomeini in 1989 and the experience of “real existing” Shi‘i Islamism in post-revolutionary Iran led Taqī al-Mudarrisī re-evaluate his earlier political ideas."
         }
       ]
     }
@@ -85,23 +70,6 @@
     }
   ],
   "wikipedia": "https://en.wikipedia.org/wiki/Shia_Islamism",
-  "furtherReading": [
-    {
-      "title": "Constitution of the Islamic Republic of Iran (Constitute Project)",
-      "url": "https://www.constituteproject.org/constitution/Iran_1989.pdf",
-      "note": "The Khomeinist branch's programme in its own words."
-    },
-    {
-      "title": "Iraq on the International Stage (Chatham House, 2013)",
-      "url": "https://www.chathamhouse.org/sites/default/files/public/Research/Middle%20East/0713pr_iraqforeignpolicy.pdf",
-      "note": "Includes a short account of the Dawa Party and the dispute over clerical rule."
-    },
-    {
-      "title": "Continuity and Change: A Study of Shia Islam and Modernisation in Iran (Morady-Kolkhouran, 1993)",
-      "url": "https://etheses.whiterose.ac.uk/id/eprint/555/1/uk_bl_ethos_502326.pdf",
-      "note": "Academic background on Shia political thought, from quietism to Khomeini."
-    }
-  ],
   "sources": [
     {
       "id": "s2",
@@ -265,7 +233,7 @@
     "diaspora-return-right": {"value":null,"sources":[],"rationale":""},
     "dictatorship-of-proletariat": {"value":null,"sources":[],"rationale":""},
     "direct-action": {"value":null,"sources":[],"rationale":""},
-    "direct-election-head-of-state": {"value":null,"sources":[],"rationale":""},
+    "direct-election-head-of-state": {"value":-2,"rationale":"\"Islam prohibits anyone from holding leadership unless it includes prior designation\" (s5): the Mudarrisi/Shirazi leader is designated by God through the jurist, not chosen by popular vote.","sources":["s5"]},
     "direct-votes": {"value":null,"sources":[],"rationale":""},
     "discourage-race-mixing": {"value":null,"sources":[],"rationale":""},
     "disparate-impact-discrimination": {"value":null,"sources":[],"rationale":""},
@@ -280,20 +248,22 @@
     "dominated-front": {"value":null,"sources":[],"rationale":""},
     "domination-women-nature": {"value":null,"sources":[],"rationale":""},
     "drastic-climate-action": {"value":null,"sources":[],"rationale":""},
-    "duties-before-rights": {"value":null,"sources":[],"rationale":""},
+    "duties-before-rights": {"value":1,"rationale":"Sadr's sharia lets the ruler restrict \"the freedom of the individuals in their activities\" for public interest, with \"social security and economic freedom limited by the public interest\" (s7).","sources":["s7"]},
     "dynastic-succession": {"value":null,"sources":[],"rationale":""},
     "economic-freedom": {"value":null,"sources":[],"rationale":""},
     "economic-self-sufficiency": {"value":null,"sources":[],"rationale":""},
     "economy-in-majority-hands": {"value":null,"sources":[],"rationale":""},
     "educated-out-of-touch": {"value":null,"sources":[],"rationale":""},
-    "elective-rulers": {"value":null,"sources":[],"rationale":""},
+    "elective-rulers": {"value":-2,"rationale":"\"Islam prohibits anyone from holding leadership unless it includes prior designation\" (s5); the Iranian system makes \"the ruling jurisconsult ( valī-ye faqīh ) the head of state who holds supreme executive, legislative and judicial authority\" (s5), with Mudarrisi's leader defined by divine designation rather than election.","sources":["s5"]},
     "elite-replacement": {"value":null,"sources":[],"rationale":""},
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
     "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
+    "end-colonial-rule": {"value":null,"sources":[],"rationale":""},
     "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
     "end-racial-preferences": {"value":null,"sources":[],"rationale":""},
     "entrenched-bill-of-rights": {"value":null,"sources":[],"rationale":""},
+    "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
     "equal-moral-worth": {"value":null,"sources":[],"rationale":""},
@@ -379,7 +349,7 @@
     "industrial-unions": {"value":null,"sources":[],"rationale":""},
     "informal-organisation": {"value":null,"sources":[],"rationale":""},
     "initiating-nondefensive-force-unjustified": {"value":null,"sources":[],"rationale":""},
-    "institutions-fit-civilization": {"value":null,"sources":[],"rationale":""},
+    "institutions-fit-civilization": {"value":1,"rationale":"Scharbrodt: Sadr \"characterises Communist, liberal democratic or authoritarian states as constituting\" a government of unbelief; Mudarrisi \"rejects intellectual traditions that support constitutional or consultative forms of government and declares them as un-Islamic\" (s5). The position is that Western-style institutions are unsuitable for an Islamic order.","sources":["s5"]},
     "interest-free-mutual-credit": {"value":null,"sources":[],"rationale":""},
     "interfaith-marriage-restriction": {"value":null,"sources":[],"rationale":""},
     "internal-colonialism": {"value":null,"sources":[],"rationale":""},
@@ -429,7 +399,7 @@
     "means-match-ends": {"value":null,"sources":[],"rationale":""},
     "media-academia-power": {"value":null,"sources":[],"rationale":""},
     "member-state-blocks-federal-overreach": {"value":null,"sources":[],"rationale":""},
-    "military-force-beyond-defence": {"value":null,"sources":[],"rationale":""},
+    "military-force-beyond-defence": {"value":1,"rationale":"Sadr: countering Western imperialism \"can include military confrontation as part of its jihād\" (s5), a role for force beyond defence against attack.","sources":["s5"]},
     "military-force-for-human-rights": {"value":null,"sources":[],"rationale":""},
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
     "military-organisation-revolutionary-party": {"value":null,"sources":[],"rationale":""},
@@ -447,7 +417,7 @@
     "more-religion-public": {"value":2,"rationale":"Sadr's first principle is that Islam gives a complete social order Muslims must establish; Dawa sought a full Islamic political, social and economic system. \"a complete social order\" (s5) / \"wanted to delineate a complete Islamic political, social and economic system\" (s2)","sources":["s5","s2"]},
     "multipolar-world": {"value":null,"sources":[],"rationale":""},
     "municipal-businesses-mixed-economy": {"value":null,"sources":[],"rationale":""},
-    "municipal-property": {"value":null,"sources":[],"rationale":""},
+    "municipal-property": {"value":-1,"rationale":"Sadr: \"in case the society allows private ownership of the means of production\" (s7), with ownership in three forms, \"Private-ownership, state-ownership and public-ownership\" (s7); the statement rules out private ownership.","sources":["s7"]},
     "mutual-intelligibility-defines-language": {"value":null,"sources":[],"rationale":""},
     "nation-first": {"value":null,"sources":[],"rationale":""},
     "national-church-status": {"value":null,"sources":[],"rationale":""},
@@ -456,7 +426,7 @@
     "national-mission": {"value":null,"sources":[],"rationale":""},
     "national-rebirth": {"value":null,"sources":[],"rationale":""},
     "national-resource-control": {"value":null,"sources":[],"rationale":""},
-    "national-self-determination": {"value":null,"sources":[],"rationale":""},
+    "national-self-determination": {"value":-1,"rationale":"Sadr \"accepts on pragmatic grounds the de facto division of the Muslim world in different states\" and \"He endorses the Pan-Islamic utopian ideal of a politically united umma\" (s5): nation-state rights are subordinated to a united umma.","sources":["s5"]},
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
     "natural-rulers": {"value":null,"sources":[],"rationale":""},
     "nature-as-capital": {"value":null,"sources":[],"rationale":""},
@@ -464,7 +434,7 @@
     "negative-income-tax": {"value":null,"sources":[],"rationale":""},
     "neither-capitalism-nor-communism": {"value":2,"rationale":"Sadr presents the Islamic economy as a third system, neither Capitalist nor Socialist, nor a blend of them. \"it is wrong to call the Islamic society a Capitalist one\" (s7) / \"It is also wrong to regard it (Islamic Society) as an admixture of this and that\" (s7)","sources":["s7"]},
     "never-kill-self-defence": {"value":null,"sources":[],"rationale":""},
-    "night-watchman-state": {"value":null,"sources":[],"rationale":""},
+    "night-watchman-state": {"value":-2,"rationale":"Mudarrisi \"conceives of the state and its sovereignty as a political necessity to establish an Islamic socio-moral order\" (s5): the state's role extends to morality and the implementation of Islamic values, beyond protection from violence.","sources":["s5"]},
     "no-bailouts": {"value":null,"sources":[],"rationale":""},
     "no-business-privileges": {"value":null,"sources":[],"rationale":""},
     "no-central-bank": {"value":null,"sources":[],"rationale":""},
@@ -489,11 +459,11 @@
     "open-borders": {"value":null,"sources":[],"rationale":""},
     "open-government-data": {"value":null,"sources":[],"rationale":""},
     "open-lgbt-military-service": {"value":null,"sources":[],"rationale":""},
-    "opposition-only-legal-channels": {"value":null,"sources":[],"rationale":""},
+    "opposition-only-legal-channels": {"value":-1,"rationale":"Sadr: \"he only sees opposing such a state reasonable if such activism, that can include violence, would promise success\" (s5), so Shia Islamist opposition may go beyond legal channels.","sources":["s5"]},
     "organic-representation": {"value":null,"sources":[],"rationale":""},
     "paid-care-work": {"value":null,"sources":[],"rationale":""},
     "parents-choose-intersex-surgery": {"value":null,"sources":[],"rationale":""},
-    "parliament-supreme": {"value":null,"sources":[],"rationale":""},
+    "parliament-supreme": {"value":-2,"rationale":"Mudarrisi \"rejects intellectual traditions that support constitutional or consultative forms of government and declares them as un-Islamic\" (s5), and rejects an elected sharia council as supreme legislative organ; Sadr restricts elected representatives' authority: \"the legislative authority of the people and their elected representatives is restricted to the latter which respond to the specific needs of the time and the government\" (s5).","sources":["s5"]},
     "parliamentary-road-socialism": {"value":null,"sources":[],"rationale":""},
     "participatory-democracy": {"value":null,"sources":[],"rationale":""},
     "party-commands-army": {"value":null,"sources":[],"rationale":""},
@@ -561,6 +531,7 @@
     "racial-oppression-before-sexism": {"value":null,"sources":[],"rationale":""},
     "racial-pride": {"value":null,"sources":[],"rationale":""},
     "racial-segregation-law": {"value":null,"sources":[],"rationale":""},
+    "racial-superiority": {"value":null,"sources":[],"rationale":""},
     "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
     "raise-minimum-wage": {"value":null,"sources":[],"rationale":""},
     "reason-over-faith": {"value":null,"sources":[],"rationale":""},
@@ -654,24 +625,24 @@
     "slavery-reparations": {"value":null,"sources":[],"rationale":""},
     "small-step-social-reform": {"value":null,"sources":[],"rationale":""},
     "smash-state-machine": {"value":null,"sources":[],"rationale":""},
-    "social-market-economy": {"value":null,"sources":[],"rationale":""},
+    "social-market-economy": {"value":1,"rationale":"Sadr allows private ownership of the means of production \"in case the society allows private ownership of the means of production and besides, lays down principles for the general ownership of a large number of the means of production and the social security and economic freedom limited by the public interest which prevents the wealth from concentrating in the hands of a few people\" (s7).","sources":["s7"]},
     "socialism-needs-revolutionary-war": {"value":null,"sources":[],"rationale":""},
     "socialism-needs-workers-power": {"value":null,"sources":[],"rationale":""},
     "socialism-one-country": {"value":null,"sources":[],"rationale":""},
     "socialized-care": {"value":null,"sources":[],"rationale":""},
     "socialized-markets": {"value":null,"sources":[],"rationale":""},
     "soldiers-refuse-war": {"value":null,"sources":[],"rationale":""},
-    "sovereign-above-law": {"value":null,"sources":[],"rationale":""},
+    "sovereign-above-law": {"value":-2,"rationale":"Mudarrisi considers the jurist's authority \"to be absolute, unrestricted and including the state's executive, legislative and judicial powers\" (s5), which gives the ruler no legal check.","sources":["s5"]},
     "sovereign-debt-cancellation": {"value":null,"sources":[],"rationale":""},
     "soviet-state-capitalist": {"value":null,"sources":[],"rationale":""},
     "space-expansion": {"value":null,"sources":[],"rationale":""},
-    "spiritual-nature": {"value":null,"sources":[],"rationale":""},
+    "spiritual-nature": {"value":1,"rationale":"Mudarrisi: \"Similar to Quṭb, al-Mudarrisī seeks to make Islamic morality and its sustenance dependent on the state.\" (s5)","sources":["s5"]},
     "state-arms-monopoly": {"value":null,"sources":[],"rationale":""},
     "state-as-business": {"value":null,"sources":[],"rationale":""},
     "state-class-instrument": {"value":null,"sources":[],"rationale":""},
     "state-directs-investment": {"value":null,"sources":[],"rationale":""},
     "state-finances-worker-businesses": {"value":null,"sources":[],"rationale":""},
-    "state-harmful": {"value":null,"sources":[],"rationale":""},
+    "state-harmful": {"value":-2,"rationale":"Mudarrisi \"conceives of the state and its sovereignty as a political necessity to establish an Islamic socio-moral order\" (s5), so the state is not to be abolished.","sources":["s5"]},
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
     "state-promotes-atheism": {"value":null,"sources":[],"rationale":""},
     "state-strengthens-encirclement": {"value":null,"sources":[],"rationale":""},
@@ -685,7 +656,7 @@
     "surveillance-ok": {"value":null,"sources":[],"rationale":""},
     "targeted-social-spending": {"value":null,"sources":[],"rationale":""},
     "tariffs-protect-industry": {"value":null,"sources":[],"rationale":""},
-    "tax-holding-cash": {"value":null,"sources":[],"rationale":""},
+    "tax-holding-cash": {"value":1,"rationale":"Sadr: \"Islam has prohibited hoarding of the cash\" by imposing zakāt \"on the accumulated money\" (s7); the tax is aimed at hoarding, and \"as this tax, when duly paid, does not let the cash be accumulated\" (s7). The source does not address price stability.","sources":["s7"]},
     "tax-inheritance": {"value":null,"sources":[],"rationale":""},
     "tax-the-wealthy": {"value":1,"rationale":"Sadr has zakat and khums taken from the rich for the poor; he gives no rates, so this is a mild yes. \"this method may sometimes simply mean use of force to wrench tax from the rich to meet the needs of the poor\" (s7) / \"Imposition of continuously recovering permanent taxes to expend them as regards the purpose of social balance\" (s7)","sources":["s7"]},
     "taxation-theft": {"value":null,"sources":[],"rationale":""},
@@ -695,7 +666,7 @@
     "term-limits": {"value":null,"sources":[],"rationale":""},
     "territorial-expansion": {"value":null,"sources":[],"rationale":""},
     "torture-always-illegal": {"value":null,"sources":[],"rationale":""},
-    "total-state": {"value":null,"sources":[],"rationale":""},
+    "total-state": {"value":1,"rationale":"Mudarrisi: \"The scope of the state's sovereignty does not need to be curtailed anymore\" (s5); Sadr: the sharia makes the ruler \"supervising the general activities of the people in the country\" with the state restricting individuals' freedom for public interest (s7).","sources":["s5","s7"]},
     "totalitarianisms-equivalent": {"value":null,"sources":[],"rationale":""},
     "trade-labor-env-standards": {"value":null,"sources":[],"rationale":""},
     "trade-surplus": {"value":null,"sources":[],"rationale":""},
@@ -711,10 +682,10 @@
     "unions-run-economy": {"value":null,"sources":[],"rationale":""},
     "universal-healthcare": {"value":null,"sources":[],"rationale":""},
     "universal-morality": {"value":null,"sources":[],"rationale":""},
-    "unjust-law-not-binding": {"value":null,"sources":[],"rationale":""},
+    "unjust-law-not-binding": {"value":-1,"rationale":"Sadr requires obedience to a state even when illegitimate: \"Obedience to such a state is required, even\" \"when the ruling authority decides on an erroneous point of view\" (s5); Muslims must accept such a state \"despite its illegitimacy\" (s5).","sources":["s5"]},
     "unlimited-reelection": {"value":null,"sources":[],"rationale":""},
     "unpaid-domestic-work-exploitation": {"value":null,"sources":[],"rationale":""},
-    "unreligious-rulers-fought": {"value":null,"sources":[],"rationale":""},
+    "unreligious-rulers-fought": {"value":1,"rationale":"Sadr: \"he only sees opposing such a state reasonable if such activism, that can include violence, would promise success\" (s5); Mudarrisi: \"Muslims cannot accept a corrupt or un-Islamic leader\" (s5).","sources":["s5"]},
     "vanguard-party": {"value":null,"sources":[],"rationale":""},
     "voluntary-union-payments-at-work": {"value":null,"sources":[],"rationale":""},
     "vote-at-sixteen": {"value":null,"sources":[],"rationale":""},
@@ -722,15 +693,16 @@
     "voter-id": {"value":null,"sources":[],"rationale":""},
     "wages-fall-to-bare-minimum": {"value":null,"sources":[],"rationale":""},
     "war-builds-character": {"value":null,"sources":[],"rationale":""},
+    "war-by-public-vote": {"value":null,"sources":[],"rationale":""},
     "wealth-concentration-endangers-liberty": {"value":null,"sources":[],"rationale":""},
-    "welfare-for-citizens": {"value":null,"sources":[],"rationale":""},
+    "welfare-for-citizens": {"value":-1,"rationale":"Sadr: the state's social security \"is not particularly for the Muslims but even for a dhimmī (a non-Muslim subject) who lives under the protection and shelter of the Islamic State\" (s7), so benefits are not reserved for members of the community.","sources":["s7"]},
     "widespread-small-property": {"value":null,"sources":[],"rationale":""},
     "wife-divorce-without-consent": {"value":null,"sources":[],"rationale":""},
     "withdraw-from-politics": {"value":null,"sources":[],"rationale":""},
     "women-distinct-values": {"value":null,"sources":[],"rationale":""},
     "women-equality-needs-economic-change": {"value":null,"sources":[],"rationale":""},
     "women-in-religious-leadership": {"value":null,"sources":[],"rationale":""},
-    "women-must-cover": {"value":null,"sources":[],"rationale":""},
+    "women-must-cover": {"value":-2,"rationale":"Sadr's Principle 2: \"an Islamic state does not enforce an Islamic way of life on its Muslim citizens\" (s5); the state treats them as Muslims \"regardless of their conduct\" (s5).","sources":["s5"]},
     "women-organise-apart-from-men": {"value":null,"sources":[],"rationale":""},
     "women-property-inheritance": {"value":null,"sources":[],"rationale":""},
     "women-suffrage": {"value":null,"sources":[],"rationale":""},
@@ -747,7 +719,6 @@
     "world-economy-extracts-surplus": {"value":null,"sources":[],"rationale":""},
     "youth-equal-civil-rights": {"value":null,"sources":[],"rationale":""}
   },
-  "missingStatements": [],
   "passes": [
     {
       "auditor": "claude-sonnet-5-5",
@@ -756,6 +727,119 @@
     {
       "auditor": "claude-sonnet-5-5",
       "auditedAt": "2026-11-27"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-12-03",
+      "gapException": "more than one key figure, so each figure can belong to one ideology (Brandon, 2026-12-02)"
+    }
+  ],
+  "summary": "Shia Islamism applies Twelver Shia Islam to politics: its thinkers hold that Islamic law should govern the state and public life, and that religious jurists should lead it. In the formative Iraqi period, Muhammad Baqir al-Sadr's Usus al-Dawla al-Islamiyya set out a state bound by sharia whose legal and judicial authority rests with the ulama, while Taqi al-Mudarrisi argued that a jurist should hold absolute executive, legislative and judicial power as God's deputy. Scholars describe the ideology as more clerical than Sunni Islamism and as closely tied to Sunni Islamist thought. Sadr's economic writings add a stated programme: interest is banned and three forms of ownership (private, public and state) are combined.",
+  "scope": "Shia Islamism as the defining sources present it: the Twelver Shi'i movements and clerics that seek to implement Shia Islam in politics and oppose Sunni Islamism, as Valbjorn and Gunning (2025) group them (followers of velayat-e faqih, Shirazis, Hizb al-Dawa, SCIRI/ISCI, Sadrists, Hizbullah). The profile represents the formative Iraqi texts of Baqir al-Sadr (Usus al-Dawla al-Islamiyya, 1957-60) and Taqi al-Mudarrisi (Al-Qiyada al-Islamiyya, 1969-70), Sadr's Our Economics, and the clerical doctrine of velayat-e faqih as the sources describe it. It excludes Sunni Islamism, Khomeini's own named doctrine (Khomeinism, audited separately), and Mudarrisi's post-1989 reappraisal, which Scharbrodt describes as a move away from his totalitarian reading.",
+  "furtherReading": [
+    {
+      "title": "Islam in a Changing Middle East: New Analysis of Shi'a Politics (POMEPS Studies 28), Introduction",
+      "url": "https://pomeps.org/wp-content/uploads/2017/12/POMEPS_Studies_28_NewAnalysis_Web.pdf",
+      "note": "Introduction to Shi'a Islamism as a field, on how it differs from Sunni Islamism: the role of the ulema and the Islamic Republic as its model."
+    },
+    {
+      "title": "What Is Velayat-e Faqih?",
+      "url": "https://institute.global/policy/what-velayat-e-faqih",
+      "note": "Short explainer on the doctrine of rule by the jurist, the clerical core of much Shia Islamism."
+    },
+    {
+      "title": "Divine Sovereignty and Clerical Authority in Early Shi‘i Islamism (Scharbrodt, 2021)",
+      "url": "https://www.cambridge.org/core/product/42A9D7FA6285A82E1EDA54F9CF470022/core-reader",
+      "note": "Article comparing the Islamic-state theories of Baqir al-Sadr and Taqi al-Mudarrisi in the formative Iraqi period."
+    },
+    {
+      "title": "Our Economics (Iqtisaduna), English translation",
+      "url": "https://archive.org/download/english_shia_books/Our%20Economics.pdf",
+      "note": "Sadr's own economic doctrine: criticism of Marxism and capitalism, the three forms of ownership, and the ban on usury."
+    }
+  ],
+  "missingStatements": [
+    {
+      "text": "Religious jurists should hold supreme political authority in the state.",
+      "value": 2,
+      "rationale": "Scharbrodt's sources set out that the just jurisconsult leads the community in political as well as religious matters, and that the Islamic Republic makes the ruling jurist head of state with supreme executive, legislative and judicial authority; the Shia Islamist position is that clerics hold the top political office.",
+      "sources": [
+        "s5"
+      ],
+      "quotes": [
+        {
+          "text": "The just jurisconsult is the leader ( imām ) of the Muslims, not only in providing a source of religious emulation",
+          "source": "s5",
+          "where": "Scharbrodt 2021, Mudarrisi section, line 213"
+        },
+        {
+          "text": "making the ruling jurisconsult ( valī-ye faqīh ) the head of state who holds supreme executive, legislative and judicial authority",
+          "source": "s5",
+          "where": "Scharbrodt 2021, Mudarrisi section on the Islamic Revolution, line 223"
+        }
+      ]
+    },
+    {
+      "text": "Laws should follow Islamic sharia.",
+      "value": 2,
+      "rationale": "Sadr holds that Muslim scholars should direct the legislation of the ruling authorities to conform to Islamic principles, and the Iranian system's Guardian Council vetoes laws it judges un-Islamic; Valbjørn and Gunning note that calls for sharia are less central in Shia Islamist discourse in Lebanon and Iraq, so the position is stated by the formative texts and the Iranian system rather than all Shia Islamist parties.",
+      "sources": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "quotes": [
+        {
+          "text": "directing the policies and legislation of the ruling authorities to conform to Islamic principles as much as possible",
+          "source": "s5",
+          "where": "Scharbrodt 2021, Sadr's second type of Islamic state, line 165"
+        },
+        {
+          "text": "has the power to veto laws when the Council deems them un-Islamic",
+          "source": "s6",
+          "where": "POMEPS Studies 28 introduction, p.28-29, on the Guardian Council"
+        }
+      ]
+    },
+    {
+      "text": "Charging interest on loans should be prohibited.",
+      "value": 2,
+      "rationale": "Sadr's Our Economics bans interest as a matter of Islamic law and forbids the state from making usury lawful.",
+      "sources": [
+        "s7"
+      ],
+      "quotes": [
+        {
+          "text": "Islam made usury absolutely illegal with no relaxation",
+          "source": "s7",
+          "where": "Our Economics, p.228, line 14634"
+        },
+        {
+          "text": "Islamic economy in which interest is totally banned",
+          "source": "s7",
+          "where": "Our Economics, p.228, line 12979"
+        }
+      ]
+    },
+    {
+      "text": "The state should guarantee a livelihood to people who cannot earn one.",
+      "value": 2,
+      "rationale": "Sadr counts assurance of livelihood in cases of invalidity and unemployment as a social benefit the social system provides, and extends the state's social security to non-Muslim subjects who cannot earn a living.",
+      "sources": [
+        "s7"
+      ],
+      "quotes": [
+        {
+          "text": "assurance is given to him of livelihood in cases of invalidity and unemployment",
+          "source": "s7",
+          "where": "Our Economics, p.228, line 12346"
+        },
+        {
+          "text": "is not particularly for the Muslims but even for a dhimmī (a non-Muslim subject) who lives under the protection and shelter of the Islamic State",
+          "source": "s7",
+          "where": "Our Economics, p.228, line 27146"
+        }
+      ]
     }
   ]
 }
