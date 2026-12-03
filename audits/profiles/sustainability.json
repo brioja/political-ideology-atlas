@@ -1,76 +1,100 @@
 {
   "id": "sustainability",
   "name": "Sustainability",
-  "auditor": "claude-sonnet-5-5",
-  "rules": 7,
-  "scope": "Sustainability as a normative goal for societies: maintaining the environment, economy and society over the long term without reducing the opportunities of future generations (Britannica; Theis and Tomkin ch. on the concept; Purvis et al. on the three pillars). It covers the mainstream policy doctrine as stated in the UN texts that popularised it (Our Common Future 1987, the Rio Declaration 1992, the 2030 Agenda 2015) and the scholarly debate about it (three pillars; weak versus strong sustainability, Beckerman and Daly). It includes the sources' own forestry origin (sustainable yield) and the specialised uses (water, soil, environmental, ecological) as the same concept applied to one resource, which the sources treat as one idea. It excludes corporate or product sustainability reporting and resource-management studies that only use the word, and the radical positions (degrowth, small-scale community living) that Britannica names as separate takes; where sources use 'sustainable development' it counts only as the sources equate it with sustainability, and the separate sustainable-development entry keeps its own audit.",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "rules": 8,
   "aliases": [],
   "keyFigures": [
     {
       "first": "Gro Harlem",
       "last": "Brundtland",
-      "role": "Chaired the commission whose 1987 report Our Common Future popularised the concept",
+      "role": "Chaired the UN commission whose 1987 report Our Common Future defined sustainable development and brought sustainability into mainstream policy",
       "wikipedia": "https://en.wikipedia.org/wiki/Gro_Harlem_Brundtland",
-      "source": "s1",
-      "quote": "name of its chair Gro Harlem Brundtland, a medical doctor and public"
-    },
-    {
-      "first": "Herman",
-      "last": "Daly",
-      "role": "Ecological economist who defined environmental sustainability and argued for its strong form",
-      "wikipedia": "https://en.wikipedia.org/wiki/Herman_Daly",
-      "source": "s2",
-      "quote": "The work of Goodland and Daly (Goodland 1995; Goodland and Daly 1996) seeks to distinguish the concept of ‘environmental sustainability’"
-    },
-    {
-      "first": "Edward",
-      "last": "Barbier",
-      "role": "Economist whose 1987 article gave the origin of the three-pillar diagram",
-      "wikipedia": "https://en.wikipedia.org/wiki/Edward_Barbier",
-      "source": "s2",
-      "quote": "The same year, Barbier articulates the development process as"
-    },
-    {
-      "first": "John",
-      "last": "Elkington",
-      "role": "Originator of the triple bottom line",
-      "wikipedia": "https://en.wikipedia.org/wiki/John_Elkington",
-      "source": "s2",
-      "quote": "Elkington’s ‘triple bottom line’ (TBL) accounting method gained traction"
+      "evidence": [
+        {
+          "source": "s1",
+          "quote": "The report, commonly know as the Brundtland Report after the Commission Chair Gro Harlem Brundtland, stated that “Humanity has the ability to make development sustainable to ensure that it"
+        },
+        {
+          "source": "s1",
+          "quote": "name of its chair Gro Harlem Brundtland, a medical doctor and public health advocate who had served as Norway’s Minister for Environmental Affairs and subsequently held the post of Prime Minister during three periods. The commission had twenty-one members drawn from across the globe, half representing developing nations. In addition to its fact-finding activities on the state of the global environment, the commission held fifteen meetings in various cities around the world seeking firsthand experiences on the how humans interact with the environment. The Brundtland Commission issued its final report “Our Common Future” in 1987. Although the Brundtland Report did not technically invent the term “sustainability,”"
+        }
+      ]
     }
   ],
   "keyWorks": [
     {
       "title": "Our Common Future",
-      "work": "s5",
-      "source": "s1",
-      "quote": "United Nations report \"Our Common Future\" (the Brundtland Report) when"
-    },
-    {
-      "title": "Limits to Growth",
-      "author": "Donella H. Meadows, Dennis L. Meadows, Jørgen Randers and William W. Behrens III",
-      "wikipedia": "https://en.wikipedia.org/wiki/The_Limits_to_Growth",
-      "source": "s2",
-      "quote": "The Club of Rome’s ‘Limits to Growth’ argues for a “world system … that is sustainable”"
+      "work": "s10",
+      "evidence": [
+        {
+          "source": "s1",
+          "quote": "It is not uncommon to think of the sustainability paradigm as being a recent interpretation of environmental policy, one that was given credence by the United Nations report \"Our Common Future\" (the Brundtland Report) when it was first presented in 1987."
+        },
+        {
+          "source": "s2",
+          "quote": "published its report ‘Our Common Future’ (the Brundtland Report), calling for “a new era of economic growth—growth that is forceful and at the same time socially and environmentally sustainable”"
+        }
+      ]
     },
     {
       "title": "Rio Declaration",
       "work": "s6",
-      "source": "s2",
-      "quote": "the Rio Declaration and Brundtland Report in bringing ‘sustainability’ into the mainstream policy discourse"
+      "evidence": [
+        {
+          "source": "s2",
+          "quote": "the Rio Declaration and Brundtland Report in bringing ‘sustainability’ into the mainstream policy discourse"
+        },
+        {
+          "source": "s2",
+          "quote": "Central to this was the publication of the ‘Rio Declaration’ consisting of 27 principles intending to guide future ‘sustainable development’"
+        }
+      ]
     },
     {
       "title": "Agenda 21",
-      "author": "United Nations",
-      "wikipedia": "https://en.wikipedia.org/wiki/Agenda_21",
-      "source": "s2",
-      "quote": "The articulation of distinct social, economic, and environmental aspects of ‘sustainable development’ can be seen in Agenda 21 (1992)"
+      "work": "s11",
+      "evidence": [
+        {
+          "source": "s2",
+          "quote": "The articulation of distinct social, economic, and environmental aspects of ‘sustainable development’ can be seen in Agenda 21 (1992)"
+        },
+        {
+          "source": "s1",
+          "quote": "In Agenda 21, the manifesto of the Earth Summit conference on the environment held in Rio de Janeiro in 1992, sustainable development was viewed as the strategy"
+        }
+      ]
+    },
+    {
+      "title": "Limits to Growth",
+      "work": "s9",
+      "evidence": [
+        {
+          "source": "s2",
+          "quote": "The Club of Rome’s ‘Limits to Growth’ argues for a “world system … that is sustainable”"
+        },
+        {
+          "source": "s2",
+          "quote": "The questioning of economic growth began to re-emerge, with the prominent works of ‘Limits to Growth’ (1972) and Schumacher’s ‘Small is Beautiful’ (1973) both arguing that the modern growth-based economy was unsustainable on a finite planet."
+        }
+      ]
     },
     {
       "title": "2030 Agenda",
       "work": "s7",
-      "source": "s2",
-      "quote": "the 2030 Agenda"
+      "evidence": [
+        {
+          "source": "s7",
+          "quote": "Transforming our world: the 2030 Agenda for Sustainable Development"
+        },
+        {
+          "source": "s7",
+          "quote": "We welcome the endorsement by the General Assembly of the Addis Ababa Action Agenda, which is an integral part of the 2030 Agenda for Sustainable Development."
+        }
+      ]
     }
   ],
   "wikipedia": "https://en.wikipedia.org/wiki/Sustainability",
@@ -137,7 +161,7 @@
       "title": "Ecological Economics: Principles and Applications (Daly and Farley, 2003)",
       "author": "Herman Daly and Joshua Farley",
       "url": "https://archive.org/details/fe_Ecological_Economics-Principles_and_Applications",
-      "usedFor": "Steady-state economy, natural capital (key figure's own text)"
+      "usedFor": "Ecological economics text on sustainable scale and distribution; cited for the documented split on free trade (globalisation versus internationalisation). Other statements not answered from it."
     },
     {
       "id": "s9",
@@ -146,11 +170,48 @@
       "author": "Donella H. Meadows et al.",
       "url": "https://archive.org/details/TheLimitsToGrowth",
       "usedFor": "Equilibrium and stabilised population (key work)"
+    },
+    {
+      "id": "s10",
+      "kind": "primary",
+      "title": "Our Common Future (Brundtland Report), 1987, chapter 2: Towards Sustainable Development",
+      "author": "UN World Commission on Environment and Development",
+      "url": "http://www.un-documents.net/ocf-02.htm",
+      "usedFor": "Definition of sustainable development (para. 1) and the priority to the essential needs of the world's poor; key work text"
+    },
+    {
+      "id": "s11",
+      "kind": "primary",
+      "title": "Agenda 21, chapter 2: International Cooperation to Accelerate Sustainable Development and Related Domestic Policies",
+      "author": "United Nations Conference on Environment and Development",
+      "url": "https://static.un.org/esa/dsd/agenda21/res_agenda21_02.shtml",
+      "usedFor": "Key work text; trade liberalization and external debt as parts of sustainable development"
+    },
+    {
+      "id": "s12",
+      "kind": "primary",
+      "title": "Agenda 21, chapter 4: Changing consumption patterns",
+      "author": "United Nations Conference on Environment and Development",
+      "url": "https://static.un.org/esa/dsd/agenda21/res_agenda21_04.shtml",
+      "usedFor": "Consumption patterns: excessive demands of richer segments as unsustainable (consumerism-harmful)"
     }
   ],
-  "auditedAt": "2026-11-25",
-  "summary": "Sustainability is the goal of keeping the environment, economy and society going over the long term without reducing what future generations can have. The sources treat it as an intergenerational ethic with environmental, economic and social dimensions, backed by the precautionary principle and action on climate and biodiversity. Whether economic growth must be limited is disputed: the Club of Rome and Daly's steady-state economics say yes, while the UN texts call for sustained growth and Beckerman defends weak sustainability.",
-  "notFound": [],
+  "auditedAt": "2026-12-03",
+  "notFound": [
+    {
+      "work": "Agenda 21 full text as a PDF",
+      "tried": [
+        {
+          "where": "sustainabledevelopment.un.org (Agenda21.pdf)",
+          "how": "fetch_page returned the UN site's homepage, not the document"
+        },
+        {
+          "where": "web search",
+          "how": "WebSearch for the full text; chapter pages on static.un.org were fetched instead (chapters 2 to 4)"
+        }
+      ]
+    }
+  ],
   "answers": {
     "abolish-armed-forces": {"value":null,"rationale":"","sources":[]},
     "abolish-central-banks": {"value":null,"rationale":"","sources":[]},
@@ -196,7 +257,7 @@
     "basic-income": {"value":null,"rationale":"","sources":[]},
     "bound-labor": {"value":null,"rationale":"","sources":[]},
     "boycott-minority-shops": {"value":null,"rationale":"","sources":[]},
-    "budget-needs-parliament": {"value":null,"rationale":"","sources":[]},
+    "budget-needs-parliament": {"value":1,"rationale":"2030 Agenda para 45: “the essential role of national parliaments through their enactment of legislation and adoption of budgets”. Parliamentary budget role for implementing the goals; +1.","sources":["s7"]},
     "build-apartments-freely": {"value":null,"rationale":"","sources":[]},
     "bypass-parties-groups": {"value":null,"rationale":"","sources":[]},
     "capital-controls": {"value":null,"rationale":"","sources":[]},
@@ -239,7 +300,7 @@
     "constituent-assembly": {"value":null,"rationale":"","sources":[]},
     "constitution-recognises-indigenous-nations": {"value":null,"rationale":"","sources":[]},
     "constitutional-jury-trial": {"value":null,"rationale":"","sources":[]},
-    "consumerism-harmful": {"value":null,"rationale":"","sources":[]},
+    "consumerism-harmful": {"value":1,"rationale":"Agenda 21 chapter 4: “excessive demands and unsustainable lifestyles among the richer segments, which place immense stress on the environment”. Supports the harm of excess consumption, not the broader claim about possessions; +1.","sources":["s12"]},
     "cooperative-communities": {"value":null,"rationale":"","sources":[]},
     "corporate-influence": {"value":null,"rationale":"","sources":[]},
     "corporatist-bargaining": {"value":null,"rationale":"","sources":[]},
@@ -254,7 +315,7 @@
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
-    "decent-living-guarantee": {"value":null,"rationale":"","sources":[]},
+    "decent-living-guarantee": {"value":1,"rationale":"The 2030 Agenda: “All people must enjoy a basic standard of living, including through social protection systems.”","sources":["s7"]},
     "decide-locally": {"value":null,"rationale":"","sources":[]},
     "defeat-communism": {"value":null,"rationale":"","sources":[]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
@@ -298,23 +359,25 @@
     "emergency-suspend-protections": {"value":null,"rationale":"","sources":[]},
     "empower-international-orgs": {"value":null,"rationale":"","sources":[]},
     "encourage-eccentricity": {"value":null,"rationale":"","sources":[]},
+    "end-colonial-rule": {"value":null,"rationale":"","sources":[]},
     "end-foreign-alliances": {"value":null,"rationale":"","sources":[]},
     "end-racial-preferences": {"value":null,"rationale":"","sources":[]},
     "entrenched-bill-of-rights": {"value":null,"rationale":"","sources":[]},
+    "enumerated-powers-only": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
     "equal-moral-worth": {"value":null,"rationale":"","sources":[]},
     "equal-outcomes": {"value":null,"rationale":"","sources":[]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
     "ethnic-nation": {"value":null,"rationale":"","sources":[]},
-    "ethnicity-statistics": {"value":null,"rationale":"","sources":[]},
+    "ethnicity-statistics": {"value":1,"rationale":"Target 17.18 of the 2030 Agenda calls for “high-quality, timely and reliable data disaggregated by income, gender, age, race, ethnicity”. Supports collecting ethnic data for development monitoring, not a general mandate on citizens' ethnicity; +1.","sources":["s7"]},
     "every-country-ready-for-democracy": {"value":null,"rationale":"","sources":[]},
     "evolved-behavioural-sex-differences": {"value":null,"rationale":"","sources":[]},
     "exclude-trans-women-women-only-spaces": {"value":null,"rationale":"","sources":[]},
     "existential-risk-priority": {"value":null,"rationale":"","sources":[]},
     "exit-over-voice": {"value":null,"rationale":"","sources":[]},
     "expand-fossil-fuels": {"value":null,"rationale":"","sources":[]},
-    "expand-nuclear": {"value":null,"rationale":"","sources":[]},
+    "expand-nuclear": {"value":-1,"rationale":"Brundtland overview para 61: “the generation of nuclear power is only justifiable if there are solid solutions to the unsolved problems to which it gives rise”, and “The highest priority should be accorded to research and development on environmentally sound and ecologically viable alternatives”. Conditional, sceptical support rather than a call to build plants; -1.","sources":["s5"]},
     "experts-over-public": {"value":null,"rationale":"","sources":[]},
     "extrajudicial-killing": {"value":null,"rationale":"","sources":[]},
     "family-wage": {"value":null,"rationale":"","sources":[]},
@@ -336,7 +399,7 @@
     "free-basic-services-for-all": {"value":null,"rationale":"","sources":[]},
     "free-economic-experiment": {"value":null,"rationale":"","sources":[]},
     "free-public-college": {"value":null,"rationale":"","sources":[]},
-    "free-trade": {"value":null,"rationale":"","sources":[]},
+    "free-trade": {"value":0,"rationale":"Documented split. Agenda 21 chapter 2 lists “(a) Promoting sustainable development through trade liberalization;” and Purvis et al. describe Agenda 21 as “championing economic growth and free trade”. Daly and Farley reject that position: “As evident from Chapter 17 we are not free traders.” and prefer internationalization to globalization.","sources":["s11","s2","s8"]},
     "free-trade-promotes-peace": {"value":null,"rationale":"","sources":[]},
     "freedom-as-non-domination": {"value":null,"rationale":"","sources":[]},
     "freedom-is-self-government-of-desire": {"value":null,"rationale":"","sources":[]},
@@ -424,7 +487,7 @@
     "long-naturalization-wait": {"value":null,"rationale":"","sources":[]},
     "majority-settlement": {"value":null,"rationale":"","sources":[]},
     "male-disadvantage-attention": {"value":null,"rationale":"","sources":[]},
-    "mandatory-environmental-reporting": {"value":null,"rationale":"","sources":[]},
+    "mandatory-environmental-reporting": {"value":1,"rationale":"Target 12.6 of the 2030 Agenda: “Encourage companies, especially large and transnational companies, to adopt sustainable practices and to integrate sustainability information into their reporting cycle”. Encouragement rather than a legal requirement; +1.","sources":["s7"]},
     "mandatory-sentences": {"value":null,"rationale":"","sources":[]},
     "market-under-party-rule": {"value":null,"rationale":"","sources":[]},
     "markets-allocate-better": {"value":null,"rationale":"","sources":[]},
@@ -502,7 +565,7 @@
     "parents-choose-intersex-surgery": {"value":null,"rationale":"","sources":[]},
     "parliament-supreme": {"value":null,"rationale":"","sources":[]},
     "parliamentary-road-socialism": {"value":null,"rationale":"","sources":[]},
-    "participatory-democracy": {"value":null,"rationale":"","sources":[]},
+    "participatory-democracy": {"value":1,"rationale":"Rio Declaration principle 10: “Environmental issues are best handled with the participation of all concerned citizens, at the relevant level.” Brundtland chapter 2 on large projects: “the decision should be subject to prior public approval, perhaps by referendum”. Limited to environmental decisions; +1.","sources":["s6","s10"]},
     "party-commands-army": {"value":null,"rationale":"","sources":[]},
     "party-controls-media": {"value":null,"rationale":"","sources":[]},
     "party-discipline-binding": {"value":null,"rationale":"","sources":[]},
@@ -533,12 +596,12 @@
     "precautionary-principle": {"value":2,"rationale":"Theis and Tomkin (sustainability ethics module) call the precautionary principle central and say it puts ecosystem preservation first when data is lacking; Rio Declaration Principle 15 says lack of full scientific certainty is no reason to postpone measures against serious damage.","sources":["s1","s6"]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
     "preserve-contested-monuments": {"value":null,"rationale":"","sources":[]},
-    "preserve-national-culture": {"value":null,"rationale":"","sources":[]},
+    "preserve-national-culture": {"value":1,"rationale":"Target 11.4 of the 2030 Agenda: “Strengthen efforts to protect and safeguard the world’s cultural and natural heritage”. Global rather than national heritage; +1.","sources":["s7"]},
     "press-owned-by-wealth": {"value":null,"rationale":"","sources":[]},
     "price-controls-essentials": {"value":null,"rationale":"","sources":[]},
     "price-controls-fight-inflation": {"value":null,"rationale":"","sources":[]},
     "price-stability-first": {"value":null,"rationale":"","sources":[]},
-    "priority-to-poor": {"value":null,"rationale":"","sources":[]},
+    "priority-to-poor": {"value":2,"rationale":"Brundtland Report chapter 2 defines sustainable development through \"the essential needs of the world's poor, to which overriding priority should be given\", so the first priority goes to the poor's needs.","sources":["s10"]},
     "private-courts-defense": {"value":null,"rationale":"","sources":[]},
     "production-for-use": {"value":null,"rationale":"","sources":[]},
     "profit-exploitation": {"value":null,"rationale":"","sources":[]},
@@ -553,7 +616,7 @@
     "property-serves-common-good": {"value":null,"rationale":"","sources":[]},
     "proportional-representation": {"value":null,"rationale":"","sources":[]},
     "protect-kin-minorities": {"value":null,"rationale":"","sources":[]},
-    "public-access-to-information": {"value":null,"rationale":"","sources":[]},
+    "public-access-to-information": {"value":1,"rationale":"Target 16.10 of the 2030 Agenda: “Ensure public access to information and protect fundamental freedoms, in accordance with national legislation and international agreements”.","sources":["s7"]},
     "public-money-creation": {"value":null,"rationale":"","sources":[]},
     "public-ownership": {"value":null,"rationale":"","sources":[]},
     "public-service-media": {"value":null,"rationale":"","sources":[]},
@@ -568,6 +631,7 @@
     "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
     "racial-pride": {"value":null,"rationale":"","sources":[]},
     "racial-segregation-law": {"value":null,"rationale":"","sources":[]},
+    "racial-superiority": {"value":null,"rationale":"","sources":[]},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
     "reason-over-faith": {"value":null,"rationale":"","sources":[]},
@@ -615,7 +679,7 @@
     "restrict-private-adult-pornography-access": {"value":null,"rationale":"","sources":[]},
     "restrict-strikes-picketing": {"value":null,"rationale":"","sources":[]},
     "restrict-technology-exports-to-rivals": {"value":null,"rationale":"","sources":[]},
-    "restructure-world-economy": {"value":null,"rationale":"","sources":[]},
+    "restructure-world-economy": {"value":1,"rationale":"2030 Agenda para 44: “broadening and strengthening the voice and participation of developing countries” in global economic governance. Brundtland overview para 103 calls for “righting an international economic system that increases rather than decreases inequality”. Supports reform in developing countries' favour, not an explicit restructuring; +1.","sources":["s7","s5"]},
     "results-over-ideology": {"value":null,"rationale":"","sources":[]},
     "return-lost-territory": {"value":null,"rationale":"","sources":[]},
     "return-to-foraging": {"value":null,"rationale":"","sources":[]},
@@ -623,7 +687,7 @@
     "reunify-divided-nation": {"value":null,"rationale":"","sources":[]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
     "revolution-legitimate": {"value":null,"rationale":"","sources":[]},
-    "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
+    "rich-countries-aid-poor": {"value":1,"rationale":"Target 17.2 of the 2030 Agenda: “Developed countries to implement fully their official development assistance commitments”. Commitment to aid, not a stated duty of substantial aid; +1.","sources":["s7"]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
     "right-to-secede": {"value":null,"rationale":"","sources":[]},
@@ -669,7 +733,7 @@
     "socialized-markets": {"value":null,"rationale":"","sources":[]},
     "soldiers-refuse-war": {"value":null,"rationale":"","sources":[]},
     "sovereign-above-law": {"value":null,"rationale":"","sources":[]},
-    "sovereign-debt-cancellation": {"value":null,"rationale":"","sources":[]},
+    "sovereign-debt-cancellation": {"value":1,"rationale":"Target 17.4 of the 2030 Agenda: “address the external debt of highly indebted poor countries to reduce debt distress”, with “debt relief and debt restructuring”. Relief rather than full cancellation; +1.","sources":["s7"]},
     "soviet-state-capitalist": {"value":null,"rationale":"","sources":[]},
     "space-expansion": {"value":null,"rationale":"","sources":[]},
     "spiritual-nature": {"value":null,"rationale":"","sources":[]},
@@ -691,12 +755,12 @@
     "suppress-opposition": {"value":null,"rationale":"","sources":[]},
     "surveillance-ok": {"value":null,"rationale":"","sources":[]},
     "targeted-social-spending": {"value":null,"rationale":"","sources":[]},
-    "tariffs-protect-industry": {"value":null,"rationale":"","sources":[]},
+    "tariffs-protect-industry": {"value":-1,"rationale":"Rio Declaration principle 12: “Trade policy measures for environmental purposes should not constitute a means of arbitrary or unjustifiable discrimination or a disguised restriction on international trade”, within “a supportive and open international economic system”. Applies to environmental trade measures; -1.","sources":["s6"]},
     "tax-holding-cash": {"value":null,"rationale":"","sources":[]},
     "tax-inheritance": {"value":null,"rationale":"","sources":[]},
     "tax-the-wealthy": {"value":null,"rationale":"","sources":[]},
     "taxation-theft": {"value":null,"rationale":"","sources":[]},
-    "tech-solves-problems": {"value":null,"rationale":"","sources":[]},
+    "tech-solves-problems": {"value":-1,"rationale":"Limits to Growth tests the “technological optimists” view: when technical changes are the only ones introduced, “growth is stopped by rising pollution, as it was in figure 36”. The book argues technology alone postpones limits rather than solving the greater part of problems; -1.","sources":["s9"]},
     "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
     "technology-design-reflects-political-interests": {"value":null,"rationale":"","sources":[]},
     "term-limits": {"value":null,"rationale":"","sources":[]},
@@ -716,7 +780,7 @@
     "uniformed-youth": {"value":null,"rationale":"","sources":[]},
     "unions-good": {"value":null,"rationale":"","sources":[]},
     "unions-run-economy": {"value":null,"rationale":"","sources":[]},
-    "universal-healthcare": {"value":null,"rationale":"","sources":[]},
+    "universal-healthcare": {"value":1,"rationale":"Target 3.8 of the 2030 Agenda: “Achieve universal health coverage, including financial risk protection, access to quality essential health-care services”.","sources":["s7"]},
     "universal-morality": {"value":null,"rationale":"","sources":[]},
     "unjust-law-not-binding": {"value":null,"rationale":"","sources":[]},
     "unlimited-reelection": {"value":null,"rationale":"","sources":[]},
@@ -729,6 +793,7 @@
     "voter-id": {"value":null,"rationale":"","sources":[]},
     "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
     "war-builds-character": {"value":null,"rationale":"","sources":[]},
+    "war-by-public-vote": {"value":null,"rationale":"","sources":[]},
     "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
     "welfare-for-citizens": {"value":null,"rationale":"","sources":[]},
     "widespread-small-property": {"value":null,"rationale":"","sources":[]},
@@ -751,26 +816,66 @@
     "workers-own-party": {"value":null,"rationale":"","sources":[]},
     "workers-parties-campaign-reforms": {"value":null,"rationale":"","sources":[]},
     "workplace-democracy": {"value":null,"rationale":"","sources":[]},
-    "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
+    "world-economy-extracts-surplus": {"value":1,"rationale":"Agenda 21 chapter 2: “domestically mobilized resources had to be transferred abroad instead of being invested locally in order to promote sustainable economic development”. Describes net outflows hindering development; +1.","sources":["s11"]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "missingStatements": [],
-  "notes": "Themes searched in Theis and Tomkin, Britannica, Purvis et al., Beckerman, the UN texts, Daly and Limits to Growth: ecology, economy (growth, natural capital, markets), world (UN, trade, aid), society (gender, population) and technology. The other downloaded books use the word for corporate, military or species-management reports and were not used.",
+  "passes": [
+    {
+      "auditor": "claude-sonnet-5-5",
+      "auditedAt": "2026-11-25"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-12-03",
+      "gapException": "more than one key figure, so each figure can belong to one ideology (Brandon, 2026-12-02)"
+    }
+  ],
+  "summary": "Sustainability holds that human activity should be organised so that the environment, the economy and society can continue over the long term, meeting present needs without compromising the ability of future generations to meet their own. Its defining texts give overriding priority to the essential needs of the world's poor and treat environmental, economic and social goals as linked. Its sources disagree on how far human-made capital can replace natural capital (weak against strong sustainability).",
+  "scope": "The concept of sustainability and its policy framework of sustainable development, as set out from the 1987 Brundtland Report onward: the defining scholarship (Theis and Tomkin's textbook, Purvis, Mao and Robinson on the three pillars, Britannica, Beckerman on weak and strong sustainability), the UN texts that carry it (Our Common Future, the Rio Declaration, Agenda 21, the 2030 Agenda) and the Limits to Growth strand that argues for limits to growth. Excludes the 'sustainable use' management of wildlife, timber, crops and forests, sustainable building, textile and product design, and corporate sustainability reporting as such, which use the word for a particular field without setting out a view of what society should be.",
   "furtherReading": [
     {
-      "title": "Sustainability (Britannica)",
-      "url": "https://www.britannica.com/science/sustainability",
-      "note": "Short reference overview of definitions, forms and debates"
-    },
-    {
-      "title": "Three pillars of sustainability: in search of conceptual origins",
-      "url": "https://link.springer.com/article/10.1007/s11625-018-0627-5",
-      "note": "Open-access history of where the concept and its three-pillar model came from"
-    },
-    {
-      "title": "Sustainability: A Comprehensive Foundation",
+      "title": "Sustainability: A Comprehensive Foundation (Theis and Tomkin, open textbook)",
       "url": "https://archive.org/details/cnx-org-col11325",
-      "note": "Free textbook covering the science, economics and ethics of sustainability"
+      "note": "An open textbook on the environmental, economic and social dimensions of sustainability."
+    },
+    {
+      "title": "Sustainability | Britannica",
+      "url": "https://www.britannica.com/science/sustainability",
+      "note": "Encyclopaedia overview of the concept, its forms and the academic debate."
+    },
+    {
+      "title": "Our Common Future, chapter 2: Towards Sustainable Development",
+      "url": "http://www.un-documents.net/ocf-02.htm",
+      "note": "The 1987 Brundtland definition of sustainable development and its concept of needs."
+    },
+    {
+      "title": "Transforming our world: the 2030 Agenda for Sustainable Development",
+      "url": "https://sdgs.un.org/2030agenda",
+      "note": "The UN's current framework of 17 Sustainable Development Goals and 169 targets."
     }
-  ]
+  ],
+  "missingStatements": [
+    {
+      "text": "Present generations should not compromise the ability of future generations to meet their own needs.",
+      "value": 2,
+      "rationale": "The definition at the core of sustainable development: Brundtland's “meets the needs of the present without compromising the ability of future generations to meet their own needs” and the textbook's “current practices do not compromise the ability of future generations to meet their own needs”. No existing statement asks about obligations to future generations.",
+      "sources": [
+        "s10",
+        "s3"
+      ],
+      "quotes": [
+        {
+          "text": "Sustainable development is development that meets the needs of the present without compromising the ability of future generations to meet their own needs.",
+          "source": "s10",
+          "where": "chapter 2, para. 1 (un-documents-net-ocf-02-htm.txt, line 36)"
+        },
+        {
+          "text": "ensures that current practices do not compromise the ability of future generations to meet their own needs",
+          "source": "s3",
+          "where": "Britannica, sustainability entry (britannica-com-science-sustainability.txt, line 357)"
+        }
+      ]
+    }
+  ],
+  "notes": "Most of the 594 statements are null: the defining sources (Brundtland, Rio, Agenda 21 chapters 2 and 4, the 2030 Agenda, Limits to Growth, Theis and Tomkin, Purvis et al., Britannica, Beckerman) are silent on them. free-trade is 0: a documented split between Agenda 21 and Daly and Farley (s8), which is also the only source of the monetary and land-tax views, not answered from because they are economics rather than sustainability. Ecology-type statements (fossil fuels, GM crops, dense cities, intrinsic value of nature) are null: the sources state no position on them."
 }
