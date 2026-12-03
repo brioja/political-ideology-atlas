@@ -1,10 +1,11 @@
 {
   "id": "new-confucianism",
   "name": "New Confucianism",
-  "auditedAt": "2026-11-09",
+  "auditedAt": "2026-12-03",
   "auditor": [
     "claude-sonnet-5-5",
-    "claude-opus-5-5"
+    "claude-opus-5-5",
+    "claude-haiku-5-5"
   ],
   "passes": [
     {
@@ -14,11 +15,14 @@
     {
       "auditor": "claude-opus-5-5",
       "auditedAt": "2026-11-09"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-12-03",
+      "gapException": "more than one key figure, so each figure can belong to one ideology (Brandon, 2026-12-02)"
     }
   ],
-  "rules": 5,
-  "summary": "New Confucianism (Modern Confucianism) is a twentieth-century Chinese philosophical movement, centred on Xiong Shili's followers Mou Zongsan, Tang Junyi and Xu Fuguan and their 1958 Manifesto on Chinese culture, that defends Confucian moral metaphysics against wholesale Westernization and Marxism. It holds that Chinese culture must develop science and democratic constitutional government out of its own moral foundations: every person is an equal moral and political subject, so monarchy and one-party dictatorship are rejected and power should change hands through free elections under a constitution. It condemns communism as a denial of universal human nature and freedom, criticizes imperialism and the spiritual emptiness of modern Western culture, and upholds filial piety, cultural continuity and a non-dogmatic Confucian religiosity tolerant of all faiths.",
-  "scope": "As the defining scholarship sets it out: the SEP entry on Modern Confucianism (s1) says New Confucianism 'specifically usually refers to' Xiong Shili's followers Mou Zongsan, Tang Junyi and Xu Fuguan and their followers, and names their 1958 'New Confucian Manifesto' (co-signed with Zhang Junmai) as the movement's watershed; Sernelj (s2, s9) and the IEP entry on Mou (s4) describe the same second-generation group. The profile is answered from the Manifesto's Chinese text (s7), the SEP and IEP entries, Sernelj's studies of the Manifesto and of Xu Fuguan, and Fröhlich's study of Tang Junyi (s8). Where the three thinkers differ, the answer says so. Jiang Qing's mainland 'political Confucianism' and Confucian meritocracy are excluded: the SEP presents Confucian meritocracy as a later anti-democratic view the New Confucians 'would have rejected'. Classical Confucianism and Song-Ming Neo-Confucianism are other subjects. The movement never governed, so it has no record of its own and every answer rests on its words.",
+  "rules": 8,
   "aliases": [
     {
       "name": [
@@ -34,7 +38,7 @@
       ],
       "reason": "SUPPORTED",
       "source": "s2",
-      "quote": "this school of thought is sometimes also referred to by terms such as Dangdai xin ruxue\n(Contemporary New Confucianism)"
+      "quote": "In English (and other Western languages) the term is usually translated literally, as New Confucianism. However, since the Chinese terms li xue, dao xue ali xinxing xue, which denote the Confucian discourses of the Song and Ming dynasties, are in the West usually translated as “Neo-Confucianism”, the two currents are often confused in Western sources, since NeoConfucianism means the same as New Confucianism. For this reason, we prefer to use the descriptive translation “Modern Confucianism” to translate the name of this movement, which is also appropriate because this school of thought was very much concerned with issues of Chinese modernization. In this context, we should also mention the fact that, in addition to Xin ruxue, this school of thought is sometimes also referred to by terms such as Dangdai xin ruxue (Contemporary New Confucianism)"
     },
     {
       "name": [
@@ -49,46 +53,21 @@
     {
       "first": "Zongsan",
       "last": "Mou",
-      "role": "Leading second-generation philosopher; argued that Confucian morality must 'restrict itself' to give rise to science and democracy",
-      "wikipedia": "https://en.wikipedia.org/wiki/Mou_Zongsan",
-      "source": "s1",
-      "quote": "his followers Mou Zongsan\n牟宗三 (1909–1995), Tang Junyi\n唐君毅 (1909–1978), and Xu Fuguan\n徐復觀 (1903–1982)"
-    },
-    {
-      "first": "Junyi",
-      "last": "Tang",
-      "role": "Main drafter of the 1958 Manifesto; philosopher of the moral heart-mind and of a Confucian basis for democracy",
-      "wikipedia": "https://en.wikipedia.org/wiki/Tang_Junyi",
-      "source": "s1",
-      "quote": "his followers Mou Zongsan\n牟宗三 (1909–1995), Tang Junyi\n唐君毅 (1909–1978), and Xu Fuguan\n徐復觀 (1903–1982)"
-    },
-    {
-      "first": "Fuguan",
-      "last": "Xu",
-      "role": "Co-author of the 1958 Manifesto and the movement's most political thinker, a critic of both communism and Nationalist rule",
-      "wikipedia": "https://en.wikipedia.org/wiki/Xu_Fuguan",
-      "source": "s1",
-      "quote": "his followers Mou Zongsan\n牟宗三 (1909–1995), Tang Junyi\n唐君毅 (1909–1978), and Xu Fuguan\n徐復觀 (1903–1982)"
+      "role": "Second-generation leader of the movement: the IEP describes him as recognised as one of its leaders, and the SEP names him among the most influential Confucian philosophers of the twentieth century",
+      "wikipedia": "https://en.wikipedia.org/wiki/Mou_Tsung-san",
+      "evidence": [
+        {
+          "source": "s4",
+          "quote": "In Mou’s last decades, he began to be recognized together with other prominent students of Xiong Shili as a leader of what came to be called the “ New Confucian"
+        },
+        {
+          "source": "s1",
+          "quote": "Political thought was and remains a critical area in modern Confucianism. Mou, Tang, and Xu all responded to the failure of initial efforts toward democracy in China"
+        }
+      ]
     }
   ],
   "wikipedia": "https://en.wikipedia.org/wiki/New_Confucianism",
-  "furtherReading": [
-    {
-      "title": "Modern Confucianism (Stanford Encyclopedia of Philosophy)",
-      "url": "https://plato.stanford.edu/entries/confucianism-modern/index.html",
-      "note": "Scholarly overview of the movement's thinkers, their view of modernity and their arguments for democracy"
-    },
-    {
-      "title": "Mou Zongsan (Internet Encyclopedia of Philosophy)",
-      "url": "https://iep.utm.edu/zongsan/",
-      "note": "Accessible account of the movement's leading philosopher"
-    },
-    {
-      "title": "Tang Junyi: Confucian Philosophy and the Challenge of Modernity (Fröhlich, Brill 2017, open access)",
-      "url": "https://library.oapen.org/bitstream/20.500.12657/31494/1/627443.pdf",
-      "note": "A free book-length study of the Manifesto's main author and his political thought"
-    }
-  ],
   "sources": [
     {
       "id": "s1",
@@ -109,39 +88,12 @@
       "evidence": "words"
     },
     {
-      "id": "s3",
-      "kind": "reference",
-      "title": "New Confucianism",
-      "author": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/New_Confucianism",
-      "usedFor": "Overview, generations, state religion versus civil religion debate (first pass; kept for the review history: not evidence under rules 5)",
-      "evidence": "words"
-    },
-    {
       "id": "s4",
       "kind": "scholarly",
       "title": "Mou Zongsan (Mou Tsung-san) (1909-1995)",
       "author": "Internet Encyclopedia of Philosophy",
       "url": "https://iep.utm.edu/zongsan/",
       "usedFor": "Inner sagehood and outer kingship, science and democracy, universal moral intuition, anti-communism. Read in full in this pass.",
-      "evidence": "words"
-    },
-    {
-      "id": "s5",
-      "kind": "reference",
-      "title": "Jiang Qing (Confucian)",
-      "author": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Jiang_Qing_(Confucian)",
-      "usedFor": "Political Confucianism, tricameral legislature, critique of democracy and equal rights (first pass; kept for the review history: not evidence under rules 5); Jiang Qing is outside this profile's scope",
-      "evidence": "words"
-    },
-    {
-      "id": "s6",
-      "kind": "reference",
-      "title": "A Manifesto for a Re-appraisal of Sinology and Reconstruction of Chinese Culture",
-      "author": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/A_Manifesto_for_a_Re-appraisal_of_Sinology_and_Reconstruction_of_Chinese_Culture",
-      "usedFor": "Summary of the 1958 Manifesto (first pass; kept for the review history: not evidence under rules 5)",
       "evidence": "words"
     },
     {
@@ -161,15 +113,6 @@
       "author": "Thomas Fröhlich (Brill, 2017, open access)",
       "url": "https://library.oapen.org/bitstream/20.500.12657/31494/1/627443.pdf",
       "usedFor": "Tang Junyi's political thought: the state, freedom, civil society, patriotism and world order (ch. 8), democracy and the limits of politics (ch. 9), Confucian civil religion and religious freedom (ch. 10), totalitarianism (ch. 12)."
-    },
-    {
-      "id": "s9",
-      "kind": "scholarly",
-      "evidence": "words",
-      "title": "Modern Confucian Objection against Communism in China: The Unique Case of Xu Fuguan",
-      "author": "Téa Sernelj (Asian Studies 7:1, 2019)",
-      "url": "https://journals.uni-lj.si/as/article/download/7977/8492",
-      "usedFor": "Xu Fuguan's place in the movement and his critique of communism."
     }
   ],
   "answers": {
@@ -250,7 +193,7 @@
     "colonial-reparations": {"value":null,"rationale":"","sources":[]},
     "colonial-socialism-democratic-stage": {"value":null,"rationale":"","sources":[]},
     "colonial-treaties-void": {"value":null,"rationale":"","sources":[]},
-    "colonies-serve-metropole": {"value":null,"rationale":"","sources":[]},
+    "colonies-serve-metropole": {"value":-1,"rationale":"The movement's account says its thinkers \"understandably condemned imperialism and colonialism\", which opposes governing colonies for the ruling country's economic benefit.","sources":["s1"]},
     "common-currency": {"value":null,"rationale":"","sources":[]},
     "communal-electorates": {"value":null,"rationale":"","sources":[]},
     "competition-drives-progress": {"value":-1,"rationale":"The manifesto says Chinese culture values competition less than the West and offers moral compassion as a corrective.","sources":["s2"]},
@@ -275,6 +218,7 @@
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
+    "decent-living-guarantee": {"value":1,"rationale":"Xu Fuguan states that \"The primary duty of government is providing for people’s material needs\", close to but not the same as a guaranteed decent standard of living.","sources":["s1"]},
     "decide-locally": {"value":null,"rationale":"","sources":[]},
     "defeat-communism": {"value":1,"rationale":"The manifesto and Mou strongly opposed communism and predicted the regime's fall; policy of confrontation not explicit.","sources":["s2","s7"]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
@@ -284,7 +228,7 @@
     "delink-world-market": {"value":null,"rationale":"","sources":[]},
     "democracy-becomes-oligarchy": {"value":null,"rationale":"","sources":[]},
     "democracy-best": {"value":2,"rationale":"The Manifesto calls democratic constitutional government the only way out of China's cycle of order and chaos and a requirement of Confucian moral spirit itself; Tang held democracy imperfect but better than any alternative at realizing reason.","sources":["s7","s1"]},
-    "democracy-is-procedure": {"value":null,"rationale":"","sources":[]},
+    "democracy-is-procedure": {"value":-1,"rationale":"Tang holds that democracy needs a moral basis beyond institutions: \"Democracy needs a vision of persons as moral beings\" and \"The flaws of democracy cannot be rectified by laws alone.\" Fröhlich reports that the ethical mindset \"cannot be fostered by legal institutions alone.\"","sources":["s1","s8"]},
     "democracy-needs-political-clash": {"value":null,"rationale":"","sources":[]},
     "democratic-peace": {"value":null,"rationale":"","sources":[]},
     "dense-cities": {"value":null,"rationale":"","sources":[]},
@@ -318,9 +262,11 @@
     "emergency-suspend-protections": {"value":null,"rationale":"","sources":[]},
     "empower-international-orgs": {"value":0,"rationale":"The Manifesto counts the League of Nations and the UN among the West's answers to narrow nationalism, but Tang later said the UN had lost its authentic value and that concentrating coercive power even in a global body would not bring peace.","sources":["s7","s8"]},
     "encourage-eccentricity": {"value":null,"rationale":"","sources":[]},
+    "end-colonial-rule": {"value":1,"rationale":"The movement's defining account says its thinkers \"understandably condemned imperialism and colonialism\", a passing mention rather than a central argument.","sources":["s1"]},
     "end-foreign-alliances": {"value":null,"rationale":"","sources":[]},
     "end-racial-preferences": {"value":null,"rationale":"","sources":[]},
     "entrenched-bill-of-rights": {"value":null,"rationale":"","sources":[]},
+    "enumerated-powers-only": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
     "equal-moral-worth": {"value":2,"rationale":"The Manifesto grounds democracy in the Confucian 'equality of personhood' and the belief that everyone can become a sage, and affirms equal political rights for all; Tang founds the highest dignity of every person on the moral heart-mind all possess.","sources":["s7","s1"]},
@@ -348,8 +294,10 @@
     "force-without-un": {"value":null,"rationale":"","sources":[]},
     "foreign-land-ownership": {"value":null,"rationale":"","sources":[]},
     "foreign-partition-plot": {"value":null,"rationale":"","sources":[]},
+    "foreign-policy-non-interference": {"value":null,"rationale":"","sources":[]},
     "foreign-residents-local-vote": {"value":null,"rationale":"","sources":[]},
     "foreign-takeover-block": {"value":null,"rationale":"","sources":[]},
+    "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[]},
     "four-day-week": {"value":null,"rationale":"","sources":[]},
     "free-basic-services-for-all": {"value":null,"rationale":"","sources":[]},
     "free-economic-experiment": {"value":null,"rationale":"","sources":[]},
@@ -371,6 +319,7 @@
     "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
     "gradual-change": {"value":1,"rationale":"They sought development of democracy from within tradition rather than rupture, and criticized communism and May Fourth iconoclasm.","sources":["s2"]},
+    "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":null,"rationale":"","sources":[]},
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
@@ -402,6 +351,7 @@
     "industrial-civilization-disaster": {"value":-2,"rationale":"The Manifesto counts the industrial revolution among Western achievements of universal and lasting value and calls for China's own industrialization.","sources":["s7"]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
+    "initiating-nondefensive-force-unjustified": {"value":null,"rationale":"","sources":[]},
     "institutions-fit-civilization": {"value":-1,"rationale":"The Manifesto says every country not yet democratic must take the road of democratic nation-building and that China's own culture requires democracy, while insisting that democracy be grown from Chinese roots rather than imported as a foreign product.","sources":["s7"]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":null,"rationale":"","sources":[]},
@@ -452,6 +402,8 @@
     "means-match-ends": {"value":null,"rationale":"","sources":[]},
     "media-academia-power": {"value":null,"rationale":"","sources":[]},
     "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
+    "military-force-beyond-defence": {"value":null,"rationale":"","sources":[]},
+    "military-force-for-human-rights": {"value":null,"rationale":"","sources":[]},
     "military-guardian-role": {"value":null,"rationale":"","sources":[]},
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
     "military-superiority": {"value":null,"rationale":"","sources":[]},
@@ -464,10 +416,12 @@
     "monarchy-legitimate": {"value":-2,"rationale":"The Manifesto finds a 'fundamental contradiction' between Confucian moral spirit and monarchy, says even a sage-king leaves the people's moral subjecthood unrealized, and concludes Chinese politics must abolish the monarchy for democracy.","sources":["s7"]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":1,"rationale":"Tang hoped for a renaissance of the Confucian religious spirit as a civil religion supporting civic virtue in a future democracy, but wanted it to spread through society by example, not through the state or organisations.","sources":["s8"]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
+    "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
     "nation-first": {"value":null,"rationale":"","sources":[]},
     "national-church-status": {"value":-2,"rationale":"Tang rejected a Confucian state religion and theocracy and held that no humanistic tradition, Confucianism included, should receive political protection above all others.","sources":["s8"]},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
@@ -498,6 +452,7 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":-2,"rationale":"The manifesto rejects the communist one-party dictatorship as anti-democratic and criticizes the Nationalists' use of tradition to justify one-party rule.","sources":["s2","s7"]},
@@ -531,6 +486,7 @@
     "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
     "political-decisions-consensus": {"value":null,"rationale":"","sources":[]},
     "political-elite-corrupt": {"value":null,"rationale":"","sources":[]},
+    "political-violence-legitimate": {"value":null,"rationale":"","sources":[]},
     "politics-spiritual-struggle": {"value":-1,"rationale":"Tang relieved politics of claims to a higher moral truth, describing it as the contest of wills and the procedures that temper it, and warned that bringing absolute truth into politics leads to totalitarianism.","sources":["s8"]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
@@ -538,6 +494,7 @@
     "population-causes-poverty": {"value":null,"rationale":"","sources":[]},
     "population-transfer": {"value":null,"rationale":"","sources":[]},
     "positive-liberty": {"value":null,"rationale":"","sources":[]},
+    "power-shapes-accepted-knowledge": {"value":null,"rationale":"","sources":[]},
     "power-sharing-divided-societies": {"value":null,"rationale":"","sources":[]},
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
@@ -566,6 +523,7 @@
     "public-money-creation": {"value":null,"rationale":"","sources":[]},
     "public-ownership": {"value":null,"rationale":"","sources":[]},
     "public-service-media": {"value":null,"rationale":"","sources":[]},
+    "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
     "punish-blasphemy": {"value":-2,"rationale":"Tang rejected Confucian theocracy and wanted Confucianism to be a meeting place for all religions within a constitution guaranteeing religious freedom; the Manifesto praises Confucianism for having no hell for heretics.","sources":["s8","s7"]},
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
     "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
@@ -576,12 +534,14 @@
     "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
     "racial-pride": {"value":null,"rationale":"","sources":[]},
     "racial-segregation-law": {"value":null,"rationale":"","sources":[]},
+    "racial-superiority": {"value":null,"rationale":"","sources":[]},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
     "reason-over-faith": {"value":-1,"rationale":"Tang called moral-mind belief a faith or postulate, and held religious belief in an absolute spiritual reality is essential.","sources":["s1"]},
     "recall-officials": {"value":null,"rationale":"","sources":[]},
     "recallable-delegates": {"value":null,"rationale":"","sources":[]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
+    "recognize-territorial-claims-from-conquest": {"value":null,"rationale":"","sources":[]},
     "reduce-immigration": {"value":null,"rationale":"","sources":[]},
     "refugee-return": {"value":null,"rationale":"","sources":[]},
     "refuse-lender-austerity": {"value":null,"rationale":"","sources":[]},
@@ -629,6 +589,7 @@
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
     "reunify-divided-nation": {"value":null,"rationale":"","sources":[]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
+    "revolution-legitimate": {"value":null,"rationale":"","sources":[]},
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
@@ -657,6 +618,7 @@
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":2,"rationale":"Mou's moral metaphysics holds all humans share a moral nature grounding dignity and rights, a central claim of the mainstream.","sources":["s1","s4"]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":0,"rationale":"Xu wanted the common interest based on shared morality rather than individual interests checking each other, but Tang relieved politics of claims to a higher moral truth and saw it as a contest of wills settled by procedures; the defining thinkers point both ways.","sources":["s1","s8"]},
@@ -702,7 +664,8 @@
     "tax-the-wealthy": {"value":null,"rationale":"","sources":[]},
     "taxation-theft": {"value":null,"rationale":"","sources":[]},
     "tech-solves-problems": {"value":-1,"rationale":"The manifesto says China needs science and technology but warns that Western progress produced severe problems and that moral wisdom is primary.","sources":["s2"]},
-    "tech-with-ancestral-values": {"value":2,"rationale":"The 1958 Manifesto argues for accepting science and democracy while renewing Chinese moral culture, which is exactly this combination.","sources":["s6","s7"]},
+    "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
+    "technology-design-reflects-political-interests": {"value":null,"rationale":"","sources":[]},
     "term-limits": {"value":null,"rationale":"","sources":[]},
     "territorial-expansion": {"value":-2,"rationale":"The Manifesto calls destroying another people's state and its ancestral sacrifices unjust in Confucian thought and condemns Western imperialism, colonial conquest and wars for colonies.","sources":["s7"]},
     "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
@@ -712,6 +675,7 @@
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
     "traditional-family": {"value":2,"rationale":"Tang held filiality has absolute significance, grounded in moral reason, and the family is central to Confucian ethics.","sources":["s1"]},
     "treaties-binding": {"value":null,"rationale":"","sources":[]},
+    "troops-home-from-abroad": {"value":null,"rationale":"","sources":[]},
     "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
     "unbreakable-encryption": {"value":null,"rationale":"","sources":[]},
     "unbroken-national-continuity": {"value":2,"rationale":"The Manifesto presents Chinese culture as a living continuity from antiquity and calls for its preservation and renewal.","sources":["s7","s2"]},
@@ -726,11 +690,13 @@
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
     "unreligious-rulers-fought": {"value":null,"rationale":"","sources":[]},
     "vanguard-party": {"value":null,"rationale":"","sources":[]},
+    "voluntary-union-payments-at-work": {"value":null,"rationale":"","sources":[]},
     "vote-at-sixteen": {"value":null,"rationale":"","sources":[]},
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
     "voter-id": {"value":null,"rationale":"","sources":[]},
     "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
     "war-builds-character": {"value":null,"rationale":"","sources":[]},
+    "war-by-public-vote": {"value":null,"rationale":"","sources":[]},
     "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
     "welfare-for-citizens": {"value":null,"rationale":"","sources":[]},
     "widespread-small-property": {"value":null,"rationale":"","sources":[]},
@@ -756,30 +722,6 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "missingStatements": [
-    {
-      "text": "Government officials should be chosen for moral character and cultivated virtue.",
-      "value": 2,
-      "rationale": "Mou, Xu and Tang treat politics as grounded in moral mind and Jiang Qing's chambers rest on virtue-based legitimacy; moral-cultivation leadership is central.",
-      "sources": [
-        "s1",
-        "s5",
-        "s7"
-      ],
-      "addedAs": "natural-rulers"
-    },
-    {
-      "text": "Democratic institutions are needed but must be grounded in a shared moral vision of the person rather than treated as morally neutral procedures.",
-      "value": 2,
-      "rationale": "Mou held democracy is not itself a moral system yet requires moral foundations, and Tang held democracy needs a vision of persons as moral beings while rejecting purely political liberalism.",
-      "sources": [
-        "s1",
-        "s4"
-      ],
-      "declined": "Compound claim about democracy's moral grounding; democracy-best and single-common-good cover what other ideologies can answer."
-    }
-  ],
-  "notes": "Rules-5 pass by claude-opus-5-5 (2026-11-09), brought up to the shared rules because the page gets search traffic. The first pass (claude-sonnet-5-5, 2026-10-19) leaned on Wikipedia (s3, s5, s6) and treated Jiang Qing's political Confucianism as a dissenting branch; the SEP (s1) instead sets Confucian meritocracy apart from New Confucianism, so answers resting on Jiang Qing were nulled, and every other first-pass answer was checked against the sources and kept, changed or nulled, with the first version kept in each statement's reviewHistory. This pass read in full the Manifesto (s7, Chinese text), the SEP and IEP entries, Sernelj's chapter and article, and the political chapters of Fröhlich's study of Tang (chs. 1, 8-10, 12). Themes searched: government and democracy (Manifesto sections 9-10, SEP section 5, Fröhlich ch. 9), religion (Manifesto section 5, Fröhlich ch. 10), society and family (Manifesto section 7, Fröhlich ch. 8), world and imperialism (Manifesto section 11, Fröhlich ch. 8), economy (all sources). The movement's thinkers wrote little on economic policy: Fröhlich notes Tang never discussed capitalism or market economics, and Xu Fuguan's socialist sympathies and wish for land reform (s9) date from his political career before he became a Confucian scholar, so economic, ecological, technological and most world-policy statements stay null. Mou's and Xu's own political essays (e.g. Mou's Authority and Governance) were not available online in a citable copy.",
   "reviews": [
     {
       "kind": "silence",
@@ -804,6 +746,61 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    }
+  ],
+  "summary": "New Confucianism is a 20th-century Chinese philosophical movement that grew out of Xiong Shili's reconstruction of Confucian moral metaphysics and was carried forward by Mou Zongsan, Tang Junyi and Xu Fuguan, who left mainland China after 1949. Its thinkers argued that democracy was compatible with Confucianism and was a necessary development of it, and that Confucian moral learning was needed to make democratic institutions work. They opposed Communism, and were disappointed by the Nationalist dictatorship on Taiwan; their collective statement is the 1958 Manifesto to the World on Chinese Culture.",
+  "scope": "Covers the strand of Republican-era and post-1949 Chinese philosophers, centred on Xiong Shili as teacher and on his students Mou Zongsan, Tang Junyi and Xu Fuguan, with Zhang Junmai as co-signatory of the 1958 Manifesto; their political and moral thought on democracy, communism, the state and Chinese culture, and the 1958 Manifesto as their collective text, from about the 1920s to the 1990s. Excludes the Song and Ming Neo-Confucianism (Zhu Xi, Wang Yangming and their schools, which the sources distinguish from this movement), the earlier Han and Qing schools, and the later mainland scholars who developed their own modern Confucian philosophies, sometimes in opposition to Mou, Tang and Xu.",
+  "keyWorks": [
+    {
+      "title": "Manifesto for a Re-appraisal of Sinology and Reconstruction of Chinese Culture",
+      "work": "s7",
+      "author": "Tang Junyi, Mou Zongsan, Xu Fuguan, Zhang Junmai",
+      "wikipedia": "https://en.wikipedia.org/wiki/A_Manifesto_for_a_Re-appraisal_of_Sinology_and_Reconstruction_of_Chinese_Culture",
+      "authorWikipedia": null,
+      "evidence": [
+        {
+          "source": "s2",
+          "quote": "Keywords: Modern Confucianism, A Manifesto for a Re-appraisal of Sinology and Reconstruction of Chinese Culture"
+        },
+        {
+          "source": "s2",
+          "quote": "Manifesto for a Re-appraisal of Sinology and Reconstruction of Chinese Culture Abstract The present chapter presents, analyses and critically evaluates the Manifesto of the second generation of Modern Confucianism."
+        }
+      ]
+    }
+  ],
+  "furtherReading": [
+    {
+      "title": "Modern Confucianism (Stanford Encyclopedia of Philosophy)",
+      "url": "https://plato.stanford.edu/entries/confucianism-modern/index.html",
+      "note": "Overview of the movement, its members, its view of modernity and its political thought on democracy and communism."
+    },
+    {
+      "title": "Mou Zongsan (Mou Tsung-san) (1909-1995), Internet Encyclopedia of Philosophy",
+      "url": "https://iep.utm.edu/zongsan/",
+      "note": "Short introduction to Mou's inner sagehood and outer kingship, and to his views on science and democracy."
+    },
+    {
+      "title": "Confucian Renovation and the Manifesto for a Re-appraisal of Sinology and Reconstruction of Chinese Culture (Téa Sernelj)",
+      "url": "https://ebooks.uni-lj.si/ZalozbaUL/catalog/download/709/1086/11148?inline=1",
+      "note": "Chapter-length analysis of the 1958 Manifesto, its aims and the movement's names."
+    },
+    {
+      "title": "Tang Junyi: Confucian Philosophy and the Challenge of Modernity (Thomas Fröhlich, Brill 2017, open access)",
+      "url": "https://library.oapen.org/bitstream/20.500.12657/31494/1/627443.pdf",
+      "note": "Book-length study of Tang Junyi's political thought on the state, democracy, civil religion and totalitarianism."
+    }
+  ],
+  "missingStatements": [
+    {
+      "text": "Democratic institutions are needed but must be grounded in a shared moral vision of the person rather than treated as morally neutral procedures.",
+      "value": 2,
+      "rationale": "Mou held democracy is not itself a moral system yet requires moral foundations, and Tang held democracy needs a vision of persons as moral beings while rejecting purely political liberalism.",
+      "sources": [
+        "s1",
+        "s4"
+      ],
+      "declined": "Compound claim about democracy's moral grounding; democracy-best and single-common-good cover what other ideologies can answer."
     }
   ]
 }
