@@ -151,7 +151,9 @@ function bySlug(dirs, x) {
   const hits = dirs.flatMap((d) => { try { return fs.readdirSync(d).map((n) => [n, path.join(d, n)]); } catch { return []; } })
     // The bracket may have lost its "]" to the file name's length limit (nouvelle-droite, 2026-11-30).
     .map(([n, f]) => { const m = /\[([^\]]{8,})\]?\.txt$/i.exec(n); return [m ? m[1].toLowerCase() : "", f]; })
-    .filter(([slug]) => slug && (name === slug || name.includes(slug)));
+    // Only a name with no space, "|" or "\\" can be built from a URL (national-liberalism, 2026-12-03: the regex
+    // "national[- ]liberal|nationalliberal|..." held the slug "nationall" and became that book's path).
+    .filter(([slug]) => slug && (name === slug || (!/[\s|\\]/.test(name) && name.includes(slug))));
   // Several slugs inside the name (kurdish-nationalism: "DTIC_ADA327350" and a cut-off "DTIC_ADA"): the longest, if
   // only one book has it.
   const top = Math.max(0, ...hits.map(([slug]) => slug.length)), best = hits.filter(([slug]) => slug.length === top);
