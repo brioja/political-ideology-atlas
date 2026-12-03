@@ -55,7 +55,9 @@ const CONTEXT = +opt("--context", 4), PAGE = Math.max(1, +opt("--page", 1));
 let CHARS = Math.max(100, +opt("--chars", 1200));
 // A bare --counts (last, or before another option) counts the patterns given as arguments (anabaptism 2026-12-01,
 // christian-anarchism 2026-12-02: "--counts" after the patterns was refused, though what it asked was plain).
-{ const i = argv.indexOf("--counts"); if (i > -1 && (i === argv.length - 1 || /^--/.test(argv[i + 1]))) argv.splice(i, 1, "--counts", "@args"); }
+// So does one followed by a "label: regex" (neo-confucianism, antinatalism, heathenry, kibbutz 2026-12-02/03: the
+// first label was taken for a patterns file).
+{ const i = argv.indexOf("--counts"); if (i > -1 && (i === argv.length - 1 || /^--/.test(argv[i + 1]) || /^[\w-]+: /.test(argv[i + 1]))) argv.splice(i, 1, "--counts", "@args"); }
 const COUNTS = opt("--counts", null), LINES = opt("--lines", null);
 const [id, pattern] = argv;
 const USAGE = "usage: node scripts/passages.js <id> <regex> [<regex> ...] [--in <dir | file | s2,s5> ...] [--brief [N]] [--context N] [--chars N] [--page N] [--files]\n       node scripts/passages.js <id> --counts <patterns-file | -> [--in ...]\n       node scripts/passages.js <id> --lines <a-b> <s4 | file>";
@@ -220,6 +222,8 @@ if (COUNTS) {
   if (COUNTS !== "-" && COUNTS !== "@args" && !fs.existsSync(COUNTS)) { console.error(`${COUNTS}: no such file. --counts reads its patterns from a file, one per line ("label: regex" or a bare regex).`); process.exit(1); }
   const pats = (COUNTS === "@args" ? argv.slice(1) : fs.readFileSync(COUNTS === "-" ? 0 : COUNTS, "utf8").split("\n")).map((l) => l.trim()).filter((l) => l && !l.startsWith("#"))
     .map((l) => { const m = /^([\w-]+):\s+(.+)$/.exec(l); return m ? { label: m[1], re: regex(m[2]) } : { label: l, re: regex(l) }; });
+  // A bare --counts with no regexes given (autonomism, 2026-12-02: "--counts --in <folder> --brief").
+  if (!pats.length) { console.error(`no pattern to count: give the regexes after --counts ("label: regex" ...), or a file of them`); process.exit(1); }
   const loaded = files.map((f) => [f, units(f)]);
   for (const { label, re } of pats) {
     const per = loaded.map(([f, u]) => [f, (u.records ? u.records.map((r) => r.text) : u.lines).filter((t) => re.test(t)).length]).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);

@@ -39,7 +39,15 @@ const DENY = [path.join(CORPORA, "tools")];
 const under = (p, root) => p === root || p.startsWith(root + path.sep);
 // "reference/..." is the maintainer's reference library, which lives in the corpora (the pilots looked for it in the
 // repository).
-const resolve = (p) => {
+// A file whose name is written in another Unicode form than the session's (deliberative-democracy, 2026-12-03: a book
+// named "Jürgen ... Jürgen" with one ü composed and one decomposed, which no name the session typed matched).
+const sameName = (abs) => {
+  if (fs.existsSync(abs)) return abs;
+  const want = path.basename(abs).normalize("NFC");
+  try { const n = fs.readdirSync(path.dirname(abs)).find((x) => x.normalize("NFC") === want); return n ? path.join(path.dirname(abs), n) : abs; } catch { return abs; }
+};
+const resolve = (p) => sameName(resolveRaw(p));
+const resolveRaw = (p) => {
   const abs = path.resolve(ROOT, String(p).replace(/^~(?=\/|$)/, os.homedir()));
   const rel = path.relative(ROOT, abs);
   if (rel === "reference" || rel.startsWith("reference" + path.sep)) return path.join(CORPORA, rel);
@@ -72,10 +80,28 @@ function checkArgs(args) {
     if (/^--in$/.test(args[i - 1] || "") && !/[\/~]/.test(v)) continue;
     // A path: after --in or --counts, written as one (/, ~, ./, ../), or with a slash and naming something that exists.
     // A bare "." is a regex (the pilot's passages ". --lines 60-110").
-    const isPath = /^--(in|counts)$/.test(args[i - 1] || "") || /^(\/|~|\.\.?\/)/.test(v) || (v.includes("/") && fs.existsSync(path.resolve(ROOT, v)));
+    // After a bare --counts (an option or a "label: regex" next), the next arg is no patterns file (passages.js).
+    const isPath = /^--in$/.test(args[i - 1] || "") || (args[i - 1] === "--counts" && !/^--|^[\w-]+: /.test(v)) || /^(\/|~|\.\.?\/)/.test(v) || (v.includes("/") && fs.existsSync(path.resolve(ROOT, v)));
     if (isPath && !readable(v)) return `"${a}" isn't one of your texts: paths can name your saved sources (scratchpad/sources/${ID}/), the corpora (${CORPORA}) and your helper folder (scratchpad/helpers-${ID}/).`;
   }
   return "";
+}
+
+// An existing text an arg names: a path that resolves, or a saved source's or book's file name.
+const isText = (x) => /^[a-z]\d+$/.test(x) || !!ownFile(x) || (/[\/~]/.test(x) && fs.existsSync(resolve(x)));
+// A comma list of texts whose file names may hold commas ("Low, James E. - Religious Zionism ... .txt"; israeli-settlement,
+// mutualism-economic-theory, british-fascism 2026-12-02/03 were cut at the name's comma): the longest run of parts that
+// names a text is one text; a part that starts no such run stands alone.
+function splitList(x) {
+  const parts = x.split(","), out = [];
+  for (let i = 0; i < parts.length;) {
+    let j = parts.length;
+    while (j > i + 1 && !isText(parts.slice(i, j).join(",").trim())) j--;
+    const one = parts.slice(i, j).join(",").trim();
+    if (one) out.push(one);
+    i = j;
+  }
+  return out;
 }
 
 // A file that isn't there: the folder's files, so a mistyped name can be corrected (the pilots guessed names).
@@ -92,17 +118,27 @@ const ownFile = (x) => {
   x = String(x);
   // A path into one of those folders whose file isn't there is looked up by its file name (kurdish-nationalism,
   // nouvelle-droite 2026-11-30: a book's path written with its bracket slug but not its full name).
-  if (x.includes("/")) { const abs = resolve(x); return !fs.existsSync(abs) && OWN.includes(path.dirname(abs)) ? ownFile(path.basename(abs)) : undefined; }
+  // So is one written from the corpora's root with a book's bracket slug for its name, or with "scratchpad/" before it
+  // ("ideology-books/realpolitik/grundstzede.txt", "scratchpad/ideology-books/...": realpolitik, human-rights
+  // 2026-12-02), and one inside the subject's sources folder written from there ("fib/<file>": brazilian-integralism).
+  if (x.includes("/")) {
+    const abs = resolve(x);
+    if (fs.existsSync(abs)) return undefined;
+    const inCorpora = path.join(CORPORA, x.replace(/^(?:\.\/)?(?:scratchpad\/|corpora\/)+/, "")), inOwn = sameName(path.join(OWN[0], x));
+    if (!x.startsWith("/") && fs.existsSync(inOwn) && under(inOwn, OWN[0])) return inOwn;
+    const dir = [abs, inCorpora].find((c) => OWN.includes(path.dirname(c)));
+    return dir ? ownFile(path.basename(dir)) : undefined;
+  }
   if (fs.existsSync(path.resolve(ROOT, x))) return undefined;
   // A saved source named without its .txt (athenian-democracy, 2026-11-30: "sep-ancient-political").
-  const exact = OWN.flatMap((d) => [path.join(d, x), path.join(d, `${x}.txt`)]).find((f) => fs.existsSync(f) && fs.statSync(f).isFile());
+  const exact = OWN.flatMap((d) => [path.join(d, x), path.join(d, `${x}.txt`)]).map(sameName).find((f) => fs.existsSync(f) && fs.statSync(f).isFile());
   if (exact) return exact;
   const slug = bySlug(OWN, x);
   // Only a file name (a Wikipedia title is no file), or the long start of one (ordoliberalism, 2026-12-01: a book's
   // name cut off before its years).
   if (slug || x.length < 12 || (!/\.txt$/i.test(x) && x.length < 30)) return slug;
-  const stem = x.replace(/\.txt$/i, "").toLowerCase();
-  const near = OWN.flatMap((d) => { try { return fs.readdirSync(d).filter((n) => /\.txt$/i.test(n) && n.toLowerCase().includes(stem)).map((n) => path.join(d, n)); } catch { return []; } });
+  const stem = x.replace(/\.txt$/i, "").normalize("NFC").toLowerCase();
+  const near = OWN.flatMap((d) => { try { return fs.readdirSync(d).filter((n) => /\.txt$/i.test(n) && n.normalize("NFC").toLowerCase().includes(stem)).map((n) => path.join(d, n)); } catch { return []; } });
   return near.length === 1 ? near[0] : undefined;
 };
 // A book named by the archive id in its file name's brackets, alone ("knowles-dudley-political-philosophy") or inside
@@ -374,10 +410,20 @@ async function callTool(name, input) {
   }) };
   const SID_PATH = new RegExp(`^(?:\\./)?scratchpad/sources/${ID}/([a-z]\\d+)$`);
   if (Array.isArray(input.args)) input = { ...input, args: input.args.map((x) => (typeof x === "string" && SID_PATH.test(x) ? x.match(SID_PATH)[1] : x)) };
-  if (Array.isArray(input.args)) input = { ...input, args: input.args.flatMap((x, i, all) => all[i - 1] === "--in" && String(x).includes(",") && !fs.existsSync(resolve(String(x))) && !ownFile(x) ? String(x).split(",").filter(Boolean).flatMap((y, j) => (j ? ["--in", y] : [y])) : [x]) };
+  if (Array.isArray(input.args)) input = { ...input, args: input.args.flatMap((x, i, all) => all[i - 1] === "--in" && String(x).includes(",") && !fs.existsSync(resolve(String(x))) && !ownFile(x) ? splitList(String(x)).flatMap((y, j) => (j ? ["--in", y] : [y])) : [x]) };
+  // Several texts after one --in ("--in a.txt b.txt"): each gets its own --in, or the second is read as a regex
+  // (idealism, alt-right, prosperity-theology, ubuntu-philosophy and others, 2026-12-02/03: "bad regex <path>").
+  if (name === "passages" && Array.isArray(input.args)) input = { ...input, args: input.args.reduce((out, x) => {
+    const prev = out[out.length - 1], inList = out.length >= 2 && (out[out.length - 2] === "--in");
+    if (inList && prev !== undefined && typeof x === "string" && !x.startsWith("--") && isText(x)) out.push("--in");
+    out.push(x); return out;
+  }, []) };
   // A bare source id ("s14") stays an id: its saved copy (s14.txt) would otherwise make it a path, which tie_source and
   // drop_source don't take (pragmatism, 2026-12-03: "has no source .../s14.txt").
-  if (Array.isArray(input.args)) input = { ...input, args: noDir(input.args).map((x) => /^[a-z]\d+$/.test(String(x)) ? x : (ownFile(x) || fs.existsSync(resolve(String(x))) ? [String(x)] : String(x).split(",")).map((y) => { if (!y) return y; const r = resolve(y); return r !== path.resolve(ROOT, y) && !/^~/.test(y) ? r : ownFile(y) || y; }).join(",")) };
+  // A Wikipedia, YouTube or Gutenberg title or a URL names no local text (accelerationism, international-jewish-conspiracy
+  // 2026-12-02: "Anti-Oedipus" became the downloaded book's path, and wikipedia found no such article).
+  const WEB = ["wikipedia", "youtube", "gutenberg", "fetch_page"].includes(name);
+  if (Array.isArray(input.args)) input = { ...input, args: noDir(input.args).map((x) => WEB || /^[a-z]\d+$/.test(String(x)) ? x : (ownFile(x) || fs.existsSync(resolve(String(x))) ? [String(x)] : String(x).split(",")).map((y) => { if (!y) return y; const r = resolve(y); return r !== path.resolve(ROOT, y) && !/^~/.test(y) ? r : ownFile(y) || y; }).join(",")) };
   const args = [...(input.args || [])];
   const bad = name === "wikipedia" || name === "youtube" || name === "gutenberg" || name === "fetch_page" ? "" : checkArgs(args);
   if (bad) return { error: bad };
