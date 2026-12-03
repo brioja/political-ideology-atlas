@@ -1,36 +1,13 @@
 {
   "id": "lulism",
   "name": "Lulism",
-  "auditedAt": "2026-11-27",
-  "auditor": "claude-sonnet-5-5",
-  "summary": "Lulism, a term coined by political scientist André Singer, names the alliance between Lula's leadership and Brazil's poorest workers (the subproletariat) that formed around 2006. It combines Cardoso-era macroeconomic discipline (inflation control, floating currency, primary surplus) with poverty-reducing transfers, minimum-wage rises and credit expansion. Its method is gradual, non-confrontational reform within existing order, a conservative pact of class conciliation rather than mobilization or structural change.",
-  "wikipedia": "https://en.wikipedia.org/wiki/Lulism",
-  "furtherReading": [
-    {
-      "title": "Lulism (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Lulism",
-      "note": "Overview of Singer's concept, its base and its critics."
-    },
-    {
-      "title": "André Singer: 'A energia social não voltará atrás' (Época interview, 2013)",
-      "url": "https://ihu.unisinos.br/noticias/521358-andre-singer-qa-energia-social-nao-voltara-atrasq",
-      "note": "Singer describes lulismo as weak reformism and its subproletarian base (Portuguese)."
-    },
-    {
-      "title": "Luiz Inácio Lula da Silva (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Luiz_In%C3%A1cio_Lula_da_Silva",
-      "note": "Background on the governments that Lulism describes."
-    }
+  "auditedAt": "2026-12-03",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
   ],
+  "wikipedia": "https://en.wikipedia.org/wiki/Lulism",
   "sources": [
-    {
-      "id": "s1",
-      "kind": "reference",
-      "title": "Lulism",
-      "author": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Lulism",
-      "usedFor": "Definition, Singer's thesis, controlled reformism, class conciliation, macro continuity with Cardoso."
-    },
     {
       "id": "s2",
       "kind": "primary",
@@ -94,6 +71,14 @@
       "author": "Revista de Ciências Sociais da UEMS",
       "url": "https://periodicosonline.uems.br/index.php/rcs/article/download/7636/5995/33445",
       "usedFor": "Verbatim passage of Singer's Os sentidos do lulismo (p. 202) on the lulist stance toward the latifundio."
+    },
+    {
+      "id": "s11",
+      "kind": "secondary",
+      "title": "Os impasses do \"lulismo\" (interview with André Singer, IHU Unisinos, Nov 2012)",
+      "author": "André Singer, via IHU Unisinos",
+      "url": "https://ihu.unisinos.br/noticias/516720--os-impasses-do-qlulismoq",
+      "usedFor": "Singer on the limits of change within the order ('dá pra ir até onde a ordem permitir'), weak reformism, and the PMDB blocking the PT's tax and working-time measures."
     }
   ],
   "answers": {
@@ -135,7 +120,7 @@
     "ban-cartels": {"value":null,"sources":[],"rationale":""},
     "ban-cattle-slaughter": {"value":null,"sources":[],"rationale":""},
     "ban-extremist-parties": {"value":null,"sources":[],"rationale":""},
-    "ban-interest": {"value":null,"sources":[],"rationale":""},
+    "ban-interest": {"value":-1,"rationale":"Lulism, as Singer describes it, keeps high interest rates as a pillar of the pact: \"No lulismo, pagam-se altos juros aos donos do dinheiro\" (s9), and the macro pillars include \"manutenção de altas taxas de juros\" (s8). Opposes banning interest in practice.","sources":["s9","s8"]},
     "ban-patents-on-life": {"value":null,"sources":[],"rationale":""},
     "ban-spanking": {"value":null,"sources":[],"rationale":""},
     "basic-income": {"value":null,"sources":[],"rationale":""},
@@ -243,9 +228,11 @@
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
     "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
+    "end-colonial-rule": {"value":null,"sources":[],"rationale":""},
     "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
     "end-racial-preferences": {"value":null,"sources":[],"rationale":""},
     "entrenched-bill-of-rights": {"value":null,"sources":[],"rationale":""},
+    "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
     "equal-moral-worth": {"value":null,"sources":[],"rationale":""},
@@ -267,7 +254,7 @@
     "femininity-compatible-with-feminism": {"value":null,"sources":[],"rationale":""},
     "filial-duty": {"value":null,"sources":[],"rationale":""},
     "financial-transactions-tax": {"value":null,"sources":[],"rationale":""},
-    "fiscal-rules-binding": {"value":null,"sources":[],"rationale":""},
+    "fiscal-rules-binding": {"value":1,"rationale":"Singer says the PT's left programme had criticised the \"Lei de Responsabilidade Fiscal por tolher\" federative autonomy, and that the Lula government moved away from that critique (s6, p.16–17). The 2002 Carta keeps the fiscal rule in force: \"Vamos preservar o superávit primário o quanto for necessário para impedir que a dívida interna aumente\" (s2). The ideology accepts binding limits on borrowing, though through a fiscal law and surplus target rather than an explicit legal cap of its own.","sources":["s6","s2"]},
     "flat-income-tax": {"value":null,"sources":[],"rationale":""},
     "force-to-prevent-secession": {"value":null,"sources":[],"rationale":""},
     "force-without-un": {"value":null,"sources":[],"rationale":""},
@@ -355,7 +342,7 @@
     "language-defines-nation": {"value":null,"sources":[],"rationale":""},
     "laws-from-scripture": {"value":null,"sources":[],"rationale":""},
     "leader-cult": {"value":null,"sources":[],"rationale":""},
-    "left-right-obsolete": {"value":null,"sources":[],"rationale":""},
+    "left-right-obsolete": {"value":1,"rationale":"Singer says that in the lulista period \"o que aparece é o conflito entre ricos e pobres, que tem outras repercussões ideológicas diferentes do que é o conflito entre esquerda e direita\" (s11), and that the subproletariat's ideology \"mistura elementos de esquerda e de direita\" (s6). The sources say the left-right axis has lost its organising role, not that it is obsolete, so the value is modest.","sources":["s11","s6"]},
     "legal-duty-to-work": {"value":null,"sources":[],"rationale":""},
     "legalize-drugs": {"value":null,"sources":[],"rationale":""},
     "legalize-sex-work": {"value":null,"sources":[],"rationale":""},
@@ -463,7 +450,7 @@
     "personal-possessions-private": {"value":null,"sources":[],"rationale":""},
     "physical-labour-duty": {"value":null,"sources":[],"rationale":""},
     "political-borders-follow-ecosystems": {"value":null,"sources":[],"rationale":""},
-    "political-decisions-consensus": {"value":null,"sources":[],"rationale":""},
+    "political-decisions-consensus": {"value":1,"rationale":"The 2002 Carta says \"Será fruto de uma ampla negociação nacional, que deve conduzir a uma autêntica aliança pelo país, a um novo contrato social\" (s2), and Camila Rocha's review says Lula promoted \"um novo pacto social entre as classes sociais\" (s8). The ideology seeks broad national agreement, though not a rule that nearly everyone must consent.","sources":["s2","s8"]},
     "political-elite-corrupt": {"value":null,"sources":[],"rationale":""},
     "political-violence-legitimate": {"value":null,"sources":[],"rationale":""},
     "politics-spiritual-struggle": {"value":null,"sources":[],"rationale":""},
@@ -513,6 +500,7 @@
     "racial-oppression-before-sexism": {"value":null,"sources":[],"rationale":""},
     "racial-pride": {"value":null,"sources":[],"rationale":""},
     "racial-segregation-law": {"value":null,"sources":[],"rationale":""},
+    "racial-superiority": {"value":null,"sources":[],"rationale":""},
     "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
     "raise-minimum-wage": {"value":2,"rationale":"Real minimum-wage increases are one of the programs named as driving the subproletariat's shift to Lula, so a raise is core to the lulista bargain even if pursued by steady increments.","sources":["s3","s4"]},
     "reason-over-faith": {"value":null,"sources":[],"rationale":""},
@@ -522,7 +510,7 @@
     "recognize-territorial-claims-from-conquest": {"value":null,"sources":[],"rationale":""},
     "reduce-immigration": {"value":null,"sources":[],"rationale":""},
     "refugee-return": {"value":null,"sources":[],"rationale":""},
-    "refuse-lender-austerity": {"value":null,"sources":[],"rationale":""},
+    "refuse-lender-austerity": {"value":-1,"rationale":"The 2002 Carta ao Povo Brasileiro keeps the fiscal commitment agreed with the IMF: the primary surplus \"acertado na época com o Fundo Monetário Internacional (FMI)\", and \"Vamos preservar o superávit primário\". Lulism accepted lender conditions rather than refusing them.","sources":["s2"]},
     "refuse-to-join-illegitimate-government": {"value":null,"sources":[],"rationale":""},
     "region-keeps-system": {"value":null,"sources":[],"rationale":""},
     "regional-powers-revocable": {"value":null,"sources":[],"rationale":""},
@@ -599,7 +587,7 @@
     "shared-state-rival-peoples": {"value":null,"sources":[],"rationale":""},
     "shut-down-tax-havens": {"value":null,"sources":[],"rationale":""},
     "simple-living": {"value":-1,"rationale":"Lulism is built on raising the poor's consumption through credit, wage rises and transfers, so voluntary limiting of needs runs against it.","sources":["s3"]},
-    "single-common-good": {"value":null,"sources":[],"rationale":""},
+    "single-common-good": {"value":-1,"rationale":"Singer's account has class conflict settled by bargaining: the lulista arbitration begins \"desde cima ao sabor da correlação de forças\" (s6), and a \"pacto e alianças\" keeps the \"arbitragem\" in place (s9). The ideology puts balancing of competing groups ahead of a reasoned common good.","sources":["s6","s9"]},
     "single-official-language": {"value":null,"sources":[],"rationale":""},
     "single-unit-for-people": {"value":null,"sources":[],"rationale":""},
     "slavery-not-civil-war-cause": {"value":null,"sources":[],"rationale":""},
@@ -674,9 +662,10 @@
     "voter-id": {"value":null,"sources":[],"rationale":""},
     "wages-fall-to-bare-minimum": {"value":null,"sources":[],"rationale":""},
     "war-builds-character": {"value":null,"sources":[],"rationale":""},
+    "war-by-public-vote": {"value":null,"sources":[],"rationale":""},
     "wealth-concentration-endangers-liberty": {"value":null,"sources":[],"rationale":""},
     "welfare-for-citizens": {"value":null,"sources":[],"rationale":""},
-    "widespread-small-property": {"value":null,"sources":[],"rationale":""},
+    "widespread-small-property": {"value":1,"rationale":"The 2002 Carta ao Povo Brasileiro pledges to widen \"o espaço da pequena e da microempresa\" as part of growing the domestic market; the UEMS review says the 2003–2010 economic project aimed at \"fortalecimento de pequenas e microempresas\". This supports small owners' enterprise, though it is not a stated programme of property distribution, so the value is modest.","sources":["s2","s10"]},
     "wife-divorce-without-consent": {"value":null,"sources":[],"rationale":""},
     "withdraw-from-politics": {"value":null,"sources":[],"rationale":""},
     "women-distinct-values": {"value":null,"sources":[],"rationale":""},
@@ -690,7 +679,7 @@
     "work-for-welfare": {"value":null,"sources":[],"rationale":""},
     "worker-farmer-alliance": {"value":null,"sources":[],"rationale":""},
     "worker-ownership": {"value":null,"sources":[],"rationale":""},
-    "workers-anti-imperialist-capitalist-alliance": {"value":null,"sources":[],"rationale":""},
+    "workers-anti-imperialist-capitalist-alliance": {"value":1,"rationale":"Singer's account, as the UEMS review summarises it, has the \"nova burguesia nacional\" accept a front with unions and popular movements, \"se afastando da “burguesia compradora” e de seus interesses atrelados ao capital internacional\". This is a cross-class alliance against the internationally linked bourgeoisie; the review's wording and Singer's thesis on the national bourgeoisie support a modest positive value.","sources":["s10"]},
     "workers-councils": {"value":null,"sources":[],"rationale":""},
     "workers-nation": {"value":null,"sources":[],"rationale":""},
     "workers-own-party": {"value":null,"sources":[],"rationale":""},
@@ -699,26 +688,6 @@
     "world-economy-extracts-surplus": {"value":null,"sources":[],"rationale":""},
     "youth-equal-civil-rights": {"value":null,"sources":[],"rationale":""}
   },
-  "missingStatements": [
-    {
-      "text": "A new government should honor the contracts and financial commitments made by its predecessors.",
-      "value": 2,
-      "rationale": "The 2002 letter pledged to honor contracts and keep the existing macro framework, a founding act of Lulism.",
-      "sources": [
-        "s2"
-      ],
-      "declined": "Honoring predecessors' contracts is a single episode of fiscal orthodoxy already reflected in avoid-deficit-stimulus and central-bank-independence; too narrow for the bank."
-    },
-    {
-      "text": "Rising consumption and access to credit for the poor is a legitimate route to greater equality.",
-      "value": 2,
-      "rationale": "Singer's account describes a consumption- and credit-led model that raised the incomes of the poorest.",
-      "sources": [
-        "s3"
-      ],
-      "addedAs": "consumerism-harmful"
-    }
-  ],
   "reviews": [
     {
       "kind": "silence",
@@ -753,22 +722,6 @@
   ],
   "keyFigures": [
     {
-      "first": "Luiz Inácio",
-      "last": "Lula da Silva",
-      "role": "Leader whose bond with the poorest voters defines Lulism",
-      "wikipedia": "https://en.wikipedia.org/wiki/Luiz_In%C3%A1cio_Lula_da_Silva",
-      "evidence": [
-        {
-          "source": "s6",
-          "quote": "A desconexão entre as bases do lulismo e as do petismo em 2006 pode significar que entrou em cena uma força nova, constituída por Lula à frente de uma fração de classe"
-        },
-        {
-          "source": "s7",
-          "quote": "Political scientist André Singer is the celebrated theorist of \"Lulism\" – a term he has used to describe the alignment of social segments previously hostile to the Workers’ Party (PT), behind the political forces led by former PT President Luiz Inacio Lula da Silva"
-        }
-      ]
-    },
-    {
       "first": "André",
       "last": "Singer",
       "role": "Political scientist who coined the term and theorised Lulism",
@@ -793,10 +746,14 @@
     {
       "auditor": "claude-sonnet-5-5",
       "auditedAt": "2026-11-27"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-12-03",
+      "gapException": "more than one key figure, so each figure can belong to one ideology (Brandon, 2026-12-02)"
     }
   ],
   "rules": 8,
-  "scope": "Lulism as defined by André Singer, who coined the term (s3, s7, s8): the political alignment formed around 2006, when the subproletariat (the poorest, least organised fraction of Brazil's workers) shifted behind the political force led by Lula while the middle class moved away from him (s6, s4). Singer describes its ideology as a mix of left and right: the poorest want less inequality but without threatening established order, which Lula met by pairing macroeconomic stability (the line of the 2002 Carta ao Povo Brasileiro and continuity with the Cardoso government) with state redistribution through Bolsa Família, minimum-wage rises and credit expansion (s6, s9). Singer's later name for the method is 'reformismo fraco' (weak reformism): slow structural change concentrated on the poorest, a gradual reform and conservative pact, led from above without mobilisation, with Lula as arbiter between classes (s3, s4, s7, s8). This profile covers the Lulism of Singer's texts, 'Raízes sociais e ideológicas do lulismo' (2009) and 'Os sentidos do lulismo' (2012), and of the Lula governments that those texts analyse (2003-2010). It excludes the PT's pre-2002 platform (the 'espírito de Sion'), Lula's and the PT's positions not tied to Lulism by those sources, the later presidencies, Bolsonarism, and critics' arguments against Lulism, which don't answer for it.",
   "aliases": [],
   "keyWorks": [
     {
@@ -835,11 +792,81 @@
       "evidence": [
         {
           "source": "s4",
-          "quote": "desde a Carta ao Povo Brasileiro de 2002, uma “segunda alma”, o “espírito do Anhembi”"
+          "quote": "o período lulista, incorporando em sua prática, desde a Carta ao Povo Brasileiro de 2002, uma “segunda alma”"
         },
         {
           "source": "s9",
-          "quote": "com a irrupção da segunda alma do PT via a divulgação da “Carta ao Povo Brasileiro”, em 22 de junho de 2002"
+          "quote": "“almas do PT” com o lulismo, ou seja, o “espírito do Sion” e o “espírito do Anhembi”, com a irrupção da segunda alma do PT via a divulgação da “Carta ao Povo Brasileiro”, em 22 de junho de 2002."
+        }
+      ]
+    }
+  ],
+  "summary": "Lulism is André Singer's name for the political arrangement built around Lula's governments in Brazil from the 2006 election onward. Its base is a realignment in which the poorest voters, the subproletariat, backed Lula and the Workers' Party, and its method is 'weak reformism': gradual distributive change through the minimum wage, Bolsa Família and credit, kept inside macroeconomic stability (inflation targets, a floating exchange rate and a primary surplus). Singer describes it as a conservative pact in which the state arbitrates between classes from above, avoiding confrontation with capital and with the existing order.",
+  "scope": "The lulismo that André Singer defines in Raízes sociais e ideológicas do lulismo (2009) and Os sentidos do lulismo: reforma gradual e pacto conservador (2012), as the sources on file summarise and quote it: the 2006 electoral realignment of the subproletariat behind Lula, the 'reformismo fraco' of the Lula governments and Dilma's first term, the arbitration between classes, and the PT's 'second soul' that the 2002 Carta ao Povo Brasileiro marks. It excludes the PT's earlier 'first soul' (its radical, socialist-leaning strand), which Singer uses as a contrast, the wider history of the party, the critics' later readings of the concept as a movement, and Lula's personal biography.",
+  "furtherReading": [
+    {
+      "title": "Raízes sociais e ideológicas do lulismo (Singer, 2009)",
+      "url": "https://biblat.unam.mx/hevila/NovosestudosCEBRAP/2009/no85/6.pdf",
+      "note": "Singer's founding article on the 2006 realignment, the subproletariat and the stability-plus-redistribution formula"
+    },
+    {
+      "title": "Lulismo em longo prazo (review of Os sentidos do lulismo)",
+      "url": "https://periodicos.ufrn.br/cronos/article/download/3591/pdf/18196",
+      "note": "Accessible account of the book's concepts: weak reformism, arbitration and the conservative pact"
+    },
+    {
+      "title": "Review of Os sentidos do lulismo (Leviathan no. 6, Camila Rocha)",
+      "url": "https://periodicos.usp.br/leviathan/article/download/132328/128470/252879",
+      "note": "Short review that explains the two souls of the PT and where the concept came from"
+    },
+    {
+      "title": "Brazil: Is 'Lulism' over? (Singer interview, Links)",
+      "url": "https://links.org.au/node/3414",
+      "note": "Singer's own definition of Lulism as weak reformism concentrated on the subproletariat"
+    }
+  ],
+  "missingStatements": [
+    {
+      "text": "A new government should honor the contracts and financial commitments made by its predecessors.",
+      "value": 2,
+      "rationale": "The 2002 letter pledged to honor contracts and keep the existing macro framework, a founding act of Lulism.",
+      "sources": [
+        "s2"
+      ],
+      "declined": "Honoring predecessors' contracts is a single episode of fiscal orthodoxy already reflected in avoid-deficit-stimulus and central-bank-independence; too narrow for the bank."
+    },
+    {
+      "text": "Rising consumption and access to credit for the poor is a legitimate route to greater equality.",
+      "value": 2,
+      "rationale": "Singer's account describes a consumption- and credit-led model that raised the incomes of the poorest.",
+      "sources": [
+        "s3"
+      ],
+      "addedAs": "consumerism-harmful"
+    },
+    {
+      "text": "Social change should come through gradual reform within the existing order, not through rupture.",
+      "value": 2,
+      "rationale": "Singer's account of lulismo is a gradual-reform project: its horizon is 'dá pra ir até onde a ordem permitir', and he calls it 'um projeto não confrontacionista' that avoids the conflict a stronger reformism would bring. Camila Rocha's review describes the same choice as avoiding the conflict with the ruling-class fractions that 'reformismo forte' would cause.",
+      "sources": [
+        "s11",
+        "s8"
+      ],
+      "quotes": [
+        {
+          "text": "dá pra ir até onde a ordem permitir",
+          "source": "s11",
+          "where": "IHU interview, lines 181 (Singer's answer on the limits of change within the order)"
+        },
+        {
+          "text": "um projeto não confrontacionista",
+          "source": "s11",
+          "where": "IHU interview, line 187 (Singer on the 2005 impeachment episode)"
+        },
+        {
+          "text": "evitando o conflito com as frações da classe dominante que resultaria de um reformismo “forte”",
+          "source": "s8",
+          "where": "Leviathan review, pp. 164–165"
         }
       ]
     }
