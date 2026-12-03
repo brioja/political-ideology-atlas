@@ -1,68 +1,49 @@
 {
   "id": "race-and-intelligence",
   "name": "Race and intelligence",
-  "auditedAt": "2026-11-24",
-  "auditor": "claude-sonnet-5-5",
-  "rules": 7,
-  "scope": "The hereditarian side of the race-and-intelligence debate as the reference works and scholarship describe it: the claim that average IQ differences between racial groups, chiefly Black and White Americans, have a partly or mainly genetic cause, and the policy conclusions drawn from it. Its texts are Arthur Jensen's 1969 Harvard Educational Review article, Herrnstein and Murray's The Bell Curve (1994) and the Rushton and Jensen 2005 review, as the encyclopedias (EBSCO Research Starters) name them. The environmentalist rival (Bronfenbrenner, Flynn, Nisbett) is the critics' side and doesn't answer. The old racial-hierarchy thinkers (Gobineau, Grant) and the regimes that used the claims belong to Scientific racism and other subjects.",
+  "auditedAt": "2026-12-03",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "rules": 8,
   "aliases": [],
   "keyFigures": [
     {
       "first": "Arthur",
       "last": "Jensen",
-      "role": "Educational psychologist whose 1969 article argued genetic causes of the Black-White IQ gap",
+      "role": "Educational psychologist whose 1969 article set out the hereditarian case that genes contribute to the Black–White IQ gap",
       "wikipedia": "https://en.wikipedia.org/wiki/Arthur_Jensen",
-      "source": "s2",
-      "quote": "Jensen asserted that educational programs designed to raise the IQs of African American children were largely ineffective because of African Americans' genetic limitations."
-    },
-    {
-      "first": "Richard",
-      "last": "Herrnstein",
-      "role": "Harvard psychologist, co-author of The Bell Curve",
-      "wikipedia": "https://en.wikipedia.org/wiki/Richard_Herrnstein",
-      "source": "s3",
-      "quote": "This view gained traction through the work of psychologists like Arthur Jensen and Richard Herrnstein, who argued for genetic explanations of racial IQ disparities."
-    },
-    {
-      "first": "Charles",
-      "last": "Murray",
-      "role": "Co-author of The Bell Curve",
-      "wikipedia": "https://en.wikipedia.org/wiki/Charles_Murray_(political_scientist)",
-      "source": "s2",
-      "quote": "His definitive statement, coauthored by Charles Murray, is The Bell Curve: Intelligence and Class Structure in American Life (1994)."
+      "evidence": [
+        {
+          "source": "s4",
+          "quote": "Jensen, A. R. (1969). Race and intelligence: The differences are real."
+        },
+        {
+          "source": "s4",
+          "quote": "Jensen, A. R. (1974). Race and intelligence: The case for genetics."
+        }
+      ]
     }
   ],
   "keyWorks": [
     {
-      "title": "The Bell Curve",
-      "author": "Richard J. Herrnstein and Charles Murray",
-      "wikipedia": "https://en.wikipedia.org/wiki/The_Bell_Curve",
-      "authorWikipedia": "https://en.wikipedia.org/wiki/Richard_Herrnstein",
-      "source": "s2",
-      "quote": "The Bell Curve: Intelligence and Class Structure in American Life (1994)"
-    },
-    {
-      "title": "How Much Can We Boost IQ and School Achievement?",
+      "title": "How Much Can We Boost IQ and Scholastic Achievement?",
       "author": "Arthur Jensen",
-      "wikipedia": null,
-      "authorWikipedia": "https://en.wikipedia.org/wiki/Arthur_Jensen",
-      "source": "s1",
-      "quote": "Arthur Jensen's lengthy article, \"How Much Can We Boost IQ and School Achievement?\""
+      "wikipedia": "https://en.wikipedia.org/wiki/Arthur_Jensen",
+      "evidence": [
+        {
+          "source": "s4",
+          "quote": "position on social class and racial differences in intelligence. Jensen dis- cussed race and IQ briefly, saying only that while cultural factors were clearly involved in causing the IS-point difference in average IQ between Black and White Americans, genes couldn't be ruled out. As for the arti- cle’s central question, “How Much Can We Boost IQ and Scholastic Achievement?”"
+        },
+        {
+          "source": "s4",
+          "quote": "cussed race and IQ briefly, saying only that while cultural factors were clearly involved in causing the IS-point difference in average IQ between Black and White Americans, genes couldn't be ruled out. As for the arti- cle’s central question, “How Much Can We Boost IQ and Scholastic Achievement?”"
+        }
+      ]
     }
   ],
   "wikipedia": "https://en.wikipedia.org/wiki/Race_and_intelligence",
-  "furtherReading": [
-    {
-      "title": "Intelligence and race (EBSCO Research Starters)",
-      "url": "https://www.ebsco.com/research-starters/social-sciences-and-humanities/intelligence-and-race",
-      "note": "Short reference overview of the debate from Galton to The Bell Curve"
-    },
-    {
-      "title": "Thirty years of research on race differences in cognitive ability",
-      "url": "https://www1.udel.edu/educ/gottfredson/30years/Rushton-Jensen30years.pdf",
-      "note": "The hereditarian case in its authors' own words"
-    }
-  ],
   "sources": [
     {
       "id": "s1",
@@ -73,20 +54,26 @@
       "usedFor": "Hereditarian review of the evidence; names Jensen 1969 and The Bell Curve"
     },
     {
-      "id": "s2",
-      "kind": "reference",
-      "title": "Intelligence and race (EBSCO Research Starters)",
-      "author": "Mathew J. Kanjirathinkal",
-      "url": "https://www.ebsco.com/research-starters/social-sciences-and-humanities/intelligence-and-race",
-      "usedFor": "Reference account: Galton, Jensen 1969, Herrnstein and Murray"
-    },
-    {
       "id": "s3",
       "kind": "reference",
       "title": "Psychology of race and intelligence (EBSCO Research Starters)",
       "author": "Derise E. Tolliver, Frank A. Salamone",
       "url": "https://www.ebsco.com/research-starters/health-and-medicine/psychology-race-and-intelligence",
       "usedFor": "Reference account of the hereditarian perspective and its key figures"
+    },
+    {
+      "id": "s4",
+      "kind": "secondary",
+      "title": "Intelligence, Race, and Genetics: Conversations with Arthur R. Jensen (2002)",
+      "author": "Frank Miele",
+      "url": "https://archive.org/details/frank-miele-intelligence-race-and-genetics-conversations-with"
+    },
+    {
+      "id": "s5",
+      "kind": "primary",
+      "title": "The Bell Curve: Intelligence and Class Structure in American Life (1994)",
+      "author": "Richard J. Herrnstein and Charles Murray",
+      "url": "https://archive.org/details/richard-j.-herrnstein-charles-murray-the-bell-curve-intelligence-and-class-struc"
     }
   ],
   "answers": {
@@ -236,13 +223,15 @@
     "emergency-suspend-protections": {"value":null,"rationale":"","sources":[]},
     "empower-international-orgs": {"value":null,"rationale":"","sources":[]},
     "encourage-eccentricity": {"value":null,"rationale":"","sources":[]},
+    "end-colonial-rule": {"value":null,"rationale":"","sources":[]},
     "end-foreign-alliances": {"value":null,"rationale":"","sources":[]},
-    "end-racial-preferences": {"value":null,"rationale":"","sources":[]},
+    "end-racial-preferences": {"value":1,"rationale":"The authors say they want to \"expand on our reasons for our optimism that the United Stares can do without it very well\", and call \"ending affirmative action as now practiced\" a change whose main objection is that it \"will take us back to the bad old days\". Support for ending it is stated but hedged, so +1.","sources":["s5"]},
     "entrenched-bill-of-rights": {"value":null,"rationale":"","sources":[]},
+    "enumerated-powers-only": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
     "equal-moral-worth": {"value":null,"rationale":"","sources":[]},
-    "equal-outcomes": {"value":null,"rationale":"","sources":[]},
+    "equal-outcomes": {"value":-1,"rationale":"The book says \"To the extent that the government has a role to play, it is to ensure equality of opportunity, not of outcome.\" Rejection of equal outcomes as the aim is stated, so -1.","sources":["s5"]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
     "ethnic-nation": {"value":null,"rationale":"","sources":[]},
     "ethnicity-statistics": {"value":null,"rationale":"","sources":[]},
@@ -388,6 +377,7 @@
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":null,"rationale":"","sources":[]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
@@ -405,7 +395,7 @@
     "natural-rulers": {"value":null,"rationale":"","sources":[]},
     "nature-as-capital": {"value":null,"rationale":"","sources":[]},
     "nature-intrinsic-value": {"value":null,"rationale":"","sources":[]},
-    "negative-income-tax": {"value":null,"rationale":"","sources":[]},
+    "negative-income-tax": {"value":1,"rationale":"The authors write that a strategy \"would replace the entire structure of federal transfers to individuals—income supplements, welfare, in-kind benefits, farm subsidies, and even social security —with a negative income tax of the kind proposed by Milton Friedman in Friedman 1962\", and say they are \"attracted to this strategy only if it replaces everything else\", so +1 with a condition.","sources":["s5"]},
     "neither-capitalism-nor-communism": {"value":null,"rationale":"","sources":[]},
     "never-kill-self-defence": {"value":null,"rationale":"","sources":[]},
     "night-watchman-state": {"value":null,"rationale":"","sources":[]},
@@ -423,6 +413,7 @@
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":null,"rationale":"","sources":[]},
@@ -504,6 +495,7 @@
     "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
     "racial-pride": {"value":null,"rationale":"","sources":[]},
     "racial-segregation-law": {"value":null,"rationale":"","sources":[]},
+    "racial-superiority": {"value":null,"rationale":"","sources":[]},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
     "reason-over-faith": {"value":null,"rationale":"","sources":[]},
@@ -572,7 +564,7 @@
     "sacrifice-heritage": {"value":null,"rationale":"","sources":[]},
     "same-sex-marriage": {"value":null,"rationale":"","sources":[]},
     "say-in-proportion-to-effect": {"value":null,"rationale":"","sources":[]},
-    "school-vouchers": {"value":null,"rationale":"","sources":[]},
+    "school-vouchers": {"value":1,"rationale":"The book says parents \"should support greater flexibility for parents to send their children to schools of their choosing, whether through vouchers, tax credits, or choice within the public schools.\" Support for choice, including vouchers, is stated, so +1.","sources":["s5"]},
     "scripture-inerrant": {"value":null,"rationale":"","sources":[]},
     "scripture-judged-by-women": {"value":null,"rationale":"","sources":[]},
     "second-chamber": {"value":null,"rationale":"","sources":[]},
@@ -587,6 +579,7 @@
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
@@ -664,6 +657,7 @@
     "voter-id": {"value":null,"rationale":"","sources":[]},
     "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
     "war-builds-character": {"value":null,"rationale":"","sources":[]},
+    "war-by-public-vote": {"value":null,"rationale":"","sources":[]},
     "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
     "welfare-for-citizens": {"value":null,"rationale":"","sources":[]},
     "widespread-small-property": {"value":null,"rationale":"","sources":[]},
@@ -689,8 +683,64 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "summary": "Race and intelligence here is the hereditarian claim that average IQ differences between racial groups, mainly Black and White Americans, have a substantial genetic cause, from Jensen's 1969 article to The Bell Curve and Rushton and Jensen's 2005 review. Its authors treat race as a meaningful biological category and conclude that equal outcomes shouldn't be expected barring discrimination. They draw policy conclusions such as doubts about compensatory education and scaling back affirmative action. Its sources record little else, so most statements are unanswered.",
   "notFound": [],
-  "missingStatements": [],
-  "notes": "Critics' accounts (environmentalist reviews) were not used for answers. Positions of the movement's adherents on immigration, segregation or eugenics are not stated in the defining sources."
+  "passes": [
+    {
+      "auditor": "claude-sonnet-5-5",
+      "auditedAt": "2026-11-24"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-12-03",
+      "gapException": "more than one key figure, so each figure can belong to one ideology (Brandon, 2026-12-02)"
+    }
+  ],
+  "summary": "The hereditarian strand holds that individual differences in IQ are largely heritable and that part of the mean Black–White IQ gap in the United States has a genetic component rather than being purely cultural. From this it concludes that compensatory educational programmes have largely failed to raise the IQs or school achievement of disadvantaged children. Arthur Jensen's 1969 Harvard Educational Review article and Herrnstein and Murray's The Bell Curve (1994) are its central texts, and its proponents draw policy conclusions on school choice, affirmative action and welfare.",
+  "scope": "The hereditarian strand of the race-and-intelligence debate: the thesis, from Jensen's 1969 article to Herrnstein and Murray's The Bell Curve, that genetic differences contribute to the mean IQ gap between Black and White Americans and that compensatory education therefore cannot close it, together with the policy recommendations its proponents draw. It excludes the culture-only and environmentalist positions, the critics' accounts of the history of IQ testing and immigration law, and the wider literature on intelligence that does not address group differences.",
+  "furtherReading": [
+    {
+      "title": "Intelligence and race (EBSCO Research Starters)",
+      "url": "https://www.ebsco.com/research-starters/social-sciences-and-humanities/intelligence-and-race",
+      "note": "Reference overview of Jensen's 1969 article and The Bell Curve, with the critics' objections"
+    },
+    {
+      "title": "The Tainted Sources of The Bell Curve (Charles Lane, The New York Review of Books, 1994)",
+      "url": "https://www.nybooks.com/articles/1994/12/01/the-tainted-sources-of-the-bell-curve/",
+      "note": "A critical review of the book's sources, for the opposing side"
+    },
+    {
+      "title": "Intelligence: Knowns and Unknowns",
+      "url": "https://webspace.ship.edu/cgboer/iku.html",
+      "note": "The American Psychological Association task force report on intelligence and race, which takes a more cautious view than the hereditarian one"
+    }
+  ],
+  "missingStatements": [
+    {
+      "id": "compensatory-education-fails",
+      "theme": "society",
+      "text": "Compensatory education programmes fail to raise disadvantaged children's IQ scores.",
+      "agree": "Compensatory education has been tried and has failed to raise the IQ or school achievement of disadvantaged children, so it should not be relied on to close group gaps.",
+      "disagree": "Compensatory education programmes do raise disadvantaged children's IQ scores.",
+      "note": "Whether compensatory education programmes raise disadvantaged children's IQ scores.",
+      "icon": "📚",
+      "value": -2,
+      "rationale": "Jensen's 1969 article counts compensatory education's failure among its three conclusions, and Jensen repeats it in the Miele interview: \"compensatory educational programs have proved generally ineffective in raising the IQs or school achievement of individuals\" (s1) and \"I am even less optimistic today than I was in 1969 about the ability of compensatory educational programs to markedly or permanently raise either the IQ or school achievement\" (s4). Both are direct and forceful, so -2.",
+      "evidence": [
+        {
+          "source": "s1",
+          "quote": "compensatory educational programs have proved generally ineffective in raising the IQs or school achievement of individuals"
+        },
+        {
+          "source": "s4",
+          "quote": "I am even less optimistic today than I was in 1969 about the ability of compensatory educational programs to markedly or permanently raise either the IQ or school achievement"
+        }
+      ],
+      "sources": [
+        "s1",
+        "s4"
+      ],
+      "nearestExisting": [],
+      "otherSides": "Environmentalist and culture-only accounts of the IQ gap, and advocates of compensatory programmes such as Head Start, would answer this statement the other way."
+    }
+  ]
 }
