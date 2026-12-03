@@ -358,7 +358,7 @@ const TOOLS = {
     },
   },
   mark_done: {
-    description: "Marks your audit finished, once you have searched for every statement the statements tool lists. The driver then validates the draft and sends back what to fix.",
+    description: "Marks your audit finished, once you have searched for every statement the statements tool lists. A statement you searched and found nothing for needs no null answer: whatever is still listed is left null. The driver then validates the draft and sends back what to fix.",
     schema: {}, call: () => { fs.writeFileSync(path.join(OUTDIR, `${ID}.done`), ""); return { text: "marked done: end your turn" }; },
   },
   report_issue: {
