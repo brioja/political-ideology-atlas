@@ -1,33 +1,12 @@
 {
   "id": "social-liberalism",
   "name": "Social liberalism",
-  "auditedAt": "2026-11-12",
-  "auditor": "claude-sonnet-5-5",
-  "summary": "Social liberalism keeps the liberal commitment to individual freedom, equal rights and representative government, but holds that real freedom needs favorable social and economic conditions. It therefore backs a mixed, regulated market economy, a welfare state, progressive taxation and action against poverty, while rejecting revolutionary socialism and central planning.",
-  "scope": "The new-liberal / social-liberal tradition as the Stanford Encyclopedia of Philosophy's entry on liberalism describes it (the 'new', 'revisionist', 'welfare state' or 'social justice' liberalism): T. H. Green, L. T. Hobhouse (Liberalism, 1911), J. A. Hobson, Keynes and Beveridge, and the egalitarian liberalism of John Rawls that the same entry ties to it. It excludes classical and neoliberal market liberalism, and social democracy proper. Where these thinkers say nothing, the statement is null; adherents' party programmes and the 1906-14 Liberal governments are not used as the ideology's own record, because the Liberals governed as one party among others.",
-  "wikipedia": "https://en.wikipedia.org/wiki/Social_liberalism",
-  "furtherReading": [
-    {
-      "title": "Social liberalism (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Social_liberalism",
-      "note": "Overview of the history, thinkers and parties of social liberalism."
-    },
-    {
-      "title": "Liberalism (Stanford Encyclopedia of Philosophy)",
-      "url": "https://plato.stanford.edu/entries/liberalism/",
-      "note": "Covers the new liberals and the shift to an active state."
-    },
-    {
-      "title": "Liberalism by L. T. Hobhouse (1911), excerpt",
-      "url": "https://sourcebooks.web.fordham.edu/mod/1911hobhouse.asp",
-      "note": "A founding text of the tradition, readable online."
-    },
-    {
-      "title": "John Rawls (Stanford Encyclopedia of Philosophy)",
-      "url": "https://plato.stanford.edu/entries/rawls/",
-      "note": "Guide to justice as fairness, the best-known modern statement."
-    }
+  "auditedAt": "2026-12-03",
+  "auditor": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
   ],
+  "wikipedia": "https://en.wikipedia.org/wiki/Social_liberalism",
   "sources": [
     {
       "id": "s1",
@@ -37,24 +16,6 @@
       "author": "L. T. Hobhouse",
       "url": "https://sourcebooks.web.fordham.edu/mod/1911hobhouse.asp",
       "usedFor": "Excerpt of Hobhouse; earlier answers cited it, the full text (s5) now carries the evidence."
-    },
-    {
-      "id": "s2",
-      "kind": "scholarly",
-      "evidence": "words",
-      "title": "Liberalism",
-      "author": "Stanford Encyclopedia of Philosophy",
-      "url": "https://plato.stanford.edu/entries/liberalism/",
-      "usedFor": "Defines the 'new liberalism' and ties Green, Hobhouse, Hobson, Keynes, Beveridge and Rawls to it."
-    },
-    {
-      "id": "s4",
-      "kind": "scholarly",
-      "evidence": "words",
-      "title": "John Rawls",
-      "author": "Stanford Encyclopedia of Philosophy",
-      "url": "https://plato.stanford.edu/entries/rawls/",
-      "usedFor": "Rawlsian liberties, difference principle, guaranteed minimum and health care, property-owning democracy, Law of Peoples, public reason."
     },
     {
       "id": "s5",
@@ -82,15 +43,6 @@
       "author": "Bartłomiej Kossakowski-Kisiel (Paedagogia Christiana 1/51, 2023)",
       "url": "https://apcz.umk.pl/PCh/article/download/45605/36246",
       "usedFor": "Names social liberalism and defines it through the New Liberals and Hobhouse."
-    },
-    {
-      "id": "s7",
-      "kind": "primary",
-      "evidence": "words",
-      "title": "The Morals of Economic Internationalism (1920)",
-      "author": "J. A. Hobson",
-      "url": "https://www.gutenberg.org/ebooks/29881",
-      "usedFor": "Hobson on free commerce, tariffs and economic nationalism."
     }
   ],
   "answers": {
@@ -100,7 +52,7 @@
     "abolish-hereditary-privilege": {"value":1,"rationale":"Hobhouse (ch. II) attacks reserving offices and education for those of rank and the privileges of class.","sources":["s5"]},
     "abolish-income-tax": {"value":-2,"rationale":"Hobhouse (ch. VIII) supports taxing incomes by a progressive super-tax and shifting taxation toward unearned wealth, not abolishing income tax.","sources":["s5"]},
     "abolish-ip": {"value":null,"rationale":"","sources":[]},
-    "abolish-legal-marriage": {"value":null,"rationale":"","sources":[]},
+    "abolish-legal-marriage": {"value":-2,"rationale":"Hobhouse wants marriage placed in law \"as far as the law is concerned on a purely contractual basis\", with its sacramental side left to religion (ch. II, Domestic Liberty). He therefore favours legal recognition of marriage.","sources":["s5"]},
     "abolish-money-wages": {"value":null,"rationale":"","sources":[]},
     "abolish-police-prisons": {"value":null,"rationale":"","sources":[]},
     "abolish-rental-housing": {"value":null,"rationale":"","sources":[]},
@@ -184,7 +136,7 @@
     "consumerism-harmful": {"value":null,"rationale":"","sources":[]},
     "cooperative-communities": {"value":null,"rationale":"","sources":[]},
     "corporate-influence": {"value":null,"rationale":"","sources":[]},
-    "corporatist-bargaining": {"value":null,"rationale":"","sources":[]},
+    "corporatist-bargaining": {"value":1,"rationale":"Hobhouse describes wages \"settled by collective agreement through the agency of a joint board\" and says wages boards \"establish a legal minimum wage in scheduled industries which will undoubtedly grow in number\" (chapter IV, Laissez-faire); he presents this as the direction of development, not as a rule he prescribes.","sources":["s5"]},
     "correct-racial-injustice": {"value":null,"rationale":"","sources":[]},
     "country-wealth-only-from-land": {"value":null,"rationale":"","sources":[]},
     "courts-bound-by-majority": {"value":-1,"rationale":"Hobhouse (ch. IX) notes democracy is rule by majority, not by universal consent, and proposes a second chamber and referendum as brakes on a headstrong majority.","sources":["s5"]},
@@ -202,11 +154,11 @@
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
     "defend-planned-state": {"value":null,"rationale":"","sources":[]},
     "defensive-jihad-duty": {"value":null,"rationale":"","sources":[]},
-    "deference-to-leading-power": {"value":null,"rationale":"","sources":[]},
+    "deference-to-leading-power": {"value":-1,"rationale":"Hobhouse says \"the general tendency of Liberalism is to favour autonomy\" for nations (ch. II, Local, Racial, and National Liberty). He does not discuss formal submission to a dominant power in particular.","sources":["s5"]},
     "delink-world-market": {"value":null,"rationale":"","sources":[]},
     "democracy-becomes-oligarchy": {"value":null,"rationale":"","sources":[]},
     "democracy-best": {"value":1,"rationale":"Hobhouse (ch. IX) makes democracy the necessary basis of the Liberal idea, while admitting that some liberty and justice might be better secured by a limited franchise or a good despotism.","sources":["s5"]},
-    "democracy-is-procedure": {"value":null,"rationale":"","sources":[]},
+    "democracy-is-procedure": {"value":-1,"rationale":"Hobhouse says democracy \"depends not only on adult suffrage and the supremacy of the elected legislature\" but also on intermediate organisations (chapter IX, The Future of Liberalism).","sources":["s5"]},
     "democracy-needs-political-clash": {"value":null,"rationale":"","sources":[]},
     "democratic-peace": {"value":null,"rationale":"","sources":[]},
     "dense-cities": {"value":null,"rationale":"","sources":[]},
@@ -219,9 +171,9 @@
     "discourage-race-mixing": {"value":null,"rationale":"","sources":[]},
     "disparate-impact-discrimination": {"value":null,"rationale":"","sources":[]},
     "disputed-territory-plebiscite": {"value":null,"rationale":"","sources":[]},
-    "distinct-gender-roles": {"value":null,"rationale":"","sources":[]},
+    "distinct-gender-roles": {"value":-2,"rationale":"Hobhouse says restrictions of sex are \"in every respect parallel to restrictions of class\", and that to \"secure them both is of the essence of Liberalism\" (ch. II, Social Liberty). Sex restrictions are acceptable only where a test of fitness excludes a person.","sources":["s5"]},
     "distribute-by-need": {"value":-1,"rationale":"Hobhouse (ch. VIII) ties each person's reward to the function they perform, with public provision only for primary needs, not distribution by need.","sources":["s5"]},
-    "distribution-by-process": {"value":1,"rationale":"The Stanford entry on liberalism reports Nozick classing Rawls's difference principle as a pattern principle that puts no weight on who produced the goods.","sources":["s2"]},
+    "distribution-by-process": {"value":null,"rationale":"","sources":[]},
     "diversity-weakens-cohesion": {"value":null,"rationale":"","sources":[]},
     "divine-source-of-authority": {"value":null,"rationale":"","sources":[]},
     "divinely-chosen-superior-people": {"value":null,"rationale":"","sources":[]},
@@ -232,7 +184,7 @@
     "duties-before-rights": {"value":null,"rationale":"","sources":[]},
     "dynastic-succession": {"value":null,"rationale":"","sources":[]},
     "economic-freedom": {"value":null,"rationale":"","sources":[]},
-    "economic-self-sufficiency": {"value":-2,"rationale":"Hobhouse (ch. IX) lists protection and fiscal preference binding the colonies among the reactionary imperial programme, and Hobson (ch. on economic nationalism) condemns economic nationalism and closed economic blocs.","sources":["s5","s7"]},
+    "economic-self-sufficiency": {"value":-1,"rationale":"Hobhouse describes the imperial programme he opposes as \"the Imperial reaction\", including \"to bind the colonies to us by ties of fiscal preference, and to establish the great commercial interests on the basis of protection\". He does not address a closed bloc outside trade directly, so the answer is -1.","sources":["s5"]},
     "economy-in-majority-hands": {"value":null,"rationale":"","sources":[]},
     "educated-out-of-touch": {"value":null,"rationale":"","sources":[]},
     "elective-rulers": {"value":null,"rationale":"","sources":[]},
@@ -240,13 +192,15 @@
     "emergency-suspend-protections": {"value":-2,"rationale":"Hobhouse (ch. II) cites martial-law executions and the suspension of ordinary guarantees of trial as the arbitrary government Liberalism attacked.","sources":["s5"]},
     "empower-international-orgs": {"value":null,"rationale":"","sources":[]},
     "encourage-eccentricity": {"value":null,"rationale":"","sources":[]},
+    "end-colonial-rule": {"value":0,"rationale":"Hobhouse says \"There must also be colonial freedom\" for colonies capable of \"developing with freedom into true nationhood\" (ch. IV, Cobden's school), but on colonies with a \"coloured\" population he writes that \"a semi-despotic system\" may be the best that can be devised (ch. IX). Both views are in one text and it does not settle the question.","sources":["s5"]},
     "end-foreign-alliances": {"value":null,"rationale":"","sources":[]},
     "end-racial-preferences": {"value":null,"rationale":"","sources":[]},
     "entrenched-bill-of-rights": {"value":null,"rationale":"","sources":[]},
+    "enumerated-powers-only": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
     "equal-moral-worth": {"value":2,"rationale":"Hobhouse (ch. II) insists on one law for government and subjects, noble and commoner, rich and poor.","sources":["s5"]},
-    "equal-outcomes": {"value":-1,"rationale":"Hobhouse (ch. VIII) defines economic equality as equating reward with social function, not equal rewards, and the Stanford entry on liberalism reports Rawls allowing only inequalities that best serve the least advantaged.","sources":["s5","s2"]},
+    "equal-outcomes": {"value":null,"rationale":"","sources":[]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
     "ethnic-nation": {"value":-1,"rationale":"Hobhouse (ch. II) says race is wrongly confused with nationality and points to Canada, where French and British fused into one nation despite differences.","sources":["s5"]},
     "ethnicity-statistics": {"value":null,"rationale":"","sources":[]},
@@ -259,17 +213,18 @@
     "expand-nuclear": {"value":null,"rationale":"","sources":[]},
     "experts-over-public": {"value":-1,"rationale":"Hobhouse (ch. IX) says the best and wisest must carry a convinced public rather than impose laws, because no one can permanently stand irresponsible power.","sources":["s5"]},
     "extrajudicial-killing": {"value":-2,"rationale":"Hobhouse (ch. II) names executions without regular trial, as under martial law, among the arbitrary acts Liberalism attacked.","sources":["s5"]},
-    "family-wage": {"value":null,"rationale":"","sources":[]},
+    "family-wage": {"value":2,"rationale":"Hobhouse says the living wage \"ought, we think, to cover not only the food and clothing of wife and children\" and the risks of sickness and unemployment (chapter VIII, Economic Liberalism).","sources":["s5"]},
     "farm-price-support": {"value":null,"rationale":"","sources":[]},
     "femininity-compatible-with-feminism": {"value":null,"rationale":"","sources":[]},
     "filial-duty": {"value":null,"rationale":"","sources":[]},
     "financial-transactions-tax": {"value":null,"rationale":"","sources":[]},
     "fiscal-rules-binding": {"value":null,"rationale":"","sources":[]},
     "flat-income-tax": {"value":-2,"rationale":"Hobhouse (ch. VIII) supports a rapidly increasing super-tax on large incomes, which a single flat rate would exclude.","sources":["s5"]},
-    "force-to-prevent-secession": {"value":null,"rationale":"","sources":[]},
+    "force-to-prevent-secession": {"value":-1,"rationale":"Hobhouse says it is \"of the essence of Liberalism to oppose the use of force, the basis of\" tyranny (ch. II, International Liberty). He does not discuss secession itself.","sources":["s5"]},
     "force-without-un": {"value":null,"rationale":"","sources":[]},
     "foreign-land-ownership": {"value":null,"rationale":"","sources":[]},
     "foreign-partition-plot": {"value":null,"rationale":"","sources":[]},
+    "foreign-policy-non-interference": {"value":null,"rationale":"","sources":[]},
     "foreign-residents-local-vote": {"value":null,"rationale":"","sources":[]},
     "foreign-takeover-block": {"value":null,"rationale":"","sources":[]},
     "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[]},
@@ -277,8 +232,8 @@
     "free-basic-services-for-all": {"value":null,"rationale":"","sources":[]},
     "free-economic-experiment": {"value":null,"rationale":"","sources":[]},
     "free-public-college": {"value":null,"rationale":"","sources":[]},
-    "free-trade": {"value":1,"rationale":"Hobhouse (ch. II, IX) holds that tariffs obstruct enterprise and create inequality and that Liberalism will always fight for free exchange, and Hobson argues the world market is expansible so one nation's gain is not another's loss.","sources":["s5","s7"]},
-    "free-trade-promotes-peace": {"value":1,"rationale":"Hobhouse (ch. IV) records the Liberal case that free trade meant peace by removing national antagonisms, and Hobson argues that tariff bargaining embroils governments in traders' conflicts.","sources":["s5","s7"]},
+    "free-trade": {"value":1,"rationale":"Hobhouse says \"the tariff was not merely an obstruction to free enterprise, but a source of inequality as between trade and trade\", and that \"the Liberal movement is at once an attack on an obstruction and on an inequality\". He presents free trade as the Liberal remedy, but does not state that free trade benefits everyone, nor the long-run claim, so the answer is +1.","sources":["s5"]},
+    "free-trade-promotes-peace": {"value":null,"rationale":"","sources":[]},
     "freedom-as-non-domination": {"value":2,"rationale":"Hobhouse (ch. II) calls a person who stands at another's caprice a slave and says a free person is controlled only by rules binding all.","sources":["s5"]},
     "freedom-is-self-government-of-desire": {"value":null,"rationale":"","sources":[]},
     "freedom-to-discriminate": {"value":null,"rationale":"","sources":[]},
@@ -294,6 +249,7 @@
     "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
     "gradual-change": {"value":1,"rationale":"Hobhouse (ch. VIII) concludes that progress is more continuous and secure when problems are met piecemeal by cautious experiment than by destroying everything to erect a complete system.","sources":["s5"]},
+    "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":-1,"rationale":"Hobhouse (ch. VII) declines Mill's self-regarding distinction, holding that a person's own good concerns the community, though compulsion cannot form character, and he allows tutelage of the drunkard and feeble-minded.","sources":["s5"]},
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
@@ -320,11 +276,12 @@
     "indigenous-land-authority": {"value":null,"rationale":"","sources":[]},
     "indigenous-political-leadership": {"value":null,"rationale":"","sources":[]},
     "indirect-election": {"value":null,"rationale":"","sources":[]},
-    "individual-pension-accounts": {"value":null,"rationale":"","sources":[]},
+    "individual-pension-accounts": {"value":-1,"rationale":"Hobhouse says that in old age the State has, \"acting, as I think, upon a sounder principle, taken the burden upon itself,\" and that \"The pension system throws over the test of destitution\" (ch. VIII, Economic Liberalism). He does not discuss individual savings accounts.","sources":["s5"]},
     "individual-rights-only": {"value":null,"rationale":"","sources":[]},
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
+    "initiating-nondefensive-force-unjustified": {"value":1,"rationale":"Hobhouse says \"It is of the essence of Liberalism to oppose the use of force, the basis of all tyranny\" (chapter II, section 8); the defence exception is not stated.","sources":["s5"]},
     "institutions-fit-civilization": {"value":null,"rationale":"","sources":[]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":null,"rationale":"","sources":[]},
@@ -335,7 +292,7 @@
     "intervene-in-bloc": {"value":null,"rationale":"","sources":[]},
     "islam-incompatible": {"value":null,"rationale":"","sources":[]},
     "jewish-state-israel": {"value":null,"rationale":"","sources":[]},
-    "job-guarantee": {"value":null,"rationale":"","sources":[]},
+    "job-guarantee": {"value":1,"rationale":"Hobhouse says a decent livelihood must mean \"assured of continuous employment at a living wage, or, as an alternative, of public assistance\" (chapter VIII); the state as employer of last resort is not named.","sources":["s5"]},
     "keep-colonial-borders": {"value":null,"rationale":"","sources":[]},
     "keep-nuclear-weapons": {"value":null,"rationale":"","sources":[]},
     "keep-public-institutions-small": {"value":null,"rationale":"","sources":[]},
@@ -347,7 +304,7 @@
     "land-use-tenure": {"value":null,"rationale":"","sources":[]},
     "land-value-tax": {"value":null,"rationale":"","sources":[]},
     "language-defines-nation": {"value":null,"rationale":"","sources":[]},
-    "laws-from-scripture": {"value":-2,"rationale":"The Stanford entry on liberalism describes Rawls's political liberalism as a framework neutral between controversial comprehensive doctrines, which excludes law founded on one scripture.","sources":["s2"]},
+    "laws-from-scripture": {"value":null,"rationale":"","sources":[]},
     "leader-cult": {"value":null,"rationale":"","sources":[]},
     "left-right-obsolete": {"value":null,"rationale":"","sources":[]},
     "legal-duty-to-work": {"value":null,"rationale":"","sources":[]},
@@ -375,22 +332,26 @@
     "means-match-ends": {"value":null,"rationale":"","sources":[]},
     "media-academia-power": {"value":null,"rationale":"","sources":[]},
     "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
+    "military-force-beyond-defence": {"value":-2,"rationale":"Hobhouse says \"It is of the essence of Liberalism to oppose the use of force, the basis of all tyranny\" (chapter II, section 8, International Liberty).","sources":["s5"]},
+    "military-force-for-human-rights": {"value":-1,"rationale":"Hobhouse says \"It is of the essence of Liberalism to oppose the use of force, the basis of all tyranny\" (ch. II, International Liberty). He does not address force used to protect rights abroad in particular.","sources":["s5"]},
     "military-guardian-role": {"value":null,"rationale":"","sources":[]},
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
-    "military-superiority": {"value":null,"rationale":"","sources":[]},
+    "military-superiority": {"value":-1,"rationale":"Hobhouse says \"It is one of its practical necessities to withstand the tyranny of armaments\" (chapter II, section 8, International Liberty).","sources":["s5"]},
     "minority-conspiracy": {"value":null,"rationale":"","sources":[]},
     "minority-language-support": {"value":null,"rationale":"","sources":[]},
-    "minority-territorial-autonomy": {"value":null,"rationale":"","sources":[]},
+    "minority-territorial-autonomy": {"value":1,"rationale":"Hobhouse says \"the general tendency of Liberalism is to favour autonomy\" (ch. II, Local, Racial, and National Liberty) and that devolution and local government \"are of the essence of democratic progress\" (ch. IX). He does not address minority-majority regions in particular.","sources":["s5"]},
     "minority-veto": {"value":-2,"rationale":"Hobhouse (ch. VII) holds that state compulsion is justified where one person's non-conformity wrecks the purpose of others, since uniformity is sometimes needed.","sources":["s5"]},
     "mixed-constitution": {"value":null,"rationale":"","sources":[]},
     "mixed-public-service-providers": {"value":null,"rationale":"","sources":[]},
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":-1,"rationale":"Hobhouse (ch. VIII) says every function needs remuneration that stimulates it and that no Socialism ignoring the personal incentive could last.","sources":["s5"]},
+    "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
     "more-religion-public": {"value":null,"rationale":"","sources":[]},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":1,"rationale":"Hobhouse (ch. VII) cites the municipal tramway running beside private buses as a legitimate form of collective action that leaves private choice open.","sources":["s5"]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
+    "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
     "nation-first": {"value":-1,"rationale":"Hobhouse (ch. IX) holds that the cause of democracy is bound up with internationalism, that the world's unity must be reflected in political institutions, and that national emulation should turn from armaments to contributions to civilization.","sources":["s5"]},
     "national-church-status": {"value":null,"rationale":"","sources":[]},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
@@ -417,10 +378,11 @@
     "no-foreign-bases": {"value":null,"rationale":"","sources":[]},
     "no-land-for-peace": {"value":null,"rationale":"","sources":[]},
     "no-nuclear-weapons-on-territory": {"value":null,"rationale":"","sources":[]},
-    "no-religion-state-schools": {"value":null,"rationale":"","sources":[]},
+    "no-religion-state-schools": {"value":2,"rationale":"Hobhouse says the period of industrial legislation \"has seen as determined a resistance to anything like the establishment of doctrinal religious teaching by a State authority\", and links the \"severance of religious worship and doctrinal teaching\" from State control to the same conception of liberty (ch. VII, The State and the Individual).","sources":["s5"]},
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
+    "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
     "one-party-rule": {"value":-2,"rationale":"Hobhouse (ch. IX) founds democracy on a common will formed by every grown-up person and holds government answerable to the community, which excludes an exclusive ruling party.","sources":["s5"]},
@@ -454,6 +416,7 @@
     "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
     "political-decisions-consensus": {"value":null,"rationale":"","sources":[]},
     "political-elite-corrupt": {"value":null,"rationale":"","sources":[]},
+    "political-violence-legitimate": {"value":null,"rationale":"","sources":[]},
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
@@ -461,6 +424,7 @@
     "population-causes-poverty": {"value":null,"rationale":"","sources":[]},
     "population-transfer": {"value":null,"rationale":"","sources":[]},
     "positive-liberty": {"value":2,"rationale":"Hobhouse (ch. VII, VIII) holds that nominal freedom from legal restraint can impair real freedom and that liberty needs economic conditions, and the Stanford entry on Green presents the same positive-freedom case.","sources":["s5","s6"]},
+    "power-shapes-accepted-knowledge": {"value":null,"rationale":"","sources":[]},
     "power-sharing-divided-societies": {"value":null,"rationale":"","sources":[]},
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
@@ -470,7 +434,7 @@
     "price-controls-essentials": {"value":null,"rationale":"","sources":[]},
     "price-controls-fight-inflation": {"value":null,"rationale":"","sources":[]},
     "price-stability-first": {"value":null,"rationale":"","sources":[]},
-    "priority-to-poor": {"value":1,"rationale":"Hobhouse (ch. VIII) calls the prevention of suffering from lack of adequate comforts the prime justification of public expenditure, and the Stanford entry on liberalism reports Rawls ranking the least advantaged first among inequalities.","sources":["s5","s2"]},
+    "priority-to-poor": {"value":null,"rationale":"","sources":[]},
     "private-courts-defense": {"value":-2,"rationale":"Hobhouse (ch. II) makes impartial law, independent courts and cheap accessible procedure the first condition of liberty, enforced by the community against private coercion.","sources":["s5"]},
     "production-for-use": {"value":null,"rationale":"","sources":[]},
     "profit-exploitation": {"value":null,"rationale":"","sources":[]},
@@ -479,7 +443,7 @@
     "promote-ethnic-return-migration": {"value":null,"rationale":"","sources":[]},
     "promulgated-standing-laws": {"value":2,"rationale":"Hobhouse (ch. II) makes government by fixed rules of law, applied impartially through independent courts, the first condition of liberty.","sources":["s5"]},
     "pronatalist-incentives": {"value":null,"rationale":"","sources":[]},
-    "property-franchise": {"value":null,"rationale":"","sources":[]},
+    "property-franchise": {"value":-1,"rationale":"Hobhouse says \"an impression of existing inertness or ignorance is not a sufficient reason for withholding responsible government or restricting the area of the suffrage\" (chapter IX), so he treats class-based restriction as needing a well-grounded case.","sources":["s5"]},
     "property-fundamental": {"value":-1,"rationale":"Hobhouse (ch. VIII) denies that property rights are conferred by nature, calls the basis of property social, and gives the state an overlordship over property, though he still protects the individual's earnings.","sources":["s5"]},
     "property-sabotage-justified": {"value":null,"rationale":"","sources":[]},
     "property-serves-common-good": {"value":2,"rationale":"Hobhouse (ch. VIII) holds that the basis of property is social and defines individual rights in terms of the common good, restoring the social conception of property.","sources":["s5"]},
@@ -489,6 +453,7 @@
     "public-money-creation": {"value":null,"rationale":"","sources":[]},
     "public-ownership": {"value":null,"rationale":"","sources":[]},
     "public-service-media": {"value":null,"rationale":"","sources":[]},
+    "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
     "punish-blasphemy": {"value":null,"rationale":"","sources":[]},
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
     "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
@@ -499,12 +464,14 @@
     "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
     "racial-pride": {"value":null,"rationale":"","sources":[]},
     "racial-segregation-law": {"value":-2,"rationale":"Hobhouse (ch. II) demands one impartial law for all and says there can be no question as to Liberalism's attitude to elementary rights regardless of race.","sources":["s5"]},
+    "racial-superiority": {"value":null,"rationale":"","sources":[]},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":2,"rationale":"Hobhouse (ch. VIII) holds that the conditions of social efficiency mark a minimum of industrial remuneration, that the living wage should cover a family and its risks, and that the state must secure it where the market does not.","sources":["s5"]},
     "reason-over-faith": {"value":null,"rationale":"","sources":[]},
     "recall-officials": {"value":null,"rationale":"","sources":[]},
     "recallable-delegates": {"value":null,"rationale":"","sources":[]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
+    "recognize-territorial-claims-from-conquest": {"value":null,"rationale":"","sources":[]},
     "reduce-immigration": {"value":null,"rationale":"","sources":[]},
     "refugee-return": {"value":null,"rationale":"","sources":[]},
     "refuse-lender-austerity": {"value":null,"rationale":"","sources":[]},
@@ -537,7 +504,7 @@
     "resist-oppression-despite-death": {"value":null,"rationale":"","sources":[]},
     "resources-common-ownership": {"value":1,"rationale":"Hobhouse (ch. VIII) holds that the advantages of the soil itself, being no one's labour, should fall to the community.","sources":["s5"]},
     "restore-past-order": {"value":null,"rationale":"","sources":[]},
-    "restrict-conversion": {"value":null,"rationale":"","sources":[]},
+    "restrict-conversion": {"value":-1,"rationale":"Hobhouse holds that \"worship is free as far as it is the expression of personal devotion\" and that expression is free, so he does not favour legal limits on religious persuasion (ch. II, Personal Liberty). He does not discuss conversion specifically.","sources":["s5"]},
     "restrict-foreign-funding": {"value":null,"rationale":"","sources":[]},
     "restrict-freedoms-for-growth": {"value":null,"rationale":"","sources":[]},
     "restrict-hate-speech": {"value":null,"rationale":"","sources":[]},
@@ -552,6 +519,7 @@
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
     "reunify-divided-nation": {"value":null,"rationale":"","sources":[]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
+    "revolution-legitimate": {"value":null,"rationale":"","sources":[]},
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
@@ -579,7 +547,8 @@
     "sex-ed-in-schools": {"value":null,"rationale":"","sources":[]},
     "sex-socially-constructed": {"value":null,"rationale":"","sources":[]},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
-    "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
+    "shared-marital-authority": {"value":1,"rationale":"Hobhouse describes the liberation of the family from a model in which \"the husband was within wide limits absolute lord of the person and property of wife and children\" (ch. II, Domestic Liberty). He does not state equal authority within marriage in terms.","sources":["s5"]},
+    "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":1,"rationale":"Hobhouse (ch. VIII, IX) makes the common good grounded in a common will and harmony his unifying principle, against a politics of competing interests.","sources":["s5"]},
@@ -603,14 +572,14 @@
     "spiritual-nature": {"value":null,"rationale":"","sources":[]},
     "state-arms-monopoly": {"value":null,"rationale":"","sources":[]},
     "state-as-business": {"value":null,"rationale":"","sources":[]},
-    "state-class-instrument": {"value":-2,"rationale":"Hobhouse (ch. VII) treats the community as arbiter between conflicting interests, and the Stanford entry on liberalism quotes Hobson on elected officials as representatives of the community.","sources":["s2","s5"]},
+    "state-class-instrument": {"value":null,"rationale":"","sources":[]},
     "state-directs-investment": {"value":null,"rationale":"","sources":[]},
     "state-finances-worker-businesses": {"value":null,"rationale":"","sources":[]},
     "state-harmful": {"value":-2,"rationale":"Hobhouse (ch. II, VII) argues that law and state coercion against private coercion are conditions of liberty, so there is no case for abolishing the state.","sources":["s5"]},
     "state-laws-apply-online": {"value":null,"rationale":"","sources":[]},
-    "state-promotes-atheism": {"value":-2,"rationale":"The Stanford entry on liberalism describes Rawls's political liberalism as neutral between controversial comprehensive doctrines, religious or not.","sources":["s2"]},
+    "state-promotes-atheism": {"value":null,"rationale":"","sources":[]},
     "state-strengthens-encirclement": {"value":null,"rationale":"","sources":[]},
-    "state-supports-good-ways-of-life": {"value":-1,"rationale":"The Stanford entry on liberalism describes Rawls's political liberalism as a framework neutral between controversial comprehensive doctrines, not one that backs ways of life the state judges good.","sources":["s2"]},
+    "state-supports-good-ways-of-life": {"value":null,"rationale":"","sources":[]},
     "stay-neutral-between-blocs": {"value":null,"rationale":"","sources":[]},
     "strong-leader": {"value":-1,"rationale":"Hobhouse (ch. IX) holds that hardly anyone is wise enough to stand irresponsible power, that leadership must win a convinced people, and that elected legislatures and fixed law constrain government.","sources":["s5"]},
     "student-debt-relief": {"value":null,"rationale":"","sources":[]},
@@ -618,14 +587,15 @@
     "subordinate-church-to-state": {"value":null,"rationale":"","sources":[]},
     "suppress-opposition": {"value":-2,"rationale":"Hobhouse (ch. II, IX) makes liberty of thought, speech and peaceable discussion basic and a responsible government answerable to a free electorate.","sources":["s5"]},
     "surveillance-ok": {"value":null,"rationale":"","sources":[]},
-    "targeted-social-spending": {"value":null,"rationale":"","sources":[]},
-    "tariffs-protect-industry": {"value":-2,"rationale":"Hobhouse (ch. II) calls the tariff an obstruction to enterprise and a source of inequality, and Hobson condemns protective and discriminative tariffs.","sources":["s5","s7"]},
+    "targeted-social-spending": {"value":-2,"rationale":"Hobhouse says \"The pension system throws over the test of destitution\" and that a pension is \"up to a limit, available for all alike\" (chapter VIII, Economic Liberalism), preferring general provision to the Poor Law's destitution test.","sources":["s5"]},
+    "tariffs-protect-industry": {"value":-2,"rationale":"Hobhouse calls the tariff \"a source of inequality\" and says it \"was not merely an obstruction to free enterprise\", and he rejects \"economic protection\", writing that it is \"a very shallow wit that taunts contemporary Liberalism with inconsistency in opposing economic protection\". This is an explicit and central opposition, so the answer is -2.","sources":["s5"]},
     "tax-holding-cash": {"value":null,"rationale":"","sources":[]},
     "tax-inheritance": {"value":1,"rationale":"Hobhouse (ch. VIII) says inherited wealth stands on a different footing from earned wealth and that more tax on it would be a net gain if it costs no useful function.","sources":["s5"]},
     "tax-the-wealthy": {"value":2,"rationale":"Hobhouse (ch. VIII) endorses a rapidly increasing super-tax on large incomes and a discrimination of earned from unearned income, treating the proceeds as social wealth owed to the community.","sources":["s5"]},
     "taxation-theft": {"value":-2,"rationale":"Hobhouse (ch. VIII) argues that a tax on social wealth is not robbery but repayment of what was due to society: Peter is not robbed.","sources":["s5"]},
     "tech-solves-problems": {"value":null,"rationale":"","sources":[]},
     "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
+    "technology-design-reflects-political-interests": {"value":null,"rationale":"","sources":[]},
     "term-limits": {"value":null,"rationale":"","sources":[]},
     "territorial-expansion": {"value":-2,"rationale":"Hobhouse (ch. II, IX) says it is of the essence of Liberalism to oppose force, that aggression is pointless in a free world, and that national emulation should not seek territory.","sources":["s5"]},
     "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
@@ -639,7 +609,7 @@
     "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
     "unbreakable-encryption": {"value":null,"rationale":"","sources":[]},
     "unbroken-national-continuity": {"value":null,"rationale":"","sources":[]},
-    "uniform-civil-code": {"value":null,"rationale":"","sources":[]},
+    "uniform-civil-code": {"value":1,"rationale":"Hobhouse keeps the civil law of marriage separate from religion, leaving marriage's sacramental aspect to \"the ordinances of the religion professed by the parties\" (ch. II, Domestic Liberty). He does not address civil law for every citizen in general.","sources":["s5"]},
     "uniformed-youth": {"value":null,"rationale":"","sources":[]},
     "unions-good": {"value":1,"rationale":"Hobhouse (ch. II) calls the emancipation of trade unions a liberating movement because combination put workers on terms of equality with employers, while noting unions can also oppress.","sources":["s5"]},
     "unions-run-economy": {"value":null,"rationale":"","sources":[]},
@@ -650,14 +620,16 @@
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
     "unreligious-rulers-fought": {"value":null,"rationale":"","sources":[]},
     "vanguard-party": {"value":-2,"rationale":"Hobhouse (ch. VIII) rejects Socialism directed by committees and master minds behind democratic forms, and requires any Liberal Socialism to come from below.","sources":["s5"]},
+    "voluntary-union-payments-at-work": {"value":null,"rationale":"","sources":[]},
     "vote-at-sixteen": {"value":null,"rationale":"","sources":[]},
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
     "voter-id": {"value":null,"rationale":"","sources":[]},
     "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
     "war-builds-character": {"value":null,"rationale":"","sources":[]},
+    "war-by-public-vote": {"value":null,"rationale":"","sources":[]},
     "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
     "welfare-for-citizens": {"value":null,"rationale":"","sources":[]},
-    "widespread-small-property": {"value":1,"rationale":"The Stanford entry on liberalism reports that Rawls requires a property-owning democracy with wide diffusion of ownership, whereas Hobhouse prefers state tenancy to small landlords.","sources":["s2"]},
+    "widespread-small-property": {"value":-1,"rationale":"Hobhouse says \"This is why Liberal legislation seeks to create a class not of small landlords but of small tenants\" (chapter VIII), rejecting a peasant proprietary in land; the passage covers land only.","sources":["s5"]},
     "wife-divorce-without-consent": {"value":null,"rationale":"","sources":[]},
     "withdraw-from-politics": {"value":-1,"rationale":"Hobhouse (ch. IX) calls the extension of interest in public things a good in itself and a condition of other goods.","sources":["s5"]},
     "women-distinct-values": {"value":null,"rationale":"","sources":[]},
@@ -680,40 +652,6 @@
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"rationale":"","sources":[]}
   },
-  "missingStatements": [
-    {
-      "text": "Freedom requires that people have the material means to act on it, not only the absence of interference.",
-      "value": 2,
-      "rationale": "Hobhouse and Green hold that liberty depends on social and economic conditions, which justifies an active state.",
-      "sources": [
-        "s1",
-        "s2"
-      ],
-      "addedAs": "positive-liberty"
-    },
-    {
-      "text": "Increases in land value created by the community should belong to the community.",
-      "value": 2,
-      "rationale": "Hobhouse treats site value as by right communal and holds that advantages of the soil itself should fall to the community.",
-      "sources": [
-        "s5"
-      ],
-      "quotes": [
-        {
-          "text": "this explains why Liberal opinion has fastened on the conception of site value as being by right communal and not personal property",
-          "source": "s5",
-          "where": "ch. VIII, economic Liberalism, urban land"
-        },
-        {
-          "text": "all advantages that are derived from the qualities or position of the soil itself, or from the enhancement of prices by tariffs would, since they are the product of no man's labour, fall to no man's share, or, what is the same thing, they should fall to every man, that is, to the community",
-          "source": "s5",
-          "where": "ch. VIII, economic Liberalism, land"
-        }
-      ],
-      "addedAs": "land-value-tax"
-    }
-  ],
-  "notes": "Re-audit (rules 7). Searched: Hobhouse's full Liberalism (all chapters, by theme: liberty, economy, property, tax, wages, unions, democracy, constitution, religion, family, empire, internationalism), the Stanford entries on liberalism, Green and Rawls, Hobson's Morals of Economic Internationalism; Green's Lectures on Political Obligation and Hobson's Problems of Poverty were saved but add no answer beyond Hobhouse. Many earlier answers rested on Wikipedia or on a general liberal value and are now null. Culture-war, ecology, technology, monetary and most foreign-policy statements are not addressed by these texts. Britannica is blocked; Keynes's and Beveridge's own texts were not read in full (Beveridge's report is not on Gutenberg or the local corpora; Keynes's Treatise-era works there concern money and the peace), so their positions come only through the Stanford entry.",
   "reviews": [
     {
       "kind": "silence",
@@ -758,7 +696,7 @@
       "nulled": 129
     }
   ],
-  "rules": 7,
+  "rules": 8,
   "passes": [
     {
       "auditor": "claude-sonnet-5-5",
@@ -767,40 +705,30 @@
     {
       "auditor": "claude-sonnet-5-5",
       "auditedAt": "2026-11-12"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-12-03",
+      "gapException": "more than one key figure, so each figure can belong to one ideology (Brandon, 2026-12-02)"
     }
   ],
   "aliases": [],
   "keyFigures": [
     {
-      "first": "L. T.",
+      "first": "Leonard Trelawny",
       "last": "Hobhouse",
-      "role": "Author of Liberalism (1911), a defining statement of the new liberalism.",
+      "role": "Leading theorist of the British New Liberal strand of social liberalism; his book Liberalism (1911) is its most cited statement.",
       "wikipedia": "https://en.wikipedia.org/wiki/Leonard_Hobhouse",
-      "source": "s2",
-      "quote": "Green, L.T. Hobhouse, Bernard Bosanquet, John Dewey and even Rawls"
-    },
-    {
-      "first": "J. A.",
-      "last": "Hobson",
-      "role": "New liberal for whom elected officials could at last be \"representatives of the community\".",
-      "source": "s2",
-      "quote": "be, in J.A. Hobson’s phrase ‘representatives of the"
-    },
-    {
-      "first": "John",
-      "last": "Rawls",
-      "role": "Author of A Theory of Justice (1971), combining equal liberties with fairer distribution.",
-      "wikipedia": "https://en.wikipedia.org/wiki/John_Rawls",
-      "source": "s2",
-      "quote": "One consequence of Rawls’s great work, A Theory of"
-    },
-    {
-      "first": "Thomas Hill",
-      "last": "Green",
-      "role": "Philosopher of positive liberty whose ideas shaped the new liberals.",
-      "wikipedia": "https://en.wikipedia.org/wiki/Thomas_Hill_Green",
-      "source": "s6",
-      "quote": "Green’s perfectionist liberalism was influential in the formation of a New Liberalism in late 19 th century Britain"
+      "evidence": [
+        {
+          "source": "s8",
+          "quote": "In this article, I have shown how, based on the philosophical assumptions of Hobhouse’s social liberalism, the outline of a concept of social-liberal education can be sketched."
+        },
+        {
+          "source": "s8",
+          "quote": "A key element to understanding the essence of Hobhouse’s social liberalism is to see that it is a movement that turned against the negative effects of the"
+        }
+      ]
     }
   ],
   "notFound": [
@@ -816,6 +744,57 @@
           "how": "looked for an open full text of either; no publisher or library copy found in this session"
         }
       ]
+    }
+  ],
+  "summary": "Social liberalism is a variety of liberalism that accepts state intervention in economic and social life to address poverty, insecurity and inequality, on the view that individual liberty depends on social conditions. Its defining scholarship traces it to the British New Liberals of the late nineteenth and early twentieth centuries, and presents L. T. Hobhouse as its leading representative. It supports social welfare, the protection of labour and trade unions, progressive taxation and a common good that is harmonious with individual freedom.",
+  "scope": "The British New Liberal strand of social liberalism, c. 1890 to 1920, as its defining scholarship (s8, Kossakowski-Kisiel 2023) presents it through L. T. Hobhouse, the key figure, whose books (Liberalism 1911 and others) answer for the profile. Texts by other New Liberals named in s8 (J. A. Hobson, Herbert Samuel, T. H. Green) are not tied here, since no defining source names their works as the ideology's own. Excluded: later German social market or ordoliberal currents, American New Deal liberalism, Rawlsian liberal egalitarianism, and cultural liberalism, which the defining sources do not present through this strand.",
+  "furtherReading": [
+    {
+      "title": "Liberalism (1911), full text, L. T. Hobhouse",
+      "url": "https://www.gutenberg.org/ebooks/28278",
+      "note": "Hobhouse's own account of the new liberal programme: liberty and equality, trade unions, the living wage, taxation and democracy."
+    },
+    {
+      "title": "Between Freedom and Equality: L. T. Hobhouse and the Idea of Social-Liberal Concept of Education (2023)",
+      "url": "https://apcz.umk.pl/PCh/article/download/45605/36246",
+      "note": "Scholarly account of social liberalism as the New Liberals' idea and of Hobhouse's philosophy within it."
+    },
+    {
+      "title": "Liberalism, Stanford Encyclopedia of Philosophy",
+      "url": "https://plato.stanford.edu/entries/liberalism/",
+      "note": "Overview of liberalism, including the 'New Liberalism' of the early twentieth century and its move towards state intervention."
+    }
+  ],
+  "missingStatements": [
+    {
+      "text": "Freedom requires that people have the material means to act on it, not only the absence of interference.",
+      "value": 2,
+      "rationale": "Hobhouse and Green hold that liberty depends on social and economic conditions, which justifies an active state.",
+      "sources": [
+        "s1"
+      ],
+      "addedAs": "positive-liberty"
+    },
+    {
+      "text": "Increases in land value created by the community should belong to the community.",
+      "value": 2,
+      "rationale": "Hobhouse treats site value as by right communal and holds that advantages of the soil itself should fall to the community.",
+      "sources": [
+        "s5"
+      ],
+      "quotes": [
+        {
+          "text": "this explains why Liberal opinion has fastened on the conception of site value as being by right communal and not personal property",
+          "source": "s5",
+          "where": "ch. VIII, economic Liberalism, urban land"
+        },
+        {
+          "text": "all advantages that are derived from the qualities or position of the soil itself, or from the enhancement of prices by tariffs would, since they are the product of no man's labour, fall to no man's share, or, what is the same thing, they should fall to every man, that is, to the community",
+          "source": "s5",
+          "where": "ch. VIII, economic Liberalism, land"
+        }
+      ],
+      "addedAs": "land-value-tax"
     }
   ]
 }
