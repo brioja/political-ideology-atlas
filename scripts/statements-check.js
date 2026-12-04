@@ -6,7 +6,8 @@
 //   Missing statements: each audit's missingStatements not yet added to statements.json or declined. A statement
 //   is worked on only once at least two audits ask for it, so it isn't a one-off request (Brandon, 2026-11-25).
 //   Requests worded differently count together when they share a "group" key, which Claude and Codex give
-//   them once both agree the requests mean the same thing: no script can match vague wordings.
+//   them once both agree the requests mean the same thing: no script can match vague wordings. The round that
+//   marks covered requests and asks Codex: scripts/missing-requests.js.
 //   node scripts/statements-check.js [--json]
 //   node scripts/statements-check.js --wording [file.json ...]
 //     Test 3: marks wording in candidate statements, or in the statements of proposal or review
@@ -131,4 +132,10 @@ const once = [...groups].filter(([, cs]) => new Set(cs.map((c) => c.from)).size 
 console.log(`Asked for by two or more audits (${twice.length}), ready for a statement pass:`);
 for (const [k, cs] of twice) console.log(`  ${cs[0].group ? k : "(same text)"}\n${cs.map((c) => "  " + entry(c)).join("\n")}`);
 console.log(`Asked for by one audit (${once.length}), waiting for a second; give matching requests a shared "group":`);
-for (const c of once) console.log(entry(c));
+// Requests Codex judged not the same as another (audits/statements/missing-not-same.json, written by
+// scripts/missing-requests.js apply) say so, so a later round doesn't propose the same pairing again.
+const notSamePath = path.join(__dirname, "..", "audits", "statements", "missing-not-same.json");
+const judged = new Map();
+for (const g of fs.existsSync(notSamePath) ? readJson(notSamePath) : []) for (const m of g.members)
+  if (m.verdict !== "same") judged.set(`${m.from}\u0000${m.text}`, [...(judged.get(`${m.from}\u0000${m.text}`) || []), `${g.key} ${g.date}`]);
+for (const c of once) console.log(entry(c) + (judged.has(`${c.from}\u0000${c.text}`) ? `  (judged different: ${judged.get(`${c.from}\u0000${c.text}`).join(", ")})` : ""));
