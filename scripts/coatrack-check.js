@@ -92,12 +92,51 @@ const PAGE_HEAD = /\f(?:[ \t]*(?:[^\p{Ll}\s][^\n]{0,80})?\r?\n){0,6}/gu;
 // A tag is bounded: an OCR "<" before a letter is no tag (syndicalism, 2026-12-03: "<r" in Estey's book ran to a ">"
 // 153,000 characters on and dropped every quote between from the joined copy).
 const TAG = /<\/?[a-z][a-z0-9]*(?:\s[^<>]{0,300})?>/gi;
+// A two-column PDF saved in layout mode has both columns on each line, a gutter of spaces between them down the page
+// (androgyny, songun, rastafari, 2026-12-03/04: quotes ran into the other column's words). Page by page, the gutter is
+// the place most lines have inside a gap of two spaces or more, with text on both sides, and fewest lines cross with
+// text; each line is cut there and the left column read before the right one. Each side is split again, for three
+// columns (rastafari: the CODESRIA Bulletin). A page with no such place (one column, a few table rows) stays as it is.
+function deColumn(t) {
+  const split = (lines, depth) => {
+    const long = lines.filter((l) => l.trim().length >= 20);
+    if (depth > 3 || long.length < 8) return lines;
+    const width = lines.reduce((w, l) => Math.max(w, l.length), 0);
+    if (width > 400) return lines; // lines that long are paragraphs, not a page laid out in columns
+    const cover = new Array(width + 1).fill(0), cross = new Array(width + 1).fill(0);
+    for (const l of lines) {
+      for (const m of l.matchAll(/ {2,}/g)) {
+        if (!m.index || m.index + m[0].length >= l.length) continue; // text on both sides
+        for (let c = m.index; c < m.index + m[0].length; c++) cover[c]++;
+      }
+      for (let c = 1; c < l.length; c++) if (l[c] !== " " && l[c - 1] !== " ") cross[c]++;
+    }
+    let g = 0, best = -Infinity;
+    for (let c = 20; c < width - 10; c++) { const v = cover[c] - 2 * cross[c]; if (v > best) [g, best] = [c, v]; }
+    if (!g || cover[g] < Math.max(5, long.length / 4)) return lines;
+    const left = [], right = [];
+    for (const l of lines) {
+      if (l.length <= g || (l[g] === " " && l[g - 1] === " ") || /^\s*$/.test(l.slice(0, g))) { left.push(l.slice(0, g).trimEnd()); right.push(l.slice(g)); }
+      else {
+        // Text running a little past the gutter: cut at the nearest gap within 12 characters of it.
+        const near = [...l.matchAll(/ {2,}/g)].filter((m) => m.index && m.index + m[0].length < l.length && Math.abs(m.index + m[0].length / 2 - g) <= 12)
+          .sort((x, y) => Math.abs(x.index + x[0].length / 2 - g) - Math.abs(y.index + y[0].length / 2 - g))[0];
+        if (near) { const end = near.index + near[0].length; left.push(l.slice(0, near.index)); right.push(" ".repeat(Math.max(0, end - g)) + l.slice(end)); }
+        else { left.push(l); right.push(""); }
+      }
+    }
+    return [...split(left, depth + 1), ...split(right, depth + 1)];
+  };
+  return t.split("\f").map((page) => split(page.split("\n"), 0).join("\n")).join("\f");
+}
+// Letter-spaced words ("n o r m a l l y", "a n d"; androgyny, 2026-12-03) are joined in that copy.
+const SPACED_LETTERS = /(?<!\p{L})\p{L}(?: \p{L}(?!\p{L}))+(?!\p{L})/gu;
 // A quote is normalized without its footnote marks too, so "Christianarchy” [31] or" matches the joined copy.
 const quoteNorm = (quote) => norm(String(quote || "").replace(FOOTNOTE_MARK, ""));
 function quoteText(id, url) {
   const t = rawSourceText(id, url);
   if (t == null) return null;
-  const joined = t.replace(TAG, "").replace(FOOTNOTE_MARK, "").replace(PAGE_HEAD, "\n").replace(NUMBER_LINE, "")
+  const joined = deColumn(t).replace(SPACED_LETTERS, (m) => m.replace(/ /g, "")).replace(TAG, "").replace(FOOTNOTE_MARK, "").replace(PAGE_HEAD, "\n").replace(NUMBER_LINE, "")
     .replace(HYPHEN_BREAK, "$1$2").replace(PAGE_BREAK, "$1$2").replace(MIDLINE_HYPHEN, "$1$2");
   return joined === t ? norm(t) : norm(t) + norm(joined);
 }
