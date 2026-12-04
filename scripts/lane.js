@@ -531,7 +531,7 @@ function prepare(id, when) {
   if (gap.length) return gap.join("\n");
   const lines = all.map((l) => `- ${l.replace(/^error:\s*/, "")}`);
   const ids = hideSettled(id);
-  prepNotes.set(id, lines.length ? `\n\nvalidate.js reports these problems in ${DRAFT_REF(id)}; fix each:\n${lines.join("\n")}` : "");
+  prepNotes.set(id, lines.length ? `\n\nvalidate.js reports these problems in ${DRAFT_REF(id)}; fix each:\n${asTools(id, lines.join("\n"))}` : "");
   log(`${id}:${when} ${ids.length} statement(s) to answer${lines.length ? `, ${lines.length} other problem(s) for the session to fix` : ""}`);
   return "";
 }
@@ -544,7 +544,10 @@ function prepNote(id) {
 const otherErrors = (id) => errorsIn(["--dir", path.relative(ROOT, OUT)], id).split("\n").filter((l) => l.trim() && !/no answer for '|statements? ha(s|ve) no answer yet/.test(l)).join("\n");
 // No validate.js command in it: a hook refuses that in a session, and monarchism-in-brazil's three fix rounds
 // (2026-11-29) were spent asking to run it.
-const FIX = (id, errors) => `validate.js reports these errors in ${DRAFT_REF(id)}:\n${errors}\nFix them with ${TOOL_SERVER ? "your tools" : "the tools in audits/PROMPT_LANE.md, Tools,"} and reply; the driver validates ${TOOL_SERVER ? "the draft" : "the file"} again.`;
+// validate.js names its commands as shell lines; a tool-server session has the tools (techno-populism, 2026-12-04:
+// "node scripts/tie-source.js ... --dir ..." isn't there to run).
+const asTools = (id, t) => TOOL_SERVER ? t.replace(/`node scripts\/(tie|drop)-source\.js ([^`]*)`/g, (_, k, rest) => `\`${k}_source ${rest.split(/\s+/).filter((x, i, a) => x !== id && x !== "--dir" && a[i - 1] !== "--dir").join(" ")}\``) : t;
+const FIX = (id, errors) => `validate.js reports these errors in ${DRAFT_REF(id)}:\n${asTools(id, errors)}\nFix them with ${TOOL_SERVER ? "your tools" : "the tools in audits/PROMPT_LANE.md, Tools,"} and reply; the driver validates ${TOOL_SERVER ? "the draft" : "the file"} again.`;
 
 // Why a child process failed, for the log: an uncaught error's message and where it was thrown, not the last lines of
 // its stack trace (2026-11-22: six audits logged "tests failed: } /  / Node.js v24.14.0" for a test.js assertion);

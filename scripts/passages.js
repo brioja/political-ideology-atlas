@@ -106,7 +106,8 @@ const parts = (x) => {
   }
   return out.filter(Boolean);
 };
-const resolve = (x) => (whole(String(x)) ? [String(x)] : parts(x)).flatMap((s) => {
+const unsaved = [];
+const resolve = (x, skipUnsaved = false) => (whole(String(x)) ? [String(x)] : parts(x)).flatMap((s) => {
   if (!ID_RE.test(s)) {
     const f = [home(s), path.join(LIB, s), path.join(BOOKS, s)].find((f) => fs.existsSync(f));
     if (!f) {
@@ -125,6 +126,9 @@ const resolve = (x) => (whole(String(x)) ? [String(x)] : parts(x)).flatMap((s) =
     return [f];
   }
   // A source the draft lists before its copy is saved (degrowth, japanese-nationalism, 2026-12-01) is told so.
+  // Among other texts, it is left out with a note and the rest are searched (youth-rights, 2026-12-04: one unsaved id
+  // in --in failed the whole call).
+  if (!bySid.has(s) && skipUnsaved && draftSources.some((x) => x.id === s)) { unsaved.push(s); return []; }
   if (!bySid.has(s)) { console.error(draftSources.some((x) => x.id === s) ? `${s} is in the draft but has no saved copy yet: save its page with fetch_page (a downloaded book with save_book), then search it` : `${s}: not a source in the draft (it has ${draftSources.map((x) => x.id).join(", ") || "none"}); a downloaded book is named by its file name`); process.exit(1); }
   return bySid.get(s);
 });
@@ -185,7 +189,10 @@ if (LINES) {
 
 // --in searches only what it names: source ids, files, folders (Brandon, 2026-11-30: three sessions gave a reference
 // book or a corpus folder and got the subject's own sources first, the book's passages pushed off the page).
-const roots = [...new Set(ins.length ? ins.flatMap(resolve) : [LIB, BOOKS])];
+const roots = [...new Set(ins.length ? ins.flatMap((x) => resolve(x, true)) : [LIB, BOOKS])];
+const unsavedNote = `${unsaved.join(", ")} ${unsaved.length > 1 ? "are" : "is"} in the draft but ${unsaved.length > 1 ? "have" : "has"} no saved copy yet: save ${unsaved.length > 1 ? "their pages" : "its page"} with fetch_page (a downloaded book with save_book), then search ${unsaved.length > 1 ? "them" : "it"}`;
+if (unsaved.length && !roots.length) { console.error(unsavedNote); process.exit(1); }
+if (unsaved.length) console.log(`(${unsavedNote}; the other texts are searched)`);
 const named = new Set(roots);
 const files = [];
 const walk = (p) => {

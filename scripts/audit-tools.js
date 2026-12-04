@@ -221,9 +221,16 @@ const CORPUS_TOOLS = ["aushansard", "congresstweets", "crec", "euspeech", "hansa
 
 // One read_text read: a line range of a file, a source's saved copy (by id), or a directory's listing.
 async function readOne({ path: p, from, to }) {
+  // Line numbers sent as text ("1050, ", pinochetism 2026-12-04: the range came out as the whole file) are read as
+  // numbers; one that isn't a number is refused.
+  const num = (v) => (v === undefined || v === null || v === "" ? undefined : /^\s*\d+\s*,?\s*$/.test(String(v)) ? parseInt(v, 10) : NaN);
+  [from, to] = [num(from), num(to)];
+  if (Number.isNaN(from) || Number.isNaN(to)) return { error: "from and to are line numbers (from 1)" };
   // A source id (s4, b2) reads its saved copy, as passages --lines does.
   // So does a path to it in the saved sources, as sessions guess it (scratchpad/sources/<id>/s7.txt; eurocommunism,
   // palestinian-nationalism, northwest-territorial-imperative, 2026-11-30 and 12-01).
+  // Written from the root too (syndicalism, distributism, natural-law 2026-12-03/04: /home/.../scratchpad/sources/<id>/s16.txt).
+  if (p && p.startsWith(ROOT + "/")) p = p.slice(ROOT.length + 1);
   { const m = /^(?:(?:\.\/)?scratchpad\/sources\/([a-z0-9-]+)\/)?([a-z]\d+)(?:\.txt)?$/.exec(p || ""); if (m && (!m[1] || m[1] === ID) && m[0] !== m[2]) p = m[2]; }
   if (/^[a-z]\d+$/.test(p || "")) { const a = Math.max(1, from || 1); return node("passages.js", [ID, "--lines", `${a}-${to || a + 299}`, "--in", p]); }
   // A bare file name or book id is looked up among the subject's saved sources and downloaded books, as --in does.
@@ -238,6 +245,15 @@ async function readOne({ path: p, from, to }) {
     if (near.length === 1 && stem.length >= 12) abs = path.join(path.dirname(abs), near[0]);
   }
   if (!fs.existsSync(abs)) abs = bySlug([path.dirname(abs)], path.basename(abs)) || ownFile(path.basename(abs)) || abs;
+  // A book's name with its author written another way ("Rocker, Rudolf - ... [rudolf-rocker-anarchosyndicalism].txt",
+  // syndicalism 2026-12-03) is found by its bracket slug; a name shortened with "..." or "…" (united-ireland, lulism)
+  // by its start and end, if one file in the folder has both.
+  if (!fs.existsSync(abs)) { const m = /\[([^\]]{8,})\]?\.txt$/i.exec(path.basename(abs)); if (m) abs = bySlug([path.dirname(abs)], m[1]) || abs; }
+  if (!fs.existsSync(abs) && /\.\.\.|…/.test(path.basename(abs))) {
+    const [head, ...rest] = path.basename(abs).split(/\s*(?:\.\.\.|…)\s*/), tail = rest.pop() || "";
+    let near = []; try { near = fs.readdirSync(path.dirname(abs)).filter((n) => head.length + tail.length >= 8 && n.startsWith(head.trim()) && n.endsWith(tail.trim())); } catch {}
+    if (near.length === 1) abs = path.join(path.dirname(abs), near[0]);
+  }
   // Notes not written yet are no failure (ecofeminism, 2026-12-01).
   if (!fs.existsSync(abs) && abs === NOTES) return { text: "(no notes yet: the notes tool writes them)" };
   if (!fs.existsSync(abs)) return { error: missing(p, abs) };
@@ -311,7 +327,13 @@ const TOOLS = {
   show_draft: { description: "Prints the draft's fields (sources, scope, aliases and the rest).", schema: {}, call: () => node("set-fields.js", [DRAFT, "--show", ...peopleFlag]) },
   set_fields: { help: "set-fields.js", description: bound("the JSON object as `json` (for --show, use show_draft)"), schema: { json: { type: "string" } }, required: ["json"], call: ({ json }) => node("set-fields.js", [DRAFT, "-", ...peopleFlag], json) },
   set_answers: { help: "set-answers.js", description: bound("the answer lines as `rows`"), schema: { rows: { type: "string", description: "one per line: id<TAB>value<TAB>s1,s2<TAB>rationale" } }, required: ["rows"], call: ({ rows }) => node("set-answers.js", [DRAFT, "-"], rows) },
-  fetch_page: { help: "get.js", description: bound("the url and options as args"), schema: { args: ARGS }, required: ["args"], call: ({ args }) => node("get.js", [ID, ...args]) },
+  fetch_page: { help: "get.js", description: bound("the url and options as args"), schema: { args: ARGS }, required: ["args"], call: ({ args }) => {
+    // A marxists.org page goes to the marxists corpus, which has its own cached fetch (titoism, marxism and others,
+    // 2026-12-03/04: refused and retried with --refresh); --grep becomes its keyword.
+    const url = args.find((a) => /^https?:\/\/([\w-]+\.)?marxists\.org\//i.test(String(a))), g = args.indexOf("--grep");
+    if (url && CORPUS_TOOLS.includes("marxists")) return run(process.execPath, [path.join(CORPORA, "tools", "marxists.js"), "--fetch", url, ...(g >= 0 && args[g + 1] ? [args[g + 1]] : [])]).then((r) => ({ ...r, text: toolNames(r.text) }));
+    return node("get.js", [ID, ...args]);
+  } },
   // Titles joined with "|" and no option are a lookup of several titles (greater-finland, 2026-11-30): --info.
   wikipedia: { help: "wiki.js", description: "Pass the title or URL and options as args.\n\n", schema: { args: ARGS }, required: ["args"], call: ({ args }) => node("wiki.js", args.length === 1 && /\|/.test(args[0]) && !/^(-|https?:)/.test(args[0]) ? ["--info", args[0]] : args) },
   gutenberg: { help: "gutenberg.js", description: "Pass the arguments in the usage above as args.\n\n", schema: { args: ARGS }, required: ["args"], call: ({ args }) => node("gutenberg.js", args) },
@@ -333,7 +355,10 @@ const TOOLS = {
     description: "Saves a downloaded book, reference-library, marxists.org or Project Gutenberg text (a file passages and read_text open) as the saved copy of the page you cite it by: its archive.org page, or a publisher or library catalog page for it that you opened. Quotes from the book then check against its text. Pass `file` (its path or file name) and `url`.",
     schema: { file: { type: "string" }, url: { type: "string" } }, required: ["file", "url"],
     call: ({ file, url }) => {
-      const abs = ownFile(file) || readable(file || "");
+      // The marxists corpus names its texts from its own folder ("saved: text/tito/1945/05/09.txt"; marxism, titoism
+      // 2026-12-03/04 passed that path and were refused).
+      const inMarxists = /^text\//.test(file || "") && path.join(CORPORA, "marxists", file);
+      const abs = (inMarxists && fs.existsSync(inMarxists) && inMarxists) || ownFile(file) || readable(file || "");
       // Any downloaded book, whichever subject's folder it landed in (german-nationalism, 2026-12-01: Kohn's
       // Nationalism, downloaded for nationalism), and a marxists.org text from the local corpus, cited by its
       // marxists.org page (christian-communism, 2026-12-01: fetch_page sends marxists.org to the corpus), and a Project
@@ -377,7 +402,14 @@ let hasColor = true; try { hasColor = !!JSON.parse(fs.readFileSync(path.join(ROO
 if (!PEOPLE && !hasColor) TOOLS.set_color = {
   description: "Writes the ideology's color entry, as a JSON object in the format the task message gives.",
   schema: { json: { type: "string" } }, required: ["json"],
-  call: ({ json }) => { try { JSON.parse(json); } catch (e) { return { error: `not JSON: ${e.message}` }; } fs.writeFileSync(path.join(OUTDIR, `${ID}.color.json`), json); return { text: "saved" }; },
+  // An entry with no color is refused (settler-colonialism, 2026-12-04: one without "colors" was saved as a placeholder).
+  call: ({ json }) => {
+    let c; try { c = JSON.parse(json); } catch (e) { return { error: `not JSON: ${e.message}` }; }
+    const FORMAT = '{"colors": [{"name": "green", "hex": "#2E8B57"}], "basis": "flag | party | symbol | known | inherited | guess", "source": "<url>", "note": "<what the color comes from>", "verified": false}';
+    if (!c || !Array.isArray(c.colors) || !c.colors.length || !c.colors.every((x) => x && x.name && /^#[0-9a-f]{6}$/i.test(x.hex || "")) || !c.basis || !c.note)
+      return { error: `a color entry needs colors (each a name and a #rrggbb hex), basis and note: ${FORMAT}` };
+    fs.writeFileSync(path.join(OUTDIR, `${ID}.color.json`), json); return { text: "saved" };
+  },
 };
 
 const toolList = () => Object.entries(TOOLS).map(([name, t]) => ({
@@ -389,6 +421,10 @@ const toolList = () => Object.entries(TOOLS).map(([name, t]) => ({
 async function callTool(name, input) {
   const t = TOOLS[name];
   if (!t) return { error: `no tool "${name}"` };
+  // A parameter the tool doesn't take is refused, not ignored (syrian-nationalism, 2026-12-04: passages got its --in in
+  // a stray "args2" and searched every text).
+  const extra = Object.keys(input || {}).filter((k) => !(k in (t.schema || {})));
+  if (extra.length) return { error: `${name} takes ${Object.keys(t.schema || {}).join(", ") || "no parameters"}, not ${extra.join(", ")}` };
   // The --help usages start with <id> or <draft>, which the server fills in: one passed anyway is dropped (the pilot
   // session passed the id to fetch_page, and get.js refused the call).
   // A first arg equal to the id with nothing after it, or only options, is the search itself (passages "reactionary").

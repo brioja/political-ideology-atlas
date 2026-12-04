@@ -356,12 +356,19 @@ if (require.main === module) {
     else if (r.entry?.archived) console.log(`saved from the Wayback Machine (the original refused or is gone): ${r.dir}/${r.entry.file}; cite it as a Wayback copy, ${r.entry.archived}${r.note ? `; ${r.note}` : ""}`);
     else if (r.entry) console.log(`saved by ${r.entry.agent}: ${r.dir}/${r.entry.file} (${words(fs.readFileSync(path.join(__dirname, "..", r.dir, r.entry.file), "utf8"))} words)${r.note ? `; ${r.note}, original ${r.entry.original}` : ""}`);
     if (r.entry && args.includes("--grep")) {
-      const t = fs.readFileSync(path.join(__dirname, "..", r.dir, r.entry.file), "utf8"), opt = (k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
+      // The text copy, not the saved .html.gz (youth-rights, 2026-12-04: a page already in the library was searched as
+      // gzip bytes and printed 0 passages).
+      const f = path.join(__dirname, "..", r.dir, r.entry.file), txt = f.replace(/\.html?\.gz$/i, ".txt");
+      const t = fs.existsSync(txt) ? fs.readFileSync(txt, "utf8") : f.endsWith(".gz") ? require("zlib").gunzipSync(fs.readFileSync(f)).toString("utf8") : fs.readFileSync(f, "utf8"), opt = (k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
       const kw = opt("--grep"), ctx = +(opt("--context") || 300);
       if (kw) {
-        const fold = (x) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(), ft = fold(t), k = fold(kw);
-        let i = -1, n = 0;
-        while ((i = ft.indexOf(k, i + 1)) >= 0 && n < 40) { console.log(`  ...${t.slice(Math.max(0, i - ctx), i + k.length + ctx).replace(/\s+/g, " ")}...`); n++; i += k.length; }
+        const fold = (x) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(), ft = fold(t);
+        // "a|b" finds either, as passages does (youth-rights, 2026-12-04: an alternation was searched as one literal
+        // string and printed 0 passages); a keyword that is no valid regex is searched as it is.
+        const kr = kw.normalize("NFD").replace(/[\u0300-\u036f]/g, ""); // not lowercased: \S stays \S
+        let re; try { re = new RegExp(kr, "gi"); } catch { re = new RegExp(kr.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"); }
+        let m, n = 0;
+        while ((m = re.exec(ft)) && n < 40) { if (!m[0]) { re.lastIndex++; continue; } const i = m.index; console.log(`  ...${t.slice(Math.max(0, i - ctx), i + m[0].length + ctx).replace(/\s+/g, " ")}...`); n++; }
         console.log(`${n} passage(s) with "${kw}"${n >= 40 ? " (first 40)" : ""}`);
       }
     }

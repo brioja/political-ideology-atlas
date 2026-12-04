@@ -73,11 +73,15 @@ function sourceText(id, url) {
 // ("Bour-\ngondische" as "Bourgondische"; greater-netherlands, 2026-11-30: the quote failed though the words were there).
 // A hyphen kept at a line break ("Groot-\nNederland") still matches the first copy. Only quotes use it: the joined copy
 // would count names twice. An OCR copy may read the hyphen as ¬ or " ("declara\"" then "tion"; economic-system, 2026-12-02).
-const HYPHEN_BREAK = /(\p{L})[-¬"][ \t]*\r?\n\s*(\p{Ll})/gu;
+// The hyphen may also be a soft hyphen or U+2010/2011 (lulism, 2026-12-03: "sen\u2011" then "tido"), and the next line
+// may open with an old book's running quotation mark (utilitarianism, 2026-12-04: Bentham's "regu-" then "\"  lation").
+// A copy that lost its line breaks keeps the hyphen and a space mid-line (islamic-extremism, 2026-12-03: "defen- sive").
+const HYPHEN_BREAK = /(\p{L})[-¬"\u00ad\u2010\u2011][ \t]*\r?\n\s*(?:["\u201c\u201d\u201e][ \t]*)?(\p{Ll})/gu;
+const MIDLINE_HYPHEN = /(\p{L})[-\u00ad\u2010\u2011][ \t]+(\p{Ll})/gu;
 // The same across a page break: up to 12 lines between that are blank or don't start in lowercase (a running head
 // "PLATONISM AND MYSTICISM 81", footnotes "1 Plato, Phaedrus"), dropped from the joined copy (christian-mysticism,
 // 2026-12-01: "thou-" and "sand years" with the page's head between them).
-const PAGE_BREAK = /(\p{L})[-¬"][ \t]*\r?\n(?:[ \t]*(?:[^\p{Ll}\s][^\n]*)?\r?\n){1,12}?[ \t]*(\p{Ll})/gu;
+const PAGE_BREAK = /(\p{L})[-¬"\u00ad\u2010\u2011][ \t]*\r?\n(?:[ \t]*(?:[^\p{Ll}\s][^\n]*)?\r?\n){1,12}?[ \t]*(\p{Ll})/gu;
 // The joined copy also drops what sits inside a sentence without being part of it (anti-fascism, christian-anarchism,
 // african-socialism, sexism, halakha, 2026-12-02: right quotes failed on these): footnote marks ("Land.[18] Verfechter"),
 // page numbers on their own line, the running head after a PDF's page break (a form feed, then lines that are blank
@@ -85,14 +89,16 @@ const PAGE_BREAK = /(\p{L})[-¬"][ \t]*\r?\n(?:[ \t]*(?:[^\p{Ll}\s][^\n]*)?\r?\n
 const FOOTNOTE_MARK = /\[\d{1,3}\]/g;
 const NUMBER_LINE = /^[ \t]*\d{1,4}[ \t]*$/gm;
 const PAGE_HEAD = /\f(?:[ \t]*(?:[^\p{Ll}\s][^\n]{0,80})?\r?\n){0,6}/gu;
-const TAG = /<\/?[a-z][a-z0-9]*(?:\s[^<>]*)?>/gi;
+// A tag is bounded: an OCR "<" before a letter is no tag (syndicalism, 2026-12-03: "<r" in Estey's book ran to a ">"
+// 153,000 characters on and dropped every quote between from the joined copy).
+const TAG = /<\/?[a-z][a-z0-9]*(?:\s[^<>]{0,300})?>/gi;
 // A quote is normalized without its footnote marks too, so "Christianarchy” [31] or" matches the joined copy.
 const quoteNorm = (quote) => norm(String(quote || "").replace(FOOTNOTE_MARK, ""));
 function quoteText(id, url) {
   const t = rawSourceText(id, url);
   if (t == null) return null;
   const joined = t.replace(TAG, "").replace(FOOTNOTE_MARK, "").replace(PAGE_HEAD, "\n").replace(NUMBER_LINE, "")
-    .replace(HYPHEN_BREAK, "$1$2").replace(PAGE_BREAK, "$1$2");
+    .replace(HYPHEN_BREAK, "$1$2").replace(PAGE_BREAK, "$1$2").replace(MIDLINE_HYPHEN, "$1$2");
   return joined === t ? norm(t) : norm(t) + norm(joined);
 }
 
@@ -130,6 +136,10 @@ const titleHeads = (t) => {
   const heads = [raw.split(/[,:;(\u2013\u2014]| - /)[0]];
   const m = raw.match(/^[^(]*\(([^)]+)\)/);
   if (m) heads.push(m[1]);
+  // The title without its bracketed subtitle, commas kept (ethnocacerism, 2026-12-03: "Etnonacionalismo, izquierda y
+  // globalidad (visión etnocacerista)" quoted as "su libro etnonacionalismo, izquierda y globalidad").
+  const unbracketed = raw.split(/\s*[([]/)[0];
+  if (unbracketed && unbracketed !== raw) heads.push(unbracketed);
   // Without a leading article too: "Autobiography of a Catholic Anarchist" names "The Autobiography of a Catholic
   // Anarchist", with or without a Wikipedia article (christian-anarchism, eco-socialism, 2026-12-02).
   for (const h of [...heads]) { const bare = h.replace(/^\s*(the|an?)\s+/i, ""); if (bare !== h) heads.push(bare); }
