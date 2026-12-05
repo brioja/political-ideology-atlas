@@ -856,18 +856,18 @@ function integrate(id) {
       } catch (e) { log(`${id}: key figure claims failed, left in the audit: ${e.message.split("\n")[0]}`); }
     }
     // Written in the audits' one format (lib.formatAudit): answers sorted, one per line, for git history.
-    fs.writeFileSync(target, require("./lib").formatAudit(audit));
+    require("./lib").writeAtomic(target, require("./lib").formatAudit(audit));
     const colorFile = path.join(OUT, `${id}.color.json`);
     if (!PEOPLE && fs.existsSync(colorFile)) {
       const colorsPath = path.join(ROOT, "audits", "ideology-colors.json"), colors = JSON.parse(fs.readFileSync(colorsPath, "utf8"));
-      if (!colors[id]) { const c = JSON.parse(fs.readFileSync(colorFile, "utf8")); colors[id] = c[id] || c; fs.writeFileSync(colorsPath, JSON.stringify(colors, null, 2) + "\n"); files.push(colorsPath); }
+      if (!colors[id]) { const c = JSON.parse(fs.readFileSync(colorFile, "utf8")); colors[id] = c[id] || c; require("./lib").writeAtomic(colorsPath, JSON.stringify(colors, null, 2) + "\n"); files.push(colorsPath); }
     }
     const failed = commit(`Audit ${name}${claimNotes.length ? `\n\nKey figure claims: ${claimNotes.join("; ")}.` : ""}`, files);
     // A failed audit commit is undone in audits/ and the draft, claim and DONE line kept, so the next start integrates
     // it again: the picker passes over audits with uncommitted changes, so one left in audits/ was never committed.
     if (failed) {
       // Written back from memory: git may still be locked out. The unstage is best effort.
-      for (const f of files) { const b = before.get(f); if (b) fs.writeFileSync(f, b); else fs.unlinkSync(f); }
+      for (const f of files) { const b = before.get(f); if (b) require("./lib").writeAtomic(f, b); else fs.unlinkSync(f); }
       git("reset", "-q", "--", ...files.map((f) => path.relative(ROOT, f)));
       log(`${id}: ${failed}; draft kept, integrated again at the next start`);
       return null;

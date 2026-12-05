@@ -12,7 +12,7 @@ const fs = require("fs");
 const C = require("./coatrack-check");
 
 const read = () => { try { return JSON.parse(fs.readFileSync(C.CLAIMS_FILE, "utf8")); } catch { return { claims: [] }; } };
-const write = (j) => fs.writeFileSync(C.CLAIMS_FILE, JSON.stringify(j, null, 2) + "\n");
+const write = (j) => require("./lib").writeAtomic(C.CLAIMS_FILE, JSON.stringify(j, null, 2) + "\n");
 const who = (c) => C.entryName(c);
 const lists = (a, c) => (Array.isArray(a.keyFigures) ? a.keyFigures : []).some((x) => C.samePerson(x, who(c)));
 

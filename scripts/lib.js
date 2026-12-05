@@ -6,6 +6,9 @@ const ROOT = path.join(__dirname, "..");
 const PROFILES_DIR = path.join(ROOT, "audits", "profiles");
 
 const readJson = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
+// Written to a temporary file and renamed over the target, so a script reading it meanwhile (another lane's pending.js)
+// sees the old file or the new one, never a half-written one (lane 3 died on an empty audits/ideology-colors.json, 2026-12-05).
+function writeAtomic(p, data) { const tmp = `${p}.${process.pid}.tmp`; fs.writeFileSync(tmp, data); fs.renameSync(tmp, p); }
 // Command-line front of the tools audit sessions run (Brandon, 2026-11-29: sessions that lost a tool's usage to
 // compaction read its source instead). Each tool passes its help text and the options it takes: --help or -h prints
 // the help and exits before the tool does anything, and an option not listed stops it with the help, so every option
@@ -424,6 +427,6 @@ function formatAudit(a) {
 // The first line of a lane's statements file. An empty list says why (reactionary, 2026-11-30: "0 statements, by theme."
 // read as a broken file).
 const statementsHeader = (n) => n ? `${n} statements, by theme.` : "No statements left: every statement has been searched for. Finish the audit as the task says.";
-module.exports = { decodeEntities, statementsHeader, cli, sameUrl, WIKIPEDIA_HOSTS, isWikipediaUrl, aliasEntries, aliasNames, saturation, onlyNeutralColors, slug, restatedParts, answersTo, quizOrder, restateSimilarity, RESTATE_LIMITS, wikipediaOtherNames, wikipediaTranslations, cachedJson, articleTitle, articleHtml, articleText, fetchArticle, duplicateOf, articleKey, notable, personViews, WORDING, COMPARATIVES, WORDING_REASONS, wordingReason, wordingRe, wordingMarks, viewsPeriod, awaitingReaudit, linesKey, ROOT, PROFILES_DIR, readJson, allStatements, activeStatements, isCandidate, TEXTS, retiredIds, retiredRe, unanswered, catalog, profilePath,
+module.exports = { decodeEntities, statementsHeader, cli, sameUrl, WIKIPEDIA_HOSTS, isWikipediaUrl, aliasEntries, aliasNames, saturation, onlyNeutralColors, slug, restatedParts, answersTo, quizOrder, restateSimilarity, RESTATE_LIMITS, wikipediaOtherNames, wikipediaTranslations, cachedJson, articleTitle, articleHtml, articleText, fetchArticle, duplicateOf, articleKey, notable, personViews, WORDING, COMPARATIVES, WORDING_REASONS, wordingReason, wordingRe, wordingMarks, viewsPeriod, awaitingReaudit, linesKey, ROOT, PROFILES_DIR, readJson, writeAtomic, allStatements, activeStatements, isCandidate, TEXTS, retiredIds, retiredRe, unanswered, catalog, profilePath,
   PEOPLE_DIR, peopleCatalog, personPath, thumbPath, shippedImage, CONTROLS_DIR, controlsCatalog, controlPath, personUncertainty, ideologyUncertainty,
   RULES, formatAudit, statedPositions, ideologyProfile, judgeParts, judgeFrom, completeIdeologies };
