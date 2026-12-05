@@ -100,6 +100,15 @@ const LANES = path.join(ROOT, "scratchpad", "lane-out"), OUT = path.join(LANES, 
 const DONE = path.join(OUT, "DONE.txt"), LOG = path.join(OUT, "driver.log"), LOCK = path.join(LANES, ".integrate.lock"), CLAIM_LOCK = path.join(LANES, ".claim.lock");
 fs.mkdirSync(OUT, { recursive: true });
 const log = (m) => { const l = `${new Date().toTimeString().slice(0, 8)} ${m}`; console.log(l); fs.appendFileSync(LOG, l + "\n"); };
+// An error nothing caught goes into the log too: printed only to the terminal, it was lost with the tmux pane, and a
+// dead lane's log just stopped (lane 10, 2026-12-05). A failed child's stderr is in the message (execFileSync).
+const logCrash = (e) => {
+  try { log(`crashed: ${(e && e.stack) || e}${e && e.stderr && !String(e.message).includes(String(e.stderr).trim()) ? `\n${e.stderr}` : ""}`); } catch {}
+  console.error(e);
+  process.exit(1);
+};
+process.on("uncaughtException", logCrash);
+process.on("unhandledRejection", logCrash);
 const requestStop = (how) => { if (stopping) return; stopping = true; log(`stop requested (${how}): finishing the current subject; Ctrl-C again to quit now`); };
 process.on("SIGINT", () => {
   if (!stopping) return requestStop("Ctrl-C");

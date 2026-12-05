@@ -28,9 +28,12 @@ for (const id of require("./waiting-for-books").held()) SKIP.add(id);
 // Drafts already written by a lane (audits/PROMPT_LANE.md) are taken until the lane driver moves them into audits/.
 if (process.argv.includes("--lane")) {
   const fs = require("fs"), out = path.join(__dirname, "..", "scratchpad", "lane-out");
-  for (const lane of fs.existsSync(out) ? fs.readdirSync(out) : [])
-    for (const f of fs.statSync(path.join(out, lane)).isDirectory() ? fs.readdirSync(path.join(out, lane)) : [])
-      if (/\.(json|claim)$/.test(f)) SKIP.add(f.replace(/\..*$/, "")); // drafts, claims (scripts/lane.js), x.invalid.json
+  // The lanes' lock directories (.claim.lock, .integrate.lock) come and go while this runs: one gone between the listing
+  // and its read threw ENOENT, and the picking driver died with it (lane 10, 2026-12-05).
+  const list = (d) => { try { return fs.readdirSync(d, { withFileTypes: true }); } catch (e) { if (e.code === "ENOENT") return []; throw e; } };
+  for (const lane of list(out).filter((d) => d.isDirectory()))
+    for (const f of list(path.join(out, lane.name)))
+      if (/\.(json|claim)$/.test(f.name)) SKIP.add(f.name.replace(/\..*$/, "")); // drafts, claims (scripts/lane.js), x.invalid.json
 }
 
 // Later passes (Brandon, 2026-11-12): the re-audit queue first, then older-rules audits, oldest rules first. Search-traffic
