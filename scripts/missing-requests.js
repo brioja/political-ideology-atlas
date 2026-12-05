@@ -16,7 +16,21 @@
 //      Marks covered.json as addedAs, gives "group" to the members Codex judged "same" when they come from two audits or
 //      more (and to new-agreed.json), and records every group Codex judged otherwise in
 //      audits/statements/missing-not-same.json, so later rounds see the verdict instead of asking again.
-//   6. node scripts/statements-check.js lists the groups now asked for twice: they go to a statement pass.
+//   6. node scripts/statements-check.js lists the groups now asked for twice. For each, Claude drafts one statement in
+//      the bank's form (id, theme, text, agree, disagree, note, icon; audits/statements/STANDARD.md test 3 and
+//      "Explanations") from the requests' own quotes, with nearestExisting, and checks the wording:
+//      node scripts/statements-check.js --wording <file with {"proposals":[{"statement":{...}}]}>
+//   7. One Codex review of the batch, read-only, given the drafts, nearestExisting and every request with its quotes:
+//      approve, revise (exact rewording) or reject each, and flag any request whose value contradicts its quotes.
+//      Take a revision only if Claude agrees with it; re-run the wording check on the result.
+//   8. Haiku read test: two separate Haiku sessions take the full quiz (statements.json plus the new candidates) and
+//      answer the new statements, value and a one-sentence reason (audits/PROMPT_MODEL.md "Taking the quiz"). A
+//      statement passes when both reasons read it as written: a reason that rejects a word the statement doesn't
+//      say, or adds one, means rewording and testing again.
+//   9. Statements Claude, Codex and the read test all pass go into statements.json as "candidate" (no maintainer
+//      approval needed) and into audits/statements/texts.json; each request in the group gets addedAs: <id>. A
+//      rejected group is closed per request: addedAs: <existing id> when Codex shows an existing statement already
+//      asks it, otherwise declined: "<reason>". Value flags go to the maintainer, never fixed silently.
 const fs = require("fs");
 const path = require("path");
 const { PROFILES_DIR, readJson, allStatements, formatAudit } = require("./lib");
