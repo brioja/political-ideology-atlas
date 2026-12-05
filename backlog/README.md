@@ -12,4 +12,5 @@ not only in conversation, and move an item to `decided-against.md` when it is ru
 - [blocked-sources.md](blocked-sources.md): audits held back by sources we couldn't reach, for a retry
 - [results.md](results.md): results page ideas (uncertainty display, parked; error bars; far-edge distance, parked; Compare page follow-ups)
 - [people.md](people.md): people catalog beyond public figures (AI models, fictional characters)
+- [wikipedia-redirects.md](wikipedia-redirects.md): redirects to make or fix on Wikipedia so the tools count audits' other names
 - [decided-against.md](decided-against.md): ideas ruled out, so they aren't proposed again

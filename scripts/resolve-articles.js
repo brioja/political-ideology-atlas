@@ -15,6 +15,9 @@
 // scripts/lib.js reads the file: non-notable entries are never queued, built or audited, and
 // duplicates are decided on the resolved titles. Run after the catalog changes:
 //   node scripts/resolve-articles.js
+// Answers are cached, so a redirect made or retargeted on Wikipedia since then shows only once the cached redirect
+// list of the article it points to is fetched again (then run a full build: audits/lines.json depends on the file):
+//   node scripts/resolve-articles.js --refresh "Seven Mountain Mandate" "Defensive democracy"
 "use strict";
 const fs = require("fs");
 const path = require("path");
@@ -22,7 +25,15 @@ const lib = require("./lib");
 
 const OUT = path.join(lib.ROOT, "audits", "wikipedia-articles.json");
 // Cached; lib.cachedJson waits out a 429 itself.
-const get = (params) => lib.cachedJson(`https://en.wikipedia.org/w/api.php?${new URLSearchParams({ format: "json", formatversion: "2", ...params })}`);
+const apiUrl = (params) => `https://en.wikipedia.org/w/api.php?${new URLSearchParams({ format: "json", formatversion: "2", ...params })}`;
+const REFRESH = process.argv.includes("--refresh") ? process.argv.slice(process.argv.indexOf("--refresh") + 1) : [];
+const get = (params) => {
+  if (params.prop === "redirects" && params.titles.split("|").some((t) => REFRESH.includes(t))) {
+    const f = require("./fetch").cacheFile(apiUrl(params));
+    if (fs.existsSync(f)) fs.unlinkSync(f);
+  }
+  return lib.cachedJson(apiUrl(params));
+};
 // Redirect categories that make a redirect another name for its target.
 const SAME = /Redirects from (alternative|other|alternate|modification|short|long|plural|ambiguous term|abbreviation|acronym|initialism|alternative spelling|alternative name|alternative language|non-English|other language|other capitalisation|miscapitalisation|American|British|incorrect hyphenation|hyphenation|diacritic|ASCII|title without diacritics|unnecessary disambiguation|synonym)/i;
 const OTHER = /Redirects (from subtopic|to related topic|to section|to anchor|to list|from member|from related word|with possibilities|from former name|from historic name)/i;
