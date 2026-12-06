@@ -433,11 +433,13 @@ for (const t of ["validate-rules.test.js", "validate-ideology-rules.test.js", "e
 }
 // A lane's pick (next.js) takes under a second: it orders the catalog by views. It took 15 minutes when it validated
 // every existing audit and matched the Gutenberg catalog on each pick, and 50 lanes all drew the same subject
-// (2026-12-05). The first run warms the Gutenberg count cache (prefetch-books.js), which new texts clear; the second is timed.
+// (2026-12-05). The first run may fill the Gutenberg count cache for people (prefetch-books.js; new texts clear it, about
+// 2.5 s): it gets a hard limit of 5 s, the second run 1 s.
 for (const kind of ["--ideologies", "--people"]) {
   const run = () => { const t = Date.now(); const r = require("child_process").spawnSync("node", [require("path").join(__dirname, "scripts", "next.js"), kind, "--lane"], { encoding: "utf8", timeout: 10000, killSignal: "SIGKILL" });
     assert(!r.error && r.status === 0, `next.js ${kind} --lane failed or ran past 10 s: ${r.error ? r.error.message : r.stderr}`); return Date.now() - t; };
-  run();
+  const cold = run();
+  assert(cold < 5000, `next.js ${kind} --lane took ${cold} ms on its first run (cache filling); the limit is 5 s`);
   const ms = run();
   assert(ms < 1000, `next.js ${kind} --lane took ${ms} ms; a pick should take under a second`);
 }
