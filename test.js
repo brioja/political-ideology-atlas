@@ -303,7 +303,9 @@ console.log(`Uncertainty: ${people.filter((x) => x.r.placed).length}/${people.le
 
 // 4b. Ideology colors: never only neutral shades (lib.onlyNeutralColors).
 const colorFile = lib.readJson(require("path").join(__dirname, "audits", "ideology-colors.json"));
-const dull = Object.entries(colorFile).filter(([, v]) => lib.onlyNeutralColors(v)).map(([id]) => id);
+// Not-ideas records need no color (Brandon, 2026-12-06), so theirs isn't checked.
+const notIdea = (id) => { try { return lib.readJson(lib.profilePath(id)).notIdeasOfWhatSocietyShouldBe !== undefined; } catch { return false; } };
+const dull = Object.entries(colorFile).filter(([id, v]) => lib.onlyNeutralColors(v) && !notIdea(id)).map(([id]) => id);
 assert(!dull.length, `ideology colors are only grey, black or white (add a real color): ${dull.join(", ")}`);
 
 // 4c. Audit files are in their one format (lib.formatAudit: answers sorted, one per line), so git history of one

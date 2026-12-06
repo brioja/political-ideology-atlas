@@ -209,7 +209,7 @@ function nextSubject() {
 const COLOR_FORMAT = '{"colors": [{"name": "green", "hex": "#2E8B57"}], "basis": "flag | party | symbol | known | inherited | guess", "source": "<url>", "note": "<what the color comes from>", "verified": false}';
 const COLOR_RULE = `Use the color tradition a source documents (its flag, a party's color, its symbol); where none is documented, a best guess grounded in its imagery, with "basis": "guess" and a note starting "guess: ". Add "verified": false when it comes from general knowledge rather than a source you looked up. The format: ${COLOR_FORMAT}`;
 const hasColor = (id) => { try { return !!JSON.parse(fs.readFileSync(path.join(ROOT, "audits", "ideology-colors.json"), "utf8"))[id]; } catch { return true; } };
-const COLOR = (id) => PEOPLE || hasColor(id) ? "" : ` The ideology has no color on the site yet: ${TOOL_SERVER ? "give it one with set_color" : `write one to scratchpad/lane-out/${LANE}/${id}.color.json`}. ${COLOR_RULE}`;
+const COLOR = (id) => PEOPLE || hasColor(id) ? "" : ` The ideology has no color on the site yet: ${TOOL_SERVER ? "give it one with set_color" : `write one to scratchpad/lane-out/${LANE}/${id}.color.json`}, unless you record it as not ideas of what society should be. ${COLOR_RULE}`;
 // A later pass starts from a draft the driver seeds from the committed audit, without its Wikipedia citations
 // (scripts/cleanup.js dropWikipedia; Brandon, 2026-11-26), notes, scope or reasons for its nulls; prepare() below then
 // takes out what fails today's rules and keeps the remaining answers from the session.
@@ -867,7 +867,8 @@ function integrate(id) {
     // Written in the audits' one format (lib.formatAudit): answers sorted, one per line, for git history.
     require("./lib").writeAtomic(target, require("./lib").formatAudit(audit));
     const colorFile = path.join(OUT, `${id}.color.json`);
-    if (!PEOPLE && fs.existsSync(colorFile)) {
+    // A subject recorded as not ideas of what society should be needs no color (Brandon, 2026-12-06).
+    if (!PEOPLE && fs.existsSync(colorFile) && audit.notIdeasOfWhatSocietyShouldBe === undefined) {
       const colorsPath = path.join(ROOT, "audits", "ideology-colors.json"), colors = JSON.parse(fs.readFileSync(colorsPath, "utf8"));
       if (!colors[id]) { const c = JSON.parse(fs.readFileSync(colorFile, "utf8")); colors[id] = c[id] || c; require("./lib").writeAtomic(colorsPath, JSON.stringify(colors, null, 2) + "\n"); files.push(colorsPath); }
     }

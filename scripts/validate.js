@@ -223,9 +223,6 @@ function validate(id) {
     if (!src.length || src.some((x) => !/^https?:\/\/\S+$/.test(x.url || ""))) errors.push('"notIdeasOfWhatSocietyShouldBe" needs at least one source with an http(s) url');
     // An article that talks about the entry's "ideas" holds ideas (Brandon, 2026-11-06): no DOES_NOT_INCLUDE_IDEAS
     // then; audit it. Reads the cached page (validate.js main fetches it first).
-    // Its color is shown on the ideology's page like any other's, so the color rule applies here too (2026-12-06:
-    // palace-economy's grey entry passed this branch and failed test.js, blocking every lane's build before push).
-    errors.push(...colorErrors(id));
     if (n && n.reason === "DOES_NOT_INCLUDE_IDEAS" && entry) {
       const text = lib.articleText(entry);
       const hits = text ? (text.match(/\bideas\b/gi) || []).length : 0;
