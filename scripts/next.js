@@ -24,7 +24,7 @@ const IDEOLOGIES_ONLY = process.argv.includes("--ideologies");
 const PEOPLE_ONLY = process.argv.includes("--people");
 // People whose books are being fetched wait for later passes too (scripts/waiting-for-books.js; pending.js holds new ones).
 // Held for books: people while their own books download, ideologies while books their notFound lists download (waiting-for-books.js).
-for (const id of require("./waiting-for-books").held()) SKIP.add(id);
+for (const id of require("./waiting-for-books").held(IDEOLOGIES_ONLY ? "ideologies" : PEOPLE_ONLY ? "people" : undefined)) SKIP.add(id);
 // Drafts already written by a lane (audits/PROMPT_LANE.md) are taken until the lane driver moves them into audits/.
 if (process.argv.includes("--lane")) {
   const fs = require("fs"), out = path.join(__dirname, "..", "scratchpad", "lane-out");
@@ -98,8 +98,10 @@ function olderRules() {
 const priority = reauditQueue() || olderRules();
 if (priority) { console.log(JSON.stringify(priority)); process.exit(0); }
 
-const person = IDEOLOGIES_ONLY ? null : firstNew(pending(["--people", TRIAGE ? "--triage" : "--by-views"], Infinity), "person");
-const ideology = PEOPLE_ONLY ? null : firstNew(pending(["--by-views"], Infinity), "ideology");
+// --new-only first: validating every existing audit takes minutes, and only matters once nothing new is left.
+const pendingFirst = (args, kind) => { const n = pending([...args, "--new-only"]); return n[0] || firstNew(pending(args, Infinity), kind); };
+const person = IDEOLOGIES_ONLY ? null : pendingFirst(["--people", TRIAGE ? "--triage" : "--by-views"], "person");
+const ideology = PEOPLE_ONLY ? null : pendingFirst(["--by-views"], "ideology");
 const p = person && { kind: "person", ...person, views12m: views(peopleCatalog(), person.id) };
 const i = ideology && { kind: "ideology", ...ideology, views12m: views(catalog(), ideology.id) };
 // Default (Brandon, 2026-11-05): the most-viewed pending entry of whichever kind has fewer live on the

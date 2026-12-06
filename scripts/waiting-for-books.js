@@ -50,13 +50,17 @@ function queuedDownloads() {
 // Each entry with why it holds or not. A hold lasts GRACE_DAYS at most; within them it lasts while the download queue still
 // holds a download naming the person, and when the queue can't be read, until more of their books are
 // on disk than when they were added. Counting books on disk reads the corpora, so only listed people are counted.
-function status() {
-  const { people } = read();
+// held() counts them only when the queue can't be read: matching the Gutenberg catalog takes seconds, and next.js
+// calls held() on every pick (2026-12-05: picks took 15 minutes with 50 lanes running).
+function status({ books: wantBooks = true, kind } = {}) {
+  // Entries with "works" are ideologies (their notFound works), the rest people: a pick of one kind reads only its own.
+  const people = read().people.filter((e) => !kind || (kind === "ideologies") === !!e.works);
   if (!people.length) return [];
   const prefetch = require("./prefetch-books");
   const catalog = new Map(lib.peopleCatalog().map((p) => [p.id, p]));
-  const counts = prefetch.availableBooks(people.filter((e) => !e.works).map((e) => catalog.get(e.id)).filter(Boolean));
   const downloads = queuedDownloads();
+  const counts = wantBooks || !downloads
+    ? prefetch.availableBooks(people.filter((e) => !e.works).map((e) => catalog.get(e.id)).filter(Boolean)) : {};
   return people.map((e) => {
     const until = addDays(e.since, GRACE_DAYS), books = counts[e.id] ?? 0;
     const p = catalog.get(e.id), match = e.works ? (n) => (e.downloads || []).includes(n) || e.works.some((w) => workMatch(w, n)) : p ? prefetch.nameMatcher(p) : () => false;
@@ -81,7 +85,7 @@ function workMatch(work, download) {
   const author = sig(work.split(/[,:]/)[0]);
   return shared.filter((x) => !author.has(x)).length >= 3 || (shared.filter((x) => !author.has(x)).length >= 2 && [...author].some((x) => d.has(x)));
 }
-const held = () => new Set(status().filter((s) => s.held).map((s) => s.id));
+const held = (kind) => new Set(status({ books: false, kind }).filter((s) => s.held).map((s) => s.id));
 // The permanent record of whose books have been looked for: id -> dates searched.
 const SOUGHT = path.join(lib.ROOT, "audits", "books-sought.json");
 const soughtAll = () => (fs.existsSync(SOUGHT) ? lib.readJson(SOUGHT) : {});

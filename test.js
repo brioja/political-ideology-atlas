@@ -431,6 +431,16 @@ model.components.slice(0, 6).forEach((c, i) => {
 for (const t of ["validate-rules.test.js", "validate-ideology-rules.test.js", "evidence-quotes.test.js"]) {
   console.log(require("child_process").execFileSync("node", [require("path").join(__dirname, "tests", t)], { encoding: "utf8" }).trim());
 }
+// A lane's pick (next.js) takes under a second: it orders the catalog by views. It took 15 minutes when it validated
+// every existing audit and matched the Gutenberg catalog on each pick, and 50 lanes all drew the same subject
+// (2026-12-05). The first run warms the Gutenberg count cache (prefetch-books.js), which new texts clear; the second is timed.
+for (const kind of ["--ideologies", "--people"]) {
+  const run = () => { const t = Date.now(); const r = require("child_process").spawnSync("node", [require("path").join(__dirname, "scripts", "next.js"), kind, "--lane"], { encoding: "utf8", timeout: 10000, killSignal: "SIGKILL" });
+    assert(!r.error && r.status === 0, `next.js ${kind} --lane failed or ran past 10 s: ${r.error ? r.error.message : r.stderr}`); return Date.now() - t; };
+  run();
+  const ms = run();
+  assert(ms < 1000, `next.js ${kind} --lane took ${ms} ms; a pick should take under a second`);
+}
 // Every wording mark carries the reason statements-check.js and review briefs print (Brandon, 2026-11-11).
 {
   const { WORDING, WORDING_REASONS } = require("./scripts/lib");

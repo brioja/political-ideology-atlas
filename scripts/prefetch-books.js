@@ -243,9 +243,24 @@ function nameMatcher(person) {
   };
 }
 
+// The Gutenberg count matches the whole catalog against the person, seconds for a few dozen, and next.js asks for it on
+// every pick (waiting-for-books.js held(), when the download queue can't be read): kept per person in a cache that a new
+// catalog or a new text in gutenberg/text clears (2026-12-05: picks took 15 minutes with 50 lanes running).
+const GUT_CACHE = path.join(CORPORA, ".gutenberg-book-counts.json");
 function availableBooks(people) {
-  const catalog = readCsv(path.join(GUT, "raw", "pg_catalog.csv"));
-  const gutText = new Map(fs.readdirSync(path.join(GUT, "text")).map((f) => [f.split(" ")[0], path.join(GUT, "text", f)]));
+  const stamp = (f) => { try { const st = fs.statSync(f); return `${st.size}:${st.mtimeMs}`; } catch { return "none"; } };
+  const key = `${BOOK_BYTES}|${stamp(path.join(GUT, "raw", "pg_catalog.csv"))}|${stamp(path.join(GUT, "text"))}`;
+  let cache = {};
+  try { const c = JSON.parse(fs.readFileSync(GUT_CACHE, "utf8")); if (c.key === key) cache = c.counts; } catch {}
+  const before = Object.keys(cache).length;
+  let catalog, gutText;
+  const gutCount = (p, name) => {
+    const k = JSON.stringify([p.id, name, p.born]);
+    if (k in cache) return cache[k];
+    catalog ||= readCsv(path.join(GUT, "raw", "pg_catalog.csv"));
+    gutText ||= new Map(fs.readdirSync(path.join(GUT, "text")).map((f) => [f.split(" ")[0], path.join(GUT, "text", f)]));
+    return (cache[k] = gutenbergBooks(catalog, { ...p, name }).filter((b) => gutText.has(b["Text#"]) && fs.statSync(gutText.get(b["Text#"])).size >= BOOK_BYTES).length);
+  };
   const refBooks = fs.readFileSync(path.join(CORPORA, "reference", "index.tsv"), "utf8").split("\n")
     .map((l) => l.split("\t")).filter(([w, f]) => f && Number(w) >= BOOK_WORDS).map(([, f]) => f);
   const out = {};
@@ -254,10 +269,11 @@ function availableBooks(people) {
     const names = [...new Set([p.name, title].filter(Boolean).map(fold))];
     const surnames = [...new Set(names.map((n) => words(n).filter((x) => !SUFFIXES.has(x)).pop()))];
     const named = nameMatcher(p);
-    out[p.id] = gutenbergBooks(catalog, { ...p, name: names.join(" ") }).filter((b) => gutText.has(b["Text#"]) && fs.statSync(gutText.get(b["Text#"])).size >= BOOK_BYTES).length
+    out[p.id] = gutCount(p, names.join(" "))
       + refBooks.filter(named).length
       + Math.max(0, ...surnames.map((sn) => marxistsBooks(path.join(CORPORA, "marxists", "text", sn))));
   }
+  if (Object.keys(cache).length !== before) try { const tmp = `${GUT_CACHE}.${process.pid}`; fs.writeFileSync(tmp, JSON.stringify({ key, counts: cache })); fs.renameSync(tmp, GUT_CACHE); } catch {}
   return out;
 }
 module.exports = { availableBooks, nameMatcher, fold, gutenbergBooks, readCsv, GUT, CORPORA };
