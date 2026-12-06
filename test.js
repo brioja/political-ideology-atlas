@@ -431,17 +431,24 @@ model.components.slice(0, 6).forEach((c, i) => {
 for (const t of ["validate-rules.test.js", "validate-ideology-rules.test.js", "evidence-quotes.test.js"]) {
   console.log(require("child_process").execFileSync("node", [require("path").join(__dirname, "tests", t)], { encoding: "utf8" }).trim());
 }
-// A lane's pick (next.js) takes under a second: it orders the catalog by views. It took 15 minutes when it validated
+// A lane's pick (next.js) takes under a second of CPU: it orders the catalog by views. It took 15 minutes when it validated
 // every existing audit and matched the Gutenberg catalog on each pick, and 50 lanes all drew the same subject
-// (2026-12-05). The first run may fill the Gutenberg count cache for people (prefetch-books.js; new texts clear it, about
-// 2.5 s): it gets a hard limit of 5 s, the second run 1 s.
+// (2026-12-05). CPU time (user + system, with pending.js, which next.js runs and waits for), not wall time: wall time
+// swings with how many lanes are running, so a pick growing slower would hide in it. The first run may fill the
+// Gutenberg count cache for people (prefetch-books.js; new texts clear it) and next.js's audit summary cache: it gets
+// 5 s, the second run 1 s. Each is killed after 10 s of wall time.
 for (const kind of ["--ideologies", "--people"]) {
-  const run = () => { const t = Date.now(); const r = require("child_process").spawnSync("node", [require("path").join(__dirname, "scripts", "next.js"), kind, "--lane"], { encoding: "utf8", timeout: 10000, killSignal: "SIGKILL" });
-    assert(!r.error && r.status === 0, `next.js ${kind} --lane failed or ran past 10 s: ${r.error ? r.error.message : r.stderr}`); return Date.now() - t; };
+  const run = () => {
+    const r = require("child_process").spawnSync("bash", ["-c", 'node "$0" "$1" --lane >/dev/null || exit 1; times', require("path").join(__dirname, "scripts", "next.js"), kind],
+      { encoding: "utf8", timeout: 10000, killSignal: "SIGKILL" });
+    assert(!r.error && r.status === 0, `next.js ${kind} --lane failed or ran past 10 s: ${r.error ? r.error.message : r.stderr}`);
+    const secs = r.stdout.trim().split("\n").pop().match(/(\d+)m([\d.]+)s/g).map((t) => { const [, m, sec] = t.match(/(\d+)m([\d.]+)s/); return 60 * m + +sec; });
+    return Math.round(1000 * (secs[0] + secs[1]));
+  };
   const cold = run();
-  assert(cold < 5000, `next.js ${kind} --lane took ${cold} ms on its first run (cache filling); the limit is 5 s`);
+  assert(cold < 5000, `next.js ${kind} --lane took ${cold} ms of CPU on its first run (caches filling); the limit is 5 s`);
   const ms = run();
-  assert(ms < 1000, `next.js ${kind} --lane took ${ms} ms; a pick should take under a second`);
+  assert(ms < 1000, `next.js ${kind} --lane took ${ms} ms of CPU; a pick should take under a second`);
 }
 // Every wording mark carries the reason statements-check.js and review briefs print (Brandon, 2026-11-11).
 {
