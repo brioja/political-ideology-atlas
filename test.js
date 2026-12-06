@@ -167,9 +167,9 @@ for (const ideo of IDEOLOGIES) {
   }
   assert(!require("fs").existsSync(require("path").join(__dirname, "audits", "spreads.json")), "audits/spreads.json is back: statement-based matching is frozen out");
   assert(!("fullSpread" in MODEL) && !IDEOLOGIES.some((i) => "spread" in i), "data.js ships a statement spread: statement-based matching is frozen out");
-  // Two takers who share no statement still get a line distance (statement overlap plays no part).
-  const n = QUESTIONS.length, a = Array(n).fill(null), b = Array(n).fill(null);
-  a[0] = 2; b[1] = -2;
+  // Two takers who share no statement still get a line distance (statement overlap plays no part):
+  // one answers the even statements, the other the odd ones, each enough to be placed.
+  const n = QUESTIONS.length, a = Array.from({ length: n }, (_, j) => (j % 2 ? null : 2)), b = Array.from({ length: n }, (_, j) => (j % 2 ? -2 : null));
   assert(fitTo(shipped, a, [locate(shipped, b)]) != null, "match needs shared statements: statement-based matching is back");
 }
 // The uncertainty rule (Brandon, 2026-10-31): a record is placed only when every real line is mostly

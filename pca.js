@@ -260,7 +260,7 @@ const answeredIndexes = (answers) => answers.flatMap((x, j) => (x == null ? [] :
 //
 // Fit is distance on the real dividing lines (matchLines). Silence (null) is never scored, as "Neither" or as disagreement: a decision,
 // not a default (test.js checks it). Placement reads the real lines from the answered statements
-// only (see posterior), and with nothing answered there is no position at all.
+// only (see locate), and until they give every line a finite bar there is no position at all.
 //
 // Each line counts as far as both lists of answers are placed on it (lineStats' reliability; who is
 // shown and the quiz's Done use the bars, lineBars, the same answers measured without the baseline). A line a list says nothing
@@ -270,13 +270,29 @@ const answeredIndexes = (answers) => answers.flatMap((x, j) => (x == null ? [] :
 // tied, and the next-question selector asks about it because they disagree there.
 
 // Where a list of answers sits on the real lines (`at`) and how reliably on each (`reliability`, 0 for
-// a line it says nothing about to 1 for a line it pins down), both from one posterior, or null with
-// nothing answered. Ideologies in a model carry both (modelFromParts, buildModel).
+// a line it says nothing about to 1 for a line it pins down), or null until no line's bar is infinite
+// (placed()). The place comes from the answers alone (fromAnswers), with no baseline pulling it toward
+// the middle, so a list can sit past the furthest ideology on a line (Brandon, 2026-12-06: the
+// baseline's pull at Done was 20-30% on the first lines, and someone 1.5x past the furthest ideology
+// showed up next to it). The reliabilities, each line's weight in a distance, still come from the
+// posterior. Ideologies in a model carry both (modelFromParts, buildModel).
 function locate(model, answers) {
-  const known = answeredIndexes(answers);
-  if (!known.length) return null;
-  const p = posterior(placementOf(model), known, answers.map((x, j) => (x == null ? null : x - model.mean[j]))); // only `known` is read
-  return { at: p.at, reliability: p.lines.map((l) => l.reliability) };
+  const known = answeredIndexes(answers), ctx = placementOf(model);
+  if (!placed(ctx, known)) return null;
+  const at = fromAnswers(ctx, known, answers.map((x, j) => (x == null ? null : x - model.mean[j]))); // only `known` is read
+  return { at, reliability: lineStats(ctx, known).map((l) => l.reliability) };
+}
+// Whether the answered statements give every real line a finite bar: the one condition for having a
+// place at all (results, "Results so far", rankings, an ideology's or person's place).
+const placed = (ctx, knownIdx) => knownIdx.length > 0 && barVariances(ctx, knownIdx).every(Number.isFinite);
+const isPlaced = (model, answers) => placed(placementOf(model), answeredIndexes(answers));
+// The place on the real lines from the answers alone: the least-squares fit of the answers (centred on
+// the statement means) on the components, z = (AᵀA)⁻¹ Aᵀy, read on each line. Only called once placed().
+function fromAnswers(ctx, knownIdx, centred) {
+  const comps = ctx.model.components.slice(0, ctx.k);
+  const rhs = comps.map((c) => knownIdx.reduce((s, j) => s + c.vector[j] * centred[j], 0) / ctx.noise);
+  const z = solve(information(ctx, knownIdx), rhs);
+  return ctx.lines.map((row) => row.reduce((s, x, a) => s + x * z[a], 0));
 }
 // How far a list of answers' place on each real line may be off, for drawing a range around it: its
 // bars (lineBars: one standard deviation from the answers alone, Infinity on a line they don't reach,
@@ -287,7 +303,7 @@ function lineSpread(model, record) {
   const answers = Array.isArray(record) ? record : record.profile;
   return lineBars(placementOf(model), answeredIndexes(answers));
 }
-// Where a list of answers sits on the real lines, or null with nothing answered.
+// Where a list of answers sits on the real lines, or null until placed (locate).
 const place = (model, answers) => { const l = locate(model, answers); return l && l.at; };
 // A list of answers as shipped by the build (ideologies in IDEOLOGIES, people in PEOPLE carry `at` and
 // `reliability`, so the page doesn't work them out for each; test.js checks they are current), or
@@ -313,7 +329,7 @@ function distance(a, b) {
 }
 
 // The distances from a set of answers to each of `places` (located lists of answers, such as a model's
-// ideologies), or null with nothing answered: no basis to rank anyone, rather than everyone measured
+// ideologies), or null until placed (locate): no basis to rank anyone, rather than everyone measured
 // from the centre.
 function fitTo(model, answers, places) {
   const you = locate(model, answers);
@@ -355,38 +371,54 @@ function doneGap(ctx, variances, done = DONE) {
   const bars = variances.map(Math.sqrt);
   return Math.max(Math.max(...bars) / done.widest, bars.reduce((t, b) => t + b, 0) / bars.length / done.mean);
 }
-// How far the quiz has placed you, from 0 to 1: how much of the way from no answers (the gap g0) to Done
-// (gap 1) you have come, on a log scale (bars narrow fastest early on, so a straight scale read half full
-// after two statements; this only changes how the bar is drawn). It only grows as you answer; the quiz
-// says you're done at 1, so a taker between two ideologies isn't asked every statement. `done` is for
-// scripts comparing Done targets.
-// Bars start infinite (nothing answered on a line) until the answers reach every line, so the progress is
-// the average of two such scales, both from the gap at no answers with the baseline (g0): the baseline's
-// narrowing (lineStats), which moves from the first answer, and the bars' own, which moves once they are
-// narrower than g0. Each only grows; the average reaches 1 exactly when the bars are Done (a bar is never
-// narrower than the baseline's band).
+// How far the quiz has placed you, from 0 to 1, counted in statements. Bars are infinite on every line
+// until the answers reach every component (one answered statement reaches at most one more), so the way
+// to Done has two stretches: reaching the components (k statements), then narrowing the bars to Done
+// (the rest of the statementsToDone a taker who answers every one needs). The first moves one step with
+// each answer that reaches a new component; the second by 1/doneGap, which grows from 0 (infinite bars)
+// to 1 at Done. Each stretch is weighted by its number of statements, so the bar moves with every
+// statement instead of averaging two scales that stalled in turn (one full by the 7th statement, the
+// other empty until the 23rd: the bar sat at 50% for 16 statements, Brandon, 2026-12-06). It only grows
+// as you answer and is 1 exactly at Done; "No opinion" answers don't move it. `done` is for scripts
+// comparing Done targets.
 function placementProgress(model, answers, done = DONE) {
-  if (!answers.some((x) => x != null)) return 0;
-  const ctx = placementOf(model), known = answeredIndexes(answers), gap = (v) => doneGap(ctx, v, done);
-  const g0 = gap(ctx.prior), scale = (g) => Math.max(0, Math.min(1, Math.log(g0 / g) / Math.log(g0)));
-  return (scale(gap(lineStats(ctx, known).map((l) => l.variance))) + scale(gap(barVariances(ctx, known)))) / 2;
+  const known = answeredIndexes(answers);
+  if (!known.length) return 0;
+  const ctx = placementOf(model), gap = doneGap(ctx, barVariances(ctx, known), done);
+  if (gap <= 1) return 1;
+  const total = Math.max(ctx.k + 1, statementsToDone(model, done));
+  return (Math.min(ctx.k, componentsReached(ctx, known)) + (total - ctx.k) / gap) / total;
+}
+// How many components the answers reach: the rank of their information.
+function componentsReached(ctx, knownIdx) {
+  const eig = symmetricEigen(information(ctx, knownIdx)), top = eig[0].value;
+  return eig.filter((e) => e.value > top * 1e-9).length;
 }
 
 // How many statements the quiz asks before Done for a taker who answers every one (the front page's
 // "N statements"). The bars depend only on which statements are answered, not on the answers, so one
 // run gives the number for everyone who answers all; "No opinion" answers add statements.
-// scripts/build.js ships it in data.js as DONE_STATEMENTS; test.js checks it is current.
+// scripts/build.js ships it in data.js as DONE_STATEMENTS; test.js checks it is current. Kept on the
+// model per Done target, since placementProgress weighs its stretches with it; the page seeds it from
+// DONE_STATEMENTS (seedStatementsToDone) instead of working it out.
 function statementsToDone(model, done = DONE) {
+  const key = `${done.widest}/${done.mean}`;
+  model.toDone ??= {};
+  if (model.toDone[key] !== undefined) return model.toDone[key];
   const n = model.mean.length; // one entry per statement
-  const answers = new Array(n).fill(null), asked = new Set();
+  const ctx = placementOf(model), answers = new Array(n).fill(null), asked = new Set();
+  let count = n;
   for (let i = 1; i <= n; i++) {
     const next = nextQuestion(model, answers, asked, done);
-    if (!next) return i - 1;
+    if (!next) { count = i - 1; break; }
     asked.add(next.q);
     answers[next.q] = 1;
-    if (placementProgress(model, answers, done) >= 1) return i;
+    if (doneGap(ctx, barVariances(ctx, answeredIndexes(answers)), done) <= 1) { count = i; break; }
   }
-  return n;
+  return (model.toDone[key] = count);
+}
+function seedStatementsToDone(model, count, done = DONE) {
+  (model.toDone ??= {})[`${done.widest}/${done.mean}`] = count;
 }
 // The quiz's length in minutes for that many statements, as the front page states it: 10 to 15 seconds a
 // statement (the rate behind its first "48 statements (8–12 minutes)", 2026-11-03).
@@ -403,7 +435,7 @@ function placementOf(model) {
 }
 // ---- End of the fit measure -----------------------------------------------------------------------
 
-// Ranks ideologies by fit, nearest first, with each one's similarity. With nothing answered there is
+// Ranks ideologies by fit, nearest first, with each one's similarity. Until the answers are placed (locate) there is
 // no basis to rank: every ideology is at distance 0 and 0% similarity, in catalog order.
 function match(model, answers) {
   const d = fitTo(model, answers, model.ideologies);
@@ -527,18 +559,15 @@ function placementFromParts(parts) {
     lines: parts.lines || parts.components.map((_, i) => parts.components.map((__, a) => (a === i ? 1 : 0))) });
 }
 
-// The one placement of a list of answers on the real lines (Bayesian): before any answer, a position
-// is as spread out as the ideologies are along each component (its eigenvalue) and sits at the
-// middle; each answered statement (`knownIdx`) is a noisy reading of the components it loads on
-// (noise: the landscape's per-statement variance off the real lines). The posterior gives, on each
-// line in the order matching uses them, `variance` (expected squared error) and `reliability` (the
-// share of the line's spread the answers account for: 1 - variance / prior), and, given the answers
-// centred on the statement means (`centred`), `at`: the posterior mean position. Thin evidence on a
-// line moves the position there only part of the way, as far as it narrows the line, with no tuned
-// constant. Which statements are answered decides the precision; the answers decide only the place.
-// Matching uses this (locate, place: the position and each line's weight in a distance), and so does
-// how far apart two ideologies must be to be told apart (distanceSpread). How far a place may be off,
-// for drawing, who is shown and "Done", is measured from the answers alone instead (lineBars, below).
+// How precisely a list of answers is placed on each real line, with the baseline (Bayesian): before
+// any answer, a position is as spread out as the ideologies are along each component (its eigenvalue);
+// each answered statement (`knownIdx`) is a noisy reading of the components it loads on (noise: the
+// landscape's per-statement variance off the real lines). The posterior gives, on each line in the
+// order matching uses them, `variance` (expected squared error) and `reliability` (the share of the
+// line's spread the answers account for: 1 - variance / prior). Which statements are answered decides
+// it, not the answers. Matching weighs each line in a distance by it (locate), and so does how far
+// apart two ideologies must be to be told apart (distanceSpread). The place itself, and how far it may
+// be off (drawing, who is shown, "Done"), come from the answers alone (fromAnswers, lineBars).
 function lineStats(ctx, knownIdx) {
   return posterior(ctx, knownIdx).lines;
 }
@@ -607,18 +636,9 @@ function barCov(ctx, knownIdx) {
   return M.map((_, i) => solve(M, M.map((__, j) => (j === i ? 1 : 0))));
 }
 
-function posterior(ctx, knownIdx, centred = null) {
-  const { model, k, noise, lines, prior } = ctx;
-  const comps = model.components.slice(0, k);
+function posterior(ctx, knownIdx) {
   const C = posteriorCov(ctx, knownIdx);
-  const out = { lines: lineVariances(ctx, C).map((variance, i) => ({ variance, reliability: Math.max(0, 1 - variance / prior[i]) })) };
-  if (centred) {
-    // Mean on the components: C · Aᵀy / noise; on the lines: lines · that.
-    const rhs = comps.map((c) => knownIdx.reduce((s, j) => s + c.vector[j] * centred[j], 0) / noise);
-    const z = C.map((row) => row.reduce((s, x, b) => s + x * rhs[b], 0));
-    out.at = lines.map((row) => row.reduce((s, x, a) => s + x * z[a], 0));
-  }
-  return out;
+  return { lines: lineVariances(ctx, C).map((variance, i) => ({ variance, reliability: Math.max(0, 1 - variance / ctx.prior[i]) })) };
 }
 
 // A political ideology or figure takes positions across every dividing line; a list of answers that speaks
@@ -724,5 +744,5 @@ function decodeShare(s, ids, slots) {
 function distinctiveness(mean, profile, j) { return Math.abs(profile[j] - mean[j]); }
 
 if (typeof module !== "undefined") {
-  module.exports = { STABLE_LINES, matchLines, place, locate, positions, posterior, posteriorCov, lineStats, lineSpread, distance, fitTo, fitScale, similarity, topMatch, answeredIndexes, encodeShare, decodeShare, symmetricEigen, covariance, componentsOf, buildModel, modelFromParts, varimax, match, matchPeople, nextQuestion, meaningfulAxes, placementContext, uncertainty, distanceSpread, lineBars, barVariances, MAX_BAR, MAX_MEAN_BAR, DONE, doneGap, placementFromParts, placementProgress, statementsToDone, quizMinutes, describeAxis, distinctiveness };
+  module.exports = { STABLE_LINES, matchLines, place, locate, isPlaced, positions, posterior, posteriorCov, lineStats, lineSpread, distance, fitTo, fitScale, similarity, topMatch, answeredIndexes, encodeShare, decodeShare, symmetricEigen, covariance, componentsOf, buildModel, modelFromParts, varimax, match, matchPeople, nextQuestion, meaningfulAxes, placementContext, uncertainty, distanceSpread, lineBars, barVariances, MAX_BAR, MAX_MEAN_BAR, DONE, doneGap, placementFromParts, placementProgress, statementsToDone, seedStatementsToDone, quizMinutes, describeAxis, distinctiveness };
 }

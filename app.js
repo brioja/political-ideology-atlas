@@ -9,6 +9,8 @@ const fold = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").t
   if (at) history.replaceState(null, "", `/${location.search}${location.hash || `#/${at[1]}/${at[2]}`}`);
 }
 const model = typeof MODEL !== "undefined" ? modelFromParts(IDEOLOGIES, MODEL, typeof PLACEMENT !== "undefined" ? PLACEMENT : null) : buildModel(IDEOLOGIES);
+// The progress bar weighs its stretches by the quiz's length (placementProgress): the build worked it out.
+if (typeof DONE_STATEMENTS !== "undefined") seedStatementsToDone(model, DONE_STATEMENTS);
 // Once the answers place you on every dividing line (no bar wider than ±2, ±1 on average: DONE; placementProgress
 // in pca.js, which the next-question selector aims at too), the quiz says you're done, whether or not
 // your top match has stopped moving: someone between two ideologies may never settle and would
@@ -65,10 +67,10 @@ function load() {
 function clearSaved() {
   try { localStorage.removeItem(STORAGE_KEY); } catch {}
 }
-// The answers saved in this browser, once there are enough for a result (as for "Results so far").
+// The answers saved in this browser, once they place you (no line's bar infinite, as for "Results so far").
 function savedResult() {
   const s = load();
-  return s && s.answers.filter((a) => a !== null).length >= Math.max(1, REAL_LINES) ? s.answers : null;
+  return s && isPlaced(model, s.answers) ? s.answers : null;
 }
 
 // How many dividing lines to show: the real ones (matchLines in pca.js, counted by the build and
@@ -455,13 +457,12 @@ const go = (hash) => { if (location.hash === hash) route(); else location.hash =
 function renderQuestion() {
   const q = order[position];
   const asked = new Set(order);
-  const answered = answers.filter((a) => a !== null).length;
   $("counter").textContent = `Statement ${position + 1}`;
   // The bar and the text show one figure: how precisely the answers place you on every dividing line,
   // (placementProgress in pca.js).
   const progress = placementProgress(model, answers);
   const done = progress >= 1;
-  const early = answered >= Math.max(1, REAL_LINES);
+  const early = isPlaced(model, answers); // a result exists once no line's bar is infinite
   $("bar").style.width = pct(progress);
   const status = $("certainty");
   status.classList.toggle("ready", done);
@@ -748,6 +749,14 @@ function sideShare(q, a) {
 
 function showResults(shared = null) {
   const given = shared || lastAnswers;
+  // No result until the answers give every line a finite bar (isPlaced): your own go back to the test;
+  // a shared link that short says so.
+  if (!isPlaced(model, given)) {
+    if (!shared) { lastAnswers = null; go("#/test"); return; }
+    $("results").innerHTML = `<section><h1>Not enough answers yet</h1><p>These answers don't place anyone on every dividing line yet, so there is no result to show. <a href="#/test">Take the test →</a></p></section>`;
+    setHeaderAction("take");
+    return;
+  }
   const { you, ranked } = match(model, given);
   const top = ranked[0];
   // More questions are left when the quiz stopped early (it settled, or you chose to see results):
