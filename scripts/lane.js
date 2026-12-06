@@ -182,7 +182,7 @@ function nextSubject() {
   };
   const dirty = git("status", "--porcelain", "--", "audits/people", "audits/profiles").stdout
     .split("\n").map((l) => (l.slice(3).match(/([^/]+)\.json$/) || [])[1]).filter(Boolean);
-  // next.js --lane passes over every lane's drafts and claims, but a people pick takes about a minute, and lanes
+  // next.js --lane passes over every lane's drafts and claims, but a people pick took about a minute then, and lanes
   // picking inside that window all chose the same subject (2026-11-24: Futurism taken by 5 lanes, Laozi by 3, Eva
   // Perón by 2 and committed twice). So the claim is checked and written under a lock, and a subject another lane
   // claimed meanwhile is skipped and the pick run again.

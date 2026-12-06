@@ -36,6 +36,33 @@ if (process.argv.includes("--lane")) {
       if (/\.(json|claim)$/.test(f.name)) SKIP.add(f.name.replace(/\..*$/, "")); // drafts, claims (scripts/lane.js), x.invalid.json
 }
 
+// What a later pass needs from an audit (rules, exclusion, last pass, earliest next pass), cached per file by mtime and
+// size: parsing every audit took most of a pick (about 0.3 s for the people alone, 2026-12-06), and 50 lanes pick at
+// once. The cache is keyed on validate.js too, whose nextPassFrom and CURRENT_RULES decide what is due.
+const SUMMARY_CACHE = path.join(require("os").homedir(), ".cache", "political-ideology-atlas", "corpora", ".audit-pass-summary.json");
+let summaries = null, summariesChanged = false;
+function summary(file) {
+  const fs = require("fs");
+  if (!summaries) {
+    const key = String(fs.statSync(path.join(__dirname, "validate.js")).mtimeMs);
+    try { const c = JSON.parse(fs.readFileSync(SUMMARY_CACHE, "utf8")); summaries = c.key === key ? c.files : {}; } catch { summaries = {}; }
+    summaries = { key, files: summaries };
+  }
+  let st; try { st = fs.statSync(file); } catch (e) { if (e.code === "ENOENT") return null; throw e; }
+  const name = path.relative(path.join(__dirname, ".."), file), hit = summaries.files[name];
+  if (hit && hit.mtime === st.mtimeMs && hit.size === st.size) return hit;
+  const { nextPassFrom } = require("./validate"), a = readJson(file);
+  const last = (Array.isArray(a.passes) && a.passes.length ? a.passes.map((p) => p.auditedAt) : [a.auditedAt]).filter(Boolean).sort().pop() || "";
+  const excluded = a.notIdeasOfWhatSocietyShouldBe;
+  summariesChanged = true;
+  return (summaries.files[name] = { mtime: st.mtimeMs, size: st.size, rules: a.rules || 0, excluded: excluded ? excluded.reason || "" : null, last, next: nextPassFrom(a) });
+}
+function saveSummaries() {
+  if (!summariesChanged) return;
+  const fs = require("fs");
+  try { const tmp = `${SUMMARY_CACHE}.${process.pid}`; fs.writeFileSync(tmp, JSON.stringify(summaries)); fs.renameSync(tmp, SUMMARY_CACHE); } catch {}
+}
+
 // Later passes (Brandon, 2026-11-12): the re-audit queue first, then older-rules audits, oldest rules first. Search-traffic
 // pages and their closest matches no longer go first: the old audits had more problems.
 // Audits queued because they applied a rule since found misapplied (audits/reaudit-queue.json), in the
@@ -44,7 +71,6 @@ function reauditQueue() {
   const fs = require("fs"), lib = require("./lib");
   const file = path.join(__dirname, "..", "audits", "reaudit-queue.json");
   if (!fs.existsSync(file)) return null;
-  const { nextPassFrom } = require("./validate");
   const today = new Date().toISOString().slice(0, 10);
   // People are queued too (Brandon, 2026-11-14: "it should automatically pop people off of the re-audit queue"): an id
   // is a person if it has a people audit, an ideology if it has a profile; --people / --ideologies take only that kind.
@@ -52,9 +78,8 @@ function reauditQueue() {
     if (SKIP.has(id)) continue;
     const kind = fs.existsSync(lib.profilePath(id)) ? "ideology" : fs.existsSync(lib.personPath(id)) ? "person" : null;
     if (!kind || (kind === "person" ? IDEOLOGIES_ONLY : PEOPLE_ONLY)) continue;
-    const a = readJson(kind === "person" ? lib.personPath(id) : lib.profilePath(id));
-    const last = (Array.isArray(a.passes) && a.passes.length ? a.passes.map((p) => p.auditedAt) : [a.auditedAt]).filter(Boolean).sort().pop() || "";
-    if (last >= g.queuedAt || nextPassFrom(a) > today) continue;
+    const a = summary(kind === "person" ? lib.personPath(id) : lib.profilePath(id));
+    if (!a || a.last >= g.queuedAt || a.next > today) continue;
     const entry = (kind === "person" ? peopleCatalog() : catalog()).find((x) => x.id === id);
     if (!entry) continue;
     const { name, wikipedia, wikipediaMatch, born, living, scopeNote } = entry;
@@ -65,7 +90,7 @@ function reauditQueue() {
 // Then any audit under an older rules version whose re-audit gap has passed: oldest rules first, then most viewed.
 function olderRules() {
   const fs = require("fs"), lib = require("./lib");
-  const { nextPassFrom, CURRENT_RULES } = require("./validate");
+  const { CURRENT_RULES } = require("./validate");
   const today = new Date().toISOString().slice(0, 10);
   const due = [];
   for (const kind of ["person", "ideology"]) {
@@ -73,16 +98,15 @@ function olderRules() {
     for (const entry of kind === "person" ? peopleCatalog() : catalog()) {
       if (SKIP.has(entry.id) || (kind === "ideology" && (lib.duplicateOf(entry.id) || !lib.notable(entry.id) || lib.personViews(entry)))) continue;
       const f = kind === "person" ? lib.personPath(entry.id) : lib.profilePath(entry.id);
-      if (!fs.existsSync(f)) continue;
-      const a = readJson(f);
+      const a = summary(f);
+      if (!a) continue;
       // An entry excluded as something other than a set of ideas (an organization, party, person, state, government
       // body or event) stays one under any rules version: no later pass. Without this its record, which carries no
       // "rules", sorted first as rules 0 (Brandon, 2026-11-27: Muslim Brotherhood was re-audited and its ORGANIZATION
       // record dropped).
-      const excluded = a.notIdeasOfWhatSocietyShouldBe;
-      if (excluded && excluded.reason !== "DOES_NOT_INCLUDE_IDEAS") continue;
-      if ((a.rules || 0) >= CURRENT_RULES || nextPassFrom(a) > today) continue;
-      due.push({ kind, entry, rules: a.rules || 0 });
+      if (a.excluded !== null && a.excluded !== "DOES_NOT_INCLUDE_IDEAS") continue;
+      if (a.rules >= CURRENT_RULES || a.next > today) continue;
+      due.push({ kind, entry, rules: a.rules });
     }
   }
   due.sort((a, b) => a.rules - b.rules || (b.entry.views12m || 0) - (a.entry.views12m || 0));
@@ -96,6 +120,7 @@ function olderRules() {
 // its fixes, and an old audit on the site can mislead while a subject with none can't; replaces taking turns with new
 // audits, 2026-11-10).
 const priority = reauditQueue() || olderRules();
+saveSummaries();
 if (priority) { console.log(JSON.stringify(priority)); process.exit(0); }
 
 // --new-only first: validating every existing audit takes minutes, and only matters once nothing new is left.
