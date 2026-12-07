@@ -33,8 +33,15 @@ const MAX_OUT = 40000;
 
 // What read_text may open: a directory (every file under it, corpus tools excepted) or one file. The docs are those the
 // task message points to and the files they point to in turn (the pilots asked for each of these).
-const DOCS = ["PROMPT_LANE.md", "AUDIT_RULES.md", ...(PEOPLE ? ["PROMPT_PEOPLE.md"] : ["PROMPT_IDEOLOGIES.md", "IDEOLOGY_STANDARD.md", "namesakes.json", "statements/STANDARD.md", "PROMPT_STATEMENTS.md"])];
-const READ_ROOTS = [path.join(ROOT, "scratchpad", "sources", ID), HELPERS, CORPORA, ...DOCS.map((f) => path.join(ROOT, "audits", f)), STATEMENTS];
+// AUDIT_MODE=check is a check-answers session (scripts/check-answers.js): it checks the answers an audit has against
+// the sources they cite, so it reads only the subject's saved sources and its own docs, and has only the tools for
+// that (CHECK_TOOLS): no web, no corpora, no writing answers.
+const CHECK = process.env.AUDIT_MODE === "check";
+const ANSWERS_LIST = DRAFT.replace(/\.json$/, ".answers.txt");
+const DOCS = CHECK ? ["PROMPT_CHECK_ANSWERS.md", "AUDIT_RULES.md", PEOPLE ? "PROMPT_PEOPLE.md" : "PROMPT_IDEOLOGIES.md"]
+  : ["PROMPT_LANE.md", "AUDIT_RULES.md", ...(PEOPLE ? ["PROMPT_PEOPLE.md"] : ["PROMPT_IDEOLOGIES.md", "IDEOLOGY_STANDARD.md", "namesakes.json", "statements/STANDARD.md", "PROMPT_STATEMENTS.md"])];
+const READ_ROOTS = CHECK ? [path.join(ROOT, "scratchpad", "sources", ID), HELPERS, ...DOCS.map((f) => path.join(ROOT, "audits", f)), ANSWERS_LIST]
+  : [path.join(ROOT, "scratchpad", "sources", ID), HELPERS, CORPORA, ...DOCS.map((f) => path.join(ROOT, "audits", f)), STATEMENTS];
 const DENY = [path.join(CORPORA, "tools")];
 const under = (p, root) => p === root || p.startsWith(root + path.sep);
 // "reference/..." is the maintainer's reference library, which lives in the corpora (the pilots looked for it in the
@@ -166,11 +173,12 @@ function unreadable(p) {
   if (under(abs, path.join(ROOT, "audits", "profiles")) || under(abs, path.join(ROOT, "audits", "people"))) return "Published audits aren't part of this audit: work from the sources.";
   return `"${p}" isn't one of the files you can read: ${readList()}.`;
 }
-const readList = () => `your saved sources (scratchpad/sources/${ID}/), the corpora, downloaded books and the reference library (${CORPORA}/), your helper folder (scratchpad/helpers-${ID}/) and ${DOCS.map((f) => "audits/" + f).join(", ")}`;
+const readList = () => CHECK ? `the saved copies of the audit's sources (by source id, as s4, or in scratchpad/sources/${ID}/), your helper folder (scratchpad/helpers-${ID}/) and ${DOCS.map((f) => "audits/" + f).join(", ")}`
+  : `your saved sources (scratchpad/sources/${ID}/), the corpora, downloaded books and the reference library (${CORPORA}/), your helper folder (scratchpad/helpers-${ID}/) and ${DOCS.map((f) => "audits/" + f).join(", ")}`;
 
 // The docs and the scripts' messages give commands as the session would type them in a shell; a tool-server session
 // has the tools instead, so they are rewritten into tool names, with the subject and draft (filled in) left out.
-const TOOL_OF = { passages: "passages", "check-quotes": "check_quotes", "set-fields": "set_fields", "set-answers": "set_answers", get: "fetch_page", wiki: "wikipedia", yt: "youtube", gutenberg: "gutenberg", "tie-source": "tie_source", "drop-source": "drop_source", "add-source": "save_book" };
+const TOOL_OF = { "set-verdicts": "set_verdicts", passages: "passages", "check-quotes": "check_quotes", "set-fields": "set_fields", "set-answers": "set_answers", get: "fetch_page", wiki: "wikipedia", yt: "youtube", gutenberg: "gutenberg", "tie-source": "tie_source", "drop-source": "drop_source", "add-source": "save_book" };
 function toolNames(text) {
   return String(text)
     .replace(/The `DONE\.txt` files in `scratchpad\/lane-out\/` are the driver's: don't write to them\.\s*/g, "")
@@ -395,6 +403,30 @@ const TOOLS = {
     },
   },
 };
+// A check-answers session's tools: the answers to check, the cited sources' texts, and its verdicts.
+const CHECK_TOOLS = ["answers", "read_text", "notes", "passages", "check_quotes", "show_draft", "set_verdicts", "mark_done", "report_issue"];
+TOOLS.answers = {
+  description: "Prints the answers left to check, by theme: each statement's id and text, the answer's value, the sources it cites and its rationale. An answer you give a verdict with set_verdicts leaves the list. A long list comes in parts: pass `part` for the next one.",
+  schema: { part: { type: "integer", description: "which part, from 1 (default 1)" } },
+  call: ({ part }) => {
+    if (!fs.existsSync(ANSWERS_LIST)) return { text: "(no answers list)" };
+    const parts = [];
+    for (const chunk of fs.readFileSync(ANSWERS_LIST, "utf8").split(/(?=^## )/m)) {
+      if (parts.length && parts[parts.length - 1].length + chunk.length <= MAX_OUT / 2) parts[parts.length - 1] += chunk;
+      else parts.push(chunk);
+    }
+    const want = part || 1;
+    if (parts.length === 1) return { text: parts[0] };
+    if (want < 1 || want > parts.length) return { text: `There are ${parts.length} parts; part ${want} doesn't exist.` };
+    return { text: `${parts[want - 1].trimEnd()}\n\n[part ${want} of ${parts.length}]` };
+  },
+};
+TOOLS.set_verdicts = {
+  help: "set-verdicts.js", description: bound("the verdicts as `verdicts`, a JSON array"),
+  schema: { verdicts: { type: "array", items: { type: "object", properties: { id: { type: "string" }, verdict: { type: "string", enum: ["keep", "change", "null"] }, value: { type: "integer" }, quotes: { type: "array", items: { type: "object", properties: { source: { type: "string" }, quote: { type: "string" } }, required: ["source", "quote"] } }, note: { type: "string" } }, required: ["id", "verdict"] } } },
+  required: ["verdicts"],
+  call: ({ verdicts }) => node("set-verdicts.js", [DRAFT, "-"], JSON.stringify(verdicts)),
+};
 // YouTube captions are for people audits (speeches, interviews): no ideology session used them in 207 (2026-12-02).
 if (PEOPLE) TOOLS.youtube = { help: "yt.js", description: "Pass the arguments in the usage above as args.\n\n", schema: { args: ARGS }, required: ["args"], call: ({ args }) => node("yt.js", args) };
 // Only for an ideology with no color yet; the driver's first message says so and gives the format.
@@ -411,6 +443,12 @@ if (!PEOPLE && !hasColor) TOOLS.set_color = {
     fs.writeFileSync(path.join(OUTDIR, `${ID}.color.json`), json); return { text: "saved" };
   },
 };
+
+if (CHECK) {
+  for (const k of Object.keys(TOOLS)) if (!CHECK_TOOLS.includes(k)) delete TOOLS[k];
+  TOOLS.mark_done = { description: "Marks the check finished, once every answer has a verdict (the answers tool lists none left). Then end your turn.", schema: {},
+    call: () => { const left = fs.existsSync(ANSWERS_LIST) && /^(\d+) answers left/.exec(fs.readFileSync(ANSWERS_LIST, "utf8")); if (left) return { error: `${left[1]} answers still have no verdict: the answers tool lists them` }; fs.writeFileSync(path.join(OUTDIR, `${ID}.done`), ""); return { text: "marked done: end your turn" }; } };
+} else delete TOOLS.answers, delete TOOLS.set_verdicts;
 
 const toolList = () => Object.entries(TOOLS).map(([name, t]) => ({
   name,

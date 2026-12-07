@@ -1,0 +1,117 @@
+// Check-answers run (Brandon, 2026-12-07): a cheap model (Haiku by default) checks the answers an audit already has
+// against the sources each cites, one by one, and gives each a verdict: keep (with a quote from a cited source that
+// settles it, checked against the saved copy), change (another value, with a quote) or null (no passage settles it).
+// It looks only at answered statements, never at open ones, and searches nothing new. Haiku costs about 1/40th of
+// Opus, so it pays even if it catches a fraction of the faults.
+//   node scripts/check-answers.js <id> [--people] [--model haiku] [--effort high] [--resumes 3] [--apply]
+// The session follows audits/PROMPT_CHECK_ANSWERS.md through scripts/audit-tools.js in check mode (AUDIT_MODE=check:
+// the answers list, the saved copies of the audit's sources, set_verdicts; no web, no corpora). Its work goes in
+// scratchpad/check-answers/: <id>.json (the committed audit, copied), <id>.answers.txt (the answers left to check),
+// <id>.verdicts.json and check.log. A run carries on from the verdicts already written.
+// A session changes nothing in audits/. --apply then writes the verdicts into the committed audit (null and change;
+// keep leaves the answer as it is), adds a "check-answers" entry to its reviews, and prints what it changed; it runs
+// no session. Validate, build and commit it as for any audit change.
+// The session is isolated as lane sessions are (scripts/lane.js ISOLATED, systemPrompt; SESSION.md), with no built-in
+// tools at all.
+const { spawn } = require("child_process");
+const fs = require("fs"), path = require("path");
+const lib = require("./lib");
+const sv = require("./set-verdicts");
+const HELP = `node scripts/check-answers.js <id> [--people] [--model haiku] [--effort high] [--resumes 3] [--apply]\n`;
+const args = lib.cli(HELP, ["--people", "--model", "--effort", "--resumes", "--apply"]);
+const arg = (k, d) => { const i = args.indexOf(k); return i > -1 ? args[i + 1] : d; };
+const ID = args.find((a, i) => !a.startsWith("--") && !["--model", "--effort", "--resumes"].includes(args[i - 1]));
+if (!ID) { console.error(HELP); process.exit(1); }
+const PEOPLE = args.includes("--people"), MODEL = arg("--model", "haiku"), EFFORT = arg("--effort", "high"), RESUMES = +arg("--resumes", 3);
+const ROOT = lib.ROOT, OUT = path.join(ROOT, "scratchpad", "check-answers");
+const DRAFT = path.join(OUT, `${ID}.json`), DONE = path.join(OUT, `${ID}.done`), LOG = path.join(OUT, "check.log");
+fs.mkdirSync(OUT, { recursive: true });
+const log = (m) => { const l = `${new Date().toTimeString().slice(0, 8)} ${ID}: ${m}`; console.log(l); fs.appendFileSync(LOG, l + "\n"); };
+const committed = PEOPLE ? lib.personPath(ID) : lib.profilePath(ID);
+if (!fs.existsSync(committed)) { console.error(`no audit at ${path.relative(ROOT, committed)}`); process.exit(1); }
+const known = (a) => a && a.value !== null && a.value !== undefined;
+
+if (args.includes("--apply")) {
+  const a = JSON.parse(fs.readFileSync(committed, "utf8")), v = sv.readVerdicts(DRAFT), lines = [];
+  for (const [sid, x] of Object.entries(v)) {
+    const ans = a.answers[sid];
+    if (!known(ans) || x.verdict === "keep") continue;
+    if (x.verdict === "null") a.answers[sid] = { value: null, sources: [], rationale: "" };
+    else a.answers[sid] = { value: x.value, sources: [...new Set(x.quotes.map((q) => q.source))], rationale: x.note };
+    lines.push(`${sid}: ${ans.value} -> ${x.verdict === "null" ? "null" : x.value} (${x.note})`);
+  }
+  // The check goes in the audit's reviews, as the nulling sweeps do: which model, when, and what it did.
+  const n = { kept: 0, changed: 0, nulled: 0 };
+  for (const x of Object.values(v)) n[{ keep: "kept", change: "changed", null: "nulled" }[x.verdict]]++;
+  let model = MODEL; try { model = fs.readFileSync(DRAFT.replace(/\.json$/, ".model"), "utf8").trim() || MODEL; } catch {}
+  a.reviews = [...(a.reviews || []), { kind: "check-answers", reviewer: `scripts/check-answers.js (${model})`, reviewedAt: new Date().toISOString().slice(0, 10), ...n }];
+  fs.writeFileSync(committed, lib.formatAudit(a));
+  console.log(`${path.relative(ROOT, committed)}: ${lines.length} answer(s) changed (validate, build and commit it):\n${lines.join("\n")}`);
+  process.exit(0);
+}
+
+// The audit as committed; verdicts already written stay, but one on an answer that has since changed goes.
+// The session sees the subject, its sources, scope, aliases, key figure and key works (show_draft) and the answers; not
+// the driver's fields (which models audited it, when, under which rules, the nulling sweeps) or the earlier auditor's
+// own account of it (summary, notes, further reading, missing statements), as a lane session doesn't (SESSION.md).
+const audit = JSON.parse(fs.readFileSync(committed, "utf8"));
+const HIDDEN = ["auditor", "passes", "rules", "auditedAt", "reviews", "summary", "notes", "furtherReading", "missingStatements"];
+fs.writeFileSync(DRAFT, lib.formatAudit(Object.fromEntries(Object.entries(audit).filter(([k]) => !HIDDEN.includes(k)))));
+{
+  const v = sv.readVerdicts(DRAFT), old = fs.existsSync(DRAFT + ".answers") ? JSON.parse(fs.readFileSync(DRAFT + ".answers", "utf8")) : {};
+  for (const sid of Object.keys(v)) if (JSON.stringify(old[sid]) !== JSON.stringify(audit.answers[sid])) delete v[sid];
+  fs.writeFileSync(sv.verdictsPath(DRAFT), JSON.stringify(v, null, 1) + "\n");
+  fs.writeFileSync(DRAFT + ".answers", JSON.stringify(audit.answers));
+}
+const bank = new Set(lib.allStatements().map((s) => s.id));
+const total = Object.entries(audit.answers || {}).filter(([sid, a]) => bank.has(sid) && known(a)).length;
+let left = sv.writeList(DRAFT);
+if (fs.existsSync(DONE)) fs.unlinkSync(DONE);
+log(`${total} answered statement(s), ${left} left to check; model ${MODEL}, ${EFFORT} effort`);
+
+const ISOLATED = { ENABLE_CLAUDEAI_MCP_SERVERS: "false", CLAUDE_CODE_DISABLE_AUTO_MEMORY: "1", CLAUDE_CODE_DISABLE_CLAUDE_MDS: "1", CLAUDE_CODE_SILENT_TURN_REMINDER: "0", CLAUDE_CODE_DISABLE_1M_CONTEXT: "1", ENABLE_TOOL_SEARCH: "false" };
+const SYSTEM = path.join(OUT, "system-prompt.md");
+fs.writeFileSync(SYSTEM, fs.readFileSync(path.join(__dirname, "lane-system-prompt.md"), "utf8").replace(/Your working directory is the repository root\. Hooks may refuse a tool call; the refusal says what to use instead\. /, ""));
+const CFG = path.join(OUT, `${ID}.mcp.json`);
+fs.writeFileSync(CFG, JSON.stringify({ mcpServers: { audit: { command: process.execPath, args: [path.join(__dirname, "audit-tools.js")], env: { AUDIT_ID: ID, AUDIT_DRAFT: DRAFT, AUDIT_PEOPLE: PEOPLE ? "1" : "0", AUDIT_MODE: "check" } } } }, null, 2));
+
+const START = `Follow audits/PROMPT_CHECK_ANSWERS.md. Your subject is \`${ID}\` (${audit.name}); its audit has ${total} answers, ${left} of them still to check, listed by the answers tool. Its sources are listed by show_draft; read_text and passages open their saved copies. Your tools are this session's check tools: the docs give each command as its tool, with the subject and draft filled in for you. If a tool fails or gives a confusing result, or an instruction is unclear, report it with report_issue, then go on with what you have.`;
+const RESUME = `Go on checking \`${ID}\`'s answers where you left off, through to calling mark_done.`;
+
+function claude(prompt, thread) {
+  return new Promise((resolve) => {
+    const a = ["-p", prompt, "--model", MODEL, "--effort", EFFORT, "--system-prompt-file", SYSTEM, "--output-format", "json", "--dangerously-skip-permissions", "--tools", "", "--mcp-config", CFG, "--strict-mcp-config", ...(thread ? ["--resume", thread] : [])];
+    const env = { ...process.env, ...ISOLATED };
+    delete env.AUDIT_LANE;
+    const c = spawn("claude", a, { cwd: ROOT, env, stdio: ["ignore", "pipe", "pipe"] });
+    let out = "", err = "";
+    c.stdout.on("data", (d) => (out += d)); c.stderr.on("data", (d) => (err += d));
+    c.on("close", (code) => {
+      let id = thread, cost = 0;
+      try {
+        const o = JSON.parse(out), u = o.usage || {}, k = (n) => `${Math.round((n || 0) / 1000)}k`;
+        id = o.session_id || id; cost = o.total_cost_usd || 0;
+        const model = Object.keys(o.modelUsage || {}).join(", ");
+        if (model) fs.writeFileSync(DRAFT.replace(/\.json$/, ".model"), model + "\n");
+        log(`session cost $${cost.toFixed(2)} (${model}, ${o.num_turns || "?"} turns, ${Math.round((o.duration_ms || 0) / 60000)} min; tokens in ${k(u.input_tokens)}, cache read ${k(u.cache_read_input_tokens)}, cache write ${k(u.cache_creation_input_tokens)}, out ${k(u.output_tokens)})`);
+        if (o.is_error) log(`session error: ${String(o.result || o.subtype).slice(0, 300)}`);
+      } catch { log(`claude exited ${code}: ${(err || out).trim().split("\n").slice(-2).join(" / ").slice(0, 300)}`); }
+      resolve({ id, cost });
+    });
+  });
+}
+
+(async () => {
+  let thread = null, cost = 0;
+  for (let i = 0; i <= RESUMES && !fs.existsSync(DONE); i++) {
+    const before = left;
+    const r = await claude(thread ? RESUME : START, thread);
+    thread = r.id; cost += r.cost;
+    left = sv.writeList(DRAFT);
+    log(`${before - left} verdict(s) this turn, ${left} left`);
+    if (!left) break;
+  }
+  const v = sv.readVerdicts(DRAFT), n = { keep: 0, change: 0, null: 0 };
+  for (const x of Object.values(v)) n[x.verdict]++;
+  log(`done: ${Object.keys(v).length} of ${total} checked (keep ${n.keep}, change ${n.change}, null ${n.null}); $${cost.toFixed(2)}${left ? `; ${left} left unchecked` : ""}`);
+})();

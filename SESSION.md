@@ -112,3 +112,18 @@ place of the shell and file tools (`sessionOnce`). Then:
   with report_issue in `scratchpad/lane-out/session-issues.tsv`.
 - **Claude Code still adds** a line naming the Agent SDK, the account's email address in a reminder and an
   environment block; `--system-prompt-file` doesn't remove them.
+
+## Check-answers sessions
+
+`scripts/check-answers.js` runs a different session: it checks an audit's answered statements against the sources
+each cites (`audits/PROMPT_CHECK_ANSWERS.md`). It is isolated as an audit session is (`ISOLATED`, the system prompt),
+with no built-in tools at all, not even WebSearch, and `scripts/audit-tools.js` in check mode (`AUDIT_MODE=check`):
+
+- **It sees** the answers left to check (statement text, value, cited sources, rationale; the `answers` tool), the
+  audit's sources (show_draft) and their saved copies, its helper folder, and `PROMPT_CHECK_ANSWERS.md`,
+  `AUDIT_RULES.md` and `PROMPT_IDEOLOGIES.md` or `PROMPT_PEOPLE.md`.
+- **It writes** only verdicts (set_verdicts, `scripts/set-verdicts.js`): keep, change or null, each keep or change
+  with a quote checked against the saved copy.
+- **It doesn't see** open statements, the corpora, the web, the site's explanations, the driver's fields (`auditor`,
+  `passes`, `rules`, `auditedAt`, `reviews`) or the earlier auditor's summary, notes, further reading and missing
+  statements (`HIDDEN`).
