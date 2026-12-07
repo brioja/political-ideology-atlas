@@ -190,7 +190,7 @@ const r6 = (x) => Math.round(x * 1e6) / 1e6;
 const judgeParts = (ctx) => ({
   k: ctx.k,
   noise: r6(ctx.noise),
-  components: ctx.model.components.slice(0, ctx.k).map((c) => ({ eigenvalue: r6(c.eigenvalue), vector: c.vector.map((x) => Math.round(x * 1e4) / 1e4) })),
+  components: ctx.model.components.slice(0, ctx.k).map((c, a) => ({ spread: r6(ctx.spread[a]), vector: c.vector.map((x) => Math.round(x * 1e4) / 1e4) })),
   // Each matched line in terms of the components (placementContext in pca.js), in the shipped order.
   lines: ctx.lines.map((row) => row.map(r6)),
 });

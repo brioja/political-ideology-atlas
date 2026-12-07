@@ -11,7 +11,7 @@ const fold = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").t
 const model = typeof MODEL !== "undefined" ? modelFromParts(IDEOLOGIES, MODEL, typeof PLACEMENT !== "undefined" ? PLACEMENT : null) : buildModel(IDEOLOGIES);
 // The progress bar weighs its stretches by the quiz's length (placementProgress): the build worked it out.
 if (typeof DONE_STATEMENTS !== "undefined") seedStatementsToDone(model, DONE_STATEMENTS);
-// Once the answers place you on every dividing line (no bar wider than ±2, ±1 on average: DONE; placementProgress
+// Once the answers place you on every dividing line (no bar wider than ±4, ±2 on average: DONE; placementProgress
 // in pca.js, which the next-question selector aims at too), the quiz says you're done, whether or not
 // your top match has stopped moving: someone between two ideologies may never settle and would
 // otherwise answer every statement.

@@ -169,7 +169,8 @@ function buildModel(ideologies, opts = {}) {
     cum += components[kept].share;
   }
 
-  const model = { mean, components, kept, ideologies: [] };
+  // The profiles stay on the model: the placement context measures the noise on their answered cells (answeredNoise).
+  const model = { mean, components, kept, ideologies: [], profiles: ideologies.map((i) => i.profile) };
   if (opts.skipExtras) return model;
   // The real lines are counted on this bare model (parallel analysis) before anything is placed on
   // them; the build counts them once and passes `realLines` in.
@@ -365,8 +366,9 @@ const similarity = (model, d) => {
 // 59, 107; ±0.8: 77, 114; ±1.1: 39, 98). The average decides: the selector narrows the widest line, so
 // at Done the widest bar is about ±1.2 and ±2 is a floor for a lopsided set. Before the bars (2026-10-31,
 // every band ±1 with the baseline): 60 statements, 111 of 143; ±1.25 left Brandon's own result unsettled
-// at 35 statements.
-const DONE = { widest: 2, mean: 1 };
+// at 35 statements. Doubled to ±4 / ±2 on 2026-12-07 (Brandon), with the noise and spread measured on the
+// answered cells: the bars came out 2.6x wider, and ±2 / ±1 would have taken 128 statements.
+const DONE = { widest: 4, mean: 2 };
 function doneGap(ctx, variances, done = DONE) {
   const bars = variances.map(Math.sqrt);
   return Math.max(Math.max(...bars) / done.widest, bars.reduce((t, b) => t + b, 0) / bars.length / done.mean);
@@ -529,26 +531,77 @@ function meaningfulAxes(model, ideologies, { runs = 60, quantile = 0.95, seed = 
 // The placement context: how precisely a list of answers is placed on each real line. Depends only on WHICH
 // statements have a recorded position, never on the answers, so unusual views are not penalized.
 // Bayesian: before any evidence, a position is as spread out as the ideologies are on each dividing
-// line (the eigenvalues); each recorded statement narrows that along the lines it measures, weighted
-// by the leftover noise per statement (the variance the real lines don't explain). Precision is
-// judged on the lines matching uses (`rotated`: the rotated real lines, which span the same space as
-// the first k components; the components themselves without).
+// line (answeredSpread); each recorded statement narrows that along the lines it measures, weighted
+// by the leftover noise per statement (answeredNoise). Precision is judged on the lines matching uses
+// (`rotated`: the rotated real lines, which span the same space as the first k components; the
+// components themselves without).
 function placementContext(model, { lines, rotated } = {}) {
   const k = Math.max(2, Math.min(lines ?? matchLines(model), model.components.length));
-  const n = model.mean.length;
-  const noise = model.components.slice(k).reduce((s, c) => s + c.eigenvalue, 0) / n || 1e-6;
+  const noise = answeredNoise(model, k);
+  const spread = answeredSpread(model, k);
   const comps = model.components.slice(0, k);
   // lines[i][a]: line i's loading on component a, so a score on line i is Σ_a lines[i][a] · score on a.
   const toLines = rotated ? rotated.slice(0, k).map((r) => comps.map((c) => dot(r.vector, c.vector)))
     : comps.map((_, i) => comps.map((__, a) => (a === i ? 1 : 0)));
-  return withLines({ model, k, noise, lines: toLines });
+  return withLines({ model, k, noise, spread, lines: toLines });
+}
+
+// The leftover noise per statement: how far an answer sits from what the real lines predict for it, measured
+// on the answers the ideologies gave, never on the statements they left blank. Each ideology is placed
+// from its own answers (fromAnswers' fit on the first k components), and its leftover is pooled over all
+// of them, divided by the answers left over after fitting k components (Σ residual² / Σ (answers − k)), so a
+// list with few answers to spare, which its fit follows closely, counts for little. Ideologies with no more
+// answers than components fit exactly and say nothing about it. (Before 2026-12-07 it was the variance past
+// the real lines averaged over every cell of the landscape, blanks included: a blank is filled with the
+// statement's mean and so counted as a perfect fit, and 78% of cells were blank. The bars came out 2.9x
+// narrower than places from part of an ideology's answers turned out to be off, held out from the lines.)
+function answeredNoise(model, k) {
+  if (!model.profiles) throw new Error("This model has no profiles to measure the noise on: build it with buildModel.");
+  const comps = model.components.slice(0, k);
+  let leftover = 0, spare = 0;
+  for (const profile of model.profiles) {
+    const known = answeredIndexes(profile);
+    if (known.length <= k) continue;
+    const M = comps.map(() => new Array(k).fill(0));
+    for (const j of known) for (let a = 0; a < k; a++) for (let b = 0; b < k; b++) M[a][b] += comps[a].vector[j] * comps[b].vector[j];
+    const z = solve(M, comps.map((c) => known.reduce((t, j) => t + c.vector[j] * (profile[j] - model.mean[j]), 0)));
+    if (!z.every(Number.isFinite)) continue;
+    for (const j of known) leftover += (profile[j] - model.mean[j] - comps.reduce((t, c, a) => t + c.vector[j] * z[a], 0)) ** 2;
+    spare += known.length - k;
+  }
+  return spare ? leftover / spare : 1e-6;
 }
 
 // A placement context with each line's spread before any answer (`prior`: the ideologies' variance
 // along it).
+// How spread out the ideologies are along each of the first k components, measured on the answers they gave:
+// for each pair of statements, the covariance over the ideologies that answered both (divided by how many
+// did, less one), projected on the component (Σ_ij v_i v_j C_ij). The eigenvalues can't serve: the
+// covariance they come from fills each blank with the statement mean, and 78% of the landscape is blank,
+// so they put the ideologies about a third as far apart as their places are (2026-12-07).
+function answeredSpread(model, k) {
+  if (!model.profiles) throw new Error("This model has no profiles to measure the spread on: build it with buildModel.");
+  const n = model.mean.length, S = new Float64Array(n * n), N = new Float64Array(n * n);
+  for (const profile of model.profiles) {
+    const known = answeredIndexes(profile);
+    for (const i of known) {
+      const di = profile[i] - model.mean[i];
+      for (const j of known) { S[i * n + j] += di * (profile[j] - model.mean[j]); N[i * n + j]++; }
+    }
+  }
+  return model.components.slice(0, k).map((c) => {
+    let s = 0;
+    for (let i = 0; i < n; i++) {
+      if (!c.vector[i]) continue;
+      for (let j = 0; j < n; j++) { const m = N[i * n + j]; if (m > 1) s += c.vector[i] * c.vector[j] * S[i * n + j] / (m - 1); }
+    }
+    if (!(s > 0)) throw new Error(`A component has no positive spread on the answered cells.`);
+    return s;
+  });
+}
+
 function withLines(ctx) {
-  const comps = ctx.model.components.slice(0, ctx.k);
-  ctx.prior = ctx.lines.map((row) => row.reduce((s, x, a) => s + x * x * comps[a].eigenvalue, 0));
+  ctx.prior = ctx.lines.map((row) => row.reduce((s, x, a) => s + x * x * ctx.spread[a], 0));
   return ctx;
 }
 
@@ -556,13 +609,14 @@ function withLines(ctx) {
 // carries only the rotated lines, not the unrotated components or the noise level.
 function placementFromParts(parts) {
   return parts && withLines({ model: { components: parts.components }, k: parts.k, noise: parts.noise,
+    spread: parts.components.map((c) => c.spread),
     lines: parts.lines || parts.components.map((_, i) => parts.components.map((__, a) => (a === i ? 1 : 0))) });
 }
 
 // How precisely a list of answers is placed on each real line, with the baseline (Bayesian): before
-// any answer, a position is as spread out as the ideologies are along each component (its eigenvalue);
-// each answered statement (`knownIdx`) is a noisy reading of the components it loads on (noise: the
-// landscape's per-statement variance off the real lines). The posterior gives, on each line in the
+// any answer, a position is as spread out as the ideologies are along each component (answeredSpread);
+// each answered statement (`knownIdx`) is a noisy reading of the components it loads on (noise:
+// answeredNoise). The posterior gives, on each line in the
 // order matching uses them, `variance` (expected squared error) and `reliability` (the share of the
 // line's spread the answers account for: 1 - variance / prior). Which statements are answered decides
 // it, not the answers. Matching weighs each line in a distance by it (locate), and so does how far
@@ -571,7 +625,7 @@ function placementFromParts(parts) {
 function lineStats(ctx, knownIdx) {
   return posterior(ctx, knownIdx).lines;
 }
-// The posterior covariance on the components, C = (Λ⁻¹ + AᵀA / noise)⁻¹, for statements `knownIdx`.
+// The posterior covariance on the components, C = (S⁻¹ + AᵀA / noise)⁻¹ (S: answeredSpread), for statements `knownIdx`.
 function posteriorCov(ctx, knownIdx) {
   const { model, k, noise } = ctx;
   const comps = model.components.slice(0, k);
@@ -582,7 +636,7 @@ function posteriorCov(ctx, knownIdx) {
       for (let b = a; b < k; b++) M[a][b] += x * comps[b].vector[j];
     }
   }
-  for (let a = 0; a < k; a++) { M[a][a] += 1 / comps[a].eigenvalue; for (let b = 0; b < a; b++) M[a][b] = M[b][a]; }
+  for (let a = 0; a < k; a++) { M[a][a] += 1 / ctx.spread[a]; for (let b = 0; b < a; b++) M[a][b] = M[b][a]; }
   return comps.map((_, i) => solve(M, comps.map((__, j) => (j === i ? 1 : 0)))); // M⁻¹ (symmetric)
 }
 // Each line's variance under covariance C.
@@ -596,7 +650,7 @@ function lineVariancesWith(ctx, C, v, j) {
 }
 // ---- Bars: how far a place may be off, from the answers alone ----
 // The information the answered statements give about the components, without the baseline: AᵀA / noise
-// (posteriorCov adds the baseline, Λ⁻¹, to it).
+// (posteriorCov adds the baseline, S⁻¹, to it).
 function information(ctx, knownIdx) {
   const comps = ctx.model.components.slice(0, ctx.k), k = ctx.k;
   const M = comps.map(() => new Array(k).fill(0));
@@ -649,9 +703,10 @@ function posterior(ctx, knownIdx) {
 // ideologies, people and AI models; the quiz's "Done" asks the same bars for half that (DONE).
 // (Replaced shares of each line's spread, at most 50% unknown per line and 25% on average: those
 // allowed the widest error on the big lines, which carry most of a distance, and barely any on the
-// small ones.)
-const MAX_BAR = 4;
-const MAX_MEAN_BAR = 2;
+// small ones.) Doubled from ±4 / ±2 on 2026-12-07 (Brandon), when the bars came out 2.6x wider
+// (answeredNoise, answeredSpread).
+const MAX_BAR = 8;
+const MAX_MEAN_BAR = 4;
 function uncertainty(ctx, profile) {
   const known = profile.flatMap((x, j) => (x == null ? [] : [j]));
   const bars = lineBars(ctx, known);

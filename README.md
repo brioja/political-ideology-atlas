@@ -87,11 +87,11 @@ person's own words and record, and a statement with no reliable evidence is `nul
   that speaks to only some of them holds opinions, not a full politics. A record is included only
   if its error bars are narrow enough: on each real dividing line, ±1 standard deviation of its
   place, measured from its known positions alone (`lineBars` and `uncertainty` in `pca.js`), in the
-  line units distances are measured in. No line's bar may be wider than ±4 (`MAX_BAR`), and the
-  bars may average at most ±2 over the lines (`MAX_MEAN_BAR`). A line its known positions don't
+  line units distances are measured in. No line's bar may be wider than ±8 (`MAX_BAR`), and the
+  bars may average at most ±4 over the lines (`MAX_MEAN_BAR`). A line its known positions don't
   reach has an infinite bar, so a record silent on a whole line is never included. The rule is the
   same for ideologies, people and AI models; the quiz says you're done from the same bars at half
-  those limits, once no line's bar is wider than ±2 and they average at most ±1 (`DONE`); it picks
+  those limits, once no line's bar is wider than ±4 and they average at most ±2 (`DONE`); it picks
   each next statement to bring the bars closest to that (`nextQuestion`). There is no other bar: nothing
   compares a list of answers with the gap between neighbouring ideologies, and people are held to
   the same rule as ideologies (2026-10-31).
