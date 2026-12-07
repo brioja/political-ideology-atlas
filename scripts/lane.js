@@ -100,6 +100,24 @@ const LANES = path.join(ROOT, "scratchpad", "lane-out"), OUT = path.join(LANES, 
 const DONE = path.join(OUT, "DONE.txt"), LOG = path.join(OUT, "driver.log"), LOCK = path.join(LANES, ".integrate.lock"), CLAIM_LOCK = path.join(LANES, ".claim.lock");
 fs.mkdirSync(OUT, { recursive: true });
 const log = (m) => { const l = `${new Date().toTimeString().slice(0, 8)} ${m}`; console.log(l); fs.appendFileSync(LOG, l + "\n"); };
+// Each step between and around sessions is checked against a CPU budget (user + system time, this driver's and its
+// waited-for children's, from /proc/self/stat; waiting on the network or a lock costs none). A step over its budget is
+// doing work it doesn't need (2026-12-07: pending.js re-validated every people audit to list 15, a minute of CPU at
+// each people lane's start): it is logged as "slow:" and listed in scratchpad/lane-out/slow-steps.tsv, and the run
+// goes on. Fix the step, then clear its line. Brandon, 2026-12-07.
+const CPU_BUDGET = { pick: 20, books: 30, triage: 120, prepare: 60, validate: 30, integrate: 60, rebuild: 400, signal: 300 };
+const TICK = (() => { try { return +execFileSync("getconf", ["CLK_TCK"]).toString().trim() || 100; } catch { return 100; } })();
+const cpuSeconds = () => { const f = fs.readFileSync("/proc/self/stat", "utf8").split(") ")[1].split(" "); return (+f[11] + +f[12] + +f[13] + +f[14]) / TICK; };
+function timed(step, fn) {
+  const cpu0 = cpuSeconds(), wall0 = Date.now();
+  try { return fn(); } finally {
+    const cpu = cpuSeconds() - cpu0, wall = (Date.now() - wall0) / 1000;
+    if (cpu > CPU_BUDGET[step]) {
+      log(`slow: ${step} used ${cpu.toFixed(0)} s of CPU, over its ${CPU_BUDGET[step]} s budget (${wall.toFixed(0)} s wall)`);
+      fs.appendFileSync(path.join(LANES, "slow-steps.tsv"), `${new Date().toISOString()}\t${LANE}\t${step}\t${cpu.toFixed(1)}\t${CPU_BUDGET[step]}\t${wall.toFixed(0)}\n`);
+    }
+  }
+}
 // An error nothing caught goes into the log too: printed only to the terminal, it was lost with the tmux pane, and a
 // dead lane's log just stopped (lane 10, 2026-12-05). A failed child's stderr is in the message (execFileSync).
 const logCrash = (e) => {
@@ -521,7 +539,8 @@ function writeStatements(id, ids) {
 // script fixes goes in the first message (prepNote), as problems in the file to fix. Returns the re-audit gap's error
 // lines, if any: a pass the gap doesn't allow has no fix a session can make.
 const prepNotes = new Map();
-function prepare(id, when) {
+const prepare = (id, when) => timed("prepare", () => prepareDraft(id, when));
+function prepareDraft(id, when) {
   restoreSettled(id);
   // A first audit starts from a draft with the catalog's id, name and article: the
   // session got no statements file and no draft, and said it couldn't start (neil-kinnock, 2026-11-26).
@@ -757,7 +776,7 @@ function locked(fn, lock = LOCK) {
 // Validator errors, or "" when there are none: exit 0 (valid) or 2 (valid, excluded from the site
 // as not ideas of what society should be).
 function errorsIn(dirArgs, id) {
-  const r = run("node", ["scripts/validate.js", ...(PEOPLE ? ["--people"] : []), ...dirArgs, id]);
+  const r = timed("validate", () => run("node", ["scripts/validate.js", ...(PEOPLE ? ["--people"] : []), ...dirArgs, id]));
   if (r.status === 0 || r.status === 2) return "";
   const out = r.stdout + r.stderr;
   return out.split("\n").filter((l) => /^\s*error:/.test(l)).join("\n") || out.trim();
@@ -788,7 +807,8 @@ const changedSince = (kind) => {
   if (!base || git("cat-file", "-e", `${base}^{commit}`).status) base = git("log", "-1", "--format=%H", "--", kind === "people" ? "people.js" : "data.js").stdout.trim();
   return !base || git("rev-list", "--count", `${base}..HEAD`, "--", ...INPUTS[kind]).stdout.trim() !== "0";
 };
-function rebuild() {
+function rebuild() { timed("rebuild", rebuildData); }
+function rebuildData() {
   const full = changedSince("ideologies"), people = changedSince("people");
   if (!full && !people) return;
   const why = buildAndCommit(full ? "Rebuild site data" : "Rebuild people data", [], !full, people);
@@ -839,7 +859,7 @@ function knownAnswers(id) {
   } catch { return "?"; }
 }
 function integrate(id) {
-  return locked(() => {
+  return locked(() => timed("integrate", () => {
     const target = path.join(ROOT, "audits", PEOPLE ? "people" : "profiles", `${id}.json`);
     const name = JSON.parse(fs.readFileSync(draft(id), "utf8")).name || id;
     const claimsFile = require("./coatrack-check").CLAIMS_FILE;
@@ -884,15 +904,16 @@ function integrate(id) {
     }
     for (const f of [draft(id), colorFile, path.join(OUT, `${id}.claim`), doneMark(id), earlierFile(id), sessionFile(id), wroteFile(id)]) if (fs.existsSync(f)) fs.unlinkSync(f);
     return name;
-  });
+  }));
 }
 
 // ---- between subjects ----
 function books() {
-  const r = run("node", ["scripts/prefetch-books.js", "--next", String(BOOKS_EVERY * 3)]);
+  log(`books: checking the next ${BOOKS_EVERY * 3} people`);
+  const r = timed("books", () => run("node", ["scripts/prefetch-books.js", "--next", String(BOOKS_EVERY * 3)]));
   log(`books: ${r.status ? `failed: ${failure(r.stdout + r.stderr)}` : (r.stdout || r.stderr).trim().split("\n").pop()}`);
   locked(() => {
-    const t = run("node", ["scripts/triage.js"]);
+    const t = timed("triage", () => run("node", ["scripts/triage.js"]));
     log(`triage: ${t.status ? `failed: ${failure(t.stdout + t.stderr)}` : (t.stdout || t.stderr).trim().split("\n").pop()}`);
     const failed = commit("Triage: refit on the latest people audits", ["audits/people-triage.json"]);
     if (failed) log(`triage: ${failed}`);
@@ -918,7 +939,7 @@ const SIGNAL_SUBJECT = "Statements: promote/demote by signal on the real lines";
 function signalStep() {
   locked(() => {
     if ((git("log", "-1", "--format=%s").stdout || "").trim() === SIGNAL_SUBJECT) { log("signal: skipped; the last commit is already a signal step"); return; }
-    const r = run("node", ["scripts/statement-signal.js", "--apply"]);
+    const r = timed("signal", () => run("node", ["scripts/statement-signal.js", "--apply"]));
     const tail = (r.stdout || "").trim().split("\n").filter((l) => /^(Promoted|Demoted)/.test(l));
     log(`signal: ${r.status ? `failed: ${failure(r.stdout + r.stderr)}` : tail.join("; ") || (r.stderr || "").trim().split("\n").pop()}`);
     if (git("diff", "--quiet", "--", "statements.json").status) {
@@ -942,7 +963,7 @@ while (timeLeft()) {
   // before each stop check, or the stop shows only once the next subject has started (2026-11-20, naomi-klein).
   await settle();
   if (stopRequested()) { log("stopping before the next subject"); break; }
-  const id = nextSubject();
+  const id = timed("pick", nextSubject);
   if (!id) { log("queue empty"); break; }
   await settle();
   if (stopRequested()) { log("stopping before the next subject"); break; }

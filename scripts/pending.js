@@ -22,11 +22,23 @@ const { validate, nextPassFrom } = require("./validate");
 const today = new Date().toISOString().slice(0, 10);
 // People whose books are being fetched wait (scripts/waiting-for-books.js).
 const waiting = PEOPLE ? require("./waiting-for-books").held("people") : new Set();
-const pending = catalog().filter((entry) => {
+const listed = catalog().filter((entry) => {
   if (waiting.has(entry.id)) return false;
   if (!PEOPLE && lib.duplicateOf(entry.id)) return false; // another entry owns its Wikipedia article
   if (!PEOPLE && !lib.notable(entry.id)) return false; // no Wikipedia article of its own
   if (!PEOPLE && lib.personViews(entry)) return false; // one person's views: notIdeasOfWhatSocietyShouldBe (PERSON), by title
+  return true;
+});
+if (process.argv.includes("--by-views")) listed.sort((a, b) => (b.views12m || 0) - (a.views12m || 0));
+if (process.argv.includes("--reverse")) listed.reverse();
+if (process.argv.includes("--triage")) {
+  const scores = readJson(require("path").join(lib.ROOT, "audits", "people-triage.json")).scores;
+  // People added to the catalog since the last fit have no score yet: after the scored ones, by views.
+  listed.sort((a, b) => (scores[b.id] ?? -1) - (scores[a.id] ?? -1) || (b.views12m || 0) - (a.views12m || 0));
+}
+// Sorted first and validated in that order, stopping at --limit: the order doesn't depend on validation, and
+// validating every audit to keep 15 took most of a people lane's start (Brandon, 2026-12-07).
+const isPending = (entry) => {
   if (!fs.existsSync(profilePath(entry.id))) return true;
   if (process.argv.includes("--new-only")) return false;
   // Valid, or excluded (finished), or failing only the coatrack check (fixed in the audit, not by redoing it): not pending.
@@ -34,14 +46,8 @@ const pending = catalog().filter((entry) => {
   if (errors.length === coatrack.length) return false;
   // A later pass waits at least half the project's age after the previous one (validate.js): not pending until then.
   return nextPassFrom(readJson(profilePath(entry.id))) <= today;
-});
-
-if (process.argv.includes("--by-views")) pending.sort((a, b) => (b.views12m || 0) - (a.views12m || 0));
-if (process.argv.includes("--reverse")) pending.reverse();
-if (process.argv.includes("--triage")) {
-  const scores = readJson(require("path").join(lib.ROOT, "audits", "people-triage.json")).scores;
-  // People added to the catalog since the last fit have no score yet: after the scored ones, by views.
-  pending.sort((a, b) => (scores[b.id] ?? -1) - (scores[a.id] ?? -1) || (b.views12m || 0) - (a.views12m || 0));
-}
+};
+const pending = [];
+for (const entry of listed) { if (pending.length >= limit) break; if (isPending(entry)) pending.push(entry); }
 console.log(JSON.stringify(pending.slice(0, limit).map(({ id, name, wikipedia, wikipediaMatch, born, living, scopeNote }) =>
   ({ id, name, wikipedia, wikipediaMatch, born, living, scopeNote }))));

@@ -71,6 +71,8 @@ agents too. This file adds what matters when running audits.
 - Work through `scratchpad/lane-out/session-issues.tsv` (the sessions' `report_issue`) the same way: fix tool problems,
   take unclear instructions to the maintainer, and clear each line once it is fixed or answered. Lines left in place
   are reported again as open.
+- Work through `scratchpad/lane-out/slow-steps.tsv` (lane steps over their CPU budget, `scripts/lane.js` CPU_BUDGET):
+  profile the step (`node --cpu-prof`), take out the work it repeats or doesn't need, and clear its lines.
 - Check the report for audits that weren't produced, failed tests and new `notIdeasOfWhatSocietyShouldBe` records.
   Judgment calls go to the maintainer rather than being fixed silently. Who the uncertainty rule
   includes or excludes is not one: it follows from the data, so shifts are never flagged.

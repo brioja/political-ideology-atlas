@@ -65,10 +65,20 @@ function bookText(id, url) {
   return null;
 }
 // Normalized text of each saved copy of `url` in the audit's library, or null if none.
-function sourceText(id, url) {
+// While check() runs, each source's texts are read and normalized once, not once per quote or name counted (most of
+// pending.js's time over the ideology audits, 2026-12-07); the memo is dropped when check() returns, so nothing is
+// kept between audits or goes stale.
+let memo = null;
+const memoized = (kind, fn) => (id, url) => {
+  if (!memo) return fn(id, url);
+  const k = `${kind}\0${id}\0${url}`;
+  if (!memo.has(k)) memo.set(k, fn(id, url));
+  return memo.get(k);
+};
+const sourceText = memoized("source", (id, url) => {
   const t = rawSourceText(id, url);
   return t == null ? null : norm(t);
-}
+});
 // What a quote is checked against: the saved copy, and again with words hyphenated across a line break joined
 // ("Bour-\ngondische" as "Bourgondische"; greater-netherlands, 2026-11-30: the quote failed though the words were there).
 // A hyphen kept at a line break ("Groot-\nNederland") still matches the first copy. Only quotes use it: the joined copy
@@ -133,13 +143,13 @@ function deColumn(t) {
 const SPACED_LETTERS = /(?<!\p{L})\p{L}(?: \p{L}(?!\p{L}))+(?!\p{L})/gu;
 // A quote is normalized without its footnote marks too, so "Christianarchy” [31] or" matches the joined copy.
 const quoteNorm = (quote) => norm(String(quote || "").replace(FOOTNOTE_MARK, ""));
-function quoteText(id, url) {
+const quoteText = memoized("quote", (id, url) => {
   const t = rawSourceText(id, url);
   if (t == null) return null;
   const joined = deColumn(t).replace(SPACED_LETTERS, (m) => m.replace(/ /g, "")).replace(TAG, "").replace(FOOTNOTE_MARK, "").replace(PAGE_HEAD, "\n").replace(NUMBER_LINE, "")
     .replace(HYPHEN_BREAK, "$1$2").replace(PAGE_BREAK, "$1$2").replace(MIDLINE_HYPHEN, "$1$2");
   return joined === t ? norm(t) : norm(t) + norm(joined);
-}
+});
 
 // A name matches only as whole words, in its own word forms: an "-ism" also matches as -isms, -ist,
 // -ists, -istic, -ian, -ians and -i ("Salafi jihadism": "Salafi jihadi", "Salafi jihadist";
@@ -543,7 +553,12 @@ function ideologyUnnamed(audit, field, x, names, shown = [plainName(audit.name)]
 }
 
 // `pass`: the audit is a pass's draft (validate.js --dir) or checked as one (--as-current), not a committed audit.
-function check(id, full, { strict = false, pass = false } = {}) {
+function check(id, full, opts) {
+  const outer = memo;
+  if (!outer) memo = new Map();
+  try { return checkAudit(id, full, opts); } finally { if (!outer) memo = null; }
+}
+function checkAudit(id, full, { strict = false, pass = false } = {}) {
   const problems = [], unchecked = [], warnings = [];
   const audit = full;
   // Evidence only, no counts: a pass, or an audit written under rules 8 or later.

@@ -16,6 +16,15 @@ const PEOPLE = CONTROLS || process.argv.includes("--people");
 const AS_CURRENT = process.argv.includes("--as-current");
 const PROFILES_DIR = CONTROLS ? lib.CONTROLS_DIR : PEOPLE ? lib.PEOPLE_DIR : lib.PROFILES_DIR;
 const catalog = CONTROLS ? lib.controlsCatalog : PEOPLE ? lib.peopleCatalog : lib.catalog;
+// The catalog parsed once per process and looked up by id, re-read only when its file changes: parsing it on every
+// validate() call was most of pending.js's time over all the people audits (2026-12-07).
+const CATALOG_FILE = require("path").join(lib.ROOT, "audits", CONTROLS ? "controls-catalog.json" : PEOPLE ? "people-catalog.json" : "catalog.json");
+let catalogMemo = null;
+function catalogEntry(id) {
+  const st = fs.statSync(CATALOG_FILE), key = `${st.mtimeMs} ${st.size}`;
+  if (!catalogMemo || catalogMemo.key !== key) catalogMemo = { key, byId: new Map(catalog().map((c) => [c.id, c])) };
+  return catalogMemo.byId.get(id);
+}
 const DIR = process.argv.includes("--dir") ? process.argv[process.argv.indexOf("--dir") + 1] : null;
 const profilePath = DIR ? (id) => require("path").resolve(DIR, `${id}.json`) : CONTROLS ? lib.controlPath : PEOPLE ? lib.personPath : lib.profilePath;
 
@@ -74,8 +83,10 @@ function committedVersion(id, readFrom) {
 // whose catalog author is the person (surname, plus birth year or first name). Local to this machine: where the
 // corpora aren't present the check is skipped.
 let libraryForTests = null, libraryCache;
+const fold = (x) => String(x || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+// Either order: "Hannah Arendt - …" or a library's "Arendt, Hannah - …".
+const words = (x) => ` ${fold(x).replace(/[^a-z0-9]+/g, " ").trim()} `;
 function personBooks(name, born) {
-  const fold = (x) => String(x || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   let lib0 = libraryForTests;
   if (!lib0) {
     if (libraryCache === undefined) {
@@ -87,17 +98,20 @@ function personBooks(name, born) {
         const gutenberg = fs.readFileSync(require("path").join(root, "gutenberg", "selection.tsv"), "utf8").split("\n").filter(Boolean)
           .map((l) => l.split("\t")).filter((r) => byId.has(r[0])).map((r) => ({ file: byId.get(r[0]), authors: r[1] || "" }));
         libraryCache = { reference, gutenberg };
+        // Folded once per process, not per person (2026-12-07).
+        libraryCache.referenceWords = reference.map((f) => ({ f, w: words(f) }));
+        libraryCache.gutenbergFolded = gutenberg.map((b) => ({ file: b.file, a: fold(b.authors) }));
       } catch { libraryCache = null; }
     }
     lib0 = libraryCache;
   }
   if (!lib0) return null;
   const parts = fold(name).split(/\s+/).filter(Boolean), full = parts.join(" "), surname = parts[parts.length - 1], first = parts[0];
-  // Either order: "Hannah Arendt - …" or a library's "Arendt, Hannah - …".
-  const words = (x) => ` ${fold(x).replace(/[^a-z0-9]+/g, " ").trim()} `;
   const forms = [words(full), words(`${surname} ${parts.slice(0, -1).join(" ")}`)];
-  const ref = lib0.reference.filter((f) => forms.some((n) => words(f).includes(n)));
-  const gut = lib0.gutenberg.filter((b) => { const a = fold(b.authors); return a.startsWith(`${surname},`) && (born ? a.includes(String(born)) : a.includes(first)); }).map((b) => b.file);
+  const refWords = lib0.referenceWords || lib0.reference.map((f) => ({ f, w: words(f) }));
+  const gutFolded = lib0.gutenbergFolded || lib0.gutenberg.map((b) => ({ file: b.file, a: fold(b.authors) }));
+  const ref = refWords.filter(({ w }) => forms.some((n) => w.includes(n))).map(({ f }) => f);
+  const gut = gutFolded.filter(({ a }) => a.startsWith(`${surname},`) && (born ? a.includes(String(born)) : a.includes(first))).map((b) => b.file);
   return [...ref, ...gut];
 }
 
@@ -125,17 +139,27 @@ function personTexts(name, born) {
       const miller = fs.readFileSync(path.join(root, "millercenter", "speeches.jsonl"), "utf8").split("\n").filter(Boolean)
         .map((l) => { const j = JSON.parse(l); return { speaker: j.speaker, url: j.url, title: j.title }; });
       const members = fs.readFileSync(path.join(root, "voteview", "HSall_members.csv"), "utf8");
-      textsCache = { gutenberg, miller, members };
+      // Folded and indexed once per process, not per person (2026-12-07): Gutenberg authors by the surname before each
+      // author's comma, Miller Center speakers folded, Voteview rows by the surname before the bioname's comma.
+      const bySurname = new Map();
+      for (const b of gutenberg) for (let x of fold(b.authors).split(";")) {
+        x = x.trim(); const k = x.split(",")[0];
+        if (!bySurname.has(k)) bySurname.set(k, []);
+        bySurname.get(k).push({ b, x });
+      }
+      const memberRows = new Map();
+      for (const l of members.split("\n")) { const m = l.match(/^[^"]*"([^",]*),/); if (m) { const k = m[1].toUpperCase(); memberRows.set(k, (memberRows.get(k) || "") + l + "\n"); } }
+      textsCache = { gutenberg, miller: miller.map((m) => ({ ...m, folded: fold(m.speaker) })), bySurname, memberRows };
     } catch { textsCache = null; }
   }
   if (!textsCache) return null;
-  const fold = (x) => String(x || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   const parts = fold(name).split(/\s+/).filter(Boolean), surname = parts[parts.length - 1], first = parts[0];
-  const gutenberg = textsCache.gutenberg.filter((b) => fold(b.authors).split(";").some((x) => { x = x.trim();
-    return x.startsWith(`${surname},`) && (born ? x.includes(String(born)) : x.includes(first)); }));
-  const miller = textsCache.miller.filter((m) => fold(m.speaker) === parts.join(" "));
-  const voteview = born ? textsCache.members.includes(`"${surname.toUpperCase()}, ${first[0].toUpperCase()}${first.slice(1)}`) &&
-    new RegExp(`"${surname.toUpperCase()}, [^"]*",[A-Z0-9]*,${born}\\.0,`, "i").test(textsCache.members) : false;
+  const hits = new Set((textsCache.bySurname.get(surname) || []).filter(({ x }) => born ? x.includes(String(born)) : x.includes(first)).map(({ b }) => b));
+  const gutenberg = textsCache.gutenberg.filter((b) => hits.has(b));
+  const miller = textsCache.miller.filter((m) => m.folded === parts.join(" ")).map(({ folded, ...m }) => m);
+  const rows = textsCache.memberRows.get(surname.toUpperCase()) || "";
+  const voteview = born ? rows.includes(`"${surname.toUpperCase()}, ${first[0].toUpperCase()}${first.slice(1)}`) &&
+    new RegExp(`"${surname.toUpperCase()}, [^"]*",[A-Z0-9]*,${born}\\.0,`, "i").test(rows) : false;
   return { gutenberg, miller, voteview };
 }
 
@@ -209,7 +233,7 @@ function validate(id) {
   // with the model fields (scripts/lane.js hidePass; Brandon, 2026-11-28). It is checked as today's pass under today's rules.
   if (DIR && a.rules === undefined && a.auditedAt === undefined) a = { ...a, rules: CURRENT_RULES, auditedAt: new Date().toISOString().slice(0, 10) };
 
-  const entry = catalog().find((c) => c.id === id);
+  const entry = catalogEntry(id);
   if (!entry) errors.push(`id '${id}' is not in audits/catalog.json`);
 
   // The first check (audits/PROMPT_IDEOLOGIES.md): an entry that isn't an ideology the test can place gets a
@@ -457,7 +481,7 @@ function validate(id) {
   // "library": its file name) or declined in "booksNotUsed": [{ "file", "reason" }] (e.g. a critic's book that
   // only names them). Each error names the book.
   if (PEOPLE && a.rules >= 5) {
-    const entry0 = catalog().find((c) => c.id === id) || {};
+    const entry0 = catalogEntry(id) || {};
     const books = personBooks(a.name || entry0.name, entry0.born);
     if (books) {
       const cited = new Set(sources.map((s) => s.library).filter(Boolean));
@@ -473,7 +497,7 @@ function validate(id) {
   // Rules 6, people: every text known to exist by them (personTexts) is cited or declined in "booksNotUsed", which
   // also takes { "gutenberg": id or [ids] }, { "urls": [Miller Center speech URLs] } or { "corpus": "voteview" }.
   if (PEOPLE && a.rules >= 6) {
-    const entry0 = catalog().find((c) => c.id === id) || {};
+    const entry0 = catalogEntry(id) || {};
     const known = personTexts(a.name || entry0.name, entry0.born);
     if (known) {
       const declined = Array.isArray(a.booksNotUsed) ? a.booksNotUsed.filter((d) => d && typeof d.reason === "string" && d.reason.trim().length >= 20) : [];
@@ -572,7 +596,7 @@ async function main() {
   // Fetch (once, then cached) the whole Wikipedia page the DOES_NOT_INCLUDE_IDEAS check reads.
   if (!PEOPLE) for (const id of ids) {
     let a; try { a = readJson(profilePath(id)); } catch { continue; }
-    const entry = a && a.notIdeasOfWhatSocietyShouldBe && a.notIdeasOfWhatSocietyShouldBe.reason === "DOES_NOT_INCLUDE_IDEAS" && catalog().find((c) => c.id === id);
+    const entry = a && a.notIdeasOfWhatSocietyShouldBe && a.notIdeasOfWhatSocietyShouldBe.reason === "DOES_NOT_INCLUDE_IDEAS" && catalogEntry(id);
     if (entry) try { await lib.fetchArticle(entry); } catch (e) { fetchFailed.set(id, e.message); }
     // and where Wikipedia files each SUPPORTED and SPELLING alias (coatrack-check.js).
     try { await require("./coatrack-check").prefetchAliasPages(id, a); } catch (e) { aliasFetchFailed.set(id, e.message); }
