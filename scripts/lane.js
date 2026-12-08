@@ -4,6 +4,7 @@
 //   node scripts/lane.js --engine codex|claude [--kind people|ideologies] [--lane <name>] [--until HH:MM] [--resumes 6] [--dry]
 //                        [--model sonnet|opus|<codex model>] [--effort high] [--subjects id --compare <git rev>]
 //                        [--subjects id,id --gap-exception "<why> (<maintainer>, <date>)"]
+//   node scripts/lane.js --check [--kind people|ideologies] [--lane <name>] [--until HH:MM] [--model haiku] [--subjects id,id]
 // --subjects audits only these, in this order, then stops (a test of a change); --gap-exception marks each pass it
 // integrates as exempt from the re-audit gap (validate.js), for a maintainer-approved early pass.
 // --compare <rev> reruns a pass side by side (Brandon, 2026-11-27: Haiku against a Sonnet pass, for cost per answer):
@@ -11,6 +12,12 @@
 // re-audit gap counts from that audit's passes, and the finished draft is never integrated: it stays as
 // <id>.compare.json in the lane folder. Move the subject's saved sources aside first, so the session starts with what
 // the compared pass had.
+// --check runs scripts/check-answers.js instead of audits (Brandon, 2026-12-08, after the Ecomodernism pilot of 12-07): a
+// cheap model (Haiku) checks each audit's answers against the sources it cites, and the driver applies the verdicts
+// (null, change; keep leaves the answer), validates, and commits, with the lanes' claims, lock and batched pushes. It
+// takes audits with answers whose last pass has no check-answers review since, newest pass first (a recent pass is the
+// one the re-audit gap keeps longest, so its check lasts), and passes over subjects recorded as not ideas of what society
+// should be. See "check lane" below.
 // --lane defaults to the tmux window number when the driver runs in tmux (one tmux, one lane per window), else to
 // <engine>-<kind> (Brandon, 2026-11-19 and 11-25); --until stops new subjects and resumes after that local time (default: run until
 // the queue is empty or the driver is stopped; a stop mid-subject keeps the draft, which the next start carries on).
@@ -64,10 +71,11 @@ const CLAUDE_MODEL = arg("--model", "haiku");
 // model_reasoning_effort ("low"): its Tom Homan session grepped the statement list for a few topics and was done in 3.5
 // minutes with 8 answers of 601 (Brandon, 2026-11-28), as Claude's medium-effort sessions did before.
 const EFFORT = arg("--effort", "high");
+const CHECK = process.argv.includes("--check");
 let MODEL = arg("--engine") === "codex"
   ? arg("--model") || ((() => { try { return /^model\s*=\s*"([^"]+)"/m.exec(fs.readFileSync(path.join(require("os").homedir(), ".codex", "config.toml"), "utf8"))[1]; } catch { return null; } })())
   : null;
-const ENGINE = arg("--engine"), KIND = arg("--kind", "people"), LANE = arg("--lane") || tmuxWindow() || `${ENGINE}-${KIND}`, RESUMES = +arg("--resumes", 6);
+const ENGINE = arg("--engine", CHECK ? "claude" : undefined), KIND = arg("--kind", "people"), LANE = arg("--lane") || tmuxWindow() || `${CHECK ? "check" : ENGINE}-${KIND}`, RESUMES = +arg("--resumes", 6);
 const UNTIL = arg("--until"), DRY = process.argv.includes("--dry");
 const SUBJECTS = arg("--subjects") ? arg("--subjects").split(",").filter(Boolean) : null, GAP_EXCEPTION = arg("--gap-exception");
 const COMPARE = arg("--compare");
@@ -78,12 +86,13 @@ const HELP = () => { const l = fs.readFileSync(__filename, "utf8").split("\n"); 
   const VALUED = ["--engine", "--kind", "--lane", "--until", "--resumes", "--subjects", "--gap-exception", "--model", "--effort", "--compare"], a = process.argv.slice(2), bad = [];
   for (let i = 0; i < a.length; i++) {
     if (VALUED.includes(a[i])) { if (a[i + 1] === undefined || a[i + 1].startsWith("--")) bad.push(`${a[i]} needs a value`); else i++; }
-    else if (!["--dry", "--help", "-h"].includes(a[i])) bad.push(`unknown argument "${a[i]}"`);
+    else if (!["--dry", "--check", "--help", "-h"].includes(a[i])) bad.push(`unknown argument "${a[i]}"`);
   }
   if (a.includes("--help") || a.includes("-h")) { console.log(HELP()); process.exit(0); }
   if (bad.length) { console.error(`${bad.join("\n")}\n\n${HELP()}`); process.exit(1); }
 }
 if (GAP_EXCEPTION && GAP_EXCEPTION.trim().length < 10) { console.error("--gap-exception: say why, and who approved it"); process.exit(1); }
+if (CHECK && (ENGINE !== "claude" || COMPARE || GAP_EXCEPTION)) { console.error("--check runs Claude only, without --compare or --gap-exception"); process.exit(1); }
 if (!["codex", "claude"].includes(ENGINE) || !["people", "ideologies"].includes(KIND) || (UNTIL && !/^\d\d:\d\d$/.test(UNTIL))) {
   console.error(HELP());
   process.exit(1);
@@ -949,11 +958,135 @@ function signalStep() {
   });
 }
 
+// ---- check lane (--check) ----
+// One subject at a time: scripts/check-answers.js runs the sessions (its files in scratchpad/check-answers/), then
+// --apply writes the verdicts into the committed audit under the integrate lock. The result is cleaned as an
+// integrated audit is (scripts/cleanup.js: sources no answer uses any more go) in scratchpad/check-answers/stage/, and
+// committed only when validate.js reports no error the audit didn't already have; otherwise the audit is put back and
+// the verdicts stay for review. Applied verdicts move to scratchpad/check-answers/applied/<id>.<date>.verdicts.json.
+// The claim (<id>.claim in this lane's folder) keeps audit lanes off the subject while it is checked.
+const CHECK_DIR = path.join(ROOT, "scratchpad", "check-answers"), STAGE = path.join(CHECK_DIR, "stage");
+const auditPath = (id) => { const lib = require("./lib"); return PEOPLE ? lib.personPath(id) : lib.profilePath(id); };
+const lastPass = (a) => [a.auditedAt, ...(Array.isArray(a.passes) ? a.passes.map((p) => p && p.auditedAt) : [])].filter(Boolean).sort().pop() || "";
+const lastCheck = (a) => (Array.isArray(a.reviews) ? a.reviews : []).filter((r) => r && r.kind === "check-answers").map((r) => r.reviewedAt).sort().pop() || "";
+function checkDue(id) {
+  let a; try { a = JSON.parse(fs.readFileSync(auditPath(id), "utf8")); } catch { return null; }
+  if (a.notIdeasOfWhatSocietyShouldBe !== undefined || !Object.values(a.answers || {}).some(known)) return null;
+  const pass = lastPass(a);
+  return lastCheck(a) >= pass ? null : pass;
+}
+let checkQueue = null;
+function nextCheckQueue() {
+  if (checkQueue) return;
+  const dir = path.dirname(auditPath("x"));
+  checkQueue = fs.readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5))
+    .map((id) => [id, checkDue(id)]).filter(([, d]) => d).sort((x, y) => y[1].localeCompare(x[1]) || x[0].localeCompare(y[0])).map(([id]) => id);
+}
+function nextCheck() {
+  if (SUBJECTS) return SUBJECTS.find((id) => !tried.has(id) && !integrated.has(id)) || null;
+  // This lane's own claims first: a check a stopped run left, carried on from its verdicts.
+  for (const f of fs.readdirSync(OUT)) {
+    const id = f.endsWith(".claim") ? f.slice(0, -6) : null;
+    if (id && !tried.has(id) && fs.existsSync(auditPath(id))) return id;
+  }
+  nextCheckQueue();
+  const dirty = new Set(git("status", "--porcelain", "--", "audits/people", "audits/profiles").stdout
+    .split("\n").map((l) => (l.slice(3).match(/([^/]+)\.json$/) || [])[1]).filter(Boolean));
+  while (checkQueue.length) {
+    const id = checkQueue.shift();
+    if (tried.has(id) || dirty.has(id) || !checkDue(id)) continue;
+    // Passed over while any lane (audit or check) has a draft or claim on it, as next.js --lane does.
+    const taken = locked(() => {
+      const other = fs.readdirSync(LANES, { withFileTypes: true }).some((d) => d.isDirectory() && d.name !== LANE
+        && [".claim", ".json"].some((x) => fs.existsSync(path.join(LANES, d.name, id + x))));
+      if (!other) fs.writeFileSync(path.join(OUT, `${id}.claim`), `${new Date().toISOString()}\n`);
+      return other;
+    }, CLAIM_LOCK);
+    if (!taken) return id;
+  }
+  return null;
+}
+// Runs the check; true when every answer has a verdict. A usage limit is waited out as in session().
+async function runCheck(id) {
+  for (;;) {
+    const r = await runAsync("node", [path.join(__dirname, "check-answers.js"), id, ...(PEOPLE ? ["--people"] : []), "--model", CLAUDE_MODEL, "--effort", EFFORT]);
+    const out = (r.stdout || "").trim().split("\n");
+    for (const l of out.filter((l) => /session cost|session error|: done: /.test(l))) log(l.replace(/^\d\d:\d\d:\d\d /, ""));
+    if (r.status === 0) return true;
+    if (r.status !== 75) { log(`${id}: check-answers exited ${r.status}${r.status === 3 ? " (answers left unchecked)" : `: ${failure(r.stderr || r.stdout)}`}; left for the next start`); return false; }
+    const until = limitReset(out.find((l) => /usage limit/.test(l)) || "");
+    log(`usage limit: waiting until ${new Date(until).toTimeString().slice(0, 5)}, then checking ${id} again (its verdicts stay)`);
+    while (Date.now() < until) {
+      if (!timeLeft()) { log("--until reached during the usage-limit wait; verdicts kept for the next start"); return false; }
+      await new Promise((res) => setTimeout(res, Math.min(30000, until - Date.now())));
+    }
+  }
+}
+const validationErrors = (dirArgs, id) => new Set(errorsIn(dirArgs, id).split("\n").filter(Boolean));
+function applyCheck(id) {
+  return locked(() => timed("integrate", () => {
+    const target = auditPath(id), before = fs.readFileSync(target), rel = path.relative(ROOT, target);
+    const restore = (why) => { require("./lib").writeAtomic(target, before); git("reset", "-q", "--", rel); log(`${id}: ${why}; audit put back, verdicts kept in scratchpad/check-answers/ for review`); return null; };
+    const had = validationErrors([], id);
+    const r = run("node", [path.join(__dirname, "check-answers.js"), id, ...(PEOPLE ? ["--people"] : []), "--apply"]);
+    if (r.status) return restore(`--apply failed: ${failure(r.stderr || r.stdout)}`);
+    const stale = (r.stdout.match(/^\d+ verdict\(s\) left out.*$/m) || [])[0];
+    if (stale) log(`${id}: ${stale}`);
+    fs.mkdirSync(STAGE, { recursive: true });
+    fs.copyFileSync(target, path.join(STAGE, `${id}.json`));
+    try {
+      const { dropped } = require("./cleanup").clean(STAGE, id, PEOPLE);
+      if (dropped.length) log(`${id}: cleanup dropped ${dropped.length} source(s) no answer uses any more: ${dropped.join(", ")}`);
+    } catch (e) { log(`${id}: cleanup failed, applied as it is: ${e.message.split("\n")[0]}`); }
+    const added = [...validationErrors(["--dir", path.relative(ROOT, STAGE)], id)].filter((e) => !had.has(e));
+    if (added.length) { fs.unlinkSync(path.join(STAGE, `${id}.json`)); return restore(`the verdicts add validate.js errors:\n${added.join("\n")}`); }
+    fs.renameSync(path.join(STAGE, `${id}.json`), target);
+    const a = JSON.parse(fs.readFileSync(target, "utf8")), n = [...(a.reviews || [])].reverse().find((x) => x && x.kind === "check-answers") || {};
+    const model = (/\((.+)\)$/.exec(n.reviewer || "") || [])[1] || CLAUDE_MODEL;
+    const counts = `${n.nulled || 0} nulled, ${n.changed || 0} changed, ${n.kept || 0} kept`;
+    const failed = commit(`Check answers: ${a.name || id} (${model}): ${counts}\n\nscripts/lane.js --check. ${r.stdout.trim().split("\n").slice(1).join("\n")}`.trim(), [target]);
+    if (failed) return restore(failed);
+    // The check's files go; its verdicts are kept beside the others applied.
+    fs.mkdirSync(path.join(CHECK_DIR, "applied"), { recursive: true });
+    const base = path.join(CHECK_DIR, id);
+    try { fs.renameSync(`${base}.verdicts.json`, path.join(CHECK_DIR, "applied", `${id}.${new Date().toISOString().slice(0, 10)}.verdicts.json`)); } catch {}
+    for (const x of [".json", ".json.answers", ".answers.txt", ".done", ".mcp.json", ".model"]) try { fs.unlinkSync(base + x); } catch {}
+    try { fs.unlinkSync(path.join(OUT, `${id}.claim`)); } catch {}
+    return `${a.name || id}: ${counts}`;
+  }));
+}
+async function checkLoop() {
+  let count = 0;
+  log(`check lane ${LANE} (claude, ${CLAUDE_MODEL}, ${EFFORT} effort, ${KIND}) started${UNTIL ? `, until ${UNTIL}` : ""}`);
+  maybePush();
+  while (timeLeft()) {
+    await settle();
+    if (stopRequested()) { log("stopping before the next subject"); break; }
+    const id = timed("pick", nextCheck);
+    if (!id) { log("queue empty"); break; }
+    log(`check ${id}`);
+    if (!(await runCheck(id))) { tried.add(id); continue; }
+    const done = applyCheck(id);
+    if (!done) { tried.add(id); continue; }
+    integrated.add(id);
+    log(`done ${id} (${done}), ${placement(id)}`);
+    count++;
+    maybePush();
+  }
+  if (!PEOPLE && count) signal();
+  if (pushDue(true)) locked(() => push(!otherDrivers()));
+  log("driver finished");
+  process.exit(0);
+}
+
 // ---- main loop ----
 const settle = () => new Promise((r) => setTimeout(r, 100));
 // --dry: print the subject this lane would take and exit.
+// With --check: the number due and the first ten, with their last pass.
+if (DRY && CHECK) { nextCheckQueue(); console.log(`${checkQueue.length} due\n${checkQueue.slice(0, 10).map((id) => `${checkDue(id)} ${id}`).join("\n")}`); process.exit(0); }
 if (DRY) { console.log(nextSubject()); process.exit(0); }
-(async () => {
+if (CHECK) checkLoop();
+else (async () => {
 let count = 0;
 log(`lane ${LANE} (${ENGINE}, ${ENGINE === "claude" ? CLAUDE_MODEL : MODEL || "codex default"}, ${EFFORT} effort, ${KIND}) started${UNTIL ? `, until ${UNTIL}` : ""}`);
 maybePush();

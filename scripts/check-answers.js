@@ -10,7 +10,9 @@
 // <id>.verdicts.json and check.log. A run carries on from the verdicts already written.
 // A session changes nothing in audits/. --apply then writes the verdicts into the committed audit (null and change;
 // keep leaves the answer as it is), adds a "check-answers" entry to its reviews, and prints what it changed; it runs
-// no session. Validate, build and commit it as for any audit change.
+// no session. Validate, build and commit it as for any audit change. scripts/lane.js --check runs this subject after
+// subject and does all of that itself.
+// Exit: 0 every answer has a verdict, 3 some are left unchecked, 75 a session hit the account's usage limit.
 // The session is isolated as lane sessions are (scripts/lane.js ISOLATED, systemPrompt; SESSION.md), with no built-in
 // tools at all.
 const { spawn } = require("child_process");
@@ -33,6 +35,12 @@ const known = (a) => a && a.value !== null && a.value !== undefined;
 
 if (args.includes("--apply")) {
   const a = JSON.parse(fs.readFileSync(committed, "utf8")), v = sv.readVerdicts(DRAFT), lines = [];
+  // A verdict is on the answer as it was checked (<id>.json.answers): one whose answer has changed since (a later pass
+  // integrated meanwhile) is stale and left out, never written over the new answer.
+  let checked = {}; try { checked = JSON.parse(fs.readFileSync(DRAFT + ".answers", "utf8")); } catch {}
+  const stale = Object.keys(v).filter((sid) => JSON.stringify(checked[sid]) !== JSON.stringify(a.answers[sid]));
+  for (const sid of stale) delete v[sid];
+  if (stale.length) console.log(`${stale.length} verdict(s) left out: their answers changed since the check (${stale.join(", ")})`);
   for (const [sid, x] of Object.entries(v)) {
     const ans = a.answers[sid];
     if (!known(ans) || x.verdict === "keep") continue;
@@ -69,6 +77,7 @@ let left = sv.writeList(DRAFT);
 if (fs.existsSync(DONE)) fs.unlinkSync(DONE);
 log(`${total} answered statement(s), ${left} left to check; model ${MODEL}, ${EFFORT} effort`);
 
+const USAGE_LIMIT = /hit your .*limit|usage limit/i; // as scripts/lane.js
 const ISOLATED = { ENABLE_CLAUDEAI_MCP_SERVERS: "false", CLAUDE_CODE_DISABLE_AUTO_MEMORY: "1", CLAUDE_CODE_DISABLE_CLAUDE_MDS: "1", CLAUDE_CODE_SILENT_TURN_REMINDER: "0", CLAUDE_CODE_DISABLE_1M_CONTEXT: "1", ENABLE_TOOL_SEARCH: "false" };
 const SYSTEM = path.join(OUT, "system-prompt.md");
 fs.writeFileSync(SYSTEM, fs.readFileSync(path.join(__dirname, "lane-system-prompt.md"), "utf8").replace(/Your working directory is the repository root\. Hooks may refuse a tool call; the refusal says what to use instead\. /, ""));
@@ -78,6 +87,11 @@ fs.writeFileSync(CFG, JSON.stringify({ mcpServers: { audit: { command: process.e
 const START = `Follow audits/PROMPT_CHECK_ANSWERS.md. Your subject is \`${ID}\` (${audit.name}); its audit has ${total} answers, ${left} of them still to check, listed by the answers tool. Its sources are listed by show_draft; read_text and passages open their saved copies. Your tools are this session's check tools: the docs give each command as its tool, with the subject and draft filled in for you. If a tool fails or gives a confusing result, or an instruction is unclear, report it with report_issue, then go on with what you have.`;
 const RESUME = `Go on checking \`${ID}\`'s answers where you left off, through to calling mark_done.`;
 
+// The session's error, if it failed: claude -p --output-format json puts it in the result on stdout.
+function sessionError(out, err, code) {
+  try { const o = JSON.parse(out); if (o.is_error) return String(o.result || o.subtype); } catch {}
+  return code ? (err || out).trim() : "";
+}
 function claude(prompt, thread) {
   return new Promise((resolve) => {
     const a = ["-p", prompt, "--model", MODEL, "--effort", EFFORT, "--system-prompt-file", SYSTEM, "--output-format", "json", "--dangerously-skip-permissions", "--tools", "", "--mcp-config", CFG, "--strict-mcp-config", ...(thread ? ["--resume", thread] : [])];
@@ -96,7 +110,7 @@ function claude(prompt, thread) {
         log(`session cost $${cost.toFixed(2)} (${model}, ${o.num_turns || "?"} turns, ${Math.round((o.duration_ms || 0) / 60000)} min; tokens in ${k(u.input_tokens)}, cache read ${k(u.cache_read_input_tokens)}, cache write ${k(u.cache_creation_input_tokens)}, out ${k(u.output_tokens)})`);
         if (o.is_error) log(`session error: ${String(o.result || o.subtype).slice(0, 300)}`);
       } catch { log(`claude exited ${code}: ${(err || out).trim().split("\n").slice(-2).join(" / ").slice(0, 300)}`); }
-      resolve({ id, cost });
+      resolve({ id, cost, error: sessionError(out, err, code) });
     });
   });
 }
@@ -107,6 +121,9 @@ function claude(prompt, thread) {
     const before = left;
     const r = await claude(thread ? RESUME : START, thread);
     thread = r.id; cost += r.cost;
+    // The account's usage limit: exit 75 with the message, so the caller (scripts/lane.js --check) waits for the reset
+    // and runs it again; the verdicts written stay.
+    if (USAGE_LIMIT.test(r.error)) { log(`usage limit: ${r.error.slice(0, 200)}`); process.exit(75); }
     left = sv.writeList(DRAFT);
     log(`${before - left} verdict(s) this turn, ${left} left`);
     if (!left) break;
@@ -114,4 +131,5 @@ function claude(prompt, thread) {
   const v = sv.readVerdicts(DRAFT), n = { keep: 0, change: 0, null: 0 };
   for (const x of Object.values(v)) n[x.verdict]++;
   log(`done: ${Object.keys(v).length} of ${total} checked (keep ${n.keep}, change ${n.change}, null ${n.null}); $${cost.toFixed(2)}${left ? `; ${left} left unchecked` : ""}`);
+  process.exit(left ? 3 : 0);
 })();

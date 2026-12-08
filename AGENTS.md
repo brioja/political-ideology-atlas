@@ -10,6 +10,9 @@ agents too. This file adds what matters when running audits.
   (validate, move into `audits/`, commit; the site build and test run once before each batched push). What a session sees and doesn't: [SESSION.md](SESSION.md). One session per subject does the whole audit (an ideology's scope included) from local texts and the web. Before it, the driver takes Wikipedia citations and sources not tied to the subject out of the answers (`scripts/cleanup.js` dropFailing), and the session sees each statement's text alone, never the site's agree/disagree explanations or notes (`.claude/hooks/statement-text-only.js`). Between subjects it runs the books, triage and signal steps. Lanes write only their own drafts, in `scratchpad/lane-out/<lane>/`, never into `audits/`.
   The serial-audits workflow it replaced was removed 2026-11-20 (Brandon): the lanes did all it did, and the subject
   lanes left for it went unaudited while it wasn't running.
+- **Check lanes:** `node scripts/lane.js --check --kind people|ideologies` (shell: `lane-check`) runs
+  `scripts/check-answers.js` subject after subject: Haiku checks each audit's answers against its cited sources, and the
+  driver applies the verdicts, validates and commits, sharing the lanes' claims, lock and pushes.
 - **Stop lanes on a problem:** any agent may stop a running lane when its audits are going wrong (Ctrl-C twice, or
   `kill -INT` the driver twice: it quits at once and keeps the draft), then report why. Brandon, 2026-11-26.
 - **Give each agent its own scratchpad folder** (`scratchpad/<id>/`). Agents sharing one folder
