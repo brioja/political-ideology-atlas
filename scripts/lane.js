@@ -15,7 +15,7 @@
 // --check runs scripts/check-answers.js instead of audits (Brandon, 2026-12-08, after the Ecomodernism pilot of 12-07): a
 // cheap model (Haiku) checks each audit's answers against the sources it cites, and the driver applies the verdicts
 // (null, change; keep leaves the answer), validates, and commits, with the lanes' claims, lock and batched pushes. It
-// takes audits with answers whose last pass has no check-answers review since, most answers first (those are the ones the
+// takes audits under the current rules with answers whose last pass has no check-answers review since, most answers first (those are the ones the
 // site shows, so they are cleaned first; Brandon, 2026-12-08), then newest pass, and passes over subjects recorded as not
 // ideas of what society should be. See "check lane" below.
 // --lane defaults to the tmux window number when the driver runs in tmux (one tmux, one lane per window), else to
@@ -972,6 +972,10 @@ const lastCheck = (a) => (Array.isArray(a.reviews) ? a.reviews : []).filter((r) 
 function checkDue(id) {
   let a; try { a = JSON.parse(fs.readFileSync(auditPath(id), "utf8")); } catch { return null; }
   if (a.notIdeasOfWhatSocietyShouldBe !== undefined || !Object.values(a.answers || {}).some(known)) return null;
+  // Only audits under the current rules: from rules 8 their sources were saved and coatrack-checked before the session,
+  // so the check has copies to read (Brandon, 2026-12-08, after Ayn Rand's rules-7 audit gave no verdict at all). An
+  // older audit is checked after its next pass.
+  if ((a.rules || 0) < require("./validate").CURRENT_RULES) return null;
   const pass = lastPass(a);
   return lastCheck(a) >= pass ? null : pass;
 }
