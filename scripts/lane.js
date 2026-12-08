@@ -1050,7 +1050,7 @@ function applyCheck(id) {
     fs.mkdirSync(path.join(CHECK_DIR, "applied"), { recursive: true });
     const base = path.join(CHECK_DIR, id);
     try { fs.renameSync(`${base}.verdicts.json`, path.join(CHECK_DIR, "applied", `${id}.${new Date().toISOString().slice(0, 10)}.verdicts.json`)); } catch {}
-    for (const x of [".json", ".json.answers", ".answers.txt", ".done", ".mcp.json", ".model"]) try { fs.unlinkSync(base + x); } catch {}
+    for (const x of [".json", ".json.answers", ".answers.txt", ".corpus.txt", ".done", ".mcp.json", ".model"]) try { fs.unlinkSync(base + x); } catch {}
     try { fs.unlinkSync(path.join(OUT, `${id}.claim`)); } catch {}
     return `${a.name || id}: ${counts}`;
   }));

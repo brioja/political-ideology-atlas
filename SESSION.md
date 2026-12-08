@@ -120,10 +120,11 @@ each cites (`audits/PROMPT_CHECK_ANSWERS.md`). It is isolated as an audit sessio
 with no built-in tools at all, not even WebSearch, and `scripts/audit-tools.js` in check mode (`AUDIT_MODE=check`):
 
 - **It sees** the answers left to check (statement text, value, cited sources, rationale; the `answers` tool), the
-  audit's sources (show_draft) and their saved copies, its helper folder, and `PROMPT_CHECK_ANSWERS.md`,
+  audit's sources (show_draft) and their saved copies, the local corpora (read_text, passages, and the corpus tool,
+  for sources whose saved copy is a dataset's landing page), its helper folder, and `PROMPT_CHECK_ANSWERS.md`,
   `AUDIT_RULES.md` and `PROMPT_IDEOLOGIES.md` or `PROMPT_PEOPLE.md`.
 - **It writes** only verdicts (set_verdicts, `scripts/set-verdicts.js`): keep, change or null, each keep or change
-  with a quote checked against the saved copy.
-- **It doesn't see** open statements, the corpora, the web, the site's explanations, the driver's fields (`auditor`,
+  with a quote checked against the saved copy, or against the corpus records it looked up (`<id>.corpus.txt`).
+- **It doesn't see** open statements, the web, the site's explanations, the driver's fields (`auditor`,
   `passes`, `rules`, `auditedAt`, `reviews`) or the earlier auditor's summary, notes, further reading and missing
   statements (`HIDDEN`).

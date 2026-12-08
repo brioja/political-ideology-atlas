@@ -9,7 +9,9 @@
 //   null    no passage in the cited sources settles the statement: "note" says why (the rule in
 //           audits/AUDIT_RULES.md section 3 the answer breaks, or what the sources say instead).
 // Every quote is checked against the source's saved copy, as check-quotes.js does: nothing is written if a quote isn't
-// there, so a kept answer always rests on words the source holds. A verdict written again replaces the earlier one.
+// there, so a kept answer always rests on words the source holds. A source whose saved copy is a dataset's landing page
+// (Voteview, the Congressional Record) is checked in the corpus records the session looked up (<id>.corpus.txt, written
+// by the corpus tool in check mode); such a quote is marked "corpus": true. A verdict written again replaces the earlier one.
 const HELP = `- \`node scripts/set-verdicts.js <draft> <file | ->\` records verdicts on the answers being checked, as a JSON array of
   {"id", "verdict", "value", "quotes": [{"source", "quote"}], "note"}. "keep": quotes from the sources the answer
   cites that settle the statement at its value. "change": the value a source settles it at, quotes from any of the
@@ -49,7 +51,15 @@ if (require.main === module) {
   const draft = JSON.parse(fs.readFileSync(draftPath, "utf8"));
   let rows;
   try { rows = [].concat(JSON.parse(fs.readFileSync(input === "-" ? 0 : input, "utf8"))); } catch (e) { console.error(`not JSON: ${e.message}`); process.exit(1); }
-  const check = require("./check-quotes").checker(path.basename(draftPath, ".json"), draft);
+  const saved = require("./check-quotes").checker(path.basename(draftPath, ".json"), draft);
+  const { quoteNorm } = require("./coatrack-check"), corpusFile = draftPath.replace(/\.json$/, ".corpus.txt");
+  const corpusText = fs.existsSync(corpusFile) ? ` ${quoteNorm(fs.readFileSync(corpusFile, "utf8"))} ` : "";
+  const fromCorpus = new Set();
+  const check = (sid, quote) => {
+    const why = saved(sid, quote), q = quoteNorm(quote).trim();
+    if (why && corpusText && q.length >= 10 && corpusText.includes(` ${q} `)) { fromCorpus.add(quote); return null; }
+    return why && corpusText ? `${why} (nor in the corpus records you looked up)` : why;
+  };
   const ids = new Set((draft.sources || []).map((s) => s.id)), errors = [], out = {};
   for (const [i, r] of rows.entries()) {
     const where = `${(r && r.id) || `item ${i + 1}`}`, bad = [], a = r && (draft.answers || {})[r.id];
@@ -77,7 +87,7 @@ if (require.main === module) {
     if (r.verdict === "null" && note.length < 20) bad.push(`a "null" needs "note": why no passage in the cited sources settles the statement (20 characters or more)`);
     if (out[r.id]) bad.push(`"${r.id}" given twice`);
     if (bad.length) { errors.push(`${where}: ${bad.join("; ")}`); continue; }
-    out[r.id] = { verdict: r.verdict, ...(r.verdict === "change" ? { value: Number(r.value) } : {}), quotes: quotes.map((q) => ({ source: q.source.trim(), quote: q.quote.trim() })), note };
+    out[r.id] = { verdict: r.verdict, ...(r.verdict === "change" ? { value: Number(r.value) } : {}), quotes: quotes.map((q) => ({ source: q.source.trim(), quote: q.quote.trim(), ...(fromCorpus.has(String(q.quote || "").trim()) ? { corpus: true } : {}) })), note };
   }
   if (errors.length) { console.log(`Nothing written; fix these and send them all again:\n${errors.join("\n")}`); process.exit(1); }
   const all = readVerdicts(draftPath), replaced = Object.keys(out).filter((k) => all[k]);

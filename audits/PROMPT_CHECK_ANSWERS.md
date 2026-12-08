@@ -11,7 +11,10 @@ The answers tool lists each answer still to check: the statement, the answer's v
 sources, not evidence: check it against what the sources say.
 
 1. Find what the cited sources say on the statement: passages, searching the cited sources (`--in s1`), then
-   read_text around what it finds. A short source can be read whole.
+   read_text around what it finds. A short source can be read whole. A source whose saved copy is a dataset's
+   landing page (roll calls on Voteview, the Congressional Record, the UN debates) holds its records in a local
+   corpus: look them up with the corpus tool (the corpora's README.md, read with read_text, says which tool holds
+   what). Quotes from what the corpus tool returned check like quotes from a saved copy.
 2. Decide, by `audits/AUDIT_RULES.md` section 3 (Answers), whether a passage settles the statement. In short:
    - A passage settles a statement when the statement says the same on the same question, says the opposite, or
      could not be true without contradicting what the passage states as the subject's position.

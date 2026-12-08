@@ -34,13 +34,16 @@ const MAX_OUT = 40000;
 // What read_text may open: a directory (every file under it, corpus tools excepted) or one file. The docs are those the
 // task message points to and the files they point to in turn (the pilots asked for each of these).
 // AUDIT_MODE=check is a check-answers session (scripts/check-answers.js): it checks the answers an audit has against
-// the sources they cite, so it reads only the subject's saved sources and its own docs, and has only the tools for
-// that (CHECK_TOOLS): no web, no corpora, no writing answers.
+// the sources they cite, so it reads the subject's saved sources, the corpora and its own docs, and has only the tools
+// for that (CHECK_TOOLS): no web, no writing answers. The corpora are there for sources whose saved copy is a dataset's
+// landing page (Voteview, the Congressional Record, the UN debates): the answers rest on the records the corpus tools
+// return (Eugene McCarthy, 2026-12-08: 26 of 63 answers nulled on landing pages). Each corpus tool output is kept in
+// <id>.corpus.txt beside the draft, and set-verdicts.js checks a quote there when the source's saved copy lacks it.
 const CHECK = process.env.AUDIT_MODE === "check";
 const ANSWERS_LIST = DRAFT.replace(/\.json$/, ".answers.txt");
 const DOCS = CHECK ? ["PROMPT_CHECK_ANSWERS.md", "AUDIT_RULES.md", PEOPLE ? "PROMPT_PEOPLE.md" : "PROMPT_IDEOLOGIES.md"]
   : ["PROMPT_LANE.md", "AUDIT_RULES.md", ...(PEOPLE ? ["PROMPT_PEOPLE.md"] : ["PROMPT_IDEOLOGIES.md", "IDEOLOGY_STANDARD.md", "namesakes.json", "statements/STANDARD.md", "PROMPT_STATEMENTS.md"])];
-const READ_ROOTS = CHECK ? [path.join(ROOT, "scratchpad", "sources", ID), HELPERS, ...DOCS.map((f) => path.join(ROOT, "audits", f)), ANSWERS_LIST]
+const READ_ROOTS = CHECK ? [path.join(ROOT, "scratchpad", "sources", ID), HELPERS, CORPORA, ...DOCS.map((f) => path.join(ROOT, "audits", f)), ANSWERS_LIST]
   : [path.join(ROOT, "scratchpad", "sources", ID), HELPERS, CORPORA, ...DOCS.map((f) => path.join(ROOT, "audits", f)), STATEMENTS];
 const DENY = [path.join(CORPORA, "tools")];
 const under = (p, root) => p === root || p.startsWith(root + path.sep);
@@ -404,7 +407,7 @@ const TOOLS = {
   },
 };
 // A check-answers session's tools: the answers to check, the cited sources' texts, and its verdicts.
-const CHECK_TOOLS = ["answers", "read_text", "notes", "passages", "check_quotes", "show_draft", "set_verdicts", "mark_done", "report_issue"];
+const CHECK_TOOLS = ["answers", "read_text", "notes", "passages", "corpus", "check_quotes", "show_draft", "set_verdicts", "mark_done", "report_issue"];
 TOOLS.answers = {
   description: "Prints the answers left to check, by theme: each statement's id and text, the answer's value, the sources it cites and its rationale. An answer you give a verdict with set_verdicts leaves the list. A long list comes in parts: pass `part` for the next one.",
   schema: { part: { type: "integer", description: "which part, from 1 (default 1)" } },
@@ -446,6 +449,12 @@ if (!PEOPLE && !hasColor) TOOLS.set_color = {
 
 if (CHECK) {
   for (const k of Object.keys(TOOLS)) if (!CHECK_TOOLS.includes(k)) delete TOOLS[k];
+  const corpus = TOOLS.corpus.call;
+  TOOLS.corpus = { ...TOOLS.corpus, call: async (input) => {
+    const r = await corpus(input);
+    if (r && r.text && !r.error) fs.appendFileSync(DRAFT.replace(/\.json$/, ".corpus.txt"), `\n=== corpus ${input.tool} ${(input.args || []).join(" ")}\n${r.text}\n`);
+    return r;
+  } };
   TOOLS.mark_done = { description: "Marks the check finished, once every answer has a verdict (the answers tool lists none left). Then end your turn.", schema: {},
     call: () => { const left = fs.existsSync(ANSWERS_LIST) && /^(\d+) answers left/.exec(fs.readFileSync(ANSWERS_LIST, "utf8")); if (left) return { error: `${left[1]} answers still have no verdict: the answers tool lists them` }; fs.writeFileSync(path.join(OUTDIR, `${ID}.done`), ""); return { text: "marked done: end your turn" }; } };
 } else delete TOOLS.answers, delete TOOLS.set_verdicts;
