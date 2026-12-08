@@ -30,15 +30,6 @@
       "usedFor": "Definition of historical negationism as denying that an event took place or downplaying its scale and impact; its Holocaust-denial form and aims."
     },
     {
-      "id": "s3",
-      "kind": "scholarly",
-      "evidence": "words",
-      "title": "Understanding Genocide Denial Legislation: A Comparative Analysis, International Journal of Criminal Justice Sciences 12(2), 2017",
-      "author": "William R. Pruitt",
-      "url": "https://zenodo.org/records/1034674/files/Pruittijcjs2017vol12issue2.pdf",
-      "usedFor": "Scholarship on genocide denial (negationism): what denial does (denying victims their status, shifting blame, reducing responsibility) and the laws against it."
-    },
-    {
       "id": "s5",
       "kind": "reference",
       "title": "CNRTL (ATILF), négationnisme (Wiktionnaire definition shown)",
@@ -262,7 +253,7 @@
     "heritable-defect-limits": {"value":null,"sources":[],"rationale":""},
     "historical-land-claim": {"value":null,"sources":[],"rationale":""},
     "history-own-civilization": {"value":null,"sources":[],"rationale":""},
-    "holocaust-denial": {"value":1,"rationale":"The defining sources say negationism is most often taken to mean Holocaust denial, the claim that the genocide of the Jews and the gas chambers did not happen or were far smaller, though the name also covers denial of other crimes, such as the Armenian genocide, Katyn and the Holodomor, that carries no such claim.","sources":["s1","s2"]},
+    "holocaust-denial": {"value":2,"sources":["s2","s1"],"rationale":"The defining sources put Holocaust denial at the centre of negationism: s2 quotes the IHRA definition, denial of the historical reality and extent of the Shoah, and s1 says negationism is most often taken to mean the Holocaust. Holocaust denial is the core of the position, stated explicitly, so +2 rather than +1; s1 also notes denial of the genocidal nature and of the victim numbers."},
     "homeland-cultural-centre": {"value":null,"sources":[],"rationale":""},
     "homeland-spiritual-bond": {"value":null,"sources":[],"rationale":""},
     "homestead-ownership": {"value":null,"sources":[],"rationale":""},
@@ -476,7 +467,7 @@
     "reason-over-faith": {"value":null,"sources":[],"rationale":""},
     "recall-officials": {"value":null,"sources":[],"rationale":""},
     "recallable-delegates": {"value":null,"sources":[],"rationale":""},
-    "recognise-genocide": {"value":-1,"rationale":"Scholarship defines negationism as denying that a recorded event took place or downplaying it, including denying the genocidal nature of the Shoah, the Holodomor and the Armenian genocide, so it rejects recognising those killings as genocide; it says nothing about recognising killings it does not deny.","sources":["s1","s2","s3"]},
+    "recognise-genocide": {"value":null,"sources":[],"rationale":""},
     "recognize-territorial-claims-from-conquest": {"value":null,"sources":[],"rationale":""},
     "reduce-immigration": {"value":null,"sources":[],"rationale":""},
     "refugee-return": {"value":null,"sources":[],"rationale":""},
@@ -717,6 +708,16 @@
           "where": "CNRTL négationnisme definition, political sense"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-08",
+      "kept": 0,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
