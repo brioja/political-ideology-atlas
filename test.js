@@ -1,9 +1,9 @@
 // Sanity checks: node test.js
 //   node test.js --people   skips the ideology simulation, for builds that only changed people.js
 const assert = require("assert");
-const { QUESTIONS, IDEOLOGIES, MEANINGFUL_LINES, DONE_STATEMENTS, MODEL, PLACEMENT } = require("./data.js");
+const { QUESTIONS, IDEOLOGIES, MEANINGFUL_LINES, DONE_STATEMENTS, QUIZ_ORDER, MODEL, PLACEMENT } = require("./data.js");
 const PEOPLE_ONLY = process.argv.includes("--people");
-const { symmetricEigen, buildModel, modelFromParts, match, matchPeople, topMatch, place, locate, fitTo, fitScale, placementProgress, nextQuestion, meaningfulAxes, describeAxis } = require("./pca.js");
+const { symmetricEigen, buildModel, modelFromParts, match, matchPeople, topMatch, place, locate, fitTo, fitScale, placementProgress, nextQuestion, quizOrder, meaningfulAxes, describeAxis } = require("./pca.js");
 
 // 1. Eigensolver: A v = lambda v, and eigenvectors are orthonormal.
 const A = [[4, 1, 2], [1, 3, 0], [2, 0, 5]];
@@ -263,6 +263,8 @@ if (!PEOPLE_ONLY) {
   console.log(`Quiz run: at Done, ${hits}/${takers} simulated takers had their ideology first and ${top3} in their top 3, ` +
     `averaging ${(totalAsked / takers).toFixed(1)} of ${QUESTIONS.length} statements.`);
   if (top3 < takers * 0.75) console.log("WARNING: under 75% of simulated takers had their ideology in their top 3 at Done.");
+  // The home page's example taker answers in the order shipped for takers who answer every statement.
+  assert.deepStrictEqual(QUIZ_ORDER, quizOrder(shipped), "data.js's QUIZ_ORDER (the home page example's order) is not the quiz's current order for a taker who answers every statement: run a full build");
 }
 
 // 4. Uncertainty controls: apolitical celebrities, audited with the same instructions as everyone

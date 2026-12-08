@@ -1799,9 +1799,11 @@ listLineSizes($("line-sizes"));
 // test-taker who leans toward a random ideology and two of its five nearest. A taker drawn from one
 // ideology alone said "No opinion" to most of the quiz, since a profile holds positions on about a
 // fifth of the statements, and often couldn't reach Done; three near ones cover about half, and one of
-// the three still comes first for most takers. Where they differ, each statement takes one of their positions at random.
-// The taker stops after 100 statements or more, says "No opinion" to some, nudges some answers by a
-// point, and is matched with the live model, so it changes per visit and tracks the data. Like a real
+// the three still comes first for most takers. Where they differ, each statement takes one of their
+// positions at random. The taker answers in the quiz's own order (QUIZ_ORDER, shipped by the build:
+// the selector is too slow to run here, and a random order took about 200 statements to reach Done,
+// against about 60 in this one), says "No opinion" to some, nudges some answers by a point, stops at
+// Done, and is matched with the live model, so it changes per visit and tracks the data. Like a real
 // result, "No opinion" counts as an answer. Drawn the first time the home page shows, once the browser
 // is idle, so it doesn't hold up the page, and a visit that starts on another page doesn't pay for it.
 let exampleDrawn = false;
@@ -1819,7 +1821,7 @@ function drawExampleNow() {
     const xs = mix.map((p) => p[j]).filter((x) => x != null);
     return xs.length ? xs[pick(xs.length)] : null;
   });
-  const order = [...QUESTIONS.keys()].sort(() => Math.random() - 0.5);
+  const order = QUIZ_ORDER;
   const replies = order.map((j) => {
     const x = profile[j];
     if (x == null || Math.random() < 0.1) return null;
@@ -1827,21 +1829,16 @@ function drawExampleNow() {
   });
   const answersTo = (n) => { const a = new Array(QUESTIONS.length).fill(null); for (let k = 0; k < n; k++) a[order[k]] = replies[k]; return a; };
   const done = (n) => placementProgress(model, answersTo(n)) >= 1;
-  // Like a real taker, one who isn't Done by then keeps answering until Done (stopping short left about 1
-  // in 7 unplaced, every ideology at 0%, and 1 in 9 placed so loosely they sat far past every ideology):
-  // the fewest statements in this order that reach it, found by halving since more answers never undo
-  // Done (about 9 checks; checking after each statement took up to 235 ms). If even every statement
+  // The fewest statements in this order that reach Done, found by halving since more answers never
+  // undo Done (about 9 checks; checking after each statement took up to 235 ms). If even every statement
   // isn't enough, the "No opinion"s are answered too, giving the whole mixed profile.
-  let asked = Math.min(QUESTIONS.length, 100 + Math.floor(Math.random() * (QUESTIONS.length - 99)));
-  if (!done(asked)) {
-    if (done(order.length)) {
-      let lo = asked, hi = order.length; // not Done at lo, Done at hi
-      while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (done(mid)) hi = mid; else lo = mid; }
-      asked = hi;
-    } else {
-      asked = order.length;
-      order.forEach((j, k) => { if (replies[k] == null && profile[j] != null) replies[k] = profile[j]; });
-    }
+  let asked = order.length;
+  if (done(order.length)) {
+    let lo = 0, hi = order.length; // not Done at lo, Done at hi
+    while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (done(mid)) hi = mid; else lo = mid; }
+    asked = hi;
+  } else {
+    order.forEach((j, k) => { if (replies[k] == null && profile[j] != null) replies[k] = profile[j]; });
   }
   const sample = answersTo(asked);
   const { you, ranked } = match(model, sample);

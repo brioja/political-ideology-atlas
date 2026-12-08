@@ -419,6 +419,19 @@ function statementsToDone(model, done = DONE) {
   }
   return (model.toDone[key] = count);
 }
+// The order the quiz asks every statement in for a taker who answers every one: nextQuestion depends on
+// which statements are answered, not how, so one walk gives it for all such takers. scripts/build.js
+// ships it in data.js as QUIZ_ORDER for the home page's example taker, who can't afford the selector
+// on the page (two thirds of a second in Node for the whole order); test.js checks it is current.
+function quizOrder(model, done = DONE) {
+  const answers = new Array(model.mean.length).fill(null), asked = new Set(), order = [];
+  for (let next; (next = nextQuestion(model, answers, asked, done)); ) {
+    asked.add(next.q);
+    answers[next.q] = 1;
+    order.push(next.q);
+  }
+  return order;
+}
 function seedStatementsToDone(model, count, done = DONE) {
   (model.toDone ??= {})[`${done.widest}/${done.mean}`] = count;
 }
@@ -799,5 +812,5 @@ function decodeShare(s, ids, slots) {
 function distinctiveness(mean, profile, j) { return Math.abs(profile[j] - mean[j]); }
 
 if (typeof module !== "undefined") {
-  module.exports = { STABLE_LINES, matchLines, place, locate, isPlaced, positions, posterior, posteriorCov, lineStats, lineSpread, distance, fitTo, fitScale, similarity, topMatch, answeredIndexes, encodeShare, decodeShare, symmetricEigen, covariance, componentsOf, buildModel, modelFromParts, varimax, match, matchPeople, nextQuestion, meaningfulAxes, placementContext, uncertainty, distanceSpread, lineBars, barVariances, MAX_BAR, MAX_MEAN_BAR, DONE, doneGap, placementFromParts, placementProgress, statementsToDone, seedStatementsToDone, quizMinutes, describeAxis, distinctiveness };
+  module.exports = { STABLE_LINES, matchLines, place, locate, isPlaced, positions, posterior, posteriorCov, lineStats, lineSpread, distance, fitTo, fitScale, similarity, topMatch, answeredIndexes, encodeShare, decodeShare, symmetricEigen, covariance, componentsOf, buildModel, modelFromParts, varimax, match, matchPeople, nextQuestion, meaningfulAxes, placementContext, uncertainty, distanceSpread, lineBars, barVariances, MAX_BAR, MAX_MEAN_BAR, DONE, doneGap, placementFromParts, placementProgress, statementsToDone, seedStatementsToDone, quizOrder, quizMinutes, describeAxis, distinctiveness };
 }
