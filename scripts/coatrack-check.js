@@ -28,7 +28,9 @@ const plainName = (t) => String(t).replace(/\s*\([^)]*\)\s*$/, "").trim();
 const COUNTS_UNTIL = 8;
 const LIB_DIR = path.join(lib.ROOT, "scratchpad", "sources");
 // Entities decoded first, in quote and saved copy alike: a copy saved with "&rsquo;" matches a quote typed "’" (2026-12-01).
-const norm = (s) => ` ${lib.decodeEntities(String(s || "")).replace(/ß/g, "ss").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()} `;
+// Soft hyphens and zero-width characters are invisible in the text, so they join the letters around them
+// ("distri\u00ADbution"; eugene-mccarthy, amenhotep-iii 2026-12-08: check_quotes refused words a PDF split with them).
+const norm = (s) => ` ${lib.decodeEntities(String(s || "")).replace(/[\u00AD\u200B-\u200D\u2060\uFEFF]/g, "").replace(/ß/g, "ss").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()} `;
 const sameUrl = lib.sameUrl;
 
 function readText(file) {

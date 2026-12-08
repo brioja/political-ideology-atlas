@@ -51,15 +51,8 @@ if (require.main === module) {
   const draft = JSON.parse(fs.readFileSync(draftPath, "utf8"));
   let rows;
   try { rows = [].concat(JSON.parse(fs.readFileSync(input === "-" ? 0 : input, "utf8"))); } catch (e) { console.error(`not JSON: ${e.message}`); process.exit(1); }
-  const saved = require("./check-quotes").checker(path.basename(draftPath, ".json"), draft);
-  const { quoteNorm } = require("./coatrack-check"), corpusFile = draftPath.replace(/\.json$/, ".corpus.txt");
-  const corpusText = fs.existsSync(corpusFile) ? ` ${quoteNorm(fs.readFileSync(corpusFile, "utf8"))} ` : "";
-  const fromCorpus = new Set();
-  const check = (sid, quote) => {
-    const why = saved(sid, quote), q = quoteNorm(quote).trim();
-    if (why && corpusText && q.length >= 10 && corpusText.includes(` ${q} `)) { fromCorpus.add(quote); return null; }
-    return why && corpusText ? `${why} (nor in the corpus records you looked up)` : why;
-  };
+  const check = require("./check-quotes").checker(path.basename(draftPath, ".json"), draft, draftPath.replace(/\.json$/, ".corpus.txt"));
+  const fromCorpus = check.fromCorpus;
   const ids = new Set((draft.sources || []).map((s) => s.id)), errors = [], out = {};
   for (const [i, r] of rows.entries()) {
     const where = `${(r && r.id) || `item ${i + 1}`}`, bad = [], a = r && (draft.answers || {})[r.id];

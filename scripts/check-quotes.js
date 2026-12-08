@@ -12,11 +12,23 @@ const HELP = `- \`node scripts/check-quotes.js <draft> <file | ->\` checks quote
 const fs = require("fs"), path = require("path");
 const { quoteNorm, quoteText } = require("./coatrack-check");
 
-// Returns check(sid, quote): null if the quote is in that source's saved copy, else why not.
-function checker(id, draft) {
+// Returns check(sid, quote): null if the quote is in that source's saved copy, else why not. With corpusFile (a check
+// session's <id>.corpus.txt, the records its corpus tool returned) a quote not in the saved copy is also looked for
+// there, for sources saved only as a dataset's landing page (Voteview, the Congressional Record); quotes found so go in
+// check.fromCorpus. check_quotes and set_verdicts both pass it, so they agree (eugene-mccarthy, 2026-12-08).
+function checker(id, draft, corpusFile) {
   const texts = new Map();
   const textOf = (url) => { if (!texts.has(url)) texts.set(url, quoteText(id, url)); return texts.get(url); };
-  return (sid, quote) => {
+  const corpusText = corpusFile && fs.existsSync(corpusFile) ? quoteNorm(fs.readFileSync(corpusFile, "utf8")) : "";
+  const fromCorpus = new Set();
+  const check = (sid, quote) => {
+    const why = savedCheck(sid, quote);
+    if (!why || !corpusText || /^not a source|^quote missing/.test(why)) return why;
+    if (corpusText.includes(` ${quoteNorm(quote).trim()} `)) { fromCorpus.add(quote); return null; }
+    return `${why} (nor in the corpus records you looked up)`;
+  };
+  check.fromCorpus = fromCorpus;
+  const savedCheck = (sid, quote) => {
     // A saved page's URL in place of an id checks it before it joins the sources (futurism, ismailism, republicanism,
     // ecofeminism 2026-12-01: sessions checked quotes under the id they meant to give a source, before adding it).
     const src = /^https?:\/\//.test(sid) ? { url: sid } : (draft.sources || []).find((s) => s.id === sid);
@@ -31,6 +43,7 @@ function checker(id, draft) {
     while (n < words.length && t.includes(` ${words.slice(0, n + 1).join(" ")}`)) n++;
     return `not in the saved copy; its first ${n} of ${words.length} words are${n < words.length ? `, then "${words.slice(n, n + 6).join(" ")}" doesn't follow` : ""}`;
   };
+  return check;
 }
 module.exports = { checker };
 
@@ -38,7 +51,7 @@ if (require.main === module) {
   require("./lib").cli(HELP, []);
   const [draftPath, input] = process.argv.slice(2);
   if (!draftPath || !input) { console.error("usage: node scripts/check-quotes.js <draft.json> <quotes-file | ->"); process.exit(1); }
-  const check = checker(path.basename(draftPath, ".json"), JSON.parse(fs.readFileSync(draftPath, "utf8")));
+  const check = checker(path.basename(draftPath, ".json"), JSON.parse(fs.readFileSync(draftPath, "utf8")), draftPath.replace(/\.json$/, ".corpus.txt"));
   let bad = 0;
   fs.readFileSync(input === "-" ? 0 : input, "utf8").split("\n").forEach((l, i) => {
     if (!l.trim() || l.startsWith("#")) return;
