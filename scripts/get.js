@@ -36,8 +36,10 @@ const zlib = require("zlib");
 const { execFileSync, spawn, spawnSync } = require("child_process");
 const { USER_AGENT } = require("./fetch");
 
+// upload.wikimedia.org holds Commons files (scanned books, PDFs), primary documents wiki.js doesn't read: get.js
+// saves them (john-c-fremont, 2026-12-08: an 1856 campaign biography scan refused).
 const OWN_TOOL = [
-  [/(^|\.)(wikipedia|wikidata|wikimedia)\.org$/i, 'node scripts/wiki.js "<title or URL>"'],
+  [/^(?!upload\.)(?:.*\.)?(wikipedia|wikidata|wikimedia)\.org$/i, 'node scripts/wiki.js "<title or URL>"'],
   [/(^|\.)(youtube\.com|youtu\.be)$/i, 'node scripts/yt.js "<video URL or id>"'],
   [/(^|\.)gutenberg\.org$/i, 'node scripts/gutenberg.js --search "<author or title>"'],
   [/(^|\.)marxists\.org$/i, 'node ~/.cache/political-ideology-atlas/corpora/tools/marxists.js --fetch "<URL>" [keyword] (the local corpus)'],
