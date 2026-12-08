@@ -1796,22 +1796,54 @@ if (auditedCount < model.ideologies.length) {
 listLineSizes($("line-sizes"));
 
 // The home page shows an example result drawn by the same code as the share image: a simulated
-// test-taker who leans toward a randomly chosen ideology (stops after 100 statements or more, says
-// "No opinion" to some, nudges some answers by a point), matched with the live model, so it changes
-// per visit and tracks the data. Like a real result, "No opinion" counts as an answer. Drawn the first
-// time the home page shows, so a visit that starts on another page doesn't pay for it.
+// test-taker who leans toward a random ideology and two of its five nearest. A taker drawn from one
+// ideology alone said "No opinion" to most of the quiz, since a profile holds positions on about a
+// fifth of the statements, and often couldn't reach Done; three near ones cover about half, and one of
+// the three still comes first for most takers. Where they differ, each statement takes one of their positions at random.
+// The taker stops after 100 statements or more, says "No opinion" to some, nudges some answers by a
+// point, and is matched with the live model, so it changes per visit and tracks the data. Like a real
+// result, "No opinion" counts as an answer. Drawn the first time the home page shows, once the browser
+// is idle, so it doesn't hold up the page, and a visit that starts on another page doesn't pay for it.
 let exampleDrawn = false;
 function drawExample() {
   if (exampleDrawn) return;
   exampleDrawn = true;
-  const ideo = model.ideologies[Math.floor(Math.random() * model.ideologies.length)];
-  const asked = Math.min(QUESTIONS.length, 100 + Math.floor(Math.random() * (QUESTIONS.length - 99)));
-  const shown = new Set([...QUESTIONS.keys()].sort(() => Math.random() - 0.5).slice(0, asked));
-  const sample = ideo.profile.map((x, j) => {
-    if (x == null || !shown.has(j) || Math.random() < 0.1) return null;
-    if (Math.random() < 0.25) return Math.max(-2, Math.min(2, x + (Math.random() < 0.5 ? -1 : 1)));
-    return x;
+  (window.requestIdleCallback || ((f) => setTimeout(f, 50)))(drawExampleNow, { timeout: 1000 });
+}
+function drawExampleNow() {
+  const at = model.ideologies, pick = (n) => Math.floor(Math.random() * n);
+  const first = at[pick(at.length)];
+  const nearest = at.filter((i) => i !== first).map((i) => [distance(first, i), i]).sort((a, b) => a[0] - b[0]).slice(0, 5).map((x) => x[1]);
+  const mix = [first, ...nearest.splice(pick(5), 1), ...nearest.splice(pick(4), 1)].map((i) => i.profile);
+  const profile = mix[0].map((_, j) => {
+    const xs = mix.map((p) => p[j]).filter((x) => x != null);
+    return xs.length ? xs[pick(xs.length)] : null;
   });
+  const order = [...QUESTIONS.keys()].sort(() => Math.random() - 0.5);
+  const replies = order.map((j) => {
+    const x = profile[j];
+    if (x == null || Math.random() < 0.1) return null;
+    return Math.random() < 0.25 ? Math.max(-2, Math.min(2, x + (Math.random() < 0.5 ? -1 : 1))) : x;
+  });
+  const answersTo = (n) => { const a = new Array(QUESTIONS.length).fill(null); for (let k = 0; k < n; k++) a[order[k]] = replies[k]; return a; };
+  const done = (n) => placementProgress(model, answersTo(n)) >= 1;
+  // Like a real taker, one who isn't Done by then keeps answering until Done (stopping short left about 1
+  // in 7 unplaced, every ideology at 0%, and 1 in 9 placed so loosely they sat far past every ideology):
+  // the fewest statements in this order that reach it, found by halving since more answers never undo
+  // Done (about 9 checks; checking after each statement took up to 235 ms). If even every statement
+  // isn't enough, the "No opinion"s are answered too, giving the whole mixed profile.
+  let asked = Math.min(QUESTIONS.length, 100 + Math.floor(Math.random() * (QUESTIONS.length - 99)));
+  if (!done(asked)) {
+    if (done(order.length)) {
+      let lo = asked, hi = order.length; // not Done at lo, Done at hi
+      while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (done(mid)) hi = mid; else lo = mid; }
+      asked = hi;
+    } else {
+      asked = order.length;
+      order.forEach((j, k) => { if (replies[k] == null && profile[j] != null) replies[k] = profile[j]; });
+    }
+  }
+  const sample = answersTo(asked);
   const { you, ranked } = match(model, sample);
   drawShareCard($("example-card"), { you, ranked, people: cardPeople(sample), answered: asked, example: true });
 }
