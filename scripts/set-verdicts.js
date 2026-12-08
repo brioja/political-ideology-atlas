@@ -4,8 +4,9 @@
 // answer given a verdict leaves <id>.answers.txt, the list of answers still to check. The input is a JSON array (or
 // one object) of {"id", "verdict": "keep" | "change" | "null", "value", "quotes": [{"source", "quote"}], "note"}:
 //   keep    the answer stands: quotes from the sources the answer cites that settle the statement at its value;
-//   change  a source settles it at another value: "value" (-2..2), quotes from any of the audit's sources, and the
-//           new rationale as "note";
+//   change  a source settles it at another value, or at the same value from a source the answer doesn't cite:
+//           "value" (-2..2), quotes from any of the audit's sources, and the new rationale as "note"; the answer it
+//           makes is validated as the audit would be, and refused if validate.js finds a new error in it;
 //   null    no passage in the cited sources settles the statement: "note" says why (the rule in
 //           audits/AUDIT_RULES.md section 3 the answer breaks, or what the sources say instead).
 // Every quote is checked against the source's saved copy, as check-quotes.js does: nothing is written if a quote isn't
@@ -14,8 +15,8 @@
 // by the corpus tool in check mode); such a quote is marked "corpus": true. A verdict written again replaces the earlier one.
 const HELP = `- \`node scripts/set-verdicts.js <draft> <file | ->\` records verdicts on the answers being checked, as a JSON array of
   {"id", "verdict", "value", "quotes": [{"source", "quote"}], "note"}. "keep": quotes from the sources the answer
-  cites that settle the statement at its value. "change": the value a source settles it at, quotes from any of the
-  audit's sources, and the new rationale as "note". "null": "note" says why no passage in the cited sources settles it.
+  cites that settle the statement at its value. "change": the value a source settles it at (the same value if the
+  source isn't one the answer cites), quotes from any of the audit's sources, and the new rationale as "note". "null": "note" says why no passage in the cited sources settles it.
   Each quote is checked against the source's saved copy; nothing is written if one isn't there. Each answer given a
   verdict leaves the answers list; it then prints the next answers left to check.\n`;
 const lib = require("./lib");
@@ -74,7 +75,9 @@ if (require.main === module) {
     if (r.verdict === "change") {
       const v = Number(r.value);
       if (r.value === undefined || r.value === null || ![-2, -1, 0, 1, 2].includes(v)) bad.push(`a "change" needs "value": -2..2 (to remove the answer, the verdict is "null")`);
-      else if (a && v === a.value) bad.push(`value ${v} is the answer's own: the verdict is "keep"`);
+      // The same value from a source the answer doesn't cite is a change of sources and rationale
+      // (akbar-hashemi-rafsanjani, 2026-12-08: no-land-for-peace was settled at its +1 by an uncited speech).
+      else if (a && v === a.value && quotes.every((q) => (a.sources || []).includes(String((q && q.source) || "").trim()))) bad.push(`value ${v} is the answer's own and the quotes come from the sources it cites: the verdict is "keep"`);
       if (note.length < 20) bad.push(`a "change" needs "note": the new rationale, what the source states (20 characters or more)`);
       // The note becomes the rationale and the quotes' sources its "sources": a note naming another source fails
       // validate.js ("rationale names ... which the answer doesn't cite"), and lane.js --check then puts the audit back
@@ -89,6 +92,29 @@ if (require.main === module) {
     out[r.id] = { verdict: r.verdict, ...(r.verdict === "change" ? { value: Number(r.value) } : {}), quotes: quotes.map((q) => ({ source: q.source.trim(), quote: q.quote.trim(), ...(fromCorpus.has(String(q.quote || "").trim()) ? { corpus: true } : {}) })), note };
   }
   if (errors.length) { console.log(`Nothing written; fix these and send them all again:\n${errors.join("\n")}`); process.exit(1); }
+  // A change becomes an answer as lane.js --check writes it (sources: the quotes' sources, rationale: the note), and the
+  // driver puts the whole audit back when that adds a validate.js error: try it now, so the session fixes it here
+  // (akbar-hashemi-rafsanjani, 2026-12-08: a change citing an action and words failed "record over words").
+  const changes = Object.entries(out).filter(([, x]) => x.verdict === "change");
+  if (changes.length) {
+    const id = path.basename(draftPath, ".json");
+    const people = process.env.AUDIT_PEOPLE ? process.env.AUDIT_PEOPLE === "1" : fs.existsSync(lib.personPath(id));
+    const committed = people ? lib.personPath(id) : lib.profilePath(id);
+    if (fs.existsSync(committed)) {
+      const { spawnSync } = require("child_process"), os = require("os");
+      const errs = (extra) => new Set((spawnSync(process.execPath, [path.join(__dirname, "validate.js"), ...(people ? ["--people"] : []), ...extra, id], { encoding: "utf8" }).stdout || "")
+        .split("\n").filter((l) => l.startsWith("     error: ")).map((l) => l.slice(12)));
+      const audit = JSON.parse(fs.readFileSync(committed, "utf8"));
+      for (const [sid, x] of changes) audit.answers[sid] = { value: x.value, sources: [...new Set(x.quotes.map((q) => q.source))], rationale: x.note };
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), "set-verdicts-"));
+      try {
+        fs.writeFileSync(path.join(dir, `${id}.json`), lib.formatAudit(audit));
+        const had = errs([]), added = [...errs(["--dir", dir])].filter((e) => !had.has(e));
+        const bad = changes.map(([sid]) => [sid, added.filter((e) => e.startsWith(`${sid}:`))]).filter(([, e]) => e.length);
+        if (bad.length) { console.log(`Nothing written; these changes would fail the audit's validation, fix them and send them all again:\n${bad.map(([sid, e]) => `${sid}: ${e.map((x) => x.slice(sid.length + 1).trim()).join("; ")}`).join("\n")}`); process.exit(1); }
+      } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+    }
+  }
   const all = readVerdicts(draftPath), replaced = Object.keys(out).filter((k) => all[k]);
   Object.assign(all, out);
   fs.writeFileSync(verdictsPath(draftPath), JSON.stringify(all, null, 1) + "\n");

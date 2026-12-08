@@ -27,8 +27,9 @@ sources, not evidence: check it against what the sources say.
 3. Write the verdict with set_verdicts:
    - `keep`: a passage in a cited source settles the statement at the answer's value. Give the passage as a quote
      (the source's exact words: the tool checks them against the saved copy).
-   - `change`: a passage in one of the audit's sources settles it at another value. Give the value, the quote, and
-     the new rationale as `note`: one or two plain sentences on what the source states.
+   - `change`: a passage in one of the audit's sources settles it at another value, or at the same value when that
+     source isn't one the answer cites. Give the value, the quote, and the new rationale as `note`: one or two plain
+     sentences on what the source states.
    - `null`: no passage in the cited sources settles it. `note` says why: the rule it breaks, or what the sources say
      instead.
 
