@@ -993,7 +993,10 @@ function nextCheck() {
   // This lane's own claims first: a check a stopped run left, carried on from its verdicts.
   for (const f of fs.readdirSync(OUT)) {
     const id = f.endsWith(".claim") ? f.slice(0, -6) : null;
-    if (id && !tried.has(id) && fs.existsSync(auditPath(id))) return id;
+    if (!id || tried.has(id) || !fs.existsSync(auditPath(id))) continue;
+    // A claim on an audit no longer due (checked meanwhile, or under older rules) goes rather than being run again.
+    if (!checkDue(id)) { fs.rmSync(path.join(OUT, f), { force: true }); continue; }
+    return id;
   }
   nextCheckQueue();
   const dirty = new Set(git("status", "--porcelain", "--", "audits/people", "audits/profiles").stdout
