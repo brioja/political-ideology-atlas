@@ -15,9 +15,9 @@
 // --check runs scripts/check-answers.js instead of audits (Brandon, 2026-12-08, after the Ecomodernism pilot of 12-07): a
 // cheap model (Haiku) checks each audit's answers against the sources it cites, and the driver applies the verdicts
 // (null, change; keep leaves the answer), validates, and commits, with the lanes' claims, lock and batched pushes. It
-// takes audits with answers whose last pass has no check-answers review since, newest pass first (a recent pass is the
-// one the re-audit gap keeps longest, so its check lasts), and passes over subjects recorded as not ideas of what society
-// should be. See "check lane" below.
+// takes audits with answers whose last pass has no check-answers review since, most answers first (those are the ones the
+// site shows, so they are cleaned first; Brandon, 2026-12-08), then newest pass, and passes over subjects recorded as not
+// ideas of what society should be. See "check lane" below.
 // --lane defaults to the tmux window number when the driver runs in tmux (one tmux, one lane per window), else to
 // <engine>-<kind> (Brandon, 2026-11-19 and 11-25); --until stops new subjects and resumes after that local time (default: run until
 // the queue is empty or the driver is stopped; a stop mid-subject keeps the draft, which the next start carries on).
@@ -975,12 +975,14 @@ function checkDue(id) {
   const pass = lastPass(a);
   return lastCheck(a) >= pass ? null : pass;
 }
+const answeredCount = (id) => { try { return Object.values(JSON.parse(fs.readFileSync(auditPath(id), "utf8")).answers || {}).filter(known).length; } catch { return 0; } };
 let checkQueue = null;
 function nextCheckQueue() {
   if (checkQueue) return;
   const dir = path.dirname(auditPath("x"));
   checkQueue = fs.readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5))
-    .map((id) => [id, checkDue(id)]).filter(([, d]) => d).sort((x, y) => y[1].localeCompare(x[1]) || x[0].localeCompare(y[0])).map(([id]) => id);
+    .map((id) => [id, checkDue(id)]).filter(([, d]) => d).map(([id, d]) => [id, d, answeredCount(id)])
+    .sort((x, y) => y[2] - x[2] || y[1].localeCompare(x[1]) || x[0].localeCompare(y[0])).map(([id]) => id);
 }
 function nextCheck() {
   if (SUBJECTS) return SUBJECTS.find((id) => !tried.has(id) && !integrated.has(id)) || null;
