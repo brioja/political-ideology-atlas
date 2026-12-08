@@ -4,15 +4,19 @@
 //   node scripts/set-fields.js <draft.json> --show
 // --show prints the draft's fields, answers left out (Brandon, 2026-11-29: lane sessions reach their draft only
 // through these scripts, .claude/hooks/draft-via-scripts.js).
-// The patch is a JSON object. "sources" is a list merged by id: an entry replaces the draft's source with that id, or
-// is added (sources stay sorted s1, s2, ...); {"id": "s4", "remove": true} removes one no answer cites. Any other key
+// The patch is a JSON object. "sources" is a list merged by id: an entry's fields are set on the draft's source with
+// that id (null removes a field), so {"id": "b2", "evidence": "words"} tags one; an entry with a new id, which must be
+// like s4, is added (sources stay sorted s1, s2, ...); {"id": "s4", "remove": true} removes one no answer cites. Older
+// audits named sources b2, program and the like, and their later passes failed on untagged sources the session
+// couldn't reach (narendra-modi, james-connolly and 15 more, 2026-12-07/08: "needs an id like s4"). Any other key
 // (scope, aliases, keyFigures, keyWorks, summary, ...) replaces the draft's value; "answers" is refused (set-answers.js
 // writes those). The patched draft is checked with validate.js, in a copy: if it shows an error the draft didn't have
 // already, nothing is written and the new errors are printed. Errors the draft already had are listed after, as a
 // reminder, and don't block the write.
 const HELP = `- \`node scripts/set-fields.js <draft> --show\` prints the draft's fields (sources, scope, aliases and the rest).
 - \`node scripts/set-fields.js <draft> <file | ->\` sets the draft's other fields from a JSON object: \`scope\`,
-  \`aliases\`, \`keyFigures\`, \`keyWorks\` and the like replace the draft's (\`null\` removes one, such as \`notIdeasOfWhatSocietyShouldBe\`); \`sources\` entries are added or replaced by id
+  \`aliases\`, \`keyFigures\`, \`keyWorks\` and the like replace the draft's (\`null\` removes one, such as \`notIdeasOfWhatSocietyShouldBe\`); \`sources\` entries are merged by id: an
+  entry's fields are set on the source with that id (\`{"id": "b2", "evidence": "words"}\` tags one; \`null\` removes a field), a new id like \`s4\` adds one
   (\`{"id": "s4", "remove": true}\` removes one; Wikipedia and sites built from it, such as Grokipedia, are refused). It checks the result as the driver will and writes nothing if that shows an
   error the draft didn't have; unanswered statements aren't its errors, only their count is shown. Add \`--people\` for a person's draft.\n`;
 require("./lib").cli(HELP, ["--show", "--people"]);
@@ -42,8 +46,9 @@ for (const [k, v] of Object.entries(patch)) {
   if (!Array.isArray(v)) { problems.push('"sources" must be a list'); continue; }
   const list = Array.isArray(next.sources) ? next.sources : [];
   for (const s of v) {
-    if (!s || typeof s.id !== "string" || !/^s\d+$/.test(s.id)) { problems.push(`source ${JSON.stringify(s).slice(0, 80)}: needs an "id" like s4`); continue; }
+    if (!s || typeof s.id !== "string") { problems.push(`source ${JSON.stringify(s).slice(0, 80)}: needs an "id"`); continue; }
     const i = list.findIndex((x) => x.id === s.id);
+    if (i < 0 && !/^s\d+$/.test(s.id)) { problems.push(`source ${JSON.stringify(s).slice(0, 80)}: no source has id ${s.id}; a new one needs an id like s4`); continue; }
     if (s.remove) {
       const citing = Object.entries(next.answers || {}).filter(([, a]) => a && (a.sources || []).includes(s.id)).map(([sid]) => sid);
       if (citing.length) problems.push(`${s.id}: cited by ${citing.slice(0, 5).join(", ")}${citing.length > 5 ? ", ..." : ""}; not removed`);
@@ -52,9 +57,11 @@ for (const [k, v] of Object.entries(patch)) {
     }
     // Wikipedia and the sites built from it are never a source (lib.isWikipediaUrl; Brandon, 2026-11-29).
     if (lib.isWikipediaUrl(s.url)) { problems.push(`${s.id}: ${new URL(s.url).host} is Wikipedia or built from it, never a source: cite the sources it cites`); continue; }
-    if (i >= 0) list[i] = s; else list.push(s);
+    if (i >= 0) { const m = { ...list[i], ...s }; for (const [f, x] of Object.entries(m)) if (x === null) delete m[f]; list[i] = m; }
+    else list.push(s);
   }
-  next.sources = list.sort((a, b) => +a.id.slice(1) - +b.id.slice(1));
+  // Sorted s1, s2, ...; a list with older ids (b2, program) keeps its order, new sources at the end.
+  next.sources = list.every((x) => /^s\d+$/.test(x.id)) ? list.sort((a, b) => +a.id.slice(1) - +b.id.slice(1)) : list;
 }
 if (problems.length) { problems.forEach((p) => console.log(`BAD ${p}`)); console.log("nothing written"); process.exit(1); }
 

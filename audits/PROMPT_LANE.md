@@ -39,7 +39,8 @@ Audit the id the driver gives you, person or ideology.
   sources is checked by its URL in place of the id (`https://...<TAB>quote`).
 - `node scripts/set-fields.js <draft> --show` prints the draft's fields (sources, scope, aliases and the rest).
 - `node scripts/set-fields.js <draft> <file | ->` sets the draft's other fields from a JSON object: `scope`,
-  `aliases`, `keyFigures`, `keyWorks` and the like replace the draft's (`null` removes one, such as `notIdeasOfWhatSocietyShouldBe`); `sources` entries are added or replaced by id
+  `aliases`, `keyFigures`, `keyWorks` and the like replace the draft's (`null` removes one, such as `notIdeasOfWhatSocietyShouldBe`); `sources` entries are merged by id: an
+  entry's fields are set on the source with that id (`{"id": "b2", "evidence": "words"}` tags one; `null` removes a field), a new id like `s4` adds one
   (`{"id": "s4", "remove": true}` removes one; Wikipedia and sites built from it, such as Grokipedia, are refused). It checks the result as the driver will and writes nothing if that shows an
   error the draft didn't have; unanswered statements aren't its errors, only their count is shown. Add `--people` for a person's draft.
 - `node scripts/wiki.js "<title or URL>"` prints a Wikipedia article as plain text, from the project's cache.
