@@ -1067,6 +1067,9 @@ async function checkLoop() {
     const id = timed("pick", nextCheck);
     if (!id) { log("queue empty"); break; }
     log(`check ${id}`);
+    // Saved copies of cited sources that have none, as before an audit session (ayn-rand, 2026-12-08: audited before
+    // save-sources.js existed, none of its 68 sources had a copy, and the check gave no verdict at all).
+    timed("prepare", () => { for (const r of require("./save-sources").saveSources(id, auditPath(id))) log(`${id}: ${r.source} had no saved copy: ${r.result}`); });
     if (!(await runCheck(id))) { tried.add(id); continue; }
     const done = applyCheck(id);
     if (!done) { tried.add(id); continue; }

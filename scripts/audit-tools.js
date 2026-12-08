@@ -295,7 +295,7 @@ const TOOLS = {
       if (!fs.existsSync(STATEMENTS)) return { text: "(no statements file: every statement is answered)" };
       const parts = [];
       for (const chunk of fs.readFileSync(STATEMENTS, "utf8").split(/(?=^## )/m)) {
-        if (parts.length && parts[parts.length - 1].length + chunk.length <= MAX_OUT) parts[parts.length - 1] += chunk;
+        if (parts.length && (!/^## /m.test(parts[parts.length - 1]) || parts[parts.length - 1].length + chunk.length <= MAX_OUT)) parts[parts.length - 1] += chunk;
         else parts.push(chunk);
       }
       if (parts.length === 1) return { text: parts[0] };
@@ -413,9 +413,11 @@ TOOLS.answers = {
   schema: { part: { type: "integer", description: "which part, from 1 (default 1)" } },
   call: ({ part }) => {
     if (!fs.existsSync(ANSWERS_LIST)) return { text: "(no answers list)" };
+    // The list's header line is a chunk of its own: it goes with the first theme, never alone (ayn-rand, 2026-12-08: its
+    // first theme was too long to join it, and part 1 was the header with no answers under it).
     const parts = [];
     for (const chunk of fs.readFileSync(ANSWERS_LIST, "utf8").split(/(?=^## )/m)) {
-      if (parts.length && parts[parts.length - 1].length + chunk.length <= MAX_OUT / 2) parts[parts.length - 1] += chunk;
+      if (parts.length && (!/^## /m.test(parts[parts.length - 1]) || parts[parts.length - 1].length + chunk.length <= MAX_OUT / 2)) parts[parts.length - 1] += chunk;
       else parts.push(chunk);
     }
     const want = part || 1;
