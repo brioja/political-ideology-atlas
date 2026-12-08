@@ -38,6 +38,10 @@ function checker(id, draft, corpusFile) {
     if (t == null) return `no saved copy of ${src.url}`;
     const q = quoteNorm(quote).trim();
     if (t.includes(q)) return null;
+    // A hyphen at a line break that the PDF's text dropped leaves the halves joined ("interest-\ngroup" saved as
+    // "interestgroup"; liberal-democracy 2026-12-08): the quote's hyphenated words are tried joined too.
+    // Each hyphen may be joined or not ("Madisonian-style" kept, "interest-group" joined in one sentence).
+    if (/\w-\w/.test(quote) && new RegExp(` ${quote.split(/(?<=\w)-(?=\w)/).map((p) => quoteNorm(p).trim()).join(" ?")} `).test(t)) return null;
     const words = q.split(" ");
     let n = 0;
     while (n < words.length && t.includes(` ${words.slice(0, n + 1).join(" ")}`)) n++;
