@@ -92,6 +92,7 @@ function sessionError(out, err, code) {
   try { const o = JSON.parse(out); if (o.is_error) return String(o.result || o.subtype); } catch {}
   return code ? (err || out).trim() : "";
 }
+const sessionCost = new Map();
 function claude(prompt, thread) {
   return new Promise((resolve) => {
     const a = ["-p", prompt, "--model", MODEL, "--effort", EFFORT, "--system-prompt-file", SYSTEM, "--output-format", "json", "--dangerously-skip-permissions", "--tools", "", "--mcp-config", CFG, "--strict-mcp-config", ...(thread ? ["--resume", thread] : [])];
@@ -104,7 +105,9 @@ function claude(prompt, thread) {
       let id = thread, cost = 0;
       try {
         const o = JSON.parse(out), u = o.usage || {}, k = (n) => `${Math.round((n || 0) / 1000)}k`;
-        id = o.session_id || id; cost = o.total_cost_usd || 0;
+        // A resumed session's total_cost_usd is the whole session's so far: this turn's cost is the difference
+        // (Eugene McCarthy, 2026-12-08: an 11-turn resume logged as $0.37, the first turn's cost again).
+        id = o.session_id || id; cost = Math.max(0, (o.total_cost_usd || 0) - (sessionCost.get(id) || 0)); sessionCost.set(id, o.total_cost_usd || 0);
         const model = Object.keys(o.modelUsage || {}).join(", ");
         if (model) fs.writeFileSync(DRAFT.replace(/\.json$/, ".model"), model + "\n");
         log(`session cost $${cost.toFixed(2)} (${model}, ${o.num_turns || "?"} turns, ${Math.round((o.duration_ms || 0) / 60000)} min; tokens in ${k(u.input_tokens)}, cache read ${k(u.cache_read_input_tokens)}, cache write ${k(u.cache_creation_input_tokens)}, out ${k(u.output_tokens)})`);
