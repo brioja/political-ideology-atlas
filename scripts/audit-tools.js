@@ -465,11 +465,34 @@ const toolList = () => Object.entries(TOOLS).map(([name, t]) => ({
   inputSchema: { type: "object", properties: t.schema, required: t.required || [] },
 }));
 
+const usageOf = {};
 async function callTool(name, input) {
   const t = TOOLS[name];
   if (!t) return { error: `no tool "${name}"` };
   // A parameter the tool doesn't take is refused, not ignored (syrian-nationalism, 2026-12-04: passages got its --in in
   // a stray "args2" and searched every text).
+  // On a tool that takes only "args", a stray key is folded in where its meaning is plain, and refused otherwise
+  // (252 refusals open in tool-errors.tsv on 2026-12-08, mostly Haiku check sessions): a placeholder ("args_note": "x",
+  // "args_extra": []) is dropped; an option the tool's usage names ("--brief": "8", "--in": "s1,s3", "brief": "true")
+  // and an "args2"-style list of options (["--brief"]) go on the end of args.
+  if (t.schema && Object.keys(t.schema).join() === "args" && Array.isArray((input || {}).args) && Object.keys(input).length > 1) {
+    const usage = t.help ? (usageOf[name] ??= help(path.join(__dirname, t.help))) : "", more = [];
+    let left = false;
+    for (const [k, v] of Object.entries(input)) {
+      if (k === "args") continue;
+      const val = typeof v === "string" ? v.trim() : v;
+      const opt = `--${k.replace(/^-+/, "")}`, known = new RegExp(`${opt}(?![\\w-])`).test(usage);
+      if (/^args/.test(k) && (val === "" || val === "x" || val === "[]" || (Array.isArray(val) && !val.length) || val === null)) continue;
+      if (/^args/.test(k) && [].concat(val).every((x) => typeof x === "string" && /^--?[a-z][\w-]*$/.test(x.trim()))) { more.push(...[].concat(val).map((x) => x.trim())); continue; }
+      if (known && (typeof val === "string" || typeof val === "number" || typeof val === "boolean")) {
+        const flagOnly = val === true || val === "" || val === "true" || String(val) === opt || /^</.test(String(val));
+        if (val !== false && val !== "false") more.push(opt, ...(flagOnly ? [] : [String(val)]));
+        continue;
+      }
+      left = true;
+    }
+    if (!left) input = { args: [...input.args, ...more] };
+  }
   const extra = Object.keys(input || {}).filter((k) => !(k in (t.schema || {})));
   if (extra.length) return { error: `${name} takes ${Object.keys(t.schema || {}).join(", ") || "no parameters"}, not ${extra.join(", ")}` };
   // The --help usages start with <id> or <draft>, which the server fills in: one passed anyway is dropped (the pilot
