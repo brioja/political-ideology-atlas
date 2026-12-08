@@ -337,7 +337,7 @@
     "land-value-tax": {"value":null,"sources":[],"rationale":""},
     "language-defines-nation": {"value":null,"sources":[],"rationale":""},
     "laws-from-scripture": {"value":null,"sources":[],"rationale":""},
-    "leader-cult": {"value":2,"rationale":"Kozloff calls his deification \"his most profound effect on religion, at the climax of his reign\", and World History Encyclopedia says the divine aspect of the sun \"was chosen by Amenhotep III as a primary focus of his incarnation\": a record of the king honoured as the embodiment of the state.","sources":["s9","s10"]},
+    "leader-cult": {"value":null,"sources":[],"rationale":""},
     "left-right-obsolete": {"value":null,"sources":[],"rationale":""},
     "legal-duty-to-work": {"value":null,"sources":[],"rationale":""},
     "legalize-drugs": {"value":null,"sources":[],"rationale":""},
@@ -661,7 +661,7 @@
     "wages-fall-to-bare-minimum": {"value":null,"sources":[],"rationale":""},
     "war-builds-character": {"value":null,"sources":[],"rationale":""},
     "war-by-public-vote": {"value":null,"sources":[],"rationale":""},
-    "war-morally-wrong": {"value":-1,"rationale":"Kozloff calls him a successful though infrequent warrior who led campaigns in Nubia (s9), and the record shows him expanding the borders through military campaigns (s10), so his acts do not treat waging war as morally wrong.","sources":["s9","s10"]},
+    "war-morally-wrong": {"value":null,"sources":[],"rationale":""},
     "wealth-concentration-endangers-liberty": {"value":null,"sources":[],"rationale":""},
     "welfare-for-citizens": {"value":null,"sources":[],"rationale":""},
     "widespread-small-property": {"value":null,"sources":[],"rationale":""},
@@ -693,6 +693,14 @@
       "reviewer": "scripts/inference-to-null.js",
       "reviewedAt": "2026-10-30",
       "nulled": 3
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-08",
+      "kept": 19,
+      "changed": 0,
+      "nulled": 2
     }
   ],
   "passes": [
