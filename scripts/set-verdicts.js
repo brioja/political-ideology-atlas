@@ -83,6 +83,12 @@ if (require.main === module) {
       if (r.value === undefined || r.value === null || ![-2, -1, 0, 1, 2].includes(v)) bad.push(`a "change" needs "value": -2..2 (to remove the answer, the verdict is "null")`);
       else if (a && v === a.value) bad.push(`value ${v} is the answer's own: the verdict is "keep"`);
       if (note.length < 20) bad.push(`a "change" needs "note": the new rationale, what the source states (20 characters or more)`);
+      // The note becomes the rationale and the quotes' sources its "sources": a note naming another source fails
+      // validate.js ("rationale names ... which the answer doesn't cite"), and lane.js --check then puts the audit back
+      // (eugene-mccarthy, 2026-12-08). Same id test as validate.js.
+      const cited = new Set(quotes.map((q) => String((q && q.source) || "").trim()));
+      const named = [...ids].filter((sid) => /\d/.test(sid) && !cited.has(sid) && new RegExp(`(?<![\\w-])${sid.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w-])`).test(note));
+      if (named.length) bad.push(`"note" names ${named.join(", ")}, which no quote comes from: the note is the new rationale and cites only the quotes' sources, so take ${named.length > 1 ? "them" : "it"} out of the note or quote ${named.length > 1 ? "them" : "it"}`);
     }
     if (r.verdict === "null" && note.length < 20) bad.push(`a "null" needs "note": why no passage in the cited sources settles the statement (20 characters or more)`);
     if (out[r.id]) bad.push(`"${r.id}" given twice`);

@@ -5,7 +5,7 @@
 // Opus, so it pays even if it catches a fraction of the faults.
 //   node scripts/check-answers.js <id> [--people] [--model haiku] [--effort high] [--resumes 3] [--apply]
 // The session follows audits/PROMPT_CHECK_ANSWERS.md through scripts/audit-tools.js in check mode (AUDIT_MODE=check:
-// the answers list, the saved copies of the audit's sources, set_verdicts; no web, no corpora). Its work goes in
+// the answers list, the saved copies of the audit's sources, set_verdicts, and the corpora for landing-page sources; no web). Its work goes in
 // scratchpad/check-answers/: <id>.json (the committed audit, copied), <id>.answers.txt (the answers left to check),
 // <id>.verdicts.json and check.log. A run carries on from the verdicts already written.
 // A session changes nothing in audits/. --apply then writes the verdicts into the committed audit (null and change;
