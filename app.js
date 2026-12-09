@@ -1475,12 +1475,19 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
       const tx = x0 + i * (tw + TILE_GAP);
       ctx.font = `600 ${size}px ${CARD_FONTS.body}`;
       const nameLines = breakLines(p.name, inner, maxLines);
+      // The percentage goes at the right of the name's last line when it fits there, else on its own below.
+      const pctText = pct(p.similarity);
+      const lastW = ctx.measureText(nameLines.at(-1)).width;
+      ctx.font = `500 26px ${CARD_FONTS.mono}`;
+      const pctW = ctx.measureText(pctText).width;
+      const inline = lastW + 12 + pctW <= inner;
+      const pctH = inline ? 0 : 34;
       ctx.save();
       ctx.beginPath(); ctx.roundRect(tx, y, tw, ch, 18); ctx.clip();
       ctx.fillStyle = CARD.point; ctx.fillRect(tx, y, tw, ch);
       if (photos[i + 1]) drawPhoto(ctx, photos[i + 1], tx, y, tw, ch);
       // The shade starts above the name, however many lines it takes.
-      const textTop = y + ch - 18 - 34 - nameLines.length * (size + 4);
+      const textTop = y + ch - 18 - pctH - nameLines.length * (size + 4);
       const shade = ctx.createLinearGradient(0, textTop - 50, 0, y + ch);
       shade.addColorStop(0, "rgba(10, 14, 20, 0)"); shade.addColorStop(0.35, "rgba(10, 14, 20, 0.72)"); shade.addColorStop(1, "rgba(10, 14, 20, 0.9)");
       ctx.fillStyle = shade; ctx.fillRect(tx, y, tw, ch);
@@ -1489,9 +1496,10 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
       ctx.beginPath(); ctx.roundRect(tx, y, tw, ch, 18); ctx.stroke();
       ctx.fillStyle = "#ffffff"; ctx.font = `600 ${size}px ${CARD_FONTS.body}`;
       const by = y + ch - 18;
-      nameLines.forEach((l, n) => ctx.fillText(l, tx + 12, by - 34 - (nameLines.length - 1 - n) * (size + 4)));
+      nameLines.forEach((l, n) => ctx.fillText(l, tx + 12, by - pctH - (nameLines.length - 1 - n) * (size + 4)));
       ctx.font = `500 26px ${CARD_FONTS.mono}`;
-      ctx.fillText(pct(p.similarity), tx + 12, by);
+      if (inline) { ctx.textAlign = "right"; ctx.fillText(pctText, tx + tw - 12, by); ctx.textAlign = "left"; }
+      else ctx.fillText(pctText, tx + 12, by);
     });
   }
   y += ch + 12;
