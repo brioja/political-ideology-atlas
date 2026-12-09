@@ -1281,7 +1281,7 @@ function wrapLines(ctx, text, maxWidth, maxLines) {
 // `result.subject` ({ name }) draws a person's card: the labels speak about them instead of "you".
 // What the share card shows, in words: the canvas's label for screen readers and the saved image's alt text.
 function shareCardAlt(result) {
-  const { ranked } = result, [top] = ranked, people = (result.people || []).slice(0, 4);
+  const { ranked } = result, [top] = ranked, people = (result.people || []).slice(0, 3);
   const parts = [`${result.example ? "Example result card" : "Political Ideology Atlas result card"}${result.subject ? ` for ${result.subject.name}` : ""}.`,
     `Closest ideology: ${top.name}, ${pct(top.similarity)} match${result.answered != null ? `, based on ${result.answered} answers` : ""}.`];
   if (people.length) parts.push(`Thinks most like ${people[0].name}, ${pct(people[0].similarity)} alike.`);
@@ -1400,21 +1400,19 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
     y += hh + 20;
   }
 
-  // Two columns, unlabelled (stripes and faces tell them apart): the next three ideologies, and three
-  // more people as photo tiles, large enough to read as faces in a feed (Brandon, 2026-12-09).
+  // Two columns, unlabelled (stripes and faces tell them apart): the next three ideologies, and two
+  // more people as photo tiles, large enough to read as faces in a feed; two, not three, so the
+  // ideologies have room (Brandon, 2026-12-09).
   const ch = 220;
-  const morePeople = people.slice(1, 4);
+  const morePeople = people.slice(1, 3);
   // Each ideology: name and percentage on one row. No bars: the next matches are usually within a few
   // points of each other, so bars on a 0-100% scale all looked the same length (Brandon, 2026-11-10).
   const closeIdeos = ranked.slice(1, 4);
-  // The ideologies take the width their longest name needs on one line, between about a third and two
-  // fifths of the row; the tiles get the rest. A longer name wraps to a second line.
-  const IDEO_FIXED = 64 + 76, IDEO_PX = 28, GAP = 28, TILE_GAP = 14;
-  const widestAt = (names, px) => { ctx.font = `600 ${px}px ${CARD_FONTS.body}`; return Math.max(0, ...names.map((t) => ctx.measureText(t).width)); };
+  // The tiles are a little narrower than tall; the ideologies get the rest of the row, and a name
+  // longer than that wraps to a second line.
+  const IDEO_FIXED = 64 + 76, IDEO_PX = 28, GAP = 28, TILE_GAP = 14, TILE_W = 190;
   const rowW = W - PAD * 2;
-  const ideoW = morePeople.length
-    ? Math.round(Math.min(0.42 * rowW, Math.max(0.36 * rowW, widestAt(closeIdeos.map((r) => r.name), IDEO_PX) + IDEO_FIXED)))
-    : rowW;
+  const ideoW = morePeople.length ? rowW - GAP - TILE_W * 2 - TILE_GAP : rowW;
   // Names in this row wrap at spaces and after dashes (a long name like "Marxism–Leninism–Maoism" has no
   // spaces); one cut short gets an ellipsis.
   const breakLines = (text, maxW, maxLines) => {
@@ -1464,8 +1462,8 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
   });
   if (morePeople.length) {
     // Each tile: the photo filling it, darkened toward the bottom, with the name and the percentage in
-    // white over it. Tiles keep the width of three even when fewer people are shown.
-    const x0 = PAD + ideoW + GAP, tw = (rowW - ideoW - GAP - TILE_GAP * 2) / 3, inner = tw - 24;
+    // white over it. Tiles keep their width even when only one person is shown.
+    const x0 = PAD + ideoW + GAP, tw = TILE_W, inner = tw - 24;
     // One name size for all tiles: the largest (26px down to 20px) at which every name fits in two
     // lines, else in three.
     const names = morePeople.map((p) => p.name);
