@@ -124,7 +124,12 @@ const open = listFile !== draftPath && fs.existsSync(listFile)
 // A notIdeasOfWhatSocietyShouldBe record stops the checks on everything else; removing it brings their errors back,
 // which are the draft's, not the patch's: it's written, and they're listed as errors still to fix.
 const unmasked = patch.notIdeasOfWhatSocietyShouldBe === null && draft.notIdeasOfWhatSocietyShouldBe;
-const added = unmasked ? [] : after.filter((e) => !before.has(e)), still = unmasked ? after : after.filter((e) => before.has(e));
+// Tagging a person's sources shows where an answer from an earlier pass cites both kinds (audits from before rules 4
+// had no tags): the tags are written and those answers listed to write again, from the actions, with set-answers.js,
+// which refuses an untagged source (emily-thornberry, 2026-12-09: refused both ways, the session was stuck).
+const MIXED = /^[\w-]+: (cites actions \(.*\) and words \(|null cites an action \()/;
+const exposed = after.filter((e) => !before.has(e) && MIXED.test(e) && patch.sources);
+const added = unmasked ? [] : after.filter((e) => !before.has(e) && !exposed.includes(e)), still = unmasked ? after : after.filter((e) => before.has(e));
 if (added.length) {
   added.forEach((e) => console.log(`BAD ${e}`));
   ties.forEach((t) => console.log(t));
@@ -134,4 +139,5 @@ if (added.length) {
 fs.writeFileSync(draftPath, lib.formatAudit(next));
 console.log(`set ${Object.keys(patch).join(", ")}${still.length ? `; errors the draft still has (${still.length}):` : ""}`);
 still.slice(0, 20).forEach((e) => console.log(`  ${e}`));
+if (exposed.length) { console.log(`With these tags, ${exposed.length} answer(s) cite both actions and words: write each again with set-answers.js from the actions alone (record over words):`); exposed.forEach((e) => console.log(`  ${e}`)); }
 if (open) console.log(`${open} statement(s) still to answer with set-answers.js${listFile !== draftPath && fs.existsSync(listFile) ? ` (${path.relative(process.cwd(), listFile)})` : ""}.`);
