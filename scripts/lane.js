@@ -1,10 +1,12 @@
 // Audit lane driver: runs Codex or Claude (Haiku) headless, one subject per session, and integrates each finished
 // audit itself, so tokens go to research only (Brandon, 2026-11-18: the Codex driver got through a lot with few tokens;
 // the same for Sonnet). Several lanes can run at once in this checkout, e.g. one per engine or per kind.
-//   node scripts/lane.js --engine codex|claude [--kind people|ideologies] [--lane <name>] [--until HH:MM] [--resumes 6] [--dry]
+//   node scripts/lane.js --engine codex|claude [--kind people|ideologies|both] [--lane <name>] [--until HH:MM] [--resumes 6] [--dry]
 //                        [--model sonnet|opus|<codex model>] [--effort high] [--subjects id --compare <git rev>]
 //                        [--subjects id,id --gap-exception "<why> (<maintainer>, <date>)"]
 //   node scripts/lane.js --check [--kind people|ideologies|both] [--lane <name>] [--until HH:MM] [--model haiku] [--subjects id,id]
+// Without --kind a lane takes both kinds (Brandon, 2026-12-09): an audit lane the subject next.js picks with no kind
+// given (the kind with fewer live on the site first), a check lane a person and an ideology in turn.
 // --subjects audits only these, in this order, then stops (a test of a change); --gap-exception marks each pass it
 // integrates as exempt from the re-audit gap (validate.js), for a maintainer-approved early pass.
 // --compare <rev> reruns a pass side by side (Brandon, 2026-11-27: Haiku against a Sonnet pass, for cost per answer):
@@ -76,7 +78,7 @@ const CHECK = process.argv.includes("--check");
 let MODEL = arg("--engine") === "codex"
   ? arg("--model") || ((() => { try { return /^model\s*=\s*"([^"]+)"/m.exec(fs.readFileSync(path.join(require("os").homedir(), ".codex", "config.toml"), "utf8"))[1]; } catch { return null; } })())
   : null;
-const ENGINE = arg("--engine", CHECK ? "claude" : undefined), KIND = arg("--kind", CHECK ? "both" : "people"), LANE = arg("--lane") || tmuxWindow() || `${CHECK ? "check" : ENGINE}-${KIND}`, RESUMES = +arg("--resumes", 6);
+const ENGINE = arg("--engine", CHECK ? "claude" : undefined), KIND = arg("--kind", "both"), LANE = arg("--lane") || tmuxWindow() || `${CHECK ? "check" : ENGINE}-${KIND}`, RESUMES = +arg("--resumes", 6);
 const UNTIL = arg("--until"), DRY = process.argv.includes("--dry");
 const SUBJECTS = arg("--subjects") ? arg("--subjects").split(",").filter(Boolean) : null, GAP_EXCEPTION = arg("--gap-exception");
 const COMPARE = arg("--compare");
@@ -94,11 +96,11 @@ const HELP = () => { const l = fs.readFileSync(__filename, "utf8").split("\n"); 
 }
 if (GAP_EXCEPTION && GAP_EXCEPTION.trim().length < 10) { console.error("--gap-exception: say why, and who approved it"); process.exit(1); }
 if (CHECK && (ENGINE !== "claude" || COMPARE || GAP_EXCEPTION)) { console.error("--check runs Claude only, without --compare or --gap-exception"); process.exit(1); }
-if (!["codex", "claude"].includes(ENGINE) || !["people", "ideologies", ...(CHECK ? ["both"] : [])].includes(KIND) || (UNTIL && !/^\d\d:\d\d$/.test(UNTIL))) {
+if (!["codex", "claude"].includes(ENGINE) || !["people", "ideologies", "both"].includes(KIND) || (UNTIL && !/^\d\d:\d\d$/.test(UNTIL))) {
   console.error(HELP());
   process.exit(1);
 }
-// A check lane on both kinds sets PEOPLE to the kind of the subject in hand (checkLoop).
+// A lane on both kinds sets PEOPLE to the kind of the subject in hand (nextSubject, checkLoop).
 let PEOPLE = KIND === "people";
 const PUSH_MINUTES = 60, BOOKS_EVERY = 5, FIX_ROUNDS = 3;
 const deadline = UNTIL ? (() => { const d = new Date(); d.setHours(+UNTIL.slice(0, 2), +UNTIL.slice(3), 0, 0); return d.getTime(); })() : Infinity;
@@ -188,9 +190,11 @@ const tried = new Set(); // subjects this run already gave up on (not done after
 const integrated = new Set(); // subjects this run integrated (--subjects)
 function nextSubject() {
   const done = doneIds(), lib = require("./lib");
+  const people = new Set(lib.peopleCatalog().map((p) => p.id));
   if (SUBJECTS) {
     for (const id of SUBJECTS) {
       if (tried.has(id) || integrated.has(id)) continue;
+      if (KIND === "both") PEOPLE = people.has(id);
       // The queue (pending.js) waits out the re-audit gap; --subjects did not, and three passes ran that weren't due
       // (Brandon, 2026-11-26). A subject not yet due needs --gap-exception; a draft already started is carried on.
       const committed = PEOPLE ? lib.personPath(id) : lib.profilePath(id), today = new Date().toISOString().slice(0, 10);
@@ -202,14 +206,16 @@ function nextSubject() {
     }
     return null;
   }
-  const people = new Set(lib.peopleCatalog().map((p) => p.id));
   for (const f of fs.readdirSync(OUT)) {
     const id = f.endsWith(".claim") ? f.slice(0, -6) : null;
-    if (id && !tried.has(id) && PEOPLE === people.has(id) && (!done.has(id) || fs.existsSync(draft(id)))) return id; // a done claim is still to integrate
+    if (!id || tried.has(id) || (KIND !== "both" && PEOPLE !== people.has(id)) || (done.has(id) && !fs.existsSync(draft(id)))) continue;
+    if (KIND === "both") PEOPLE = people.has(id);
+    return id; // a done claim is still to integrate
   }
   const next = (skip) => {
-    const a = [path.join(__dirname, "next.js"), `--${KIND}`, "--lane", ...(skip.length ? ["--skip", skip.join(",")] : [])];
+    const a = [path.join(__dirname, "next.js"), ...(KIND === "both" ? [] : [`--${KIND}`]), "--lane", ...(skip.length ? ["--skip", skip.join(",")] : [])];
     const j = JSON.parse(execFileSync("node", a, { cwd: ROOT, maxBuffer: 1 << 26, detached: true }).toString() || "null");
+    if (j && KIND === "both") PEOPLE = j.kind === "person";
     return j && j.id;
   };
   const dirty = git("status", "--porcelain", "--", "audits/people", "audits/profiles").stdout
@@ -1132,15 +1138,16 @@ if (DRY) { console.log(nextSubject()); process.exit(0); }
 // session's sandbox.
 if (SHOW_MESSAGES) {
   const id = arg("--messages");
+  if (KIND === "both") PEOPLE = require("./lib").peopleCatalog().some((p) => p.id === id);
   console.log([START(id), RESUME(id), FIX(id, "- <errors>"), ENGINE === "claude" ? fs.readFileSync(SYSTEM_PROMPT, "utf8") : ""].join("\n\n----\n\n"));
   process.exit(0);
 }
 if (CHECK) checkLoop();
 else (async () => {
-let count = 0;
+let count = 0, people = 0, ideologies = 0;
 log(`lane ${LANE} (${ENGINE}, ${ENGINE === "claude" ? CLAUDE_MODEL : MODEL || "codex default"}, ${EFFORT} effort, ${KIND}) started${UNTIL ? `, until ${UNTIL}` : ""}`);
 maybePush();
-if (PEOPLE) books();
+if (KIND !== "ideologies") books();
 while (timeLeft()) {
   // The steps between subjects are synchronous, so a Ctrl-C waits in the event loop until something awaits: yield
   // before each stop check, or the stop shows only once the next subject has started (2026-11-20, naomi-klein).
@@ -1151,7 +1158,7 @@ while (timeLeft()) {
   await settle();
   if (stopRequested()) { log("stopping before the next subject"); break; }
   fs.writeFileSync(path.join(OUT, `${id}.claim`), `${new Date().toISOString()}\n`);
-  log(`start ${id}`);
+  log(`start ${id}${KIND === "both" ? ` (${PEOPLE ? "person" : "ideology"})` : ""}`);
   // A session a stopped run left (<id>.session) is resumed rather than replaced by a new one.
   let thread = savedThread(id);
   limitHalt = false;
@@ -1225,10 +1232,12 @@ while (timeLeft()) {
   integrated.add(id);
   log(`done ${id} (${name}): ${result}${rounds ? ` [${rounds} fix round${rounds > 1 ? "s" : ""}]` : ""}`);
   count++;
-  if (PEOPLE && count % BOOKS_EVERY === 0) books();
+  if (PEOPLE) people++; else ideologies++;
+  if (PEOPLE && people % BOOKS_EVERY === 0) books();
   maybePush();
 }
-if (!PEOPLE && count) signal();
+PEOPLE = false;
+if (ideologies) signal();
 // The last driver to stop pushes everything; one that stops while others run leaves it to them.
 if (pushDue(true)) locked(() => push(!otherDrivers()));
 log("driver finished");
