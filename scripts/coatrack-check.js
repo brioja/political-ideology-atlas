@@ -30,11 +30,16 @@ const LIB_DIR = path.join(lib.ROOT, "scratchpad", "sources");
 // Entities decoded first, in quote and saved copy alike: a copy saved with "&rsquo;" matches a quote typed "’" (2026-12-01).
 // Soft hyphens and zero-width characters are invisible in the text, so they join the letters around them
 // ("distri\u00ADbution"; eugene-mccarthy, amenhotep-iii 2026-12-08: check_quotes refused words a PDF split with them).
-const norm = (s) => ` ${lib.decodeEntities(String(s || "")).replace(/[\u00AD\u200B-\u200D\u2060\uFEFF]/g, "").replace(/ß/g, "ss").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()} `;
+// Any script's letters count (ahimsa, charvaka 2026-12-05: a name or quote in Devanagari came out empty), and a
+// possessive's "'s" is dropped (treatment-of-women-by-the-taliban 2026-12-05: "the Taliban’s treatment of women" didn't
+// name "Taliban treatment of women").
+const norm = (s) => ` ${lib.decodeEntities(String(s || "")).replace(/[\u00AD\u200B-\u200D\u2060\uFEFF]/g, "").replace(/(\p{L})['’]s(?!\p{L})/gu, "$1").replace(/ß/g, "ss").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim()} `;
 const sameUrl = lib.sameUrl;
 
 function readText(file) {
-  if (/\.txt$/i.test(file)) return fs.readFileSync(file, "utf8");
+  // An Anarchist Library .muse file is plain text with markup (nestor-makhno, 2026-12-08: save_book kept two as .muse,
+  // and their quotes were "no saved copy").
+  if (/\.(txt|md|muse)$/i.test(file)) return fs.readFileSync(file, "utf8");
   const base = file.replace(/\.(html?|pdf)(\.gz)?$/i, "");
   if (fs.existsSync(base + ".txt")) return fs.readFileSync(base + ".txt", "utf8");
   let raw;
@@ -52,7 +57,10 @@ function rawSourceText(id, url) {
   try { const j = JSON.parse(fs.readFileSync(ix, "utf8")); items = Array.isArray(j) ? j : j.files || []; } catch {}
   const texts = items.filter((it) => it && it.file && sameUrl(it.url, url))
     .map((it) => { try { return readText(path.join(dir, it.file)); } catch { return null; } }).filter(Boolean);
-  return texts.length ? texts.join(" ") : bookText(id, url);
+  // A downloaded book counts with a saved page for the same URL (scientific-communism, 2026-12-08: the saved copies
+  // were archive.org landing pages, menus and metadata, and every quote from the books failed).
+  const book = bookText(id, url);
+  return texts.length || book ? [...texts, book].filter(Boolean).join(" ") : null;
 }
 // A downloaded book cited by its archive.org page, as the lane tells sessions to (neurodiversity, 2026-11-30: the
 // page had no saved copy, so the session cited the download URL instead): its text in the books folder.
@@ -89,7 +97,8 @@ const sourceText = memoized("source", (id, url) => {
 // may open with an old book's running quotation mark (utilitarianism, 2026-12-04: Bentham's "regu-" then "\"  lation").
 // A copy that lost its line breaks keeps the hyphen and a space mid-line (islamic-extremism, 2026-12-03: "defen- sive").
 const HYPHEN_BREAK = /(\p{L})[-¬"\u00ad\u2010\u2011][ \t]*\r?\n\s*(?:["\u201c\u201d\u201e][ \t]*)?(\p{Ll})/gu;
-const MIDLINE_HYPHEN = /(\p{L})[-\u00ad\u2010\u2011][ \t]+(\p{Ll})/gu;
+// An OCR text keeps its "¬" mid-line once the line ends are joined (totalitarianism 2026-12-08: "abol¬ ish").
+const MIDLINE_HYPHEN = /(\p{L})[-¬\u00ad\u2010\u2011][ \t]+(\p{Ll})/gu;
 // The same across a page break: up to 12 lines between that are blank or don't start in lowercase (a running head
 // "PLATONISM AND MYSTICISM 81", footnotes "1 Plato, Phaedrus"), dropped from the joined copy (christian-mysticism,
 // 2026-12-01: "thou-" and "sand years" with the page's head between them).

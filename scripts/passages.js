@@ -37,9 +37,11 @@ const HELP = `- \`node scripts/passages.js <id> <regex> [<regex> ...] [--in <dir
   (\`--brief 20\` for more); \`--files\` counts matches per file. \`--lines 120-180 <s4 | file>\` reads a stretch of
   a text. Use these instead of reading whole texts. \`--counts <file>\` takes one \`label: regex\` per line (one per
   statement, say) and prints how often each matches, to choose what to search first; a bare \`--counts\` does that for
-  the regexes given. \`--context N\` (lines either side, default 4) and \`--chars N\` (default 1,200) size a passage;
+  the regexes given (\`--counts-only\` is the same). \`--context N\` (lines either side, default 4) and \`--chars N\` (default 1,200) size a passage;
   the regex is case-insensitive.\n`;
-require("./lib").cli(HELP, ["--in", "--page", "--brief", "--files", "--lines", "--counts", "--context", "--chars"]);
+// --counts-only is --counts on the regexes given (tikkun-olam and others, 2026-12-05..08).
+process.argv = process.argv.map((x) => (x === "--counts-only" ? "--counts" : x));
+require("./lib").cli(HELP, ["--in", "--page", "--brief", "--files", "--lines", "--counts", "--counts-only", "--context", "--chars"]);
 const fs = require("fs"), path = require("path"), os = require("os");
 const ROOT = path.join(__dirname, "..");
 const PAGE_BYTES = 8000;
@@ -63,8 +65,14 @@ const [id, pattern] = argv;
 const USAGE = "usage: node scripts/passages.js <id> <regex> [<regex> ...] [--in <dir | file | s2,s5> ...] [--brief [N]] [--context N] [--chars N] [--page N] [--files]\n       node scripts/passages.js <id> --counts <patterns-file | -> [--in ...]\n       node scripts/passages.js <id> --lines <a-b> <s4 | file>";
 if (!id) { console.error(USAGE); process.exit(1); }
 // Options with no pattern said only "usage: ..." (2026-12-02: about 15 calls such as "--in s1,s2 --brief 12"): say what is missing.
-if (!pattern && !COUNTS && !LINES) { console.error(`no pattern to search for: give one or more regexes with the options ("label: regex" --in s2 --brief), or --lines a-b <s4 | file> to read a stretch`); process.exit(1); }
-const regex = (p) => { try { return new RegExp(p, "i"); } catch (e) { console.error(`bad regex ${p}: ${e.message}`); process.exit(1); } };
+// With no pattern at all, the texts are listed instead (2026-12-04..08: 147 calls such as "--in s1 --brief" or "--files --in
+// <folder>" were refused, sessions wanting to see what a text or folder holds before searching it): each one's name, size
+// and opening, then how to go on.
+const OVERVIEW = !pattern && !COUNTS && !LINES;
+// A space in a regex matches any run of white space, a line break included (consistent-life-ethic 2026-12-04, voluntaryism
+// 2026-12-08: "reverence for all life" broke across a line, "Chinese walls" was double-spaced).
+const spaced = (p) => { let out = "", cls = false; for (let i = 0; i < p.length; i++) { const c = p[i]; if (c === "\\") { out += c + (p[i + 1] || ""); i++; continue; } if (c === "[") cls = true; else if (c === "]") cls = false; if (c === " " && !cls) { while (p[i + 1] === " ") i++; out += "\\s+"; } else out += c; } return out; };
+const regex = (p) => { try { return new RegExp(spaced(p), "i"); } catch (e) { console.error(`bad regex ${p}: ${e.message}`); process.exit(1); } };
 const home = (p) => p.replace(/^~(?=\/|$)/, os.homedir());
 
 // The draft's sources and their saved copies: source id -> files, file -> source id.
@@ -85,9 +93,16 @@ let draftSources = [];
   try { const j = JSON.parse(fs.readFileSync(path.join(LIB, "index.json"), "utf8")); index = Array.isArray(j) ? j : j.files || []; } catch {}
   for (const s of sources) {
     const fl = index.filter((it) => it && it.file && sameUrl(it.url, s.url)).map((it) => path.join(LIB, it.file))
-      .map((f) => (/\.txt$/i.test(f) ? f : f.replace(/\.(html?|pdf)(\.gz)?$/i, "") + ".txt")).filter((f) => fs.existsSync(f));
+      .map((f) => (/\.(txt|md|muse)$/i.test(f) ? f : f.replace(/\.(html?|pdf)(\.gz)?$/i, "") + ".txt")).filter((f) => fs.existsSync(f));
+    // A downloaded book cited by its archive.org page is that source's text too (scientific-communism, 2026-12-08).
+    try {
+      const bj = JSON.parse(fs.readFileSync(path.join(os.homedir(), ".cache", "political-ideology-atlas", "corpora", "ideology-books", id, "index.json"), "utf8"));
+      for (const b of Array.isArray(bj) ? bj : bj.books || []) if (b && b.file && (sameUrl(b.url, s.url) || sameUrl(b.text, s.url))) { const f = path.join(os.homedir(), ".cache", "political-ideology-atlas", "corpora", "ideology-books", id, b.file); if (fs.existsSync(f) && !fl.includes(f)) fl.push(f); }
+    } catch {}
     if (fl.length) bySid.set(s.id, fl);
-    fl.forEach((f) => sidOf.set(f, s.id));
+    // A file several sources share (a book holding the letters and the essay cited apart) is labelled with every id
+    // (communization 2026-12-04, jewish-autonomism 2026-12-08: hits came out under the last id alone).
+    fl.forEach((f) => sidOf.set(f, [...(sidOf.get(f) || []), s.id]));
   }
 }
 const BOOKS = path.join(os.homedir(), ".cache", "political-ideology-atlas", "corpora", "ideology-books", id);
@@ -129,14 +144,17 @@ const resolve = (x, skipUnsaved = false) => (whole(String(x)) ? [String(x)] : pa
   // Among other texts, it is left out with a note and the rest are searched (youth-rights, 2026-12-04: one unsaved id
   // in --in failed the whole call).
   if (!bySid.has(s) && skipUnsaved && draftSources.some((x) => x.id === s)) { unsaved.push(s); return []; }
-  if (!bySid.has(s)) { console.error(draftSources.some((x) => x.id === s) ? `${s} is in the draft but has no saved copy yet: save its page with fetch_page (a downloaded book with save_book), then search it` : `${s}: not a source in the draft (it has ${draftSources.map((x) => x.id).join(", ") || "none"}); a downloaded book is named by its file name`); process.exit(1); }
+  if (!bySid.has(s)) { console.error(draftSources.some((x) => x.id === s) ? `${s} is in the draft but has no saved copy yet: save its page with fetch_page (a downloaded book with save_book), then search it` : draftSources.length ? `${s}: not a source in the draft (it has ${draftSources.map((x) => x.id).join(", ")}); a saved page or downloaded book not yet among them is named by its file name (--files lists them)`
+    // 99 calls 2026-12-04..08 named s1, s2 ... before the draft had any source.
+    : `${s}: the draft has no sources yet, so no s-ids: name a saved text by its file name (--files lists them), or add the sources with set_fields first`); process.exit(1); }
   return bySid.get(s);
 });
 // A file is named by its source id, by its name alone if it's in the subject's library or books folder, else by path.
-const show = (f) => sidOf.has(f) ? sidOf.get(f) : [LIB, BOOKS].includes(path.dirname(f)) ? path.basename(f)
+const show = (f) => sidOf.has(f) ? sidOf.get(f).join("/") : [LIB, BOOKS].includes(path.dirname(f)) ? path.basename(f)
   : f.startsWith(ROOT) ? path.relative(ROOT, f) : f.replace(os.homedir(), "~");
 // Lines joined, a word split by a line-end hyphen rejoined.
-const flat = (t) => t.replace(/(\p{L})-[ \t]*\n\s*(\p{Ll})/gu, "$1$2").replace(/(\p{L})-[ \t]*\n\s*(?=\p{Lu})/gu, "$1-").replace(/[ \t]*\n\s*/g, " ").trim();
+// OCR texts mark the break with "¬" (totalitarianism 2026-12-08: "abol¬ ish"), the line ends sometimes already joined.
+const flat = (t) => t.replace(/(\p{L})¬\s*(\p{L})/gu, "$1$2").replace(/(\p{L})-[ \t]*\n\s*(\p{Ll})/gu, "$1$2").replace(/(\p{L})-[ \t]*\n\s*(?=\p{Lu})/gu, "$1-").replace(/[ \t]*\n\s*/g, " ").trim();
 
 // The printed page numbers of a book's text, as [line, number] in order: a running head with the number, or a number
 // alone on a line, kept only where they run upward in small steps; else PDF page breaks (form feeds).
@@ -199,16 +217,35 @@ const walk = (p) => {
   if (!fs.existsSync(p)) return;
   const st = fs.statSync(p);
   if (st.isDirectory()) for (const f of fs.readdirSync(p).sort()) walk(path.join(p, f));
-  else if (/\.(txt|md|jsonl)$/i.test(p) || named.has(p)) files.push(p);
+  else if (/\.(txt|md|muse|jsonl)$/i.test(p) || named.has(p)) files.push(p);
 };
 roots.forEach(walk);
 if (!files.length) { console.log(`no texts in ${roots.map((r) => r.replace(os.homedir(), "~")).join(", ")}`); process.exit(0); }
+if (OVERVIEW) {
+  const out = [];
+  for (const f of files.slice(0, 40)) {
+    const raw = fs.readFileSync(f, "utf8"), lines = raw.split("\n").length;
+    const open = flat(raw.slice(0, 4000)).slice(0, 250);
+    out.push(`${show(f)}\t${lines} lines, ${Math.round(raw.length / 1000)} kB\n  ${open}${open.length < raw.trim().length ? "…" : ""}`);
+  }
+  if (files.length > 40) out.push(`(${files.length - 40} more texts)`);
+  console.log(`No pattern given, so these are the texts${ins.length ? " named" : ""} (${files.length}). Search them with one or more regexes ("label: regex" --in s2 --brief), or read a stretch with --lines a-b <s4 | file>.\n\n${out.join("\n")}`);
+  process.exit(0);
+}
 
 // Each file as units to search: a text's lines, or a .jsonl file's records.
 const norm = (t) => t.replace(/[\d\W_]+/g, " ").trim().toLowerCase();
 function units(f) {
   const raw = fs.readFileSync(f, "utf8");
-  if (!/\.jsonl$/i.test(f)) return { raw, lines: raw.split("\n") };
+  if (!/\.jsonl$/i.test(f)) {
+    const lines = raw.split("\n");
+    // A text saved as one very long line (totalitarianism 2026-12-08: Arendt's copy gave one passage, its first match)
+    // is searched in pieces of about 1,000 characters ending at a sentence, each labelled with its line.
+    if (!lines.some((l) => l.length > 20000)) return { raw, lines };
+    const records = [];
+    lines.forEach((l, i) => { for (const piece of l.match(/[^]{1,1000}(?:[.!?]["'”’)]?\s+|$)|[^]{1,1000}/g) || []) if (piece.trim()) records.push({ line: i + 1, text: piece.trim(), head: "" }); });
+    return { raw, records };
+  }
   const records = [];
   raw.split("\n").forEach((l, i) => {
     if (!l.trim()) return;
@@ -219,6 +256,10 @@ function units(f) {
   });
   return { raw, records };
 }
+// A line matches, or a match starts on it and runs on to the next line (a phrase the text breaks, a word split by a
+// line-end hyphen).
+const joinNext = (a, b) => /[-¬]\s*$/.test(a) ? a.replace(/[-¬]\s*$/, "") + b.trimStart() : a + " " + b.trimStart();
+const lineHit = (lines, i, re) => re.test(lines[i]) || (i + 1 < lines.length && lines[i].trim() !== "" && lines[i + 1].trim() !== "" && !re.test(lines[i + 1]) && re.test(joinNext(lines[i], lines[i + 1])));
 const cut = (text, re) => {
   if (text.length <= CHARS) return text;
   const m = Math.max(0, text.search(re)), start = Math.max(0, Math.min(m - CHARS / 2, text.length - CHARS));
@@ -247,8 +288,8 @@ if (FILES) {
   // A file at a time (a corpus folder can be large), each search's counts kept.
   const counts = searches.map(() => []);
   for (const f of files) {
-    const u = units(f), texts = u.records ? u.records.map((r) => r.text) : u.lines;
-    searches.forEach(({ re }, k) => { const n = texts.filter((t) => re.test(t)).length; if (n) counts[k].push([f, n]); });
+    const u = units(f);
+    searches.forEach(({ re }, k) => { const n = u.records ? u.records.filter((r) => re.test(r.text)).length : u.lines.filter((_, i) => lineHit(u.lines, i, re)).length; if (n) counts[k].push([f, n]); });
   }
   console.log(searches.map(({ label }, k) => {
     const c = counts[k].sort((a, b) => b[1] - a[1]);
@@ -276,7 +317,7 @@ for (const f of files) {
       const lines = u.lines;
       let shownTo = -1;
       for (let i = 0; i < lines.length; i++) {
-        if (i <= shownTo || !re.test(lines[i])) continue;
+        if (i <= shownTo || !lineHit(lines, i, re)) continue;
         const ctx = BRIEF ? 1 : CONTEXT;
         let a = i, b = i;
         while (a > 0 && lines[a - 1].trim() && i - a < ctx) a--;
@@ -294,7 +335,7 @@ for (const f of files) {
       if (add(w, cut(t, re))) { list[list.length - 1] = list[list.length - 1].replace("\n", "  "); n++; }
     }
     CHARS = keep;
-    if (hits.length > n) list.push(`  (${show(f)}: ${hits.length - n} more; --in ${sidOf.get(f) || show(f)} --brief ${hits.length} for all)`);
+    if (hits.length > n) list.push(`  (${show(f)}: ${hits.length - n} more; --in ${sidOf.has(f) ? sidOf.get(f)[0] : show(f)} --brief ${hits.length} for all)`);
   });
 }
 // Pages of about PAGE_BYTES each; with several searches, each search is paged on its own, with its share of about

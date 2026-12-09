@@ -8,9 +8,9 @@
 const HELP = `- \`node scripts/gutenberg.js --search "<author or title words>"\` lists matching English Project Gutenberg books: id,
   author, title, local or not.
 - \`node scripts/gutenberg.js <id>\` prints the book's local text file path, fetched from the mirror if missing; search it
-  with \`passages.js --in <file>\`. \`--grep "<keyword>"\` also prints the passages with the keyword.
+  with \`passages.js --in <file>\`. \`--grep "<regex>"\` also prints the passages that match (\`--context N\`: N lines either side).
   To cite it, save the file as the copy of its page, https://www.gutenberg.org/ebooks/<book id>, with add-source.js.\n`;
-require("./lib").cli(HELP, ["--search", "--grep"]);
+require("./lib").cli(HELP, ["--search", "--grep", "--context"]);
 "use strict";
 const fs = require("fs");
 const path = require("path");
@@ -36,7 +36,8 @@ const localFile = (id) => fs.readdirSync(path.join(GUT, "text")).find((f) => f.s
 function main() {
   const args = process.argv.slice(2), opt = (k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
   const kw = opt("--grep");
-  const [a, b] = args.filter((x, i) => args[i - 1] !== "--grep" && x !== "--grep");
+  const ctx = opt("--context");
+  const [a, b] = args.filter((x, i) => !["--grep", "--context"].includes(args[i - 1]) && !["--grep", "--context"].includes(x));
   if (a === "--search") {
     const words = fold(b).split(/\s+/).filter(Boolean);
     if (!words.length) throw new Error('usage: node scripts/gutenberg.js --search "<author or title words>"');
@@ -60,9 +61,21 @@ function main() {
   const file = path.join(GUT, "text", localFile(id));
   console.log(file);
   if (kw) {
-    const t = fs.readFileSync(file, "utf8"), ft = fold(t), k = fold(kw); let i = -1, n = 0;
-    while ((i = ft.indexOf(k, i + 1)) >= 0 && n < 40) { console.log(`  ...${t.slice(Math.max(0, i - 300), i + k.length + 300).replace(/\s+/g, " ")}...`); n++; i += k.length; }
-    console.log(`${n} passage(s) with "${kw}"${n >= 40 ? " (first 40)" : ""}`);
+    // The keyword is a regex ("slavery|tariff") and --context N gives N lines either side, as passages.js takes them
+    // (2026-12-05..08: five calls with --context refused; "a|b" was looked for as those very characters).
+    const t = fs.readFileSync(file, "utf8"), ft = fold(t);
+    let re; try { re = new RegExp(fold(kw), "g"); } catch { re = new RegExp(fold(kw).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g"); }
+    const lineStart = (i, back) => { let j = i; for (let k = 0; k <= back && j > 0; k++) j = t.lastIndexOf("\n", j - 1); return Math.max(0, j); };
+    const lineEnd = (i, on) => { let j = i; for (let k = 0; k <= on && j >= 0 && j < t.length; k++) { j = t.indexOf("\n", j + 1); if (j < 0) j = t.length; } return j; };
+    let m, n = 0, last = -1;
+    while ((m = re.exec(ft)) && n < 40) {
+      if (!m[0]) { re.lastIndex++; continue; }
+      const i = m.index;
+      if (i < last) continue;
+      const [from, to] = ctx ? [lineStart(i, +ctx), lineEnd(i, +ctx)] : [Math.max(0, i - 300), i + m[0].length + 300];
+      console.log(`  ...${t.slice(from, to).replace(/\s+/g, " ")}...`); n++; last = to;
+    }
+    console.log(`${n} passage(s) matching "${kw}"${n >= 40 ? " (first 40)" : ""}`);
   }
 }
 try { main(); } catch (e) { console.error(e.message); process.exit(1); }

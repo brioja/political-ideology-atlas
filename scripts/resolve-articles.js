@@ -24,6 +24,21 @@ const path = require("path");
 const lib = require("./lib");
 
 const OUT = path.join(lib.ROOT, "audits", "wikipedia-articles.json");
+// A sidebar or navbox in the lead (a series box: "Part of a series on Nazism") lists other topics, their names tagged
+// with a language too: none is the article's own name (nazi-eugenics, 2026-12-05: Sturmabteilung, Kristallnacht and
+// Mein Kampf were given as its German names). Each such table or div is cut, nested ones with it.
+function leadWithoutSidebars(lead) {
+  const open = /<(table|div)\b[^>]*\bclass="[^"]*\b(?:sidebar|navbox|vertical-navbox)\b[^"]*"[^>]*>/gi;
+  let out = "", at = 0, m;
+  while ((m = open.exec(lead))) {
+    if (m.index < at) continue;
+    const tag = m[1].toLowerCase(), re = new RegExp(`<(/?)${tag}\\b[^>]*>`, "gi");
+    re.lastIndex = m.index; let depth = 0, end = lead.length, t;
+    while ((t = re.exec(lead))) { depth += t[1] ? -1 : 1; if (!depth) { end = re.lastIndex; break; } }
+    out += lead.slice(at, m.index); at = end; open.lastIndex = end;
+  }
+  return out + lead.slice(at);
+}
 // Cached; lib.cachedJson waits out a 429 itself.
 const apiUrl = (params) => `https://en.wikipedia.org/w/api.php?${new URLSearchParams({ format: "json", formatversion: "2", ...params })}`;
 const REFRESH = process.argv.includes("--refresh") ? process.argv.slice(process.argv.indexOf("--refresh") + 1) : [];
@@ -158,7 +173,7 @@ async function main() {
   }
   for (const [id, x] of Object.entries(out)) {
     if (!x.notable || !x.title) continue;
-    const html = lib.articleHtml({ id }), lead = html ? html.split(/<h2|<div class="mw-heading mw-heading2/)[0] : "";
+    const html = lib.articleHtml({ id }), lead = html ? leadWithoutSidebars(html.split(/<h2|<div class="mw-heading mw-heading2/)[0]) : "";
     const tagged = [...lead.matchAll(/<(i|span|b|bdi)\b[^>]*\blang="([^"]+)"[^>]*>([\s\S]*?)<\/\1>/g)]
       .filter((m) => !/fonipa/.test(m[2]) && !/^en\b/.test(m[2])).map((m) => require("./wiki").htmlToText(m[3]).replace(/\s+/g, " ").trim());
     const english = new Set([x.title, x.name, ...(x.otherNames || [])].map(fold)), seen = new Set();

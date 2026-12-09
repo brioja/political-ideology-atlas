@@ -16,7 +16,7 @@
 const HELP = `- \`node scripts/set-verdicts.js <draft> <file | ->\` records verdicts on the answers being checked, as a JSON array of
   {"id", "verdict", "value", "quotes": [{"source", "quote"}], "note"}. "keep": quotes from the sources the answer
   cites that settle the statement at its value. "change": the value a source settles it at (the same value if the
-  source isn't one the answer cites), quotes from any of the audit's sources, and the new rationale as "note". "null": "note" says why no passage in the cited sources settles it.
+  source isn't one the answer cites), quotes from any of the audit's sources, and the new rationale as "note". "null": no "value"; "note" says why no passage in the cited sources settles it (the note goes in the commit's log, and the answer becomes null with an empty rationale, as the audit rules want).
   Each quote is checked against the source's saved copy; nothing is written if one isn't there. Each answer given a
   verdict leaves the answers list; it then prints the next answers left to check.\n`;
 const lib = require("./lib");

@@ -23,7 +23,7 @@ function writeAtomic(p, data) { const tmp = `${p}.${process.pid}.tmp`; fs.writeF
 // youtube.com/watch?v=... videos).
 const TRACKING = /^(utm_\w+|fbclid|gclid|mc_cid|mc_eid|ref|ref_src|cmpid|source|via|share|s)$/i;
 const pageUrl = (u) => {
-  let x = String(u || "").replace(/^https?:\/\/web\.archive\.org\/web\/\d+[a-z_]*\//, "").replace(/#.*$/, "");
+  let x = String(u || "").trim().replace(/ /g, "%20").replace(/^https?:\/\/web\.archive\.org\/web\/\d+[a-z_]*\//, "").replace(/#.*$/, "");
   const q = x.indexOf("?");
   if (q > -1) {
     const kept = x.slice(q + 1).split("&").filter((p) => p && !TRACKING.test(p.split("=")[0]));

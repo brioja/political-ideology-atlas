@@ -56,7 +56,15 @@ const sameName = (abs) => {
   const want = path.basename(abs).normalize("NFC");
   try { const n = fs.readdirSync(path.dirname(abs)).find((x) => x.normalize("NFC") === want); return n ? path.join(path.dirname(abs), n) : abs; } catch { return abs; }
 };
-const resolve = (p) => sameName(resolveRaw(p));
+// The marxists tool lists texts from its text/ folder, a page's .htm name kept (philistinism, 2026-12-05:
+// "marxists/lenin/works/1906/oct/29b.txt" and ".../lenin/by-title.htm" were "no such file").
+const marxistsText = (abs) => {
+  const m = path.join(CORPORA, "marxists") + path.sep;
+  if (!abs.startsWith(m) || fs.existsSync(abs)) return abs;
+  const rest = abs.slice(m.length).replace(/^text\//, "");
+  return [path.join(m, "text", rest), path.join(m, "text", rest.replace(/\.html?$/i, ".txt"))].find((f) => fs.existsSync(f)) || abs;
+};
+const resolve = (p) => sameName(marxistsText(resolveRaw(p)));
 const resolveRaw = (p) => {
   const abs = path.resolve(ROOT, String(p).replace(/^~(?=\/|$)/, os.homedir()));
   const rel = path.relative(ROOT, abs);
@@ -265,6 +273,15 @@ async function readOne({ path: p, from, to }) {
     let near = []; try { near = fs.readdirSync(path.dirname(abs)).filter((n) => head.length + tail.length >= 8 && n.startsWith(head.trim()) && n.endsWith(tail.trim())); } catch {}
     if (near.length === 1) abs = path.join(path.dirname(abs), near[0]);
   }
+  // A saved page's name written out from its URL, longer than the library's 70-character cut or with its dots kept
+  // (cypriot-nationalism, cambridge-org, charvaka and others, 2026-12-04..08: "...-2023-pdf.txt" for "...-2023-.txt"):
+  // the one saved .txt whose name, letters and digits alone, starts the one given or is started by it.
+  if (!fs.existsSync(abs) && /\.txt$/i.test(abs)) {
+    const key = (n) => n.replace(/\.txt$/i, "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+    const want = key(path.basename(abs));
+    let near = []; try { near = fs.readdirSync(path.dirname(abs)).filter((n) => /\.txt$/i.test(n) && key(n).length >= 30 && want.length >= 30 && (want.startsWith(key(n)) || key(n).startsWith(want))); } catch {}
+    if (near.length === 1) abs = path.join(path.dirname(abs), near[0]);
+  }
   // Notes not written yet are no failure (ecofeminism, 2026-12-01).
   if (!fs.existsSync(abs) && abs === NOTES) return { text: "(no notes yet: the notes tool writes them)" };
   if (!fs.existsSync(abs)) return { error: missing(p, abs) };
@@ -346,7 +363,11 @@ const TOOLS = {
     return node("get.js", [ID, ...args]);
   } },
   // Titles joined with "|" and no option are a lookup of several titles (greater-finland, 2026-11-30): --info.
-  wikipedia: { help: "wiki.js", description: "Pass the title or URL and options as args.\n\n", schema: { args: ARGS }, required: ["args"], call: ({ args }) => node("wiki.js", args.length === 1 && /\|/.test(args[0]) && !/^(-|https?:)/.test(args[0]) ? ["--info", args[0]] : args) },
+  wikipedia: { help: "wiki.js", description: "Pass the title or URL and options as args.\n\n", schema: { args: ARGS }, required: ["args"], call: ({ args }) => {
+    // An option inside the title's string ("Hosea Ballou --info", 2026-12-05) is taken out of it.
+    args = args.flatMap((a) => { const m = /^(.*\S)\s+(--[a-z][\w-]*)$/.exec(a); return m && !/^(-|https?:)/.test(a) ? [m[2], m[1]] : [a]; });
+    return node("wiki.js", args.length === 1 && /\|/.test(args[0]) && !/^(-|https?:)/.test(args[0]) ? ["--info", args[0]] : args);
+  } },
   gutenberg: { help: "gutenberg.js", description: "Pass the arguments in the usage above as args.\n\n", schema: { args: ARGS }, required: ["args"], call: ({ args }) => node("gutenberg.js", args) },
   // Described here rather than by their --help (2026-12-02): that names --dir and --people, which the server adds, and
   // drop-source's --null-all, the driver's cleanup (sessions passed --dir 20 times and --null-all 21). Keep these in
@@ -357,7 +378,10 @@ const TOOLS = {
   corpus: {
     description: `Searches a local corpus with its lookup tool (the corpora's README.md, read with read_text, says what each holds): ${CORPUS_TOOLS.join(", ")}. Pass args ["--help"] for a tool's usage.`,
     schema: { tool: { type: "string", enum: CORPUS_TOOLS }, args: { type: "array", items: { type: "string" } } }, required: ["tool", "args"],
-    call: ({ tool, args }) => CORPUS_TOOLS.includes(tool) ? run(process.execPath, [path.join(CORPORA, "tools", `${tool}.js`), ...args]).then((r) => ({ ...r, text: toolNames(r.text) })) : { error: `no corpus tool "${tool}": corpus runs ${CORPUS_TOOLS.join(", ")}${TOOL_NAMES_HINT(tool)}` },
+    // A cached web tool named as a corpus (16 calls with "gutenberg", 2026-12-05..08) runs as that tool.
+    call: ({ tool, args }) => CORPUS_TOOLS.includes(tool) ? run(process.execPath, [path.join(CORPORA, "tools", `${tool}.js`), ...args]).then((r) => ({ ...r, text: toolNames(r.text) }))
+      : ["gutenberg", "wikipedia"].includes(tool) && TOOLS[tool] ? TOOLS[tool].call({ args: args || [] })
+      : { error: `no corpus tool "${tool}": corpus runs ${CORPUS_TOOLS.join(", ")}${TOOL_NAMES_HINT(tool)}` },
   },
   // A downloaded book or reference-library text has no saved copy to check quotes against (christian-identity and
   // pan-africanism, 2026-11-30: Barkun's book could not be quoted, so it was dropped). add-source.js saves it as the
@@ -428,7 +452,7 @@ TOOLS.answers = {
 };
 TOOLS.set_verdicts = {
   help: "set-verdicts.js", description: bound("the verdicts as `verdicts`, a JSON array"),
-  schema: { verdicts: { type: "array", items: { type: "object", properties: { id: { type: "string" }, verdict: { type: "string", enum: ["keep", "change", "null"] }, value: { type: "integer" }, quotes: { type: "array", items: { type: "object", properties: { source: { type: "string" }, quote: { type: "string" } }, required: ["source", "quote"] } }, note: { type: "string" } }, required: ["id", "verdict"] } } },
+  schema: { verdicts: { type: "array", items: { type: "object", properties: { id: { type: "string" }, verdict: { type: "string", enum: ["keep", "change", "null"] }, value: { type: ["integer", "null"], description: "only for \"change\"" }, quotes: { type: "array", items: { type: "object", properties: { source: { type: "string" }, quote: { type: "string" } }, required: ["source", "quote"] } }, note: { type: "string" } }, required: ["id", "verdict"] } } },
   required: ["verdicts"],
   call: ({ verdicts }) => node("set-verdicts.js", [DRAFT, "-"], JSON.stringify(verdicts)),
 };
@@ -437,15 +461,33 @@ if (PEOPLE) TOOLS.youtube = { help: "yt.js", description: "Pass the arguments in
 // Only for an ideology with no color yet; the driver's first message says so and gives the format.
 let hasColor = true; try { hasColor = !!JSON.parse(fs.readFileSync(path.join(ROOT, "audits", "ideology-colors.json"), "utf8"))[ID]; } catch {}
 if (!PEOPLE && !hasColor) TOOLS.set_color = {
-  description: "Writes the ideology's color entry, as a JSON object in the format the task message gives.",
+  // The format and rule are in the description too: sessions past a context reset had lost the task message and didn't
+  // call it (larouche-movement, fourth-reich, mixed-economy, agenda-47 and 3 more, 2026-12-05..08), and grey guesses
+  // failed validate.js with a rule in CONTRIBUTING.md they can't open (supersessionism, anti-white-racism, secession).
+  description: 'Writes the ideology\'s color entry, a JSON object: {"colors": [{"name": "green", "hex": "#2E8B57"}], "basis": "flag | party | symbol | known | inherited | guess", "source": "<url, if any>", "note": "<what the color comes from; a guess starts \\"guess: \\">", "verified": false}. Use a color the ideology\'s sources, flags or symbols carry; where none is documented, a best guess grounded in its imagery (basis "guess"). Grey, black or white alone is refused: add a real color.',
   schema: { json: { type: "string" } }, required: ["json"],
   // An entry with no color is refused (settler-colonialism, 2026-12-04: one without "colors" was saved as a placeholder).
   call: ({ json }) => {
     let c; try { c = JSON.parse(json); } catch (e) { return { error: `not JSON: ${e.message}` }; }
     const FORMAT = '{"colors": [{"name": "green", "hex": "#2E8B57"}], "basis": "flag | party | symbol | known | inherited | guess", "source": "<url>", "note": "<what the color comes from>", "verified": false}';
-    if (!c || !Array.isArray(c.colors) || !c.colors.length || !c.colors.every((x) => x && x.name && /^#[0-9a-f]{6}$/i.test(x.hex || "")) || !c.basis || !c.note)
-      return { error: `a color entry needs colors (each a name and a #rrggbb hex), basis and note: ${FORMAT}` };
-    fs.writeFileSync(path.join(OUTDIR, `${ID}.color.json`), json); return { text: "saved" };
+    // Other shapes sessions send are read the same way (182 refusals, 2026-12-04..09): a top-level "color"/"hex" (a hex
+    // or a list of them), "colors" as bare hex strings, basis/note/source/verified inside the color item, an "id" key.
+    // The name is optional: nothing shows it, and validate.js checks only the hex.
+    if (!c || typeof c !== "object" || Array.isArray(c)) return { error: `the color entry must be a JSON object: ${FORMAT}` };
+    if (c[ID] && typeof c[ID] === "object") c = c[ID];
+    const asItem = (x) => typeof x === "string" ? { hex: x } : x && typeof x === "object" ? { ...x, hex: x.hex || x.color } : x;
+    let colors = Array.isArray(c.colors) ? c.colors : c.colors ? [c.colors] : [].concat(c.color || c.hex || []);
+    colors = colors.map(asItem);
+    for (const k of ["basis", "source", "note", "verified"]) if (c[k] === undefined) { const v = colors.find((x) => x && x[k] !== undefined); if (v) c[k] = v[k]; }
+    colors = colors.map((x) => x && { ...(x.name ? { name: x.name } : c.name ? { name: c.name } : {}), hex: x.hex });
+    const missing = [];
+    if (!colors.length || !colors.every((x) => x && /^#[0-9a-f]{6}$/i.test(x.hex || ""))) missing.push("colors (each a #rrggbb hex)");
+    if (!c.basis) missing.push("basis");
+    if (!c.note) missing.push("note");
+    if (missing.length) return { error: `the color entry needs ${missing.join(", ")}: ${FORMAT}` };
+    if (require("./lib").onlyNeutralColors({ colors })) return { error: `the colors are only grey, black or white: give a real color, from the ideology's flags, symbols or sources, or a best guess grounded in its imagery with basis "guess" and a note starting "guess: "` };
+    const entry = { colors, basis: c.basis, ...(c.source ? { source: c.source } : {}), note: c.note, ...(c.verified !== undefined ? { verified: c.verified } : {}) };
+    fs.writeFileSync(path.join(OUTDIR, `${ID}.color.json`), JSON.stringify(entry, null, 2) + "\n"); return { text: `saved: ${JSON.stringify(entry)}` };
   },
 };
 
@@ -533,7 +575,10 @@ async function callTool(name, input) {
   // A Wikipedia, YouTube or Gutenberg title or a URL names no local text (accelerationism, international-jewish-conspiracy
   // 2026-12-02: "Anti-Oedipus" became the downloaded book's path, and wikipedia found no such article).
   const WEB = ["wikipedia", "youtube", "gutenberg", "fetch_page"].includes(name);
-  if (Array.isArray(input.args)) input = { ...input, args: noDir(input.args).map((x) => WEB || /^[a-z]\d+$/.test(String(x)) ? x : (ownFile(x) || fs.existsSync(resolve(String(x))) ? [String(x)] : String(x).split(",")).map((y) => { if (!y) return y; const r = resolve(y); return r !== path.resolve(ROOT, y) && !/^~/.test(y) ? r : ownFile(y) || y; }).join(",")) };
+  // A passages regex is never a file, though a word like "revolutionary" is a book's bracket slug (intercommunalism,
+  // 2026-12-04: every search became "bad regex <the book's path>"): only what follows --in, --counts or --lines a-b is.
+  const textAt = (all, i) => name !== "passages" || ["--in", "--counts"].includes(all[i - 1]) || (all[i - 2] === "--lines" && i >= 2);
+  if (Array.isArray(input.args)) input = { ...input, args: noDir(input.args).map((x, i, all) => WEB || /^[a-z]\d+$/.test(String(x)) || !textAt(all, i) ? x : (ownFile(x) || fs.existsSync(resolve(String(x))) ? [String(x)] : String(x).split(",")).map((y) => { if (!y) return y; const r = resolve(y); return r !== path.resolve(ROOT, y) && !/^~/.test(y) ? r : ownFile(y) || y; }).join(",")) };
   const args = [...(input.args || [])];
   const bad = name === "wikipedia" || name === "youtube" || name === "gutenberg" || name === "fetch_page" ? "" : checkArgs(args);
   if (bad) return { error: bad };

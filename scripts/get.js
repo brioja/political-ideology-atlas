@@ -99,7 +99,9 @@ const AGENTS = [
   { name: "wget2", cmd: "wget2", get(url, out) {
     const r = run("wget2", ["--server-response", "--check-certificate=off", "--timeout=60", "--tries=1", "-O", out, url]);
     const codes = [...(r.err + r.out).matchAll(/(?:HTTP\/[\d.]+ |:status: )(\d{3})/g)];
-    return { status: codes.length ? Number(codes.at(-1)[1]) : r.code === 0 ? 200 : 0, err: r.code ? r.err.split("\n").slice(-3).join(" ") : "" };
+    // Its certificate warnings (certificates go unchecked) are no reason for a failure: the report leaves them out
+    // (2026-12-04..07: 70 reports said "WARNING: The certificate is NOT trusted" where the server had refused).
+    return { status: codes.length ? Number(codes.at(-1)[1]) : r.code === 0 ? 200 : 0, err: r.code ? r.err.split("\n").filter((l) => !/^WARNING: The certificate/.test(l.trim())).slice(-3).join(" ") : "" };
   } },
   { name: "aria2c", cmd: "aria2c", get(url, out) {
     const r = run("aria2c", ["-q", "--check-certificate=false", "--allow-overwrite=true", "--auto-file-renaming=false", "--timeout=60", "--max-tries=1",
@@ -330,7 +332,10 @@ module.exports = { get, judge, save, toText };
 if (require.main === module) {
   require("./lib").cli(HELP, ["--no-wayback", "--short-ok", "--refresh", "--agents=", "--grep", "--context"]);
   const args = process.argv.slice(2);
-  const [id, url] = args.filter((a, i) => !a.startsWith("--") && !["--grep", "--context"].includes(args[i - 1]));
+  const [id, rawUrl] = args.filter((a, i) => !a.startsWith("--") && !["--grep", "--context"].includes(args[i - 1]));
+  // A space in a URL is sent as %20 (culture-jamming, 2026-12-06: a PDF under "SJO Readings" was refused by curl as
+  // malformed).
+  const url = rawUrl && /^https?:\/\/\S*\s/.test(rawUrl.trim()) ? rawUrl.trim().replace(/\s/g, "%20") : rawUrl;
   if (url && !/^https?:\/\//.test(url) && /^(file:|\/|~)/.test(url)) {
     console.error(`${url} is a local file, not a web page: open it as a file, or search it with passages.js.`);
     process.exit(1);

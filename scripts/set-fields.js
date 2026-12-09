@@ -39,6 +39,14 @@ try { patch = JSON.parse(fs.readFileSync(input === "-" ? 0 : input, "utf8")); } 
 if (!patch || typeof patch !== "object" || Array.isArray(patch)) { console.error("the patch must be a JSON object"); process.exit(1); }
 if ("answers" in patch) { console.error('"answers" is set with scripts/set-answers.js; nothing written'); process.exit(1); }
 
+// A missing statement's quotes are {text, source, where}; one written as set_answers takes it (a string, "s4<TAB>quote",
+// or {source, quote}) is read the same (citizenship, 2026-12-05: two entries refused as "0 quote(s)").
+if (Array.isArray(patch.missingStatements)) patch.missingStatements = patch.missingStatements.map((m) => !m || !Array.isArray(m.quotes) ? m : { ...m, quotes: m.quotes.map((q) => {
+  const one = Array.isArray(m.sources) && m.sources.length === 1 ? m.sources[0] : undefined;
+  if (typeof q === "string") { const t = /^([a-z]\d+)\t(.+)$/s.exec(q); return t ? { text: t[2], source: t[1] } : { text: q, ...(one ? { source: one } : {}) }; }
+  if (q && typeof q === "object" && typeof q.text !== "string") { const { quote, q: qq, passage, id, ...rest } = q; const text = quote || qq || passage; return text ? { text, ...rest, source: q.source || id || one } : q; }
+  return q;
+}) });
 const next = JSON.parse(JSON.stringify(draft)), problems = [];
 for (const [k, v] of Object.entries(patch)) {
   // null removes a field (analytical-feminism, 2026-11-29: a refused notIdeasOfWhatSocietyShouldBe record had no way out).
@@ -48,7 +56,10 @@ for (const [k, v] of Object.entries(patch)) {
   for (const s of v) {
     if (!s || typeof s.id !== "string") { problems.push(`source ${JSON.stringify(s).slice(0, 80)}: needs an "id"`); continue; }
     const i = list.findIndex((x) => x.id === s.id);
-    if (i < 0 && !/^s\d+$/.test(s.id)) { problems.push(`source ${JSON.stringify(s).slice(0, 80)}: no source has id ${s.id}; a new one needs an id like s4`); continue; }
+    // A new id in a series the draft already has (b15 after b1..b14) is taken too (peter-navarro, john-hickenlooper,
+    // ulrich-siegmund 2026-12-08: a later pass went on with the older audit's numbering and was refused).
+    const series = (x) => (/^([a-z])\d+$/.exec(x) || [])[1];
+    if (i < 0 && !/^s\d+$/.test(s.id) && !(series(s.id) && list.some((x) => series(x.id) === series(s.id)))) { problems.push(`source ${JSON.stringify(s).slice(0, 80)}: no source has id ${s.id}; a new one needs an id like s4`); continue; }
     if (s.remove) {
       const citing = Object.entries(next.answers || {}).filter(([, a]) => a && (a.sources || []).includes(s.id)).map(([sid]) => sid);
       if (citing.length) problems.push(`${s.id}: cited by ${citing.slice(0, 5).join(", ")}${citing.length > 5 ? ", ..." : ""}; not removed`);

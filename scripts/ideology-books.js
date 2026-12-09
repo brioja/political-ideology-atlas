@@ -159,6 +159,20 @@ async function run(id, { refresh = false } = {}) {
     const t = await fullText(doc.identifier);
     const n = t ? t.text.split(/\s+/).length : 0;
     if (!t || n < MIN_WORDS) return false;
+    // The text must be the book its title says: most of the title's words in it, its author's name (a translation
+    // under its English title, as Kautsky's Ethik) or the ideology's (an uploader's title, as "Hindutva 1923 original
+    // book by Vinayak Damodar Savarkar"), and a book found by the ideology's name must name it (2026-12-05..07:
+    // Richardson's Dictionary of Christian Theology was a German natural-history bibliography, "Immanentize the
+    // Eschaton" a fan fiction, a "Critical Review of Black Consciousness" an ERIC report on girls' schooling). Only a
+    // text in Latin script is held to this: words folded to a-z can't be found in a Tamil or Urdu book.
+    const letters = t.text.slice(0, 200000).match(/\p{L}/gu) || [];
+    if (letters.filter((c) => /[a-z]/i.test(c)).length > letters.length * 0.8) {
+      const body = ` ${fold(t.text)} `, has = (w) => body.includes(` ${w} `);
+      const tw = [...new Set(words(title).filter((w) => w.length >= 4))];
+      const sn = fold(author.includes(",") ? author.split(",")[0] : author.split(/\s+/).pop() || "");
+      if (tw.length && tw.filter((w) => body.includes(` ${w}`)).length < tw.length / 2 && !(sn && has(sn)) && !has(fold(entry.name))) return false;
+      if (book.name && !has(fold(book.name))) return false;
+    }
     if (doc.checkAuthor && book.surname && !` ${fold(t.text.slice(0, 30000))} `.includes(` ${fold(book.surname)} `)) return false;
     // Wikipedia articles printed as a book (PediaPress and the like: "Text and image sources, contributors, and
     // licenses"; 2026-11-25, archive.org/details/LibertarianSocialism) are Wikipedia, not a book on the subject.
@@ -193,7 +207,7 @@ async function run(id, { refresh = false } = {}) {
         const k = key([].concat(d.title)[0] || "");
         if (seen.has(k)) continue;
         seen.add(k);
-        if (await take(d, { title: d.title, from: `archive.org title search "${name}"` })) n++;
+        if (await take(d, { title: d.title, name, from: `archive.org title search "${name}"` })) n++;
       }
     }
   }
