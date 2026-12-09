@@ -380,6 +380,17 @@ if (require.main === module) {
       }
     }
     if (!r.entry) {
+      // A Congressional Record or hearing page on govinfo.gov is in the local Congress corpus, with its speakers: a
+      // one-minute speech is short enough to be judged a landing page, and the page may be someone else's (ritchie-torres,
+      // 2026-12-09: three guessed H2034 granules, Kevin Hern's and others', refused as 251-word pages).
+      const g = url.match(/govinfo\.gov\/.*\b((CREC|CHRG)-[\w-]+?)(?:\.htm|\.pdf|\/|$)/i);
+      if (g) {
+        const idx = path.join(os.homedir(), ".cache/political-ideology-atlas/corpora/congress/govinfo-index.jsonl");
+        const hit = fs.existsSync(idx) ? spawnSync("grep", ["-F", `"id":"${g[1]}"`, idx], { encoding: "utf8" }).stdout.split("\n").filter(Boolean)[0] : "";
+        let who = ""; try { const j = JSON.parse(hit); who = ` This page is "${j.title}", by ${(j.speakers || []).join(", ") || "no named speaker"}.`; } catch {}
+        console.error(`The Congressional Record and hearings are in the local corpus, searched by member:${who} node ~/.cache/political-ideology-atlas/corpora/tools/crec.js "<member>" [keyword ...] (add --source hearings for hearings). If it is the page you need and really is short, fetch it again with --short-ok.`);
+        process.exit(1);
+      }
       console.error("No agent got a good copy and the Wayback Machine has none. Try another copy of the same text (archive.org, a mirror); otherwise name the page in your report (backlog/blocked-sources.md).");
       process.exit(1);
     }
