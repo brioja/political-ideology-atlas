@@ -1174,6 +1174,16 @@ async function pngWithText(canvas, fields, alt) {
 
 // The card uses a fixed light palette: it's an image that gets posted elsewhere, not page UI.
 const CARD = { bg: "#eef1f4", surface: "#ffffff", ink: "#17202b", muted: "#3f4a57", line: "#d3d9e1", accent: "#1f6f78", accent2: "#8a3b6b", point: "#5b6776" };
+// Fills an ideology's icon (ICONS in data.js, scripts/icons.js) into the square of side `size` at (x, y); one
+// without an icon gets the default one.
+function drawIcon(ctx, ideo, x, y, size, color) {
+  const icon = ICONS[ideo.icon] || ICONS.default, [bx, by, bs] = icon.box;
+  ctx.save(); ctx.translate(x, y); ctx.scale(size / bs, size / bs); ctx.translate(-bx, -by);
+  ctx.fillStyle = color;
+  for (const d of icon.d) ctx.fill(new Path2D(d), "evenodd");
+  ctx.restore();
+}
+
 // An ideology's traditional color for marks on the card: its first color that stands out against the
 // light background (3:1, the usual minimum for graphics), else its darkest one darkened until it does.
 // Ideologies without colors keep the neutral point color.
@@ -1346,10 +1356,18 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
   const bandY = 90, bandH = 108, bandInset = 28;
   // The band ends at most just past the right margin, with the same room after the name at any length;
   // a smaller (long) name sits centred in it by its capital height.
-  fitText(ctx, top.name, W - PAD * 2 + 8 - bandInset * 2, 84, 700, CARD_FONTS.display);
-  const bandW = PAD + bandInset * 2 + ctx.measureText(top.name).width;
+  // With an icon, the band runs on past the name to hold it, faint and cut off by the band's edges; the
+  // default one isn't worth the room.
+  const bandIcon = ICONS[top.icon] ? 120 : 0;
+  fitText(ctx, top.name, W - PAD * 2 + 8 - bandInset * 2 - bandIcon, 84, 700, CARD_FONTS.display);
+  const bandW = PAD + bandInset * 2 + ctx.measureText(top.name).width + bandIcon;
   ctx.fillStyle = markColor(top);
   ctx.beginPath(); ctx.roundRect(-20, bandY, bandW + 20, bandH, 20); ctx.fill();
+  if (bandIcon) {
+    ctx.save(); ctx.clip();
+    ctx.globalAlpha = 0.3; drawIcon(ctx, top, bandW - 138, bandY - 18, 144, "#ffffff");
+    ctx.restore();
+  }
   ctx.fillStyle = "#ffffff";
   const capH = ctx.measureText("H").actualBoundingBoxAscent;
   ctx.fillText(top.name, PAD, bandY + (bandH + capH) / 2);
@@ -1436,7 +1454,8 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
     (String(t).match(/[^\s–-]+[–-]?/g) || []).every((p) => ctx.measureText(p).width <= maxW) &&
     breakLines(t, maxW, maxLines + 1).length <= maxLines);
   card(PAD, y, ideoW, ch);
-  const ideoNameW = ideoW - IDEO_FIXED;
+  const ICON = 40;
+  const ideoNameW = ideoW - IDEO_FIXED - ICON - 4;
   // One size for the three names: the largest (28px down to 22px) at which each fits in two lines and the
   // three rows fit the box; the rows are then spread evenly down it.
   let ideoSize = IDEO_PX, ideoLines;
@@ -1450,12 +1469,14 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
   const space = (ch - heights.reduce((t, h) => t + h, 0)) / (closeIdeos.length + 1);
   let ry = y + space;
   closeIdeos.forEach((r, i) => {
-    const cy = ry + heights[i] / 2, x = PAD + 32;
+    const cy = ry + heights[i] / 2, x = PAD + 36 + ICON;
     ctx.font = `600 ${ideoSize}px ${CARD_FONTS.body}`; ctx.fillStyle = CARD.ink;
     ideoLines[i].forEach((l, n) => ctx.fillText(l, x, ry + n * rowLh + ideoSize * 0.8));
-    // A stripe in the ideology's color at the row's left edge: color without a bar's look of a
-    // percentage (Brandon, 2026-11-10).
-    ctx.fillStyle = markColor(r); ctx.fillRect(PAD + 14, ry, 5, heights[i]);
+    // The ideology's icon in its color before the name (color without a bar's look of a percentage: Brandon,
+    // 2026-11-10), centred on the text's capitals (first line's cap top to last line's baseline), not the row box.
+    const capTop = ry + ideoSize * 0.8 - ctx.measureText("H").actualBoundingBoxAscent;
+    const lastBase = ry + (ideoLines[i].length - 1) * rowLh + ideoSize * 0.8;
+    drawIcon(ctx, r, PAD + 20, (capTop + lastBase) / 2 - ICON / 2, ICON, markColor(r));
     ctx.fillStyle = CARD.muted; ctx.font = `400 26px ${CARD_FONTS.mono}`; ctx.textAlign = "right";
     ctx.fillText(pct(r.similarity), PAD + ideoW - 32, cy + 9); ctx.textAlign = "left";
     ry += heights[i] + space;
