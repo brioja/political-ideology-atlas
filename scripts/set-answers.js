@@ -16,6 +16,8 @@
 // statement again (a second source that conflicts, say), which replaces its answer and prints the one replaced (to merge the two, if it wants); the ids it wrote are listed in
 // .settled/<id>.written.json. A statement set aside before the session isn't the session's to write and is refused.
 // The driver puts them all back when the session ends (lane.js restoreSettled).
+// Record over words, for a person: a line citing both actions and words is refused; one from actions replaces an answer
+// from words; one from words is refused where the statement is already answered from actions.
 // Each quote in a known answer's rationale ("..." or “...”, three words or more) is checked against the saved copies of
 // the sources the answer cites, as check-quotes.js does, and one not found is printed (the answers are written anyway);
 // and the output ends with the next statements left to search, up to 25 of the first theme's (Brandon, 2026-11-30: sessions ran
@@ -24,7 +26,9 @@ const HELP = `- \`node scripts/set-answers.js <draft> <file | ->\` writes answer
   \`id<TAB>value<TAB>s1,s2<TAB>rationale\` (value -2..2 or null). It checks each line and writes nothing if one fails.
   Each statement it writes, null included, leaves the statements file, so that file lists what is left to search.
   The answers it writes are set aside, as the ones from earlier passes are: they leave the draft and keep their
-  sources. Writing a statement again (a later source that conflicts, say) replaces its answer. It checks each quote in
+  sources. Writing a statement again (a later source that conflicts, say) replaces its answer. Record over words: a
+  line citing both a person's actions and words is refused, an answer from actions replaces one from words, and words
+  are refused where the statement is already answered from actions. It checks each quote in
   a rationale ("..." or “...”) against the sources the answer cites, as check-quotes.js does, and prints any not found;
   then it prints the next statements left to search.\n`;
 require("./lib").cli(HELP, []);
@@ -59,7 +63,9 @@ function closest(sid) {
   for (const k of statements.keys()) { const x = d(String(sid), k); if (x < bd) { bd = x; best = k; } }
   return bd <= Math.max(2, Math.floor(String(sid).length / 5)) ? best : null;
 }
-const errors = [], answers = {};
+const errors = [], answers = {}, recordOverWords = [];
+// Each source's "evidence" ("action" or "words"): only a person's sources carry it.
+const evidenceOf = new Map((draft.sources || []).map((s) => [s.id, s.evidence]));
 for (const e of entries) {
   const value = e.value === "null" || e.value === null || e.value === "" ? null : Number(e.value);
   const sources = (Array.isArray(e.sources) ? e.sources : String(e.sources || "").split(",")).map((s) => String(s).trim())
@@ -75,6 +81,17 @@ for (const e of entries) {
   if (value !== null) {
     if (!sources.length) bad.push("a known answer needs at least one source");
     if (rationale.length < 20) bad.push("rationale missing or under 20 characters");
+  }
+  // Record over words (AUDIT_RULES.md), for a person's sources tagged "action" or "words" (Brandon, 2026-12-09: the
+  // tool should keep it, not the validator at the end): a line citing both kinds is refused; an answer from actions
+  // replaces one from words; words never replace an answer from actions.
+  if (value !== null && !unknown.length) {
+    const acts = sources.filter((s) => evidenceOf.get(s) === "action"), words = sources.filter((s) => evidenceOf.get(s) === "words");
+    const prev = (settled && settled[e.sid]) || (draft.answers || {})[e.sid];
+    const prevActs = prev && prev.value !== null ? (prev.sources || []).filter((s) => evidenceOf.get(s) === "action") : [];
+    if (acts.length && words.length) bad.push(`cites actions (${acts.join(", ")}) and words (${words.join(", ")}): record over words, so answer from the actions alone and leave the words out`);
+    else if (words.length && prevActs.length) bad.push(`already answered from the record (${prevActs.join(", ")}, action): words never set aside an action. To change the answer, write it from actions`);
+    else if (acts.length && prev && prev.value !== null && (prev.sources || []).some((s) => evidenceOf.get(s) === "words")) recordOverWords.push(e.sid);
   }
   if (answers[e.sid]) bad.push(`"${e.sid}" given twice`);
   if (settled && settled[e.sid] && !written.has(e.sid)) bad.push(`"${e.sid}" isn't in the statements file: its answer is settled from an earlier pass`);
@@ -131,7 +148,7 @@ if (listFile !== draftPath && fs.existsSync(listFile)) {
 }
 // A replaced answer is printed in full: it is out of the draft, and the session may want to merge it into the new one.
 const show = (a) => `${a.value === null ? "null" : a.value}\t${(a.sources || []).join(",")}\t${a.rationale || ""}`;
-const was = replaced.map((sid) => `\n${sid} replaced; it was:\n  ${show(before[sid])}\nnow:\n  ${show(answers[sid])}`).join("");
+const was = (recordOverWords.length ? `\nrecord over words: ${recordOverWords.join(", ")} now answered from actions, replacing an answer from words` : "") + replaced.filter((sid) => !recordOverWords.includes(sid)).map((sid) => `\n${sid} replaced; it was:\n  ${show(before[sid])}\nnow:\n  ${show(answers[sid])}`).join("");
 // Counted within this call (intellectual-property, 2026-12-02: "set 120 answer(s) (0 known)" for 120 nulls was unclear).
 const nKnown = Object.values(answers).filter((a) => a.value !== null).length;
 console.log(`set ${entries.length} answer(s) in this call: ${nKnown} with a value, ${Object.values(answers).length - nKnown} null${settled ? ", set aside with the earlier passes' answers (the driver puts them all back in the audit), so they no longer show in the draft or the statements file; writing one again replaces it" : ""}${left}${was}${replaced.length ? "\nTo merge the two, write it once more with both sources, one value and one rationale." : ""}${quotes ? (badQuotes.length ? `\n${badQuotes.length} of ${quotes} quote(s) not found in the sources cited (written anyway; fix the quote or its source and write the answer again):\n${badQuotes.join("\n")}` : `\n${quotes} quote(s) found in the sources cited.`) : ""}${next}`);

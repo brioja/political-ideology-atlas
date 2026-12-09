@@ -52,7 +52,9 @@ Audit the id the driver gives you, person or set of ideas.
   `id<TAB>value<TAB>s1,s2<TAB>rationale` (value -2..2 or null). It checks each line and writes nothing if one fails.
   Each statement it writes, null included, leaves the statements file, so that file lists what is left to search.
   The answers it writes are set aside, as the ones from earlier passes are: they leave the draft and keep their
-  sources. Writing a statement again (a later source that conflicts, say) replaces its answer. It checks each quote in
+  sources. Writing a statement again (a later source that conflicts, say) replaces its answer. Record over words: a
+  line citing both a person's actions and words is refused, an answer from actions replaces one from words, and words
+  are refused where the statement is already answered from actions. It checks each quote in
   a rationale ("..." or “...”) against the sources the answer cites, as check-quotes.js does, and prints any not found;
   then it prints the next statements left to search.
 
