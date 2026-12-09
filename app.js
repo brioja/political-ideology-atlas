@@ -1329,32 +1329,38 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
   ctx.globalAlpha = 1;
   ctx.textBaseline = "alphabetic";
 
-  // Header: a small label saying whose closest ideology this is, then the ideology name. The site is
-  // named in the footer, beside its address (Brandon, 2026-12-09).
-  // The home page's sample card is marked, so a screenshot of it isn't taken for someone's result.
-  let kickerW = W - PAD * 2;
-  if (result.example) {
-    ctx.font = `600 28px ${CARD_FONTS.mono}`;
-    const label = "EXAMPLE", w = ctx.measureText(label).width + 40;
-    ctx.fillStyle = CARD.accent2; ctx.beginPath(); ctx.roundRect(W - PAD - w, 56, w, 50, 25); ctx.fill();
-    ctx.fillStyle = CARD.surface; ctx.fillText(label, W - PAD - w + 20, 92);
-    kickerW -= w + 24;
-  }
+  // Header: a small label saying whose closest ideology this is, set tight above the band with the
+  // ideology name, then how close and on how many answers (Brandon, 2026-12-09: the label reads before
+  // the thing it names, but shouldn't take much room). The site is named in the footer, beside its address.
+  const kickerW = W - PAD * 2;
+  // One line: whose closest ideology, how close, and on how many answers ("based on" goes first when
+  // the line is too long, then the line is shortened).
   ctx.fillStyle = CARD.muted; ctx.font = `500 26px ${CARD_FONTS.mono}`;
-  ctx.fillText(wrapLines(ctx, (result.subject ? `${result.subject.name}'s closest ideology` : "Your closest ideology").toUpperCase(), kickerW, 1)[0], PAD, 92);
-  ctx.fillStyle = CARD.ink;
-  fitText(ctx, top.name, W - PAD * 2, 92, 700, CARD_FONTS.display);
-  ctx.fillText(top.name, PAD, 180);
-  ctx.fillStyle = CARD.muted; ctx.font = `400 30px ${CARD_FONTS.body}`;
-  ctx.fillText(`${pct(top.similarity)} match${!result.subject && result.answered != null ? ` · based on ${result.answered} answers` : ""}`, PAD, 228);
+  const whose = result.subject ? `${result.subject.name}'s closest ideology` : "Your closest ideology";
+  const answers = !result.subject && result.answered != null ? [` · based on ${result.answered} answers`, ` · ${result.answered} answers`] : [""];
+  const kickers = answers.map((a) => `${whose} · ${pct(top.similarity)} match${a}`.toUpperCase());
+  const kicker = kickers.find((k) => ctx.measureText(k).width <= kickerW) || kickers.at(-1);
+  ctx.fillText(wrapLines(ctx, kicker, kickerW, 1)[0], PAD, 74);
+  // The name on a band in the ideology's mark color, bleeding off the left edge, so it anchors the
+  // card. The mark color stands out 3:1 against the light background, so white text on it does too.
+  const bandY = 90, bandH = 108, bandInset = 28;
+  // The band ends at most just past the right margin, with the same room after the name at any length;
+  // a smaller (long) name sits centred in it by its capital height.
+  fitText(ctx, top.name, W - PAD * 2 + 8 - bandInset * 2, 84, 700, CARD_FONTS.display);
+  const bandW = PAD + bandInset * 2 + ctx.measureText(top.name).width;
+  ctx.fillStyle = markColor(top);
+  ctx.beginPath(); ctx.roundRect(-20, bandY, bandW + 20, bandH, 20); ctx.fill();
+  ctx.fillStyle = "#ffffff";
+  const capH = ctx.measureText("H").actualBoundingBoxAscent;
+  ctx.fillText(top.name, PAD, bandY + (bandH + capH) / 2);
+  const subY = bandY + bandH;
 
   const card = (x, y, w, h) => {
     ctx.fillStyle = CARD.surface; ctx.strokeStyle = "rgba(23, 32, 43, 0.08)"; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.roundRect(x, y, w, h, 22); ctx.fill(); ctx.stroke();
   };
-  const label = (text, x, y) => { ctx.fillStyle = CARD.muted; ctx.font = `500 26px ${CARD_FONTS.mono}`; ctx.fillText(text, x, y); };
 
-  let y = 248;
+  let y = subY + 22;
   // Hero: the person who thinks most like you.
   if (people.length) {
     const p = people[0], hh = 290;
@@ -1365,12 +1371,22 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
     if (photos[0]) drawPhoto(ctx, photos[0], PAD, y, pw, hh);
     else { ctx.fillStyle = CARD.line; ctx.fillRect(PAD, y, pw, hh); }
     ctx.restore();
-    const tx = PAD + pw + 40, tw = W - PAD - 36 - tx;
-    label(result.subject ? "THINKS MOST LIKE THEM" : "THINKS MOST LIKE YOU", tx, y + 50);
+    const tx = PAD + pw + 40;
+    let tw = W - PAD - 36 - tx;
+    // The home page's sample card is marked, so a screenshot of it isn't taken for someone's result:
+    // a pill in this box's top right corner, which the name wraps before.
+    if (result.example) {
+      ctx.font = `600 26px ${CARD_FONTS.mono}`;
+      const label = "EXAMPLE", w = ctx.measureText(label).width + 36;
+      ctx.fillStyle = CARD.accent2; ctx.beginPath(); ctx.roundRect(W - PAD - 20 - w, y + 20, w, 46, 23); ctx.fill();
+      ctx.fillStyle = CARD.surface; ctx.fillText(label, W - PAD - 20 - w + 18, y + 52);
+      tw -= w;
+    }
+    // No label above the name (Brandon, 2026-12-09): the first, largest person is the closest.
     ctx.fillStyle = CARD.ink; ctx.font = `700 52px ${CARD_FONTS.display}`;
     const nameLines = wrapLines(ctx, p.name, tw, 2);
-    nameLines.forEach((l, i) => ctx.fillText(l, tx, y + 108 + i * 56));
-    const ry = y + 108 + (nameLines.length - 1) * 56 + 40;
+    nameLines.forEach((l, i) => ctx.fillText(l, tx, y + 76 + i * 56));
+    const ry = y + 76 + (nameLines.length - 1) * 56 + 40;
     if (p.role) {
       // A two-line name leaves room for one line of role, so nothing runs into the percentage.
       ctx.fillStyle = CARD.muted; ctx.font = `400 28px ${CARD_FONTS.body}`;
@@ -1384,83 +1400,100 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
     y += hh + 20;
   }
 
-  // Two columns, unlabelled (avatars and bars tell them apart): the next three ideologies, and three
-  // more people. Rows in both columns share centres.
-  const ch = 200;
+  // Two columns, unlabelled (stripes and faces tell them apart): the next three ideologies, and three
+  // more people as photo tiles, large enough to read as faces in a feed (Brandon, 2026-12-09).
+  const ch = 220;
   const morePeople = people.slice(1, 4);
-  // Names in a column share one size: as large as fits the longest (down to `min`); a name that
-  // still doesn't fit is shortened.
-  const columnSize = (names, maxW, weight, size, min) => {
-    const widest = (n) => { ctx.font = `${weight} ${n}px ${CARD_FONTS.body}`; return Math.max(...names.map((t) => ctx.measureText(t).width)); };
-    while (widest(size) > maxW && size > min) size--;
-    return size;
-  };
-  const fitName = (text, maxW, weight, size) => {
-    ctx.font = `${weight} ${size}px ${CARD_FONTS.body}`;
-    while (ctx.measureText(text).width > maxW && text.length > 4) text = text.slice(0, -2) + "…";
-    return text;
-  };
-  // Each ideology: name and percentage on one row, in the people column's type. No bars: the next
-  // matches are usually within a few points of each other, so bars on a 0-100% scale all looked the
-  // same length; no color mark beside the name either, so the name gets the room (Brandon, 2026-11-10).
+  // Each ideology: name and percentage on one row. No bars: the next matches are usually within a few
+  // points of each other, so bars on a 0-100% scale all looked the same length (Brandon, 2026-11-10).
   const closeIdeos = ranked.slice(1, 4);
-  // The divider floats (Brandon, 2026-11-10): each column asks for the width its longest name needs
-  // at full size plus its fixed parts (padding, percentage, avatar). If both fit, they share what is
-  // left equally. If not, people keep full size (their names are short; at most half the room) and the
-  // ideologies get the rest, so one very long ideology name can't squeeze the people column.
-  const IDEO_FIXED = 64 + 76, PERSON_FIXED = 64 + 68 + 62, IDEO_PX = 30, PERSON_PX = 29;
+  // The ideologies take the width their longest name needs on one line, between about a third and two
+  // fifths of the row; the tiles get the rest. A longer name wraps to a second line.
+  const IDEO_FIXED = 64 + 76, IDEO_PX = 28, GAP = 28, TILE_GAP = 14;
   const widestAt = (names, px) => { ctx.font = `600 ${px}px ${CARD_FONTS.body}`; return Math.max(0, ...names.map((t) => ctx.measureText(t).width)); };
-  let ideoW = W - PAD * 2, peopleW = 0;
-  if (morePeople.length) {
-    const room = W - PAD * 2 - 28;
-    const askI = widestAt(closeIdeos.map((r) => r.name), IDEO_PX) + IDEO_FIXED;
-    const askP = widestAt(morePeople.map((p) => p.name), PERSON_PX) + PERSON_FIXED;
-    // Too little room for both: a column that fits in half keeps its full-size width and the other gets the
-    // rest (a long person name beside short ideology names no longer shrinks both); if neither fits in
-    // half, they split it evenly.
-    if (askI + askP <= room) ideoW = askI + (room - askI - askP) / 2;
-    else if (askI <= room / 2) ideoW = askI;
-    else if (askP <= room / 2) ideoW = room - askP;
-    else ideoW = room / 2;
-    ideoW = Math.round(ideoW);
-    peopleW = room - ideoW;
-  }
+  const rowW = W - PAD * 2;
+  const ideoW = morePeople.length
+    ? Math.round(Math.min(0.42 * rowW, Math.max(0.36 * rowW, widestAt(closeIdeos.map((r) => r.name), IDEO_PX) + IDEO_FIXED)))
+    : rowW;
+  // Names in this row wrap at spaces and after dashes (a long name like "Marxism–Leninism–Maoism" has no
+  // spaces); one cut short gets an ellipsis.
+  const breakLines = (text, maxW, maxLines) => {
+    const parts = String(text).match(/[^\s–-]+[–-]?\s*/g) || [String(text)];
+    const lines = [];
+    let line = "";
+    for (const part of parts) {
+      if (line && ctx.measureText((line + part).trimEnd()).width > maxW) { lines.push(line.trimEnd()); line = part; } else line += part;
+    }
+    lines.push(line.trimEnd());
+    if (lines.length > maxLines) {
+      lines.length = maxLines;
+      let last = lines[maxLines - 1];
+      while (ctx.measureText(`${last}…`).width > maxW && last.length > 1) last = last.slice(0, -1);
+      lines[maxLines - 1] = `${last.trimEnd()}…`;
+    }
+    return lines;
+  };
+  // Whether every name fits in `maxLines` lines at the current font, with no piece wider than the room.
+  const allFit = (names, maxW, maxLines) => names.every((t) =>
+    (String(t).match(/[^\s–-]+[–-]?/g) || []).every((p) => ctx.measureText(p).width <= maxW) &&
+    breakLines(t, maxW, maxLines + 1).length <= maxLines);
   card(PAD, y, ideoW, ch);
   const ideoNameW = ideoW - IDEO_FIXED;
-  // Floor 26px: about 25 characters fit, enough to tell all but ~15 ideologies apart; a longer name is cut
-  // rather than shrinking the other two.
-  const personNameW = peopleW - PERSON_FIXED;
-  // Both columns' names share one size, the smaller of the two, so the two boxes match
-  // (Brandon, 2026-11-10: different sizes left and right looked off).
-  const nameSize = Math.min(columnSize(closeIdeos.map((r) => r.name), ideoNameW, 600, IDEO_PX, 26),
-    morePeople.length ? columnSize(morePeople.map((p) => p.name), personNameW, 600, PERSON_PX, 22) : Infinity);
-  const ideoSize = nameSize;
+  // One size for the three names: the largest (28px down to 22px) at which each fits in two lines and the
+  // three rows fit the box; the rows are then spread evenly down it.
+  let ideoSize = IDEO_PX, ideoLines;
+  for (;; ideoSize--) {
+    ctx.font = `600 ${ideoSize}px ${CARD_FONTS.body}`;
+    ideoLines = closeIdeos.map((r) => breakLines(r.name, ideoNameW, 2));
+    const used = ideoLines.reduce((t, l) => t + l.length * (ideoSize + 4), 0);
+    if (ideoSize <= 22 || (allFit(closeIdeos.map((r) => r.name), ideoNameW, 2) && used <= ch - 64)) break;
+  }
+  const rowLh = ideoSize + 4, heights = ideoLines.map((l) => l.length * rowLh);
+  const space = (ch - heights.reduce((t, h) => t + h, 0)) / (closeIdeos.length + 1);
+  let ry = y + space;
   closeIdeos.forEach((r, i) => {
-    const cy = y + 54 + i * 54 - 8, x = PAD + 32;
-    ctx.fillStyle = CARD.ink;
-    const shown = fitName(r.name, ideoNameW, 600, ideoSize);
-    ctx.fillText(shown, x, cy + 10);
+    const cy = ry + heights[i] / 2, x = PAD + 32;
+    ctx.font = `600 ${ideoSize}px ${CARD_FONTS.body}`; ctx.fillStyle = CARD.ink;
+    ideoLines[i].forEach((l, n) => ctx.fillText(l, x, ry + n * rowLh + ideoSize * 0.8));
     // A stripe in the ideology's color at the row's left edge: color without a bar's look of a
     // percentage (Brandon, 2026-11-10).
-    ctx.fillStyle = markColor(r); ctx.fillRect(PAD + 14, cy - 16, 5, 32);
+    ctx.fillStyle = markColor(r); ctx.fillRect(PAD + 14, ry, 5, heights[i]);
     ctx.fillStyle = CARD.muted; ctx.font = `400 26px ${CARD_FONTS.mono}`; ctx.textAlign = "right";
-    ctx.fillText(pct(r.similarity), PAD + ideoW - 32, cy + 10); ctx.textAlign = "left";
+    ctx.fillText(pct(r.similarity), PAD + ideoW - 32, cy + 9); ctx.textAlign = "left";
+    ry += heights[i] + space;
   });
   if (morePeople.length) {
-    const x0 = PAD + ideoW + 28;
-    card(x0, y, peopleW, ch);
-    const personSize = nameSize;
+    // Each tile: the photo filling it, darkened toward the bottom, with the name and the percentage in
+    // white over it. Tiles keep the width of three even when fewer people are shown.
+    const x0 = PAD + ideoW + GAP, tw = (rowW - ideoW - GAP - TILE_GAP * 2) / 3, inner = tw - 24;
+    // One name size for all tiles: the largest (26px down to 20px) at which every name fits in two
+    // lines, else in three.
+    const names = morePeople.map((p) => p.name);
+    const fits = (size, max) => { ctx.font = `600 ${size}px ${CARD_FONTS.body}`; return allFit(names, inner, max); };
+    let size = 26, maxLines = 2;
+    while (size > 20 && !fits(size, 2)) size--;
+    if (!fits(size, 2)) { maxLines = 3; size = 26; while (size > 20 && !fits(size, 3)) size--; }
     morePeople.forEach((p, i) => {
-      const cy = y + 54 + i * 54 - 8, r = 24, x = x0 + 32;
+      const tx = x0 + i * (tw + TILE_GAP);
+      ctx.font = `600 ${size}px ${CARD_FONTS.body}`;
+      const nameLines = breakLines(p.name, inner, maxLines);
       ctx.save();
-      ctx.beginPath(); ctx.arc(x + r, cy, r, 0, Math.PI * 2); ctx.closePath();
-      ctx.fillStyle = CARD.line; ctx.fill();
-      if (photos[i + 1]) { ctx.clip(); drawPhoto(ctx, photos[i + 1], x, cy - r, r * 2, r * 2); }
+      ctx.beginPath(); ctx.roundRect(tx, y, tw, ch, 18); ctx.clip();
+      ctx.fillStyle = CARD.point; ctx.fillRect(tx, y, tw, ch);
+      if (photos[i + 1]) drawPhoto(ctx, photos[i + 1], tx, y, tw, ch);
+      // The shade starts above the name, however many lines it takes.
+      const textTop = y + ch - 18 - 34 - nameLines.length * (size + 4);
+      const shade = ctx.createLinearGradient(0, textTop - 50, 0, y + ch);
+      shade.addColorStop(0, "rgba(10, 14, 20, 0)"); shade.addColorStop(0.35, "rgba(10, 14, 20, 0.72)"); shade.addColorStop(1, "rgba(10, 14, 20, 0.9)");
+      ctx.fillStyle = shade; ctx.fillRect(tx, y, tw, ch);
       ctx.restore();
-      ctx.fillStyle = CARD.ink;
-      ctx.fillText(fitName(p.name, personNameW, 600, personSize), x + 68, cy + 10);
-      ctx.fillStyle = CARD.muted; ctx.font = `400 26px ${CARD_FONTS.mono}`; ctx.textAlign = "right";
-      ctx.fillText(pct(p.similarity), x0 + peopleW - 32, cy + 10); ctx.textAlign = "left";
+      ctx.strokeStyle = "rgba(23, 32, 43, 0.12)"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(tx, y, tw, ch, 18); ctx.stroke();
+      ctx.fillStyle = "#ffffff"; ctx.font = `600 ${size}px ${CARD_FONTS.body}`;
+      const by = y + ch - 18;
+      nameLines.forEach((l, n) => ctx.fillText(l, tx + 12, by - 34 - (nameLines.length - 1 - n) * (size + 4)));
+      ctx.font = `500 26px ${CARD_FONTS.mono}`;
+      ctx.fillText(pct(p.similarity), tx + 12, by);
     });
   }
   y += ch + 12;
