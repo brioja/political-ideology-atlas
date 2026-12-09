@@ -42,8 +42,9 @@ if (/^\s*\{/.test(raw)) {
   entries = Object.entries(JSON.parse(raw)).map(([sid, a], i) => ({ where: `"${sid}"`, sid, ...a, line: i + 1 }));
 } else {
   entries = raw.split("\n").map((l, i) => [l, i + 1]).filter(([l]) => l.trim() && !l.startsWith("#")).map(([l, n]) => {
+    // The sources column may be written as a JSON list ("[]", "[\"s1\", \"s4\"]"): spencer-cox, 2026-12-09, "[]" was refused.
     const [sid, value, sources = "", ...rest] = l.split("\t");
-    return { where: `line ${n}`, sid: sid.trim(), value: value === undefined ? undefined : value.trim(), sources: sources.split(",").map((s) => s.trim()).filter(Boolean), rationale: rest.join("\t").trim() };
+    return { where: `line ${n}`, sid: sid.trim(), value: value === undefined ? undefined : value.trim(), sources: sources.replace(/[[\]"']/g, "").split(",").map((s) => s.trim()).filter(Boolean), rationale: rest.join("\t").trim() };
   });
 }
 
