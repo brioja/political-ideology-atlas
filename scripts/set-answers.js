@@ -91,7 +91,7 @@ for (const e of entries) {
   // tool should keep it, not the validator at the end): a line citing both kinds is refused; an answer from actions
   // replaces one from words; words never replace an answer from actions.
   const untagged = PEOPLE && value !== null && !unknown.length ? sources.filter((s) => !["action", "words"].includes(evidenceOf.get(s))) : [];
-  if (untagged.length) bad.push(`source(s) ${untagged.join(", ")} not tagged yet: tag each first with set_fields ({"id": "${untagged[0]}", "evidence": "action"} for what they did, "words" for what they said), then write the answer`);
+  if (untagged.length) bad.push(`source(s) ${untagged.join(", ")} not tagged yet: tag each first with set_fields ({"id": "${untagged[0]}", "evidence": "action"} for what they did, "words" for what they said; a source holding both is listed twice, once per kind, under a new id like s4), then write the answer`);
   if (value !== null && !unknown.length && !untagged.length) {
     const acts = sources.filter((s) => evidenceOf.get(s) === "action"), words = sources.filter((s) => evidenceOf.get(s) === "words");
     const prev = (settled && settled[e.sid]) || (draft.answers || {})[e.sid];
