@@ -4,7 +4,7 @@
 //   node scripts/lane.js --engine codex|claude [--kind people|ideologies] [--lane <name>] [--until HH:MM] [--resumes 6] [--dry]
 //                        [--model sonnet|opus|<codex model>] [--effort high] [--subjects id --compare <git rev>]
 //                        [--subjects id,id --gap-exception "<why> (<maintainer>, <date>)"]
-//   node scripts/lane.js --check [--kind people|ideologies] [--lane <name>] [--until HH:MM] [--model haiku] [--subjects id,id]
+//   node scripts/lane.js --check [--kind people|ideologies|both] [--lane <name>] [--until HH:MM] [--model haiku] [--subjects id,id]
 // --subjects audits only these, in this order, then stops (a test of a change); --gap-exception marks each pass it
 // integrates as exempt from the re-audit gap (validate.js), for a maintainer-approved early pass.
 // --compare <rev> reruns a pass side by side (Brandon, 2026-11-27: Haiku against a Sonnet pass, for cost per answer):
@@ -17,7 +17,8 @@
 // (null, change; keep leaves the answer), validates, and commits, with the lanes' claims, lock and batched pushes. It
 // takes audits under the current rules with answers whose last pass has no check-answers review since, most answers first (those are the ones the
 // site shows, so they are cleaned first; Brandon, 2026-12-08), then newest pass, and passes over subjects recorded as not
-// ideas of what society should be. See "check lane" below.
+// ideas of what society should be. Without --kind it checks both kinds, a person and an ideology in turn, each kind in
+// that order, and the other kind only once one is out (Brandon, 2026-12-09). See "check lane" below.
 // --lane defaults to the tmux window number when the driver runs in tmux (one tmux, one lane per window), else to
 // <engine>-<kind> (Brandon, 2026-11-19 and 11-25); --until stops new subjects and resumes after that local time (default: run until
 // the queue is empty or the driver is stopped; a stop mid-subject keeps the draft, which the next start carries on).
@@ -75,7 +76,7 @@ const CHECK = process.argv.includes("--check");
 let MODEL = arg("--engine") === "codex"
   ? arg("--model") || ((() => { try { return /^model\s*=\s*"([^"]+)"/m.exec(fs.readFileSync(path.join(require("os").homedir(), ".codex", "config.toml"), "utf8"))[1]; } catch { return null; } })())
   : null;
-const ENGINE = arg("--engine", CHECK ? "claude" : undefined), KIND = arg("--kind", "people"), LANE = arg("--lane") || tmuxWindow() || `${CHECK ? "check" : ENGINE}-${KIND}`, RESUMES = +arg("--resumes", 6);
+const ENGINE = arg("--engine", CHECK ? "claude" : undefined), KIND = arg("--kind", CHECK ? "both" : "people"), LANE = arg("--lane") || tmuxWindow() || `${CHECK ? "check" : ENGINE}-${KIND}`, RESUMES = +arg("--resumes", 6);
 const UNTIL = arg("--until"), DRY = process.argv.includes("--dry");
 const SUBJECTS = arg("--subjects") ? arg("--subjects").split(",").filter(Boolean) : null, GAP_EXCEPTION = arg("--gap-exception");
 const COMPARE = arg("--compare");
@@ -93,11 +94,13 @@ const HELP = () => { const l = fs.readFileSync(__filename, "utf8").split("\n"); 
 }
 if (GAP_EXCEPTION && GAP_EXCEPTION.trim().length < 10) { console.error("--gap-exception: say why, and who approved it"); process.exit(1); }
 if (CHECK && (ENGINE !== "claude" || COMPARE || GAP_EXCEPTION)) { console.error("--check runs Claude only, without --compare or --gap-exception"); process.exit(1); }
-if (!["codex", "claude"].includes(ENGINE) || !["people", "ideologies"].includes(KIND) || (UNTIL && !/^\d\d:\d\d$/.test(UNTIL))) {
+if (!["codex", "claude"].includes(ENGINE) || !["people", "ideologies", ...(CHECK ? ["both"] : [])].includes(KIND) || (UNTIL && !/^\d\d:\d\d$/.test(UNTIL))) {
   console.error(HELP());
   process.exit(1);
 }
-const PEOPLE = KIND === "people", PUSH_MINUTES = 60, BOOKS_EVERY = 5, FIX_ROUNDS = 3;
+// A check lane on both kinds sets PEOPLE to the kind of the subject in hand (checkLoop).
+let PEOPLE = KIND === "people";
+const PUSH_MINUTES = 60, BOOKS_EVERY = 5, FIX_ROUNDS = 3;
 const deadline = UNTIL ? (() => { const d = new Date(); d.setHours(+UNTIL.slice(0, 2), +UNTIL.slice(3), 0, 0); return d.getTime(); })() : Infinity;
 const timeLeft = () => Date.now() < deadline;
 // Graceful stop: touch scratchpad/lane-out/<lane>/STOP (this lane) or scratchpad/lane-out/STOP (every lane). The
@@ -982,16 +985,24 @@ function checkDue(id) {
   return lastCheck(a) >= pass ? null : pass;
 }
 const answeredCount = (id) => { try { return Object.values(JSON.parse(fs.readFileSync(auditPath(id), "utf8")).answers || {}).filter(known).length; } catch { return 0; } };
+// One queue per kind, filled when first needed; PEOPLE says which.
+const CHECK_KINDS = KIND === "both" ? ["people", "ideologies"] : [KIND], checkQueues = {};
 let checkQueue = null;
 function nextCheckQueue() {
-  if (checkQueue) return;
+  const kind = PEOPLE ? "people" : "ideologies";
+  if (checkQueues[kind]) { checkQueue = checkQueues[kind]; return; }
   const dir = path.dirname(auditPath("x"));
-  checkQueue = fs.readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5))
+  checkQueue = checkQueues[kind] = fs.readdirSync(dir).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5))
     .map((id) => [id, checkDue(id)]).filter(([, d]) => d).map(([id, d]) => [id, d, answeredCount(id)])
     .sort((x, y) => y[2] - x[2] || y[1].localeCompare(x[1]) || x[0].localeCompare(y[0])).map(([id]) => id);
 }
 function nextCheck() {
-  if (SUBJECTS) return SUBJECTS.find((id) => !tried.has(id) && !integrated.has(id)) || null;
+  if (SUBJECTS) {
+    const id = SUBJECTS.find((x) => !tried.has(x) && !integrated.has(x)) || null;
+    // A subject's kind is the folder its audit is in (people first, as a lone --kind would have it).
+    if (id && KIND === "both") PEOPLE = fs.existsSync(require("./lib").personPath(id));
+    return id;
+  }
   // This lane's own claims first: a check a stopped run left, carried on from its verdicts.
   for (const f of fs.readdirSync(OUT)) {
     const id = f.endsWith(".claim") ? f.slice(0, -6) : null;
@@ -1066,16 +1077,28 @@ function applyCheck(id) {
     return `${a.name || id}: ${counts}`;
   }));
 }
+// The next subject, a kind in turn when the lane checks both: the kind after the last one's first, the other if it has none.
+let lastKind = -1;
+function nextCheckAnyKind() {
+  if (SUBJECTS) return nextCheck();
+  for (let i = 1; i <= CHECK_KINDS.length; i++) {
+    const k = (lastKind + i) % CHECK_KINDS.length;
+    PEOPLE = CHECK_KINDS[k] === "people";
+    const id = nextCheck();
+    if (id) { lastKind = k; return id; }
+  }
+  return null;
+}
 async function checkLoop() {
-  let count = 0;
+  let count = 0, ideologies = 0;
   log(`check lane ${LANE} (claude, ${CLAUDE_MODEL}, ${EFFORT} effort, ${KIND}) started${UNTIL ? `, until ${UNTIL}` : ""}`);
   maybePush();
   while (timeLeft()) {
     await settle();
     if (stopRequested()) { log("stopping before the next subject"); break; }
-    const id = timed("pick", nextCheck);
+    const id = timed("pick", nextCheckAnyKind);
     if (!id) { log("queue empty"); break; }
-    log(`check ${id}`);
+    log(`check ${id}${KIND === "both" ? ` (${PEOPLE ? "person" : "ideology"})` : ""}`);
     // Saved copies of cited sources that have none, as before an audit session (ayn-rand, 2026-12-08: audited before
     // save-sources.js existed, none of its 68 sources had a copy, and the check gave no verdict at all).
     timed("prepare", () => { for (const r of require("./save-sources").saveSources(id, auditPath(id))) log(`${id}: ${r.source} had no saved copy: ${r.result}`); });
@@ -1085,9 +1108,11 @@ async function checkLoop() {
     integrated.add(id);
     log(`done ${id} (${done}), ${placement(id)}`);
     count++;
+    if (!PEOPLE) ideologies++;
     maybePush();
   }
-  if (!PEOPLE && count) signal();
+  PEOPLE = false;
+  if (ideologies) signal();
   if (pushDue(true)) locked(() => push(!otherDrivers()));
   log("driver finished");
   process.exit(0);
@@ -1097,7 +1122,10 @@ async function checkLoop() {
 const settle = () => new Promise((r) => setTimeout(r, 100));
 // --dry: print the subject this lane would take and exit.
 // With --check: the number due and the first ten, with their last pass.
-if (DRY && CHECK) { nextCheckQueue(); console.log(`${checkQueue.length} due\n${checkQueue.slice(0, 10).map((id) => `${checkDue(id)} ${id}`).join("\n")}`); process.exit(0); }
+if (DRY && CHECK) {
+  for (const k of CHECK_KINDS) { PEOPLE = k === "people"; nextCheckQueue(); console.log(`${k}: ${checkQueue.length} due\n${checkQueue.slice(0, 10).map((id) => `${checkDue(id)} ${id}`).join("\n")}`); }
+  process.exit(0);
+}
 if (DRY) { console.log(nextSubject()); process.exit(0); }
 // --messages <id>: print what the driver would send a session on that subject (its first message, the resume and a fix
 // round, the system prompt a Claude session gets) and exit, changing nothing. test.js reads it to check what reaches a
