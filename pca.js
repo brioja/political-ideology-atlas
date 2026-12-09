@@ -4,17 +4,19 @@
 
 function symmetricEigen(matrix) {
   const n = matrix.length;
-  const V = matrix.map((row) => Float64Array.from(row));
+  // Stored transposed (W[j][i] is the textbook W[j][i]): the loops below walk V by column, so they walk W by row,
+  // which keeps them in cache. Same arithmetic in the same order as the textbook form, so the same results.
+  const W = Array.from({ length: n }, (_, j) => Float64Array.from(matrix, (row) => row[j]));
   const d = new Float64Array(n), e = new Float64Array(n);
 
   // tred2
-  for (let j = 0; j < n; j++) d[j] = V[n - 1][j];
+  for (let j = 0; j < n; j++) d[j] = W[j][n - 1];
   for (let i = n - 1; i > 0; i--) {
     let scale = 0, h = 0;
     for (let k = 0; k < i; k++) scale += Math.abs(d[k]);
     if (scale === 0) {
       e[i] = d[i - 1];
-      for (let j = 0; j < i; j++) { d[j] = V[i - 1][j]; V[i][j] = 0; V[j][i] = 0; }
+      for (let j = 0; j < i; j++) { d[j] = W[j][i - 1]; W[j][i] = 0; W[i][j] = 0; }
     } else {
       for (let k = 0; k < i; k++) { d[k] /= scale; h += d[k] * d[k]; }
       let f = d[i - 1];
@@ -26,9 +28,9 @@ function symmetricEigen(matrix) {
       for (let j = 0; j < i; j++) e[j] = 0;
       for (let j = 0; j < i; j++) {
         f = d[j];
-        V[j][i] = f;
-        g = e[j] + V[j][j] * f;
-        for (let k = j + 1; k <= i - 1; k++) { g += V[k][j] * d[k]; e[k] += V[k][j] * f; }
+        W[i][j] = f;
+        g = e[j] + W[j][j] * f;
+        for (let k = j + 1; k <= i - 1; k++) { g += W[j][k] * d[k]; e[k] += W[j][k] * f; }
         e[j] = g;
       }
       f = 0;
@@ -37,29 +39,29 @@ function symmetricEigen(matrix) {
       for (let j = 0; j < i; j++) e[j] -= hh * d[j];
       for (let j = 0; j < i; j++) {
         f = d[j]; g = e[j];
-        for (let k = j; k <= i - 1; k++) V[k][j] -= f * e[k] + g * d[k];
-        d[j] = V[i - 1][j];
-        V[i][j] = 0;
+        for (let k = j; k <= i - 1; k++) W[j][k] -= f * e[k] + g * d[k];
+        d[j] = W[j][i - 1];
+        W[j][i] = 0;
       }
     }
     d[i] = h;
   }
   for (let i = 0; i < n - 1; i++) {
-    V[n - 1][i] = V[i][i];
-    V[i][i] = 1;
+    W[i][n - 1] = W[i][i];
+    W[i][i] = 1;
     const h = d[i + 1];
     if (h !== 0) {
-      for (let k = 0; k <= i; k++) d[k] = V[k][i + 1] / h;
+      for (let k = 0; k <= i; k++) d[k] = W[i + 1][k] / h;
       for (let j = 0; j <= i; j++) {
         let g = 0;
-        for (let k = 0; k <= i; k++) g += V[k][i + 1] * V[k][j];
-        for (let k = 0; k <= i; k++) V[k][j] -= g * d[k];
+        for (let k = 0; k <= i; k++) g += W[i + 1][k] * W[j][k];
+        for (let k = 0; k <= i; k++) W[j][k] -= g * d[k];
       }
     }
-    for (let k = 0; k <= i; k++) V[k][i + 1] = 0;
+    for (let k = 0; k <= i; k++) W[i + 1][k] = 0;
   }
-  for (let j = 0; j < n; j++) { d[j] = V[n - 1][j]; V[n - 1][j] = 0; }
-  V[n - 1][n - 1] = 1;
+  for (let j = 0; j < n; j++) { d[j] = W[j][n - 1]; W[j][n - 1] = 0; }
+  W[n - 1][n - 1] = 1;
   e[0] = 0;
 
   // tql2
@@ -97,9 +99,9 @@ function symmetricEigen(matrix) {
           p = c * d[i] - s * g;
           d[i + 1] = h + s * (c * g + s * d[i]);
           for (let k = 0; k < n; k++) {
-            h = V[k][i + 1];
-            V[k][i + 1] = s * V[k][i] + c * h;
-            V[k][i] = c * V[k][i] - s * h;
+            h = W[i + 1][k];
+            W[i + 1][k] = s * W[i][k] + c * h;
+            W[i][k] = c * W[i][k] - s * h;
           }
         }
         p = (-s * s2 * c3 * el1 * e[l]) / dl1;
@@ -111,8 +113,8 @@ function symmetricEigen(matrix) {
     e[l] = 0;
   }
 
-  // Columns of V are eigenvectors; return them sorted by eigenvalue, largest first.
-  return Array.from(d, (value, i) => ({ value: Math.max(value, 0), vector: V.map((r) => r[i]) }))
+  // Columns of V (rows of W) are eigenvectors; return them sorted by eigenvalue, largest first.
+  return Array.from(d, (value, i) => ({ value: Math.max(value, 0), vector: Array.from(W[i]) }))
     .sort((x, y) => y.value - x.value);
 }
 

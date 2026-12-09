@@ -11,7 +11,7 @@
 //   Active statements: tested against lines refit without that statement (leave-one-out), so a
 //   statement doesn't get credit for a line it helped make. One refit per statement: the covariance
 //   is computed once (leaving a statement out only drops its row and column), and the refits run in
-//   worker threads, one per core. Each test's shuffles start where the serial run's would, so the
+//   worker threads, one per physical core. Each test's shuffles start where the serial run's would, so the
 //   results don't depend on the number of workers.
 // This is the bank's test 2 (audits/statements/STANDARD.md): candidates that pass are promoted,
 // active statements that fail are demoted to candidates. A candidate answered by too few ideologies
@@ -139,7 +139,9 @@ async function signal({ candidatesOnly = false, progress = false } = {}) {
     return task;
   });
   const { cov, centered } = covariance(ideologies.map((i) => i.profile));
-  const workers = Math.min(require("os").availableParallelism(), tasks.length);
+  // One worker per physical core: a second thread on a core's SMT sibling adds no speed to this floating-point loop,
+  // only CPU time (2026-12-09, 16-core 5950X: 32 workers 30 s wall / 746 s CPU, 16 workers 31 s / 422 s).
+  const workers = Math.min(Math.max(1, Math.floor(require("os").availableParallelism() / 2)), tasks.length);
   let done = 0;
   const parts = await Promise.all(Array.from({ length: workers }, (_, w) => new Promise((resolve, reject) => {
     const worker = new Worker(__filename, { workerData: { cov, centered, K, tasks: tasks.filter((_, t) => t % workers === w) } });

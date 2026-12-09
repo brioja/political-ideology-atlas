@@ -71,11 +71,17 @@ FILTER NOT EXISTS { ?w wdt:P31 wd:Q13442814 } } GROUP BY ?a`);
 function fit(X, y, lambda, iters = 1500) {
   const d = X[0].length; let w = new Array(d).fill(0), b = 0;
   const n = X.length, lr = 0.5;
+  // Plain loops over typed rows (2026-12-09: the reduce closure made this 50 of the step's 64 s); the sums are added
+  // in the same order as before, so the fit is the same.
+  const R = X.map((x) => Float64Array.from(x)), gw = new Float64Array(d);
   for (let it = 0; it < iters; it++) {
-    const gw = new Array(d).fill(0); let gb = 0;
+    gw.fill(0); let gb = 0;
     for (let i = 0; i < n; i++) {
-      const z = b + X[i].reduce((s, x, j) => s + x * w[j], 0), p = 1 / (1 + Math.exp(-z)), e = p - y[i];
-      for (let j = 0; j < d; j++) gw[j] += e * X[i][j];
+      const x = R[i];
+      let s = 0;
+      for (let j = 0; j < d; j++) s += x[j] * w[j];
+      const z = b + s, p = 1 / (1 + Math.exp(-z)), e = p - y[i];
+      for (let j = 0; j < d; j++) gw[j] += e * x[j];
       gb += e;
     }
     for (let j = 0; j < d; j++) w[j] -= lr * (gw[j] / n + lambda * w[j]);
