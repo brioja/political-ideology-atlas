@@ -22,6 +22,12 @@ function checker(id, draft, corpusFile) {
   const corpusText = corpusFile && fs.existsSync(corpusFile) ? quoteNorm(fs.readFileSync(corpusFile, "utf8")) : "";
   const fromCorpus = new Set();
   const check = (sid, quote) => {
+    // Several ids ("s7,b11", as an answer's sources column) or a shared file's label ("s4/b24", as passages prints it):
+    // the quote is found if any of them holds it (david-pocock, 2026-12-09).
+    if (!/^https?:\/\//.test(sid) && /[,\/]/.test(sid)) {
+      const ids = sid.split(/[,\/]/).map((x) => x.trim()).filter(Boolean), whys = ids.map((x) => check(x, quote));
+      return whys.some((w) => !w) ? null : ids.map((x, k) => `${x}: ${whys[k]}`).join("; ");
+    }
     const why = savedCheck(sid, quote);
     if (!why || !corpusText || /^not a source|^quote missing/.test(why)) return why;
     if (corpusText.includes(` ${quoteNorm(quote).trim()} `)) { fromCorpus.add(quote); return null; }

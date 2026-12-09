@@ -141,6 +141,10 @@ const resolve = (x, skipUnsaved = false) => [...new Set((whole(String(x)) ? [Str
       const near = [LIB, BOOKS].flatMap((d) => { try { return fs.readdirSync(d).filter((n) => /\.txt$/i.test(n) && n.toLowerCase().includes(stem)).map((n) => path.join(d, n)); } catch { return []; } });
       // One match in the subject's own folders is taken from 6 characters (dominion-theology, 2026-12-01: "James Aho").
       if (near.length === 1 && stem.length >= 6) return near;
+      // A saved file's name is cut short (about 70 characters): a longer name it begins is that file (james-comer,
+      // 2026-12-09: the page's full slug given).
+      const cut = [LIB, BOOKS].flatMap((d) => { try { return fs.readdirSync(d).filter((n) => /\.txt$/i.test(n) && n.length >= 40 && stem.startsWith(n.replace(/\.txt$/i, "").toLowerCase())).map((n) => path.join(d, n)); } catch { return []; } });
+      if (!near.length && cut.length === 1) return cut;
       // A file named exactly <stem>.txt is taken at any length (chiang-ching-kuo, 2026-12-09: "crs" for crs.txt).
       const exact = near.filter((f) => path.basename(f).toLowerCase() === `${stem}.txt`);
       if (exact.length === 1) return exact;
