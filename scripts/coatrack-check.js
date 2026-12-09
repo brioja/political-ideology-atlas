@@ -55,13 +55,18 @@ function rawSourceText(id, url) {
   const ix = path.join(dir, "index.json");
   let items = [];
   try { const j = JSON.parse(fs.readFileSync(ix, "utf8")); items = Array.isArray(j) ? j : j.files || []; } catch {}
-  const texts = items.filter((it) => it && it.file && sameUrl(it.url, url))
+  const item = archiveItem(url);
+  const texts = items.filter((it) => it && it.file && (sameUrl(it.url, url) || (item && archiveItem(it.url) === item)))
     .map((it) => { try { return readText(path.join(dir, it.file)); } catch { return null; } }).filter(Boolean);
   // A downloaded book counts with a saved page for the same URL (scientific-communism, 2026-12-08: the saved copies
   // were archive.org landing pages, menus and metadata, and every quote from the books failed).
   const book = bookText(id, url);
   return texts.length || book ? [...texts, book].filter(Boolean).join(" ") : null;
 }
+// An archive.org item's pages and files are one source: a book cited by its /details/ page also counts with the text saved
+// from its /download/ or /stream/ URL (georges-bataille, 2026-12-09: the saved details page was 7 KB of metadata, the
+// book's OCR text was saved apart from it, and every quote from it failed).
+const archiveItem = (url) => { const m = /^https?:\/\/(?:www\.)?archive\.org\/(?:details|download|stream)\/([^/?#]+)/i.exec(String(url || "")); return m ? m[1].toLowerCase() : null; };
 // A downloaded book cited by its archive.org page, as the lane tells sessions to (neurodiversity, 2026-11-30: the
 // page had no saved copy, so the session cited the download URL instead): its text in the books folder.
 const BOOK_DIRS = ["ideology-books", "people-books"].map((d) => path.join(require("os").homedir(), ".cache", "political-ideology-atlas", "corpora", d));

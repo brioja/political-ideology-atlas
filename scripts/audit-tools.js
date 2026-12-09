@@ -520,7 +520,8 @@ async function callTool(name, input) {
   // a stray "args2" and searched every text).
   // On a tool that takes only "args", a stray key is folded in where its meaning is plain, and refused otherwise
   // (252 refusals open in tool-errors.tsv on 2026-12-08, mostly Haiku check sessions): a placeholder ("args_note": "x",
-  // "args_extra": []) is dropped; an option the tool's usage names ("--brief": "8", "--in": "s1,s3", "brief": "true")
+  // "args_extra": []) is dropped; an option the tool's usage names ("--brief": "8", "--in": "s1,s3", "brief": "true"; with
+// the placeholder "x", the option alone: jean-jacques-dessalines, 2026-12-09, "--counts-only": "x" read x as a patterns file)
   // and an "args2"-style list of options (["--brief"]) go on the end of args.
   if (t.schema && Object.keys(t.schema).join() === "args" && Array.isArray((input || {}).args) && Object.keys(input).length > 1) {
     const usage = t.help ? (usageOf[name] ??= help(path.join(__dirname, t.help))) : "", more = [];
@@ -532,7 +533,7 @@ async function callTool(name, input) {
       if (/^args/.test(k) && (val === "" || val === "x" || val === "[]" || (Array.isArray(val) && !val.length) || val === null)) continue;
       if (/^args/.test(k) && [].concat(val).every((x) => typeof x === "string" && /^--?[a-z][\w-]*$/.test(x.trim()))) { more.push(...[].concat(val).map((x) => x.trim())); continue; }
       if (known && (typeof val === "string" || typeof val === "number" || typeof val === "boolean")) {
-        const flagOnly = val === true || val === "" || val === "true" || String(val) === opt || /^</.test(String(val));
+        const flagOnly = val === true || val === "" || val === "true" || val === "x" || String(val) === opt || /^</.test(String(val));
         if (val !== false && val !== "false") more.push(opt, ...(flagOnly ? [] : [String(val)]));
         continue;
       }
