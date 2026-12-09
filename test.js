@@ -464,7 +464,8 @@ for (const kind of ["--ideologies", "--people"]) {
 // should be"; scripts/ideology-precheck.js already keeps it out of the pre-check). Checked: the driver's messages
 // (lane.js --messages), the system prompt, each lane's docs (their names and text) and tool list (audit-tools.js
 // --sandbox), and what the hooks a Claude session's tools pass through can print (their code, less comments and regex literals). Not checked: the subject's own names, source texts,
-// and the repo's and cache's paths (~/.cache/political-ideology-atlas/, its ideology-books corpus).
+// statement texts (one-party-rule's "the right ideology" uses the everyday sense; the leak was the project's own
+// meaning of the word, not the word in a position, Brandon, 2026-12-09) and the repo's and cache's paths (~/.cache/political-ideology-atlas/, its ideology-books corpus).
 {
   const path = require("path"), { execFileSync } = require("child_process"), lib = require("./scripts/lib");
   const WORD = /ideolog/i, PATHS = /[~\w./-]*political[-_]ideology[-_](atlas|test)[\w./-]*|\bideology-books\b/g;
