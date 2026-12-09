@@ -459,6 +459,37 @@ for (const kind of ["--ideologies", "--people"]) {
   const { WORDING, WORDING_REASONS } = require("./scripts/lib");
   for (const w of [...WORDING.errors, ...WORDING.warnings, ";", "more", "less", "fewer", "second sentence"]) assert.ok(WORDING_REASONS[w], `wording mark "${w}" has no reason in WORDING_REASONS (scripts/lib.js)`);
 }
+// What reaches an audit session's sandbox never says "ideology" in any form (Brandon, 2026-12-09: the word confuses
+// the models, which judged entries by the label instead of the definition, "a set of political ideas of what society
+// should be"; scripts/ideology-precheck.js already keeps it out of the pre-check). Checked: the driver's messages
+// (lane.js --messages), the system prompt, each lane's docs (their names and text) and tool list (audit-tools.js
+// --sandbox), and what the hooks a Claude session's tools pass through can print (their code, less comments and regex literals). Not checked: the subject's own names, source texts,
+// and the repo's and cache's paths (~/.cache/political-ideology-atlas/, its ideology-books corpus).
+{
+  const path = require("path"), { execFileSync } = require("child_process"), lib = require("./scripts/lib");
+  const WORD = /ideolog/i, PATHS = /[~\w./-]*political[-_]ideology[-_](atlas|test)[\w./-]*|\bideology-books\b/g;
+  const person = lib.peopleCatalog()[0].id, idea = "leninism";
+  const names = [idea, ...lib.wikipediaOtherNames(idea), ...require("./scripts/coatrack-check").countedTranslations(idea), (lib.catalog().find((e) => e.id === idea) || {}).name].filter(Boolean).sort((a, b) => b.length - a.length);
+  const hits = [];
+  const scan = (where, text) => {
+    let t = text.replace(PATHS, "");
+    for (const n of names) t = t.split(n).join("");
+    t.split("\n").forEach((l, i) => { if (WORD.test(l)) hits.push(`${where}:${i + 1}: ${l.trim().slice(0, 140)}`); });
+  };
+  const run = (args, env) => execFileSync("node", args, { cwd: __dirname, encoding: "utf8", env: { ...process.env, ...env }, maxBuffer: 1 << 26 });
+  for (const [kind, id] of [["ideologies", idea], ["people", person]]) for (const engine of ["claude", "codex"])
+    scan(`lane.js --messages (${engine} ${kind})`, run(["scripts/lane.js", "--engine", engine, "--kind", kind, "--lane", "sandbox-test", "--messages", id]));
+  const docs = new Set();
+  for (const [id, env] of [[idea, {}], [person, { AUDIT_PEOPLE: "1" }], [idea, { AUDIT_MODE: "check" }], [person, { AUDIT_PEOPLE: "1", AUDIT_MODE: "check" }]]) {
+    const box = JSON.parse(run(["scripts/audit-tools.js", "--sandbox"], { AUDIT_ID: id, AUDIT_DRAFT: `scratchpad/sandbox-test/${id}.json`, AUDIT_PEOPLE: "", AUDIT_MODE: "", ...env }));
+    for (const t of box.tools) scan(`tool ${t.name}${env.AUDIT_MODE ? " (check)" : ""}`, `${t.name}\n${t.description}\n${JSON.stringify(t.inputSchema)}`);
+    for (const d of box.docs) docs.add(d);
+  }
+  for (const d of docs) { scan("doc name", d); scan(`audits/${d}`, fs.readFileSync(path.join(__dirname, "audits", d), "utf8")); }
+  for (const f of fs.readdirSync(path.join(__dirname, ".claude", "hooks")).filter((f) => f.endsWith(".js")))
+    scan(`.claude/hooks/${f}`, fs.readFileSync(path.join(__dirname, ".claude", "hooks", f), "utf8").split("\n").map((l) => (/^\s*\/\//.test(l) ? "" : l.replace(/(?<=[=(,:|]\s*)\/(?:\\.|\[[^\]\n]*\]|[^/\n\\[])+\/[a-z]*/g, ""))).join("\n"));
+  assert(!hits.length, `what reaches an audit session says "ideology" (${hits.length}); say what it means, "a set of ideas", "the subject":\n${hits.join("\n")}`);
+}
 // Agent prompts state only the behavior wanted: a sentence excusing a failed check, saying what no later step will do,
 // or forbidding a shortcut past a check plants that idea and agents follow it (Brandon, 2026-11-19: lanes read "failing the uncertainty rule is an
 // acceptable outcome" and stopped researching).

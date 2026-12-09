@@ -33,7 +33,7 @@ agents too. This file adds what matters when running audits.
 ## Audit rules
 
 - Rules on evidence (sources, answers, uncertainty) live once, in
-  `audits/AUDIT_RULES.md`, for ideologies and people alike. `PROMPT_IDEOLOGIES.md` and `PROMPT_PEOPLE.md` add
+  `audits/AUDIT_RULES.md`, for ideologies and people alike. `PROMPT_IDEAS.md` and `PROMPT_PEOPLE.md` add
   only what is specific to their subject. Put a new evidence rule in AUDIT_RULES.md so both get it.
 - Rules in `audits/*.md` are the maintainer's decisions; check `git log` before changing one. The files
   auditors read carry no names or dates (they clutter the auditor's prompt): put who and why in the commit.
@@ -72,7 +72,8 @@ agents too. This file adds what matters when running audits.
   session's mistakes, and fetches that failed even through the Wayback Machine when the session used other sources.
   A line stays only while it still needs work, so the next agent doesn't go over it again.
 - Work through `scratchpad/lane-out/session-issues.tsv` (the sessions' `report_issue`) the same way: fix tool problems,
-  take unclear instructions to the maintainer, and clear each line once it is fixed or answered. Lines left in place
+  take unclear instructions to the maintainer, and clear each line once it is fixed or answered. Not issues, cleared as they come: whether a source shows the subject's position (the session judges it;
+  no rule for it), and the naming check refusing a source that never names the subject. Lines left in place
   are reported again as open.
 - Work through `scratchpad/lane-out/slow-steps.tsv` (lane steps over their CPU budget, `scripts/lane.js` CPU_BUDGET):
   profile the step (`node --cpu-prof`), take out the work it repeats or doesn't need, and clear its lines.

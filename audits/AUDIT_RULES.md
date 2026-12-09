@@ -1,10 +1,10 @@
-# Audit rules (ideologies and people)
+# Audit rules (sets of ideas and people)
 
-These rules apply to every audit: ideologies (`audits/PROMPT_IDEOLOGIES.md`) and people (`audits/PROMPT_PEOPLE.md`).
+These rules apply to every audit: sets of ideas (`audits/PROMPT_IDEAS.md`) and people (`audits/PROMPT_PEOPLE.md`).
 Those prompts add only what is specific to their subject and never loosen a rule here. A change to
 how evidence is judged goes in this file, so both kinds of audit get it.
 
-"The subject" below is the ideology or the person being audited. The audit file records that it follows these rules
+"The subject" below is the set of ideas or the person being audited. The audit file records that it follows these rules
 with `"rules": 8` (the driver writes it). (Rules 2 allowed marked inferences; rules 3 has none;
 rules 4 tags every source as actions or words; rules 5 accounts for every one of a person's own books
 in the local library; rules 6 accounts for every text known to exist by a person and lists every source
@@ -160,22 +160,22 @@ free trade, not about markets in general.
   its type: the subject's own votes, laws, acts, speeches, writings, interviews and posts answer only
   the statements they settle.
 - **No coatracks.** (Checked by `scripts/coatrack-check.js`, run by validate.js.) A coatrack hangs another subject's positions on this one: another movement,
-  organisation, party or person (a relative, an employer), or a broader, narrower or related ideology,
+  organisation, party or person (a relative, an employer), or a broader, narrower or related set of ideas,
   used as if its sources were the subject's. Sources about a related subject don't answer for the
   subject, in either direction: secularism's not for Jewish secularism, nor a member movement's for
   the name it belongs to (the Iron Guard's programme not for national mysticism), nor American Jewish
   secularism's for Jewish secularism as a whole; a party's not for one of its members, nor a
   government's for the monarch or head of state who only signed or proclaimed its measures on advice
   (their position is what they drove or said themselves), nor one
-  organisation's or several organisations' platform for an ideology they share (organisations can agree
-  on something that isn't part of the ideology). Nor is an organisation tied to an
-  ideology the way a key figure is: its platform keeps changing under the same name, so a source tying it to
-  the ideology can't vouch for platforms written later, while a person's works stay what they were. An organisation's or thinker's own
-  account of what the ideology is, its tenets as they define them, is one of the ideology's defining
+  organisation's or several organisations' platform for a set of ideas they share (organisations can agree
+  on something that isn't part of the subject). Nor is an organisation tied to a
+  set of ideas the way a key figure is: its platform keeps changing under the same name, so a source tying it to
+  the subject can't vouch for platforms written later, while a person's works stay what they were. An organisation's or thinker's own
+  account of what the subject is, its tenets as they define them, is one of the subject's defining
   sources (the DSA's account of democratic socialism counts; the DSA's platform
-  doesn't). A passage counts when its author presents it as a tenet or requirement of the ideology; a
+  doesn't). A passage counts when its author presents it as a tenet or requirement of the subject; a
   proposed measure, a current campaign or an organisational choice doesn't become one by appearing in a
-  declaration or an article about what the ideology is. Only the subject's own sources
+  declaration or an article about what the subject is. Only the subject's own sources
   answer, and without them the answer is `null`. Where the subject's own sources take opposite positions on the same question, it
   is a split (0).
 - **Sources count by what they are, not by who publishes them.** Anyone's account of what the subject
@@ -187,8 +187,8 @@ free trade, not about markets in general.
   from the record alone and leave their words on it out entirely, whether they agree with it or not
   (elections rigged or cancelled while praising pluralism; deficits signed into law while condemning
   them). Words answer a statement only where there is no record on it. A record that itself points
-  both ways is 0. Only people have a record; an ideology answers from what its sources say it holds
-  (PROMPT_IDEOLOGIES.md section 3).
+  both ways is 0. Only people have a record; a set of ideas answers from what its sources say it holds
+  (PROMPT_IDEAS.md section 3).
   Words never set aside an action. Tag each of a person's sources as their actions or words; a source
   holding both (a biography with a speech and a law, a day of the Congressional Record with a speech
   and a roll call) is listed twice, once per kind. `validate.js` enforces how they combine.

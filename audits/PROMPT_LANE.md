@@ -7,11 +7,11 @@ this file.
 
 ## Which subject
 
-Audit the id the driver gives you, person or ideology.
+Audit the id the driver gives you, person or set of ideas.
 
 ## For each subject
 
-1. Follow `audits/AUDIT_RULES.md` and `audits/PROMPT_IDEOLOGIES.md` (ideology) or `audits/PROMPT_PEOPLE.md`
+1. Follow `audits/AUDIT_RULES.md` and `audits/PROMPT_IDEAS.md` (set of ideas) or `audits/PROMPT_PEOPLE.md`
    (person) exactly, with `{{id}}`, `{{name}}` and the other fields taken from the next.js output
    or the catalog. Answer the statements the driver's message lists, from the texts it names.
 2. The driver adds the date, the rules version and the model fields after the session.
@@ -44,7 +44,7 @@ Audit the id the driver gives you, person or ideology.
   (`{"id": "s4", "remove": true}` removes one; Wikipedia and sites built from it, such as Grokipedia, are refused). It checks the result as the driver will and writes nothing if that shows an
   error the draft didn't have; unanswered statements aren't its errors, only their count is shown. Add `--people` for a person's draft.
 - `node scripts/wiki.js "<title or URL>"` prints a Wikipedia article as plain text, from the project's cache.
-  `--html` gives the rendered HTML, `--links` its "See also" links and infobox "Ideology" rows, `--info
+  `--html` gives the rendered HTML, `--links` its "See also" links and the doctrines its infobox lists, `--info
   "<title>|<title>"` canonical titles and infobox types, `--search "<words>"` matching titles.
 - `node scripts/wiki.js --redirects "<article>"` lists the redirects to an article with their categories
   (alternative name, subtopic and so on).

@@ -41,8 +41,8 @@ const MAX_OUT = 40000;
 // <id>.corpus.txt beside the draft, and set-verdicts.js checks a quote there when the source's saved copy lacks it.
 const CHECK = process.env.AUDIT_MODE === "check";
 const ANSWERS_LIST = DRAFT.replace(/\.json$/, ".answers.txt");
-const DOCS = CHECK ? ["PROMPT_CHECK_ANSWERS.md", "AUDIT_RULES.md", PEOPLE ? "PROMPT_PEOPLE.md" : "PROMPT_IDEOLOGIES.md"]
-  : ["PROMPT_LANE.md", "AUDIT_RULES.md", ...(PEOPLE ? ["PROMPT_PEOPLE.md"] : ["PROMPT_IDEOLOGIES.md", "IDEOLOGY_STANDARD.md", "namesakes.json", "statements/STANDARD.md", "PROMPT_STATEMENTS.md"])];
+const DOCS = CHECK ? ["PROMPT_CHECK_ANSWERS.md", "AUDIT_RULES.md", PEOPLE ? "PROMPT_PEOPLE.md" : "PROMPT_IDEAS.md"]
+  : ["PROMPT_LANE.md", "AUDIT_RULES.md", ...(PEOPLE ? ["PROMPT_PEOPLE.md"] : ["PROMPT_IDEAS.md", "namesakes.json", "statements/STANDARD.md", "PROMPT_STATEMENTS.md"])];
 const READ_ROOTS = CHECK ? [path.join(ROOT, "scratchpad", "sources", ID), HELPERS, CORPORA, ...DOCS.map((f) => path.join(ROOT, "audits", f)), ANSWERS_LIST]
   : [path.join(ROOT, "scratchpad", "sources", ID), HELPERS, CORPORA, ...DOCS.map((f) => path.join(ROOT, "audits", f)), STATEMENTS];
 const DENY = [path.join(CORPORA, "tools")];
@@ -372,7 +372,7 @@ const TOOLS = {
   // Described here rather than by their --help (2026-12-02): that names --dir and --people, which the server adds, and
   // drop-source's --null-all, the driver's cleanup (sessions passed --dir 20 times and --null-all 21). Keep these in
   // step with the scripts' help.
-  tie_source: { description: "Looks for a way to tie a source to the subject (the \"isn't tied to the ideology\" error): where its saved copy names the subject, passages in the saved pages and local corpora that name it near a name of the subject, and how often the defining sources name it by title. It lists what it finds, with quotes; whether one really ties the source is yours to judge. Pass the source id as args.", schema: { args: ARGS }, required: ["args"], call: ({ args }) => node("tie-source.js", [ID, ...args, ...draftDir, ...peopleFlag]) },
+  tie_source: { description: "Looks for a way to tie a source to the subject (the \"isn't tied to the subject\" error): where its saved copy names the subject, passages in the saved pages and local corpora that name it near a name of the subject, and how often the defining sources name it by title. It lists what it finds, with quotes; whether one really ties the source is yours to judge. Pass the source id as args.", schema: { args: ARGS }, required: ["args"], call: ({ args }) => node("tie-source.js", [ID, ...args, ...draftDir, ...peopleFlag]) },
   drop_source: { description: "Takes a source that can't be tied to the subject out of the answers. It runs tie_source first and stops if that finds anything; add --none-fit once you've read what it found and none of it ties the source. An answer with other sources keeps its value and rationale; one the source alone supported is nulled. It lists every rationale that still names the source, to rewrite from the sources the answer cites. Pass the source id (and --none-fit) as args.", schema: { args: ARGS }, required: ["args"],
     call: ({ args }) => args.includes("--null-all") ? { error: "--null-all is the driver's cleanup, not this tool's: pass the source id, and --none-fit once you've read what tie_source found" } : node("drop-source.js", [ID, ...args, ...draftDir, ...peopleFlag]) },
   corpus: {
@@ -464,7 +464,7 @@ if (!PEOPLE && !hasColor) TOOLS.set_color = {
   // The format and rule are in the description too: sessions past a context reset had lost the task message and didn't
   // call it (larouche-movement, fourth-reich, mixed-economy, agenda-47 and 3 more, 2026-12-05..08), and grey guesses
   // failed validate.js with a rule in CONTRIBUTING.md they can't open (supersessionism, anti-white-racism, secession).
-  description: 'Writes the ideology\'s color entry, a JSON object: {"colors": [{"name": "green", "hex": "#2E8B57"}], "basis": "flag | party | symbol | known | inherited | guess", "source": "<url, if any>", "note": "<what the color comes from; a guess starts \\"guess: \\">", "verified": false}. Use a color the ideology\'s sources, flags or symbols carry; where none is documented, a best guess grounded in its imagery (basis "guess"). Grey, black or white alone is refused: add a real color.',
+  description: 'Writes the subject\'s color entry, a JSON object: {"colors": [{"name": "green", "hex": "#2E8B57"}], "basis": "flag | party | symbol | known | inherited | guess", "source": "<url, if any>", "note": "<what the color comes from; a guess starts \\"guess: \\">", "verified": false}. Use a color the subject\'s sources, flags or symbols carry; where none is documented, a best guess grounded in its imagery (basis "guess"). Grey, black or white alone is refused: add a real color.',
   schema: { json: { type: "string" } }, required: ["json"],
   // An entry with no color is refused (settler-colonialism, 2026-12-04: one without "colors" was saved as a placeholder).
   call: ({ json }) => {
@@ -485,7 +485,7 @@ if (!PEOPLE && !hasColor) TOOLS.set_color = {
     if (!c.basis) missing.push("basis");
     if (!c.note) missing.push("note");
     if (missing.length) return { error: `the color entry needs ${missing.join(", ")}: ${FORMAT}` };
-    if (require("./lib").onlyNeutralColors({ colors })) return { error: `the colors are only grey, black or white: give a real color, from the ideology's flags, symbols or sources, or a best guess grounded in its imagery with basis "guess" and a note starting "guess: "` };
+    if (require("./lib").onlyNeutralColors({ colors })) return { error: `the colors are only grey, black or white: give a real color, from the subject's flags, symbols or sources, or a best guess grounded in its imagery with basis "guess" and a note starting "guess: "` };
     const entry = { colors, basis: c.basis, ...(c.source ? { source: c.source } : {}), note: c.note, ...(c.verified !== undefined ? { verified: c.verified } : {}) };
     fs.writeFileSync(path.join(OUTDIR, `${ID}.color.json`), JSON.stringify(entry, null, 2) + "\n"); return { text: `saved: ${JSON.stringify(entry)}` };
   },
@@ -508,6 +508,9 @@ const toolList = () => Object.entries(TOOLS).map(([name, t]) => ({
   description: t.help ? t.description + toolNames(help(path.join(__dirname, t.help))) : t.description,
   inputSchema: { type: "object", properties: t.schema, required: t.required || [] },
 }));
+
+// --sandbox: print the docs a session may open and its tool list as JSON, and exit (test.js checks what reaches a session).
+if (process.argv.includes("--sandbox")) { console.log(JSON.stringify({ docs: DOCS, tools: toolList() })); process.exit(0); }
 
 const usageOf = {};
 async function callTool(name, input) {

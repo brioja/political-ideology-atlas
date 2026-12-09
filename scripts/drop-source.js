@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // For auditors: take a source that can't be tied to the subject out of an audit's current answers (validate.js's
-// "isn't tied to the ideology" error, once none of the three ties it names works). Brandon, 2026-11-23.
+// "isn't tied to the subject" error, once none of the three ties it names works). Brandon, 2026-11-23.
 //   node scripts/drop-source.js <id> <source id> [--people] [--dir <folder>] [--none-fit] [--null-all]
 // It first runs scripts/tie-source.js and, if that finds anything, shows it and stops; --none-fit goes on once the
 // auditor has read what it found and none of it ties the source.
@@ -45,7 +45,7 @@ if (!NONE_FIT) {
   const r = tie.findTies(id, sid, { people: PEOPLE, dir: DIR });
   if (tie.candidates(r)) {
     console.log(tie.report(r, sid));
-    console.log(`\nNothing dropped. Read these first: if one ties ${sid}, add the tie as audits/PROMPT_IDEOLOGIES.md says. If none does, run again with --none-fit.`);
+    console.log(`\nNothing dropped. Read these first: if one ties ${sid}, add the tie as audits/PROMPT_IDEAS.md says. If none does, run again with --none-fit.`);
     process.exit(2);
   }
 }

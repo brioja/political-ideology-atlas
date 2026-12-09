@@ -144,7 +144,7 @@ function report(r, sid) {
     : `\n${sid}'s own copy never names the subject.`);
   for (const h of r.self.slice(0, MAX_PER_PLACE)) lines.push(`  "${h.name}" (${h.where}): ...${h.quote}...`);
   const own = r.passages.filter((p) => p.where.startsWith("scratchpad/")), corp = r.passages.filter((p) => !p.where.startsWith("scratchpad/"));
-  lines.push(own.length ? `\nPages saved for this audit that name ${sid} near the subject (cite one as a defining source and add the tie with its quote, as audits/PROMPT_IDEOLOGIES.md says):` : `\nNo page saved for this audit names ${sid} near the subject.`);
+  lines.push(own.length ? `\nPages saved for this audit that name ${sid} near the subject (cite one as a defining source and add the tie with its quote, as audits/PROMPT_IDEAS.md says):` : `\nNo page saved for this audit names ${sid} near the subject.`);
   for (const p of own.slice(0, MAX_PER_PLACE)) lines.push(`  ${p.where} (${p.url}): ...${p.quote}...`);
   lines.push(corp.length ? `\nLocal corpora passages that name ${sid} near the subject (read the passage: a tie only if it is about this text):` : `\nNo local corpus passage names ${sid} near the subject.`);
   for (const p of corp.slice(0, MAX_PER_PLACE)) lines.push(`  ${p.where}: ...${p.quote}...`);
@@ -160,7 +160,7 @@ function report(r, sid) {
 module.exports = { findTies, candidates, report };
 
 const HELP = `- \`node scripts/tie-source.js <id> <source id> [--dir <folder>] [--people]\` looks for a way to tie a source to the
-  subject (validate.js's "isn't tied to the ideology" error): where its saved copy names the subject, passages in the
+  subject (validate.js's "isn't tied to the subject" error): where its saved copy names the subject, passages in the
   saved pages and local corpora that name it near a name of the subject, and how often the defining sources name it by
   title. It lists what it finds, with quotes; whether one really ties the source is yours to judge. \`--dir\` reads the
   audit from that folder (a lane's drafts: \`--dir scratchpad/lane-out/<lane>\`), \`--people\` a person's audit.\n`;

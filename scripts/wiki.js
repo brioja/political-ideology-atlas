@@ -26,7 +26,7 @@
 //                           time and follows "continue" (long template lists otherwise drop pages' later fields).
 //                           boxes: infobox types from the article's Infobox templates ("political party", "person").
 const HELP = `- \`node scripts/wiki.js "<title or URL>"\` prints a Wikipedia article as plain text, from the project's cache.
-  \`--html\` gives the rendered HTML, \`--links\` its "See also" links and infobox "Ideology" rows, \`--info
+  \`--html\` gives the rendered HTML, \`--links\` its "See also" links and the doctrines its infobox lists, \`--info
   "<title>|<title>"\` canonical titles and infobox types, \`--search "<words>"\` matching titles.
 - \`node scripts/wiki.js --redirects "<article>"\` lists the redirects to an article with their categories
   (alternative name, subtopic and so on).\n`;
@@ -123,7 +123,7 @@ async function main() {
   }
   const p = await parsed(arg);
   if (!p) { console.error(`no article: ${titleOf(arg)}`); process.exit(1); }
-  if (flag === "--links") { console.log(JSON.stringify({ title: p.title, seeAlso: seeAlso(p.text), ideology: infoboxRow(p.text) }, null, 1)); return; }
+  if (flag === "--links") { console.log(JSON.stringify({ title: p.title, seeAlso: seeAlso(p.text), infoboxDoctrines: infoboxRow(p.text) }, null, 1)); return; }
   console.log(`Title: ${p.title}\nURL: https://en.wikipedia.org/wiki/${encodeURIComponent(p.title.replace(/ /g, "_"))}\n`);
   if (flag === "--html") { console.log(p.text); return; }
   console.log(htmlToText(p.text));

@@ -12,7 +12,7 @@ a later pass's draft is not a copy of it.
 
 - **The driver's first message** (`START`):
   - follow `audits/PROMPT_LANE.md`;
-  - for an ideology, first do `audits/PROMPT_IDEOLOGIES.md` sections 1 and 2 (scope, sources, aliases, key figure,
+  - for an ideology, first do `audits/PROMPT_IDEAS.md` sections 1 and 2 (scope, sources, aliases, key figure,
     key works);
   - then answer the statements in `<id>.statements.txt`, from the local texts and the web (`SEARCH`), writing each
     answer with set-answers.js as soon as a source states it (`ANSWER_RULE`).
@@ -38,7 +38,7 @@ a later pass's draft is not a copy of it.
 - **`<id>.statements.txt`**: each open statement's id and text, by theme (`writeStatements`). The `statements` tool
   also prints the text alone of statements named by id, answered ones included, to re-check an answer's wording.
 - **The files its messages point to**: `audits/PROMPT_LANE.md`, `audits/AUDIT_RULES.md`,
-  `audits/PROMPT_IDEOLOGIES.md` or `audits/PROMPT_PEOPLE.md`.
+  `audits/PROMPT_IDEAS.md` or `audits/PROMPT_PEOPLE.md`.
 - **Each tool's `--help`** (`lib.cli`): the tool's usage, the only copy of it. The Tools section of PROMPT_LANE.md is
   written from it (`scripts/tool-help.js`, checked by test.js).
 - **For Claude only:**
@@ -122,7 +122,7 @@ with no built-in tools at all, not even WebSearch, and `scripts/audit-tools.js` 
 - **It sees** the answers left to check (statement text, value, cited sources, rationale; the `answers` tool), the
   audit's sources (show_draft) and their saved copies, the local corpora (read_text, passages, and the corpus tool,
   for sources whose saved copy is a dataset's landing page), its helper folder, and `PROMPT_CHECK_ANSWERS.md`,
-  `AUDIT_RULES.md` and `PROMPT_IDEOLOGIES.md` or `PROMPT_PEOPLE.md`.
+  `AUDIT_RULES.md` and `PROMPT_IDEAS.md` or `PROMPT_PEOPLE.md`.
 - **It writes** only verdicts (set_verdicts, `scripts/set-verdicts.js`): keep, change or null, each keep or change
   with a quote checked against the saved copy, or against the corpus records it looked up (`<id>.corpus.txt`).
 - **It doesn't see** open statements, the web, the site's explanations, the driver's fields (`auditor`,

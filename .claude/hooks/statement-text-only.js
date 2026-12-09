@@ -18,6 +18,6 @@ process.stdin.on("data", (d) => (input += d)).on("end", () => {
   if (!hit) return;
   process.stdout.write(JSON.stringify({ hookSpecificOutput: { hookEventName: "PreToolUse", permissionDecision: "deny",
     permissionDecisionReason: /statements-check/i.test(hit[1])
-      ? "Missing statements are worded as audits/PROMPT_IDEOLOGIES.md section 6 says; the audit needs no check of them."
+      ? "Missing statements are worded as audits/PROMPT_IDEAS.md section 6 says; the audit needs no check of them."
       : "Answer from the statements file the driver names." } }));
 });

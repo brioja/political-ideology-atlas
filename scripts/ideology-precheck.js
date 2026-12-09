@@ -1,6 +1,6 @@
 // The whole-article pre-check for catalog candidates found through Wikipedia's links (ideology-candidates.js step 4,
 // source "wikipedia-links"): a Haiku session reads the whole article and says whether its subject is political ideas
-// of what society should be, the content test of audits/IDEOLOGY_STANDARD.md gate 2. Verdicts stand as they are, with
+// of what society should be, the content test of audits/IDEAS_STANDARD.md gate 2. Verdicts stand as they are, with
 // no hand-picking in either direction, and are kept in audits/ideology-precheck.json (by article title), so each
 // article is judged once.
 //   node scripts/ideology-precheck.js [--limit N] [--jobs N] [--titles "A|B"]   judge candidates without a verdict yet,
@@ -92,7 +92,7 @@ async function main() {
   const trial = process.argv.includes("--trial");
   if (arg("--model")) MODEL = arg("--model");
   const data = load();
-  data.rule = "Whole-article pre-check of wikipedia-links candidates against the content test (IDEOLOGY_STANDARD gate 2), by scripts/ideology-precheck.js";
+  data.rule = "Whole-article pre-check of wikipedia-links candidates against the content test (IDEAS_STANDARD gate 2), by scripts/ideology-precheck.js";
   let todo;
   if (arg("--titles")) todo = arg("--titles").split("|");
   else {

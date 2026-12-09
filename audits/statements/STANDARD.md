@@ -1,16 +1,16 @@
 # How statements are chosen
 
 The test is for entertainment, so the bar for a statement is light, but it is a bar: a statement
-has to be a real political question that ideologies actually disagree on. "I like cabbage" doesn't
+has to be a real political question that sets of ideas actually disagree on. "I like cabbage" doesn't
 qualify, and neither does "Corruption is bad".
 
 ## The standard
 
 A statement is **asked in the test** only when it meets all four:
 
-1. **Real position.** At least one ideology's audit documents a stance on it, with a source. New
+1. **Real position.** At least one audit documents a stance on it, with a source. New
    statements enter this way, through an audit's `missingStatements` (see below).
-2. **Signal on the real lines.** The ideologies' positions on the real dividing lines predict their
+2. **Signal on the real lines.** The sets of ideas' positions on the real dividing lines predict their
    answers to the statement better than the same answers shuffled among them, by the test that
    decides which lines are real (beat 60 shuffles at the 95th percentile;
    `scripts/statement-signal.js`). Matching uses line distance only, so a statement without signal
@@ -34,7 +34,7 @@ A statement is **asked in the test** only when it meets all four:
      check marks "cut", "reduce", "raise", "increase", "expand" and "lower" as warnings for this, and
      "more", "less" or "fewer" with no "than" after them. A semicolon joins a second claim, as "and"
      does, and is an error; a second sentence usually does too and is a warning.
-   - **General.** It doesn't name an ideology, party or movement, and isn't so local that only one
+   - **General.** It doesn't name a set of ideas, party or movement, and isn't so local that only one
      country's politics could take a side ("public transport on the Sabbath").
    - **A general word, not a list.** "Objects that people worship", not "statues, shrines and
      tombs": a list invites "what about a fourth thing?" and its "and"/"or" can hide two claims.
@@ -58,8 +58,8 @@ A statement is **asked in the test** only when it meets all four:
    - **Not already in the bank.** No existing statement already asks it, even in other words; a
      new candidate that does is merged into that statement instead.
 4. **Both sides are positions.** Agreeing and disagreeing should each be a position that people and
-   ideologies actually hold and could answer to. Write the `disagree` sentence as a positive position
-   wherever one is true of every audited ideology that disagrees (check their rationales) and means
+   sets of ideas actually hold and could answer to. Write the `disagree` sentence as a positive position
+   wherever one is true of every audited subject that disagrees (check their rationales) and means
    exactly "not the statement"; otherwise keep the plain negation (see Explanations). A statement
    whose disagree side can only be a hard-to-read negation (a double negative, or two claims bundled)
    is flagged for rewording.
@@ -69,14 +69,14 @@ missing statements; `node scripts/statement-signal.js` checks the active stateme
 A candidate that passes test 2 is promoted (asked); an active statement that fails it is demoted
 to `candidate` (still answered by audits, not asked) until audits show signal again.
 
-Niche statements are welcome. The test asks whichever statement best separates the ideologies
+Niche statements are welcome. The test asks whichever statement best separates the sets of ideas
 still in contention, so "The invention of agriculture was a mistake" only comes up when
 Anarcho-primitivism is a live match, and it doesn't make the test longer for anyone else.
 
 ## Adding statements
 
-1. An ideology audit lists its defining positions that no statement captures in
-   `missingStatements` (see `audits/PROMPT_IDEOLOGIES.md`). New ideologies are the main source.
+1. An audit of a set of ideas lists its defining positions that no statement captures in
+   `missingStatements` (see `audits/PROMPT_IDEAS.md`). New sets of ideas are the main source.
 2. Merge candidates that say the same thing, check the wording rule, and add the statement to
    `statements.json` with `"status": "candidate"`.
 3. New audits answer it; an older audit answers it at its next completing pass, and until then a
@@ -92,7 +92,7 @@ answers; record the new text in `audits/statements/texts.json`.
 ## Explanations
 
 Each statement's `agree` and `disagree` sentences are shown as "If you agree / If you disagree" and
-describe the position of any ideology or person who answers that way. So each must be true of
+describe the position of any set of ideas or person who answers that way. So each must be true of
 everyone who answers that way, whatever their reason: not the opposite extreme, no added reason or
 second policy. Disagreeing that "the rules of the international economy should be restructured in
 favour of developing countries" is not "the rules are broadly fair" (an economic nationalist wants

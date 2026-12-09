@@ -193,7 +193,7 @@ try {
   // so a TRANSLATION entry is refused; one in the Latin script ties a source that uses it, one another entry's article
   // also gives doesn't.
   {
-    fails("TRANSLATION alias", E(base(), (a) => { a.aliases = [{ name: "Zorblattismus", reason: "TRANSLATION" }]; }), /take it out; Wikipedia's names for the ideology in other languages count as aliases by themselves/);
+    fails("TRANSLATION alias", E(base(), (a) => { a.aliases = [{ name: "Zorblattismus", reason: "TRANSLATION" }]; }), /take it out; Wikipedia's names for the subject in other languages count as aliases by themselves/);
     try {
       coatrack.setTranslationNamesForTests({ [subject.id]: ["Zorblattismus", "佐布拉特"] });
       const names = coatrack.translationNames(subject.id);
@@ -260,7 +260,7 @@ try {
         fails("claim whose sources name them no more than the holder's", claim(), /your defining sources name them 3 times, other-ideology's 3; a claim needs yours to name them more/);
       } finally { fs.rmSync(holderLib, { recursive: true, force: true }); listedBy("other-ideology", "Other ideology", "2026-11-01"); }
       coatrack.setProfilesForTests(new Map(), {});
-      fails("claim on a person no one lists", claim(), /no other ideology lists them, so list them in "keyFigures" instead/);
+      fails("claim on a person no one lists", claim(), /no other entry lists them, so list them in "keyFigures" instead/);
       // The holder is warned of a claim and decides.
       coatrack.setClaimsForTests([{ first: "Quentin", last: "Vexmoor", claimedBy: "other-ideology", heldBy: subject.id, date: "2026-11-26" }]);
       warns("key figure another ideology claims", withVex("2026-11-07"), /key figure "Quentin Vexmoor" is claimed by other-ideology/);
@@ -288,7 +288,7 @@ try {
   // templates carry none (Brandon, 2026-11-28: the session doesn't see "rules").
   const v = [...fs.readFileSync(path.join(lib.ROOT, "audits/AUDIT_RULES.md"), "utf8").matchAll(/"rules": (\d+)/g)].map((m) => +m[1]);
   assert(v.length && v.every((x) => x === CURRENT_RULES), `audits/AUDIT_RULES.md names "rules" ${v.join(", ")}; validate.js CURRENT_RULES is ${CURRENT_RULES}`); n++;
-  for (const f of ["audits/PROMPT_IDEOLOGIES.md", "audits/PROMPT_PEOPLE.md"]) {
+  for (const f of ["audits/PROMPT_IDEAS.md", "audits/PROMPT_PEOPLE.md"]) {
     assert(!/"rules":/.test(fs.readFileSync(path.join(lib.ROOT, f), "utf8")), `${f} has "rules" in a template: the driver writes it`); n++;
   }
 } finally {

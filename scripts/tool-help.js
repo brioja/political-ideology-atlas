@@ -19,7 +19,7 @@ const TOOLS = [...IN_TOOLS, ...OTHER];
 // validate.js, .claude/hooks/no-validate-in-lane.js).
 const NOT_TOOLS = ["validate", "lane"];
 // What a session reads: the prompts, its system prompt, the driver's messages and the hooks' notes.
-const SESSION_FILES = ["audits/PROMPT_LANE.md", "audits/AUDIT_RULES.md", "audits/PROMPT_IDEOLOGIES.md", "audits/PROMPT_PEOPLE.md",
+const SESSION_FILES = ["audits/PROMPT_LANE.md", "audits/AUDIT_RULES.md", "audits/PROMPT_IDEAS.md", "audits/PROMPT_PEOPLE.md",
   "scripts/lane-system-prompt.md", "scripts/lane.js", ...fs.readdirSync(path.join(ROOT, ".claude", "hooks")).map((f) => `.claude/hooks/${f}`)];
 
 const help = (t) => execFileSync("node", [path.join(__dirname, `${t}.js`), "--help"], { encoding: "utf8", timeout: 20000 });

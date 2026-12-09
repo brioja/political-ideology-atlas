@@ -39,7 +39,7 @@
 //       answers left are kept aside in .settled/<id>.json; the draft holds the open statements only, listed in
 //       <id>.statements.txt with each statement's id and text alone.
 //     - One session (START, resumed with RESUME) does an ideology's scope, sources, aliases, key figure and key works
-//       (audits/PROMPT_IDEOLOGIES.md sections 1 and 2) and answers the open statements from local texts and the web, until it
+//       (audits/PROMPT_IDEAS.md sections 1 and 2) and answers the open statements from local texts and the web, until it
 //       creates <id>.done, which the driver turns into the subject's DONE.txt line. The answers kept aside go back,
 //       and validate.js errors go back to the same session to fix (FIX).
 //  3. Integrate (under a lock shared by all lanes): validate (errors go back to the
@@ -83,7 +83,7 @@ const COMPARE = arg("--compare");
 // back to the default kind and started a people lane).
 const HELP = () => { const l = fs.readFileSync(__filename, "utf8").split("\n"); return l.slice(0, l.findIndex((x) => x.startsWith("// Per subject:"))).map((x) => x.replace(/^\/\/ ?/, "")).join("\n"); };
 {
-  const VALUED = ["--engine", "--kind", "--lane", "--until", "--resumes", "--subjects", "--gap-exception", "--model", "--effort", "--compare"], a = process.argv.slice(2), bad = [];
+  const VALUED = ["--engine", "--kind", "--lane", "--until", "--resumes", "--subjects", "--gap-exception", "--model", "--effort", "--compare", "--messages"], a = process.argv.slice(2), bad = [];
   for (let i = 0; i < a.length; i++) {
     if (VALUED.includes(a[i])) { if (a[i + 1] === undefined || a[i + 1].startsWith("--")) bad.push(`${a[i]} needs a value`); else i++; }
     else if (!["--dry", "--check", "--help", "-h"].includes(a[i])) bad.push(`unknown argument "${a[i]}"`);
@@ -107,8 +107,10 @@ let stopping = false, child = null;
 const stopRequested = () => stopping || [path.join(OUT, "STOP"), path.join(LANES, "STOP")].some((f) => { try { return fs.statSync(f).mtimeMs >= STARTED; } catch { return false; } });
 const LANES = path.join(ROOT, "scratchpad", "lane-out"), OUT = path.join(LANES, LANE);
 const DONE = path.join(OUT, "DONE.txt"), LOG = path.join(OUT, "driver.log"), LOCK = path.join(LANES, ".integrate.lock"), CLAIM_LOCK = path.join(LANES, ".claim.lock");
-fs.mkdirSync(OUT, { recursive: true });
-const log = (m) => { const l = `${new Date().toTimeString().slice(0, 8)} ${m}`; console.log(l); fs.appendFileSync(LOG, l + "\n"); };
+// --messages (below) only prints: no lane folder, no log.
+const SHOW_MESSAGES = !!arg("--messages");
+if (!SHOW_MESSAGES) fs.mkdirSync(OUT, { recursive: true });
+const log = (m) => { if (SHOW_MESSAGES) return; const l = `${new Date().toTimeString().slice(0, 8)} ${m}`; console.log(l); fs.appendFileSync(LOG, l + "\n"); };
 // Each step between and around sessions is checked against a CPU budget (user + system time, this driver's and its
 // waited-for children's, from /proc/self/stat; waiting on the network or a lock costs none). A step over its budget is
 // doing work it doesn't need (2026-12-07: pending.js re-validated every people audit to list 15, a minute of CPU at
@@ -236,7 +238,7 @@ function nextSubject() {
 const COLOR_FORMAT = '{"colors": [{"name": "green", "hex": "#2E8B57"}], "basis": "flag | party | symbol | known | inherited | guess", "source": "<url>", "note": "<what the color comes from>", "verified": false}';
 const COLOR_RULE = `Use the color tradition a source documents (its flag, a party's color, its symbol); where none is documented, a best guess grounded in its imagery, with "basis": "guess" and a note starting "guess: ". Add "verified": false when it comes from general knowledge rather than a source you looked up. The format: ${COLOR_FORMAT}`;
 const hasColor = (id) => { try { return !!JSON.parse(fs.readFileSync(path.join(ROOT, "audits", "ideology-colors.json"), "utf8"))[id]; } catch { return true; } };
-const COLOR = (id) => PEOPLE || hasColor(id) ? "" : ` The ideology has no color on the site yet: ${TOOL_SERVER ? "give it one with set_color" : `write one to scratchpad/lane-out/${LANE}/${id}.color.json`}, unless you record it as not ideas of what society should be. ${COLOR_RULE}`;
+const COLOR = (id) => PEOPLE || hasColor(id) ? "" : ` The subject has no color on the site yet: ${TOOL_SERVER ? "give it one with set_color" : `write one to scratchpad/lane-out/${LANE}/${id}.color.json`}, unless you record it as not ideas of what society should be. ${COLOR_RULE}`;
 // A later pass starts from a draft the driver seeds from the committed audit, without its Wikipedia citations
 // (scripts/cleanup.js dropWikipedia; Brandon, 2026-11-26), notes, scope or reasons for its nulls; prepare() below then
 // takes out what fails today's rules and keeps the remaining answers from the session.
@@ -320,7 +322,7 @@ function namesakeBooks(id) {
   const files = fs.readdirSync(dir).filter((f) => by(f.split(" - ")[0]) || (/\(about [^)]*\bby\b/i.test(f) && about(f.replace(/^.*\(about ([^,)]*).*$/, "$1 - x"))));
   if (!files.length) return "";
   log(`${id}: ${files.length} reference book(s) by or about ${person}`);
-  return `\n\nThe maintainer's reference library (~/.cache/political-ideology-atlas/corpora/reference/text/) holds these books by or about ${person}, whom \`${id}\` is named after. Search each for the statements' topics: the namesake's own books are primary sources, and books about them (biographies) are scholarship defining the ideology (audits/AUDIT_RULES.md on supplied texts):\n${files.map((f) => `- ${f}`).join("\n")}`;
+  return `\n\nThe maintainer's reference library (~/.cache/political-ideology-atlas/corpora/reference/text/) holds these books by or about ${person}, whom \`${id}\` is named after. Search each for the statements' topics: the namesake's own books are primary sources, and books about them (biographies) are scholarship defining the subject (audits/AUDIT_RULES.md on supplied texts):\n${files.map((f) => `- ${f}`).join("\n")}`;
 }
 // Books on the ideology (scripts/ideology-books.js, Brandon 2026-11-25): before the pass, the books its Wikipedia
 // article lists (further reading, bibliography, notable works), the committed audit's key works and key figure's own
@@ -379,10 +381,10 @@ const statementsFile = (id) => path.join(OUT, `${id}.statements.txt`);
 // A Claude session (the tool server) reaches its draft, statements and done mark only through tools, so the messages name
 // those instead of paths.
 const DRAFT_REF = (id) => TOOL_SERVER ? "your draft" : `scratchpad/lane-out/${LANE}/${id}.json`;
-const ANSWER_RULE = (id) => `Answer the statements ${TOOL_SERVER ? "the statements tool lists" : `listed in scratchpad/lane-out/${LANE}/${id}.statements.txt`}, in ${DRAFT_REF(id)}, from ${SEARCH(id)}${PEOPLE ? " A listed statement that already has an answer rests on the person's words alone: their record (acts) on that statement outweighs it (record over words, audits/AUDIT_RULES.md); look for one, and with no record leave the answer as it is." : ""} Number new sources on from the existing ones.${PEOPLE ? "" : " If a text gives another name for the ideology that \"aliases\" lacks, add it with its reason and evidence (audits/PROMPT_IDEOLOGIES.md, Aliases)."} Write each answer with ${TOOL_SERVER ? "set_answers" : "set-answers.js"} as soon as a source states the subject's position, then go on searching. This keeps ${TOOL_SERVER ? "the statements list" : "the statements file"} short and saves your answers if the context is compacted. A statement you searched and found nothing for needs no null answer: whatever is still listed when you finish is left null. When you have searched for every statement, ${TOOL_SERVER ? "call mark_done and end your turn (the driver validates the draft and sends back what to fix)" : `create the empty file scratchpad/lane-out/${LANE}/${id}.done and end your turn; don't run validate.js (the driver validates the file and sends back what to fix)`}.`;
-// An ideology's session first does what PROMPT_IDEOLOGIES.md section 2 settles (scope, sources, aliases, key figure, key works),
+const ANSWER_RULE = (id) => `Answer the statements ${TOOL_SERVER ? "the statements tool lists" : `listed in scratchpad/lane-out/${LANE}/${id}.statements.txt`}, in ${DRAFT_REF(id)}, from ${SEARCH(id)}${PEOPLE ? " A listed statement that already has an answer rests on the person's words alone: their record (acts) on that statement outweighs it (record over words, audits/AUDIT_RULES.md); look for one, and with no record leave the answer as it is." : ""} Number new sources on from the existing ones.${PEOPLE ? "" : " If a text gives another name for the subject that \"aliases\" lacks, add it with its reason and evidence (audits/PROMPT_IDEAS.md, Aliases)."} Write each answer with ${TOOL_SERVER ? "set_answers" : "set-answers.js"} as soon as a source states the subject's position, then go on searching. This keeps ${TOOL_SERVER ? "the statements list" : "the statements file"} short and saves your answers if the context is compacted. A statement you searched and found nothing for needs no null answer: whatever is still listed when you finish is left null. When you have searched for every statement, ${TOOL_SERVER ? "call mark_done and end your turn (the driver validates the draft and sends back what to fix)" : `create the empty file scratchpad/lane-out/${LANE}/${id}.done and end your turn; don't run validate.js (the driver validates the file and sends back what to fix)`}.`;
+// An ideology's session first does what PROMPT_IDEAS.md section 2 settles (scope, sources, aliases, key figure, key works),
 // then the answers, in the same session (Brandon, 2026-11-27).
-const SCOPE = (id) => PEOPLE ? "" : `First do audits/PROMPT_IDEOLOGIES.md sections 1 and 2: find the defining sources and write the scope, sources, aliases, key figure and key works into ${DRAFT_REF(id)} (completing what it already has).${otherNames(id)} Then: `;
+const SCOPE = (id) => PEOPLE ? "" : `First do audits/PROMPT_IDEAS.md sections 1 and 2: find the defining sources and write the scope, sources, aliases, key figure and key works into ${DRAFT_REF(id)} (completing what it already has).${otherNames(id)} Then: `;
 const START = (id) => `Follow audits/PROMPT_LANE.md. Your subject is \`${id}\`. ${SCOPE(id)}${ANSWER_RULE(id)}${COLOR(id)}${namesakeBooks(id)}${booksAtStart(id)}${prepNote(id)}${TOOL_SERVER ? TOOLS_NOTE : ""}`;
 // A Claude session gets only the audit tool server (scripts/audit-tools.js, bound to its subject and draft) and
 // WebSearch, in place of Bash, Read, Write, Edit, Grep and Glob (Brandon, 2026-11-29: "I guess audit tool server it is,
@@ -1097,6 +1099,14 @@ const settle = () => new Promise((r) => setTimeout(r, 100));
 // With --check: the number due and the first ten, with their last pass.
 if (DRY && CHECK) { nextCheckQueue(); console.log(`${checkQueue.length} due\n${checkQueue.slice(0, 10).map((id) => `${checkDue(id)} ${id}`).join("\n")}`); process.exit(0); }
 if (DRY) { console.log(nextSubject()); process.exit(0); }
+// --messages <id>: print what the driver would send a session on that subject (its first message, the resume and a fix
+// round, the system prompt a Claude session gets) and exit, changing nothing. test.js reads it to check what reaches a
+// session's sandbox.
+if (SHOW_MESSAGES) {
+  const id = arg("--messages");
+  console.log([START(id), RESUME(id), FIX(id, "- <errors>"), ENGINE === "claude" ? fs.readFileSync(SYSTEM_PROMPT, "utf8") : ""].join("\n\n----\n\n"));
+  process.exit(0);
+}
 if (CHECK) checkLoop();
 else (async () => {
 let count = 0;

@@ -447,7 +447,7 @@ function aliasPageProblem(id, al) {
   const p = aliasPage(al), own = lib.articleTitle({ id });
   if (!p || (!p.disambiguation && own && p.title === own)) return null;
   const where = p.disambiguation ? `a disambiguation page ("${p.title}")` : p.redirected ? `a redirect to "${p.title}${p.fragment ? "#" + p.fragment : ""}"` : "its own article";
-  return `alias "${al}": Wikipedia files it as ${where}, another topic than "${own}", so it isn't this ideology's other name`;
+  return `alias "${al}": Wikipedia files it as ${where}, another topic than "${own}", so it isn't the subject's other name`;
 }
 const lev = (x, y) => { const d = Array.from({ length: x.length + 1 }, (_, i) => [i]); for (let j = 1; j <= y.length; j++) d[0][j] = j;
   for (let i = 1; i <= x.length; i++) for (let j = 1; j <= y.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (x[i - 1] === y[j - 1] ? 0 : 1));
@@ -540,7 +540,7 @@ const namesWork = (x, quote) => workNames(x).some((n) => norm(quote).includes(n)
 const namesFigure = (x, quote) => norm(quote).includes(figureKey(x));
 function passages(id, audit, field, x, strict, vouches = () => false) {
   const work = field === "key work", label = `${field} "${entryName(x)}"`, list = Array.isArray(x.evidence) ? x.evidence : [], out = [];
-  const from = work ? "defining sources or primary texts that name the ideology themselves" : "defining sources";
+  const from = work ? "defining sources or primary texts that name the subject themselves" : "defining sources";
   const need = field === "key figure claim" ? 3 : 2, have = new Set(list.map((e) => norm(e && e.quote).trim()).filter(Boolean)).size;
   if (have < need) out.push(`${label}: needs ${need === 2 ? "two" : "three"} quotes or more, different passages, in "evidence" ([{ "source", "quote" }, ...]) naming ${work ? "it by its title" : "them"}, from ${from}${have ? ` (has ${have})` : ""}`);
   for (const e of list) {
@@ -560,7 +560,7 @@ function passages(id, audit, field, x, strict, vouches = () => false) {
 // a quote naming "Socialism in Vietnam", with "Vietnamese Socialism", a Wikipedia redirect that counts, in its source).
 function ideologyUnnamed(audit, field, x, names, shown = [plainName(audit.name)]) {
   return (x && Array.isArray(x.evidence) ? x.evidence : []).filter((e) => e && typeof e.quote === "string" && e.quote.trim() && !mentions(norm(e.quote), names))
-    .map((e) => `${field} "${entryName(x)}": the quote "${e.quote.trim()}" doesn't name the ideology by any of its names (${shown.map((n) => `"${n}"`).join(", ")}); each quote names both ${field === "key work" ? "the work" : "the person"} and the ideology, so it shows the source tying them`);
+    .map((e) => `${field} "${entryName(x)}": the quote "${e.quote.trim()}" doesn't name the subject by any of its names (${shown.map((n) => `"${n}"`).join(", ")}); each quote names both ${field === "key work" ? "the work" : "the person"} and the subject, so it shows the source tying them`);
 }
 
 // `pass`: the audit is a pass's draft (validate.js --dir) or checked as one (--as-current), not a committed audit.
@@ -593,7 +593,7 @@ function checkAudit(id, full, { strict = false, pass = false } = {}) {
     const al = entryName(x), reason = x.reason;
     if ("type" in x) problems.push(`alias "${al}": "type" is replaced by "reason" (${ALIAS_REASONS.join(", ")})`);
     if (reason === "REDIRECT") { problems.push(`alias "${al}": take it out; Wikipedia's redirects to the article count as aliases by themselves and aren't listed`); continue; }
-    if (reason === "TRANSLATION") { problems.push(`alias "${al}": take it out; Wikipedia's names for the ideology in other languages count as aliases by themselves and aren't listed`); continue; }
+    if (reason === "TRANSLATION") { problems.push(`alias "${al}": take it out; Wikipedia's names for the subject in other languages count as aliases by themselves and aren't listed`); continue; }
     if (reason !== undefined && !ALIAS_REASONS.includes(reason)) { problems.push(`alias "${al}": "reason" must be one of ${ALIAS_REASONS.join(", ")}`); continue; }
     if (reason === undefined && strict) problems.push(`alias "${al}" needs a "reason": one of ${ALIAS_REASONS.join(", ")}`);
     problems.push(...evidence(id, audit, "alias", x, strict, (q) => mentions(q, [norm(al)])));
@@ -605,14 +605,14 @@ function checkAudit(id, full, { strict = false, pass = false } = {}) {
     // the party, and "the Tea Party movement" never says "Tea Party" is another name, while "the Tea Party movement, or
     // the Tea Party" does (Brandon, 2026-11-20: a supported name has to be supported).
     if ((reason === "SUPPORTED" || reason === undefined) && typeof x.quote === "string" && !separately(norm(x.quote), [norm(al)], ideologyNames.map(norm)))
-      problems.push(`alias "${al}": its quote doesn't name the ideology and the alias as separate phrases, so it doesn't show the source equating them; the ideology may be named ${ideologyNames.length > 1 ? `by any of ${[...new Set(ideologyNames.map(plainName))].map((n) => `"${n}"`).join(", ")} (its Wikipedia names, other languages included)` : `"${plainName(audit.name)}"`}`);
+      problems.push(`alias "${al}": its quote doesn't name the subject and the alias as separate phrases, so it doesn't show the source equating them; the subject may be named ${ideologyNames.length > 1 ? `by any of ${[...new Set(ideologyNames.map(plainName))].map((n) => `"${n}"`).join(", ")} (its Wikipedia names, other languages included)` : `"${plainName(audit.name)}"`}`);
     if (isSupported(x) || isSpellingAlias(x)) { const pr = aliasPageProblem(id, al); if (pr) problems.push(pr); }
   }
   // One key figure at most, counting a claim: the ideology's most influential or primary thinker; others' texts go
   // in "keyWorks" (Brandon, 2026-11-27: each figure's two quotes cost tokens to find). Older audits keep theirs until
   // their next pass.
   const figureCount = (Array.isArray(audit.keyFigures) ? audit.keyFigures.length : 0) + (Array.isArray(audit.keyFigureClaims) ? audit.keyFigureClaims.length : 0);
-  if (pass && figureCount > 1) problems.push(`key figures: one at most (has ${figureCount}, counting "keyFigureClaims"): keep the ideology's most influential or primary thinker, and list the others' texts in "keyWorks"`);
+  if (pass && figureCount > 1) problems.push(`key figures: one at most (has ${figureCount}, counting "keyFigureClaims"): keep the subject's most influential or primary thinker, and list the others' texts in "keyWorks"`);
   for (const x of Array.isArray(audit.keyFigures) ? audit.keyFigures : []) {
     const key = figureKey(x);
     if (x && typeof x === "object" && x.organisation) { problems.push(`key figure "${x.organisation}": an organisation isn't a key figure; list its texts in "keyWorks"`); continue; }
@@ -646,7 +646,7 @@ function checkAudit(id, full, { strict = false, pass = false } = {}) {
     const nameOf = [...(ownNames.get(k) || [])].filter((o) => o !== id);
     if (nameOf.length) { problems.push(`alias "${al}" is the name of ${nameOf.join(", ")}`); continue; }
     const redirectOf = (redirectNames.get(k) || new Set()).has(id) ? [] : [...(redirectNames.get(k) || [])];
-    if (redirectOf.length) { problems.push(`alias "${al}" is a Wikipedia redirect to the article of ${redirectOf.join(", ")}, so it is that ideology's other name`); continue; }
+    if (redirectOf.length) { problems.push(`alias "${al}" is a Wikipedia redirect to the article of ${redirectOf.join(", ")}, so it is that entry's other name`); continue; }
     const rivals = [...(namesTaken().get(k) || [])].filter((o) => o !== id);
     if (rivals.length) {
       const mine = usage(id, k), best = Math.max(...rivals.map((o) => usage(o, k)));
@@ -673,7 +673,7 @@ function checkAudit(id, full, { strict = false, pass = false } = {}) {
   // as its own is the auditor's call.
   const untied = (field, x, list) => list.filter((e) => e && typeof e.quote === "string" && e.quote.trim())
     .filter((e) => !separately(norm(e.quote), names, field === "key work" ? [norm(entryName(x))] : [norm(entryName(x)), figureKey(x)]))
-    .map((e) => `${field} "${entryName(x)}": the quote "${e.quote.trim()}" doesn't name the ideology by any of its names (${shown.map((n) => `"${n}"`).join(", ")}); each quote names both the ideology and ${field === "key work" ? "the work" : "the person"}, so it shows the source tying them`);
+    .map((e) => `${field} "${entryName(x)}": the quote "${e.quote.trim()}" doesn't name the subject by any of its names (${shown.map((n) => `"${n}"`).join(", ")}); each quote names both the subject and ${field === "key work" ? "the work" : "the person"}, so it shows the source tying them`);
   const cited = (o, where, acc) => {
     if (Array.isArray(o)) { o.forEach((x, i) => cited(x, `${where}[${i}]`, acc)); return acc; }
     if (o && typeof o === "object") for (const [k, v] of Object.entries(o)) {
@@ -690,14 +690,14 @@ function checkAudit(id, full, { strict = false, pass = false } = {}) {
   const citedBy = (sid) => use[sid] ? `; it is cited by ${[...use[sid]].slice(0, 4).join(", ")}${use[sid].size > 4 ? ` and ${use[sid].size - 4} more` : ""}: if none of these should rest on it, stop citing it there` : "";
   const sources = Array.isArray(audit.sources) ? audit.sources : [];
   // A source may discuss the ideology under another name: an alias the audit doesn't list yet (Brandon, 2026-11-21).
-  const ALIAS_HINT = `; if it names the ideology another way, list that name in "aliases" with its reason (${ALIAS_REASONS.join(", ")}) and quote, as audits/PROMPT_IDEOLOGIES.md says`;
+  const ALIAS_HINT = `; if it names the subject another way, list that name in "aliases" with its reason (${ALIAS_REASONS.join(", ")}) and quote, as audits/PROMPT_IDEAS.md says`;
   const defining = [];
   const offTopic = []; // [source id, text] of defining-kind sources that never name the ideology, so don't count
   for (const s of sources.filter((s) => DEFINING.includes(s.kind) && !isWikipedia(s))) {
     const t = sourceText(id, s.url);
     if (t == null) { unchecked.push(s.id); continue; }
     if (mentions(t, names)) defining.push(t);
-    else offTopic.push([s.id, t]), problems.push(`source ${s.id} (${s.kind}) never names "${audit.name}"${kept.length ? " or an alias" : ""}: a defining source has to discuss the ideology${ALIAS_HINT}${citedBy(s.id)}`);
+    else offTopic.push([s.id, t]), problems.push(`source ${s.id} (${s.kind}) never names "${audit.name}"${kept.length ? " or an alias" : ""}: a defining source has to discuss the subject${ALIAS_HINT}${citedBy(s.id)}`);
   }
   // Primary texts. A text that names the ideology passes on its own (once since 2026-11-27; twice before). Any other
   // passes as a key work whose evidence quotes the sources that discuss the ideology (defining sources, and primary
@@ -724,8 +724,8 @@ function checkAudit(id, full, { strict = false, pass = false } = {}) {
     if ((others.length || reserving.length) && !isNamesake(x, id, audit.name)) {
       const owner = reserving[0] || others.find((o) => isNamesake(x, o, ideologyName(o)));
       problems.push(owner
-        ? `key figure "${au}" belongs to ${owner}, the ideology named after them, which reserves them: take them out of "keyFigures" and tie their texts here another way (by title, in "keyWorks")`
-        : `key figure "${au}" is already the key figure of ${others.join(", ")}, and a person is listed by one ideology only. If your defining sources present ${audit.name} as their thought or political legacy (not as an influence on it), move them to "keyFigureClaims" with "heldBy": "${others[0]}" and three quotes or more naming them and ${audit.name}, from two defining sources or more (audits/PROMPT_IDEOLOGIES.md, "Key figure and key works"); ${others[0]}'s next pass then decides. Otherwise take them out of "keyFigures"`);
+        ? `key figure "${au}" belongs to ${owner}, the entry named after them, which reserves them: take them out of "keyFigures" and tie their texts here another way (by title, in "keyWorks")`
+        : `key figure "${au}" is already the key figure of ${others.join(", ")}, and a person is listed by one entry only. If your defining sources present ${audit.name} as their thought or political legacy (not as an influence on it), move them to "keyFigureClaims" with "heldBy": "${others[0]}" and three quotes or more naming them and ${audit.name}, from two defining sources or more (audits/PROMPT_IDEAS.md, "Key figure and key works"); ${others[0]}'s next pass then decides. Otherwise take them out of "keyFigures"`);
       continue;
     }
     // Claimed by another ideology (audits/key-figure-claims.json): this pass decides.
@@ -741,11 +741,11 @@ function checkAudit(id, full, { strict = false, pass = false } = {}) {
       const are = (l) => `${l.join(", ")} ${l.length === 1 ? "has" : "have"}`;
       const why = [
         unsaved.length ? `${are(unsaved)} no saved copy, so ${unsaved.length === 1 ? "it" : "they"} couldn't be counted (save and check again)` : "",
-        elsewhere.length ? `${elsewhere.join(", ")} ${elsewhere.length === 1 ? "names" : "name"} them but ${elsewhere.length === 1 ? "doesn't" : "don't"} count, never naming the ideology` : "",
+        elsewhere.length ? `${elsewhere.join(", ")} ${elsewhere.length === 1 ? "names" : "name"} them but ${elsewhere.length === 1 ? "doesn't" : "don't"} count, never naming the subject` : "",
       ].filter(Boolean).join("; ");
       const anyDefining = defining.length || unsaved.length || offTopic.length;
       problems.push(!anyDefining
-        ? `key figure "${au}" can't be checked: the audit has no defining source (reference, scholarly or secondary, never Wikipedia) to name them; add one that presents the ideology as their thought`
+        ? `key figure "${au}" can't be checked: the audit has no defining source (reference, scholarly or secondary, never Wikipedia) to name them; add one that presents the subject as their thought`
         : !defining.length && unsaved.length && !elsewhere.length
         ? `key figure "${au}" can't be checked: none of the defining sources has a saved copy (${unsaved.join(", ")}); save them and check again`
         : `key figure "${au}" is named fewer than twice in the defining sources${why ? `: ${why}` : ""}`);
@@ -765,7 +765,7 @@ function checkAudit(id, full, { strict = false, pass = false } = {}) {
     if (reserving.length) { problems.push(`${label}: ${reserving[0]} is named after them and keeps them; no claim`); continue; }
     const holders = [...(figuresTaken().get(personKey(au)) || [])].filter((o) => o !== id);
     if (!holders.includes(c.heldBy)) {
-      problems.push(holders.length ? `${label}: ${c.heldBy} doesn't list them; ${holders.join(", ")} ${holders.length === 1 ? "does" : "do"}` : `${label}: no other ideology lists them, so list them in "keyFigures" instead`);
+      problems.push(holders.length ? `${label}: ${c.heldBy} doesn't list them; ${holders.join(", ")} ${holders.length === 1 ? "does" : "do"}` : `${label}: no other entry lists them, so list them in "keyFigures" instead`);
       continue;
     }
     problems.push(...passages(id, audit, "key figure claim", c, true));
@@ -818,9 +818,9 @@ function checkAudit(id, full, { strict = false, pass = false } = {}) {
     // No saved copy: it can't be judged either way. New audits must save every source, and validate.js
     // makes an unchecked source an error for them.
     if (t == null) { unchecked.push(s.id); continue; }
-    // The message names all three ways to tie a primary text, each with its evidence (audits/PROMPT_IDEOLOGIES.md);
+    // The message names all three ways to tie a primary text, each with its evidence (audits/PROMPT_IDEAS.md);
     // Brandon, 2026-11-21.
-    problems.push(`source ${s.id} (${s.kind}) doesn't name "${plainName(audit.name)}" and isn't a key work with its quotes or a key figure's text: it isn't tied to the ideology. Tie it one of two ways, with evidence, as audits/PROMPT_IDEOLOGIES.md says: the title those sources use for it (in "keyWorks", with "work": "${s.id}" and two quotes that name it and the ideology), or another name for the ideology that the text uses (in "aliases", with its reason: ${ALIAS_REASONS.join(", ")}). Its author's texts are tied only if the defining sources already make them a key figure; key figures come from those sources, never from a text that needs a tie. \`node scripts/tie-source.js ${id} ${s.id}\` searches the saved pages and local corpora for a tie. If none fits, look for scholarship defining the ideology that names the text by title (a new defining source can tie it as a key work); only when none does, \`node scripts/drop-source.js ${id} ${s.id}\` takes it out of the answers and lists the rationales to rewrite${citedBy(s.id)}`);
+    problems.push(`source ${s.id} (${s.kind}) doesn't name "${plainName(audit.name)}" and isn't a key work with its quotes or a key figure's text: it isn't tied to the subject. Tie it one of two ways, with evidence, as audits/PROMPT_IDEAS.md says: the title those sources use for it (in "keyWorks", with "work": "${s.id}" and two quotes that name it and the subject), or another name for the subject that the text uses (in "aliases", with its reason: ${ALIAS_REASONS.join(", ")}). Its author's texts are tied only if the defining sources already make them a key figure; key figures come from those sources, never from a text that needs a tie. \`node scripts/tie-source.js ${id} ${s.id}\` searches the saved pages and local corpora for a tie. If none fits, look for scholarship defining the subject that names the text by title (a new defining source can tie it as a key work); only when none does, \`node scripts/drop-source.js ${id} ${s.id}\` takes it out of the answers and lists the rationales to rewrite${citedBy(s.id)}`);
   }
   return { problems, unchecked, warnings };
 }

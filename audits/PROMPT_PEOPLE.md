@@ -1,6 +1,6 @@
 # Person audit instructions
 
-You are auditing one public figure for Political Ideology Atlas, a political ideology test. Test
+You are auditing one public figure for a test that matches people to political positions. Test
 takers see the people whose recorded positions are closest to theirs. Many of these people are
 alive, so accuracy matters more than completeness: never guess at a real person's views.
 
@@ -12,7 +12,7 @@ Output: write `audits/people/{{id}}.json` (or the path the runner gives) in the 
 run the validator command the runner gives and fix every error.
 
 Read `audits/AUDIT_RULES.md` first. Its rules (sources, answers)
-apply to every audit, ideologies and people alike, and apply here in full; this file adds only what
+apply to every audit, sets of ideas and people alike, and apply here in full; this file adds only what
 is specific to people.
 
 ## 1. Research
@@ -56,7 +56,7 @@ change; leave it null only if no position is clear.
 
 If there is no reliable evidence of their position, answer `null` ("no known position"). There
 are no inferences, for living or historical people (AUDIT_RULES.md, section 3): a statement is
-answered only where their own stated position settles it, never from their party or ideology. A
+answered only where their own stated position settles it, never from their party or the set of ideas they follow. A
 general principle they voiced ("freedom of religion", "equal rights for all") doesn't answer a specific
 statement it never addressed (apostasy laws, covering laws, blasphemy): for a person those stay
 null unless they spoke to them.
