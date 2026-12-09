@@ -6,7 +6,7 @@
 //   node scripts/passages.js <id> --counts <patterns-file | -> [--in ...]
 //   node scripts/passages.js <id> --lines <a-b> <s4 | file>
 // Searches scratchpad/sources/<id>/ and ~/.cache/political-ideology-atlas/corpora/ideology-books/<id>/ (the .txt, .md
-// and .jsonl files); --in searches only the paths, files and source ids (s2,s5) it names instead (a corpus folder, a
+// and .jsonl files); --in searches only the paths, files and source ids (s2,s5, or named ids) it names instead (a corpus folder, a
 // reference book). A source's saved copy is found through the newest
 // draft of <id> (scratchpad/lane-out/*/<id>.json, else the published audit), and labelled with its id ("s4:120" is
 // s4's line 120); other files of those folders by their name alone.
@@ -40,7 +40,8 @@ const HELP = `- \`node scripts/passages.js <id> <regex> [<regex> ...] [--in <dir
   the regexes given (\`--counts-only\` is the same). \`--context N\` (lines either side, default 4) and \`--chars N\` (default 1,200) size a passage;
   the regex is case-insensitive.\n`;
 // --counts-only is --counts on the regexes given (tikkun-olam and others, 2026-12-05..08).
-process.argv = process.argv.map((x) => (x === "--counts-only" ? "--counts" : x));
+// It never takes a patterns file (steve-scalise, 2026-12-09: "--counts-only x" read "x" as one).
+process.argv = process.argv.flatMap((x) => (x === "--counts-only" ? ["--counts", "@args"] : [x]));
 require("./lib").cli(HELP, ["--in", "--page", "--brief", "--files", "--lines", "--counts", "--counts-only", "--context", "--chars"]);
 const fs = require("fs"), path = require("path"), os = require("os");
 const ROOT = path.join(__dirname, "..");
@@ -59,7 +60,10 @@ let CHARS = Math.max(100, +opt("--chars", 1200));
 // christian-anarchism 2026-12-02: "--counts" after the patterns was refused, though what it asked was plain).
 // So does one followed by a "label: regex" (neo-confucianism, antinatalism, heathenry, kibbutz 2026-12-02/03: the
 // first label was taken for a patterns file).
-{ const i = argv.indexOf("--counts"); if (i > -1 && (i === argv.length - 1 || /^--/.test(argv[i + 1]) || /^[\w-]+: /.test(argv[i + 1]))) argv.splice(i, 1, "--counts", "@args"); }
+// So does one followed by a regex that names no file and has no slash or extension (symone-sanders-townsend,
+// 2026-12-09: "--counts 'union|labor union' 'climate|global warming' ..." took the first regex for a file).
+const countsRegex = (v) => v !== "-" && v !== "@args" && !/\/|\.\w{1,4}$/.test(v) && !fs.existsSync(v) && !fs.existsSync(path.resolve(ROOT, v));
+{ const i = argv.indexOf("--counts"); if (i > -1 && (i === argv.length - 1 || /^--/.test(argv[i + 1]) || /^[\w-]+: /.test(argv[i + 1]) || countsRegex(argv[i + 1]))) argv.splice(i, 1, "--counts", "@args"); }
 const COUNTS = opt("--counts", null), LINES = opt("--lines", null);
 const [id, pattern] = argv;
 const USAGE = "usage: node scripts/passages.js <id> <regex> [<regex> ...] [--in <dir | file | s2,s5> ...] [--brief [N]] [--context N] [--chars N] [--page N] [--files]\n       node scripts/passages.js <id> --counts <patterns-file | -> [--in ...]\n       node scripts/passages.js <id> --lines <a-b> <s4 | file>";
@@ -106,7 +110,8 @@ let draftSources = [];
   }
 }
 const BOOKS = path.join(os.homedir(), ".cache", "political-ideology-atlas", "corpora", "ideology-books", id);
-// --in takes a source id (s2, b3), a file or a path, or several joined with commas (s2,b3,notes.txt).
+// --in takes a source id (s2, b3, or a named one such as "reform"), a file or a path, or several joined with commas
+// (s2,b3,notes.txt).
 const ID_RE = /^[a-z]\d+$/;
 // A file whose own name holds commas (book titles do) is taken whole.
 const whole = (x) => [home(x), path.join(LIB, x), path.join(BOOKS, x)].find((f) => fs.existsSync(f));
@@ -122,8 +127,13 @@ const parts = (x) => {
   return out.filter(Boolean);
 };
 const unsaved = [];
-const resolve = (x, skipUnsaved = false) => (whole(String(x)) ? [String(x)] : parts(x)).flatMap((s) => {
-  if (!ID_RE.test(s)) {
+// A draft's source id that isn't letter-and-number ("reform", "agri") is an id too, unless a file has that name
+// (chiang-ching-kuo, ron-johnson, 2026-12-09: 25 calls named such ids and got "no such file").
+const isId = (s) => ID_RE.test(s) || (draftSources.some((x) => x.id === s) && !whole(s));
+const resolve = (x, skipUnsaved = false) => [...new Set((whole(String(x)) ? [String(x)] : parts(x)).flatMap((s) => {
+  // The label of a file several sources share ("sport/b14") names that file (ron-johnson, 2026-12-09).
+  if (s.includes("/") && !whole(s) && s.split("/").every(isId)) return s.split("/").flatMap((t) => resolve(t, skipUnsaved));
+  if (!isId(s)) {
     const f = [home(s), path.join(LIB, s), path.join(BOOKS, s)].find((f) => fs.existsSync(f));
     if (!f) {
       // A near name (a book is often named by the slug in its brackets): the files holding it, to pick from.
@@ -131,6 +141,9 @@ const resolve = (x, skipUnsaved = false) => (whole(String(x)) ? [String(x)] : pa
       const near = [LIB, BOOKS].flatMap((d) => { try { return fs.readdirSync(d).filter((n) => /\.txt$/i.test(n) && n.toLowerCase().includes(stem)).map((n) => path.join(d, n)); } catch { return []; } });
       // One match in the subject's own folders is taken from 6 characters (dominion-theology, 2026-12-01: "James Aho").
       if (near.length === 1 && stem.length >= 6) return near;
+      // A file named exactly <stem>.txt is taken at any length (chiang-ching-kuo, 2026-12-09: "crs" for crs.txt).
+      const exact = near.filter((f) => path.basename(f).toLowerCase() === `${stem}.txt`);
+      if (exact.length === 1) return exact;
       // The slug in a book's brackets names it at any length, its closing bracket cut off with a long name included
       // (deism, 2026-12-01: "pts.txt" for "Palmer, Elihu - Principles of nature ... [pts.txt").
       const bySlug = near.filter((f) => new RegExp(`\\[${stem.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(\\]|\\.txt$)`, "i").test(path.basename(f)));
@@ -148,7 +161,7 @@ const resolve = (x, skipUnsaved = false) => (whole(String(x)) ? [String(x)] : pa
     // 99 calls 2026-12-04..08 named s1, s2 ... before the draft had any source.
     : `${s}: the draft has no sources yet, so no s-ids: name a saved text by its file name (--files lists them), or add the sources with set_fields first`); process.exit(1); }
   return bySid.get(s);
-});
+}))];
 // A file is named by its source id, by its name alone if it's in the subject's library or books folder, else by path.
 const show = (f) => sidOf.has(f) ? sidOf.get(f).join("/") : [LIB, BOOKS].includes(path.dirname(f)) ? path.basename(f)
   : f.startsWith(ROOT) ? path.relative(ROOT, f) : f.replace(os.homedir(), "~");

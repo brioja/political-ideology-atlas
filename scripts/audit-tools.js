@@ -96,10 +96,13 @@ function checkArgs(args) {
     // A bare name after --in (no slash) is resolved by passages inside the subject's own sources and books only, near
     // names included (dominion-theology, 2026-12-01: --in "James Aho" for its downloaded Aho book).
     if (/^--in$/.test(args[i - 1] || "") && !/[\/~]/.test(v)) continue;
+    // Nor is a label of ids joined by "/" ("sport/b14", passages' name for a file two sources share; ron-johnson
+    // 2026-12-09) that names no path.
+    if (/^--in$/.test(args[i - 1] || "") && /^[\w-]+(\/[\w-]+)+$/.test(v) && !fs.existsSync(resolve(v))) continue;
     // A path: after --in or --counts, written as one (/, ~, ./, ../), or with a slash and naming something that exists.
     // A bare "." is a regex (the pilot's passages ". --lines 60-110").
     // After a bare --counts (an option or a "label: regex" next), the next arg is no patterns file (passages.js).
-    const isPath = /^--in$/.test(args[i - 1] || "") || (args[i - 1] === "--counts" && !/^--|^[\w-]+: /.test(v)) || /^(\/|~|\.\.?\/)/.test(v) || (v.includes("/") && fs.existsSync(path.resolve(ROOT, v)));
+    const isPath = /^--in$/.test(args[i - 1] || "") || (args[i - 1] === "--counts" && !/^--|^[\w-]+: /.test(v) && (/\/|\.\w{1,4}$/.test(v) || fs.existsSync(resolve(v)))) || /^(\/|~|\.\.?\/)/.test(v) || (v.includes("/") && fs.existsSync(path.resolve(ROOT, v)));
     if (isPath && !readable(v)) return `"${a}" isn't one of your texts: paths can name your saved sources (scratchpad/sources/${ID}/), the corpora (${CORPORA}) and your helper folder (scratchpad/helpers-${ID}/).`;
   }
   return "";
