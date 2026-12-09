@@ -1372,15 +1372,14 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
     else { ctx.fillStyle = CARD.line; ctx.fillRect(PAD, y, pw, hh); }
     ctx.restore();
     const tx = PAD + pw + 40;
-    let tw = W - PAD - 36 - tx;
+    const tw = W - PAD - 36 - tx;
     // The home page's sample card is marked, so a screenshot of it isn't taken for someone's result:
-    // a pill in this box's top right corner, which the name wraps before.
+    // a pill at this box's bottom right, beside the percentage, where the line has room to spare.
     if (result.example) {
       ctx.font = `600 26px ${CARD_FONTS.mono}`;
       const label = "EXAMPLE", w = ctx.measureText(label).width + 36;
-      ctx.fillStyle = CARD.accent2; ctx.beginPath(); ctx.roundRect(W - PAD - 20 - w, y + 20, w, 46, 23); ctx.fill();
-      ctx.fillStyle = CARD.surface; ctx.fillText(label, W - PAD - 20 - w + 18, y + 52);
-      tw -= w;
+      ctx.fillStyle = CARD.accent2; ctx.beginPath(); ctx.roundRect(W - PAD - 28 - w, y + hh - 74, w, 46, 23); ctx.fill();
+      ctx.fillStyle = CARD.surface; ctx.fillText(label, W - PAD - 28 - w + 18, y + hh - 42);
     }
     // No label above the name (Brandon, 2026-12-09): the first, largest person is the closest.
     ctx.fillStyle = CARD.ink; ctx.font = `700 52px ${CARD_FONTS.display}`;
@@ -1388,9 +1387,10 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
     nameLines.forEach((l, i) => ctx.fillText(l, tx, y + 76 + i * 56));
     const ry = y + 76 + (nameLines.length - 1) * 56 + 40;
     if (p.role) {
-      // A two-line name leaves room for one line of role, so nothing runs into the percentage.
+      // As many lines of role as fit above the percentage (its capitals rise about 56px), keeping 14px clear.
+      const roleLines = Math.max(1, Math.floor((y + hh - 28 - 56 - 14 - ry) / 34) + 1);
       ctx.fillStyle = CARD.muted; ctx.font = `400 28px ${CARD_FONTS.body}`;
-      wrapLines(ctx, p.role, tw, nameLines.length > 1 ? 1 : 2).forEach((l, i) => ctx.fillText(l, tx, ry + i * 34));
+      wrapLines(ctx, p.role, tw, roleLines).forEach((l, i) => ctx.fillText(l, tx, ry + i * 34));
     }
     ctx.fillStyle = CARD.ink; ctx.font = `700 76px ${CARD_FONTS.display}`;
     ctx.fillText(pct(p.similarity), tx, y + hh - 28);
