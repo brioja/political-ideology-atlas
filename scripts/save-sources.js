@@ -4,6 +4,9 @@
 // The lane driver runs it before each session, ahead of dropFailing, which then takes out what the check fails.
 //   node scripts/save-sources.js <id> [--dir <draft folder>] [--people]
 // marxists.org pages come from the local corpus (fetched into it if needed), Gutenberg books from scripts/gutenberg.js,
+// A source with "library" (a book from the reference library, ideology-books or Gutenberg, cited by a catalog or
+// publisher page) gets that book as its copy (salvador-allende, 2026-12-09: Debray's Conversations with Allende, cited by
+// its Verso page, got the shop page as its copy, so the check read quotes against a shop page).
 // everything else through scripts/get.js. Wikipedia and YouTube are left alone (Wikipedia citations are dropped anyway).
 // Prints one line per source tried; a copy no tool could get stays missing, for the session.
 const fs = require("fs"), path = require("path"), os = require("os");
@@ -41,7 +44,23 @@ function marxistsFile(url) {
   return r.ok ? r.out.split("\n").filter(Boolean).find((f) => fs.readFileSync(f, "utf8").split("\n").slice(0, 5).some((l) => l.includes(want))) || null : null;
 }
 
-function saveOne(id, url) {
+// The corpus text a source's "library" names, or null (a name that is a saved page's file, or no such book).
+let bookFiles = null;
+function libraryFile(name) {
+  if (!name) return null;
+  if (!bookFiles) {
+    bookFiles = new Map();
+    const C = path.join(os.homedir(), ".cache", "political-ideology-atlas", "corpora");
+    const walk = (d) => { try { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const p = path.join(d, e.name); if (e.isDirectory()) walk(p); else if (e.name.endsWith(".txt")) bookFiles.set(e.name.normalize("NFC"), p); } } catch {} };
+    for (const d of ["reference", "ideology-books", "people-books", path.join("gutenberg", "text")]) walk(path.join(C, d));
+  }
+  const n = String(name).normalize("NFC");
+  return bookFiles.get(n) || bookFiles.get(n + ".txt") || null;
+}
+
+function saveOne(id, url, library) {
+  const book = libraryFile(library);
+  if (book) { addLocal(id, url, book); return "saved from the book library"; }
   if (/(^|\.)(wikipedia|wikidata)\.org\//i.test(url) || /youtube\.com|youtu\.be/i.test(url)) return null;
   if (/(^|\/\/|\.)marxists\.org\//i.test(url)) {
     let f = marxistsFile(url);
@@ -67,13 +86,13 @@ function saveSources(id, file) {
   const a = JSON.parse(fs.readFileSync(file, "utf8")), out = [];
   for (const s of Array.isArray(a.sources) ? a.sources : []) {
     if (!s || typeof s.url !== "string" || !/^https?:\/\//.test(s.url) || sourceText(id, s.url) != null) continue;
-    const result = saveOne(id, s.url);
+    const result = saveOne(id, s.url, s.library);
     if (result) out.push({ source: s.id, url: s.url, result });
   }
   return out;
 }
 
-module.exports = { saveSources };
+module.exports = { saveSources, libraryFile, addLocal };
 
 if (require.main === module) {
   const args = process.argv.slice(2), id = args.find((x) => !x.startsWith("--") && args[args.indexOf(x) - 1] !== "--dir");
