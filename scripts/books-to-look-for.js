@@ -143,12 +143,13 @@ async function main() {
       try { const b = await lib.fetchArticle({ id: `${id}-bibliography`, wikipedia: `https://en.wikipedia.org/wiki/${t.replace(/ /g, "_")}` }); if (b) books = books.concat(bibliography(b, surname).books); }
       catch (e) { console.warn(`${id}: ${t} not fetched (${e.message})`); }
     }
-    // On disk already, or on Gutenberg (prefetch-books.js fetches those before the audit).
-    const mine = [...refFiles.filter(nameMatcher(p)), ...gutenbergBooks(gutCatalog, p).map((r) => r.Title)].map(fold);
+    // On disk already (reference library, the person's Marxists archive section), or on Gutenberg (prefetch-books.js
+    // fetches those before the audit). Marx's and Lenin's lists were mostly works the archive holds (2026-12-09).
+    const mine = [...refFiles.filter(nameMatcher(p)), ...gutenbergBooks(gutCatalog, p).map((r) => r.Title),
+      ...marxistsTitles(surname)].map(fold);
     books = books.filter((b) => !mine.some((f) => f.includes(fold(b.title).slice(0, 25))));
     if (!books.length) { none++; continue; }
-    const marxists = fs.existsSync(path.join(CORPORA, "marxists", "text", surname));
-    out.push({ id, name: p.name, audited: audited(id), marxists, books });
+    out.push({ id, name: p.name, audited: audited(id), books });
   }
   // One line per person (Brandon, 2026-11-20: "trim? One line with the name", "maybe a short list of books after the name, too").
   const md = [`# Books to look for (${new Date().toISOString().slice(0, 10)})`, "",
@@ -157,13 +158,29 @@ async function main() {
   const SHOWN = 3, short = (t) => t.split(/: | \[|\. /)[0].trim();
   for (const o of out) {
     const more = o.books.length - SHOWN;
-    md.push(`- ${o.name} (\`${o.id}\`): ${o.books.slice(0, SHOWN).map((b) => short(b.title)).join("; ")}${more > 0 ? `; +${more} more` : ""}${o.marxists ? " (some may be in the local Marxists archive)" : ""}`);
+    md.push(`- ${o.name} (\`${o.id}\`): ${o.books.slice(0, SHOWN).map((b) => short(b.title)).join("; ")}${more > 0 ? `; +${more} more` : ""}`);
   }
   fs.writeFileSync(DOC, md.join("\n"));
   // Everyone listed waits for the search, as with the 2026-11-18 list: held until add or sought (at most GRACE_DAYS).
   if (out.length && !process.argv.includes("--no-hold"))
     execFileSync("node", [path.join(__dirname, "waiting-for-books.js"), "hold", ...out.map((o) => o.id)], { cwd: lib.ROOT, stdio: "ignore" });
   console.log(`${out.length} people listed in ${DOC} (${checked} checked; ${none} with no bibliography books left to find).`);
+}
+// Titles of the texts in a person's Marxists archive section (text/<surname>/...: each file's first line is
+// "Title: <title>"), or none when the archive has no section for them.
+function marxistsTitles(surname) {
+  const dir = path.join(CORPORA, "marxists", "text", surname);
+  if (!fs.existsSync(dir)) return [];
+  const titles = [], buf = Buffer.alloc(300);
+  for (const f of fs.readdirSync(dir, { recursive: true })) {
+    if (!f.endsWith(".txt")) continue;
+    const fd = fs.openSync(path.join(dir, f), "r");
+    const n = fs.readSync(fd, buf, 0, buf.length, 0);
+    fs.closeSync(fd);
+    const m = /^Title: (.+)/.exec(buf.toString("utf8", 0, n));
+    if (m) titles.push(m[1]);
+  }
+  return titles;
 }
 module.exports = { bibliography };
 if (require.main === module) main().catch((e) => { console.error(e.stack || e.message); process.exit(1); });
