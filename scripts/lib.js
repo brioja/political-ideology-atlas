@@ -119,6 +119,12 @@ const notable = (id) => { const a = wikipediaArticles()[id]; return !a || a.nota
 // person but isn't them, and is audited (Brandon, 2026-11-21).
 const PERSON_VIEWS = /^(Political|Religious) (positions|views|philosophy) of /;
 const personViews = (e) => PERSON_VIEWS.test(e.name);
+// A history ("History of …", "Economic history of Mexico") records events: EVENT by its title, marked the same way
+// (Brandon, 2026-12-09: "mark histories as EVENT"). "<Group> history" titles aren't matched: "Whig history" is a way of
+// writing history, so those are left to the audit's first check.
+const HISTORY = /^(\S+ )?history of /i;
+// The notIdeasOfWhatSocietyShouldBe reason an entry gets by its title alone, or null.
+const notIdeasByTitle = (e) => (PERSON_VIEWS.test(e.name) ? "PERSON" : HISTORY.test(e.name) ? "EVENT" : null);
 const articleKey = (e) => {
   const a = wikipediaArticles()[e.id];
   if (a && a.title) return a.title.toLowerCase();
@@ -431,6 +437,6 @@ function formatAudit(a) {
 // The first line of a lane's statements file. An empty list says why (reactionary, 2026-11-30: "0 statements, by theme."
 // read as a broken file).
 const statementsHeader = (n) => n ? `${n} statements, by theme.` : "No statements left: every statement has been searched for. Finish the audit as the task says.";
-module.exports = { decodeEntities, statementsHeader, cli, sameUrl, WIKIPEDIA_HOSTS, isWikipediaUrl, aliasEntries, aliasNames, saturation, onlyNeutralColors, slug, restatedParts, answersTo, quizOrder, restateSimilarity, RESTATE_LIMITS, wikipediaOtherNames, wikipediaTranslations, cachedJson, articleTitle, articleHtml, articleText, fetchArticle, duplicateOf, articleKey, notable, personViews, WORDING, COMPARATIVES, WORDING_REASONS, wordingReason, wordingRe, wordingMarks, viewsPeriod, awaitingReaudit, linesKey, ROOT, PROFILES_DIR, readJson, writeAtomic, allStatements, activeStatements, isCandidate, TEXTS, retiredIds, retiredRe, unanswered, catalog, profilePath,
+module.exports = { decodeEntities, statementsHeader, cli, sameUrl, WIKIPEDIA_HOSTS, isWikipediaUrl, aliasEntries, aliasNames, saturation, onlyNeutralColors, slug, restatedParts, answersTo, quizOrder, restateSimilarity, RESTATE_LIMITS, wikipediaOtherNames, wikipediaTranslations, cachedJson, articleTitle, articleHtml, articleText, fetchArticle, duplicateOf, articleKey, notable, personViews, notIdeasByTitle, WORDING, COMPARATIVES, WORDING_REASONS, wordingReason, wordingRe, wordingMarks, viewsPeriod, awaitingReaudit, linesKey, ROOT, PROFILES_DIR, readJson, writeAtomic, allStatements, activeStatements, isCandidate, TEXTS, retiredIds, retiredRe, unanswered, catalog, profilePath,
   PEOPLE_DIR, peopleCatalog, personPath, thumbPath, shippedImage, CONTROLS_DIR, controlsCatalog, controlPath, personUncertainty, ideologyUncertainty,
   RULES, formatAudit, statedPositions, ideologyProfile, judgeParts, judgeFrom, completeIdeologies };

@@ -96,7 +96,7 @@ function olderRules() {
   for (const kind of ["person", "ideology"]) {
     if (kind === "person" ? IDEOLOGIES_ONLY : PEOPLE_ONLY) continue;
     for (const entry of kind === "person" ? peopleCatalog() : catalog()) {
-      if (SKIP.has(entry.id) || (kind === "ideology" && (lib.duplicateOf(entry.id) || !lib.notable(entry.id) || lib.personViews(entry)))) continue;
+      if (SKIP.has(entry.id) || (kind === "ideology" && (lib.duplicateOf(entry.id) || !lib.notable(entry.id) || lib.notIdeasByTitle(entry)))) continue;
       const f = kind === "person" ? lib.personPath(entry.id) : lib.profilePath(entry.id);
       const a = summary(f);
       if (!a) continue;

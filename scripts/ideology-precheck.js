@@ -31,7 +31,7 @@ const QUESTION = `Below is the full text of an English Wikipedia article. Decide
 Answer "yes" if what the article describes includes ideas of what society, government, the economy or relations between groups ought to be. A worked-out plan for getting there is not needed. Doctrines, the beliefs of movements, regime types and forms of government, political practices, prejudices, and names that critics use for a set of views all count when the article describes what their holders want society to be.
 
 Answer "no" in two cases:
-- the subject has ideas but is not itself a set of ideas: a person (PERSON), a political party (PARTY), an organization (ORGANIZATION), a state or a group of states such as a bloc or a category of countries (STATES), a particular government body (GOVERNMENT_BODY; a form of government is not one), or an event (EVENT);
+- the subject has ideas but is not itself a set of ideas: a person (PERSON), a political party (PARTY), an organization (ORGANIZATION), a state or a group of states such as a bloc or a category of countries (STATES), a particular government body (GOVERNMENT_BODY; a form of government is not one), or an event or a history of events (EVENT);
 - the subject holds no political ideas of what society should be (DOES_NOT_INCLUDE_IDEAS).
 
 Judge by what the article says about the subject's content, not by what it is called. Where the article's text shows "[…]", a word has been removed.

@@ -26,7 +26,7 @@ const listed = catalog().filter((entry) => {
   if (waiting.has(entry.id)) return false;
   if (!PEOPLE && lib.duplicateOf(entry.id)) return false; // another entry owns its Wikipedia article
   if (!PEOPLE && !lib.notable(entry.id)) return false; // no Wikipedia article of its own
-  if (!PEOPLE && lib.personViews(entry)) return false; // one person's views: notIdeasOfWhatSocietyShouldBe (PERSON), by title
+  if (!PEOPLE && lib.notIdeasByTitle(entry)) return false; // one person's views (PERSON) or a history (EVENT), by title
   return true;
 });
 if (process.argv.includes("--by-views")) listed.sort((a, b) => (b.views12m || 0) - (a.views12m || 0));

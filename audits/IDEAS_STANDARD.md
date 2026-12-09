@@ -18,8 +18,8 @@ An entry is in `audits/catalog.json` only if it meets both:
   ideology, a section, a person) isn't independently notable (test.js fails on
   an entry whose name or link is a redirect). An article
   about an ideology as held in one place ("Conservatism in Australia") is its own article: it is a set
-  of ideas, audited from sources about it. A history or a list ("History of
-  democracy") isn't.
+  of ideas, audited from sources about it. A list ("List of …") isn't an entry; a
+  history ("History of democracy", "LGBTQ history") records events: EVENT (section 2).
 - **A source names it as an ideology.** Either Wikipedia's
   [List of political ideologies](https://en.wikipedia.org/wiki/List_of_political_ideologies)
   links it and Wikidata classes it as an ideology, political ideology or political philosophy, or
@@ -56,7 +56,8 @@ The audit (`audits/PROMPT_IDEAS.md`) records `notIdeasOfWhatSocietyShouldBe` ins
   government body (not a form of government) or event (`notIdeasOfWhatSocietyShouldBe.reason` PERSON, PARTY,
   ORGANIZATION, STATES, GOVERNMENT_BODY, EVENT). An entry on one person's views ("Political positions of …",
   "Political views of …", "Political philosophy of …", "Religious views of …") is PERSON by its title, checked
-  in code (`scripts/lib.js` personViews) without an audit: the people side audits that person. An ideology named
+  in code (`scripts/lib.js` notIdeasByTitle) without an audit, and a "History of …" or "Economic history of …" entry
+  is EVENT the same way: the people side audits that person. An ideology named
   after them (Trumpism) is tied to the person but isn't them, and is audited; or
 - **not political ideas of what society should be** (DOES_NOT_INCLUDE_IDEAS): its content holds none, shown by trying: the
   agent looked for answers to the statements in its defining sources and its critics (audits/PROMPT_IDEAS.md, first
