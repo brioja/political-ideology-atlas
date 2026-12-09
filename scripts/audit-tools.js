@@ -357,7 +357,7 @@ const TOOLS = {
   check_quotes: { help: "check-quotes.js", description: bound("the quote lines as `quotes`"), schema: { quotes: { type: "string", description: "one per line: s4<TAB>quote (or a saved page's URL<TAB>quote)" } }, required: ["quotes"], call: ({ quotes }) => node("check-quotes.js", [DRAFT, "-"], quotes) },
   show_draft: { description: "Prints the draft's fields (sources, scope, aliases and the rest).", schema: {}, call: () => node("set-fields.js", [DRAFT, "--show", ...peopleFlag]) },
   set_fields: { help: "set-fields.js", description: bound("the JSON object as `json` (for --show, use show_draft)"), schema: { json: { type: "string" } }, required: ["json"], call: ({ json }) => node("set-fields.js", [DRAFT, "-", ...peopleFlag], json) },
-  set_answers: { help: "set-answers.js", description: bound("the answer lines as `rows`"), schema: { rows: { type: "string", description: "one per line: id<TAB>value<TAB>s1,s2<TAB>rationale" } }, required: ["rows"], call: ({ rows }) => node("set-answers.js", [DRAFT, "-"], rows) },
+  set_answers: { help: "set-answers.js", description: bound("the answer lines as `rows`"), schema: { rows: { type: "string", description: "one per line: id<TAB>value<TAB>s1,s2<TAB>rationale" } }, required: ["rows"], call: ({ rows }) => node("set-answers.js", [DRAFT, "-", ...peopleFlag], rows) },
   fetch_page: { help: "get.js", description: bound("the url and options as args"), schema: { args: ARGS }, required: ["args"], call: ({ args }) => {
     // A marxists.org page goes to the marxists corpus, which has its own cached fetch (titoism, marxism and others,
     // 2026-12-03/04: refused and retried with --refresh); --grep becomes its keyword.

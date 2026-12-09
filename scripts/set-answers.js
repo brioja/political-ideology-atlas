@@ -17,7 +17,10 @@
 // .settled/<id>.written.json. A statement set aside before the session isn't the session's to write and is refused.
 // The driver puts them all back when the session ends (lane.js restoreSettled).
 // Record over words, for a person: a line citing both actions and words is refused; one from actions replaces an answer
-// from words; one from words is refused where the statement is already answered from actions.
+// from words; one from words is refused where the statement is already answered from actions. With --people, a known
+// answer citing a source not yet tagged "action" or "words" is refused, so the check above sees every source
+// (ron-johnson, steve-scalise and three more, 2026-12-09: sources untagged from rules-2 audits were cited, then tagging
+// them in set-fields.js turned up answers citing both).
 // Each quote in a known answer's rationale ("..." or “...”, three words or more) is checked against the saved copies of
 // the sources the answer cites, as check-quotes.js does, and one not found is printed (the answers are written anyway);
 // and the output ends with the next statements left to search, up to 25 of the first theme's (Brandon, 2026-11-30: sessions ran
@@ -28,13 +31,15 @@ const HELP = `- \`node scripts/set-answers.js <draft> <file | ->\` writes answer
   The answers it writes are set aside, as the ones from earlier passes are: they leave the draft and keep their
   sources. Writing a statement again (a later source that conflicts, say) replaces its answer. Record over words: a
   line citing both a person's actions and words is refused, an answer from actions replaces one from words, and words
-  are refused where the statement is already answered from actions. It checks each quote in
+  are refused where the statement is already answered from actions. With \`--people\` (a person's draft), a source an answer
+  cites must be tagged "evidence": "action" or "words" first (set-fields.js). It checks each quote in
   a rationale ("..." or “...”) against the sources the answer cites, as check-quotes.js does, and prints any not found;
   then it prints the next statements left to search.\n`;
-require("./lib").cli(HELP, []);
+require("./lib").cli(HELP, ["--people"]);
 const fs = require("fs");
 const lib = require("./lib");
-const [draftPath, input] = process.argv.slice(2);
+const PEOPLE = process.argv.includes("--people");
+const [draftPath, input] = process.argv.slice(2).filter((a) => a !== "--people");
 if (!draftPath || !input) { console.error("usage: node scripts/set-answers.js <draft.json> <answers-file | ->"); process.exit(1); }
 const draft = JSON.parse(fs.readFileSync(draftPath, "utf8"));
 const raw = fs.readFileSync(input === "-" ? 0 : input, "utf8");
@@ -85,7 +90,9 @@ for (const e of entries) {
   // Record over words (AUDIT_RULES.md), for a person's sources tagged "action" or "words" (Brandon, 2026-12-09: the
   // tool should keep it, not the validator at the end): a line citing both kinds is refused; an answer from actions
   // replaces one from words; words never replace an answer from actions.
-  if (value !== null && !unknown.length) {
+  const untagged = PEOPLE && value !== null && !unknown.length ? sources.filter((s) => !["action", "words"].includes(evidenceOf.get(s))) : [];
+  if (untagged.length) bad.push(`source(s) ${untagged.join(", ")} not tagged yet: tag each first with set_fields ({"id": "${untagged[0]}", "evidence": "action"} for what they did, "words" for what they said), then write the answer`);
+  if (value !== null && !unknown.length && !untagged.length) {
     const acts = sources.filter((s) => evidenceOf.get(s) === "action"), words = sources.filter((s) => evidenceOf.get(s) === "words");
     const prev = (settled && settled[e.sid]) || (draft.answers || {})[e.sid];
     const prevActs = prev && prev.value !== null ? (prev.sources || []).filter((s) => evidenceOf.get(s) === "action") : [];
