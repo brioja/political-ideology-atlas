@@ -1356,16 +1356,20 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
   const bandY = 90, bandH = 108, bandInset = 28;
   // The band ends at most just past the right margin, with the same room after the name at any length;
   // a smaller (long) name sits centred in it by its capital height.
-  // With an icon, the band runs on past the name to hold it, faint and cut off by the band's edges; the
-  // default one isn't worth the room.
+  // With an icon, the band runs on past the name to hold it, faint and cut off by the band's edges, as far
+  // as the band can go; past that the icon is background behind the name's end, never a reason to shrink
+  // the name. The default one isn't worth the room.
   const bandIcon = ICONS[top.icon] ? 120 : 0;
-  fitText(ctx, top.name, W - PAD * 2 + 8 - bandInset * 2 - bandIcon, 84, 700, CARD_FONTS.display);
-  const bandW = PAD + bandInset * 2 + ctx.measureText(top.name).width + bandIcon;
+  fitText(ctx, top.name, W - PAD * 2 + 8 - bandInset * 2, 84, 700, CARD_FONTS.display);
+  const bandW = Math.min(PAD + bandInset * 2 + ctx.measureText(top.name).width + bandIcon, W - PAD + 8);
   ctx.fillStyle = markColor(top);
   ctx.beginPath(); ctx.roundRect(-20, bandY, bandW + 20, bandH, 20); ctx.fill();
   if (bandIcon) {
     ctx.save(); ctx.clip();
-    ctx.globalAlpha = 0.3; drawIcon(ctx, top, bandW - 138, bandY - 18, 144, "#ffffff");
+    // Faint white as one solid color (30% of the way from the band's color to white), not white at 30%
+    // alpha: an icon's paths are filled one by one, and with alpha their overlaps would show darker.
+    const faint = markColor(top).match(/\d+/g).map((v) => Math.round(+v + (255 - v) * 0.3));
+    drawIcon(ctx, top, bandW - 138, bandY - 18, 144, `rgb(${faint.join(", ")})`);
     ctx.restore();
   }
   ctx.fillStyle = "#ffffff";
@@ -1465,18 +1469,21 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
     const used = ideoLines.reduce((t, l) => t + l.length * (ideoSize + 4), 0);
     if (ideoSize <= 22 || (allFit(closeIdeos.map((r) => r.name), ideoNameW, 2) && used <= ch - 64)) break;
   }
-  const rowLh = ideoSize + 4, heights = ideoLines.map((l) => l.length * rowLh);
+  // Rows are spaced by what shows: the text from the first line's cap top to the last line's baseline, or
+  // the icon where it is taller, with equal room above, between and below them (spacing by line boxes left
+  // the room under the last baseline counted as text, so the top margin looked narrower than the bottom).
+  ctx.font = `600 ${ideoSize}px ${CARD_FONTS.body}`;
+  const rowLh = ideoSize + 4, nameCapH = ctx.measureText("H").actualBoundingBoxAscent;
+  const inks = ideoLines.map((l) => nameCapH + (l.length - 1) * rowLh), heights = inks.map((h) => Math.max(h, ICON));
   const space = (ch - heights.reduce((t, h) => t + h, 0)) / (closeIdeos.length + 1);
   let ry = y + space;
   closeIdeos.forEach((r, i) => {
-    const cy = ry + heights[i] / 2, x = PAD + 36 + ICON;
+    const capTop = ry + (heights[i] - inks[i]) / 2, cy = capTop + inks[i] / 2, x = PAD + 36 + ICON;
     ctx.font = `600 ${ideoSize}px ${CARD_FONTS.body}`; ctx.fillStyle = CARD.ink;
-    ideoLines[i].forEach((l, n) => ctx.fillText(l, x, ry + n * rowLh + ideoSize * 0.8));
+    ideoLines[i].forEach((l, n) => ctx.fillText(l, x, capTop + nameCapH + n * rowLh));
     // The ideology's icon in its color before the name (color without a bar's look of a percentage: Brandon,
     // 2026-11-10), centred on the text's capitals (first line's cap top to last line's baseline), not the row box.
-    const capTop = ry + ideoSize * 0.8 - ctx.measureText("H").actualBoundingBoxAscent;
-    const lastBase = ry + (ideoLines[i].length - 1) * rowLh + ideoSize * 0.8;
-    drawIcon(ctx, r, PAD + 20, (capTop + lastBase) / 2 - ICON / 2, ICON, markColor(r));
+    drawIcon(ctx, r, PAD + 20, cy - ICON / 2, ICON, markColor(r));
     ctx.fillStyle = CARD.muted; ctx.font = `400 26px ${CARD_FONTS.mono}`; ctx.textAlign = "right";
     ctx.fillText(pct(r.similarity), PAD + ideoW - 32, cy + 9); ctx.textAlign = "left";
     ry += heights[i] + space;
