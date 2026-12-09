@@ -1329,24 +1329,24 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
   ctx.globalAlpha = 1;
   ctx.textBaseline = "alphabetic";
 
-  // Header: site name (so a post says which test this is), then the ideology name.
-  drawGlobe(ctx, PAD, 60, 44);
-  ctx.fillStyle = CARD.muted; ctx.font = `500 28px ${CARD_FONTS.mono}`;
-  ctx.fillText(SITE_NAME.toUpperCase(), PAD + 62, 92);
+  // Header: a small label saying whose closest ideology this is, then the ideology name. The site is
+  // named in the footer, beside its address (Brandon, 2026-12-09).
   // The home page's sample card is marked, so a screenshot of it isn't taken for someone's result.
+  let kickerW = W - PAD * 2;
   if (result.example) {
     ctx.font = `600 28px ${CARD_FONTS.mono}`;
     const label = "EXAMPLE", w = ctx.measureText(label).width + 40;
     ctx.fillStyle = CARD.accent2; ctx.beginPath(); ctx.roundRect(W - PAD - w, 56, w, 50, 25); ctx.fill();
     ctx.fillStyle = CARD.surface; ctx.fillText(label, W - PAD - w + 20, 92);
+    kickerW -= w + 24;
   }
+  ctx.fillStyle = CARD.muted; ctx.font = `500 26px ${CARD_FONTS.mono}`;
+  ctx.fillText(wrapLines(ctx, (result.subject ? `${result.subject.name}'s closest ideology` : "Your closest ideology").toUpperCase(), kickerW, 1)[0], PAD, 92);
   ctx.fillStyle = CARD.ink;
   fitText(ctx, top.name, W - PAD * 2, 92, 700, CARD_FONTS.display);
-  ctx.fillText(top.name, PAD, 200);
+  ctx.fillText(top.name, PAD, 180);
   ctx.fillStyle = CARD.muted; ctx.font = `400 30px ${CARD_FONTS.body}`;
-  ctx.fillText(result.subject
-    ? `${pct(top.similarity)} match · ${result.subject.name}'s closest ideology`
-    : `${pct(top.similarity)} match · closest ideology${result.answered != null ? ` · based on ${result.answered} answers` : ""}`, PAD, 248);
+  ctx.fillText(`${pct(top.similarity)} match${!result.subject && result.answered != null ? ` · based on ${result.answered} answers` : ""}`, PAD, 228);
 
   const card = (x, y, w, h) => {
     ctx.fillStyle = CARD.surface; ctx.strokeStyle = "rgba(23, 32, 43, 0.08)"; ctx.lineWidth = 2;
@@ -1354,7 +1354,7 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
   };
   const label = (text, x, y) => { ctx.fillStyle = CARD.muted; ctx.font = `500 26px ${CARD_FONTS.mono}`; ctx.fillText(text, x, y); };
 
-  let y = 268;
+  let y = 248;
   // Hero: the person who thinks most like you.
   if (people.length) {
     const p = people[0], hh = 290;
@@ -1565,8 +1565,9 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
 
   // Footer.
   ctx.fillStyle = "rgba(23, 32, 43, 0.12)"; ctx.fillRect(PAD, H - 108, W - PAD * 2, 2);
+  drawGlobe(ctx, PAD, H - 86, 44);
   ctx.fillStyle = CARD.ink; ctx.font = `500 28px ${CARD_FONTS.mono}`;
-  ctx.fillText("TAKE THE TEST", PAD, H - 54);
+  ctx.fillText(SITE_NAME.toUpperCase(), PAD + 62, H - 54);
   ctx.textAlign = "right"; ctx.fillText(site.toUpperCase(), W - PAD, H - 54); ctx.textAlign = "left";
 }
 
