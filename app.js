@@ -1615,6 +1615,14 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
     const track = 2 + 6 * lineWeight(i);
     ctx.strokeStyle = "rgba(23, 32, 43, 0.18)"; ctx.lineWidth = track; ctx.lineCap = "round";
     ctx.beginPath(); ctx.moveTo(x0, ty); ctx.lineTo(x1, ty); ctx.stroke(); ctx.lineCap = "butt";
+    // The stretch from the middle to you, a little darker, so which side you're on and how far reads at a glance.
+    const ux = px(you[i]), mx = (x0 + x1) / 2;
+    ctx.strokeStyle = "rgba(23, 32, 43, 0.38)";
+    // It stops at the ring's outer edge (radius 11 + half its 4px stroke), so it doesn't show through the ring.
+    const rim = 13;
+    if (Math.abs(ux - mx) > rim) {
+      ctx.beginPath(); ctx.moveTo(mx, ty); ctx.lineTo(ux - Math.sign(ux - mx) * rim, ty); ctx.stroke();
+    }
     // Ticks to read a place by: the middle of the track, and smaller ones halfway to each end
     // (Brandon, 2026-11-10: without them it was hard to see who is nearer the middle). Only marks on
     // the track as drawn; the track still runs between the two furthest ideologies.
@@ -1625,7 +1633,6 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
     });
     dotMark(px(top.scores[i]), ty, 9);
     if (nearScores) diamondMark(px(nearScores[i]), ty, 7.5); // a diamond's points reach 1.2x: about the dot's size
-    const ux = px(you[i]);
     ringMark(ux, ty, 11, 4);
     ctx.fillStyle = CARD.ink; ctx.beginPath(); ctx.arc(ux, ty, 4, 0, Math.PI * 2); ctx.fill();
   }
