@@ -101,10 +101,14 @@ const aliasEntries = (aliases) => (Array.isArray(aliases) ? aliases : []).flatMa
   x && typeof x === "object" && Array.isArray(x.name) ? x.name.map((n) => ({ ...x, name: n })) : [x]);
 const aliasNames = (aliases) => aliasEntries(aliases).map((x) => (typeof x === "string" ? x : x && x.name)).filter((n) => typeof n === "string" && n.trim());
 // Wikipedia and the sites built from it: mirrors and AI rewrites (Brandon, 2026-11-29: "wikipedia or a wikipedia
-// derivative like grokipedia"). None is a source; set-fields.js refuses them, cleanup.js removes them.
+// derivative like grokipedia"). None is a source; set-fields.js refuses them, cleanup.js removes them. The New World
+// Encyclopedia rewrites Wikipedia's articles (Brandon, 2026-12-09: "nothing that can't be traced to primary sources
+// should appear on the site").
 const WIKIPEDIA_HOSTS = ["wikipedia.org", "grokipedia.com", "wikiwand.com", "wikimili.com", "wiki2.org", "wikizero.com", "wikiless.org",
-  "infogalactic.com", "justapedia.org", "everipedia.org", "iq.wiki", "dbpedia.org", "en-academic.com", "encyclopedia.thefreedictionary.com"];
-const isWikipediaUrl = (u) => { let h; try { h = new URL(String(u)).host.toLowerCase().replace(/:\d+$/, ""); } catch { return false; } return WIKIPEDIA_HOSTS.some((d) => h === d || h.endsWith("." + d)); };
+  "infogalactic.com", "justapedia.org", "everipedia.org", "iq.wiki", "dbpedia.org", "en-academic.com", "encyclopedia.thefreedictionary.com",
+  "encyclopedia2.thefreedictionary.com", "newworldencyclopedia.org"];
+// A Wayback Machine copy (web.archive.org/web/<time>/<url>) is judged by the page it saved.
+const isWikipediaUrl = (u) => { let h; u = String(u).replace(/^https?:\/\/web\.archive\.org\/web\/[^/]*\//i, ""); if (!/^https?:\/\//i.test(u)) u = "https://" + u; try { h = new URL(u).host.toLowerCase().replace(/:\d+$/, ""); } catch { return false; } return WIKIPEDIA_HOSTS.some((d) => h === d || h.endsWith("." + d)); };
 const wikipediaOtherNames = (id) => { const a = wikipediaArticles()[id]; return (a && a.otherNames) || []; };
 // Its names in other languages: the article's language links and the names its lead tags with a language (resolve-articles.js).
 const wikipediaTranslations = (id) => { const a = wikipediaArticles()[id]; return (a && a.translations) || []; };
