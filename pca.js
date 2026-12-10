@@ -550,9 +550,10 @@ function meaningfulAxes(model, ideologies, { runs = 60, quantile = 0.95, seed = 
 // by the leftover noise per statement (answeredNoise). Precision is judged on the lines matching uses
 // (`rotated`: the rotated real lines, which span the same space as the first k components; the
 // components themselves without).
-function placementContext(model, { lines, rotated } = {}) {
+function placementContext(model, { lines, rotated, noise: measured } = {}) {
   const k = Math.max(2, Math.min(lines ?? matchLines(model), model.components.length));
-  const noise = answeredNoise(model, k);
+  // `noise`: answeredNoise measured before on the same model (the build keeps it in audits/lines.json).
+  const noise = measured ?? answeredNoise(model, k);
   const spread = answeredSpread(model, k);
   const comps = model.components.slice(0, k);
   // lines[i][a]: line i's loading on component a, so a score on line i is Σ_a lines[i][a] · score on a.
@@ -562,35 +563,36 @@ function placementContext(model, { lines, rotated } = {}) {
 }
 
 // The leftover noise per statement: how far an answer sits from what the real lines predict for it, measured
-// on the answers the ideologies gave, never on the statements they left blank. Each ideology is placed
-// from its own answers (fromAnswers' fit on the first k components), and its leftover is pooled over all
-// of them, divided by the answers left over after fitting k components (Σ residual² / Σ (answers − k)), so a
-// list with few answers to spare, which its fit follows closely, counts for little. Ideologies with no more
-// answers than components fit exactly and say nothing about it. (Before 2026-12-07 it was the variance past
-// the real lines averaged over every cell of the landscape, blanks included: a blank is filled with the
-// statement's mean and so counted as a perfect fit, and 78% of cells were blank. The bars came out 2.9x
-// narrower than places from part of an ideology's answers turned out to be off, held out from the lines.)
-// The k numbers per statement the lines themselves take from the same answers are subtracted too: without
-// them the noise came out 1.5x below what ideologies left out of the fit show (2026-12-10).
+// on the answers the ideologies gave, never on the statements they left blank, and on ideologies the lines
+// were not fitted to. The ideologies are split into NOISE_FOLDS groups (by their order); the lines are fitted
+// to all groups but one, and each ideology of the group left out is placed from its own answers (fromAnswers'
+// fit on the first k components); its leftover is pooled over all groups, divided by the answers left over
+// after fitting k components (Σ residual² / Σ (answers − k)). Ideologies with no more answers than components
+// fit exactly and say nothing about it. Measured on the ideologies the lines were fitted to, the leftover came
+// out 1.25x too small (0.620 against 0.77 left out), and bars too narrow; subtracting the k numbers per
+// statement the lines take overshot (0.881), because the lines come from the covariance with blanks filled,
+// not from a fit to the answered cells (2026-12-10). With the measured noise, places from 70% of an ideology's
+// answers fall within one bar 70% of the time and two bars 95%, on ideologies left out of the lines. More
+// groups fit the lines to more of the landscape: 10 gave 0.769 and 5 gave 0.779.
+const NOISE_FOLDS = 10;
 function answeredNoise(model, k) {
   if (!model.profiles) throw new Error("This model has no profiles to measure the noise on: build it with buildModel.");
-  const comps = model.components.slice(0, k);
   let leftover = 0, spare = 0;
-  const used = new Set();
-  for (const profile of model.profiles) {
-    const known = answeredIndexes(profile);
-    if (known.length <= k) continue;
-    for (const j of known) used.add(j);
-    const M = comps.map(() => new Array(k).fill(0));
-    for (const j of known) for (let a = 0; a < k; a++) for (let b = 0; b < k; b++) M[a][b] += comps[a].vector[j] * comps[b].vector[j];
-    const z = solve(M, comps.map((c) => known.reduce((t, j) => t + c.vector[j] * (profile[j] - model.mean[j]), 0)));
-    if (!z.every(Number.isFinite)) continue;
-    for (const j of known) leftover += (profile[j] - model.mean[j] - comps.reduce((t, c, a) => t + c.vector[j] * z[a], 0)) ** 2;
-    spare += known.length - k;
+  for (let f = 0; f < NOISE_FOLDS; f++) {
+    const fitted = buildModel(model.profiles.filter((_, i) => i % NOISE_FOLDS !== f).map((profile) => ({ profile })), { skipExtras: true });
+    const comps = fitted.components.slice(0, k);
+    for (const profile of model.profiles.filter((_, i) => i % NOISE_FOLDS === f)) {
+      const known = answeredIndexes(profile);
+      if (known.length <= k) continue;
+      const M = comps.map(() => new Array(k).fill(0));
+      for (const j of known) for (let a = 0; a < k; a++) for (let b = 0; b < k; b++) M[a][b] += comps[a].vector[j] * comps[b].vector[j];
+      const z = solve(M, comps.map((c) => known.reduce((t, j) => t + c.vector[j] * (profile[j] - fitted.mean[j]), 0)));
+      if (!z.every(Number.isFinite)) continue;
+      for (const j of known) leftover += (profile[j] - fitted.mean[j] - comps.reduce((t, c, a) => t + c.vector[j] * z[a], 0)) ** 2;
+      spare += known.length - k;
+    }
   }
-  // The lines take k numbers per statement from the same answers (see above).
-  spare -= k * used.size;
-  return spare > 0 ? leftover / spare : 1e-6;
+  return spare ? leftover / spare : 1e-6;
 }
 
 // A placement context with each line's spread before any answer (`prior`: the ideologies' variance
@@ -820,5 +822,5 @@ function decodeShare(s, ids, slots) {
 function distinctiveness(mean, profile, j) { return Math.abs(profile[j] - mean[j]); }
 
 if (typeof module !== "undefined") {
-  module.exports = { STABLE_LINES, matchLines, place, locate, isPlaced, positions, posterior, posteriorCov, lineStats, lineSpread, distance, fitTo, fitScale, similarity, topMatch, answeredIndexes, encodeShare, decodeShare, symmetricEigen, covariance, componentsOf, buildModel, modelFromParts, varimax, match, matchPeople, nextQuestion, meaningfulAxes, placementContext, uncertainty, distanceSpread, lineBars, barVariances, MAX_BAR, MAX_MEAN_BAR, DONE, doneGap, placementFromParts, placementProgress, statementsToDone, seedStatementsToDone, quizOrder, quizMinutes, describeAxis, distinctiveness };
+  module.exports = { STABLE_LINES, matchLines, place, locate, isPlaced, positions, posterior, posteriorCov, lineStats, lineSpread, distance, fitTo, fitScale, similarity, topMatch, answeredIndexes, encodeShare, decodeShare, symmetricEigen, covariance, componentsOf, buildModel, modelFromParts, varimax, match, matchPeople, nextQuestion, meaningfulAxes, placementContext, answeredNoise, uncertainty, distanceSpread, lineBars, barVariances, MAX_BAR, MAX_MEAN_BAR, DONE, doneGap, placementFromParts, placementProgress, statementsToDone, seedStatementsToDone, quizOrder, quizMinutes, describeAxis, distinctiveness };
 }
