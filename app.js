@@ -806,7 +806,7 @@ function showResults(shared = null) {
   const tied = ranked.filter((r) => pct(r.similarity) === pct(top.similarity));
   const listNames = (rs) => rs.map((r) => `<strong>${esc(r.name)}</strong>`).join(", ").replace(/, ([^,]*)$/, " and $1");
   const topPeople = typeof PEOPLE !== "undefined" && PEOPLE.length
-    ? matchPeople(model, given, PEOPLE.map((p) => ({ ...p, profile: p.profile.slice(0, QUESTIONS.length) }))).slice(0, 3) : [];
+    ? matchPeople(model, given, PEOPLE.map((p) => ({ ...p, profile: p.profile.slice(0, QUESTIONS.length) }))).slice(0, 1) : [];
 
   // Your own results link each position to the test; someone else's shared result doesn't.
   const linkKey = (ideo) => (shared ? null : `i:${ideo.id}`);
@@ -887,8 +887,7 @@ function showResults(shared = null) {
             ${topPeople[0].role ? `<span class="muted small">${esc(topPeople[0].role)}</span>` : ""}
           </span>
           <span class="hero-person-pct">${pct(topPeople[0].similarity)}<span class="muted small"> alike</span></span>
-        </a>
-        ${topPeople.length > 1 ? `<div class="people-strip">${topPeople.slice(1, 3).map((p) => `<a class="person-chip" href="${personHref(p.id)}">${avatar(p, 28)}<span>${esc(p.name)}</span><span class="mono small">${pct(p.similarity)}</span></a>`).join("")}</div>` : ""}` : ""}
+        </a>` : ""}
       <div class="row verdict-actions">
         <a class="more-link" href="${ideologyHref(top.id)}">Explore ${esc(top.name)} in detail →</a>
       </div>

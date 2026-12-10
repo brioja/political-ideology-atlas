@@ -457,9 +457,7 @@ a.btn.big { padding: 1rem 1.5rem; font-size: 1.05rem; }
 .sheet .ex-row p { font-size: 1rem; }
 .sheet #sheet-close { justify-self: stretch; margin-top: 0.25rem; }
 
-/* Results panel: people strip and actions */
-.people-strip { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
-/* The person who thinks most like you, as the panel's hero */
+/* Results panel: the person who thinks most like you, as the panel's hero */
 .hero-person {
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 1rem; align-items: center;
   background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 0.75rem 1rem 0.75rem 0.75rem;
@@ -470,11 +468,6 @@ a.btn.big { padding: 1rem 1.5rem; font-size: 1.05rem; }
 .hero-person-name { font: 700 1.35rem/1.15 var(--display); }
 .hero-person-pct { font: 700 1.9rem/1 var(--display); text-align: right; }
 @media (max-width: 480px) { .hero-person { grid-template-columns: auto minmax(0, 1fr); } .hero-person-pct { grid-column: 2; text-align: left; font-size: 1.5rem; } .hero-person .avatar { width: 72px; height: 72px; } }
-.person-chip { display: inline-flex; align-items: center; gap: 0.1rem; padding: 0.25rem 0.6rem 0.25rem 0.25rem; border-radius: 999px;
-  background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 0.9rem; }
-.person-chip .avatar { width: 28px; height: 28px; margin-right: 0.4rem; }
-.person-chip .mono { color: var(--muted); margin-left: 0.4rem; }
-.person-chip:hover { border-color: var(--ink); }
 .verdict-actions { justify-content: space-between; align-items: center; }
 
 
