@@ -570,13 +570,17 @@ function placementContext(model, { lines, rotated } = {}) {
 // the real lines averaged over every cell of the landscape, blanks included: a blank is filled with the
 // statement's mean and so counted as a perfect fit, and 78% of cells were blank. The bars came out 2.9x
 // narrower than places from part of an ideology's answers turned out to be off, held out from the lines.)
+// The k numbers per statement the lines themselves take from the same answers are subtracted too: without
+// them the noise came out 1.5x below what ideologies left out of the fit show (2026-12-10).
 function answeredNoise(model, k) {
   if (!model.profiles) throw new Error("This model has no profiles to measure the noise on: build it with buildModel.");
   const comps = model.components.slice(0, k);
   let leftover = 0, spare = 0;
+  const used = new Set();
   for (const profile of model.profiles) {
     const known = answeredIndexes(profile);
     if (known.length <= k) continue;
+    for (const j of known) used.add(j);
     const M = comps.map(() => new Array(k).fill(0));
     for (const j of known) for (let a = 0; a < k; a++) for (let b = 0; b < k; b++) M[a][b] += comps[a].vector[j] * comps[b].vector[j];
     const z = solve(M, comps.map((c) => known.reduce((t, j) => t + c.vector[j] * (profile[j] - model.mean[j]), 0)));
@@ -584,7 +588,9 @@ function answeredNoise(model, k) {
     for (const j of known) leftover += (profile[j] - model.mean[j] - comps.reduce((t, c, a) => t + c.vector[j] * z[a], 0)) ** 2;
     spare += known.length - k;
   }
-  return spare ? leftover / spare : 1e-6;
+  // The lines take k numbers per statement from the same answers (see above).
+  spare -= k * used.size;
+  return spare > 0 ? leftover / spare : 1e-6;
 }
 
 // A placement context with each line's spread before any answer (`prior`: the ideologies' variance
