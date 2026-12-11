@@ -50,6 +50,7 @@ the site, and some real visitors.
 | Launching Next | Startup directory; listing links are nofollow |
 | Uneed, Fazier, Peerlist Launchpad, Launching Next | Startup/SaaS launch sites; free tiers give nofollow links or need a reciprocal badge or upvotes |
 | itch.io | Gamer audience; discourages pages that only point to another site |
+| Webwiki | webwiki.com is now a magazine template with no site pages or submit form; only a pitch for a paid "official listing" (checked 2026-12-11) |
 | Base31 | Looks dead (certificate for another domain) |
 | opensourcealternative.to | $29 or 6+ month waitlist; wants self-hosted alternatives to proprietary software |
 | Awesome Open Source, Software Heritage, Codeberg/GitLab mirrors | Auto-generated, an archive, or mirrors: no listing to submit |
@@ -64,5 +65,6 @@ the site, and some real visitors.
 
 ## Not yet tried
 
+- SourceForge open-source project (sourceforge.net/p/political-ideology-atlas): form filled 2026-12-11, but its required phone check failed ("Request to API failed"); retry later.
 - Web Apps Directory and AltF Detour (ChatGPT suggestions; URLs not found yet).
 - Linking the site from the maintainer's own profiles.
