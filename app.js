@@ -2462,7 +2462,7 @@ document.addEventListener("keydown", (e) => {
   for (const svg of document.querySelectorAll("svg.chart")) if (svg.unpick) svg.unpick();
 });
 
-// Routes: #/ (home), #/how, #/test[/<statement id>[/<compare key>[/<compare key>]]], #/results, #/ideologies[/<id>], #/people[/<id>],
+// Routes: #/ (home), #/test[/<statement id>[/<compare key>[/<compare key>]]], #/results, #/ideologies[/<id>], #/people[/<id>],
 // #/compare/<a>/<b>, #/about.
 // A shared result (?r=…) opens on the results page.
 function route() {
@@ -2502,9 +2502,6 @@ function route() {
     show("compare", { title: renderCompareHome() });
   } else if (page === "about") {
     show("about");
-  } else if (page === "how") {
-    show("home", { scroll: false });
-    $("how").scrollIntoView({ block: "start" });
   } else {
     show("home");
   }
