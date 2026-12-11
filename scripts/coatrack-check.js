@@ -37,6 +37,9 @@ const norm = (s) => ` ${lib.decodeEntities(String(s || "")).replace(/[\u00AD\u20
 const sameUrl = lib.sameUrl;
 
 function readText(file) {
+  // A folder copy (UN General Debate speeches saved as "ungdc/", mahathir-mohamad and recep-tayyip-erdogan 2026-12-11):
+  // all its text files count as one.
+  if (fs.existsSync(file) && fs.statSync(file).isDirectory()) return fs.readdirSync(file).sort().filter((f) => /\.(txt|md)$/i.test(f)).map((f) => fs.readFileSync(path.join(file, f), "utf8")).join("\n");
   // An Anarchist Library .muse file is plain text with markup (nestor-makhno, 2026-12-08: save_book kept two as .muse,
   // and their quotes were "no saved copy").
   if (/\.(txt|md|muse)$/i.test(file)) return fs.readFileSync(file, "utf8");

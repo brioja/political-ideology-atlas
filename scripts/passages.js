@@ -37,7 +37,7 @@ const HELP = `- \`node scripts/passages.js <id> <regex> [<regex> ...] [--in <dir
   (\`--brief 20\` for more); \`--files\` counts matches per file. \`--lines 120-180 <s4 | file>\` reads a stretch of
   a text. Use these instead of reading whole texts. \`--counts <file>\` takes one \`label: regex\` per line (one per
   statement, say) and prints how often each matches, to choose what to search first; a bare \`--counts\` does that for
-  the regexes given (\`--counts-only\` is the same). \`--context N\` (lines either side, default 4) and \`--chars N\` (default 1,200) size a passage;
+  the regexes given (\`--counts-only\` is the same; with no regex it lists the texts). \`--context N\` (lines either side, default 4) and \`--chars N\` (default 1,200) size a passage;
   the regex is case-insensitive.\n`;
 // --counts-only is --counts on the regexes given (tikkun-olam and others, 2026-12-05..08).
 // It never takes a patterns file (steve-scalise, 2026-12-09: "--counts-only x" read "x" as one).
@@ -97,7 +97,11 @@ let draftSources = [];
   try { const j = JSON.parse(fs.readFileSync(path.join(LIB, "index.json"), "utf8")); index = Array.isArray(j) ? j : j.files || []; } catch {}
   for (const s of sources) {
     const fl = index.filter((it) => it && it.file && sameUrl(it.url, s.url)).map((it) => path.join(LIB, it.file))
-      .map((f) => (/\.(txt|md|muse)$/i.test(f) ? f : f.replace(/\.(html?|pdf)(\.gz)?$/i, "") + ".txt")).filter((f) => fs.existsSync(f));
+      .flatMap((f) => {
+        // A copy saved as a folder (UN General Debate speeches, "ungdc/", mahathir-mohamad 2026-12-11): its text files.
+        if (fs.existsSync(f) && fs.statSync(f).isDirectory()) return fs.readdirSync(f).sort().filter((n) => /\.(txt|md)$/i.test(n)).map((n) => path.join(f, n));
+        return [/\.(txt|md|muse)$/i.test(f) ? f : f.replace(/\.(html?|pdf)(\.gz)?$/i, "") + ".txt"];
+      }).filter((f) => fs.existsSync(f));
     // A downloaded book cited by its archive.org page is that source's text too (scientific-communism, 2026-12-08).
     try {
       const bj = JSON.parse(fs.readFileSync(path.join(os.homedir(), ".cache", "political-ideology-atlas", "corpora", "ideology-books", id, "index.json"), "utf8"));
@@ -141,6 +145,10 @@ const resolve = (x, skipUnsaved = false) => [...new Set((whole(String(x)) ? [Str
       const near = [LIB, BOOKS].flatMap((d) => { try { return fs.readdirSync(d).filter((n) => /\.txt$/i.test(n) && n.toLowerCase().includes(stem)).map((n) => path.join(d, n)); } catch { return []; } });
       // One match in the subject's own folders is taken from 6 characters (dominion-theology, 2026-12-01: "James Aho").
       if (near.length === 1 && stem.length >= 6) return near;
+      // A name that begins several saved files (a search API's pages, "hansard-api" for hansard-api-...-01683474.txt and its
+      // siblings) is all of them (harriet-harman, 2026-12-11: refused, the session searched them one by one).
+      const lead = near.filter((f) => path.basename(f).toLowerCase().startsWith(stem));
+      if (lead.length > 1 && stem.length >= 6 && !fs.existsSync(path.join(LIB, s))) return lead;
       // A saved file's name is cut short (about 70 characters): a longer name it begins is that file (james-comer,
       // 2026-12-09: the page's full slug given).
       const cut = [LIB, BOOKS].flatMap((d) => { try { return fs.readdirSync(d).filter((n) => /\.txt$/i.test(n) && n.length >= 40 && stem.startsWith(n.replace(/\.txt$/i, "").toLowerCase())).map((n) => path.join(d, n)); } catch { return []; } });
@@ -288,6 +296,9 @@ if (COUNTS) {
   const pats = (COUNTS === "@args" ? argv.slice(1) : fs.readFileSync(COUNTS === "-" ? 0 : COUNTS, "utf8").split("\n")).map((l) => l.trim()).filter((l) => l && !l.startsWith("#"))
     .map((l) => { const m = /^([\w-]+):\s+(.+)$/.exec(l); return m ? { label: m[1], re: regex(m[2]) } : { label: l, re: regex(l) }; });
   // A bare --counts with no regexes given (autonomism, 2026-12-02: "--counts --in <folder> --brief").
+  // --counts-only alone (gianni-agnelli, mark-carney, voltaire, david-lloyd-george, sri-aurobindo 2026-12-09..11): no regex
+  // to count, so the texts are listed with their size, as with no pattern at all.
+  if (!pats.length && COUNTS === "@args") { require("child_process").spawnSync(process.execPath, [__filename, id, ...ins.flatMap((x) => ["--in", x])], { stdio: "inherit" }); process.exit(0); }
   if (!pats.length) { console.error(`no pattern to count: give the regexes after --counts ("label: regex" ...), or a file of them`); process.exit(1); }
   const loaded = files.map((f) => [f, units(f)]);
   for (const { label, re } of pats) {

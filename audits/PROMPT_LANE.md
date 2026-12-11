@@ -32,7 +32,7 @@ Audit the id the driver gives you, person or set of ideas.
   (`--brief 20` for more); `--files` counts matches per file. `--lines 120-180 <s4 | file>` reads a stretch of
   a text. Use these instead of reading whole texts. `--counts <file>` takes one `label: regex` per line (one per
   statement, say) and prints how often each matches, to choose what to search first; a bare `--counts` does that for
-  the regexes given (`--counts-only` is the same). `--context N` (lines either side, default 4) and `--chars N` (default 1,200) size a passage;
+  the regexes given (`--counts-only` is the same; with no regex it lists the texts). `--context N` (lines either side, default 4) and `--chars N` (default 1,200) size a passage;
   the regex is case-insensitive.
 - `node scripts/check-quotes.js <draft> <file | ->` checks quotes, one per line `s4<TAB>quote`, against the saved
   copies the way validate.js does, and says where a quote that fails stops matching. A saved page not yet among the

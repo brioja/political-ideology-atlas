@@ -531,7 +531,16 @@ async function callTool(name, input) {
     let left = false;
     for (const [k, v] of Object.entries(input)) {
       if (k === "args") continue;
-      const val = typeof v === "string" ? v.trim() : v;
+      let val = typeof v === "string" ? v.trim() : v;
+      // "args2" as text: a JSON list ('["--brief", "5"]'), "null", or options as typed ("--brief 12") (elizabeth-i,
+      // andrew-cuomo, viktor-orban, aleister-crowley, audre-lorde 2026-12-09..11); an empty "reads" on a tool without it
+      // is no more than a placeholder (marjorie-taylor-greene).
+      if (/^args/.test(k) && typeof val === "string") {
+        if (/^\[.*\]$/s.test(val)) { try { val = JSON.parse(val); } catch {} }
+        else if (val === "null") val = null;
+        else if (/^--?[a-z]/.test(val)) val = val.split(/\s+/);
+      }
+      if (k === "reads" && (val === "[]" || val === "null" || val === "" || val === null || (Array.isArray(val) && !val.length))) continue;
       const opt = `--${k.replace(/^-+/, "")}`, known = new RegExp(`${opt}(?![\\w-])`).test(usage);
       if (/^args/.test(k) && (val === "" || val === "x" || val === "[]" || (Array.isArray(val) && !val.length) || val === null)) continue;
       if (/^args/.test(k) && [].concat(val).every((x) => typeof x === "string" && /^--?[a-z][\w-]*$/.test(x.trim()))) { more.push(...[].concat(val).map((x) => x.trim())); continue; }
@@ -541,6 +550,8 @@ async function callTool(name, input) {
         continue;
       }
       left = true;
+      // Options with their values (["--brief", "5"]): a value is a number after an option.
+      if (/^args/.test(k) && Array.isArray(val) && val.length && /^--?[a-z]/.test(String(val[0])) && val.every((x) => /^--?[a-z][\w-]*$/.test(String(x).trim()) || /^\d+(-\d+)?$/.test(String(x).trim()))) { more.push(...val.map((x) => String(x).trim())); continue; }
     }
     if (!left) input = { args: [...input.args, ...more] };
   }
