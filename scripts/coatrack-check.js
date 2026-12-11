@@ -43,6 +43,13 @@ function readText(file) {
   // An Anarchist Library .muse file is plain text with markup (nestor-makhno, 2026-12-08: save_book kept two as .muse,
   // and their quotes were "no saved copy").
   if (/\.(txt|md|muse)$/i.test(file)) return fs.readFileSync(file, "utf8");
+  // A saved API answer (hansard-api search, emily-thornberry 2026-12-09: quotes were "no saved copy"): its string values,
+  // one per line, so a quote matches the text and not its JSON escapes.
+  if (/\.json$/i.test(file)) {
+    const out = [], walk = (v) => { if (typeof v === "string") out.push(v); else if (v && typeof v === "object") Object.values(v).forEach(walk); };
+    try { walk(JSON.parse(fs.readFileSync(file, "utf8"))); } catch { return fs.readFileSync(file, "utf8"); }
+    return out.join("\n");
+  }
   const base = file.replace(/\.(html?|pdf)(\.gz)?$/i, "");
   if (fs.existsSync(base + ".txt")) return fs.readFileSync(base + ".txt", "utf8");
   let raw;
@@ -162,10 +169,13 @@ function deColumn(t) {
 const SPACED_LETTERS = /(?<!\p{L})\p{L}(?: \p{L}(?!\p{L}))+(?!\p{L})/gu;
 // A quote is normalized without its footnote marks too, so "Christianarchy” [31] or" matches the joined copy.
 const quoteNorm = (quote) => norm(String(quote || "").replace(FOOTNOTE_MARK, ""));
+// A transcript split by timestamps (gadebate.un.org: a line "00:12" between every few words) reads as one speech
+// (emmanuel-macron, 2026-12-09: quotes of more than a few words failed).
+const TIMESTAMP = /^[ \t]*\d{1,2}:\d{2}(?::\d{2})?[ \t]*$/gm;
 const quoteText = memoized("quote", (id, url) => {
   const t = rawSourceText(id, url);
   if (t == null) return null;
-  const joined = deColumn(t).replace(SPACED_LETTERS, (m) => m.replace(/ /g, "")).replace(TAG, "").replace(FOOTNOTE_MARK, "").replace(PAGE_HEAD, "\n").replace(NUMBER_LINE, "")
+  const joined = deColumn(t).replace(SPACED_LETTERS, (m) => m.replace(/ /g, "")).replace(TAG, "").replace(FOOTNOTE_MARK, "").replace(TIMESTAMP, "").replace(PAGE_HEAD, "\n").replace(NUMBER_LINE, "")
     .replace(HYPHEN_BREAK, "$1$2").replace(PAGE_BREAK, "$1$2").replace(MIDLINE_HYPHEN, "$1$2");
   return joined === t ? norm(t) : norm(t) + norm(joined);
 });
