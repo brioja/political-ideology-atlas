@@ -313,6 +313,22 @@ function crecGranule(url) {
   return { day, gran, year: m[2], details: /\/app\/details\//i.test(url), file: gran ? path.join(CORPUS_CREC, m[2], day, gran + ".htm") : null };
 }
 
+// A tweet's twitter.com/x.com URL is saved from the local congresstweets corpus when that holds it (its status id
+// gives the year), and the dataset's GitHub page is refused: it holds no tweet (don-bacon, 2026-12-11: two sources
+// cited github.com/alexlitel/congresstweets and their saved copies had no tweet text).
+const CORPUS_TWEETS = path.join(os.homedir(), ".cache", "political-ideology-atlas", "corpora", "congresstweets");
+function corpusTweet(url) {
+  const m = /^https?:\/\/(?:www\.|mobile\.)?(?:twitter|x)\.com\/[^/]+\/status(?:es)?\/(\d{15,20})/i.exec(url);
+  if (!m) return null;
+  const year = new Date(Number(BigInt(m[1]) >> 22n) + 1288834974657).getUTCFullYear();
+  const file = path.join(CORPUS_TWEETS, `tweets-${year}.jsonl.gz`);
+  if (!fs.existsSync(file)) return null;
+  const r = require("child_process").spawnSync("sh", ["-c", `zcat "$1" | grep -m1 -F -- "$2"`, "sh", file, `/${m[1]}"`], { encoding: "utf8", maxBuffer: 1 << 24 });
+  const line = (r.stdout || "").split("\n")[0];
+  if (!line) return null;
+  try { const t = JSON.parse(line); return `${t.speaker}, ${t.date} (${t.title})\n${t.url}\n\n${t.text}\n`; } catch { return null; }
+}
+
 async function get(id, url, { shortOk = false, refresh = false, addedBy, only = null, noWayback = false } = {}) {
   const host = new URL(url).hostname;
   const own = OWN_TOOL.find(([re]) => re.test(host));
@@ -322,6 +338,14 @@ async function get(id, url, { shortOk = false, refresh = false, addedBy, only = 
   const tried = [];
   let fetchUrl = url; // what the agents fetch; the copy is filed under `url`
   try {
+    if (/^https?:\/\/(www\.)?github\.com\/alexlitel\/congresstweets\/?$/i.test(url)) throw new Error(`${url} is the dataset's page, not a tweet: cite each tweet by its twitter.com URL, as the congresstweets corpus tool prints it, and fetch_page that URL`);
+    const tweet = corpusTweet(url);
+    if (tweet) {
+      const out = path.join(tmp, "corpus.download");
+      fs.writeFileSync(out, tweet);
+      tried.push({ agent: "congresstweets-corpus", result: "ok" });
+      return { ...save(id, url, out, { ok: true, kind: "text", text: tweet }, { agent: "congresstweets-corpus", ...(addedBy ? { addedBy } : {}) }), tried, note: "" };
+    }
     const crec = crecGranule(url);
     if (crec && crec.details && !crec.gran) throw new Error(`${url} is a day's Congressional Record, not a speech: the local corpus has the speeches, searched by member: node ~/.cache/political-ideology-atlas/corpora/tools/crec.js "<member>" [keyword ...]`);
     if (crec && crec.file && fs.existsSync(crec.file)) {
