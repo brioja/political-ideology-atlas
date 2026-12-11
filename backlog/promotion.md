@@ -24,6 +24,7 @@ the site, and some real visitors.
 | SaaSHub | Submitted and verified (free) | Logo, screenshots, features, Q&A filled in; competitors linked: 12axes, IdeoQuiz, Politarian, ChartsMe and others |
 | FMHY (fmhy.net) | Issue fmhy/edit#7796 | Misc → Interesting already lists PoliticalTests; links are followed; staff test before adding |
 | SiteLike | Submitted 2026-12-11 | Listed against 8values, PolitiScales, 9Axes; outbound links go through a redirect |
+| Brave Search | Homepage submitted at search.brave.com/submit-url 2026-12-11 | Brave has no webmaster console; Claude's web search is reported to use Brave |
 | interneto.github.io | PR interneto/interneto.github.io#22 | Personal bookmark list with a "Political Test" section; small |
 | GitHub repo topics | political-compass, political-test, political-ideology, quiz, ideology, pca | `political-quiz` (9 repos) not added yet; GitHub topic links are nofollow |
 
