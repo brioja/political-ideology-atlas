@@ -1,0 +1,55 @@
+# Promotion and backlinks
+
+Where Political Ideology Atlas (https://ideologyatlas.fyi/) has been listed, what was ruled out and why, so
+new ideas don't repeat old ones. The goal is followed (not nofollow) backlinks that help Google and Bing find
+the site, and some real visitors.
+
+## The site, for context
+
+- Free, open-source political ideology test. Code MIT, data CC BY 4.0, repo
+  https://github.com/brioja/political-ideology-atlas (created 2026-10-14, few stars). Hosted on GitHub Pages.
+- Instead of fixed axes, it finds the dividing lines between 354 ideologies (PCA with a shuffled-data noise
+  test) from sourced audits of each ideology, then asks the statements (486 active) that best place you.
+  Compares you with 290 political figures. No ads, accounts or tracking. Shareable results.
+- Contact address: hello@ideologyatlas.fyi (forwards to the maintainer).
+- Constraints: no paid listings; no posting as the maintainer in communities (Reddit, HN); entertainment
+  rather than coursework, so education directories don't fit.
+
+## Done
+
+| Where | Status | Notes |
+|---|---|---|
+| AlternativeTo | In the review queue since 2026-12-11 | Its 8values / PolitiScale alternatives pages are the de facto list of these quizzes |
+| Product Hunt | Scheduled for 2026-12-12 | For the backlink, not a launch campaign |
+| SaaSHub | Submitted and verified (free) | Logo, screenshots, features, Q&A filled in; competitors linked: 12axes, IdeoQuiz, Politarian, ChartsMe and others |
+| FMHY (fmhy.net) | Issue fmhy/edit#7796 | Misc → Interesting already lists PoliticalTests; links are followed; staff test before adding |
+| interneto.github.io | PR interneto/interneto.github.io#22 | Personal bookmark list with a "Political Test" section; small |
+| GitHub repo topics | political-compass, political-test, political-ideology, quiz, ideology, pca | `political-quiz` (9 repos) not added yet; GitHub topic links are nofollow |
+
+## Ruled out
+
+| Idea | Why |
+|---|---|
+| Reddit posts | Maintainer's choice: no self-promotion posts |
+| Reddit wikis (r/PoliticalCompassMemes etc.) | Wikis disabled; links would be nofollow and mod-only anyway |
+| Show HN | Draft written, then scrapped: the framing made the test look weak, and the dataset isn't rigorous enough for HN |
+| Posting the dataset (Kaggle, data portals) | Same reason: not a rigorous dataset |
+| Outreach to "best political tests" roundup articles | Maintainer said no |
+| "Awesome" lists on GitHub | Off topic: they are about software and tools, not quizzes |
+| LibGuides | Library guides are for coursework; poor fit |
+| OER Commons, MERLOT | Education resource directories; the site is more entertainment than education |
+| OpenAlternative | Needs 250+ stars for repos under 6 months old, and needs a proprietary rival listed there |
+| Polcompball wikis (Miraheze, Fandom) | All down |
+| Slant | Site broken (Cloudflare 526) |
+
+## Searched, nothing found
+
+- No maintained list of political tests exists that others can be added to. Searched the web and GitHub code
+  for pages naming several tests (8values, 9Axes, PolitiScales, SapplyValues, LeftValues, iSideWith).
+- politicaltests.github.io is one author's own tests, not a directory. IDRlabs hosts its own copies of tests.
+- Most GitHub hits are personal pages, research notes or FMHY mirrors.
+
+## Not yet tried
+
+- Small launch sites: Uneed, Microlaunch, Fazier, Peerlist Launchpad.
+- Linking the site from the maintainer's own profiles.

@@ -13,4 +13,5 @@ not only in conversation, and move an item to `decided-against.md` when it is ru
 - [results.md](results.md): results page ideas (uncertainty display, parked; error bars; far-edge distance, parked; Compare page follow-ups)
 - [people.md](people.md): people catalog beyond public figures (AI models, fictional characters)
 - [wikipedia-redirects.md](wikipedia-redirects.md): redirects to make or fix on Wikipedia so the tools count audits' other names
+- [promotion.md](promotion.md): where the site is listed for backlinks, and what was ruled out
 - [decided-against.md](decided-against.md): ideas ruled out, so they aren't proposed again
