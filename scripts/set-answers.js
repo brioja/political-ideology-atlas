@@ -68,7 +68,8 @@ function closest(sid) {
   for (const k of statements.keys()) { const x = d(String(sid), k); if (x < bd) { bd = x; best = k; } }
   return bd <= Math.max(2, Math.floor(String(sid).length / 5)) ? best : null;
 }
-const errors = [], answers = {}, recordOverWords = [];
+const show = (a) => `${a.value === null ? "null" : a.value}\t${(a.sources || []).join(",")}\t${a.rationale || ""}`;
+const errors = [], answers = {}, recordOverWords = [], prevOf = {}, skipped = [];
 // Each source's "evidence" ("action" or "words"): only a person's sources carry it.
 const evidenceOf = new Map((draft.sources || []).map((s) => [s.id, s.evidence]));
 for (const e of entries) {
@@ -95,11 +96,15 @@ for (const e of entries) {
   if (value !== null && !unknown.length && !untagged.length) {
     const acts = sources.filter((s) => evidenceOf.get(s) === "action"), words = sources.filter((s) => evidenceOf.get(s) === "words");
     const prev = (settled && settled[e.sid]) || (draft.answers || {})[e.sid];
+    if (prev && (prev.value !== null || prev.rationale)) prevOf[e.sid] = prev;
     const prevActs = prev && prev.value !== null ? (prev.sources || []).filter((s) => evidenceOf.get(s) === "action") : [];
-    if (acts.length && words.length) bad.push(`cites actions (${acts.join(", ")}) and words (${words.join(", ")}): record over words, so answer from the actions alone and leave the words out`);
-    else if (words.length && prevActs.length) bad.push(`already answered from the record (${prevActs.join(", ")}, action): words never set aside an action. To change the answer, write it from actions`);
+    if (acts.length && words.length) bad.push(`cites actions (${acts.join(", ")}) and words (${words.join(", ")}): record over words, so write this line again with only the action source(s) (${acts.join(", ")}) in the sources column and a rationale that rests on what they show, not on the words (${words.join(", ")}); a line that still cites a words source is refused again`);
+    // Skipped, not refused (byron-donalds, bertrand-russell and 27 more, 2026-12-09/10: one such line sent back a whole
+    // batch of good ones, and sessions repeated the call unchanged): the answer from actions stays, the rest is written.
+    else if (words.length && prevActs.length) { skipped.push(`${e.sid}: not written. It is already answered from the record (${prevActs.join(", ")}, action) as ${show(prev)}; words never set aside an action, so that answer stays. To change it, write the line again citing action sources only; otherwise leave it`); continue; }
     else if (acts.length && prev && prev.value !== null && (prev.sources || []).some((s) => evidenceOf.get(s) === "words")) recordOverWords.push(e.sid);
   }
+  if (!prevOf[e.sid] && !bad.length) { const p0 = (settled && settled[e.sid]) || (draft.answers || {})[e.sid]; if (p0 && (p0.value !== null || p0.rationale)) prevOf[e.sid] = p0; }
   if (answers[e.sid]) bad.push(`"${e.sid}" given twice`);
   if (settled && settled[e.sid] && !written.has(e.sid)) bad.push(`"${e.sid}" isn't in the statements file: its answer is settled from an earlier pass`);
   if (bad.length) errors.push(`${e.where}: ${bad.join("; ")}`);
@@ -107,6 +112,7 @@ for (const e of entries) {
 }
 if (errors.length) { console.error(`nothing written; fix these and run again:\n${errors.join("\n")}`); process.exit(1); }
 if (!entries.length) { console.error("no answers in the input"); process.exit(1); }
+if (!Object.keys(answers).length) { console.log(`nothing written; ${skipped.length} line(s) skipped:\n${skipped.join("\n")}`); process.exit(0); }
 const replaced = [], before = settled ? JSON.parse(JSON.stringify(settled)) : {};
 if (settled) {
   // Set aside: out of the draft, into .settled, with the sources the answers cite.
@@ -154,8 +160,15 @@ if (listFile !== draftPath && fs.existsSync(listFile)) {
   if (at > -1) next = `\n\nNext to search:\n${theme.slice(0, NEXT_MAX + 1).join("\n")}${more > 0 ? `\n(${more} more in this theme: the statements tool)` : ""}${end > -1 ? `\n(the other themes, ${kept.slice(end).filter((l) => /^## /.test(l)).map((l) => l.slice(3).trim()).join(", ")}: the statements tool)` : ""}`;
 }
 // A replaced answer is printed in full: it is out of the draft, and the session may want to merge it into the new one.
-const show = (a) => `${a.value === null ? "null" : a.value}\t${(a.sources || []).join(",")}\t${a.rationale || ""}`;
-const was = (recordOverWords.length ? `\nrecord over words: ${recordOverWords.join(", ")} now answered from actions, replacing an answer from words` : "") + replaced.filter((sid) => !recordOverWords.includes(sid)).map((sid) => `\n${sid} replaced; it was:\n  ${show(before[sid])}\nnow:\n  ${show(answers[sid])}`).join("");
+// Each answer written over an earlier one is printed in full with the sources it no longer cites and their tags
+// (emmanuel-macron, mohamed-bin-zayed-al-nahyan, 2026-12-09: "replaced" and "set aside" didn't say which answers or
+// sources were dropped). An answer from an earlier pass or one the draft held counts, not only one written this pass.
+const tag = (id) => evidenceOf.get(id) ? `${id} (${evidenceOf.get(id)})` : id;
+const was = Object.entries(prevOf).filter(([sid]) => answers[sid]).map(([sid, old]) => {
+  const dropped = (old.sources || []).filter((x) => !answers[sid].sources.includes(x));
+  const why = recordOverWords.includes(sid) ? " (record over words: an answer from actions replaces one from words)" : "";
+  return `\n${sid} replaced${why}; it was:\n  ${show(old)}\nnow:\n  ${show(answers[sid])}${dropped.length ? `\nno longer cited: ${dropped.map(tag).join(", ")}` : ""}`;
+}).join("");
 // Counted within this call (intellectual-property, 2026-12-02: "set 120 answer(s) (0 known)" for 120 nulls was unclear).
 const nKnown = Object.values(answers).filter((a) => a.value !== null).length;
-console.log(`set ${entries.length} answer(s) in this call: ${nKnown} with a value, ${Object.values(answers).length - nKnown} null${settled ? ", set aside with the earlier passes' answers (the driver puts them all back in the audit), so they no longer show in the draft or the statements file; writing one again replaces it" : ""}${left}${was}${replaced.length ? "\nTo merge the two, write it once more with both sources, one value and one rationale." : ""}${quotes ? (badQuotes.length ? `\n${badQuotes.length} of ${quotes} quote(s) not found in the sources cited (written anyway; fix the quote or its source and write the answer again):\n${badQuotes.join("\n")}` : `\n${quotes} quote(s) found in the sources cited.`) : ""}${next}`);
+console.log(`set ${Object.keys(answers).length} answer(s) in this call: ${nKnown} with a value, ${Object.values(answers).length - nKnown} null${settled ? ", set aside with the earlier passes' answers (the driver puts them all back in the audit), so they no longer show in the draft or the statements file; writing one again replaces it" : ""}${left}${was}${/no longer cited/.test(was) ? "\nTo keep a source that is no longer cited, write the statement again citing it too (a line may not mix action and words sources)." : ""}}${skipped.length ? `\n${skipped.length} line(s) skipped, the rest written:\n${skipped.join("\n")}` : ""}${quotes ? (badQuotes.length ? `\n${badQuotes.length} of ${quotes} quote(s) not found in the sources cited (written anyway; fix the quote or its source and write the answer again):\n${badQuotes.join("\n")}` : `\n${quotes} quote(s) found in the sources cited.`) : ""}${next}`);

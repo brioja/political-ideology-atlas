@@ -2,7 +2,7 @@
 // sessions wrote their own merge.js, apply_struct.py and the like for this, one per session).
 //   node scripts/set-fields.js <draft.json> <patch.json | -> [--people]
 //   node scripts/set-fields.js <draft.json> --show
-// --show prints the draft's fields, answers left out (Brandon, 2026-11-29: lane sessions reach their draft only
+// --show prints the draft's fields and, as a list, its answers (Brandon, 2026-11-29: lane sessions reach their draft only
 // through these scripts, .claude/hooks/draft-via-scripts.js).
 // The patch is a JSON object. "sources" is a list merged by id: an entry's fields are set on the draft's source with
 // that id (null removes a field), so {"id": "b2", "evidence": "words"} tags one; an entry with a new id, which must be
@@ -13,23 +13,36 @@
 // writes those). The patched draft is checked with validate.js, in a copy: if it shows an error the draft didn't have
 // already, nothing is written and the new errors are printed. Errors the draft already had are listed after, as a
 // reminder, and don't block the write.
-const HELP = `- \`node scripts/set-fields.js <draft> --show\` prints the draft's fields (sources, scope, aliases and the rest).
+const HELP = `- \`node scripts/set-fields.js <draft> --show\` prints the draft's fields (sources, scope, aliases and the rest) and a line per answer written; \`--show --answers=<ids>\` (comma-separated statement ids) also prints those answers' rationales.
 - \`node scripts/set-fields.js <draft> <file | ->\` sets the draft's other fields from a JSON object: \`scope\`,
   \`aliases\`, \`keyFigures\`, \`keyWorks\` and the like replace the draft's (\`null\` removes one, such as \`notIdeasOfWhatSocietyShouldBe\`); \`sources\` entries are merged by id: an
   entry's fields are set on the source with that id (\`{"id": "b2", "evidence": "words"}\` tags one; \`null\` removes a field), a new id like \`s4\` adds one
   (\`{"id": "s4", "remove": true}\` removes one; Wikipedia and sites built from it, such as Grokipedia, are refused). It checks the result as the driver will and writes nothing if that shows an
   error the draft didn't have; unanswered statements aren't its errors, only their count is shown. Add \`--people\` for a person's draft.\n`;
-require("./lib").cli(HELP, ["--show", "--people"]);
+require("./lib").cli(HELP, ["--show", "--people", "--answers="]);
 const fs = require("fs"), path = require("path"), os = require("os");
 const { execFileSync } = require("child_process");
 const lib = require("./lib");
 
 const args = process.argv.slice(2), PEOPLE = args.includes("--people");
 const [draftPath, input] = args.filter((a) => !a.startsWith("--"));
+// --show also lists the answers already written, one line each (id, value, sources; "*" = written this pass), and
+// --answers=<id,id,...> prints those ids' full rationales (mohamed-bin-zayed-al-nahyan, 2026-12-09: show_draft left
+// out the answers, so a session couldn't see what it had written). In a lane the answers sit in .settled/<id>.json.
 if (draftPath && args.includes("--show")) {
   const { answers, ...fields } = JSON.parse(fs.readFileSync(draftPath, "utf8"));
+  const settledFile = path.join(path.dirname(draftPath), ".settled", path.basename(draftPath));
+  const settled = fs.existsSync(settledFile) ? JSON.parse(fs.readFileSync(settledFile, "utf8")) : {};
+  const writtenFile = settledFile.replace(/\.json$/, ".written.json");
+  const written = new Set(fs.existsSync(writtenFile) ? JSON.parse(fs.readFileSync(writtenFile, "utf8")) : []);
+  const all = { ...settled }; for (const [k, a] of Object.entries(answers || {})) if (a && (a.value !== null || (a.sources || []).length || a.rationale)) all[k] = a;
+  const known = Object.entries(all).filter(([, a]) => a && a.value !== null);
+  const full = new Set((args.find((a) => a.startsWith("--answers=")) || "").slice(10).split(",").filter(Boolean));
+  let out = JSON.stringify(fields, null, 2) + "\n";
+  if (known.length) out += `\nanswers written (${known.length} with a value; id, value, sources; * = written this pass; pass ids to show_draft for a rationale):\n` + known.map(([k, a]) => `${written.has(k) ? "*" : " "}${k}\t${a.value}\t${(a.sources || []).join(",")}`).join("\n") + "\n";
+  for (const k of full) out += `\n${k}: ${all[k] ? `${all[k].value === null ? "null" : all[k].value}\t${(all[k].sources || []).join(",")}\t${all[k].rationale || ""}` : "no answer written"}\n`;
   // Exit once stdout is written, so a piped copy isn't cut short (as validate.js's was, 2026-11-29).
-  process.stdout.write(JSON.stringify(fields, null, 2) + "\n", () => process.exit(0));
+  process.stdout.write(out, () => process.exit(0));
   return;
 }
 if (!draftPath || !input) { console.error("usage: node scripts/set-fields.js <draft.json> <patch.json | -> [--people]"); process.exit(1); }
@@ -69,6 +82,12 @@ for (const [k, v] of Object.entries(patch)) {
     // Wikipedia and the sites built from it are never a source (lib.isWikipediaUrl; Brandon, 2026-11-29).
     if (lib.isWikipediaUrl(s.url)) { problems.push(`${s.id}: ${new URL(s.url).host} is Wikipedia or built from it, never a source: cite the sources it cites`); continue; }
     if (i >= 0) { const m = { ...list[i], ...s }; for (const [f, x] of Object.entries(m)) if (x === null) delete m[f]; list[i] = m; }
+    else if (typeof s.url !== "string" || !s.title) {
+      // A patch for an id the draft doesn't have is read as a new source and refused for the fields it lacks (virginia-foxx,
+      // jane-goodall, 2026-12-09: {"id": "s4", "evidence": "action"} gave "kind must be one of..., missing title").
+      problems.push(`${s.id}: the draft has no source ${s.id} (it has ${list.map((x) => x.id).join(", ") || "none"}), so this adds a new one, which needs "kind", "title" and "url" too; to tag an existing source give its own id`);
+      continue;
+    }
     else list.push(s);
   }
   // Sorted s1, s2, ...; a list with older ids (b2, program) keeps its order, new sources at the end.
@@ -107,11 +126,17 @@ const TIE_CMD = / `node scripts\/tie-source\.js [^`]*` searches the saved pages 
 let ties = [];
 const beforeAll = errorsOf(draft);
 const before = new Set(beforeAll.filter((e) => !NO_ANSWER.test(e)));
+// An error that only counts what is left ("Project Gutenberg has 74 texts ... not cited or declined", "N Miller Center
+// speeches ...") is the draft's own while the count doesn't grow (g-k-chesterton, voltaire, rand-paul, 2026-12-09/10: a
+// change that took it from 74 to 73 was refused as a new error).
+const COUNTED = [/^Project Gutenberg has (\d+) texts? by them not cited/, /^(\d+) Miller Center speeches? by them not cited/];
+const counted = (e) => { for (const [i, re] of COUNTED.entries()) { const m = re.exec(e); if (m) return [i, +m[1]]; } return null; };
+const knownError = (e) => { if (before.has(e)) return true; const c = counted(e); return !!c && beforeAll.some((b) => { const d = counted(b); return d && d[0] === c[0] && c[1] <= d[1]; }); };
 const afterAll = errorsOf(next, (dir, errors) => {
   const tie = require("./tie-source");
   for (const e of errors) {
     const m = UNTIED.exec(e);
-    if (!m || before.has(e)) continue;
+    if (!m || knownError(e)) continue;
     try { ties.push(`What tie-source.js finds for ${m[1]}:\n${tie.report(tie.findTies(id, m[1], { people: PEOPLE, dir }), m[1])}`); }
     catch (err) { ties.push(`tie-source.js failed on ${m[1]}: ${err.message}`); }
   }
@@ -128,8 +153,8 @@ const unmasked = patch.notIdeasOfWhatSocietyShouldBe === null && draft.notIdeasO
 // had no tags): the tags are written and those answers listed to write again, from the actions, with set-answers.js,
 // which refuses an untagged source (emily-thornberry, 2026-12-09: refused both ways, the session was stuck).
 const MIXED = /^[\w-]+: (cites actions \(.*\) and words \(|null cites an action \()/;
-const exposed = after.filter((e) => !before.has(e) && MIXED.test(e) && patch.sources);
-const added = unmasked ? [] : after.filter((e) => !before.has(e) && !exposed.includes(e)), still = unmasked ? after : after.filter((e) => before.has(e));
+const exposed = after.filter((e) => !knownError(e) && MIXED.test(e) && patch.sources);
+const added = unmasked ? [] : after.filter((e) => !knownError(e) && !exposed.includes(e)), still = unmasked ? after : after.filter((e) => knownError(e));
 if (added.length) {
   added.forEach((e) => console.log(`BAD ${e}`));
   ties.forEach((t) => console.log(t));

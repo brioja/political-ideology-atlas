@@ -331,7 +331,9 @@ function validate(id) {
   for (const s of sources) {
     if (sourceIds.has(s.id)) errors.push(`duplicate source id ${s.id}`);
     sourceIds.add(s.id);
-    if (!KINDS.includes(s.kind)) errors.push(`source ${s.id}: kind must be one of ${KINDS.join(", ")}`);
+    // A person's source tagged "secondary" (tupac-shakur, kanye-west, 2026-12-09: refused without a reason): say what to use.
+    if (PEOPLE && s.kind === "secondary") errors.push(`source ${s.id}: kind "secondary" is for ideologies only; for a person use "scholarly" (a press, NGO or scholarly report, or a biography, of what they did or said), "primary" (their own text or an official record), "reference" or "program", and tag "evidence": "action" or "words" for what it records (the tier is ranked from that, PROMPT_PEOPLE.md "Source priority")`);
+    else if (!KINDS.includes(s.kind)) errors.push(`source ${s.id}: kind must be one of ${KINDS.join(", ")}`);
     if (!/^https?:\/\/\S+$/.test(s.url || "")) errors.push(`source ${s.id}: url must be an http(s) URL`);
     else if (BANNED_HOSTS.some((h) => new URL(s.url).host.includes(h))) errors.push(`source ${s.id}: political-quiz sites are not allowed`);
     if (!s.title) errors.push(`source ${s.id}: missing title`);
@@ -477,6 +479,7 @@ function validate(id) {
       }
     }
   }
+  const declinedForm = (d) => d && typeof d === "object" && typeof d.library === "string" && d.file === undefined ? { ...d, file: d.library } : d;
   // Rules 5, people: every one of the person's own books in the local library is read and cited (a source with
   // "library": its file name) or declined in "booksNotUsed": [{ "file", "reason" }] (e.g. a critic's book that
   // only names them). Each error names the book.
@@ -485,11 +488,17 @@ function validate(id) {
     const books = personBooks(a.name || entry0.name, entry0.born);
     if (books) {
       const cited = new Set(sources.map((s) => s.library).filter(Boolean));
-      const declined = Array.isArray(a.booksNotUsed) ? a.booksNotUsed : [];
-      for (const d of declined) if (!d || !(typeof d.file === "string" || d.gutenberg !== undefined || Array.isArray(d.urls) || typeof d.corpus === "string") || typeof d.reason !== "string" || d.reason.trim().length < 20) {
-        errors.push('"booksNotUsed" entries are { "file": the library file name (or "gutenberg", "urls", "corpus"), "reason": why it is not used (a sentence) }'); break;
+      // "library" is read as "file" ({"library": "<file>", "reason"}: arnold-schwarzenegger, kurt-vonnegut, 2026-12-09/10).
+      const declined = Array.isArray(a.booksNotUsed) ? a.booksNotUsed.map(declinedForm) : [];
+      for (const [i, d] of declined.entries()) {
+        const why = !d || typeof d !== "object" ? `is ${typeof a.booksNotUsed[i] === "string" ? "a bare string" : "not an object"}` : !(typeof d.file === "string" || d.gutenberg !== undefined || Array.isArray(d.urls) || typeof d.corpus === "string") ? `has none of the keys "file", "gutenberg", "urls", "corpus" (it has ${Object.keys(d).filter((k) => k !== "reason").join(", ") || "none"})` : typeof d.reason !== "string" || d.reason.trim().length < 20 ? 'has no "reason" of 20 characters or more' : null;
+        if (why) errors.push(`"booksNotUsed"[${i}] ${why}: entries are { "file": the library file name (or "gutenberg": id or [ids], "urls": [...], "corpus": "voteview"), "reason": why it is not used (a sentence of 20 characters or more) }`);
       }
-      for (const f of books) if (!cited.has(f) && !declined.some((d) => d && d.file === f)) {
+      // A Gutenberg file ("19942 Voltaire - Candide.txt") is also declined by its id: {"gutenberg": 19942, "reason"}
+      // (jean-jacques-rousseau, kurt-vonnegut, 2026-12-10: the id form cleared the Gutenberg error, not this one).
+      const gid = (f) => (/^(\d+) /.exec(f) || [])[1];
+      const declinedById = (f) => gid(f) && declined.some((d) => d && d.gutenberg !== undefined && [].concat(d.gutenberg).flatMap((x) => String(x).split(/[\s,;]+/)).includes(gid(f)));
+      for (const f of books) if (!cited.has(f) && !declined.some((d) => d && d.file === f) && !declinedById(f)) {
         errors.push(`book in the local library not used: "${f}": read it and cite it (a source with "library": "${f}"), or list it in "booksNotUsed" with the reason`);
       }
     }
@@ -500,8 +509,9 @@ function validate(id) {
     const entry0 = catalogEntry(id) || {};
     const known = personTexts(a.name || entry0.name, entry0.born);
     if (known) {
-      const declined = Array.isArray(a.booksNotUsed) ? a.booksNotUsed.filter((d) => d && typeof d.reason === "string" && d.reason.trim().length >= 20) : [];
-      const has = (d, k, v) => [].concat(d[k] === undefined ? [] : d[k]).map(String).includes(String(v));
+      const declined = Array.isArray(a.booksNotUsed) ? a.booksNotUsed.map(declinedForm).filter((d) => d && typeof d.reason === "string" && d.reason.trim().length >= 20) : [];
+      // Ids may come as numbers, strings or one string "1, 2" (rousseau, 2026-12-10: gutenberg entries not counted).
+      const has = (d, k, v) => [].concat(d[k] === undefined ? [] : d[k]).flatMap((x) => String(x).split(/[\s,;]+/)).includes(String(v));
       const gutCited = (gid) => sources.some((s) => (s.library && String(s.library).startsWith(`${gid} `)) || new RegExp(`gutenberg\\.org/(?:ebooks|files|cache/epub)/${gid}(?:\\D|$)`).test(s.url || ""))
         || declined.some((d) => has(d, "gutenberg", gid) || (typeof d.file === "string" && d.file.startsWith(`${gid} `)));
       const missingG = known.gutenberg.filter((b) => !gutCited(b.id));
@@ -523,7 +533,9 @@ function validate(id) {
       for (const [i, e] of nf.entries()) {
         const tried = e && Array.isArray(e.tried) ? e.tried.filter((t) => t && typeof t.where === "string" && t.where.trim() && typeof t.how === "string" && t.how.trim().length >= 10) : [];
         const places = new Set(tried.map((t) => t.where.trim().toLowerCase()));
-        if (!e || typeof e.work !== "string" || e.work.trim().length < 5) errors.push(`notFound[${i}]: "work" names the work looked for`);
+        if (!e || typeof e !== "object") errors.push(`notFound[${i}] is ${typeof e === "string" ? "text" : "not an object"}: write { "work": "<the work looked for>", "tried": [{ "where": "<place>", "how": "<what was done there, 10+ characters>" }, ...] } (at least two places)`);
+        else if (typeof e.work !== "string" || e.work.trim().length < 5) errors.push(`notFound[${i}]: "work" names the work looked for`);
+        else if (!Array.isArray(e.tried)) errors.push(`notFound[${i}] ("${e.work.slice(0, 60)}"): "tried" must be a list of { "where": "<place>", "how": "<what was done there, 10+ characters>" }, at least two in different places${typeof e.tried === "string" ? " (it is text now)" : ""}`);
         else if (places.size < 2) errors.push(`notFound[${i}] ("${e.work.slice(0, 60)}"): ${places.size} place tried; try a second place before calling it unavailable ("tried": at least two { "where", "how" } in different places)`);
       }
       const words = (x) => (String(x).toLowerCase().match(/[a-z0-9]{4,}/g) || []).filter((w) => !STOP.has(w));
