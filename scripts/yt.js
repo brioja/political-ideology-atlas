@@ -50,6 +50,41 @@ const vttToText = (vtt) => {
   return lines.join("\n");
 };
 
+// Run for a subject (AUDIT_ID, set by the audit tool server), the captions are saved as the subject's saved copy of the
+// video's URL (scratchpad/sources/<id>/index.json, as get.js saves a page), so check_quotes and set_answers find them
+// (clavicular-influencer, matt-walsh-political-commentator, michael-knowles-political-commentator, destiny-streamer,
+// 2026-12-10/11: "no saved copy" for YouTube sources). The URL as the session gave it is filed too (youtu.be forms).
+function saveCopy(vid, urls, text) {
+  const subject = process.env.AUDIT_ID;
+  if (!subject || !/^[a-z0-9-]+$/.test(subject)) return;
+  try {
+    const { save } = require("./get");
+    const tmp = path.join(DIR, `.save-${process.pid}.txt`);
+    fs.writeFileSync(tmp, text);
+    const done = new Set();
+    for (const u of urls) {
+      if (done.has(u)) continue; done.add(u);
+      try { // an up-to-date copy is left as it is
+        const ix = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "scratchpad", "sources", subject, "index.json"), "utf8"));
+        const e = (Array.isArray(ix) ? ix : ix.files || []).find((x) => x && x.url === u && typeof x.file === "string" && x.agent === "youtube");
+        if (e && fs.existsSync(path.join(__dirname, "..", "scratchpad", "sources", subject, e.file))) continue;
+      } catch {}
+      save(subject, u, tmp, { ok: true, kind: "text", text }, { agent: "youtube", title: `YouTube captions: ${vid}` });
+    }
+    fs.rmSync(tmp, { force: true });
+  } catch (e) { console.error(`(captions not saved as a copy: ${e.message})`); }
+}
+// The Lex Fridman corpus's transcript of a video id, or null.
+function lexTranscript(vid) {
+  const f = path.join(DIR, "..", "corpora", "lexfridman", "episodes.jsonl.gz");
+  if (!fs.existsSync(f)) return null;
+  const all = require("zlib").gunzipSync(fs.readFileSync(f)).toString("utf8");
+  const i = all.indexOf(`"id": "${vid}"`);
+  if (i < 0) return null;
+  const line = all.slice(all.lastIndexOf("\n", i) + 1, all.indexOf("\n", i) < 0 ? undefined : all.indexOf("\n", i));
+  try { const o = JSON.parse(line); return o.id === vid ? o.segments.map((x) => x[1].trim()).join("\n") : null; } catch { return null; }
+}
+
 async function main() {
   const [a, b, c] = process.argv.slice(2);
   if (a === "--search") {
@@ -65,16 +100,26 @@ async function main() {
   }
   const id = videoId(a || "");
   if (!id) throw new Error("usage: node scripts/yt.js \"<video URL or id>\" | --search \"<words>\" [N]");
-  const txt = path.join(DIR, `${id}.txt`);
-  if (!fs.existsSync(txt)) {
-    await politely(() => execFileSync("yt-dlp", ["--skip-download", "--write-subs", "--write-auto-subs", "--sub-langs", "en-orig,en,en-US,en-GB",
-      "--sub-format", "vtt", "-o", path.join(DIR, `${id}.%(ext)s`), `https://www.youtube.com/watch?v=${id}`], { stdio: ["ignore", "pipe", "pipe"] }));
-    const vtt = fs.readdirSync(DIR).filter((f) => f.startsWith(id + ".") && f.endsWith(".vtt")).sort((x, y) => /en-orig/.test(y) - /en-orig/.test(x))[0];
-    if (!vtt) { fs.writeFileSync(txt, ""); throw new Error(`no English captions for ${id}`); }
-    fs.writeFileSync(txt, vttToText(fs.readFileSync(path.join(DIR, vtt), "utf8")));
+  const watch = `https://www.youtube.com/watch?v=${id}`;
+  // A Lex Fridman Podcast episode is in the local corpus (Whisper transcript, no speaker labels): read from there, no
+  // request to YouTube (destiny-streamer, 2026-12-10: the transcript was reachable only through the lexfridman tool,
+  // and YouTube was blocked).
+  const lex = lexTranscript(id);
+  let t, what = "Captions (automatic captions have no speaker labels):";
+  if (lex) { t = lex; what = "Transcript from the local Lex Fridman corpus (Whisper, no speaker labels):"; }
+  else {
+    const txt = path.join(DIR, `${id}.txt`);
+    if (!fs.existsSync(txt)) {
+      await politely(() => execFileSync("yt-dlp", ["--skip-download", "--write-subs", "--write-auto-subs", "--sub-langs", "en-orig,en,en-US,en-GB",
+        "--sub-format", "vtt", "-o", path.join(DIR, `${id}.%(ext)s`), watch], { stdio: ["ignore", "pipe", "pipe"] }));
+      const vtt = fs.readdirSync(DIR).filter((f) => f.startsWith(id + ".") && f.endsWith(".vtt")).sort((x, y) => /en-orig/.test(y) - /en-orig/.test(x))[0];
+      if (!vtt) { fs.writeFileSync(txt, ""); throw new Error(`no English captions for ${id}`); }
+      fs.writeFileSync(txt, vttToText(fs.readFileSync(path.join(DIR, vtt), "utf8")));
+    }
+    t = fs.readFileSync(txt, "utf8");
+    if (!t) throw new Error(`no English captions for ${id} (cached)`);
   }
-  const t = fs.readFileSync(txt, "utf8");
-  if (!t) throw new Error(`no English captions for ${id} (cached)`);
-  console.log(`URL: https://www.youtube.com/watch?v=${id}\nCaptions (automatic captions have no speaker labels):\n\n${t}`);
+  saveCopy(id, [watch, ...(/^https?:/.test(a) ? [a] : [])], t);
+  console.log(`URL: ${watch}\n${what}\n\n${t}`);
 }
 main().catch((e) => { console.error(e.message); process.exit(1); });

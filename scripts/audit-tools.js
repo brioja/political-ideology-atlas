@@ -227,6 +227,11 @@ function run(cmd, args, input) {
     c.stdin.end(input || "");
   });
 }
+// set_fields and set_answers (and the statements tool that reads what they leave) run one at a time: a session's parallel
+// calls each read and rewrote the statements file and the draft, and the later write brought answered statements back
+// (zendaya, mohamed-bin-zayed-al-nahyan, 2026-12-09: "611 still to answer" and answered statements still listed).
+let chain = Promise.resolve();
+const serial = (fn) => (a) => { const r = chain.then(() => fn(a)); chain = r.catch(() => {}); return r; };
 const node = (script, args, input) => run(process.execPath, [path.join(__dirname, script), ...args], input).then((r) => ({ ...r, text: toolNames(r.text) }));
 const help = (file) => { const r = spawnSync(process.execPath, [file, "--help"], { cwd: ROOT, encoding: "utf8", timeout: 20000 }); return ((r.stdout || "") + (r.stderr || "")).trim(); };
 const ARGS = { type: "array", items: { type: "string" }, description: "The arguments after the subject id or draft path in the usage above." };
@@ -305,7 +310,7 @@ const TOOLS = {
   statements: {
     description: "Prints the statements file: each open statement's id and text, by theme. A statement you write with set_answers leaves it. A long list comes in parts: pass `part` for the next one. To see the text of statements you have already answered (to re-check an answer against its wording), pass their `ids`.",
     schema: { part: { type: "integer", description: "which part, from 1 (default 1)" }, ids: { type: "array", items: { type: "string" }, description: "statement ids whose text to print, answered or not" } },
-    call: ({ part, ids }) => {
+    call: serial(({ part, ids }) => {
       // The text alone, as the statements file gives it (labor-zionism, 2026-12-01: an answered statement's wording
       // could no longer be seen to re-check the answer).
       if (Array.isArray(ids) && ids.length) {
@@ -326,7 +331,7 @@ const TOOLS = {
       const want = part || 1;
       if (want < 1 || want > parts.length) return { text: `There are ${parts.length} parts (${themes}); part ${want} doesn't exist.` };
       return { text: `${parts[want - 1].trimEnd()}\n\n[part ${want} of ${parts.length} (${themes})]` };
-    },
+    }),
   },
   // Several reads in one call (`reads`), each under its own heading (Brandon, 2026-11-30: read_text calls came one per
   // turn, half of them on the file the turn before had read, or around passages a search had just found).
@@ -355,14 +360,26 @@ const TOOLS = {
   },
   passages: { help: "passages.js", description: bound("the regex and options as args"), schema: { args: ARGS }, required: ["args"], call: ({ args }) => node("passages.js", [ID, ...args]) },
   check_quotes: { help: "check-quotes.js", description: bound("the quote lines as `quotes`"), schema: { quotes: { type: "string", description: "one per line: s4<TAB>quote (or a saved page's URL<TAB>quote)" } }, required: ["quotes"], call: ({ quotes }) => node("check-quotes.js", [DRAFT, "-"], quotes) },
-  show_draft: { description: "Prints the draft's fields (sources, scope, aliases and the rest).", schema: {}, call: () => node("set-fields.js", [DRAFT, "--show", ...peopleFlag]) },
-  set_fields: { help: "set-fields.js", description: bound("the JSON object as `json` (for --show, use show_draft)"), schema: { json: { type: "string" } }, required: ["json"], call: ({ json }) => node("set-fields.js", [DRAFT, "-", ...peopleFlag], json) },
-  set_answers: { help: "set-answers.js", description: bound("the answer lines as `rows`"), schema: { rows: { type: "string", description: "one per line: id<TAB>value<TAB>s1,s2<TAB>rationale" } }, required: ["rows"], call: ({ rows }) => node("set-answers.js", [DRAFT, "-", ...peopleFlag], rows) },
+  // Also lists the answers written (id, value, sources), and the rationales of the `ids` asked for (mohamed-bin-zayed-al-nahyan, 2026-12-09).
+  show_draft: { description: "Prints the draft's fields (sources, scope, aliases and the rest) and one line per answer written (id, value, sources; * = written this pass). Pass `ids` to print those answers' rationales too.", schema: { ids: { type: "array", items: { type: "string" }, description: "statement ids whose written answer to print in full" } }, call: ({ ids } = {}) => node("set-fields.js", [DRAFT, "--show", ...(Array.isArray(ids) && ids.length ? [`--answers=${ids.join(",").replace(/[^\w,-]/g, "")}`] : []), ...peopleFlag]) },
+  set_fields: { help: "set-fields.js", description: bound("the JSON object as `json` (for --show, use show_draft)"), schema: { json: { type: "string" } }, required: ["json"], call: serial(({ json }) => node("set-fields.js", [DRAFT, "-", ...peopleFlag], json)) },
+  set_answers: { help: "set-answers.js", description: bound("the answer lines as `rows`"), schema: { rows: { type: "string", description: "one per line: id<TAB>value<TAB>s1,s2<TAB>rationale" } }, required: ["rows"], call: serial(({ rows }) => node("set-answers.js", [DRAFT, "-", ...peopleFlag], rows)) },
   fetch_page: { help: "get.js", description: bound("the url and options as args"), schema: { args: ARGS }, required: ["args"], call: ({ args }) => {
     // A marxists.org page goes to the marxists corpus, which has its own cached fetch (titoism, marxism and others,
     // 2026-12-03/04: refused and retried with --refresh); --grep becomes its keyword.
     const url = args.find((a) => /^https?:\/\/([\w-]+\.)?marxists\.org\//i.test(String(a))), g = args.indexOf("--grep");
     if (url && CORPUS_TOOLS.includes("marxists")) return run(process.execPath, [path.join(CORPORA, "tools", "marxists.js"), "--fetch", url, ...(g >= 0 && args[g + 1] ? [args[g + 1]] : [])]).then((r) => ({ ...r, text: toolNames(r.text) }));
+    // A YouTube page runs the youtube tool, which saves the captions as the copy of the video's URL; a Project Gutenberg
+    // page its book's text through the gutenberg tool (clavicular-influencer, matt-walsh-political-commentator,
+    // 2026-12-10/11: fetch_page refused YouTube URLs and the quotes had no saved copy).
+    const yt = args.find((a) => /^https?:\/\/([\w-]+\.)?(youtube\.com|youtu\.be)\//i.test(String(a)));
+    if (yt && TOOLS.youtube) return TOOLS.youtube.call({ args: [yt] });
+    const gb = args.find((a) => /^https?:\/\/([\w-]+\.)?gutenberg\.org\//i.test(String(a)));
+    if (gb) {
+      const n = /(?:ebooks|files|cache\/epub)\/(\d+)/i.exec(gb);
+      if (!n) return { error: `${gb} names no Project Gutenberg book: find it with the gutenberg tool, args ["--search", "<author or title words>"], then args ["<book id>"]` };
+      return TOOLS.gutenberg.call({ args: [n[1], ...args.filter((a) => a !== gb)] });
+    }
     return node("get.js", [ID, ...args]);
   } },
   // Titles joined with "|" and no option are a lookup of several titles (greater-finland, 2026-11-30): --info.
@@ -544,14 +561,14 @@ async function callTool(name, input) {
       const opt = `--${k.replace(/^-+/, "")}`, known = new RegExp(`${opt}(?![\\w-])`).test(usage);
       if (/^args/.test(k) && (val === "" || val === "x" || val === "[]" || (Array.isArray(val) && !val.length) || val === null)) continue;
       if (/^args/.test(k) && [].concat(val).every((x) => typeof x === "string" && /^--?[a-z][\w-]*$/.test(x.trim()))) { more.push(...[].concat(val).map((x) => x.trim())); continue; }
+      // Options with their values (["--brief", "5"]): a value is a number after an option.
+      if (/^args/.test(k) && Array.isArray(val) && val.length && /^--?[a-z]/.test(String(val[0])) && val.every((x) => /^--?[a-z][\w-]*$/.test(String(x).trim()) || /^\d+(-\d+)?$/.test(String(x).trim()))) { more.push(...val.map((x) => String(x).trim())); continue; }
       if (known && (typeof val === "string" || typeof val === "number" || typeof val === "boolean")) {
         const flagOnly = val === true || val === "" || val === "true" || val === "x" || String(val) === opt || /^</.test(String(val));
         if (val !== false && val !== "false") more.push(opt, ...(flagOnly ? [] : [String(val)]));
         continue;
       }
       left = true;
-      // Options with their values (["--brief", "5"]): a value is a number after an option.
-      if (/^args/.test(k) && Array.isArray(val) && val.length && /^--?[a-z]/.test(String(val[0])) && val.every((x) => /^--?[a-z][\w-]*$/.test(String(x).trim()) || /^\d+(-\d+)?$/.test(String(x).trim()))) { more.push(...val.map((x) => String(x).trim())); continue; }
     }
     if (!left) input = { args: [...input.args, ...more] };
   }

@@ -288,11 +288,29 @@ async function coreApi(url, tmp, shortOk, tried) {
   } catch (e) { tried.push({ agent: "core-api", result: String(e.message || e).slice(0, 160) }); return null; }
 }
 
+// An entry whose file is missing (null, or a name with no file behind it) is no saved copy: the page is fetched again
+// and the entry replaced (maxim-gorky, eamon-de-valera, 2026-12-11: "already in the library: .../null" and a path
+// error; haile-selassie, 2026-12-10: a file name "cs17,21,... .html/.txt" that never existed).
 function existing(id, url) {
-  const idxFile = path.join(__dirname, "..", "scratchpad", "sources", id, "index.json");
+  const dir = path.join(__dirname, "..", "scratchpad", "sources", id);
+  const idxFile = path.join(dir, "index.json");
   if (!fs.existsSync(idxFile)) return null;
   const idx = JSON.parse(fs.readFileSync(idxFile, "utf8"));
-  return (Array.isArray(idx) ? idx : idx.files || []).find((x) => x.url === url) || null;
+  const e = (Array.isArray(idx) ? idx : idx.files || []).find((x) => x && x.url === url);
+  return e && typeof e.file === "string" && fs.existsSync(path.join(dir, e.file)) ? e : null;
+}
+
+// A Congressional Record granule on govinfo.gov (its app/details page or its content/pkg html) is saved from the
+// local Congress corpus when that holds it, else from the content/pkg html: the app/details page is only its title and
+// citation (marjorie-taylor-greene, cory-booker, tammy-baldwin, 2026-12-09..11: saved copies without the speech).
+const CORPUS_CREC = path.join(os.homedir(), ".cache", "political-ideology-atlas", "corpora", "congress", "govinfo");
+function crecGranule(url) {
+  if (!/^https?:\/\/(www\.)?govinfo\.gov\//i.test(url)) return null;
+  const m = /\b(CREC-(\d{4})-\d\d-\d\d)\b/.exec(url);
+  if (!m) return null;
+  const g = /\b(CREC-\d{4}-\d\d-\d\d-pt\d+-[A-Za-z]+\d+(?:-\d+)?)\b/.exec(url);
+  const day = m[1], gran = g ? g[1] : null;
+  return { day, gran, year: m[2], details: /\/app\/details\//i.test(url), file: gran ? path.join(CORPUS_CREC, m[2], day, gran + ".htm") : null };
 }
 
 async function get(id, url, { shortOk = false, refresh = false, addedBy, only = null, noWayback = false } = {}) {
@@ -302,9 +320,20 @@ async function get(id, url, { shortOk = false, refresh = false, addedBy, only = 
   if (!refresh) { const e = existing(id, url); if (e) return { cached: true, entry: e, dir: `scratchpad/sources/${id}`, tried: [] }; }
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "pit-get-"));
   const tried = [];
+  let fetchUrl = url; // what the agents fetch; the copy is filed under `url`
   try {
+    const crec = crecGranule(url);
+    if (crec && crec.details && !crec.gran) throw new Error(`${url} is a day's Congressional Record, not a speech: the local corpus has the speeches, searched by member: node ~/.cache/political-ideology-atlas/corpora/tools/crec.js "<member>" [keyword ...]`);
+    if (crec && crec.file && fs.existsSync(crec.file)) {
+      const out = path.join(tmp, "corpus.download");
+      fs.copyFileSync(crec.file, out);
+      const v = { ok: true, kind: "html", text: toText(fs.readFileSync(out, "utf8")) };
+      tried.push({ agent: "congress-corpus", result: "ok" });
+      return { ...save(id, url, out, v, { agent: "congress-corpus", ...(addedBy ? { addedBy } : {}) }), tried, note: "" };
+    }
+    if (crec && crec.details) { fetchUrl = `https://www.govinfo.gov/content/pkg/${crec.day}/html/${crec.gran}.htm`; shortOk = true; }
     if (!only) {
-      const c = await coreApi(url, tmp, shortOk, tried);
+      const c = await coreApi(fetchUrl, tmp, shortOk, tried);
       if (c) return { ...save(id, url, c.out, c.v, { agent: "core-api", ...(addedBy ? { addedBy } : {}) }), tried, note: c.v.why };
     }
     for (const a of AGENTS.filter((x) => !only || only.includes(x.name))) {
@@ -313,14 +342,14 @@ async function get(id, url, { shortOk = false, refresh = false, addedBy, only = 
       if (tried.length) await sleep(2000);
       const out = path.join(tmp, a.name + ".download");
       let r;
-      try { r = await a.get(url, out, cmd); } catch (e) { r = { err: String(e.message || e) }; }
+      try { r = await a.get(fetchUrl, out, cmd); } catch (e) { r = { err: String(e.message || e) }; }
       const v = r.err && !fs.existsSync(out) ? { ok: false, why: r.err.trim().slice(0, 160) || "failed" } : judge(out, { shortOk, status: r.status });
       tried.push({ agent: a.name, result: v.ok ? "ok" : v.why });
       if (r.status === 404 || r.status === 410) break; // not there: no other agent will find it
       if (v.ok) return { ...save(id, url, out, v, { agent: a.name, ...(addedBy ? { addedBy } : {}) }), tried, note: v.why };
     }
     if (!noWayback && !/^web\.archive\.org$/i.test(host)) {
-      const w = await wayback(url, tmp, shortOk, tried);
+      const w = await wayback(fetchUrl, tmp, shortOk, tried);
       if (w) return { ...save(id, url, w.out, w.v, { agent: "wayback", archived: w.c.archived, ...(addedBy ? { addedBy } : {}) }), tried, note: w.v.why };
     }
     return { tried };
