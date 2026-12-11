@@ -20,6 +20,7 @@ the site, and some real visitors.
 | Where | Status | Notes |
 |---|---|---|
 | AlternativeTo | In the review queue since 2026-12-11 | Marked as an alternative to 8values, The Political Compass, 9Axes, Prism, Ideosorter, LeftValues, RightValues (12Axes isn't on AlternativeTo). Its 8values / PolitiScale alternatives pages are the de facto list of these quizzes |
+| FinderLaunch | Submitted 2026-12-11, free tier; scheduled launch 2026-12-19 | Free listings may need a waitlist; whether links are followed not checked yet |
 | Product Hunt | Scheduled for 2026-12-12 | For the backlink, not a launch campaign |
 | SaaSHub | Submitted and verified (free) | Logo, screenshots, features, Q&A filled in; competitors linked: 12axes, IdeoQuiz, Politarian, ChartsMe and others |
 | FMHY (fmhy.net) | Issue fmhy/edit#7796 | Misc → Interesting already lists PoliticalTests; links are followed; staff test before adding |
