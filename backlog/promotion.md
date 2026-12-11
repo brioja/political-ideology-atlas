@@ -23,6 +23,7 @@ the site, and some real visitors.
 | Product Hunt | Scheduled for 2026-12-12 | For the backlink, not a launch campaign |
 | SaaSHub | Submitted and verified (free) | Logo, screenshots, features, Q&A filled in; competitors linked: 12axes, IdeoQuiz, Politarian, ChartsMe and others |
 | FMHY (fmhy.net) | Issue fmhy/edit#7796 | Misc → Interesting already lists PoliticalTests; links are followed; staff test before adding |
+| SiteLike | Submitted 2026-12-11 | Listed against 8values, PolitiScales, 9Axes; outbound links go through a redirect |
 | interneto.github.io | PR interneto/interneto.github.io#22 | Personal bookmark list with a "Political Test" section; small |
 | GitHub repo topics | political-compass, political-test, political-ideology, quiz, ideology, pca | `political-quiz` (9 repos) not added yet; GitHub topic links are nofollow |
 
@@ -41,6 +42,12 @@ the site, and some real visitors.
 | OpenAlternative | Needs 250+ stars for repos under 6 months old, and needs a proprietary rival listed there |
 | Polcompball wikis (Miraheze, Fandom) | All down |
 | Slant | Site broken (Cloudflare 526) |
+| Curlie | Product-style directory, poor fit; also returned 403 to the browser extension |
+| Worth a Surf | Submit form is an unfinished template (posts to a placeholder Formspree ID) |
+| Launching Next | Startup directory; listing links are nofollow |
+| Uneed, Fazier, Peerlist Launchpad, Launching Next | Startup/SaaS launch sites; free tiers give nofollow links or need a reciprocal badge or upvotes |
+| itch.io | Gamer audience; discourages pages that only point to another site |
+| Base31 | Looks dead (certificate for another domain) |
 | 12axes (GitHub repo, PRs or issues) | Its maintainer blocked the account after an earlier pull request; no contact with that project |
 
 ## Searched, nothing found
@@ -52,5 +59,5 @@ the site, and some real visitors.
 
 ## Not yet tried
 
-- Small launch sites: Uneed, Microlaunch, Fazier, Peerlist Launchpad.
+- Web Apps Directory and AltF Detour (ChatGPT suggestions; URLs not found yet).
 - Linking the site from the maintainer's own profiles.
