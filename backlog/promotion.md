@@ -26,6 +26,7 @@ the site, and some real visitors.
 | FMHY (fmhy.net) | Issue fmhy/edit#7796 | Misc → Interesting already lists PoliticalTests; links are followed; staff test before adding |
 | SiteLike | Submitted 2026-12-11 | Listed against 8values, PolitiScales, 9Axes; outbound links go through a redirect |
 | Brave Search | Homepage submitted at search.brave.com/submit-url 2026-12-11 | Brave has no webmaster console; Claude's web search is reported to use Brave |
+| Marginalia Search | PR MarginaliaSearch/submit-site-to-marginalia-search#993 (2026-12-11) | Adds the domain to the crawl list; a crawl may take a month or more. Gets crawled, not a backlink |
 | LibHunt | Live, auto-approved 2026-12-11 (libhunt.com/r/political-ideology-atlas) | Links to repo and homepage are followed (no rel) |
 | interneto.github.io | PR interneto/interneto.github.io#22 | Personal bookmark list with a "Political Test" section; small |
 | GitHub repo topics | political-compass, political-test, political-ideology, political-quiz (added 2026-12-11), quiz, ideology, pca | GitHub topic links are nofollow |
@@ -51,6 +52,7 @@ the site, and some real visitors.
 | Uneed, Fazier, Peerlist Launchpad, Launching Next | Startup/SaaS launch sites; free tiers give nofollow links or need a reciprocal badge or upvotes |
 | itch.io | Gamer audience; discourages pages that only point to another site |
 | Webwiki | webwiki.com is now a magazine template with no site pages or submit form; only a pitch for a paid "official listing" (checked 2026-12-11) |
+| Mojeek | No submit form: its crawler finds sites by links; search is behind a captcha (checked 2026-12-11) |
 | Base31 | Looks dead (certificate for another domain) |
 | opensourcealternative.to | $29 or 6+ month waitlist; wants self-hosted alternatives to proprietary software |
 | Awesome Open Source, Software Heritage, Codeberg/GitLab mirrors | Auto-generated, an archive, or mirrors: no listing to submit |
