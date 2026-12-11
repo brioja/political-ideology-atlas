@@ -68,9 +68,17 @@ function editDistance(a, b) {
 }
 const sameGiven = (g, o) => (g.length === 1 || o.length === 1 ? g[0] === o[0]
   : g === o || NICKNAMES.some((n) => n.includes(g) && n.includes(o)) || (Math.min(g.length, o.length) >= 4 && g[0] === o[0] && editDistance(g, o) <= 2));
+const FOLDED_AUTHORS = new WeakMap();
 function gutenbergBooks(catalog, person) {
   const words = new Set(fold(person.name).split(/[\s.]+/).filter(Boolean));
-  return catalog.filter((r) => r.Language === "en" && r.Type === "Text" && r.Authors.split(/;\s*/).some((a) => {
+  // 2026-12-11 (triage used 200 s of CPU, 140 of them here): a row whose folded authors hold none of the person's name
+  // words can't match (the surname must be one of them), so it skips the per-author work. Folded once per catalog.
+  const foldedAuthors = (FOLDED_AUTHORS.get(catalog) || FOLDED_AUTHORS.set(catalog, new Map()).get(catalog));
+  const wordList = [...words];
+  return catalog.filter((r) => r.Language === "en" && r.Type === "Text" && wordList.some((w) => {
+    let fa = foldedAuthors.get(r); if (fa === undefined) foldedAuthors.set(r, fa = fold(r.Authors));
+    return fa.includes(w);
+  }) && r.Authors.split(/;\s*/).some((a) => {
     if (/\[/.test(a)) return false;
     const m = a.match(/^([^,]+),.*?(-?\d{1,4})\??\s*(BCE|BC)?-/) || a.match(/^([^,]+?),?\s+(-?\d{1,4})\??\s*(BCE|BC)?-/);
     if (!m || person.born == null) return false;
@@ -243,23 +251,27 @@ function nameMatcher(person) {
   };
 }
 
-// The Gutenberg count matches the whole catalog against the person, seconds for a few dozen, and next.js asks for it on
-// every pick (waiting-for-books.js held(), when the download queue can't be read): kept per person in a cache that a new
-// catalog or a new text in gutenberg/text clears (2026-12-05: picks took 15 minutes with 50 lanes running).
-const GUT_CACHE = path.join(CORPORA, ".gutenberg-book-counts.json");
+// The Gutenberg match runs the whole catalog against the person, and next.js asks for it on every pick
+// (waiting-for-books.js held(), when the download queue can't be read): the matched Text# are kept per person in a cache
+// that only a new catalog clears (2026-12-05: picks took 15 minutes with 50 lanes running). Which of them have a long
+// enough text on disk is counted afresh each time: keyed on the text folder too, every download before triage threw the
+// whole cache away and the step refitted 3,000 people (2026-12-11: 140 s of CPU).
+const GUT_CACHE = path.join(CORPORA, ".gutenberg-book-ids.json");
 function availableBooks(people) {
   const stamp = (f) => { try { const st = fs.statSync(f); return `${st.size}:${st.mtimeMs}`; } catch { return "none"; } };
-  const key = `${BOOK_BYTES}|${stamp(path.join(GUT, "raw", "pg_catalog.csv"))}|${stamp(path.join(GUT, "text"))}`;
+  const key = stamp(path.join(GUT, "raw", "pg_catalog.csv"));
   let cache = {};
-  try { const c = JSON.parse(fs.readFileSync(GUT_CACHE, "utf8")); if (c.key === key) cache = c.counts; } catch {}
+  try { const c = JSON.parse(fs.readFileSync(GUT_CACHE, "utf8")); if (c.key === key) cache = c.ids; } catch {}
   const before = Object.keys(cache).length;
   let catalog, gutText;
   const gutCount = (p, name) => {
     const k = JSON.stringify([p.id, name, p.born]);
-    if (k in cache) return cache[k];
-    catalog ||= readCsv(path.join(GUT, "raw", "pg_catalog.csv"));
+    if (!(k in cache)) {
+      catalog ||= readCsv(path.join(GUT, "raw", "pg_catalog.csv"));
+      cache[k] = gutenbergBooks(catalog, { ...p, name }).map((b) => b["Text#"]);
+    }
     gutText ||= new Map(fs.readdirSync(path.join(GUT, "text")).map((f) => [f.split(" ")[0], path.join(GUT, "text", f)]));
-    return (cache[k] = gutenbergBooks(catalog, { ...p, name }).filter((b) => gutText.has(b["Text#"]) && fs.statSync(gutText.get(b["Text#"])).size >= BOOK_BYTES).length);
+    return cache[k].filter((id) => gutText.has(id) && fs.statSync(gutText.get(id)).size >= BOOK_BYTES).length;
   };
   const refBooks = fs.readFileSync(path.join(CORPORA, "reference", "index.tsv"), "utf8").split("\n")
     .map((l) => l.split("\t")).filter(([w, f]) => f && Number(w) >= BOOK_WORDS).map(([, f]) => f);
@@ -273,7 +285,7 @@ function availableBooks(people) {
       + refBooks.filter(named).length
       + Math.max(0, ...surnames.map((sn) => marxistsBooks(path.join(CORPORA, "marxists", "text", sn))));
   }
-  if (Object.keys(cache).length !== before) try { const tmp = `${GUT_CACHE}.${process.pid}`; fs.writeFileSync(tmp, JSON.stringify({ key, counts: cache })); fs.renameSync(tmp, GUT_CACHE); } catch {}
+  if (Object.keys(cache).length !== before) try { const tmp = `${GUT_CACHE}.${process.pid}`; fs.writeFileSync(tmp, JSON.stringify({ key, ids: cache })); fs.renameSync(tmp, GUT_CACHE); } catch {}
   return out;
 }
 module.exports = { availableBooks, nameMatcher, fold, gutenbergBooks, readCsv, GUT, CORPORA };
