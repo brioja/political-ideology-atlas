@@ -8,9 +8,9 @@ the site, and some real visitors.
 
 - Free, open-source political ideology test. Code MIT, data CC BY 4.0, repo
   https://github.com/brioja/political-ideology-atlas (created 2026-10-14, few stars). Hosted on GitHub Pages.
-- Instead of fixed axes, it finds the dividing lines between 354 ideologies (PCA with a shuffled-data noise
+- Instead of fixed axes, it finds the dividing lines between hundreds of ideologies (PCA with a shuffled-data noise
   test) from sourced audits of each ideology, then asks the statements (486 active) that best place you.
-  Compares you with 290 political figures. No ads, accounts or tracking. Shareable results.
+  Compares you with hundreds of political figures. No ads, accounts or tracking. Shareable results.
 - Contact address: hello@ideologyatlas.fyi (forwards to the maintainer).
 - Constraints: no paid listings; no posting as the maintainer in communities (Reddit, HN); entertainment
   rather than coursework, so education directories don't fit.
