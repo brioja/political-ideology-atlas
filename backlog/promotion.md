@@ -28,7 +28,7 @@ the site, and some real visitors.
 | Brave Search | Homepage submitted at search.brave.com/submit-url 2026-12-11 | Brave has no webmaster console; Claude's web search is reported to use Brave |
 | LibHunt | Live, auto-approved 2026-12-11 (libhunt.com/r/political-ideology-atlas) | Links to repo and homepage are followed (no rel) |
 | interneto.github.io | PR interneto/interneto.github.io#22 | Personal bookmark list with a "Political Test" section; small |
-| GitHub repo topics | political-compass, political-test, political-ideology, quiz, ideology, pca | `political-quiz` (9 repos) not added yet; GitHub topic links are nofollow |
+| GitHub repo topics | political-compass, political-test, political-ideology, political-quiz (added 2026-12-11), quiz, ideology, pca | GitHub topic links are nofollow |
 
 ## Ruled out
 
