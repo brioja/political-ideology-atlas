@@ -366,7 +366,9 @@ console.log(`people.js: ${PEOPLE.length} entries (${PEOPLE.filter((p) => p.kind 
   assert.deepStrictEqual(decodeShare(s4, ids, fileSlots), sparse, "sparse v4 round-trip (gaps of 0, 10, 0, 187, and to the last slot)");
   assert.strictEqual(encodeShare(ids.map(() => null), ids, fileSlots), "4.", "an empty result");
   assert(encodeShare(given, ids, fileSlots).length <= fileSlots.length + 2, "a v4 link is never longer than one character per slot");
-  assert.strictEqual(decodeShare("4.______A", ids, fileSlots), null, "a v4 link past the last slot is rejected");
+  // 2026-12-11: was the fixed "4.______A" (answer at slot 576), which became valid once a promotion appended slots
+  // past 576 (lane 1's signal step failed on it); skip past however many slots there are now.
+  assert.strictEqual(decodeShare(`4.${"_".repeat(Math.ceil(fileSlots.length / 96))}A`, ids, fileSlots), null, "a v4 link past the last slot is rejected");
   assert.strictEqual(decodeShare("4.a=b", ids, fileSlots), null, "a v4 link with other characters is rejected");
 }
 
