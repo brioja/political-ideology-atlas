@@ -69,7 +69,7 @@ ok("base fixture", base());
 // Sources are tagged as the subject's actions or words.
 { const a = base(); delete a.sources[0].evidence; fails("untagged source", a, /"evidence" must be one of action, words/); }
 { const a = base(); a.sources[0].evidence = "deeds"; fails("unknown evidence tag", a, /"evidence" must be one of/); }
-{ const a = base(); a.sources[0].kind = "secondary"; fails("secondary is for ideologies only", a, /kind must be one of primary, scholarly, reference, program$/); }
+{ const a = base(); a.sources[0].kind = "secondary"; fails("secondary is for ideologies only", a, /kind "secondary" is for ideologies only; for a person use "scholarly"/); }
 
 // Record over words: an answer never cites both kinds.
 { const a = base(); a.answers[A].sources = ["s1", "s2"]; fails("answer mixes action and words", a, /cites actions \(s1\) and words \(s2\)/); }
@@ -181,7 +181,7 @@ fails("answer resting only on OnTheIssues", E(base(), (a) => { a.sources.push({ 
   fails("rules 5: a 'Surname, First' library file is theirs too", r5(), new RegExp(`book in the local library not used: "${surname},`));
   ok("rules 5: every book cited or declined", E(r5(), (a) => { cite(a, own, "b1"); cite(a, gut, "b2"); cite(a, surnameFirst, "b3");
     a.booksNotUsed = [{ file: critic, reason: "A critic's polemic that only names them; not evidence of their views." }]; }));
-  fails("rules 5: decline without a reason", E(r5(), (a) => { cite(a, own, "b1"); cite(a, gut, "b2"); cite(a, surnameFirst, "b3"); a.booksNotUsed = [{ file: critic, reason: "critic" }]; }), /"booksNotUsed" entries are/);
+  fails("rules 5: decline without a reason", E(r5(), (a) => { cite(a, own, "b1"); cite(a, gut, "b2"); cite(a, surnameFirst, "b3"); a.booksNotUsed = [{ file: critic, reason: "critic" }]; }), /"booksNotUsed"\[0\] has no "reason" of 20 characters or more/);
   ok("rules 4: no book check", base());
   setLibraryForTests(null);
 }
