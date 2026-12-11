@@ -75,8 +75,10 @@ if (!id) { console.error(USAGE); process.exit(1); }
 const OVERVIEW = !pattern && !COUNTS && !LINES;
 // A space in a regex matches any run of white space, a line break included (consistent-life-ethic 2026-12-04, voluntaryism
 // 2026-12-08: "reverence for all life" broke across a line, "Chinese walls" was double-spaced).
-const spaced = (p) => { let out = "", cls = false; for (let i = 0; i < p.length; i++) { const c = p[i]; if (c === "\\") { out += c + (p[i + 1] || ""); i++; continue; } if (c === "[") cls = true; else if (c === "]") cls = false; if (c === " " && !cls) { while (p[i + 1] === " ") i++; out += "\\s+"; } else out += c; } return out; };
-const regex = (p) => { try { return new RegExp(spaced(p), "i"); } catch (e) { console.error(`bad regex ${p}: ${e.message}`); process.exit(1); } };
+const spaced = (p) => { let out = "", cls = false; for (let i = 0; i < p.length; i++) { const c = p[i]; if (c === "\\") { out += c + (p[i + 1] || ""); i++; continue; } if (c === "[") cls = true; else if (c === "]") cls = false; if (c === " " && !cls) { while (p[i + 1] === " ") i++; out += /[*+?{]/.test(p[i + 1] || "") ? "\\s" : "\\s+"; } else out += c; } return out; };
+// A space with its own quantifier (" *", " +") quantifies \s, not \s+ (john-lennon, 2026-12-09: "^ *JL:" was "Nothing to
+// repeat"). Inline flags at the start ("(?i)mcconnell", mitch-mcconnell 2026-12-09) are dropped: every search ignores case.
+const regex = (p) => { try { return new RegExp(spaced(String(p).replace(/^\(\?[a-z]+\)/, "")), "i"); } catch (e) { console.error(`bad regex ${p}: ${e.message}`); process.exit(1); } };
 const home = (p) => p.replace(/^~(?=\/|$)/, os.homedir());
 
 // The draft's sources and their saved copies: source id -> files, file -> source id.

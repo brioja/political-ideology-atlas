@@ -413,7 +413,10 @@ const TOOLS = {
       // The marxists corpus names its texts from its own folder ("saved: text/tito/1945/05/09.txt"; marxism, titoism
       // 2026-12-03/04 passed that path and were refused).
       const inMarxists = /^text\//.test(file || "") && path.join(CORPORA, "marxists", file);
-      const abs = (inMarxists && fs.existsSync(inMarxists) && inMarxists) || ownFile(file) || readable(file || "");
+      // A reference-library book named by its file name alone (mike-pence, kurt-vonnegut, bertrand-russell,
+      // ludwig-wittgenstein 2026-12-10/11: "isn't a downloaded book" for a file in reference/text/).
+      const inRef = file && !/[\/~]/.test(file) && [path.join(CORPORA, "reference", "text", file), path.join(CORPORA, "reference", file)].map(sameName).find((f) => fs.existsSync(f));
+      const abs = (inMarxists && fs.existsSync(inMarxists) && inMarxists) || ownFile(file) || inRef || readable(file || "");
       // Any downloaded book, whichever subject's folder it landed in (german-nationalism, 2026-12-01: Kohn's
       // Nationalism, downloaded for nationalism), and a marxists.org text from the local corpus, cited by its
       // marxists.org page (christian-communism, 2026-12-01: fetch_page sends marxists.org to the corpus), and a Project
