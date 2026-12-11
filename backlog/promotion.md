@@ -41,6 +41,7 @@ the site, and some real visitors.
 | OpenAlternative | Needs 250+ stars for repos under 6 months old, and needs a proprietary rival listed there |
 | Polcompball wikis (Miraheze, Fandom) | All down |
 | Slant | Site broken (Cloudflare 526) |
+| 12axes (GitHub repo, PRs or issues) | Its maintainer blocked the account after an earlier pull request; no contact with that project |
 
 ## Searched, nothing found
 
