@@ -29,6 +29,7 @@ the site, and some real visitors.
 | Marginalia Search | PR MarginaliaSearch/submit-site-to-marginalia-search#993 (2026-12-11) | Adds the domain to the crawl list; a crawl may take a month or more. Gets crawled, not a backlink |
 | LibHunt | Live, auto-approved 2026-12-11 (libhunt.com/r/political-ideology-atlas) | Links to repo and homepage are followed (no rel) |
 | interneto.github.io | PR interneto/interneto.github.io#22 | Personal bookmark list with a "Political Test" section; small |
+| AltF Detour (altftool.com/detour) | Suggested 2026-12-12 via /detour/submit, category Personality Tests | Hand-sorted directory of ~1,300 sites; reply goes to hello@; whether links are followed not checked yet |
 | GitHub repo topics | political-compass, political-test, political-ideology, political-quiz (added 2026-12-11), quiz, ideology, pca | GitHub topic links are nofollow |
 
 ## Ruled out
@@ -68,5 +69,5 @@ the site, and some real visitors.
 ## Not yet tried
 
 - SourceForge open-source project (sourceforge.net/p/political-ideology-atlas): form filled 2026-12-11, but its required phone check failed ("Request to API failed"); retry later.
-- Web Apps Directory and AltF Detour (ChatGPT suggestions; URLs not found yet).
+- Web Apps Directory (ChatGPT suggestion; URL not found yet).
 - Linking the site from the maintainer's own profiles.
