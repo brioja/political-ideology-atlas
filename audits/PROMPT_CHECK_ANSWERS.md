@@ -20,10 +20,11 @@ sources, not evidence: check it against what the sources say.
      could not be true without contradicting what the passage states as the subject's position.
    - A general value (liberty, tolerance, democracy, progress, science) or the subject's overall outlook doesn't
      answer a specific statement.
-   - Evidence for one part of the statement isn't evidence for the whole.
+   - Evidence for one part of the statement isn't evidence for the whole, unless it settles the whole claim (one
+     counterexample disproves a claim about "all").
    - A premise or an example used to argue something else isn't a position.
-   - ±2 only when the position is central or stated explicitly and forcefully; 0 only when the sources point both
-     ways.
+   - ±2 only when the position is central or stated explicitly and forcefully; 0 when the sources point both ways,
+     say the subject takes no side, or report that its adherents split on it.
 3. Write the verdict with set_verdicts:
    - `keep`: a passage in a cited source settles the statement at the answer's value. Give the passage as a quote
      (the source's exact words: the tool checks them against the saved copy).

@@ -147,20 +147,21 @@ the check can read it.
 These answer for the subject:
 
 - Its defining sources (section 1).
-- Its `keyWorks` and its key figure's texts (section 2).
+- Its `keyWorks` and its key figure's texts (section 2), for the positions they present as the subject's.
 
 Outside key works and key figure's texts, an adherent's or organisation's own platform doesn't answer, since they hold more opinions than
 just the subject; their account of what the subject holds does (section 1). An opponent's polemic (a pamphlet, opinion piece or campaign written to argue against the
 subject) doesn't answer: it tends to caricature what it opposes. Scholarship and reference works answer whatever
 their stance (Arendt on totalitarianism). A
-general remark that its content varies answers no particular statement (`null`).
+general remark that its content varies is a 0 only on the questions it is about (AUDIT_RULES.md, "0 is a
+documented middle").
 
 ## 4. Answering for the subject
 
-- Where its sources take opposite positions on a statement, it is a split: 0, a
-  real position. Silence is `null`.
-- The subject's stated position settles a statement only where the statement couldn't be true
-  without contradicting it: a 19th-century doctrine's stated view on industry doesn't settle nuclear
+- Where its sources take opposite positions on a statement, say it takes no side, or report that its
+  adherents split on it, the answer is 0, a real position. Silence is `null`.
+- The subject's stated position agrees or disagrees with a statement only where the statement couldn't be true,
+  or couldn't be false, without contradicting it: a 19th-century doctrine's stated view on industry doesn't settle nuclear
   power (`null`), but a doctrine of rule by competence settles hereditary office.
 
 ## 5. Further reading for test takers

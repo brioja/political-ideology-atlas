@@ -57,10 +57,6 @@ words; don't paste long passages.
   an audit: it fetches pages, it doesn't crawl. If every agent fails, it saves the newest good Wayback Machine
   capture instead and prints its address: cite that copy as a Wayback copy. If there is none, name the page in your report; the
   maintainer can open it by hand (`backlog/blocked-sources.md` tracks audits held back this way).
-- Song lyrics are the subject's own words only if the subject wrote or co-wrote them. Lyrics
-  written by someone else and only performed by the subject are not evidence of the subject's views.
-  Check the songwriting credit (the album notes or a rights database such as ASCAP, BMI or PRS) and
-  cite it with the lyrics.
 - Do not use political-quiz sites (12axes, 8values, Political Compass, IDRlabs, the polcompball
   wiki and similar) as sources: a site's guess at where someone stands isn't evidence.
 - Research theme by theme. Each statement has a `theme` (economy, government, society, world,
@@ -93,12 +89,6 @@ words; don't paste long passages.
   paraphrase rather than quote more than a short phrase. A text's claims about its own results are
   claims; answer from the positions it states.
 
-**Texts known to exist** (people). Every text by the person that the validator knows
-of is read and cited, or declined in `booksNotUsed` with a reason: Project Gutenberg's whole catalog
-(`node scripts/gutenberg.js --search "<name>"`, then `node scripts/gutenberg.js <id>` fetches it), their
-Miller Center speeches, and their Voteview roll calls if they sat in Congress. `validate.js` names each one
-missing.
-
 **Not found means tried twice**. A source you looked for and couldn't get goes in
 `notFound`: `[{ "work": "Senate speeches, 1827-1836", "tried": [{ "where": "local corpora", "how":
 "crec.js and voteview.js by name" }, { "where": "Library of Congress, A Century of Lawmaking", "how":
@@ -112,52 +102,39 @@ Answer every statement with -2 (strongly disagree) to +2 (strongly agree), or `n
 position). Read each statement literally: "Free trade benefits everyone in the long run" is about
 free trade, not about markets in general.
 
-- **No data, no position.** If the sources record nothing on a statement, answer `null`, with an empty
-  rationale: a reason for a null is a claim about silence. Silence is not neutrality, so never record it as 0, and
-  absence of evidence is never a negative answer ("no rehabilitative aim recorded" is not a position
-  on prisons). Matching leaves a `null` out: it never counts as agreement, "Neither" or
-  disagreement.
-- **Evidence for one part is not evidence for the whole**. Where a statement covers
-  several things (a list, or a general word such as "security forces" for police and military), agree or
-  disagree only on evidence that covers the whole claim. Support for one part, with the sources silent on the
-  rest, never implies the rest: that silence is not a position. Answer `null` unless the sources speak to the
-  whole claim.
-- **0 is a documented middle:** the subject's own sources genuinely point both ways (a mixed
-  record, its defining sources disagreeing), or the subject deliberately takes no side (laïcité refuses to rule on religious
-  doctrine). A 0 cites the evidence for each side, which one source may hold, of the same kind: actions against actions or words against words.
-  Words against actions is not a split, even inside one source; answer from the actions (`validate.js`
-  checks the cited sources' tags and the rationale's wording).
+- **Silence is no answer; anything the sources say on a statement is an answer.** A statement is answered
+  whenever the subject's sources speak to what it claims: agree or disagree as they lean, 0 where they leave it in
+  the middle (below). It is `null` only where they say nothing on it, with an empty rationale: a reason for a null is a
+  claim about silence. Silence is not neutrality, so never record it as 0, and absence of evidence is never a
+  negative answer ("no rehabilitative aim recorded" is not a position on prisons). Matching leaves a `null` out: it
+  never counts as agreement, "Neither" or disagreement.
+- **No inferences: discussion of something else is silence.** A source speaks to a statement when it agrees or
+  disagrees with it (the statement says the same on the same question, says the opposite, or could not be true, or
+  could not be false, without contradicting the source), or when it gives one of the grounds for 0 below on the
+  question the statement asks. For agreeing or disagreeing, the answer is as strong as the subject holds the position: a doctrine that authority belongs to experts by
+  competence rejects rule by inheritance, by clergy or by a sacred ruler, and a movement that campaigns for gay
+  rights has a position on criminalising homosexuality. Otherwise a source that fits either answer is about
+  something else, however related or likely an answer seems, and so is silence on this statement:
+  - Another topic. A general value (humanism, liberty, equality, democracy, "freedom of religion", "equal rights
+    for all") says nothing about returning to foraging, apostasy laws or blasphemy. Cannabis legalisation isn't all
+    drugs, and a crackdown on unauthorized migration isn't immigration levels. Voting against sanctioning the
+    International Criminal Court fits both believing leaders should be tried there and opposing the bill for other
+    reasons. One part of a statement isn't the whole: where it covers several things (a list, or a general word such
+    as "security forces" for police and military), answer only from sources that speak to the whole claim.
+    Evidence about one part counts if it settles the whole claim: one counterexample disproves a claim about "all".
+  - Another argument. A premise the source assumes in order to argue something else (a moral judgment it expects
+    every reader to share, a premise used to refute a rival theory) isn't a position it presents as the subject's.
+    Regan's "there would be nothing wrong with apartheid ... if few white South Africans were upset" refutes
+    contractarianism; it says nothing on animal rights' position on segregation laws.
+  - No one's words. A guess at what the subject's method would produce (what experts would conclude, what a planner
+    would choose), a contemporary consensus, or what adherents would probably think is no source speaking: a
+    technocracy whose experts decided against sex education would still be a technocracy.
+- **0 is a documented middle:** on the question the statement asks, the sources point both ways (a mixed record,
+  its sources disagreeing), say the subject takes no side (laïcité refuses to rule on religious doctrine), or report
+  that its adherents split. A broader remark ("its view of religion varies") doesn't make every statement on that
+  subject area a 0: it answers only the questions it is about. A 0 cites that evidence: each side, which one source may hold, or the passage saying it
+  takes no side or that its adherents split.
 - **±2** only when the position is central or stated explicitly and forcefully.
-- **Every answer is stated or null; there are no inferences.** An answer is stated when the
-  subject's own stated position settles the statement: the statement says the same on the same
-  question, says the opposite, or could not be true without contradicting that position. Then the
-  answer is as strong as the subject holds the position: a doctrine that authority belongs to
-  experts by competence rejects rule by inheritance, by clergy or by a sacred ruler, and a movement
-  that campaigns for gay rights has a position on criminalising homosexuality. If the statement
-  could be true without contradicting anything the subject states, the answer is `null`, however
-  likely an answer seems.
-- **A premise is not a position.** A view the source assumes in order to argue something else (a
-  moral judgment it expects every reader to share, a premise used to refute a rival theory) isn't a
-  position the source presents as part of the subject. Regan's "there would be nothing wrong with
-  apartheid ... if few white South Africans were upset" refutes contractarianism; it doesn't state animal
-  rights' position on segregation laws, so that statement is `null`. Answer only from what the source
-  presents as the subject's own position.
-- **A general value doesn't answer a specific statement.** Humanism, liberty, equality, democracy,
-  "freedom of religion" or "equal rights for all" say nothing about returning to foraging, apostasy
-  laws or blasphemy: `null`.
-- **No guessed outcomes.** An answer that needs a guess about what the subject's method would
-  produce (what experts would conclude, what a planner would choose), a contemporary consensus, or
-  what adherents would probably think is `null`: a technocracy whose experts decided against sex
-  education would still be a technocracy.
-- **Evidence answers only the statement it settles.** A vote, act or statement answers a statement only
-  if the statement couldn't be true (or couldn't be false) without contradicting it. Evidence that
-  fits either answer supports neither agree nor disagree: `null`, however related the topic. Voting
-  against sanctioning the International Criminal Court fits both believing leaders should be tried
-  there and opposing the bill for other reasons, so it doesn't settle "leaders should be tried before
-  international criminal courts"; cannabis legalisation doesn't settle all drugs, and a crackdown on
-  unauthorized migration doesn't settle immigration levels. A source counts by what it settles, not by
-  its type: the subject's own votes, laws, acts, speeches, writings, interviews and posts answer only
-  the statements they settle.
 - **No coatracks.** (Checked by `scripts/coatrack-check.js`, run by validate.js.) A coatrack hangs another subject's positions on this one: another movement,
   organisation, party or person (a relative, an employer), or a broader, narrower or related set of ideas,
   used as if its sources were the subject's. Sources about a related subject don't answer for the
@@ -174,30 +151,10 @@ free trade, not about markets in general.
   sources (the DSA's account of democratic socialism counts; the DSA's platform
   doesn't). A passage counts when its author presents it as a tenet or requirement of the subject; a
   proposed measure, a current campaign or an organisational choice doesn't become one by appearing in a
-  declaration or an article about what the subject is. Only the subject's own sources
-  answer, and without them the answer is `null`. Where the subject's own sources take opposite positions on the same question, it
+  declaration or an article about what the subject is. Only evidence that speaks for the subject answers;
+  adherence alone doesn't make a person's or organisation's position speak for it. Without such evidence the
+  answer is `null`. Where the subject's own sources take opposite positions on the same question, it
   is a split (0).
-- **Sources count by what they are, not by who publishes them.** Anyone's account of what the subject
-  thinks is a way to find evidence, not evidence. A quotation of the subject, whoever publishes it,
-  counts only once checked in the primary source with its context (section 2); a full transcript is a
-  primary source, an excerpt is not. A report that the subject did something counts as a report of
-  the record. Interest-group ratings (a lobby's scorecard grade) aren't evidence of a position.
-- **Record over words.** Where the subject has a record on a statement (acts, not words), answer
-  from the record alone and leave their words on it out entirely, whether they agree with it or not
-  (elections rigged or cancelled while praising pluralism; deficits signed into law while condemning
-  them). Words answer a statement only where there is no record on it. A record that itself points
-  both ways is 0. Only people have a record; a set of ideas answers from what its sources say it holds
-  (PROMPT_IDEAS.md section 3).
-  Words never set aside an action. Tag each of a person's sources as their actions or words; a source
-  holding both (a biography with a speech and a law, a day of the Congressional Record with a speech
-  and a roll call) is listed twice, once per kind. `validate.js` enforces how they combine.
-- **Over time.** Answer the subject's mature position: the one held longest and set out most fully
-  (main works, time in office, core programmes). A later position replaces it only when the change
-  was explicit and sustained (kept for years, in words and, where they held power, in acts); a late
-  remark, a one-off reversal or a final act against a long record makes the answer mixed at most.
-  Later words never override a record, not even an explicit repudiation (speeches praising peace or
-  tolerance after a campaign of conquest or repression change nothing); only a later record does.
-  Say in the rationale when a position changed.
 - **Fix the answer.** When the validator rejects an answer, change the answer to fit the evidence. A
   rationale states only the evidence.
 

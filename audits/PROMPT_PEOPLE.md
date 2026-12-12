@@ -46,13 +46,48 @@ is specific to people.
   captions (`node scripts/yt.js "<url>"`),
   cite the video as a `primary` source, and use only answers they clearly give, not jokes or banter.
 
+**Texts known to exist.** Every text by the person that the validator knows
+of is read and cited, or declined in `booksNotUsed` with a reason: Project Gutenberg's whole catalog
+(`node scripts/gutenberg.js --search "<name>"`, then `node scripts/gutenberg.js <id>` fetches it), their
+Miller Center speeches, and their Voteview roll calls if they sat in Congress. `validate.js` names each one
+missing.
+
+Song lyrics are the subject's own words only if the subject wrote or co-wrote them. Lyrics
+written by someone else and only performed by the subject are not evidence of the subject's views.
+Check the songwriting credit (the album notes or a rights database such as ASCAP, BMI or PRS) and
+cite it with the lyrics.
+
 ## 2. Answer every statement
 
 Use -2 (strongly disagree) to +2 (strongly agree) for the position the person actually held or
-holds. If their views changed, follow AUDIT_RULES.md, "Over time": their mature position, unless
-the change was explicit and sustained, and say so. When sources from different times disagree (two
-runs of the same quiz, an old interview and a new one), the newer one wins only as such a sustained
-change; leave it null only if no position is clear.
+holds. When sources from different times disagree (two runs of the same quiz, an old interview and a
+new one), the newer one wins only as a sustained change (below); otherwise answer the mature position,
+or 0 where the sources point both ways.
+
+**Over time.** Answer the subject's mature position: the one held longest and set out most fully
+(main works, time in office, core programmes). A later position replaces it only when the change
+was explicit and sustained (kept for years, in words and, where they held power, in acts); a late
+remark, a one-off reversal or a final act against a long record makes the answer mixed at most.
+Later words never override a record, not even an explicit repudiation (speeches praising peace or
+tolerance after a campaign of conquest or repression change nothing); only a later record does.
+Say in the rationale when a position changed.
+
+**Record over words.** Where the subject has a record on a statement (acts, not words), answer
+from the record alone and leave their words on it out entirely, whether they agree with it or not
+(elections rigged or cancelled while praising pluralism; deficits signed into law while condemning
+them). Words answer a statement only where there is no record on it. A record that itself points
+both ways is 0.
+Words never set aside an action. Tag each of a person's sources as their actions or words; a source
+holding both (a biography with a speech and a law, a day of the Congressional Record with a speech
+and a roll call) is listed twice, once per kind. `validate.js` enforces how they combine. A 0 is a split within
+actions or within words: words against actions is not a split, even inside one source; answer from the actions
+(`validate.js` checks the cited sources' tags and the rationale's wording).
+
+**Sources count by what they are, not by who publishes them.** Anyone's account of what the subject
+thinks is a way to find evidence, not evidence. A quotation of the subject, whoever publishes it,
+counts only once checked in the primary source with its context (AUDIT_RULES.md, section 2); a full transcript is a
+primary source, an excerpt is not. A report that the subject did something counts as a report of
+the record. Interest-group ratings (a lobby's scorecard grade) aren't evidence of a position.
 
 If there is no reliable evidence of their position, answer `null` ("no known position"). There
 are no inferences, for living or historical people (AUDIT_RULES.md, section 3): a statement is
@@ -62,7 +97,7 @@ statement it never addressed (apostasy laws, covering laws, blasphemy): for a pe
 null unless they spoke to them.
 
 Where the person has a record on a statement, answer from the record alone and leave their words
-on it out (AUDIT_RULES.md, "Record over words"): elections they rigged or cancelled, term limits
+on it out: elections they rigged or cancelled, term limits
 they wrote themselves out of, a single party they kept in power while praising pluralism. A record
 that itself points both ways is 0. The record answers even where they were silent: what a ruler did with power themselves (inheriting and keeping
 office within a family, a cult of their own portraits, arming groups abroad, a security apparatus
