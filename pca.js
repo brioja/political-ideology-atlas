@@ -514,6 +514,10 @@ function nextQuestion(model, answers, asked, done = DONE) {
 // as audits come in (gender roles and regional autonomy did), so the test is rerun when named lines lose their names.
 const STABLE_LINES = 8;
 
+// How many dividing lines the results draw and name (app.js; the About page's caption, stamped by pages.js):
+// the real ones (matchLines), at least 2 and at most the stable ones.
+const shownLines = (model) => Math.min(STABLE_LINES, model.components.length, Math.max(2, matchLines(model)));
+
 // Parallel analysis: how many axes reflect real structure rather than noise. Each run shuffles
 // every statement's answers independently across ideologies (keeping each statement's spread
 // but destroying any pattern between statements) and recomputes the eigenvalues. An axis
@@ -822,5 +826,5 @@ function decodeShare(s, ids, slots) {
 function distinctiveness(mean, profile, j) { return Math.abs(profile[j] - mean[j]); }
 
 if (typeof module !== "undefined") {
-  module.exports = { STABLE_LINES, matchLines, place, locate, isPlaced, positions, posterior, posteriorCov, lineStats, lineSpread, distance, fitTo, fitScale, similarity, topMatch, answeredIndexes, encodeShare, decodeShare, symmetricEigen, covariance, componentsOf, buildModel, modelFromParts, varimax, match, matchPeople, nextQuestion, meaningfulAxes, placementContext, answeredNoise, uncertainty, distanceSpread, lineBars, barVariances, MAX_BAR, MAX_MEAN_BAR, DONE, doneGap, placementFromParts, placementProgress, statementsToDone, seedStatementsToDone, quizOrder, quizMinutes, describeAxis, distinctiveness };
+  module.exports = { STABLE_LINES, shownLines, matchLines, place, locate, isPlaced, positions, posterior, posteriorCov, lineStats, lineSpread, distance, fitTo, fitScale, similarity, topMatch, answeredIndexes, encodeShare, decodeShare, symmetricEigen, covariance, componentsOf, buildModel, modelFromParts, varimax, match, matchPeople, nextQuestion, meaningfulAxes, placementContext, answeredNoise, uncertainty, distanceSpread, lineBars, barVariances, MAX_BAR, MAX_MEAN_BAR, DONE, doneGap, placementFromParts, placementProgress, statementsToDone, seedStatementsToDone, quizOrder, quizMinutes, describeAxis, distinctiveness };
 }

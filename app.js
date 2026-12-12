@@ -73,12 +73,11 @@ function savedResult() {
   return s && isPlaced(model, s.answers) ? s.answers : null;
 }
 
-// How many dividing lines to show: the real ones (matchLines in pca.js, counted by the build and
-// shipped with the model), at least 2 and at most the stable ones (STABLE_LINES in pca.js).
 // People placed on the same lines (people.js, loaded only where people are included).
 const PEOPLE_LIST = typeof PEOPLE === "undefined" ? [] : PEOPLE;
 const REAL_LINES = matchLines(model);
-const SHOWN_LINES = Math.min(STABLE_LINES, model.components.length, Math.max(2, REAL_LINES));
+// How many dividing lines to show (shownLines in pca.js).
+const SHOWN_LINES = shownLines(model);
 // The share images have room for fewer: the card fits about 8 rows of line ends.
 const CARD_LINES = Math.min(8, SHOWN_LINES);
 
