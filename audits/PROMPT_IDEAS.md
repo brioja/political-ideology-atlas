@@ -150,7 +150,9 @@ These answer for the subject:
 - Its `keyWorks` and its key figure's texts (section 2).
 
 Outside key works and key figure's texts, an adherent's or organisation's own platform doesn't answer, since they hold more opinions than
-just the subject; their account of what the subject holds does (section 1). Critics don't answer. A
+just the subject; their account of what the subject holds does (section 1). An opponent's polemic (a pamphlet, opinion piece or campaign written to argue against the
+subject) doesn't answer: it tends to caricature what it opposes. Scholarship and reference works answer whatever
+their stance (Arendt on totalitarianism). A
 general remark that its content varies answers no particular statement (`null`).
 
 ## 4. Answering for the subject
