@@ -146,7 +146,7 @@ Vermeule: its defining source never names them), Irish nationalism (no defining 
   never revisits. What decides it: how
   often answers misread their sources, measured on a sample across models before building it.
 
-## 0s from qualifiers and re-weighing (parked 2026-12-12)
+## 0s from qualifiers and re-weighing (parked 2026-12-12; revisit when the next Haiku, 5.6, is out)
 
 Haiku builds 0s from one position and its own limit ("not all matters", "of the right kind", "ordinarily",
 nonviolent-only revolution), from a passage on another question, or from a passage the earlier rationale already
