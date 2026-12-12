@@ -1,7 +1,7 @@
 {
   "id": "radical-right",
   "name": "Radical right (United States)",
-  "auditedAt": "2026-12-05",
+  "auditedAt": "2026-12-12",
   "auditor": "claude-haiku-5-5",
   "rules": 8,
   "wikipedia": "https://en.wikipedia.org/wiki/Radical_right_(United_States)",
@@ -45,11 +45,19 @@
       "author": "Richard Hofstadter",
       "url": "https://harpers.org/archive/1964/11/the-paranoid-style-in-american-politics",
       "usedFor": "Hofstadter's essay on the conspiratorial and paranoid style in American political movements, including the American right."
+    },
+    {
+      "id": "s7",
+      "kind": "scholarly",
+      "title": "Rural? Radical? (review of Catherine McNicol Stock, Rural Radicals, and David A. Horowitz, Beyond Left and Right), Reviews in American History 25(4), 1997, pp. 659-666 (Wayback copy)",
+      "author": "Leo P. Ribuffo",
+      "url": "https://web.archive.org/web/20240915135225/https://muse.jhu.edu/article/28962",
+      "usedFor": "Scholarly account of how the 1955 and 1963 pluralist books (Bell, Glazer, Lipset, Hofstadter) settled on the label 'radical right' and the 'status politics' and conspiracy thesis about it; the Wayback copy of the Project MUSE page."
     }
   ],
   "answers": {
     "abolish-armed-forces": {"value":null,"sources":[],"rationale":""},
-    "abolish-central-banks": {"value":null,"sources":[],"rationale":""},
+    "abolish-central-banks": {"value":1,"rationale":"Bell's list of things the Birch Society calls wicked includes \"the Federal Reserve System\", and Welch's claim that the Fed is a \"realization\" of Communist Manifesto Point 5 (already used for no-central-bank); the source names no free-market replacement, so a mild 1.","sources":["s1"]},
     "abolish-division-of-labor": {"value":null,"sources":[],"rationale":""},
     "abolish-hereditary-privilege": {"value":null,"sources":[],"rationale":""},
     "abolish-income-tax": {"value":2,"rationale":"Ellsworth and Harris: \"the Right Wing opposes everything that contributes to it, beginning with the federal income tax\"; a footnote records a \"proposed constitutional amendment to repeal the income tax\" backed in the Right's circles.","sources":["s4"]},
@@ -73,7 +81,7 @@
     "antifascism-founding-value": {"value":null,"sources":[],"rationale":""},
     "apologise-for-past-wrongs": {"value":null,"sources":[],"rationale":""},
     "apostasy-punishable": {"value":null,"sources":[],"rationale":""},
-    "arbitrator-settles-disputes": {"value":null,"sources":[],"rationale":""},
+    "arbitrator-settles-disputes": {"value":-1,"rationale":"Ellsworth and Harris: some on the right propose to \"repeal the UN Participation Act\" and to \"renounce UNESCO, GATT, ILO, and Point Four\"; the stance opposes binding international bodies, though arbitration itself is not named.","sources":["s4"]},
     "arm-foreign-insurgents": {"value":1,"rationale":"Ellsworth & Harris: the Right would \"give every encouragement and assistance short of war to the enslaved people\" under communist rule; assistance, not explicitly arms, so +1.","sources":["s4"]},
     "armed-group-creates-revolution": {"value":null,"sources":[],"rationale":""},
     "armed-resistance-to-occupation": {"value":null,"sources":[],"rationale":""},
@@ -121,7 +129,7 @@
     "close-ties-china": {"value":-2,"rationale":"Ellsworth & Harris, the Right's programme: the Right would \"close the door to any communication with these countries or with Red China\"; no closer ties with China are sought.","sources":["s4"]},
     "co-ethnic-territorial-claim": {"value":null,"sources":[],"rationale":""},
     "collective-bargaining": {"value":-2,"rationale":"Ellsworth and Harris say the Right Wing desires to outlaw collective bargaining, the closed shop and political education for union members.","sources":["s4"]},
-    "collective-defense": {"value":null,"sources":[],"rationale":""},
+    "collective-defense": {"value":-1,"rationale":"Bell lists, among the things the Birch Society calls wicked, Communist and dangerous, the \"useless and costly\" NATO; opposition to the NATO alliance is a partial match, so a mild -1.","sources":["s1"]},
     "collective-farming": {"value":null,"sources":[],"rationale":""},
     "colonial-reparations": {"value":null,"sources":[],"rationale":""},
     "colonial-socialism-democratic-stage": {"value":null,"sources":[],"rationale":""},
@@ -142,7 +150,7 @@
     "corporatist-bargaining": {"value":-2,"rationale":"Ellsworth and Harris say the Right Wing desires to outlaw collective bargaining, which is opposed to state-recognised bodies setting wages.","sources":["s4"]},
     "correct-racial-injustice": {"value":-2,"rationale":"Ellsworth & Harris: conservatives are \"systematically opposed\" to racial integration, and find the civil rights law \"a mere political maneuver\".","sources":["s4"]},
     "country-wealth-only-from-land": {"value":null,"sources":[],"rationale":""},
-    "courts-bound-by-majority": {"value":null,"sources":[],"rationale":""},
+    "courts-bound-by-majority": {"value":1,"rationale":"Ellsworth and Harris: the Right sees the Warren Court as \"the enforcing arm of Big Government\"; a Jenner bill \"proposed to curb its powers and distribute many of them to the separate state courts\", and others urged impeachment of the justices.","sources":["s4"]},
     "creationism-in-schools": {"value":null,"sources":[],"rationale":""},
     "criminalize-genocide-denial": {"value":null,"sources":[],"rationale":""},
     "criminalize-homosexuality": {"value":null,"sources":[],"rationale":""},
@@ -160,7 +168,7 @@
     "deference-to-leading-power": {"value":null,"sources":[],"rationale":""},
     "delink-world-market": {"value":null,"sources":[],"rationale":""},
     "democracy-becomes-oligarchy": {"value":null,"sources":[],"rationale":""},
-    "democracy-best": {"value":null,"sources":[],"rationale":""},
+    "democracy-best": {"value":-1,"rationale":"Ellsworth and Harris quote the Southern writer Andrew Lytle, presented as the movement's view: \"Liberal democracy is part of the Christian drama, but it represents the devil\" (one quoted voice, so a mild value); the report also says the right \"opposes strong centralized government\".","sources":["s4"]},
     "democracy-is-procedure": {"value":null,"sources":[],"rationale":""},
     "democracy-needs-political-clash": {"value":null,"sources":[],"rationale":""},
     "democratic-peace": {"value":null,"sources":[],"rationale":""},
@@ -217,14 +225,14 @@
     "experts-over-public": {"value":null,"sources":[],"rationale":""},
     "extrajudicial-killing": {"value":null,"sources":[],"rationale":""},
     "family-wage": {"value":null,"sources":[],"rationale":""},
-    "farm-price-support": {"value":null,"sources":[],"rationale":""},
+    "farm-price-support": {"value":0,"rationale":"A documented split. Bell says the right's farm programmes are \"defended ideologically on the ground of protecting private property\", while also saying the dairy farmers' \"100 per cent parity prices\" are \"an example of government regimentation to some of the extremist elements on his side\". Ellsworth and Harris say the Right Wing \"is opposed to handouts and giveaways\".","sources":["s1","s4"]},
     "femininity-compatible-with-feminism": {"value":null,"sources":[],"rationale":""},
     "filial-duty": {"value":null,"sources":[],"rationale":""},
     "financial-transactions-tax": {"value":null,"sources":[],"rationale":""},
     "fiscal-rules-binding": {"value":1,"rationale":"Ellsworth and Harris say the Right Wing would limit the taxing and spending powers of Congress and balance the budget at whatever cost.","sources":["s4"]},
     "flat-income-tax": {"value":null,"sources":[],"rationale":""},
     "force-to-prevent-secession": {"value":null,"sources":[],"rationale":""},
-    "force-without-un": {"value":null,"sources":[],"rationale":""},
+    "force-without-un": {"value":1,"rationale":"Ellsworth and Harris say the right wing is \"still dedicated to the old America First approach which used to be called isolationist and which is now called unilateral\", and some on the right propose to \"repeal the UN Participation Act\" (a UN approval-optional stance, stated for the US, not a general rule).","sources":["s4"]},
     "foreign-land-ownership": {"value":null,"sources":[],"rationale":""},
     "foreign-partition-plot": {"value":null,"sources":[],"rationale":""},
     "foreign-policy-non-interference": {"value":-1,"rationale":"Ellsworth and Harris: the Right would \"give every encouragement and assistance short of war to the enslaved people\", and \"offering every encouragement to such of these peoples as wish to revolt from communism\".","sources":["s4"]},
@@ -252,7 +260,7 @@
     "god-not-male": {"value":null,"sources":[],"rationale":""},
     "government-encourage-intercultural-contact": {"value":null,"sources":[],"rationale":""},
     "government-nudges": {"value":null,"sources":[],"rationale":""},
-    "government-production-fills-gaps": {"value":null,"sources":[],"rationale":""},
+    "government-production-fills-gaps": {"value":2,"rationale":"Ellsworth and Harris say the Right Wing opposes the \"government competition with private enterprise in as many as seven hundred different businesses\" and, citing Willis E. Stone, that the government \"would close down these corporate enterprises\".","sources":["s4"]},
     "gradual-change": {"value":null,"sources":[],"rationale":""},
     "harassment-claims-court-access": {"value":null,"sources":[],"rationale":""},
     "harm-principle": {"value":null,"sources":[],"rationale":""},
@@ -317,12 +325,12 @@
     "legalize-sex-work": {"value":null,"sources":[],"rationale":""},
     "limit-campaign-donations": {"value":null,"sources":[],"rationale":""},
     "limit-growth": {"value":null,"sources":[],"rationale":""},
-    "limit-guns": {"value":null,"sources":[],"rationale":""},
+    "limit-guns": {"value":-1,"rationale":"Bell's chapter on the John Birch Society reports Robert Welch's claim that \"the purpose of proposed legislation requiring registration of privately owned firearms is to aid the Communists\" (opposition to even registration; a stricter limit is only implied).","sources":["s1"]},
     "limit-population": {"value":null,"sources":[],"rationale":""},
-    "local-essentials-public": {"value":null,"sources":[],"rationale":""},
+    "local-essentials-public": {"value":-1,"rationale":"Bell lists among the things the Birch Society calls wicked, Communist and dangerous \"the Rural Electrification Administration, the Reconstruction Finance Corporation, and the T.V.A.\" (public utilities and agencies); Ellsworth and Harris object to \"government competition with private enterprise\". Opposition to public provision of such services, so a mild -1.","sources":["s1","s4"]},
     "local-production": {"value":null,"sources":[],"rationale":""},
     "local-veto-new-housing": {"value":null,"sources":[],"rationale":""},
-    "long-naturalization-wait": {"value":null,"sources":[],"rationale":""},
+    "long-naturalization-wait": {"value":1,"rationale":"Ellsworth and Harris list right-wing aims: to \"make full use of deportation, denaturalization and repatriation\" and to \"establish a kind of provisional citizenship for Negroes\" and for those \"naturalized less than two generations ago\" (a stricter citizenship stance; the source does not state a ten-year figure).","sources":["s4"]},
     "majority-settlement": {"value":null,"sources":[],"rationale":""},
     "male-disadvantage-attention": {"value":null,"sources":[],"rationale":""},
     "mandatory-environmental-reporting": {"value":null,"sources":[],"rationale":""},
@@ -336,8 +344,8 @@
     "maximum-personal-income": {"value":null,"sources":[],"rationale":""},
     "means-match-ends": {"value":null,"sources":[],"rationale":""},
     "media-academia-power": {"value":null,"sources":[],"rationale":""},
-    "member-state-blocks-federal-overreach": {"value":null,"sources":[],"rationale":""},
-    "military-force-beyond-defence": {"value":null,"sources":[],"rationale":""},
+    "member-state-blocks-federal-overreach": {"value":1,"rationale":"Ellsworth and Harris: the right \"desire a redistribution of Congressional powers to the state legislatures and of judicial powers from the federal to the state courts\" (a states'-rights position; the blocking of national laws is only implied).","sources":["s4"]},
+    "military-force-beyond-defence": {"value":1,"rationale":"Ellsworth and Harris quote religious right-wing groups who urge using force beyond defence, e.g. \"if necessary to use atomic weapons first\" and a preacher's \"Bomb Stalingrad and Moscow\"; these are quoted positions of some groups in the movement, not all of it.","sources":["s4"]},
     "military-force-for-human-rights": {"value":null,"sources":[],"rationale":""},
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
     "military-organisation-revolutionary-party": {"value":null,"sources":[],"rationale":""},
@@ -365,16 +373,16 @@
     "national-rebirth": {"value":null,"sources":[],"rationale":""},
     "national-resource-control": {"value":null,"sources":[],"rationale":""},
     "national-self-determination": {"value":null,"sources":[],"rationale":""},
-    "native-born-offices": {"value":null,"sources":[],"rationale":""},
+    "native-born-offices": {"value":1,"rationale":"The report quotes right-wing groups recommending that \"American-born Christian only\" hold public office and that officials have naturalised parents; it presents these as the right's views.","sources":["s4"]},
     "natural-rulers": {"value":null,"sources":[],"rationale":""},
     "nature-as-capital": {"value":null,"sources":[],"rationale":""},
     "nature-intrinsic-value": {"value":null,"sources":[],"rationale":""},
     "negative-income-tax": {"value":null,"sources":[],"rationale":""},
     "never-kill-self-defence": {"value":null,"sources":[],"rationale":""},
-    "night-watchman-state": {"value":null,"sources":[],"rationale":""},
+    "night-watchman-state": {"value":1,"rationale":"Ellsworth and Harris summarise the American Right Wing as wanting the relationship of government to the individual \"severely limited\", with withdrawal from industry regulation, welfare and health; \"solely\" for physical protection is not stated.","sources":["s4"]},
     "no-bailouts": {"value":null,"sources":[],"rationale":""},
     "no-business-privileges": {"value":1,"rationale":"Ellsworth & Harris: the Right \"is opposed to handouts and giveaways\" and rejects government contracts and subsidies to business.","sources":["s4"]},
-    "no-central-bank": {"value":null,"sources":[],"rationale":""},
+    "no-central-bank": {"value":1,"rationale":"Bell reports Welch's claim that \"The Federal Reserve system is a 'realization' of 'Point 5' of the Communist Manifesto, calling for centralization of credit in the hands of the state\"; the source states opposition to the Federal Reserve, not a full ban on central banking.","sources":["s1"]},
     "no-denominational-politics": {"value":null,"sources":[],"rationale":""},
     "no-duty-to-obey": {"value":null,"sources":[],"rationale":""},
     "no-fault-divorce": {"value":null,"sources":[],"rationale":""},
@@ -433,10 +441,10 @@
     "precautionary-principle": {"value":null,"sources":[],"rationale":""},
     "premarital-sex": {"value":null,"sources":[],"rationale":""},
     "preserve-contested-monuments": {"value":null,"sources":[],"rationale":""},
-    "preserve-national-culture": {"value":null,"sources":[],"rationale":""},
+    "preserve-national-culture": {"value":1,"rationale":"Ellsworth and Harris quote the American Legion's Crete Anderson: \"Our cultural background stems principally from Northern and Western Europe\" and \"It is important to preserve these\" (institutions rooted in Anglo-Saxon traditions); a mild 1 because the quote concerns a Northern and Western European heritage rather than national culture in general.","sources":["s4"]},
     "press-owned-by-wealth": {"value":null,"sources":[],"rationale":""},
     "price-controls-essentials": {"value":null,"sources":[],"rationale":""},
-    "price-controls-fight-inflation": {"value":null,"sources":[],"rationale":""},
+    "price-controls-fight-inflation": {"value":-1,"rationale":"Bell's list of things the Birch Society calls wicked, Communist and dangerous includes \"government wage and price controls\"; the source states opposition to such controls but not the inflation argument, so a mild -1.","sources":["s1"]},
     "price-stability-first": {"value":null,"sources":[],"rationale":""},
     "priority-to-poor": {"value":null,"sources":[],"rationale":""},
     "private-courts-defense": {"value":null,"sources":[],"rationale":""},
@@ -461,7 +469,7 @@
     "publish-international-agreements": {"value":null,"sources":[],"rationale":""},
     "punish-blasphemy": {"value":null,"sources":[],"rationale":""},
     "purge-loanwords": {"value":null,"sources":[],"rationale":""},
-    "race-based-immigration-restrictions": {"value":null,"sources":[],"rationale":""},
+    "race-based-immigration-restrictions": {"value":1,"rationale":"The report defends the national-origins quota system and its 1920 base year, which favours Northern and Western European origins (Walter; American Legion quoted on \"Northern and Western Europe\"); it does not state a racial basis outright.","sources":["s4"]},
     "race-social-construct": {"value":null,"sources":[],"rationale":""},
     "racial-community-economic-control": {"value":null,"sources":[],"rationale":""},
     "racial-franchise": {"value":null,"sources":[],"rationale":""},
@@ -508,17 +516,17 @@
     "resist-lawless-ruler": {"value":null,"sources":[],"rationale":""},
     "resist-oppression-despite-death": {"value":null,"sources":[],"rationale":""},
     "resources-common-ownership": {"value":null,"sources":[],"rationale":""},
-    "restore-past-order": {"value":null,"sources":[],"rationale":""},
+    "restore-past-order": {"value":1,"rationale":"Hofstadter: the modern right \"feels dispossessed: America has been largely taken away from them and their kind, though they are determined to try to repossess it\", against the earlier movements that defended an established order.","sources":["s5"]},
     "restrict-conversion": {"value":null,"sources":[],"rationale":""},
     "restrict-foreign-funding": {"value":null,"sources":[],"rationale":""},
     "restrict-freedoms-for-growth": {"value":null,"sources":[],"rationale":""},
     "restrict-hate-speech": {"value":null,"sources":[],"rationale":""},
     "restrict-indigenous-settlement": {"value":null,"sources":[],"rationale":""},
     "restrict-private-adult-pornography-access": {"value":null,"sources":[],"rationale":""},
-    "restrict-strikes-picketing": {"value":null,"sources":[],"rationale":""},
+    "restrict-strikes-picketing": {"value":1,"rationale":"The report says the U.S. Chamber of Commerce urged the McClellan Committee to take up \"abuse of picketing as it affects the public\", with the secondary boycott and compulsory unionism. This supports limits on picketing and union pressure, not strikes as such, so a mild 1.","sources":["s4"]},
     "restrict-technology-exports-to-rivals": {"value":null,"sources":[],"rationale":""},
     "restructure-world-economy": {"value":null,"sources":[],"rationale":""},
-    "results-over-ideology": {"value":null,"sources":[],"rationale":""},
+    "results-over-ideology": {"value":-1,"rationale":"Bell says that on the radical right \"there is a stronger attempt than before to support attitudes with ideology or at least with slogans and superficial information; there is more fanaticism and less fooling around\" (a description of an ideology-first style, so a mild value).","sources":["s1"]},
     "return-lost-territory": {"value":null,"sources":[],"rationale":""},
     "return-to-foraging": {"value":null,"sources":[],"rationale":""},
     "return-to-pre-conversion-religion": {"value":null,"sources":[],"rationale":""},
@@ -538,7 +546,7 @@
     "sacrifice-heritage": {"value":null,"sources":[],"rationale":""},
     "same-sex-marriage": {"value":null,"sources":[],"rationale":""},
     "say-in-proportion-to-effect": {"value":null,"sources":[],"rationale":""},
-    "school-vouchers": {"value":null,"sources":[],"rationale":""},
+    "school-vouchers": {"value":1,"rationale":"Ellsworth and Harris report that right-wing conservatives \"speak of giving up public education altogether\", and say that some wanted the state to fund private-school tuition: \"with the abolition of the latter, the state might arrange tuition for the former\" (a voucher-like position; not \"any school\" explicitly).","sources":["s4"]},
     "scripture-inerrant": {"value":null,"sources":[],"rationale":""},
     "scripture-judged-by-women": {"value":null,"sources":[],"rationale":""},
     "second-chamber": {"value":null,"sources":[],"rationale":""},
@@ -611,7 +619,7 @@
     "traditional-family": {"value":null,"sources":[],"rationale":""},
     "treaties-binding": {"value":null,"sources":[],"rationale":""},
     "troops-home-from-abroad": {"value":2,"rationale":"Ellsworth and Harris list the Right's objections \"to foreign military bases, to stationing troops abroad (at the mercy of the Status of Forces Treaty)\" and say the Right would \"void the Status of Forces Treaty\".","sources":["s4"]},
-    "turn-back-illegal-migrants": {"value":null,"sources":[],"rationale":""},
+    "turn-back-illegal-migrants": {"value":1,"rationale":"The report says the rightist \"is a staunch defender of deportation\" and that right-wing groups opposed any admission beyond the quota system; no statement on turning back crossers at the border.","sources":["s4"]},
     "unbreakable-encryption": {"value":null,"sources":[],"rationale":""},
     "unbroken-national-continuity": {"value":null,"sources":[],"rationale":""},
     "uniform-civil-code": {"value":null,"sources":[],"rationale":""},
@@ -659,19 +667,17 @@
     "world-economy-extracts-surplus": {"value":null,"sources":[],"rationale":""},
     "youth-equal-civil-rights": {"value":null,"sources":[],"rationale":""}
   },
-  "scope": "The American radical right as the mid-20th-century social-science and historical literature defines it: movements from McCarthyism and the John Birch Society to the Ku Klux Klan, Coughlinism and the militia and patriot groups, which take a conspiracist, anti-communist and often racially exclusive view and seek to change or remove institutions and persons they see as threats, as distinct from the mainstream conservative or 'responsible' Right. The profile follows the sources' radical or extremist strand: Bell (ed.) 1963 and its essays by Bell, Hofstadter, Lipset, Westin, Riesman and Glazer, Viereck and Parsons; Ellsworth and Harris (1960); Horne (2006) on right-wing extremism in the United States; Brister (2011) on American right-wing terrorist campaigns. It excludes European radical-right parties, mainstream Republican conservatism, and later strands the sources treat separately, such as Trumpism, paleoconservatism and the Alt-right, which have their own entries.",
-  "summary": "Scholars of the American radical right, from Lipset, Hofstadter and Bell in the 1950s and 1960s, describe a movement that is anti-communist and conspiratorial, fears modernity and liberalism, and seeks radical change of institutions rather than conservation, in the sense that it attacks liberal and left politics as illegitimate. Its members, in these sources, include McCarthy's followers, Coughlinites, the John Birch Society, the Klan and later militia and patriot groups, with racial and anti-Semitic elements in several of them. Bell's preface says the radical right of the 1960s is a movement that fears not only Communism but modernity.",
   "aliases": [],
   "keyFigures": [],
   "keyWorks": [
     {
-      "title": "The New American Right",
+      "title": "The Radical Right",
       "author": "Daniel Bell (ed.)",
       "wikipedia": null,
       "evidence": [
         {
-          "source": "s1",
-          "quote": "In  bringing  out  this  new,  enlarged  edition  of  The  New  American  Right,  the  authors  felt  that,  rather  than  rewrite  the  original  essays,  they  would  prefer  to  let  these  stand  as  their  judgments  at  the  time,  and  to  add  supplementary  essays.  In  American  social  science,  there  is  a  valuable  tendency,  initiated  by  Paul  Lazarsfeld  and  Robert  K.  Merton  in  their  follow-up  volume  on  \"The  American  Soldier,\"  to  create  \"continuities\"  in  research  by  allowing  participants  in  the  original  efforts,  and  others,  to  comment  on  that  research  and  to  extend  the  initial  analysis.  In  that  sense,  this  volume  represents  a  \"continuity\"  in  which  the  authors  can  assess  their  own  work  and,  at  the  same  time,  contribute  analyses  of  the  radical  right,  circa  1962."
+          "source": "s7",
+          "quote": "In The New American Right (1955), and in the enlarged edition of that book called The Radical Right (1963), pluralists Daniel Bell, Nathan Glazer, Seymour Martin Lipset, and Richard Hofstadter offered a theory of political behavior as well as a lyrical label."
         },
         {
           "source": "s1",
@@ -680,21 +686,39 @@
       ]
     }
   ],
+  "passes": [
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-12-05"
+    },
+    {
+      "auditor": "claude-haiku-5-5",
+      "auditedAt": "2026-12-12",
+      "gapException": "test of the silence/non-silence rules on a far-off subject with a wide bar (Brandon, 2026-12-12)"
+    }
+  ],
+  "summary": "In the United States, 'radical right' is the term social scientists used from the 1950s for movements and factions further right than mainstream conservatism, such as the John Birch Society, McCarthyite groups and the Ku Klux Klan. The Dictionary of American History describes them as movements and parties that respond to supposed threats to American values, often by treating opponents as agents of an un-American conspiracy. The pluralist authors of The Radical Right (1963) and Richard Hofstadter described them through status politics and conspiracy thinking, and Paul Brister's dissertation applies the label to Klan, Aryan Nations and militia groups engaged in terrorist campaigns.",
+  "scope": "The American radical right as the defining sources use the term: the movements and factions to the right of mainstream conservatism that the 1950s pluralists (Bell, Hofstadter, Lipset) named, and that the Dictionary of American History and Ribuffo describe, from nativist, anti-Masonic and Klan movements through Coughlin, McCarthyism, the John Birch Society and George Wallace's American Independent Party, to the militia, Christian Identity and white-supremacist groups that Brister covers. Its texts are Bell's 1963 anthology, Hofstadter's essay, Horne's study of Lawrence Dennis, Brister's dissertation and the 1960 Ellsworth and Harris report, read for the movement's positions as those sources state them. It excludes mainstream conservatism and the Republican Party, which the Dictionary says the conservative elite took over these movements from, and the European radical-right parties, which are the separate subject 'Radical right (Europe)'.",
   "furtherReading": [
+    {
+      "title": "Daniel Bell (ed.), The Radical Right (1963)",
+      "url": "https://archive.org/details/radicalrightthen010584mbp",
+      "note": "The expanded anthology that set the 1950s pluralist account of the radical right, with its own essays and a 1962 update; full text online."
+    },
     {
       "title": "Richard Hofstadter, The Paranoid Style in American Politics (Harper's, 1964)",
       "url": "https://harpers.org/archive/1964/11/the-paranoid-style-in-american-politics",
-      "note": "An abridged version of Hofstadter's essay on the conspiratorial style of American political movements, one of the classic accounts of the radical right."
+      "note": "The essay that gave the conspiratorial style of these movements its best-known name."
     },
     {
-      "title": "Daniel Bell (ed.), The Radical Right (1963), full text on Internet Archive",
-      "url": "https://archive.org/details/radicalrightthen010584mbp",
-      "note": "The 1963 volume of essays by Bell, Hofstadter, Lipset, Westin and others that introduced the term for the postwar American movement."
+      "title": "Radical Right, Dictionary of American History (Encyclopedia.com)",
+      "url": "https://encyclopedia.com/history/dictionaries-thesauruses-pictures-and-press-releases/radical-right",
+      "note": "A short reference entry on the term, its movements from the Anti-Masons to the American Independent Party, and its usual support base."
     },
     {
-      "title": "Ralph E. Ellsworth and Sarah M. Harris, The American Right Wing (1960), full text on Internet Archive",
+      "title": "Ellsworth and Harris, The American Right Wing (1960)",
       "url": "https://archive.org/details/AmericanRightWingEllsworthHarris1160",
-      "note": "A 1960 report to the Fund for the Republic surveying the American right's groups and publications."
+      "note": "A 1960 report to the Fund for the Republic that surveys the organisations, publications and views of the American right wing."
     }
   ]
 }
