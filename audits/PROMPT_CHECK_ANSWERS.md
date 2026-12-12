@@ -25,15 +25,19 @@ sources, not evidence: check it against what the sources say.
    - Evidence for one part of the statement isn't evidence for the whole, unless it settles the whole claim (one
      counterexample disproves a claim about "all").
    - A premise or an example used to argue something else isn't a position.
-   - ±2 only when the position is central or stated explicitly and forcefully; 0 when the sources point both ways,
-     say the subject takes no side, or, for a set of ideas, report that its adherents split on it.
+   - ±2 only when the position is central or stated explicitly and forcefully.
+   - 0 only in one of two ways, on the question the statement asks: a passage says the subject leans neither way, or
+     two passages (from one source or two) lean opposite ways, each agreeing or disagreeing with the statement.
 3. Write the verdict with set_verdicts:
    - `keep`: a passage in a cited source settles the statement at the answer's value. Give the passage as a quote
-     (the source's exact words: the tool checks them against the saved copy).
+     (the source's exact words: the tool checks them against the saved copy). For a 0 from passages leaning opposite
+     ways, quote one passage for each side.
    - `change`: a passage in one of the audit's sources settles it at another value, or at the same value when that
      source isn't one the answer cites. Give the value, the quote, and the new rationale as `note`: one or two plain
-     sentences on what the source states.
-   - `null`: no passage in the cited sources settles it. `note` says why: the rule it breaks, or what the sources say
+     sentences on what the source states. For a 0 from passages leaning opposite ways, quote one passage for each
+     side.
+   - `null`: no passage in the cited sources settles it (for a 0: neither a passage saying it leans neither way nor a
+     passage for each side). `note` says why: the rule it breaks, or what the sources say
      instead.
 
 Write verdicts as you go, a few answers at a time: verdicts written are kept if your context is summarized. When the

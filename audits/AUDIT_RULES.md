@@ -131,11 +131,11 @@ free trade, not about markets in general.
   - No one's words. A guess at what the subject's method would produce (what experts would conclude, what a planner
     would choose), a contemporary consensus, or what adherents would probably think is no source speaking: a
     technocracy whose experts decided against sex education would still be a technocracy.
-- **0 is a documented middle:** on the question the statement asks, the sources point both ways (a mixed record,
-  its sources disagreeing), say the subject takes no side (laïcité refuses to rule on religious doctrine), or, for a
-  set of ideas, report that its adherents split. A broader remark ("its view of religion varies") doesn't make every statement on that
-  subject area a 0: it answers only the questions it is about. A 0 cites that evidence: each side, which one source may hold, or the passage saying it
-  takes no side or that its adherents split.
+- **0 is a documented middle**, on the question the statement asks, in one of two ways: a source says the subject
+  leans neither way (laïcité refuses to rule on religious doctrine), or two passages, from different sources or the
+  same one, lean opposite ways (a mixed record, sources disagreeing). A broader remark ("its view of religion
+  varies") doesn't make every statement on that subject area a 0: it answers only the questions it is about. A 0
+  cites that evidence: the passage saying it leans neither way, or a passage for each side.
 - **±2** only when the position is central or stated explicitly and forcefully.
 - **No coatracks.** (Checked by `scripts/coatrack-check.js`, run by validate.js.) A coatrack hangs another subject's positions on this one: another movement,
   organisation, party or person (a relative, an employer), or a broader, narrower or related set of ideas,
@@ -154,8 +154,9 @@ free trade, not about markets in general.
   doesn't). A passage counts when its author presents it as a tenet or requirement of the subject; a
   proposed measure, a current campaign or an organisational choice doesn't become one by appearing in a
   declaration or an article about what the subject is. Only evidence that speaks for the subject answers;
-  adherence alone doesn't make a person's or organisation's position speak for it. Without such evidence the
-  answer is `null`. Where the subject's own sources take opposite positions on the same question, it
+  adherence alone doesn't make a person's or organisation's position speak for it. Nor do adherents taking
+  opposite positions make a 0: the passages leaning each way have to come from sources that speak for the subject. Without such evidence
+  the answer is `null`. Where the subject's own sources take opposite positions on the same question, it
   is a split (0).
 - **Fix the answer.** When the validator rejects an answer, change the answer to fit the evidence. A
   rationale states only the evidence.
