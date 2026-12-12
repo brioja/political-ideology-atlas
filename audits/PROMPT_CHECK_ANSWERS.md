@@ -34,9 +34,8 @@ sources, not evidence: check it against what the sources say.
      ways, quote one passage for each side.
    - `change`: a passage in one of the audit's sources settles it at another value, or at the same value when that
      source isn't one the answer cites. Give the value, the quote, and the new rationale as `note`: one or two plain
-     sentences on what the source states. This includes a ±1 or ±2 that should be 0: when another passage in the
-     audit's sources leans the other way on the same question, or says the subject leans neither way, change it to 0
-     and quote one passage for each side (or the passage saying it leans neither way).
+     sentences on what the source states. For a 0 from passages leaning opposite ways, quote one passage for each
+     side.
    - `null`: no passage in the cited sources settles it (for a 0: neither a passage saying it leans neither way nor a
      passage for each side). `note` says why: the rule it breaks, or what the sources say
      instead.
