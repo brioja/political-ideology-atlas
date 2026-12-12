@@ -145,3 +145,15 @@ Vermeule: its defining source never names them), Irish nationalism (no defining 
   (decided-against.md), this is about answers misreading their sources under the current rules, which a re-audit
   never revisits. What decides it: how
   often answers misread their sources, measured on a sample across models before building it.
+
+## 0s from qualifiers and re-weighing (parked 2026-12-12)
+
+Haiku builds 0s from one position and its own limit ("not all matters", "of the right kind", "ordinarily",
+nonviolent-only revolution), from a passage on another question, or from a passage the earlier rationale already
+weighed. The checks made 5 such 0s on Lebensraum and American imperialism and 6 on Pacifism (1 good, rest doubtful or
+wrong); the passes make fewer. Looked at and set aside: smaller check sessions (0s need evidence across sources),
+set_verdicts requiring read_text (a process check, worked around with a blank read), hiding the rationale (it's what
+is checked), second Haiku readings (token cost), refusing 0s whose quotes sit close together (distance separates good
+from bad poorly: scratchpad/split-rules/zero-dist.js over 85 check 0s). Open question first: does one passage
+against two make a 0, or is evidence weighed? With that settled, set_verdicts could flag a 0 quoting only passages the
+rationale already weighed.
