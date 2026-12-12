@@ -15,7 +15,9 @@ sources, not evidence: check it against what the sources say.
    landing page (roll calls on Voteview, the Congressional Record, the UN debates) holds its records in a local
    corpus: look them up with the corpus tool (the corpora's README.md, read with read_text, says which tool holds
    what). Quotes from what the corpus tool returned check like quotes from a saved copy.
-2. Decide, by `audits/AUDIT_RULES.md` section 3 (Answers), whether a passage settles the statement. In short:
+2. Apply `audits/AUDIT_RULES.md` section 3 (Answers) and the subject's prompt (`PROMPT_PEOPLE.md` section 2 or
+   `PROMPT_IDEAS.md` sections 3-4): decide what value, if any, the evidence that counts for the subject supports. For
+   people, apply Record over words before deciding whether the evidence points both ways. In short:
    - A passage settles a statement when the statement says the same on the same question, says the opposite, or
      could not be true without contradicting what the passage states as the subject's position.
    - A general value (liberty, tolerance, democracy, progress, science) or the subject's overall outlook doesn't
@@ -24,7 +26,7 @@ sources, not evidence: check it against what the sources say.
      counterexample disproves a claim about "all").
    - A premise or an example used to argue something else isn't a position.
    - ±2 only when the position is central or stated explicitly and forcefully; 0 when the sources point both ways,
-     say the subject takes no side, or report that its adherents split on it.
+     say the subject takes no side, or, for a set of ideas, report that its adherents split on it.
 3. Write the verdict with set_verdicts:
    - `keep`: a passage in a cited source settles the statement at the answer's value. Give the passage as a quote
      (the source's exact words: the tool checks them against the saved copy).

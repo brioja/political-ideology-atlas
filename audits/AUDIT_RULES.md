@@ -28,7 +28,8 @@ words; don't paste long passages.
   that define it. One rule for every subject. When no more exist, record the ones found and the audit
   is finished.
 - Scholarly reference works (the Stanford and Internet Encyclopedias of Philosophy, Britannica,
-  Oxford or Routledge reference works) are scholarship, and count as evidence. Wikipedia,
+  Oxford or Routledge reference works) are scholarship, and count as evidence under the subject's prompt's rules
+  for what answers for it. Wikipedia,
   OnTheIssues and similar compilations are only a way to find evidence: follow their citations to
   the original and cite that. Wikipedia is a tertiary source, so never a source: it isn't listed in
   `sources`, and no answer, alias, key figure or key work cites it: a Wikipedia source is removed after the session, and every answer citing it is left unanswered. Wikipedia doesn't decide a subject's scope or what it holds either: it serves for notability (the
@@ -103,7 +104,8 @@ position). Read each statement literally: "Free trade benefits everyone in the l
 free trade, not about markets in general.
 
 - **Silence is no answer; anything the sources say on a statement is an answer.** A statement is answered
-  whenever the subject's sources speak to what it claims: agree or disagree as they lean, 0 where they leave it in
+  whenever the sources that count for the subject (`PROMPT_IDEAS.md` section 3, `PROMPT_PEOPLE.md` section 2)
+  speak to what it claims: agree or disagree as they lean, 0 where they leave it in
   the middle (below). It is `null` only where they say nothing on it, with an empty rationale: a reason for a null is a
   claim about silence. Silence is not neutrality, so never record it as 0, and absence of evidence is never a
   negative answer ("no rehabilitative aim recorded" is not a position on prisons). Matching leaves a `null` out: it
@@ -130,8 +132,8 @@ free trade, not about markets in general.
     would choose), a contemporary consensus, or what adherents would probably think is no source speaking: a
     technocracy whose experts decided against sex education would still be a technocracy.
 - **0 is a documented middle:** on the question the statement asks, the sources point both ways (a mixed record,
-  its sources disagreeing), say the subject takes no side (laïcité refuses to rule on religious doctrine), or report
-  that its adherents split. A broader remark ("its view of religion varies") doesn't make every statement on that
+  its sources disagreeing), say the subject takes no side (laïcité refuses to rule on religious doctrine), or, for a
+  set of ideas, report that its adherents split. A broader remark ("its view of religion varies") doesn't make every statement on that
   subject area a 0: it answers only the questions it is about. A 0 cites that evidence: each side, which one source may hold, or the passage saying it
   takes no side or that its adherents split.
 - **±2** only when the position is central or stated explicitly and forcefully.
