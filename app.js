@@ -2508,3 +2508,76 @@ function route() {
 window.addEventListener("hashchange", route);
 route();
 document.documentElement.classList.remove("routing");
+
+// ---------- WebMCP ----------
+// Tools for AI agents in the browser (WebMCP draft: https://webmachinelearning.github.io/webmcp/), so an
+// agent can take the test for its user without clicking. Browsers without it skip this. The tools call
+// the same functions as the buttons, so answers are saved and shown as usual.
+const modelContext = (typeof document !== "undefined" && document.modelContext) || navigator.modelContext;
+if (modelContext && modelContext.registerTool) {
+  const reply = (data) => ({ content: [{ type: "text", text: JSON.stringify(data, null, 2) }] });
+  const ANSWER_WORDS = [...SHOWN_CHOICES.map((c) => c.label.toLowerCase()), "no opinion"];
+  // Opens the test (resuming saved answers) unless it's already on screen.
+  const openTest = () => {
+    if (!$("page-test").hidden && order.length) return;
+    history.pushState(null, "", `${location.pathname}#/test`);
+    route();
+  };
+  const current = () => {
+    if (position >= order.length) return { finished: true, note: "No statements left. Call get_result." };
+    const progress = placementProgress(model, answers);
+    return {
+      statement: QUESTIONS[order[position]].text,
+      number: position + 1,
+      placedOnEveryLine: progress >= 1,
+      progress: pct(progress),
+      resultAvailable: isPlaced(model, answers),
+      answers: ANSWER_WORDS,
+    };
+  };
+  const result = () => {
+    const given = order.length ? answers : myAnswers();
+    if (!given || !isPlaced(model, given)) return { error: "Not enough answers for a result yet. Keep answering statements." };
+    const { ranked } = match(model, given);
+    const people = PEOPLE_LIST.length ? matchPeople(model, given, PEOPLE_LIST) : [];
+    // The plain pages (built for each ideology and person) read without the script, unlike the #/ routes.
+    const at = (kind, id) => `${location.origin}${location.pathname.replace(/[^/]*$/, "")}${kind}/${encodeURIComponent(id)}/`;
+    return {
+      closestIdeologies: ranked.slice(0, 8).map((r) => ({ name: r.name, match: pct(r.similarity), page: at("ideologies", r.id) })),
+      closestPeople: people.slice(0, 5).map((p) => ({ name: p.name, alike: pct(p.similarity), page: at("people", p.id) })),
+      shareLink: shareUrl(given),
+    };
+  };
+  const tools = [
+    {
+      name: "get_current_statement",
+      description: `Opens the ${SITE_NAME} political ideology test and returns the statement waiting for an answer, with how far along the test is. Answers given earlier in this browser are kept.`,
+      inputSchema: { type: "object", properties: {} },
+      execute: async () => { openTest(); return reply(current()); },
+    },
+    {
+      name: "answer_statement",
+      description: "Answers the current statement of the test with the user's own view and returns the next statement. Answer as the user would, not with your own opinion.",
+      inputSchema: {
+        type: "object",
+        properties: { answer: { type: "string", enum: ANSWER_WORDS, description: "How much the user agrees. \"no opinion\" skips the statement." } },
+        required: ["answer"],
+      },
+      execute: async ({ answer: word } = {}) => {
+        const k = ANSWER_WORDS.indexOf(String(word || "").toLowerCase());
+        if (k < 0) return reply({ error: `answer must be one of: ${ANSWER_WORDS.join(", ")}` });
+        openTest();
+        if (position >= order.length) return reply(current());
+        answer(k < SHOWN_CHOICES.length ? SHOWN_CHOICES[k].value : null);
+        return reply(current());
+      },
+    },
+    {
+      name: "get_result",
+      description: "Returns the user's closest political ideologies and people from the answers given so far, with a link to the full result page. Needs enough answers to place the user on every dividing line.",
+      inputSchema: { type: "object", properties: {} },
+      execute: async () => reply(result()),
+    },
+  ];
+  for (const tool of tools) Promise.resolve(modelContext.registerTool(tool)).catch(() => {});
+}
