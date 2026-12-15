@@ -11,7 +11,7 @@
 const fs = require("fs"), path = require("path"), os = require("os"), { spawn } = require("child_process");
 const ROOT = path.join(__dirname, ".."), args = process.argv.slice(2);
 const arg = (n, d) => (args.includes(n) ? args[args.indexOf(n) + 1] : d);
-if (args.includes("--help")) { console.log(fs.readFileSync(__filename, "utf8").split("\n").slice(1, 11).join("\n").replace(/^\/\/ ?/gm, "")); process.exit(0); }
+if (args.includes("--help")) { console.log(fs.readFileSync(__filename, "utf8").split("\n").slice(1, 10).join("\n").replace(/^\/\/ ?/gm, "")); process.exit(0); }
 const RUNS = +arg("--runs", 5);
 if (!Number.isInteger(RUNS) || RUNS < 1) { console.error("--runs needs a whole number, 1 or more"); process.exit(2); }
 const QUIZ = JSON.parse(fs.readFileSync(path.resolve(arg("--quiz", path.join(ROOT, "tests/rules-quiz.json"))), "utf8"));
