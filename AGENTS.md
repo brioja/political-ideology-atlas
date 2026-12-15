@@ -37,6 +37,10 @@ agents too. This file adds what matters when running audits.
   only what is specific to their subject. Put a new evidence rule in AUDIT_RULES.md so both get it.
 - Rules in `audits/*.md` are the maintainer's decisions; check `git log` before changing one. The files
   auditors read carry no names or dates (they clutter the auditor's prompt): put who and why in the commit.
+- **Rules quiz:** before changing which sources may answer (`AUDIT_RULES.md`, `PROMPT_IDEAS.md`), run
+  `node scripts/rules-quiz.js` on the draft, and again after: it asks Haiku about example sources and marks its answers
+  against `tests/rules-quiz.json` (a few cents). Add a question for each case a rule change settles; the answers are the
+  maintainer's.
 
 ## New statements
 

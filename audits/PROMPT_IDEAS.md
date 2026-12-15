@@ -147,10 +147,14 @@ the check can read it.
 These answer for the subject:
 
 - Its defining sources (section 1).
-- Its `keyWorks` and its key figure's texts (section 2), for the positions they present as the subject's.
+- Its `keyWorks` (section 2), for the positions they present as the subject's.
+- Its key figure's texts (section 2), whether or not they name the subject: the defining sources already say this
+  person represents it. A text they drafted is theirs even when an organisation adopted or published it, if a source
+  says they drafted it; name them in its `author`.
 
-Outside key works and key figure's texts, an adherent's or organisation's own platform doesn't answer, since they hold more opinions than
-just the subject; their account of what the subject holds does (section 1). An opponent's polemic (a pamphlet, opinion piece or campaign written to argue against the
+Outside key works and key figure's texts, a person's or organisation's text, a manifesto or platform included, answers only
+where it names the subject and says what it is, means or requires (section 1). Their other demands are their own and don't
+answer: they hold more opinions than just the subject. An opponent's polemic (a pamphlet, opinion piece or campaign written to argue against the
 subject) doesn't answer: it tends to caricature what it opposes. Scholarship and reference works answer whatever
 their stance (Arendt on totalitarianism). A
 remark that its content varies is a 0 only where it meets one of the two grounds for 0 on the question the
