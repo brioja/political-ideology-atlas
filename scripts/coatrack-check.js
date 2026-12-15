@@ -180,6 +180,19 @@ const quoteText = memoized("quote", (id, url) => {
   return joined === t ? norm(t) : norm(t) + norm(joined);
 });
 
+// Is the normalized quote in the text? If not as it stands, with the spaces of both left out: OCR and PDF texts split
+// words ("pro moters", "manage ment") or run them together, and the session quotes them as printed (29 quotes refused
+// 2026-12-11..15). Only a quote of 20 letters or more, so a short one can't match across words. check-quotes.js uses it too.
+let lastText = null, lastBare = "";
+function quoteIn(t, q) {
+  q = q.trim();
+  if (t.includes(q)) return true;
+  const bare = q.replace(/ /g, "");
+  if (bare.length < 20) return false;
+  if (t !== lastText) { lastText = t; lastBare = t.replace(/ /g, ""); }
+  return lastBare.includes(bare);
+}
+
 // A name matches only as whole words, in its own word forms: an "-ism" also matches as -isms, -ist,
 // -ists, -istic, -ian, -ians and -i ("Salafi jihadism": "Salafi jihadi", "Salafi jihadist";
 // "Gandhism": "Gandhian"); any name also matches its plural. Never a bare prefix: "Communism" must
@@ -524,7 +537,7 @@ function evidence(id, audit, field, x, strict, contains) {
   if (!contains(q)) return [`${label}: its quote "${which}" doesn't contain ${field === "key figure" ? `the surname "${(x && x.last) || entryName(x)}"` : field === "key work" ? `the title "${entryName(x)}"` : `the name "${entryName(x)}"`}`];
   const t = quoteText(id, src.url);
   if (t == null) return strict ? [`${label}: ${x.source} has no saved copy to check the quote against`] : [];
-  if (!t.includes(q.trim())) return [`${label}: the quote isn't in ${x.source}'s saved copy`];
+  if (!quoteIn(t, q)) return [`${label}: the quote isn't in ${x.source}'s saved copy`];
   return [];
 }
 
@@ -843,4 +856,4 @@ function checkAudit(id, full, { strict = false, pass = false } = {}) {
   return { problems, unchecked, warnings };
 }
 
-module.exports = { DEFINING, ideologyUnnamed, workNames, namesWork, namesFigure, setWorkRedirectsForTests, workRedirectsUrl, figureEvidence, claims, setClaimsForTests, CLAIMS_FILE, figuresTaken, personKey, entryName, setProfilesForTests, setAliasPagesForTests, setTranslationNamesForTests, translationNames, countedTranslations, prefetchAliasPages, aliasPage, namesakeOf, isNamesake, samePerson, reservedFor, check, norm, separately, forms, mentions, sourceText, quoteText, quoteNorm, isWikipedia, isName, namesTaken, isSpelling, isEponym, isEponymAlias, ALIAS_REASONS, plainName, sourceNames, namesLeft };
+module.exports = { quoteIn, DEFINING, ideologyUnnamed, workNames, namesWork, namesFigure, setWorkRedirectsForTests, workRedirectsUrl, figureEvidence, claims, setClaimsForTests, CLAIMS_FILE, figuresTaken, personKey, entryName, setProfilesForTests, setAliasPagesForTests, setTranslationNamesForTests, translationNames, countedTranslations, prefetchAliasPages, aliasPage, namesakeOf, isNamesake, samePerson, reservedFor, check, norm, separately, forms, mentions, sourceText, quoteText, quoteNorm, isWikipedia, isName, namesTaken, isSpelling, isEponym, isEponymAlias, ALIAS_REASONS, plainName, sourceNames, namesLeft };

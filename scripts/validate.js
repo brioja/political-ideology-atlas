@@ -534,7 +534,7 @@ function validate(id) {
         const tried = e && Array.isArray(e.tried) ? e.tried.filter((t) => t && typeof t.where === "string" && t.where.trim() && typeof t.how === "string" && t.how.trim().length >= 10) : [];
         const places = new Set(tried.map((t) => t.where.trim().toLowerCase()));
         if (!e || typeof e !== "object") errors.push(`notFound[${i}] is ${typeof e === "string" ? "text" : "not an object"}: write { "work": "<the work looked for>", "tried": [{ "where": "<place>", "how": "<what was done there, 10+ characters>" }, ...] } (at least two places)`);
-        else if (typeof e.work !== "string" || e.work.trim().length < 5) errors.push(`notFound[${i}]: "work" names the work looked for`);
+        else if (typeof e.work !== "string" || e.work.trim().length < 5) errors.push(`notFound[${i}]: "work" names the work looked for: write { "work": "<the work looked for>", "tried": [{ "where": "<place>", "how": "<what was done there, 10+ characters>" }, ...] } (at least two places)`);
         else if (!Array.isArray(e.tried)) errors.push(`notFound[${i}] ("${e.work.slice(0, 60)}"): "tried" must be a list of { "where": "<place>", "how": "<what was done there, 10+ characters>" }, at least two in different places${typeof e.tried === "string" ? " (it is text now)" : ""}`);
         else if (places.size < 2) errors.push(`notFound[${i}] ("${e.work.slice(0, 60)}"): ${places.size} place tried; try a second place before calling it unavailable ("tried": at least two { "where", "how" } in different places)`);
       }

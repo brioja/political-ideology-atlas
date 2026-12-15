@@ -73,6 +73,10 @@ const resolveRaw = (p) => {
   if (rel.startsWith("corpora" + path.sep) && !fs.existsSync(abs)) return path.join(CORPORA, rel.slice("corpora".length + 1));
   // "scratchpad/sources/<file>" without the subject's folder names its own saved copy (anabaptism, 2026-12-01).
   if (path.dirname(rel) === path.join("scratchpad", "sources") && !fs.existsSync(abs) && fs.existsSync(path.join(ROOT, "scratchpad", "sources", ID, path.basename(rel)))) return path.join(ROOT, "scratchpad", "sources", ID, path.basename(rel));
+  // "text/mao/...", as the marxists tool lists its texts, alone or after the subject's sources folder (socialism, maoism,
+  // detournement, 2026-12-12..14).
+  const mx = /^(?:scratchpad\/sources\/[\w-]+\/)?(text\/.+)$/.exec(rel);
+  if (mx && !fs.existsSync(abs)) { const f = marxistsText(path.join(CORPORA, "marxists", mx[1])); if (fs.existsSync(f)) return f; }
   // A path written from the corpora's root ("ideology-books/<id>/<file>") names the corpora's copy.
   return !rel.startsWith("..") && !fs.existsSync(abs) && fs.existsSync(path.join(CORPORA, rel)) ? path.join(CORPORA, rel) : abs;
 };
@@ -82,8 +86,11 @@ function readable(p) {
   return READ_ROOTS.some((r) => under(real, r) || under(abs, r)) && !DENY.some((d) => under(real, d)) ? abs : null;
 }
 // A path among a script's arguments has to be one read_text may open: the scripts read what they are given.
-function checkArgs(args) {
+function checkArgs(args, tool) {
   for (const [i, a] of args.entries()) {
+    // A corpus tool's "/regex/", or a list of them ("/a/; /b/"), is no path (michael-heseltine, bill-clinton, keir-starmer,
+    // jd-vance, 2026-12-11..14). One that names something on the disk is still checked as a path.
+    if (tool === "corpus" && /^\/.*\/[a-z]*;?$/s.test(String(a)) && !fs.existsSync(String(a))) continue;
     const v = String(a).replace(/^--\w[\w-]*=/, "");
     if (/^https?:\/\//.test(v)) continue;
     // After --in, a comma list of source ids (s2, b3) and file names: each part is checked on its own.
@@ -129,10 +136,25 @@ function splitList(x) {
 function missing(p, abs) {
   const dir = path.dirname(abs);
   let names = []; try { names = fs.readdirSync(dir).filter((n) => !n.endsWith(".gz")); } catch {}
+  // The subject's own folder before anything is saved in it (95 reads, 2026-12-11..15, were shown the other subjects' folders).
+  const own = OWN.find((d) => (abs === d || under(abs, d)) && !fs.existsSync(d));
+  if (own) return `${p}: ${own === OWN[0] ? "no page has been saved for this subject yet (fetch_page saves one)" : "no books are downloaded for this subject"}`;
   return `${p}: no such file${names.length ? `. ${path.relative(ROOT, dir).startsWith("..") ? dir : path.relative(ROOT, dir)}/ holds: ${names.slice(0, 40).join(" | ")}` : ""}`;
 }
 // A bare file name after --in or --lines is looked up among the subject's saved sources and downloaded books.
 const OWN = [path.join(ROOT, "scratchpad", "sources", ID), path.join(CORPORA, "ideology-books", ID), path.join(CORPORA, "people-books", ID)];
+// A Project Gutenberg text of the local corpus ("739 Author - Title.txt") named by its number, or by a name or path that
+// starts with it, however the rest is cut or spelled (samuel-taylor-coleridge, george-sand and others, 2026-12-11..15).
+// A number alone counts only where a text is asked for (`bare`): elsewhere it is a page count or a year.
+let gutenbergNames;
+const gutenbergFile = (x, bare) => {
+  const base = path.basename(String(x)), m = (bare ? /^(?:pg)?(\d{2,6})(?:-0)?(?:\.txt)?$/ : /^$/).exec(base) || /^(\d{2,6}) \p{L}.*( - |\.txt$)/u.exec(base);
+  if (!m) return undefined;
+  const dir = path.join(CORPORA, "gutenberg", "text");
+  if (!gutenbergNames) { try { gutenbergNames = fs.readdirSync(dir); } catch { gutenbergNames = []; } }
+  const hits = gutenbergNames.filter((n) => n.startsWith(`${m[1]} `) && /\.txt$/i.test(n));
+  return hits.length === 1 ? path.join(dir, hits[0]) : undefined;
+};
 // A name that isn't a file there but is part of exactly one file's name (a book named by the slug in its brackets) is
 // that file.
 const ownFile = (x) => {
@@ -148,12 +170,14 @@ const ownFile = (x) => {
     const inCorpora = path.join(CORPORA, x.replace(/^(?:\.\/)?(?:scratchpad\/|corpora\/)+/, "")), inOwn = sameName(path.join(OWN[0], x));
     if (!x.startsWith("/") && fs.existsSync(inOwn) && under(inOwn, OWN[0])) return inOwn;
     const dir = [abs, inCorpora].find((c) => OWN.includes(path.dirname(c)));
-    return dir ? ownFile(path.basename(dir)) : undefined;
+    return (dir && ownFile(path.basename(dir))) || gutenbergFile(x);
   }
   if (fs.existsSync(path.resolve(ROOT, x))) return undefined;
   // A saved source named without its .txt (athenian-democracy, 2026-11-30: "sep-ancient-political").
   const exact = OWN.flatMap((d) => [path.join(d, x), path.join(d, `${x}.txt`)]).map(sameName).find((f) => fs.existsSync(f) && fs.statSync(f).isFile());
   if (exact) return exact;
+  const gb = gutenbergFile(x);
+  if (gb) return gb;
   const slug = bySlug(OWN, x);
   // Only a file name (a Wikipedia title is no file), or the long start of one (ordoliberalism, 2026-12-01: a book's
   // name cut off before its years).
@@ -251,6 +275,8 @@ async function readOne({ path: p, from, to }) {
   // Line numbers sent as text ("1050, ", pinochetism 2026-12-04: the range came out as the whole file) are read as
   // numbers; one that isn't a number is refused.
   const num = (v) => (v === undefined || v === null || v === "" ? undefined : /^\s*\d+\s*,?\s*$/.test(String(v)) ? parseInt(v, 10) : NaN);
+  // Both ends in one ("from": [12, 16]; adolf-hitler, 2026-12-15).
+  if (Array.isArray(from) && from.length === 2 && (to === undefined || to === null)) [from, to] = from;
   [from, to] = [num(from), num(to)];
   if (Number.isNaN(from) || Number.isNaN(to)) return { error: "from and to are line numbers (from 1)" };
   // A source id (s4, b2) reads its saved copy, as passages --lines does.
@@ -260,9 +286,15 @@ async function readOne({ path: p, from, to }) {
   if (p && p.startsWith(ROOT + "/")) p = p.slice(ROOT.length + 1);
   { const m = /^(?:(?:\.\/)?scratchpad\/sources\/([a-z0-9-]+)\/)?([a-z]\d+)(?:\.txt)?$/.exec(p || ""); if (m && (!m[1] || m[1] === ID) && m[0] !== m[2]) p = m[2]; }
   if (/^[a-z]\d+$/.test(p || "")) { const a = Math.max(1, from || 1); return node("passages.js", [ID, "--lines", `${a}-${to || a + 299}`, "--in", p]); }
+  // A source whose id is a word ("land", "cong2", "us"), alone or after the subject's name ("federal-europe/s6",
+  // "sources/third-way/s6.txt", "scratchpad/sources/henry-ford/mf"), is read as passages reads it (vladimir-lenin,
+  // adolf-hitler, winston-churchill and others, 2026-12-11..15).
+  { const m = /^(?:(?:\.\/)?(?:scratchpad\/)?(?:sources\/)?([a-z0-9-]+)\/)?([\w-]+)(?:\.txt)?$/.exec(p || "");
+    if (m && (!m[1] || m[1] === ID) && !fs.existsSync(resolve(p)) && !ownFile(p)) { const a = Math.max(1, from || 1), r = await node("passages.js", [ID, "--lines", `${a}-${to || a + 299}`, "--in", m[2]]); if (!r.error) return r; } }
   // A bare file name or book id is looked up among the subject's saved sources and downloaded books, as --in does.
-  const own = ownFile(p || "");
+  const own = ownFile(p || "") || gutenbergFile(p || "", true);
   let abs = readable(p || "") || (own && readable(own));
+  if (abs && own && !fs.existsSync(abs)) abs = readable(own) || abs;
   if (!abs) return { error: unreadable(p || "") };
   // A .txt name that is part of exactly one file name in its folder (a book's bracket slug, a URL-encoded name) is
   // that file.
@@ -292,6 +324,7 @@ async function readOne({ path: p, from, to }) {
   }
   // Notes not written yet are no failure (ecofeminism, 2026-12-01).
   if (!fs.existsSync(abs) && abs === NOTES) return { text: "(no notes yet: the notes tool writes them)" };
+  if (OWN.includes(abs) && !fs.existsSync(abs)) return { text: missing(p, abs) };
   if (!fs.existsSync(abs)) return { error: missing(p, abs) };
   if (fs.statSync(abs).isDirectory()) return { text: fs.readdirSync(abs, { withFileTypes: true }).map((e) => e.name + (e.isDirectory() ? "/" : "")).sort().join("\n") || "(empty)" };
   let buf = fs.readFileSync(abs);
@@ -377,8 +410,11 @@ const TOOLS = {
     const gb = args.find((a) => /^https?:\/\/([\w-]+\.)?gutenberg\.org\//i.test(String(a)));
     if (gb) {
       const n = /(?:ebooks|files|cache\/epub)\/(\d+)/i.exec(gb);
+      // Its search page is the gutenberg tool's search (patriotism, gift-economy, 2026-12-12).
+      const q = !n && /\/ebooks\/search/i.test(gb) && (() => { try { return new URL(gb).searchParams.get("query"); } catch { return null; } })();
+      if (q) return TOOLS.gutenberg.call({ args: ["--search", q] });
       if (!n) return { error: `${gb} names no Project Gutenberg book: find it with the gutenberg tool, args ["--search", "<author or title words>"], then args ["<book id>"]` };
-      return TOOLS.gutenberg.call({ args: [n[1], ...args.filter((a) => a !== gb)] });
+      return TOOLS.gutenberg.call({ args: [n[1], ...args.filter((a) => a !== gb && !/^--(short-ok|refresh|no-wayback|agents=.*)$/.test(a))] }); // fetch_page's own options (washington-irving, maimonides, 2026-12-11..14)
     }
     return node("get.js", [ID, ...args]);
   } },
@@ -399,9 +435,10 @@ const TOOLS = {
     description: `Searches a local corpus with its lookup tool (the corpora's README.md, read with read_text, says what each holds): ${CORPUS_TOOLS.join(", ")}. Pass args ["--help"] for a tool's usage.`,
     schema: { tool: { type: "string", enum: CORPUS_TOOLS }, args: { type: "array", items: { type: "string" } } }, required: ["tool", "args"],
     // A cached web tool named as a corpus (16 calls with "gutenberg", 2026-12-05..08) runs as that tool.
-    call: ({ tool, args }) => CORPUS_TOOLS.includes(tool) ? run(process.execPath, [path.join(CORPORA, "tools", `${tool}.js`), ...args]).then((r) => ({ ...r, text: toolNames(r.text) }))
+    // A corpus named by its folder (james-a-garfield "millercenter"; "hearings" and "reference", 2026-12-11..14, have texts but no tool).
+    call: ({ tool, args }) => tool === "millercenter" ? TOOLS.corpus.call({ tool: "miller", args }) : CORPUS_TOOLS.includes(tool) ? run(process.execPath, [path.join(CORPORA, "tools", `${tool}.js`), ...args]).then((r) => ({ ...r, text: toolNames(r.text) }))
       : ["gutenberg", "wikipedia"].includes(tool) && TOOLS[tool] ? TOOLS[tool].call({ args: args || [] })
-      : { error: `no corpus tool "${tool}": corpus runs ${CORPUS_TOOLS.join(", ")}${TOOL_NAMES_HINT(tool)}` },
+      : { error: `no corpus tool "${tool}": corpus runs ${CORPUS_TOOLS.join(", ")}${TOOL_NAMES_HINT(tool)}${/^\w+$/.test(tool || "") && fs.existsSync(path.join(CORPORA, tool)) ? `; search the texts in ${tool} with passages, --in corpora/${tool}` : ""}` },
   },
   // A downloaded book or reference-library text has no saved copy to check quotes against (christian-identity and
   // pan-africanism, 2026-11-30: Barkun's book could not be quoted, so it was dropped). add-source.js saves it as the
@@ -561,11 +598,16 @@ async function callTool(name, input) {
         else if (/^--?[a-z]/.test(val)) val = val.split(/\s+/);
       }
       if (k === "reads" && (val === "[]" || val === "null" || val === "" || val === null || (Array.isArray(val) && !val.length))) continue;
+      // A stray word in an "args_note"-style key is a note ("grep", "1": national-bolshevism, ahl-i-hadith, 2026-12-13/14), and
+      // "--in": "x" names no text.
+      if (/^args_/.test(k) && typeof val === "string" && /^\w{1,12}$/.test(val)) continue;
+      if (/^-*in$/.test(k) && val === "x") continue;
       const opt = `--${k.replace(/^-+/, "")}`, known = new RegExp(`${opt}(?![\\w-])`).test(usage);
       if (/^args/.test(k) && (val === "" || val === "x" || val === "[]" || (Array.isArray(val) && !val.length) || val === null)) continue;
       if (/^args/.test(k) && [].concat(val).every((x) => typeof x === "string" && /^--?[a-z][\w-]*$/.test(x.trim()))) { more.push(...[].concat(val).map((x) => x.trim())); continue; }
-      // Options with their values (["--brief", "5"]): a value is a number after an option.
-      if (/^args/.test(k) && Array.isArray(val) && val.length && /^--?[a-z]/.test(String(val[0])) && val.every((x) => /^--?[a-z][\w-]*$/.test(String(x).trim()) || /^\d+(-\d+)?$/.test(String(x).trim()))) { more.push(...val.map((x) => String(x).trim())); continue; }
+      // Options with their values (["--brief", "5"], ["--in", "s2,s5"]: green-liberalism, russification 2026-12-12..14): a value
+      // is a number after an option, or whatever follows --in.
+      if (/^args/.test(k) && Array.isArray(val) && val.length && /^--?[a-z]/.test(String(val[0])) && val.every((x, j) => /^--?[a-z][\w-]*$/.test(String(x).trim()) || /^\d+(-\d+)?$/.test(String(x).trim()) || val[j - 1] === "--in")) { more.push(...val.map((x) => String(x).trim())); continue; }
       if (known && (typeof val === "string" || typeof val === "number" || typeof val === "boolean")) {
         const flagOnly = val === true || val === "" || val === "true" || val === "x" || String(val) === opt || /^</.test(String(val));
         if (val !== false && val !== "false") more.push(opt, ...(flagOnly ? [] : [String(val)]));
@@ -588,6 +630,12 @@ async function callTool(name, input) {
   // is the source id.
   // An option and its value in one string ("--brief 12", greater-finland 2026-11-30) are two args.
   if (Array.isArray(input.args)) input = { ...input, args: input.args.flatMap((x) => { const m = typeof x === "string" && /^(--[a-z][\w-]*) +(\S.*)$/.exec(x); return m ? [m[1], m[2]] : [x]; }) };
+  // So are several, or an option after a text's name ("--in s4 --brief 12", --in "b3 --brief 4": radical-right,
+  // nicolas-maduro, 2026-12-13/14); and "--counts /dev/null" is a bare --counts (idi-amin, sortition and others).
+  if (name === "passages" && Array.isArray(input.args)) {
+    const tail = (x) => { const m = /^(.*\S) +(--(?:in|brief|context|chars|page|files|counts|lines)\b(?: +[^\s-]\S*)?)$/.exec(x); return m ? [...tail(m[1]), ...m[2].split(/ +/)] : [x]; };
+    input = { ...input, args: input.args.flatMap((x, i, all) => typeof x === "string" && /^--/.test(String(all[i - 1])) ? tail(x) : [x]).filter((x, i, all) => !(all[i - 1] === "--counts" && /^\/dev\/(null|stdin)$/.test(x))) };
+  }
   // "--in <subject id>" names the subject's own texts, which passages searches with no --in (identitarian-movement,
   // pan-arabism 2026-11-30).
   if (Array.isArray(input.args)) input = { ...input, args: input.args.filter((x, i, all) => !(x === "--in" && all[i + 1] === ID) && !(all[i - 1] === "--in" && x === ID)) };
@@ -616,9 +664,9 @@ async function callTool(name, input) {
   // A passages regex is never a file, though a word like "revolutionary" is a book's bracket slug (intercommunalism,
   // 2026-12-04: every search became "bad regex <the book's path>"): only what follows --in, --counts or --lines a-b is.
   const textAt = (all, i) => name !== "passages" || ["--in", "--counts"].includes(all[i - 1]) || (all[i - 2] === "--lines" && i >= 2);
-  if (Array.isArray(input.args)) input = { ...input, args: noDir(input.args).map((x, i, all) => WEB || /^[a-z]\d+$/.test(String(x)) || !textAt(all, i) ? x : (ownFile(x) || fs.existsSync(resolve(String(x))) ? [String(x)] : String(x).split(",")).map((y) => { if (!y) return y; const r = resolve(y); return r !== path.resolve(ROOT, y) && !/^~/.test(y) ? r : ownFile(y) || y; }).join(",")) };
+  if (Array.isArray(input.args)) input = { ...input, args: noDir(input.args).map((x, i, all) => WEB || /^[a-z]\d+$/.test(String(x)) || !textAt(all, i) ? x : (ownFile(x) || fs.existsSync(resolve(String(x))) ? [String(x)] : String(x).split(",")).map((y) => { if (!y) return y; const r = resolve(y); return r !== path.resolve(ROOT, y) && !/^~/.test(y) ? r : ownFile(y) || (name === "passages" && all[i - 1] !== "--counts" && gutenbergFile(y, true)) || y; }).join(",")) };
   const args = [...(input.args || [])];
-  const bad = name === "wikipedia" || name === "youtube" || name === "gutenberg" || name === "fetch_page" ? "" : checkArgs(args);
+  const bad = name === "wikipedia" || name === "youtube" || name === "gutenberg" || name === "fetch_page" ? "" : checkArgs(args, name);
   if (bad) return { error: bad };
   try { return await t.call(input || {}); } catch (e) { return { error: e.message }; }
 }

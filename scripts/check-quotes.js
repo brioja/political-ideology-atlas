@@ -10,7 +10,7 @@ const HELP = `- \`node scripts/check-quotes.js <draft> <file | ->\` checks quote
   sources is checked by its URL in place of the id (\`https://...<TAB>quote\`).\n`;
 // checker(id, draft) is the same check for set-answers.js, which runs it on the quotes in each rationale it writes.
 const fs = require("fs"), path = require("path");
-const { quoteNorm, quoteText } = require("./coatrack-check");
+const { quoteNorm, quoteText, quoteIn } = require("./coatrack-check");
 
 // Returns check(sid, quote): null if the quote is in that source's saved copy, else why not. With corpusFile (a check
 // session's <id>.corpus.txt, the records its corpus tool returned) a quote not in the saved copy is also looked for
@@ -21,7 +21,14 @@ function checker(id, draft, corpusFile) {
   const textOf = (url) => { if (!texts.has(url)) texts.set(url, quoteText(id, url)); return texts.get(url); };
   const corpusText = corpusFile && fs.existsSync(corpusFile) ? quoteNorm(fs.readFileSync(corpusFile, "utf8")) : "";
   const fromCorpus = new Set();
+  // A saved copy's file name or path in place of an id is the page it is the copy of (2026-12-11..15).
+  const urlOfFile = (sid) => {
+    if (!/\.txt$/i.test(sid)) return sid;
+    const lib = path.join(__dirname, "..", "scratchpad", "sources", id);
+    try { const j = JSON.parse(fs.readFileSync(path.join(lib, "index.json"), "utf8")); return (Array.isArray(j) ? j : j.files || []).find((e) => e && e.url && e.file === path.basename(sid))?.url || sid; } catch { return sid; }
+  };
   const check = (sid, quote) => {
+    sid = urlOfFile(sid);
     // Several ids ("s7,b11", as an answer's sources column) or a shared file's label ("s4/b24", as passages prints it):
     // the quote is found if any of them holds it (david-pocock, 2026-12-09).
     if (!/^https?:\/\//.test(sid) && /[,\/]/.test(sid)) {
@@ -30,7 +37,7 @@ function checker(id, draft, corpusFile) {
     }
     const why = savedCheck(sid, quote);
     if (!why || !corpusText || /^not a source|^quote missing/.test(why)) return why;
-    if (corpusText.includes(` ${quoteNorm(quote).trim()} `)) { fromCorpus.add(quote); return null; }
+    if (quoteIn(corpusText, quoteNorm(quote))) { fromCorpus.add(quote); return null; }
     return `${why} (nor in the corpus records you looked up)`;
   };
   check.fromCorpus = fromCorpus;
@@ -43,7 +50,7 @@ function checker(id, draft, corpusFile) {
     const t = textOf(src.url);
     if (t == null) return `no saved copy of ${src.url}`;
     const q = quoteNorm(quote).trim();
-    if (t.includes(q)) return null;
+    if (quoteIn(t, q)) return null;
     // A hyphen at a line break that the PDF's text dropped leaves the halves joined ("interest-\ngroup" saved as
     // "interestgroup"; liberal-democracy 2026-12-08): the quote's hyphenated words are tried joined too.
     // Each hyphen may be joined or not ("Madisonian-style" kept, "interest-group" joined in one sentence).

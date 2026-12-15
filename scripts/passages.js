@@ -64,6 +64,12 @@ let CHARS = Math.max(100, +opt("--chars", 1200));
 // 2026-12-09: "--counts 'union|labor union' 'climate|global warming' ..." took the first regex for a file).
 const countsRegex = (v) => v !== "-" && v !== "@args" && !/\/|\.\w{1,4}$/.test(v) && !fs.existsSync(v) && !fs.existsSync(path.resolve(ROOT, v));
 { const i = argv.indexOf("--counts"); if (i > -1 && (i === argv.length - 1 || /^--/.test(argv[i + 1]) || /^[\w-]+: /.test(argv[i + 1]) || countsRegex(argv[i + 1]))) argv.splice(i, 1, "--counts", "@args"); }
+// So does one followed by a folder or one of the subject's saved texts, which is where to count, not a patterns file
+// (james-a-garfield, anti-masonry, mutual-aid, 2026-12-12..14: a crash, or the text's lines read as regexes).
+{ const i = argv.indexOf("--counts"), v = argv[i + 1]; if (i > -1 && v !== "@args" && v !== "-") {
+  const f = [path.resolve(v.replace(/^~(?=\/|$)/, os.homedir())), path.resolve(ROOT, v)].find((x) => fs.existsSync(x)), own = [path.join(ROOT, "scratchpad", "sources") + path.sep, path.join(os.homedir(), ".cache", "political-ideology-atlas", "corpora") + path.sep];
+  if (f && (fs.statSync(f).isDirectory() || own.some((d) => f.startsWith(d)))) { argv.splice(i + 1, 1, "@args"); ins.push(path.basename(f) === "index.json" ? path.dirname(f) : f); }
+} }
 const COUNTS = opt("--counts", null), LINES = opt("--lines", null);
 const [id, pattern] = argv;
 const USAGE = "usage: node scripts/passages.js <id> <regex> [<regex> ...] [--in <dir | file | s2,s5> ...] [--brief [N]] [--context N] [--chars N] [--page N] [--files]\n       node scripts/passages.js <id> --counts <patterns-file | -> [--in ...]\n       node scripts/passages.js <id> --lines <a-b> <s4 | file>";
@@ -77,8 +83,8 @@ const OVERVIEW = !pattern && !COUNTS && !LINES;
 // 2026-12-08: "reverence for all life" broke across a line, "Chinese walls" was double-spaced).
 const spaced = (p) => { let out = "", cls = false; for (let i = 0; i < p.length; i++) { const c = p[i]; if (c === "\\") { out += c + (p[i + 1] || ""); i++; continue; } if (c === "[") cls = true; else if (c === "]") cls = false; if (c === " " && !cls) { while (p[i + 1] === " ") i++; out += /[*+?{]/.test(p[i + 1] || "") ? "\\s" : "\\s+"; } else out += c; } return out; };
 // A space with its own quantifier (" *", " +") quantifies \s, not \s+ (john-lennon, 2026-12-09: "^ *JL:" was "Nothing to
-// repeat"). Inline flags at the start ("(?i)mcconnell", mitch-mcconnell 2026-12-09) are dropped: every search ignores case.
-const regex = (p) => { try { return new RegExp(spaced(String(p).replace(/^\(\?[a-z]+\)/, "")), "i"); } catch (e) { console.error(`bad regex ${p}: ${e.message}`); process.exit(1); } };
+// repeat"). Inline flags ("(?i)mcconnell", mitch-mcconnell 2026-12-09; "a|(?i)b", sheikh-mujibur-rahman 2026-12-12) are dropped: every search ignores case.
+const regex = (p) => { try { return new RegExp(spaced(String(p).replace(/(?<!\\)\(\?[a-z]+\)/g, "")), "i"); } catch (e) { console.error(`bad regex ${p}: ${e.message}`); process.exit(1); } };
 const home = (p) => p.replace(/^~(?=\/|$)/, os.homedir());
 
 // The draft's sources and their saved copies: source id -> files, file -> source id.
@@ -91,12 +97,13 @@ const draftFile = () => {
 };
 const sameUrl = require("./lib").sameUrl;
 const bySid = new Map(), sidOf = new Map();
-let draftSources = [];
+let draftSources = [], savedIndex = [];
 {
   let sources = [], index = [];
   const df = draftFile();
   try { sources = draftSources = (JSON.parse(fs.readFileSync(df, "utf8")).sources || []); } catch {}
   try { const j = JSON.parse(fs.readFileSync(path.join(LIB, "index.json"), "utf8")); index = Array.isArray(j) ? j : j.files || []; } catch {}
+  savedIndex = index;
   for (const s of sources) {
     const fl = index.filter((it) => it && it.file && sameUrl(it.url, s.url)).map((it) => path.join(LIB, it.file))
       .flatMap((f) => {
@@ -137,6 +144,12 @@ const unsaved = [];
 // (chiang-ching-kuo, ron-johnson, 2026-12-09: 25 calls named such ids and got "no such file").
 const isId = (s) => ID_RE.test(s) || (draftSources.some((x) => x.id === s) && !whole(s));
 const resolve = (x, skipUnsaved = false) => [...new Set((whole(String(x)) ? [String(x)] : parts(x)).flatMap((s) => {
+  // A saved page's URL is its copy (communism, 2026-12-14: --in "https://openlibrary.org/...").
+  if (/^https?:\/\//.test(s)) {
+    const f = savedIndex.filter((it) => it && it.file && sameUrl(it.url, s)).map((it) => path.join(LIB, it.file)).map((f) => (/\.(html?|pdf)(\.gz)?$/i.test(f) ? f.replace(/\.(html?|pdf)(\.gz)?$/i, "") + ".txt" : f)).filter((f) => fs.existsSync(f));
+    if (f.length) return f;
+    console.error(`${s}: no saved copy of this page: save it with fetch_page, then search it`); process.exit(1);
+  }
   // The label of a file several sources share ("sport/b14") names that file (ron-johnson, 2026-12-09).
   if (s.includes("/") && !whole(s) && s.split("/").every(isId)) return s.split("/").flatMap((t) => resolve(t, skipUnsaved));
   if (!isId(s)) {
@@ -210,8 +223,13 @@ const pageAt = (marks, i) => {
 if (LINES) {
   // With one --in, --lines reads it, and a word given before it is ignored (`<id> Confucian --in s8 --lines 120-145`).
   // A range may be written a-b, a,b or a:b (apartheid, 2026-12-02: "160,166"). One number reads from that line on, a page at most (clintonism, 2026-12-01: `--lines 123 s26`).
-  const m = /^(\d+)(?:[-,:\u2013](\d+))?$/.exec(LINES), target = ins.length === 1 ? ins[0] : argv[1];
+  const m = /^(\d+)(?:\s*[-,:\u2013]\s*(\d+))?$/.exec(LINES), // "4311, 4318": vladimir-lenin, 2026-12-15
+    // Words given beside the text ("<regex> --lines a-b <file>"; ethnocentrism, feudalism, thomas-aquinas, nandan-nilekani
+    // 2026-12-12..15: "no such file" for the regex) are passed over: the first that names a text is read.
+    given = [...(ins.length === 1 ? ins : []), ...argv.slice(1)], target = given.find((x) => isId(x) || (x !== "." && whole(x))) || given[0];
   if (!m || !target) { console.error(USAGE); process.exit(1); }
+  // Several texts after --in (thomas-aquinas, barack-obama, 2026-12-11..14: "no such file" for the regex).
+  if (ins.length > 1 && !given.some((x) => isId(x) || (x !== "." && whole(x)))) { console.error(`--lines reads one text at a time: give it with one of ${ins.join(", ")}`); process.exit(1); }
   const f = resolve(target)[0];
   if (!fs.existsSync(f)) { console.error(`no file ${f}`); process.exit(1); }
   // "." taken as the pattern lands here as a folder (a session's `<id> "." --in s1 --lines a-b`, 2026-11-29).
