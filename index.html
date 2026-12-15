@@ -686,20 +686,21 @@ a.btn.big { padding: 1rem 1.5rem; font-size: 1.05rem; }
       <p class="notice" id="data-status" hidden></p>
 
       <h2>How the test works</h2>
-      <p><strong>The ideologies.</strong> Each of the <span class="ideology-count">many</span> ideologies has an answer to every statement, describing how a committed adherent would answer.</p>
+      <p><strong>The ideologies.</strong> Each of the <span class="ideology-count">many</span> ideologies has answers to the statements, describing how a committed adherent would answer. Where its sources don't show a position, the answer is left blank.</p>
       <p><strong>The dividing lines.</strong> The test looks at how the ideologies' answers differ and finds the directions in which they differ most, using a method called principal component analysis. To tell real dividing lines from noise, it shuffles every statement's answers at random many times and keeps only the lines that are clearly bigger than anything the shuffled data produces.</p>
       <figure>
         <div id="line-sizes" aria-label="How much of the disagreement between ideologies each dividing line accounts for"></div>
         <figcaption id="line-sizes-note">How much of the disagreement between ideologies each line accounts for. Lines 1-<span class="shown-lines">8</span> are the ones drawn in your results.</figcaption>
       </figure>
-      <p><strong>The questions.</strong> Statements are picked one at a time. The first ones are those the ideologies disagree about most. After that, each statement is the one that best separates the ideologies you're still close to, so you can stop early once they've narrowed it down.</p>
+      <p><strong>The questions.</strong> Statements are picked one at a time. Each one is the statement that best narrows down where you sit on the dividing lines, given the ones you've already answered. Once your place on every line is clear enough, the test tells you it's done, and you can keep going to sharpen your result.</p>
       <p><strong>The match percentage.</strong> Your answers place you on the real dividing lines, and the percentage is how close you sit to each ideology there. 100% means the same place, and 0% means as far apart as the two most opposite ideologies.</p>
 
       <h2>Where the profiles come from</h2>
-      <p>Every ideology's answers come from a written audit: its position on each statement, a short rationale, and the sources behind it. The audits and the exact research instructions are <a href="https://github.com/brioja/political-ideology-atlas/tree/main/audits" target="_blank" rel="noopener">public on GitHub</a>, so anyone can check them or suggest a correction. The list of ideologies comes from Wikipedia's <a href="https://en.wikipedia.org/wiki/List_of_political_ideologies" target="_blank" rel="noopener">list of political ideologies</a> and other ideologies with their own Wikipedia coverage; all descriptions, answers and sources here are researched independently.</p>
+      <p>The profiles are researched and written by AI, not by the people or movements they describe. Each one comes from a written audit: a position on each statement the sources settle, a short rationale, and the sources behind it. A person's positions come from their own words and record.</p>
+      <p>AI can misread a source, so some answers will be wrong. Answers are still being checked against their sources and corrected, which can change your matches over time. The audits and the exact research instructions are <a href="https://github.com/brioja/political-ideology-atlas/tree/main/audits" target="_blank" rel="noopener">public on GitHub</a>, so anyone can check them or suggest a correction. The list of ideologies comes from Wikipedia's <a href="https://en.wikipedia.org/wiki/List_of_political_ideologies" target="_blank" rel="noopener">list of political ideologies</a> and other ideologies with their own Wikipedia coverage; all descriptions, answers and sources here are researched independently.</p>
 
       <h2>Who's included</h2>
-      <p>An ideology or person is listed only when its sources place it precisely enough to tell it apart from its neighbours. Where there's no reliable evidence on a statement, the answer is left blank instead of guessed, and when too much is blank to place it with confidence, it stays off the site rather than appear in the wrong place.</p>
+      <p>An ideology or person is listed only when its sources place it precisely enough on every dividing line. Where there's no reliable evidence on a statement, the answer is left blank instead of guessed, and when too much is blank to place it with confidence, it stays off the site rather than appear in the wrong place.</p>
       <p>Audits are revisited as more sources are read, so the list changes over time: some ideologies and people come back after a later pass, and some leave when a closer look finds less evidence than before.</p>
 
       <h2>No left, right or center labels</h2>

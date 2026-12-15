@@ -1667,8 +1667,8 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
 }
 
 // The people closest to a set of answers, for the result card (empty until people are audited).
-function cardPeople(answers) {
-  const list = typeof PEOPLE === "undefined" ? [] : PEOPLE;
+function cardPeople(answers, include = () => true) {
+  const list = typeof PEOPLE === "undefined" ? [] : PEOPLE.filter(include);
   return list.length ? matchPeople(model, answers, list.map((p) => ({ ...p, profile: p.profile.slice(0, QUESTIONS.length) }))).slice(0, 4) : [];
 }
 
@@ -1902,6 +1902,7 @@ listLineSizes($("line-sizes"));
 // Done, and is matched with the live model, so it changes per visit and tracks the data. Like a real
 // result, "No opinion" counts as an answer. Drawn the first time the home page shows, once the browser
 // is idle, so it doesn't hold up the page, and a visit that starts on another page doesn't pay for it.
+// Living people are left out: a random example can pair one with an ideology they'd reject.
 let exampleDrawn = false;
 function drawExample() {
   if (exampleDrawn) return;
@@ -1938,7 +1939,7 @@ function drawExampleNow() {
   }
   const sample = answersTo(asked);
   const { you, ranked } = match(model, sample);
-  drawShareCard($("example-card"), { you, ranked, people: cardPeople(sample), answered: asked, example: true });
+  drawShareCard($("example-card"), { you, ranked, people: cardPeople(sample, (p) => !p.living), answered: asked, example: true });
 }
 
 // ---------- Explore ----------
