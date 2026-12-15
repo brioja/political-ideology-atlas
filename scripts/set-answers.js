@@ -7,6 +7,9 @@
 // starting with # are skipped. Each answer replaces the draft's answer for that statement. Nothing is written if any
 // line fails: an unknown statement id, a value outside -2..2, a source id the draft doesn't list, a known answer with
 // no source, or a rationale under 20 characters. A null answer needs no source or rationale.
+// Also refused: what validate.js would fail the answer for at the end (scripts/answer-checks.js, shared with it; Brandon,
+// 2026-12-15): a rationale naming a source the answer doesn't cite, an inference or a lack of evidence, a Wikipedia or
+// OnTheIssues citation, a person's null citing an action or 0 setting words against actions.
 // Each statement written, null included (searched, nothing found), leaves the lane's statements file beside the draft
 // (<id>.statements.txt), so that file always lists what is left to search (Brandon, 2026-11-27: sessions printed the
 // draft to see which statements were still open).
@@ -26,7 +29,8 @@
 // and the output ends with the next statements left to search, up to 25 of the first theme's (Brandon, 2026-11-30: sessions ran
 // check_quotes before each set_answers and the statements tool after it, a turn each).
 const HELP = `- \`node scripts/set-answers.js <draft> <file | ->\` writes answers into the draft, one per line:
-  \`id<TAB>value<TAB>s1,s2<TAB>rationale\` (value -2..2 or null). It checks each line and writes nothing if one fails.
+  \`id<TAB>value<TAB>s1,s2<TAB>rationale\` (value -2..2 or null). It checks each line, as validate.js
+  does at the end, and writes nothing if one fails.
   Each statement it writes, null included, leaves the statements file, so that file lists what is left to search.
   The answers it writes are set aside, as the ones from earlier passes are: they leave the draft and keep their
   sources. Writing a statement again (a later source that conflicts, say) replaces its answer. Record over words: a
@@ -69,6 +73,10 @@ function closest(sid) {
   return bd <= Math.max(2, Math.floor(String(sid).length / 5)) ? best : null;
 }
 const show = (a) => `${a.value === null ? "null" : a.value}\t${(a.sources || []).join(",")}\t${a.rationale || ""}`;
+const { answerErrors } = require("./answer-checks");
+// The audit as published, for a source dropped from an answer whose rationale was kept word for word.
+const publishedPath = (PEOPLE ? lib.personPath : lib.profilePath)(require("path").basename(draftPath, ".json"));
+const published = (fs.existsSync(publishedPath) && JSON.parse(fs.readFileSync(publishedPath, "utf8")).answers) || {};
 const errors = [], answers = {}, recordOverWords = [], prevOf = {}, skipped = [];
 // Each source's "evidence" ("action" or "words"): only a person's sources carry it.
 const evidenceOf = new Map((draft.sources || []).map((s) => [s.id, s.evidence]));
@@ -107,6 +115,7 @@ for (const e of entries) {
   if (!prevOf[e.sid] && !bad.length) { const p0 = (settled && settled[e.sid]) || (draft.answers || {})[e.sid]; if (p0 && (p0.value !== null || p0.rationale)) prevOf[e.sid] = p0; }
   if (answers[e.sid]) bad.push(`"${e.sid}" given twice`);
   if (settled && settled[e.sid] && !written.has(e.sid)) bad.push(`"${e.sid}" isn't in the statements file: its answer is settled from an earlier pass`);
+  if (!bad.length) bad.push(...answerErrors({ value, rationale, sources }, draft.sources, { people: PEOPLE, old: published[e.sid] }));
   if (bad.length) errors.push(`${e.where}: ${bad.join("; ")}`);
   else answers[e.sid] = { value, rationale, sources };
 }

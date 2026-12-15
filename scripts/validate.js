@@ -11,6 +11,7 @@
 const fs = require("fs");
 const lib = require("./lib");
 const { readJson, allStatements, isCandidate } = lib;
+const answerChecks = require("./answer-checks"); // the checks on one answer alone, shared with set-answers.js
 const CONTROLS = process.argv.includes("--controls");
 const PEOPLE = CONTROLS || process.argv.includes("--people");
 const AS_CURRENT = process.argv.includes("--as-current");
@@ -375,20 +376,18 @@ function validate(id) {
     // "family" as ids. An error in a draft, so scripts/cleanup.js nullFailing nulls the answer before a lane session; a
     // warning on published audits until their next pass.
     if (Array.isArray(ans.sources)) {
-      const named = [...sourceIds].filter((sid) => /\d/.test(sid) && !ans.sources.includes(sid) && new RegExp(`(?<![\\w-])${sid.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w-])`).test(ans.rationale || ""));
-      if (named.length) (AS_CURRENT || DIR ? errors : warnings).push(`${st.id}: rationale names ${named.join(", ")}, which the answer doesn't cite: add ${named.length > 1 ? "them" : "it"} to "sources" if the answer rests on ${named.length > 1 ? "them" : "it"}, or take ${named.length > 1 ? "them" : "it"} out of the rationale`);
+      const why = answerChecks.namesUncited(ans, sourceIds);
+      if (why) (AS_CURRENT || DIR ? errors : warnings).push(`${st.id}: ${why}`);
     }
     // Wikipedia is a tertiary source (audits/AUDIT_RULES.md section 2; Brandon, 2026-11-25): it finds evidence, it
     // isn't evidence, so no answer cites it; cite the source it cites. An error from rules 7 on, a warning before.
     if (Array.isArray(ans.sources)) for (const sid of ans.sources) {
-      const src = sourceById.get(sid);
-      if (src && isWikipediaUrl(src.url)) (AS_CURRENT || (a.rules || 0) >= 7 ? errors : warnings).push(`${st.id}: cites ${sid}, a Wikipedia article: Wikipedia is a tertiary source, so cite the source it cites for this, or answer null`);
+      const why = answerChecks.citesWikipedia(sid, sourceById.get(sid));
+      if (why) (AS_CURRENT || (a.rules || 0) >= 7 ? errors : warnings).push(`${st.id}: ${why}`);
     }
   }
   if (unansweredIds.length) errors.push(`${unansweredIds.length} statements have no answer yet (added since this audit); an audit answers every statement`);
-  // Rules 3 has no inferences, so a rationale has no reason to mention one, not even to deny it: it states the evidence
-  // (Brandon, 2026-11-08, after "rather than an inference" read as a confession).
-  const INFERENCE = /\b(inferred|inferring|by inference|an inference|inferences?)\b/i;
+  const { INFERENCE, NO_EVIDENCE } = answerChecks;
   const mentionsInference = [];
   for (const st of statements) {
     const ans = answers[st.id];
@@ -399,7 +398,6 @@ function validate(id) {
   // Every answer needs evidence (no inferences, for every subject since rules 3; Brandon 2026-11-08, after the check
   // had covered living people only): an answer whose rationale says it is inferred, or that nothing records the
   // position, is "no known position" instead.
-  const NO_EVIDENCE = /\b(inferred|by inference|no record of|no source (states|says|addresses)|no known (statement|position))\b/i;
   {
     const guessed = statements.filter((st) => answers[st.id] && answers[st.id].value !== null && NO_EVIDENCE.test(answers[st.id].rationale || "")).map((st) => st.id);
     if (guessed.length) errors.push(`${guessed.join(", ")}: the rationale says there's no evidence of this position, so answer null (no known position)`);
@@ -420,7 +418,7 @@ function validate(id) {
     };
     const wikiOnly = onlyFrom(/wikipedia\.org/i);
     if (wikiOnly.length) errors.push(`${wikiOnly.join(", ")}: Wikipedia is only a way to find evidence; cite the source it cites`);
-    const compiledOnly = onlyFrom(/ontheissues\.org|wikipedia\.org/i).filter((id) => !wikiOnly.includes(id));
+    const compiledOnly = onlyFrom(answerChecks.COMPILED).filter((id) => !wikiOnly.includes(id));
     if (compiledOnly.length) errors.push(`${compiledOnly.join(", ")}: OnTheIssues is only a way to find evidence; cite the source it cites`);
   }
   // Rules 3 has no inferences: every answer is stated or null (audits/AUDIT_RULES.md, section 3).
@@ -455,8 +453,8 @@ function validate(id) {
         if (action.length && words.length) errors.push(`${st.id}: cites actions (${action.join(", ")}) and words (${words.join(", ")}); record over words: answer from the actions alone and drop the words`);
         continue;
       }
-      const action = kinds(cited, "action");
-      if (action.length) errors.push(`${st.id}: null cites an action (${action.join(", ")}): an action on the statement answers it, so answer from it (or don't cite it here if it is about another question)`);
+      const why = answerChecks.nullCitesAction({ sources: cited }, ev);
+      if (why) errors.push(`${st.id}: ${why}`);
     }
   }
   const nullings = (Array.isArray(a.reviews) ? a.reviews : []).filter((r) => r && r.kind === "nulling");
@@ -470,13 +468,7 @@ function validate(id) {
   if (before && before.answers) {
     const byId = new Map(sources.map((s) => [s.id, s]));
     for (const st of statements) {
-      const x = answers[st.id], old = before.answers[st.id];
-      if (!x || !old || x.value === null || old.value === null || old.rationale !== x.rationale || !Array.isArray(old.sources)) continue;
-      const cited = (x.sources || []).map((sid) => byId.get(sid)).filter(Boolean);
-      for (const sid of old.sources.filter((sid) => !(x.sources || []).includes(sid) && byId.has(sid))) {
-        const left = require("./coatrack-check").namesLeft(x.rationale, byId.get(sid), cited);
-        if (left.length) errors.push(`${st.id}: source ${sid} was dropped but the rationale still names it ("${left.join('", "')}"), word for word as before: rewrite it from the sources it cites, without ${sid}'s claims, and change the value if it rested on them`);
-      }
+      for (const why of answerChecks.droppedStillNamed(answers[st.id], before.answers[st.id], byId)) errors.push(`${st.id}: ${why}`);
     }
   }
   const declinedForm = (d) => d && typeof d === "object" && typeof d.library === "string" && d.file === undefined ? { ...d, file: d.library } : d;
@@ -548,12 +540,10 @@ function validate(id) {
   // inside one source (a biography recording both a speech and a law), so the rationale is read too: a 0 that
   // names both something said and something done is words against actions, which the actions decide.
   if (PEOPLE && a.rules >= 7) {
-    const SAID = /\b(said|says|saying|wrote|writes|written|argued|argues|arguing|stated|speech|speeches|praised|critici[sz]ed|denounced|interview|told|essay|pamphlet|called for|calls for|urged|urges|insisted|warned|rhetoric|manifesto|the green book)\b/i;
-    const DONE = /\b(voted|votes|signed(?! (?:an? |the )?(?:open )?(?:letter|petition|statement|pledge))|enacted|decreed|decree|vetoed|veto|ordered|nationali[sz]ed|abolished|banned|imprisoned|executed|implemented|appointed|deported|expelled|invaded|annexed|legislated|cosponsored|sponsored|passed (?:a|the) (?:law|bill|act))\b/i;
     for (const [sid, x] of Object.entries(inBankOnly.answers)) {
       if (!x || x.value !== 0) continue;
-      const w = (x.rationale || "").match(SAID), d = (x.rationale || "").match(DONE);
-      if (w && d) errors.push(`${sid}: a 0 whose rationale sets words ("${w[0]}") against actions ("${d[0]}"); record over words: that is no split, answer from the actions. (If "${w[0]}" only names what a source says, reword the rationale.)`);
+      const why = answerChecks.zeroWordsVsActions(x);
+      if (why) errors.push(`${sid}: ${why}`);
     }
   }
   keyFigureChecks(a, id, sources, errors, warnings);
