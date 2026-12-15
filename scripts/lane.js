@@ -1051,11 +1051,15 @@ async function runCheck(id) {
   }
 }
 const validationErrors = (dirArgs, id) => new Set(errorsIn(dirArgs, id).split("\n").filter(Boolean));
+// An error as the same one before and after a check: without what changes in its text though the fault doesn't, the
+// "--dir" a staged copy's commands name and the answers listed as citing a source (taiwan-independence-movement,
+// 2026-12-15: two sources it already failed for counted as new errors, and its verdicts were refused).
+const sameError = (e) => e.replace(/ --dir [^`\s]+(?=`)/g, "").replace(/; it is cited by .*?: if none of these should rest on it, stop citing it there/g, "");
 function applyCheck(id) {
   return locked(() => timed("integrate", () => {
     const target = auditPath(id), before = fs.readFileSync(target), rel = path.relative(ROOT, target);
     const restore = (why) => { require("./lib").writeAtomic(target, before); git("reset", "-q", "--", rel); log(`${id}: ${why}; audit put back, verdicts kept in scratchpad/check-answers/ for review`); return null; };
-    const had = validationErrors([], id);
+    const had = new Set([...validationErrors([], id)].map(sameError));
     const r = run("node", [path.join(__dirname, "check-answers.js"), id, ...(PEOPLE ? ["--people"] : []), "--apply"]);
     if (r.status) return restore(`--apply failed: ${failure(r.stderr || r.stdout)}`);
     const stale = (r.stdout.match(/^\d+ verdict\(s\) left out.*$/m) || [])[0];
@@ -1066,7 +1070,7 @@ function applyCheck(id) {
       const { dropped } = require("./cleanup").clean(STAGE, id, PEOPLE);
       if (dropped.length) log(`${id}: cleanup dropped ${dropped.length} source(s) no answer uses any more: ${dropped.join(", ")}`);
     } catch (e) { log(`${id}: cleanup failed, applied as it is: ${e.message.split("\n")[0]}`); }
-    const added = [...validationErrors(["--dir", path.relative(ROOT, STAGE)], id)].filter((e) => !had.has(e));
+    const added = [...validationErrors(["--dir", path.relative(ROOT, STAGE)], id)].filter((e) => !had.has(sameError(e)));
     if (added.length) { fs.unlinkSync(path.join(STAGE, `${id}.json`)); return restore(`the verdicts add validate.js errors:\n${added.join("\n")}`); }
     fs.renameSync(path.join(STAGE, `${id}.json`), target);
     const a = JSON.parse(fs.readFileSync(target, "utf8")), n = [...(a.reviews || [])].reverse().find((x) => x && x.kind === "check-answers") || {};
