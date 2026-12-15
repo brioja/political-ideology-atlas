@@ -1,5 +1,5 @@
 {
- "_comment": "Names for the rotated dividing lines, chosen the way factor names are in personality research: by reading the statements that load most on each line. Each end lists anchor statements whose agreement pushes toward it. build.js gives a line these names only while at least 2 anchors of each end are among that end's 10 strongest statements; otherwise it warns and the page falls back to naming the ends by ideologies. Rename or re-anchor here when the build warns.",
+ "_comment": "Names for the rotated dividing lines, chosen the way factor names are in personality research: by reading the statements that load most on each line. Each end lists anchor statements whose agreement pushes toward it. build.js gives a line these names only while at least 2 anchors of each end are among that end's 10 strongest statements; otherwise it warns and the page falls back to naming the ends by ideologies. Rename or re-anchor here when the build warns. Entries are tried in order, so a former name is kept at the end of the list: the build goes back to it by itself if the current name's anchors stop holding and the former one's hold again (Centralism / Decentralism, line 6's name before Statism / Anarchism).",
  "lines": [
   {
    "ends": [
@@ -103,21 +103,21 @@
   {
    "ends": [
     {
-     "name": "Centralism",
+     "name": "Statism",
      "anchors": [
-      "workers-own-party",
-      "vanguard-party",
-      "party-discipline-binding",
-      "parliament-supreme"
+      "conscription",
+      "patriotic-education",
+      "state-directs-investment"
      ]
     },
     {
-     "name": "Decentralism",
+     "name": "Anarchism",
      "anchors": [
       "state-harmful",
-      "direct-votes",
-      "direct-action",
-      "cooperative-communities"
+      "no-duty-to-obey",
+      "abolish-police-prisons",
+      "abolish-armed-forces",
+      "direct-action"
      ]
     }
    ]
@@ -158,6 +158,28 @@
       "nation-first",
       "tariffs-protect-industry",
       "reduce-immigration"
+     ]
+    }
+   ]
+  },
+  {
+   "ends": [
+    {
+     "name": "Centralism",
+     "anchors": [
+      "workers-own-party",
+      "vanguard-party",
+      "party-discipline-binding",
+      "parliament-supreme"
+     ]
+    },
+    {
+     "name": "Decentralism",
+     "anchors": [
+      "state-harmful",
+      "direct-votes",
+      "direct-action",
+      "cooperative-communities"
      ]
     }
    ]

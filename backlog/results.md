@@ -121,15 +121,15 @@ searched; Joe Rogan and Alex Jones among them). Line 13's allowance was removed 
 Experience transcript mirror was tried to fill his line 11 (secession) and deleted: his silence there is
 real.
 
-## Rename dividing line 6 (revisit when the statement review queue is empty)
+## Dividing line 6 renamed Statism / Anarchism (2026-12-15)
 
-2026-11-11: splitting monarchy-legitimate (now ceremonial head of state) from dynastic-succession (a ruler
-passing power to a child) rotated line 6. Its ends now read more like established institutions
-(gradual-change, separated-powers, promulgated-standing-laws, parliament-supreme) against populism
-(bypass-parties-groups, strong-leader, direct-votes, political-elite-corrupt, leader-cult). Brandon kept
-"Centralism / Decentralism" for now, re-anchoring Decentralism with direct-votes, because statements are
-still changing. Decide when every statement passes the wording check (no errors or warnings): candidates
-were "Institutions / Populism" and "Rule of law / Popular will".
+Was "Centralism / Decentralism", which Brandon had kept on 2026-11-11 while statements were changing. The check
+lanes' corrected answers pushed its anchors out of the strongest statements and the page fell back to "Saddamism ↔
+Anarchist communism". The line now divides having a state (conscription, patriotic education, state-directed
+investment) from abolishing it (state-harmful is by far its strongest statement). The old name stays last in
+`audits/line-labels.json`, so the build returns to it if the new anchors stop holding and the old ones hold again.
+Earlier candidates, from when the line read as institutions against populism: "Institutions / Populism", "Rule of
+law / Popular will".
 
 ## Closest across eras or places (idea, 2026-11-14)
 
