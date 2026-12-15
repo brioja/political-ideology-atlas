@@ -221,7 +221,7 @@ function el(tag, attrs, text) {
 // `labels` names the ideologies labelled on the map, `peopleLabels` the people (by id).
 function drawMap(svg, xi, yi, { you = null, highlight = null, labels = null, peopleLabels = null, spread = 0, show = "ideologies", onPick = null, onUnpick = null } = {}) {
   svg.replaceChildren();
-  const W = 640, H = 440, pad = 46;
+  const W = 640, H = 520, pad = 46;
   const dots = [
     ...(show === "ideologies" ? model.ideologies.map((i) => ({ kind: "ideology", key: i.id, item: i, name: i.name, s: i.scores })) : []),
     ...(show === "people" ? PEOPLE_LIST.map((p) => ({ kind: "person", key: `p:${p.id}`, item: p, name: p.name, s: p.at })) : []),
@@ -281,11 +281,9 @@ function drawMap(svg, xi, yi, { you = null, highlight = null, labels = null, peo
     const x = sx(d.s[xi]), y = sy(d.s[yi]);
     const hot = d.kind === "ideology" && d.name === highlight;
     const g = el("g", { class: "dot", "data-id": d.key });
-    g.append(el("title", {}, d.name));
     g.append(mapMarker(x, y, { hot, faded: faded(d) }));
     // Your top match: same marker, larger, with a dark ring (not a different color).
     if (hot) g.append(el("circle", { cx: x, cy: y, r: 11, fill: "none", stroke: "var(--ink)", "stroke-width": 2 }));
-    g.append(el("circle", { cx: x, cy: y, r: 13, fill: "transparent" })); // bigger tap target
     svg.append(g);
     if (!labelled(d)) continue;
     const ideo = d; // the label code below reads .name
@@ -341,10 +339,35 @@ function drawMap(svg, xi, yi, { you = null, highlight = null, labels = null, peo
     for (const [k, v] of Object.entries({ x: nb.x - 6, y: nb.y - 3, width: nb.width + 12, height: nb.height + 6 })) box.setAttribute(k, v);
     if (onPick) onPick(ideo.item, ideo.kind);
   };
-  svg.setAttribute("viewBox", "0 0 640 440");
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  // A click or hover goes to the nearest dot within reach, even under a label or another dot; a label
+  // with no dot in reach stands for its own.
+  const tip = el("title", {});
+  svg.prepend(tip);
+  const dotAt = (e) => {
+    const m = svg.getScreenCTM();
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+    let best = null, reach = Math.max(13, 16 / m.a); // at least 16 screen pixels, for fingers on small screens
+    for (const d of dots) {
+      const dist = Math.hypot(sx(d.s[xi]) - p.x, sy(d.s[yi]) - p.y);
+      if (dist < reach) { best = d.key; reach = dist; }
+    }
+    const label = e.target.closest(".dot");
+    return best || (label && label.dataset.id);
+  };
+  let near = null;
+  const hover = (key) => {
+    if (key === near) return;
+    near = key;
+    for (const g of svg.querySelectorAll(".dot")) g.classList.toggle("near", g.dataset.id === key);
+    tip.textContent = key ? dots.find((d) => d.key === key).name : "";
+    svg.style.cursor = key ? "pointer" : "";
+  };
+  svg.onpointermove = (e) => { if (e.pointerType === "mouse") hover(dotAt(e)); };
+  svg.onpointerleave = () => hover(null);
   svg.onclick = (e) => {
-    const dot = e.target.closest(".dot");
-    if (dot) pick(dot.dataset.id); else unpick();
+    const key = dotAt(e);
+    if (key) pick(key); else unpick();
   };
   svg.unpick = unpick;
   return pick;
@@ -952,7 +975,7 @@ function showResults(shared = null) {
           <label for="result-up">Up</label><select id="result-up" class="up"></select>
           <label for="result-show">Show</label><select id="result-show" class="show"></select>
         </div>
-        <svg id="result-map" class="chart" viewBox="0 0 640 440" role="img" aria-label="Map of the ideologies on two dividing lines"></svg>
+        <svg id="result-map" class="chart" viewBox="0 0 640 520" role="img" aria-label="Map of the ideologies on two dividing lines"></svg>
         <figcaption class="map-note"></figcaption>
       </figure>
       <div class="pick" id="result-pick" hidden></div>
