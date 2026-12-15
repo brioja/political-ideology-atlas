@@ -325,6 +325,14 @@ const { PEOPLE } = require("./people.js");
 for (const p of PEOPLE) assert.strictEqual(p.profile.length, QUESTIONS.length, `${p.name}: profile doesn't match the statements; rebuild people.js`);
 console.log(`people.js: ${PEOPLE.length} entries (${PEOPLE.filter((p) => p.kind === "model").length} AI models).`);
 
+// The home page's examples (scripts/examples.js) each have a different historical person as the closest match.
+{
+  const { EXAMPLES } = require("./people.js"), { SHARE_SLOTS } = require("./data.js"), { decodeShare, matchPeople } = require("./pca.js");
+  const ids = QUESTIONS.map((q) => q.id), past = PEOPLE.filter((p) => !p.living);
+  const leaders = EXAMPLES.map(([code]) => matchPeople(shipped, decodeShare(code, ids, SHARE_SLOTS), past)[0].id);
+  assert(leaders.length >= past.length / 2, `only ${leaders.length} home page examples for ${past.length} historical people`);
+  assert.strictEqual(new Set(leaders).size, leaders.length, "two home page examples have the same closest person");
+}
 // 6. Share links: every statement has a slot, and links decode after statements are added.
 {
   const { encodeShare, decodeShare } = require("./pca.js");

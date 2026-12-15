@@ -1891,55 +1891,22 @@ if (auditedCount < model.ideologies.length) {
 }
 listLineSizes($("line-sizes"));
 
-// The home page shows an example result drawn by the same code as the share image: a simulated
-// test-taker who leans toward a random ideology and two of its five nearest. A taker drawn from one
-// ideology alone said "No opinion" to most of the quiz, since a profile holds positions on about a
-// fifth of the statements, and often couldn't reach Done; three near ones cover about half, and one of
-// the three still comes first for most takers. Where they differ, each statement takes one of their
-// positions at random. The taker answers in the quiz's own order (QUIZ_ORDER, shipped by the build:
-// the selector is too slow to run here, and a random order took about 200 statements to reach Done,
-// against about 60 in this one), says "No opinion" to some, nudges some answers by a point, stops at
-// Done, and is matched with the live model, so it changes per visit and tracks the data. Like a real
-// result, "No opinion" counts as an answer. Drawn the first time the home page shows, once the browser
-// is idle, so it doesn't hold up the page, and a visit that starts on another page doesn't pay for it.
-// Living people are left out: a random example can pair one with an ideology they'd reject.
+// The home page shows an example result drawn by the same code as the share image: one of EXAMPLES at random
+// (people.js; made at build time by scripts/examples.js, one per historical person), matched here with the live
+// model. Like a real result, "No opinion" counts as an answer. Drawn the first time the home page shows, once the
+// browser is idle, so it doesn't hold up the page, and a visit that starts on another page doesn't pay for it.
+// Living people are left out: an example can pair one with an ideology they'd reject.
 let exampleDrawn = false;
 function drawExample() {
-  if (exampleDrawn) return;
+  if (exampleDrawn || typeof EXAMPLES === "undefined" || !EXAMPLES.length) return;
   exampleDrawn = true;
   (window.requestIdleCallback || ((f) => setTimeout(f, 50)))(drawExampleNow, { timeout: 1000 });
 }
 function drawExampleNow() {
-  const at = model.ideologies, pick = (n) => Math.floor(Math.random() * n);
-  const first = at[pick(at.length)];
-  const nearest = at.filter((i) => i !== first).map((i) => [distance(first, i), i]).sort((a, b) => a[0] - b[0]).slice(0, 5).map((x) => x[1]);
-  const mix = [first, ...nearest.splice(pick(5), 1), ...nearest.splice(pick(4), 1)].map((i) => i.profile);
-  const profile = mix[0].map((_, j) => {
-    const xs = mix.map((p) => p[j]).filter((x) => x != null);
-    return xs.length ? xs[pick(xs.length)] : null;
-  });
-  const order = QUIZ_ORDER;
-  const replies = order.map((j) => {
-    const x = profile[j];
-    if (x == null || Math.random() < 0.1) return null;
-    return Math.random() < 0.25 ? Math.max(-2, Math.min(2, x + (Math.random() < 0.5 ? -1 : 1))) : x;
-  });
-  const answersTo = (n) => { const a = new Array(QUESTIONS.length).fill(null); for (let k = 0; k < n; k++) a[order[k]] = replies[k]; return a; };
-  const done = (n) => placementProgress(model, answersTo(n)) >= 1;
-  // The fewest statements in this order that reach Done, found by halving since more answers never
-  // undo Done (about 9 checks; checking after each statement took up to 235 ms). If even every statement
-  // isn't enough, the "No opinion"s are answered too, giving the whole mixed profile.
-  let asked = order.length;
-  if (done(order.length)) {
-    let lo = 0, hi = order.length; // not Done at lo, Done at hi
-    while (hi - lo > 1) { const mid = (lo + hi) >> 1; if (done(mid)) hi = mid; else lo = mid; }
-    asked = hi;
-  } else {
-    order.forEach((j, k) => { if (replies[k] == null && profile[j] != null) replies[k] = profile[j]; });
-  }
-  const sample = answersTo(asked);
+  const [code, answered] = EXAMPLES[Math.floor(Math.random() * EXAMPLES.length)];
+  const sample = decodeAnswers(code);
   const { you, ranked } = match(model, sample);
-  drawShareCard($("example-card"), { you, ranked, people: cardPeople(sample, (p) => !p.living), answered: asked, example: true });
+  drawShareCard($("example-card"), { you, ranked, people: cardPeople(sample, (p) => !p.living), answered, example: true });
 }
 
 // ---------- Explore ----------
