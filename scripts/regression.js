@@ -7,12 +7,16 @@
 // Simulated takers are drawn once, from a fixed seed over the ideologies shown, and the ideologies
 // drawn are saved with the baseline, so a change that alters the shown set is still compared on the
 // same takers (an ideology no longer shown drops its takers).
+// Each simulated taker takes the quiz: the statements come from the next-question selector until Done, and one
+// who never gets there is counted but not matched, since the site wouldn't call their result settled.
+// Only an adherent, who answers exactly as the ideology does, is expected to get that ideology. The others
+// answer differently from it, so another may fit them better: they only show whose results a change moves.
 const fs = require("fs");
 const path = require("path");
 const os = require("os");
 const { ROOT, readJson, profilePath, activeStatements } = require("./lib");
 const { QUESTIONS, IDEOLOGIES, MODEL, PLACEMENT } = require(path.join(ROOT, "data.js"));
-const { decodeShare, modelFromParts, locate, fitTo, matchPeople } = require(path.join(ROOT, "pca.js"));
+const { decodeShare, modelFromParts, locate, fitTo, matchPeople, nextQuestion, placementProgress } = require(path.join(ROOT, "pca.js"));
 // The shipped lines, as the page places everyone on them.
 const shipped = modelFromParts(IDEOLOGIES, MODEL, PLACEMENT);
 
@@ -40,14 +44,36 @@ let seed = 20261029;
 const reseed = (k) => { seed = 20261029 + k; };
 const rand = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
 const pick = (arr, k) => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a.slice(0, k); };
-const clamp = (v) => Math.max(-2, Math.min(2, v));
-// An ideology's positions (a statement it hasn't answered yet counts as null).
-const firm = (id) => { const a = readJson(profilePath(id)).answers; return QUESTIONS.map((q) => (a[q.id] ? a[q.id].value : null)); };
+// An ideology's positions, null where it has none: the shipped ones it is matched on, or its audit's if it isn't shown.
+const shippedProfile = Object.fromEntries(IDEOLOGIES.map((i) => [i.id, i.profile]));
+const firm = (id) => {
+  if (shippedProfile[id]) return shippedProfile[id];
+  const a = readJson(profilePath(id)).answers;
+  return QUESTIONS.map((q) => (a[q.id] ? a[q.id].value : null));
+};
+// A taker's own chance (0 to 1) for a statement: fixed by the two names, so the order the quiz asks in and the
+// other statements in the bank don't change what they answer.
+const chance = (label, j, what = "") => {
+  let h = 2166136261;
+  for (const ch of `${label}|${QUESTIONS[j].id}|${what}`) h = Math.imul(h ^ ch.charCodeAt(0), 16777619);
+  h = Math.imul(h ^ (h >>> 16), 2246822507); h = Math.imul(h ^ (h >>> 13), 3266489909);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+};
+// The quiz, answered by view(j) (null = "No opinion") until Done. Null if the statements run out first.
+function takeQuiz(view) {
+  const answers = Array(n).fill(null), asked = new Set();
+  for (;;) {
+    const next = nextQuestion(shipped, answers, asked);
+    if (!next) return null;
+    asked.add(next.q);
+    answers[next.q] = view(next.q);
+    if (answers[next.q] != null && placementProgress(shipped, answers) >= 1) return answers;
+  }
+}
 
-// The cases. An adherent answers 60 of its ideology's known positions, a fifth nudged one notch; a mild
-// adherent answers the same, but strong answers soften and a third become "Neither"; a mixed taker
-// answers 30 known positions of each of two ideologies; a mostly-neutral taker answers 60 random
-// statements, mostly 0 and ±1.
+// The cases. An adherent answers as its ideology does; a mild one softens the strong answers and turns a third
+// into "Neither"; a mixed taker holds two ideologies' positions, either one's where both have one; a
+// mostly-neutral taker answers everything, mostly 0 and ±1.
 const shownIds = new Set(IDEOLOGIES.map((i) => i.id));
 function cases(drawn) {
   const out = [];
@@ -55,41 +81,27 @@ function cases(drawn) {
   const sample = drawn ? drawn.sample.filter((id) => shownIds.has(id)) : pick(IDEOLOGIES.map((i) => i.id).sort(), 40);
   reseed(2);
   const pairs = drawn ? drawn.pairs.filter((p) => p.every((id) => shownIds.has(id))) : null;
+  const add = (suite, label, expect, view) => out.push({ suite, label, expect, answers: takeQuiz(view) });
   for (const id of sample) {
-    const f = firm(id);
-    const known = f.flatMap((v, j) => (v == null ? [] : [j]));
-    const asked = pick(known, Math.min(60, known.length));
-    const adherent = Array(n).fill(null), mild = Array(n).fill(null);
-    for (const j of asked) {
-      adherent[j] = rand() < 0.2 ? clamp(f[j] + (rand() < 0.5 ? -1 : 1)) : f[j];
-      mild[j] = rand() < 1 / 3 ? 0 : Math.sign(f[j]) * Math.min(1, Math.abs(f[j]));
-    }
-    out.push({ suite: "adherent", label: `adherent of ${id}`, expect: [id], answers: adherent });
-    out.push({ suite: "mild", label: `mild adherent of ${id}`, expect: [id], answers: mild });
+    const f = firm(id), label = `mild adherent of ${id}`;
+    add("adherent", `adherent of ${id}`, [id], (j) => f[j]);
+    add("mild", label, null, (j) => (f[j] == null ? null : chance(label, j) < 1 / 3 ? 0 : Math.sign(f[j]) * Math.min(1, Math.abs(f[j]))));
   }
   reseed(3);
   const usedPairs = pairs || Array.from({ length: 20 }, () => pick(IDEOLOGIES.map((i) => i.id).sort(), 2));
-  reseed(6);
   for (const [a, b] of usedPairs) {
-    const fa = firm(a), fb = firm(b);
-    const answers = Array(n).fill(null);
-    for (const j of pick(fa.flatMap((v, j) => (v == null ? [] : [j])), 30)) answers[j] = fa[j];
-    for (const j of pick(fb.flatMap((v, j) => (v == null ? [] : [j])), 30)) if (answers[j] == null) answers[j] = fb[j];
-    out.push({ suite: "mixed", label: `mixed ${a} + ${b}`, expect: [a, b], answers });
+    const fa = firm(a), fb = firm(b), label = `mixed ${a} + ${b}`;
+    add("mixed", label, null, (j) => (fa[j] == null ? fb[j] : fb[j] == null || chance(label, j) < 0.5 ? fa[j] : fb[j]));
   }
-  reseed(4);
   for (let k = 0; k < 20; k++) {
-    const answers = Array(n).fill(null);
-    for (const j of pick([...Array(n).keys()], 60)) { const r = rand(); answers[j] = r < 0.5 ? 0 : r < 0.75 ? -1 : r < 0.95 ? 1 : (rand() < 0.5 ? -2 : 2); }
-    out.push({ suite: "neutral", label: `mostly-neutral taker ${k + 1}`, expect: null, answers });
+    const label = `mostly-neutral taker ${k + 1}`;
+    add("neutral", label, null, (j) => { const r = chance(label, j); return r < 0.5 ? 0 : r < 0.75 ? -1 : r < 0.95 ? 1 : r < 0.975 ? -2 : 2; });
   }
-  // A secular-only taker: Secularism's known positions (it isn't shown) and 25 "Neither" answers.
-  reseed(5);
+  // A secular-only taker: Secularism's known positions (it isn't shown), and "Neither" on a quarter of the rest.
   const sec = firm("secularism");
   for (let k = 0; k < 5; k++) {
-    const answers = sec.slice();
-    for (const j of pick(answers.flatMap((v, j) => (v == null ? [j] : [])), 25)) answers[j] = 0;
-    out.push({ suite: "secular", label: `secular-only taker ${k + 1}`, expect: ["secular-humanism", "secular-liberalism"], answers });
+    const label = `secular-only taker ${k + 1}`;
+    add("secular", label, null, (j) => (sec[j] != null ? sec[j] : chance(label, j) < 0.25 ? 0 : null));
   }
   if (fs.existsSync(LINKS)) {
     for (const line of fs.readFileSync(LINKS, "utf8").split("\n")) {
@@ -113,7 +125,8 @@ const drawnCases = cases(process.argv.includes("--save") ? null : savedBase && s
 const { PEOPLE } = require(path.join(ROOT, "people.js"));
 const people = PEOPLE.map((x) => ({ ...x, profile: x.profile.slice(0, n) }));
 const personName = Object.fromEntries(PEOPLE.map((x) => [x.id, x.name]));
-const results = drawnCases.map((c) => ({ ...c, top: rank(ideos, c.answers).slice(0, 5).map((r) => r.id),
+const unfinished = drawnCases.filter((c) => !c.answers);
+const results = drawnCases.filter((c) => c.answers).map((c) => ({ ...c, top: rank(ideos, c.answers).slice(0, 5).map((r) => r.id),
   people: matchPeople(shipped, c.answers, people).slice(0, 5).map((x) => x.id) }));
 
 // --rank <id>: where that ideology ranks for each suite's takers (median), to see a change below the top.
@@ -127,13 +140,14 @@ if (arg("--rank")) {
   }
 }
 
-const suites = [...new Set(results.map((r) => r.suite))];
+const suites = [...new Set(drawnCases.map((r) => r.suite))];
 for (const s of suites) {
   const rs = results.filter((r) => r.suite === s);
   const scored = rs.filter((r) => r.expect);
   const top1 = scored.filter((r) => r.expect.includes(r.top[0])).length;
   const top3 = scored.filter((r) => r.top.slice(0, 3).some((id) => r.expect.includes(id))).length;
-  console.log(`  ${s.padEnd(9)} ${rs.length} takers${scored.length ? `: expected match first ${top1}/${scored.length}, in top 3 ${top3}/${scored.length}` : ""}`);
+  const short = unfinished.filter((c) => c.suite === s).length;
+  console.log(`  ${s.padEnd(9)} ${rs.length} takers${short ? ` (${short} more ran out of statements before Done)` : ""}${scored.length ? `: own ideology first ${top1}/${scored.length}, in top 3 ${top3}/${scored.length}` : ""}`);
 }
 
 // --out <file>: write each taker's top 5 for the saved takers, to compare two versions taker by taker.
