@@ -637,7 +637,7 @@
     "wages-fall-to-bare-minimum": {"value":null,"sources":[],"rationale":""},
     "war-builds-character": {"value":null,"rationale":"","sources":[]},
     "war-by-public-vote": {"value":null,"sources":[],"rationale":""},
-    "war-morally-wrong": {"value":1,"rationale":"Hervé says \"whoever may be the apparent aggressor, we will not fight\" and proposes \"Insurrection Rather Than War!\", and his book says \"Nous ne nous battrons donc pas pour défendre les patries actuelles\" and \"nous n'admettons qu'une seule guerre\", while excepting civil or class war, which he calls \"the only sort of war which can possibly be of any advantage to us\".","sources":["s6","s8"]},
+    "war-morally-wrong": {"value":0,"sources":["s6","s8"],"rationale":"The sources lean both ways on defensive war. Hervé says workers will not fight whoever the aggressor, preferring insurrection to war, but also says a socialist country is worth defending against aggression and that workers will fight to defend the socialist regime. Two passages on the same question lean opposite ways, so 0."},
     "wealth-concentration-endangers-liberty": {"value":1,"rationale":"Hervé says political liberties 'seem to us illusory, so long as we are economic serfs'.","sources":["s6"]},
     "welfare-for-citizens": {"value":null,"sources":[],"rationale":""},
     "widespread-small-property": {"value":null,"sources":[],"rationale":""},
@@ -694,6 +694,14 @@
       "reviewedAt": "2026-12-16",
       "answered": 5,
       "nulls": 6
+    },
+    {
+      "kind": "check-backfill",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-16",
+      "kept": 4,
+      "changed": 1,
+      "nulled": 0
     }
   ],
   "passes": [
