@@ -313,7 +313,7 @@
     "god-not-male": {"value":null,"rationale":"","sources":[]},
     "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
-    "government-production-fills-gaps": {"value":0,"rationale":"Two passages in the same account lean opposite ways: the state should itself bring about the main production in key sectors (\"C’est son rôle d’amener lui-même la principale production\"), while the programme wants a free sector \"aussi étendu que possible\".","sources":["s8"]},
+    "government-production-fills-gaps": {"value":-1,"sources":["s8"],"rationale":"Nelidoff's account has the state itself bring about the main production in key sectors and exercise economic direction, which rejects limiting state production to needs private firms leave unmet: disagree, -1. The passage on a free sector 'aussi étendu que possible' does not address the state's role in gaps, so it doesn't make a 0 on this statement."},
     "gradual-change": {"value":null,"rationale":"","sources":[]},
     "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":null,"rationale":"","sources":[]},
@@ -531,7 +531,7 @@
     "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
     "racial-pride": {"value":null,"rationale":"","sources":[]},
     "racial-segregation-law": {"value":null,"rationale":"","sources":[]},
-    "racial-superiority": {"value":-2,"rationale":"The 1958 Constitution, article 1, says France \"shall ensure the equality of all citizens before the law, without distinction of origin, race or religion.\"","sources":["s1"]},
+    "racial-superiority": {"value":null,"sources":[],"rationale":""},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
     "reason-over-faith": {"value":null,"rationale":"","sources":[]},
@@ -766,6 +766,14 @@
       "reviewedAt": "2026-12-16",
       "answered": 6,
       "nulls": 8
+    },
+    {
+      "kind": "check-backfill",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-16",
+      "kept": 4,
+      "changed": 1,
+      "nulled": 1
     }
   ],
   "rules": 7,
