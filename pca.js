@@ -357,10 +357,12 @@ function fitScale(model) {
   return model.span;
 }
 
-// The distance a finished quiz can't tell from the same place: what bars at Done's average (DONE.mean) put between
-// two identical sets of views. One allowance for everyone, not each list's own bars: those would put nearly the
+// The distance the quiz can't tell from the same place: what bars averaging ±SAME_BAR put between two identical sets
+// of views. (Done's average when the percentage was set; kept when Done was lowered to ±1.5, since the bars are too
+// narrow, so the percentages didn't move.) One allowance for everyone, not each list's own bars: those would put nearly the
 // whole catalog at 100% for a thinly sourced ideology, and make A's match with B differ from B's with A.
-const sameDistance = (model) => DONE.mean * Math.sqrt(matchLines(model));
+const SAME_BAR = 2;
+const sameDistance = (model) => SAME_BAR * Math.sqrt(matchLines(model));
 
 // A distance as a similarity: 100% within sameDistance, 0% as far apart as any two clearly placed ideologies, or
 // further. Without the allowance, someone sharing an ideology's every view read as an 88% match, only because the
@@ -380,7 +382,9 @@ const similarity = (model, d) => {
 // The average decides: the selector narrows the widest line, so the widest-bar limit is a floor for a
 // lopsided set. Doubled to ±4 / ±2 on 2026-12-07 (Brandon), with the noise and spread measured on the
 // answered cells: the bars came out 2.6x wider, and ±2 / ±1 would have taken 128 statements.
-const DONE = { widest: 4, mean: 2 };
+// The average lowered to ±1.5 on 2026-12-16 (Brandon), about 60 statements instead of 39, until there is a better
+// measure than the bars: they are too narrow when the quiz stops, and a taker's top match still changed after 45 answers.
+const DONE = { widest: 4, mean: 1.5 };
 function doneGap(ctx, variances, done = DONE) {
   const bars = variances.map(Math.sqrt);
   return Math.max(Math.max(...bars) / done.widest, bars.reduce((t, b) => t + b, 0) / bars.length / done.mean);

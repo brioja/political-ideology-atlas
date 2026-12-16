@@ -91,7 +91,7 @@ person's own words and record, and a statement with no reliable evidence is `nul
   positions alone) never hides it: an uncertain line counts for less in the distance. The rule is the same for
   ideologies, people and AI models. Only the maps and line strips leave out a place whose bar is over
   ±4 on the axis drawn (`DRAWN_BAR`), so one far-off dot doesn't squash the rest. The quiz says you're done once no
-  bar is wider than ±4 and they average at most ±2 (`DONE`); it picks each next statement to bring the
+  bar is wider than ±4 and they average at most ±1.5 (`DONE`); it picks each next statement to bring the
   bars closest to that (`nextQuestion`). There is no other bar: nothing
   compares a list of answers with the gap between neighbouring ideologies, and people are held to
   the same rule as ideologies (2026-10-31).

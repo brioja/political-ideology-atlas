@@ -11,7 +11,7 @@ const fold = (s) => String(s).normalize("NFD").replace(/[\u0300-\u036f]/g, "").t
 const model = typeof MODEL !== "undefined" ? modelFromParts(IDEOLOGIES, MODEL, typeof PLACEMENT !== "undefined" ? PLACEMENT : null) : buildModel(IDEOLOGIES);
 // The progress bar weighs its stretches by the quiz's length (placementProgress): the build worked it out.
 if (typeof DONE_STATEMENTS !== "undefined") seedStatementsToDone(model, DONE_STATEMENTS);
-// Once the answers place you on every dividing line (no bar wider than ±4, ±2 on average: DONE; placementProgress
+// Once the answers place you on every dividing line (no bar wider than ±4, ±1.5 on average: DONE; placementProgress
 // in pca.js, which the next-question selector aims at too), the quiz says you're done, whether or not
 // your top match has stopped moving: someone between two ideologies may never settle and would
 // otherwise answer every statement.
@@ -199,11 +199,12 @@ function flagTint(ideo) {
 }
 
 // A tiny map beside a name: where the ideology sits on the first two dividing lines (across and up,
-// as on the big map), scaled to the furthest ideology on each.
+// as on the big map), scaled to the furthest drawn ideology on each. Every ideology gets its dot, however
+// uncertain its place (unlike the big map: Brandon, 2026-12-16); one past the scale sits at the edge.
 const GLYPH_LIM = [0, 1].map((k) => Math.max(...drawnOn(model.ideologies, k).map((i) => Math.abs(i.scores[k] || 0))) || 1);
 function posGlyph(ideo, size = 18) {
-  const x = 8 + ((ideo.scores[0] || 0) / GLYPH_LIM[0]) * 5, y = 8 - ((ideo.scores[1] || 0) / GLYPH_LIM[1]) * 5, drawn = drawnOn([ideo], 0, 1).length;
-  return `<svg class="swatch-mark" width="${size}" height="${size}" viewBox="0 0 16 16" aria-hidden="true"><rect x="0.75" y="0.75" width="14.5" height="14.5" rx="3" fill="none" stroke="var(--line)" stroke-width="1.5"></rect>${drawn ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="var(--ink)"></circle>` : ""}</svg>`;
+  const at = (k) => 5 * Math.max(-1, Math.min(1, (ideo.scores[k] || 0) / GLYPH_LIM[k])), x = 8 + at(0), y = 8 - at(1);
+  return `<svg class="swatch-mark" width="${size}" height="${size}" viewBox="0 0 16 16" aria-hidden="true"><rect x="0.75" y="0.75" width="14.5" height="14.5" rx="3" fill="none" stroke="var(--line)" stroke-width="1.5"></rect><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="var(--ink)"></circle></svg>`;
 }
 
 const pct = (x) => `${Math.round(x * 100)}%`;
