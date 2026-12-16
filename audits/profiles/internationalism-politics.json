@@ -637,7 +637,7 @@
     "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
     "war-builds-character": {"value":null,"rationale":"","sources":[]},
     "war-by-public-vote": {"value":1,"rationale":"Hobson objects that peoples are asked to fight a war yet get no say in it: \"Their aid is only invited for one supreme act of foreign policy — war,\" and \"little information and no power of decision were vouchsafed to them.\" He argues for democratic control of foreign policy but does not name a public vote on war as the means.","sources":["s7"]},
-    "war-morally-wrong": {"value":0,"rationale":"Hobson speaks of \"The absolute strength of the rational and moral case against war and militarism,\" while Britannica says that in general \"liberal internationalists regard violence as the policy of last resort,\" which leaves force open, self-defence included. The two passages lean opposite ways.","sources":["s7","s17"]},
+    "war-morally-wrong": {"value":-1,"sources":["s7"],"rationale":"Hobson holds that international law needs a backing of armed force and that such force would be used for repelling invasions, so he accepts armed defence against outsiders and leans against the statement. The Britannica passage on violence as a last resort is about liberal internationalism, which the scope excludes, so it does not bear on this subject; the 'absolute strength of the rational and moral case against war' line is about war in general and does not address self-defence. Value -1, not -2, as the position is stated in passing rather than forcefully."},
     "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
     "welfare-for-citizens": {"value":null,"rationale":"","sources":[]},
     "widespread-small-property": {"value":null,"rationale":"","sources":[]},
@@ -752,6 +752,14 @@
       "reviewedAt": "2026-12-16",
       "answered": 3,
       "nulls": 8
+    },
+    {
+      "kind": "check-backfill",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-16",
+      "kept": 2,
+      "changed": 1,
+      "nulled": 0
     }
   ]
 }
