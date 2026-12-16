@@ -176,7 +176,7 @@ for (const ideo of IDEOLOGIES) {
 // The uncertainty rule (Brandon, 2026-10-31): a record is placed only when every real line is mostly
 // known. Precision on one line never makes up for another left unknown; which statements are answered
 // decides it, never the answers, so a "Neither" (0) narrows a line like any answer while silence
-// (null) leaves it as unknown as before; and every line counts in full in a distance.
+// (null) leaves it as unknown as before. In a distance a line counts by how precisely both are placed on it.
 {
   const pca = require("./pca.js");
   const ctx = shipped.placement, n = QUESTIONS.length, k = ctx.k;
@@ -195,8 +195,17 @@ for (const ideo of IDEOLOGIES) {
   const bars = (x) => pca.lineBars(ctx, pca.answeredIndexes(Array.from({ length: n }, (_, q) => (q === j ? x : 2)))); // the rest answered
   assert(bars(0)[1] < bars(null)[1], "a 'Neither' answer doesn't narrow its line");
   assert.deepStrictEqual(bars(0), bars(2), "line precision depends on the answer, not only on which statements are answered");
-  const at = Array(k).fill(0);
-  at.forEach((_, L) => assert.strictEqual(pca.distance({ at }, { at: at.map((_, i) => (i === L ? 9 : 0)) }), 9, `line ${L + 1} doesn't count in full in a distance`));
+  // Weighted by 1 / (bar² + bar²), as shares: equal bars count every line in full, a wide bar lowers its
+  // own line and raises the others, and a place unsure everywhere is neither closer nor further.
+  const spot = (gap, bar) => ({ at: Array.from({ length: k }, (_, i) => gap(i)), bars: Array.from({ length: k }, (_, i) => bar(i)) });
+  const near = (x, y) => Math.abs(x - y) < 1e-9;
+  for (let L = 0; L < k; L++) {
+    const origin = spot(() => 0, () => 2), off = (bar) => spot((i) => (i === L ? 9 : 0), bar);
+    assert(near(pca.distance(origin, off(() => 2)), 9), `line ${L + 1} doesn't count in full between equally sure places`);
+    assert(near(pca.distance(origin, off(() => 6)), 9), "a place unsure on every line matches closer or further for it");
+    assert(pca.distance(origin, off((i) => (i === L ? 6 : 2))) < 9, `an unsure place on line ${L + 1} doesn't lower its weight`);
+    assert(pca.distance(origin, off((i) => (i === L ? 2 : 6))) > 9, `line ${L + 1} doesn't gain weight when the others are unsure`);
+  }
 }
 // Each shown ideology ships its place on the lines and its bars on each (build.js), so the page
 // doesn't work them out. (Rounded, so an ideology sits within 1e-5 of itself, not exactly on it.)

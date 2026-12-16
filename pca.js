@@ -265,13 +265,14 @@ const answeredIndexes = (answers) => answers.flatMap((x, j) => (x == null ? [] :
 // not a default (test.js checks it). Placement reads the real lines from the answered statements
 // only (see locate), and until they give every line a finite bar there is no position at all.
 //
-// Every real line counts in full. Both lists are placed on all of them (placed()), so no line is
-// unknown, and how far a place may be off is told by its bars (lineBars), never by the distance. Until
-// 2026-12-16 each line was multiplied by how reliably both lists were placed on it, meant for lines
-// nobody had answered; those can no longer reach a distance, and what was left made less certain
-// ideologies look closer for the same gap (Brandon).
+// Each real line counts by how precisely the two places are known on it: 1 / (bar² + bar²), the
+// inverse of the variance of the gap between them, so a gap on a line either list is barely placed on says less. The
+// weights are shares of their total (distance), so an uncertain place is neither a bonus nor a penalty:
+// the lines it is surer of count for more instead. Nothing is tuned: the bars are the ones drawn
+// (lineBars). An earlier weight (until 2026-12-16) multiplied each gap by a reliability without dividing by the
+// total, which made less certain ideologies look closer for the same gap (Brandon).
 
-// Where a list of answers sits on the real lines (`at`), or null until no line's bar is infinite
+// Where a list of answers sits on the real lines (`at`) and its bar on each (`bars`), or null until no line's bar is infinite
 // (placed()). The place comes from the answers alone (fromAnswers), with no baseline pulling it toward
 // the middle, so a list can sit past the furthest ideology on a line (Brandon, 2026-12-06: the
 // baseline's pull at Done was 20-30% on the first lines, and someone 1.5x past the furthest ideology
@@ -279,7 +280,8 @@ const answeredIndexes = (answers) => answers.flatMap((x, j) => (x == null ? [] :
 function locate(model, answers) {
   const known = answeredIndexes(answers), ctx = placementOf(model);
   if (!placed(ctx, known)) return null;
-  return { at: fromAnswers(ctx, known, answers.map((x, j) => (x == null ? null : x - model.mean[j]))) }; // only `known` is read
+  return { at: fromAnswers(ctx, known, answers.map((x, j) => (x == null ? null : x - model.mean[j]))), // only `known` is read
+    bars: lineBars(ctx, known) };
 }
 // Whether the answered statements give every real line a finite bar: the one condition for having a
 // place at all (results, "Results so far", rankings, an ideology's or person's place).
@@ -304,9 +306,9 @@ function lineSpread(model, record) {
 }
 // Where a list of answers sits on the real lines, or null until placed (locate).
 const place = (model, answers) => { const l = locate(model, answers); return l && l.at; };
-// A list of answers as shipped by the build (ideologies in IDEOLOGIES, people in PEOPLE carry `at`, so
+// A list of answers as shipped by the build (ideologies in IDEOLOGIES, people in PEOPLE carry `at` and `bars`, so
 // the page doesn't work it out for each; test.js checks they are current), or located here.
-const located = (model, r) => (r.at ? { at: r.at } : locate(model, r.profile));
+const located = (model, r) => (r.at && r.bars ? { at: r.at, bars: r.bars } : locate(model, r.profile));
 // Scores on every component the model has, for drawing: the real lines from the answers (place());
 // components past them aren't placed (0, their middle). The page draws only real lines, so that is
 // only ever a model built here with every component (buildModel), whose extra scores nothing reads.
@@ -317,13 +319,18 @@ function positions(model, answers, at = place(model, answers)) {
   return out;
 }
 
-// The distance between two located lists of answers (locate): Euclidean on the real lines, every line
-// counted in full. No position is no basis for a match.
+// The distance between two located lists of answers (locate): Euclidean on the real lines, each gap
+// weighted by how precisely both are placed on that line (above). Scaled to the number of lines, so two
+// lists equally sure of every line are as far apart as unweighted. No position is no basis for a match.
 function distance(a, b) {
   if (!a || !b) return Infinity;
-  let s = 0;
-  for (let k = 0; k < a.at.length; k++) s += (a.at[k] - b.at[k]) ** 2;
-  return Math.sqrt(s);
+  let s = 0, total = 0;
+  for (let k = 0; k < a.at.length; k++) {
+    const w = 1 / (a.bars[k] ** 2 + b.bars[k] ** 2);
+    s += w * (a.at[k] - b.at[k]) ** 2;
+    total += w;
+  }
+  return Math.sqrt((s / total) * a.at.length);
 }
 
 // The distances from a set of answers to each of `places` (located lists of answers, such as a model's
@@ -710,9 +717,10 @@ function uncertainty(ctx, profile) {
 }
 
 // How far off a distance may be from placement error alone, for a list of answers with positions on
-// `knownIdx`: its bars on every line together (s² = Σ bar²). For every statement answered: the closest
-// two ideologies can be and still be told apart (build.js).
-const distanceSpread = (ctx, knownIdx) => Math.sqrt(barVariances(ctx, knownIdx).reduce((t, v) => t + v, 0));
+// `knownIdx`: its variance on every line, each weighted as distance() does between two such lists
+// (w = 1 / bar², so s² = lines² / Σ 1 / bar²). For every statement answered: the closest two ideologies
+// can be and still be told apart (build.js).
+const distanceSpread = (ctx, knownIdx) => ctx.k / Math.sqrt(barVariances(ctx, knownIdx).reduce((t, v) => t + 1 / v, 0));
 
 // Describes an axis by the statements that load on it most and the ideologies at each end.
 function describeAxis(model, index, questions, count = 3) {
