@@ -20,8 +20,8 @@ showing the ranges each option gives.
 
 ## Error bars instead of a dot (idea, 2026-10-31)
 
-Show the taker's place on each dividing line as a range, not a point: `lineStats` in pca.js gives
-each line's variance, so ±1 SD is available already. A line with nothing answered shows as wide as
+Show the taker's place on each dividing line as a range, not a point: `lineBars` in pca.js gives
+each line's ±1 SD already. A line with nothing answered shows as wide as
 the ideologies' whole spread there and narrows as statements on it are answered. First as a
 debugging view; whether takers see it is open.
 

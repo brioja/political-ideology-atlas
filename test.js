@@ -120,7 +120,7 @@ if (!PEOPLE_ONLY) {
   assert(!bad.length, `"What it stands for" is missing or not from stated positions (run a full build): ${bad.slice(0, 5).join(", ")}`);
 }
 // Silence is never scored: fit is distance on the real lines, placed from the answered statements only
-// (posterior in pca.js), so a statement with no known position (null) is neither "Neither" nor
+// (fromAnswers in pca.js), so a statement with no known position (null) is neither "Neither" nor
 // disagreement (a decision; see audits/AUDIT_RULES.md). With nothing answered there is no basis: no
 // position, no ranking. And the model reads an ideology's null as null.
 {
@@ -176,8 +176,7 @@ for (const ideo of IDEOLOGIES) {
 // The uncertainty rule (Brandon, 2026-10-31): a record is placed only when every real line is mostly
 // known. Precision on one line never makes up for another left unknown; which statements are answered
 // decides it, never the answers, so a "Neither" (0) narrows a line like any answer while silence
-// (null) leaves it as unknown as before; and a line a record says nothing about adds nothing to a
-// distance.
+// (null) leaves it as unknown as before; and every line counts in full in a distance.
 {
   const pca = require("./pca.js");
   const ctx = shipped.placement, n = QUESTIONS.length, k = ctx.k;
@@ -192,24 +191,22 @@ for (const ideo of IDEOLOGIES) {
   assert(alone.some((u, L) => u.bars[L] <= u.maxBar), "no line's own statements pin that line");
   assert(alone.every((u) => !u.placed), "answering one line's statements alone passes the uncertainty rule");
   assert(pca.lineBars(ctx, []).every((b) => b === Infinity), "a line with nothing answered has a finite error bar");
-  const j = lineOf.indexOf(1), none = Array(n).fill(null);
-  const stats = (x) => pca.lineStats(ctx, pca.answeredIndexes(none.map((_, q) => (q === j ? x : null))));
-  assert(stats(0)[1].variance < stats(null)[1].variance, "a 'Neither' answer doesn't narrow its line");
-  assert.deepStrictEqual(stats(0), stats(2), "line precision depends on the answer, not only on which statements are answered");
-  assert.deepStrictEqual(stats(null), pca.lineStats(ctx, []), "silence narrows a line");
-  const at = Array(k).fill(0), far = at.map((_, i) => (i === k - 1 ? 9 : 0)), sure = at.map((_, i) => (i === k - 1 ? 0 : 1));
-  assert.strictEqual(pca.distance({ at, reliability: sure }, { at: far, reliability: at.map(() => 1) }), 0, "a line a record says nothing about adds to the distance");
+  const j = lineOf.indexOf(1);
+  const bars = (x) => pca.lineBars(ctx, pca.answeredIndexes(Array.from({ length: n }, (_, q) => (q === j ? x : 2)))); // the rest answered
+  assert(bars(0)[1] < bars(null)[1], "a 'Neither' answer doesn't narrow its line");
+  assert.deepStrictEqual(bars(0), bars(2), "line precision depends on the answer, not only on which statements are answered");
+  const at = Array(k).fill(0);
+  at.forEach((_, L) => assert.strictEqual(pca.distance({ at }, { at: at.map((_, i) => (i === L ? 9 : 0)) }), 9, `line ${L + 1} doesn't count in full in a distance`));
 }
-// Each shown ideology ships its place on the lines and its reliability on each (build.js), so the page
+// Each shown ideology ships its place on the lines and its bars on each (build.js), so the page
 // doesn't work them out. (Rounded, so an ideology sits within 1e-5 of itself, not exactly on it.)
 {
   const pca = require("./pca.js");
-  const fresh = modelFromParts(IDEOLOGIES.map(({ at, reliability, ...i }) => i), MODEL, PLACEMENT).ideologies;
-  const stale = IDEOLOGIES.filter((i, n) => !i.at || !i.reliability
+  const fresh = modelFromParts(IDEOLOGIES.map(({ at, ...i }) => i), MODEL, PLACEMENT).ideologies;
+  const stale = IDEOLOGIES.filter((i, n) => !i.at
     || fresh[n].at.some((x, k) => Math.abs(x - i.at[k]) > 1e-5)
-    || fresh[n].reliability.some((x, k) => Math.abs(x - i.reliability[k]) > 1e-4)
     || !i.bars || pca.lineBars(shipped.placement, pca.answeredIndexes(i.profile)).some((b, k) => Math.abs(b - (i.bars[k] ?? Infinity)) > 1e-4)).map((i) => i.id);
-  assert(!stale.length, `data.js's ideology places, reliabilities or bars are stale (run a full build): ${stale.slice(0, 5).join(", ")}`);
+  assert(!stale.length, `data.js's ideology places or bars are stale (run a full build): ${stale.slice(0, 5).join(", ")}`);
 }
 // The quiz's progress (placementProgress) only grows as answers come in.
 {
@@ -289,17 +286,16 @@ const people = judged(lib.PEOPLE_DIR, lib.peopleCatalog());
   const misjudged = people.filter(({ p, r }) => r.placed !== listed.has(p.id)).map(({ p }) => p.id);
   assert(!misjudged.length, `people.js doesn't match the uncertainty judge (run node scripts/build.js --people): ${misjudged.join(", ")}`);
 }
-// Each person ships their place on the lines and reliability on each, as ideologies do.
+// Each person ships their place on the lines and bars on each, as ideologies do.
 {
   const pca = require("./pca.js");
   const { PEOPLE } = require("./people.js");
   const stale = PEOPLE.filter((p) => {
     const l = pca.locate(shipped, p.profile.slice(0, QUESTIONS.length));
-    return !p.at || !p.reliability || l.at.some((x, k) => Math.abs(x - p.at[k]) > 1e-5)
-      || l.reliability.some((x, k) => Math.abs(x - p.reliability[k]) > 1e-4)
+    return !p.at || l.at.some((x, k) => Math.abs(x - p.at[k]) > 1e-5)
       || !p.bars || pca.lineBars(shipped.placement, pca.answeredIndexes(p.profile.slice(0, QUESTIONS.length))).some((b, k) => Math.abs(b - (p.bars[k] ?? Infinity)) > 1e-4);
   }).map((p) => p.id);
-  assert(!stale.length, `people.js's places, reliabilities or bars are stale (run node scripts/build.js --people): ${stale.slice(0, 5).join(", ")}`);
+  assert(!stale.length, `people.js's places or bars are stale (run node scripts/build.js --people): ${stale.slice(0, 5).join(", ")}`);
 }
 console.log(`Uncertainty: ${people.filter((x) => x.r.placed).length}/${people.length} audited people are placed on every line; ` +
   `${controls.filter((x) => !x.p.borderline && !x.r.placed).length}/${controls.filter((x) => !x.p.borderline).length} controls correctly excluded.`);

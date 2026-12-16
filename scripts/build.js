@@ -253,7 +253,7 @@ const labels = lines.slice(0, SHOWN).map((c, i) => {
 // shipped placement context (below), which every distance measures with.
 const onLandscape = (ideos) => modelFromParts(ideos, { mean: landscape.mean, components: rotatedLines, kept: landscape.kept, realLines: meaningful }, shippedPlacement);
 // The one placement context (lines and noise), judged on the rotated lines matching uses: it judges
-// the uncertainty of ideologies and people (scripts/lib.js), weighs each line in every distance and
+// the uncertainty of ideologies and people (scripts/lib.js) and
 // tells a taker how far they're placed, and data.js ships it as PLACEMENT.
 const shippedPlacement = landscape && judgeParts(placementContext(landscape, { rotated: rotatedLines, noise: measuredNoise }));
 const judge = shippedPlacement && judgeFrom(shippedPlacement, statements.map((s) => s.id));
@@ -334,11 +334,10 @@ function writePeople(model, order, slots, judge = undefined) {
   people.splice(0, people.length, ...people.filter((p) => kept.has(p.id)));
   disambiguate(people);
   peopleAliases(people, model.ideologies);
-  // Each person's place on the lines, reliability and bars on each, as ideologies ship theirs.
+  // Each person's place on the lines and bars on each, as ideologies ship theirs.
   for (const p of people) {
     const l = locate(model, p.profile);
     p.at = l.at.map(r6);
-    p.reliability = l.reliability.map(r4);
     p.bars = barsOf(model.placement, p.profile);
   }
   models -= dropped.filter((p) => p.kind === "model").length;
@@ -388,12 +387,11 @@ const shippedModel = {
   labels,
   realLines: meaningful,
 };
-// Each shown ideology's place on the shipped lines, its reliability on each (locate in pca.js) and its
+// Each shown ideology's place on the shipped lines (locate in pca.js) and its
 // bars (lineBars: how far the place may be off, as drawn), so the page doesn't work them out for every
 // ideology at load; people.js ships people's the same way.
 modelFromParts(included, shippedModel, shippedPlacement).ideologies.forEach((i, k) => {
   included[k].at = i.at.map(r6);
-  included[k].reliability = i.reliability.map(r4);
   included[k].bars = barsOf(judge.ctx, i.profile);
 });
 // The similarity scale's 0% end (fitScale in pca.js): the widest distance between two shown ideologies.

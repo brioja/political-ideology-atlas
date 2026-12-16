@@ -256,7 +256,7 @@ const answeredIndexes = (answers) => answers.flatMap((x, j) => (x == null ? [] :
 // ---- The fit measure ------------------------------------------------------------------------------
 // Everything that says how close a set of answers is to a profile is here, implemented once:
 // placement (answers -> a position), the distance between two positions, the similarity scale
-// (0-100%) and how precisely the answers place you (lineStats, which also drives the quiz's
+// (0-100%) and how precisely the answers place you (lineBars, which also drive the quiz's
 // next-question selector and "Done"). Every ranking (match(), topMatch(), matchPeople(), the Compare
 // page), the selector and its progress go through these functions only, so changing the measure here
 // changes them all together and they cannot drift apart.
@@ -265,25 +265,21 @@ const answeredIndexes = (answers) => answers.flatMap((x, j) => (x == null ? [] :
 // not a default (test.js checks it). Placement reads the real lines from the answered statements
 // only (see locate), and until they give every line a finite bar there is no position at all.
 //
-// Each line counts as far as both lists of answers are placed on it (lineStats' reliability; who is
-// shown and the quiz's Done use the bars, lineBars, the same answers measured without the baseline). A line a list says nothing
-// about would otherwise sit at its middle by default and count in full, as if it were moderate there:
-// someone placed only on economics would match whoever sits mid-way on religion. Weighted by
-// precision, it counts for nothing until it is answered, so ideologies that differ only there stay
-// tied, and the next-question selector asks about it because they disagree there.
+// Every real line counts in full. Both lists are placed on all of them (placed()), so no line is
+// unknown, and how far a place may be off is told by its bars (lineBars), never by the distance. Until
+// 2026-12-16 each line was multiplied by how reliably both lists were placed on it, meant for lines
+// nobody had answered; those can no longer reach a distance, and what was left made less certain
+// ideologies look closer for the same gap (Brandon).
 
-// Where a list of answers sits on the real lines (`at`) and how reliably on each (`reliability`, 0 for
-// a line it says nothing about to 1 for a line it pins down), or null until no line's bar is infinite
+// Where a list of answers sits on the real lines (`at`), or null until no line's bar is infinite
 // (placed()). The place comes from the answers alone (fromAnswers), with no baseline pulling it toward
 // the middle, so a list can sit past the furthest ideology on a line (Brandon, 2026-12-06: the
 // baseline's pull at Done was 20-30% on the first lines, and someone 1.5x past the furthest ideology
-// showed up next to it). The reliabilities, each line's weight in a distance, still come from the
-// posterior. Ideologies in a model carry both (modelFromParts, buildModel).
+// showed up next to it). Ideologies in a model carry it (modelFromParts, buildModel).
 function locate(model, answers) {
   const known = answeredIndexes(answers), ctx = placementOf(model);
   if (!placed(ctx, known)) return null;
-  const at = fromAnswers(ctx, known, answers.map((x, j) => (x == null ? null : x - model.mean[j]))); // only `known` is read
-  return { at, reliability: lineStats(ctx, known).map((l) => l.reliability) };
+  return { at: fromAnswers(ctx, known, answers.map((x, j) => (x == null ? null : x - model.mean[j]))) }; // only `known` is read
 }
 // Whether the answered statements give every real line a finite bar: the one condition for having a
 // place at all (results, "Results so far", rankings, an ideology's or person's place).
@@ -308,11 +304,10 @@ function lineSpread(model, record) {
 }
 // Where a list of answers sits on the real lines, or null until placed (locate).
 const place = (model, answers) => { const l = locate(model, answers); return l && l.at; };
-// A list of answers as shipped by the build (ideologies in IDEOLOGIES, people in PEOPLE carry `at` and
-// `reliability`, so the page doesn't work them out for each; test.js checks they are current), or
-// located here.
-const located = (model, r) => (r.at && r.reliability ? { at: r.at, reliability: r.reliability } : locate(model, r.profile));
-// Scores on every component the model has, for drawing: the real lines from the posterior (place());
+// A list of answers as shipped by the build (ideologies in IDEOLOGIES, people in PEOPLE carry `at`, so
+// the page doesn't work it out for each; test.js checks they are current), or located here.
+const located = (model, r) => (r.at ? { at: r.at } : locate(model, r.profile));
+// Scores on every component the model has, for drawing: the real lines from the answers (place());
 // components past them aren't placed (0, their middle). The page draws only real lines, so that is
 // only ever a model built here with every component (buildModel), whose extra scores nothing reads.
 function positions(model, answers, at = place(model, answers)) {
@@ -322,12 +317,12 @@ function positions(model, answers, at = place(model, answers)) {
   return out;
 }
 
-// The distance between two located lists of answers (locate): Euclidean on the real lines, each line weighted
-// by how reliably both are placed on it. No position is no basis for a match.
+// The distance between two located lists of answers (locate): Euclidean on the real lines, every line
+// counted in full. No position is no basis for a match.
 function distance(a, b) {
   if (!a || !b) return Infinity;
   let s = 0;
-  for (let k = 0; k < a.at.length; k++) s += a.reliability[k] * b.reliability[k] * (a.at[k] - b.at[k]) ** 2;
+  for (let k = 0; k < a.at.length; k++) s += (a.at[k] - b.at[k]) ** 2;
   return Math.sqrt(s);
 }
 
@@ -563,7 +558,7 @@ function placementContext(model, { lines, rotated, noise: measured } = {}) {
   // lines[i][a]: line i's loading on component a, so a score on line i is Σ_a lines[i][a] · score on a.
   const toLines = rotated ? rotated.slice(0, k).map((r) => comps.map((c) => dot(r.vector, c.vector)))
     : comps.map((_, i) => comps.map((__, a) => (a === i ? 1 : 0)));
-  return withLines({ model, k, noise, spread, lines: toLines });
+  return { model, k, noise, spread, lines: toLines };
 }
 
 // The leftover noise per statement: how far an answer sits from what the real lines predict for it, measured
@@ -599,8 +594,6 @@ function answeredNoise(model, k) {
   return spare ? leftover / spare : 1e-6;
 }
 
-// A placement context with each line's spread before any answer (`prior`: the ideologies' variance
-// along it).
 // How spread out the ideologies are along each of the first k components, measured on the answers they gave:
 // for each pair of statements, the covariance over the ideologies that answered both (divided by how many
 // did, less one), projected on the component (Σ_ij v_i v_j C_ij). The eigenvalues can't serve: the
@@ -627,31 +620,14 @@ function answeredSpread(model, k) {
   });
 }
 
-function withLines(ctx) {
-  ctx.prior = ctx.lines.map((row) => row.reduce((s, x, a) => s + x * x * ctx.spread[a], 0));
-  return ctx;
-}
-
 // The placement context, rebuilt from what the build ships (PLACEMENT in data.js): the page's MODEL
 // carries only the rotated lines, not the unrotated components or the noise level.
 function placementFromParts(parts) {
-  return parts && withLines({ model: { components: parts.components }, k: parts.k, noise: parts.noise,
+  return parts && { model: { components: parts.components }, k: parts.k, noise: parts.noise,
     spread: parts.components.map((c) => c.spread),
-    lines: parts.lines || parts.components.map((_, i) => parts.components.map((__, a) => (a === i ? 1 : 0))) });
+    lines: parts.lines || parts.components.map((_, i) => parts.components.map((__, a) => (a === i ? 1 : 0))) };
 }
 
-// How precisely a list of answers is placed on each real line, with the baseline (Bayesian): before
-// any answer, a position is as spread out as the ideologies are along each component (answeredSpread);
-// each answered statement (`knownIdx`) is a noisy reading of the components it loads on (noise:
-// answeredNoise). The posterior gives, on each line in the
-// order matching uses them, `variance` (expected squared error) and `reliability` (the share of the
-// line's spread the answers account for: 1 - variance / prior). Which statements are answered decides
-// it, not the answers. Matching weighs each line in a distance by it (locate), and so does how far
-// apart two ideologies must be to be told apart (distanceSpread). The place itself, and how far it may
-// be off (drawing, who is shown, "Done"), come from the answers alone (fromAnswers, lineBars).
-function lineStats(ctx, knownIdx) {
-  return posterior(ctx, knownIdx).lines;
-}
 // The posterior covariance on the components, C = (S⁻¹ + AᵀA / noise)⁻¹ (S: answeredSpread), for statements `knownIdx`.
 function posteriorCov(ctx, knownIdx) {
   const { model, k, noise } = ctx;
@@ -717,11 +693,6 @@ function barCov(ctx, knownIdx) {
   return M.map((_, i) => solve(M, M.map((__, j) => (j === i ? 1 : 0))));
 }
 
-function posterior(ctx, knownIdx) {
-  const C = posteriorCov(ctx, knownIdx);
-  return { lines: lineVariances(ctx, C).map((variance, i) => ({ variance, reliability: Math.max(0, 1 - variance / ctx.prior[i]) })) };
-}
-
 // A political ideology or figure takes positions across every dividing line; a list of answers that speaks
 // to only some of them holds opinions, not a full politics, and isn't shown (Brandon, 2026-10-31).
 // Measured by its bars (lineBars), in line units, the units distances are in (Brandon, 2026-11-01):
@@ -742,13 +713,10 @@ function uncertainty(ctx, profile) {
     placed: worst <= MAX_BAR && mean <= MAX_MEAN_BAR };
 }
 
-// How far off a distance may be from placement error alone, for a list of answers with positions on `knownIdx`:
-// on each line its variance, weighted the way distance weighs that line (s² = Σ reliability ·
-// variance). For every statement answered: the closest two ideologies can be and still be told apart
-// (build.js).
-function distanceSpread(ctx, knownIdx) {
-  return Math.sqrt(lineStats(ctx, knownIdx).reduce((t, l) => t + l.reliability * l.variance, 0));
-}
+// How far off a distance may be from placement error alone, for a list of answers with positions on
+// `knownIdx`: its bars on every line together (s² = Σ bar²). For every statement answered: the closest
+// two ideologies can be and still be told apart (build.js).
+const distanceSpread = (ctx, knownIdx) => Math.sqrt(barVariances(ctx, knownIdx).reduce((t, v) => t + v, 0));
 
 // Describes an axis by the statements that load on it most and the ideologies at each end.
 function describeAxis(model, index, questions, count = 3) {
@@ -826,5 +794,5 @@ function decodeShare(s, ids, slots) {
 function distinctiveness(mean, profile, j) { return Math.abs(profile[j] - mean[j]); }
 
 if (typeof module !== "undefined") {
-  module.exports = { STABLE_LINES, shownLines, matchLines, place, locate, isPlaced, positions, posterior, posteriorCov, lineStats, lineSpread, distance, fitTo, fitScale, similarity, topMatch, answeredIndexes, encodeShare, decodeShare, symmetricEigen, covariance, componentsOf, buildModel, modelFromParts, varimax, match, matchPeople, nextQuestion, meaningfulAxes, placementContext, answeredNoise, uncertainty, distanceSpread, lineBars, barVariances, MAX_BAR, MAX_MEAN_BAR, DONE, doneGap, placementFromParts, placementProgress, statementsToDone, seedStatementsToDone, quizOrder, quizMinutes, describeAxis, distinctiveness };
+  module.exports = { STABLE_LINES, shownLines, matchLines, place, locate, isPlaced, positions, posteriorCov, lineSpread, distance, fitTo, fitScale, similarity, topMatch, answeredIndexes, encodeShare, decodeShare, symmetricEigen, covariance, componentsOf, buildModel, modelFromParts, varimax, match, matchPeople, nextQuestion, meaningfulAxes, placementContext, answeredNoise, uncertainty, distanceSpread, lineBars, barVariances, MAX_BAR, MAX_MEAN_BAR, DONE, doneGap, placementFromParts, placementProgress, statementsToDone, seedStatementsToDone, quizOrder, quizMinutes, describeAxis, distinctiveness };
 }
