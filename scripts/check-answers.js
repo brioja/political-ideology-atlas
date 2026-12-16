@@ -3,7 +3,9 @@
 // settles it, checked against the saved copy), change (another value, with a quote) or null (no passage settles it).
 // It looks only at answered statements, never at open ones, and searches nothing new. Haiku costs about 1/40th of
 // Opus, so it pays even if it catches a fraction of the faults.
-//   node scripts/check-answers.js <id> [--people] [--model haiku] [--effort high] [--resumes 3] [--apply]
+//   node scripts/check-answers.js <id> [--people] [--model haiku] [--effort high] [--resumes 3] [--only id,id] [--apply]
+// --only checks just these answers (scripts/backfill.js: the ones it added); its review is a "check-backfill" entry, so
+// the check lanes still owe the audit its full check.
 // The session follows audits/PROMPT_CHECK_ANSWERS.md through scripts/audit-tools.js in check mode (AUDIT_MODE=check:
 // the answers list, the saved copies of the audit's sources, set_verdicts, and the corpora for landing-page sources; no web). Its work goes in
 // scratchpad/check-answers/: <id>.json (the committed audit, copied), <id>.answers.txt (the answers left to check),
@@ -19,12 +21,13 @@ const { spawn } = require("child_process");
 const fs = require("fs"), path = require("path");
 const lib = require("./lib");
 const sv = require("./set-verdicts");
-const HELP = `node scripts/check-answers.js <id> [--people] [--model haiku] [--effort high] [--resumes 3] [--apply]\n`;
-const args = lib.cli(HELP, ["--people", "--model", "--effort", "--resumes", "--apply"]);
+const HELP = `node scripts/check-answers.js <id> [--people] [--model haiku] [--effort high] [--resumes 3] [--only id,id] [--apply]\n`;
+const args = lib.cli(HELP, ["--people", "--model", "--effort", "--resumes", "--only", "--apply"]);
 const arg = (k, d) => { const i = args.indexOf(k); return i > -1 ? args[i + 1] : d; };
-const ID = args.find((a, i) => !a.startsWith("--") && !["--model", "--effort", "--resumes"].includes(args[i - 1]));
+const ID = args.find((a, i) => !a.startsWith("--") && !["--model", "--effort", "--resumes", "--only"].includes(args[i - 1]));
 if (!ID) { console.error(HELP); process.exit(1); }
 const PEOPLE = args.includes("--people"), MODEL = arg("--model", "haiku"), EFFORT = arg("--effort", "high"), RESUMES = +arg("--resumes", 3);
+const ONLY = arg("--only") ? new Set(arg("--only").split(",")) : null;
 const ROOT = lib.ROOT, OUT = path.join(ROOT, "scratchpad", "check-answers");
 const DRAFT = path.join(OUT, `${ID}.json`), DONE = path.join(OUT, `${ID}.done`), LOG = path.join(OUT, "check.log");
 fs.mkdirSync(OUT, { recursive: true });
@@ -40,6 +43,7 @@ if (args.includes("--apply")) {
   let checked = {}; try { checked = JSON.parse(fs.readFileSync(DRAFT + ".answers", "utf8")); } catch {}
   const stale = Object.keys(v).filter((sid) => JSON.stringify(checked[sid]) !== JSON.stringify(a.answers[sid]));
   for (const sid of stale) delete v[sid];
+  if (ONLY) for (const sid of Object.keys(v)) if (!ONLY.has(sid)) delete v[sid];
   if (stale.length) console.log(`${stale.length} verdict(s) left out: their answers changed since the check (${stale.join(", ")})`);
   for (const [sid, x] of Object.entries(v)) {
     const ans = a.answers[sid];
@@ -52,7 +56,7 @@ if (args.includes("--apply")) {
   const n = { kept: 0, changed: 0, nulled: 0 };
   for (const x of Object.values(v)) n[{ keep: "kept", change: "changed", null: "nulled" }[x.verdict]]++;
   let model = MODEL; try { model = fs.readFileSync(DRAFT.replace(/\.json$/, ".model"), "utf8").trim() || MODEL; } catch {}
-  a.reviews = [...(a.reviews || []), { kind: "check-answers", reviewer: `scripts/check-answers.js (${model})`, reviewedAt: new Date().toISOString().slice(0, 10), ...n }];
+  a.reviews = [...(a.reviews || []), { kind: ONLY ? "check-backfill" : "check-answers", reviewer: `scripts/check-answers.js (${model})`, reviewedAt: new Date().toISOString().slice(0, 10), ...n }];
   fs.writeFileSync(committed, lib.formatAudit(a));
   console.log(`${path.relative(ROOT, committed)}: ${lines.length} answer(s) changed (validate, build and commit it):\n${lines.join("\n")}`);
   process.exit(0);
@@ -63,11 +67,12 @@ if (args.includes("--apply")) {
 // the driver's fields (which models audited it, when, under which rules, the nulling sweeps) or the earlier auditor's
 // own account of it (summary, notes, further reading, missing statements), as a lane session doesn't (SESSION.md).
 const audit = JSON.parse(fs.readFileSync(committed, "utf8"));
+if (ONLY) audit.answers = Object.fromEntries(Object.entries(audit.answers || {}).filter(([sid]) => ONLY.has(sid)));
 const HIDDEN = ["auditor", "passes", "rules", "auditedAt", "reviews", "summary", "notes", "furtherReading", "missingStatements"];
 fs.writeFileSync(DRAFT, lib.formatAudit(Object.fromEntries(Object.entries(audit).filter(([k]) => !HIDDEN.includes(k)))));
 {
   const v = sv.readVerdicts(DRAFT), old = fs.existsSync(DRAFT + ".answers") ? JSON.parse(fs.readFileSync(DRAFT + ".answers", "utf8")) : {};
-  for (const sid of Object.keys(v)) if (JSON.stringify(old[sid]) !== JSON.stringify(audit.answers[sid])) delete v[sid];
+  for (const sid of Object.keys(v)) if ((!ONLY || ONLY.has(sid)) && JSON.stringify(old[sid]) !== JSON.stringify(audit.answers[sid])) delete v[sid];
   fs.writeFileSync(sv.verdictsPath(DRAFT), JSON.stringify(v, null, 1) + "\n");
   fs.writeFileSync(DRAFT + ".answers", JSON.stringify(audit.answers));
 }
@@ -131,7 +136,7 @@ function claude(prompt, thread) {
     log(`${before - left} verdict(s) this turn, ${left} left`);
     if (!left) break;
   }
-  const v = sv.readVerdicts(DRAFT), n = { keep: 0, change: 0, null: 0 };
+  const v = Object.fromEntries(Object.entries(sv.readVerdicts(DRAFT)).filter(([sid]) => !ONLY || ONLY.has(sid))), n = { keep: 0, change: 0, null: 0 };
   for (const x of Object.values(v)) n[x.verdict]++;
   log(`done: ${Object.keys(v).length} of ${total} checked (keep ${n.keep}, change ${n.change}, null ${n.null}); $${cost.toFixed(2)}${left ? `; ${left} left unchecked` : ""}`);
   process.exit(left ? 3 : 0);

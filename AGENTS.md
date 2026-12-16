@@ -13,6 +13,9 @@ agents too. This file adds what matters when running audits.
 - **Check lanes:** `node scripts/lane.js --check [--kind people|ideologies]` (shell: `lane-check`; a person and an ideology in turn without `--kind`) runs
   `scripts/check-answers.js` subject after subject: Haiku checks each audit's answers against its cited sources, and the
   driver applies the verdicts, validates and commits, sharing the lanes' claims, lock and pushes.
+- **Backfill:** `node scripts/backfill.js <id> [<id> ...]` has Haiku answer only the statements added to the bank since an
+  ideology's audit, then check those answers against their sources. It commits each audit itself and isn't an audit pass: the re-audit gap doesn't move, and earlier nulls
+  stay for the next pass.
 - **Stop lanes on a problem:** any agent may stop a running lane when its audits are going wrong (Ctrl-C twice, or
   `kill -INT` the driver twice: it quits at once and keeps the draft), then report why. Brandon, 2026-11-26.
 - **Give each agent its own scratchpad folder** (`scratchpad/<id>/`). Agents sharing one folder

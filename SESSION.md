@@ -128,3 +128,15 @@ with no built-in tools at all, not even WebSearch, and `scripts/audit-tools.js` 
 - **It doesn't see** open statements, the web, the site's explanations, the driver's fields (`auditor`,
   `passes`, `rules`, `auditedAt`, `reviews`) or the earlier auditor's summary, notes, further reading and missing
   statements (`HIDDEN`).
+
+## Backfill sessions
+
+`scripts/backfill.js` runs an audit session (the lanes' tools, WebSearch and isolation) on one ideology for the
+statements added to the bank since its audit:
+
+- **It sees** what a later pass's session sees, but the statements tool lists only the statements the audit was never
+  asked. Its message says the scope, aliases, key figures and key works are settled.
+- **It doesn't see** the nulls from earlier passes, the driver's fields, or the earlier auditor's summary, notes,
+  further reading and missing statements (`HIDDEN`).
+- **What is kept** of its draft is the new answers and the new sources they cite; other changes to the draft are dropped.
+- **A check session follows** (`scripts/check-answers.js --only`): as above, but it sees only the answers the backfill added.
