@@ -489,7 +489,7 @@
     "force-without-un": {"value":null,"rationale":"","sources":[]},
     "foreign-land-ownership": {"value":null,"rationale":"","sources":[]},
     "foreign-partition-plot": {"value":null,"rationale":"","sources":[]},
-    "foreign-policy-non-interference": {"value":-1,"rationale":"The Theses direct that \"all Communist parties should render direct aid to the revolutionary movements among the dependent and underprivileged nations\" in other countries. This binds parties rather than governments, so the value is -1.","sources":["s82"]},
+    "foreign-policy-non-interference": {"value":-1,"sources":["s82","s80"],"rationale":"The Theses direct communist parties to aid revolutionary movements abroad, and the military programme calls a war for the liberation of other nations from the bourgeoisie a legitimate and just war; these are interventions, though no default for governments is stated, so -1."},
     "foreign-residents-local-vote": {"value":null,"rationale":"","sources":[]},
     "foreign-takeover-block": {"value":null,"rationale":"","sources":[]},
     "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[]},
@@ -965,6 +965,14 @@
       "reviewedAt": "2026-12-16",
       "answered": 17,
       "nulls": 10
+    },
+    {
+      "kind": "check-backfill",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-16",
+      "kept": 16,
+      "changed": 1,
+      "nulled": 0
     }
   ],
   "rules": 7,
