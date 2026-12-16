@@ -638,7 +638,7 @@
     "unions-run-economy": {"value":null,"rationale":"","sources":[]},
     "universal-healthcare": {"value":null,"rationale":"","sources":[]},
     "universal-morality": {"value":null,"rationale":"","sources":[]},
-    "universal-suffrage": {"value":-1,"rationale":"The SEP says the classical republicans \"typically confined the extension of this ideal to a narrow range of propertied, native-born male citizens\"; Szabo's account of Harrington says \"Only a democracy of freeholders\" was capable of civic virtue, so the franchise was not meant to be universal.","sources":["s2","s6"]},
+    "universal-suffrage": {"value":0,"sources":["s2","s6"],"rationale":"The defining source (SEP) says the classical republicans typically confined the franchise to propertied, native-born men, but in the same passage calls that restriction an unnecessary prejudice and says republicanism, suitably universalized, is progressive. Szabo's account of Harrington says only a democracy of freeholders was capable of civic virtue. The passages lean opposite ways, so the documented answer is a split (0), not disagreement."},
     "unjust-law-not-binding": {"value":null,"rationale":"","sources":[]},
     "unlimited-reelection": {"value":-1,"rationale":"Szabo (s6, lines 1448-1450): the ideal is constant rotation of office, so an office holder who may stand again without limit runs against it.","sources":["s6"]},
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
@@ -733,6 +733,14 @@
       "reviewedAt": "2026-12-16",
       "answered": 4,
       "nulls": 7
+    },
+    {
+      "kind": "check-backfill",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-16",
+      "kept": 3,
+      "changed": 1,
+      "nulled": 0
     }
   ],
   "passes": [
