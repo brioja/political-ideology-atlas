@@ -358,12 +358,8 @@ const similarity = (model, d) => {
 // (Brandon, 2026-11-01: half the limits of the rule for who is shown, uncertainty(): ±MAX_BAR, ±MAX_MEAN_BAR).
 // doneGap says how far a set of bars is from that (1 or less = done); placementProgress and nextQuestion
 // both go through it, so the quiz asks for what "Done" needs.
-// Measured on model-generated takers who answer every statement, 2026-11-01: done after 48 statements,
-// own ideology first for 107 of 134, top 3 for 125 (every bar ±1: 80 statements, 111, 127; average ±0.9:
-// 59, 107; ±0.8: 77, 114; ±1.1: 39, 98). The average decides: the selector narrows the widest line, so
-// at Done the widest bar is about ±1.2 and ±2 is a floor for a lopsided set. Before the bars (2026-10-31,
-// every band ±1 with the baseline): 60 statements, 111 of 143; ±1.25 left Brandon's own result unsettled
-// at 35 statements. Doubled to ±4 / ±2 on 2026-12-07 (Brandon), with the noise and spread measured on the
+// The average decides: the selector narrows the widest line, so the widest-bar limit is a floor for a
+// lopsided set. Doubled to ±4 / ±2 on 2026-12-07 (Brandon), with the noise and spread measured on the
 // answered cells: the bars came out 2.6x wider, and ±2 / ±1 would have taken 128 statements.
 const DONE = { widest: 4, mean: 2 };
 function doneGap(ctx, variances, done = DONE) {

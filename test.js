@@ -216,51 +216,20 @@ for (const ideo of IDEOLOGIES) {
 }
 if (twins.length) console.log(`Same place on the dividing lines (need distinguishing statements):\n  ${[...new Set(twins)].join("\n  ")}`);
 
-// 3. Quiz run: simulated takers answer until the quiz says Done (placementProgress), as on the page,
-// with the page's next-question selector. Each taker sits where an ideology is placed (every 4th) and
-// answers every statement as the model predicts there, plus the model's own noise, rounded to -2..2
-// (copying audits instead would answer "No opinion" wherever an audit is blank, which favours one
-// selector over another). Measured 2026-10-31: done after 60 statements, own ideology first for 111 of 143;
-// with the bars (2026-11-01), Done at widest ±2 and average ±1: 48 statements, 107 of 134.
-let seed = 11;
-const rand = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
-const gauss = () => Math.sqrt(-2 * Math.log(rand() || 1e-9)) * Math.cos(2 * Math.PI * rand());
-const solve = (A, b) => { // Gaussian elimination with partial pivoting: A x = b
-  const n = b.length, a = A.map((r, i) => [...r, b[i]]);
-  for (let col = 0; col < n; col++) {
-    let p = col; for (let r = col + 1; r < n; r++) if (Math.abs(a[r][col]) > Math.abs(a[p][col])) p = r;
-    [a[col], a[p]] = [a[p], a[col]];
-    for (let r = col + 1; r < n; r++) { const f = a[r][col] / a[col][col]; for (let q = col; q <= n; q++) a[r][q] -= f * a[col][q]; }
-  }
-  const x = new Array(n).fill(0);
-  for (let r = n - 1; r >= 0; r--) { let s = a[r][n]; for (let q = r + 1; q < n; q++) s -= a[r][q] * x[q]; x[r] = s / a[r][r]; }
-  return x;
-};
-let hits = 0, top3 = 0, totalAsked = 0, takers = 0;
+// 3. Quiz length: someone who answers every statement reaches Done (placementProgress), as on the page with the
+// page's next-question selector, after the number the front page gives. Which statements are answered
+// decides it, never the answers, so each is answered 0.
 if (!PEOPLE_ONLY) {
-  const ctx = shipped.placement, comps = ctx.model.components.slice(0, ctx.k);
-  for (const ideo of shipped.ideologies.filter((_, i) => i % 4 === 0)) {
-    const z = solve(ctx.lines, ideo.at);
-    const truth = QUESTIONS.map((_, j) => Math.max(-2, Math.min(2, Math.round(shipped.mean[j] + comps.reduce((s, c, a) => s + z[a] * c.vector[j], 0) + Math.sqrt(ctx.noise) * gauss()))));
-    const answers = Array(QUESTIONS.length).fill(null), asked = new Set();
-    for (;;) {
-      const next = nextQuestion(shipped, answers, asked);
-      if (!next) break;
-      asked.add(next.q);
-      answers[next.q] = truth[next.q];
-      if (placementProgress(shipped, answers) >= 1) break;
-    }
-    // Every taker here answers every statement, so each reaches Done after the front page's number.
-    assert.strictEqual(asked.size, DONE_STATEMENTS, `a taker who answers everything reached Done after ${asked.size} statements, but data.js's DONE_STATEMENTS (the front page's count) is ${DONE_STATEMENTS}: run a full build`);
-    takers++; totalAsked += asked.size;
-    const { ranked } = match(shipped, answers);
-    const own = ranked.find((r) => r.id === ideo.id).distance;
-    if (own === ranked[0].distance) hits++;
-    if (own <= ranked[Math.min(2, ranked.length - 1)].distance) top3++;
+  const answers = Array(QUESTIONS.length).fill(null), asked = new Set();
+  for (;;) {
+    const next = nextQuestion(shipped, answers, asked);
+    if (!next) break;
+    asked.add(next.q);
+    answers[next.q] = 0;
+    if (placementProgress(shipped, answers) >= 1) break;
   }
-  console.log(`Quiz run: at Done, ${hits}/${takers} simulated takers had their ideology first and ${top3} in their top 3, ` +
-    `averaging ${(totalAsked / takers).toFixed(1)} of ${QUESTIONS.length} statements.`);
-  if (top3 < takers * 0.75) console.log("WARNING: under 75% of simulated takers had their ideology in their top 3 at Done.");
+  assert.strictEqual(asked.size, DONE_STATEMENTS, `someone who answers everything reached Done after ${asked.size} statements, but data.js's DONE_STATEMENTS (the front page's count) is ${DONE_STATEMENTS}: run a full build`);
+  console.log(`Quiz length: Done after ${asked.size} of ${QUESTIONS.length} statements.`);
   // The home page's example taker answers in the order shipped for takers who answer every statement.
   assert.deepStrictEqual(QUIZ_ORDER, quizOrder(shipped), "data.js's QUIZ_ORDER (the home page example's order) is not the quiz's current order for a taker who answers every statement: run a full build");
 }

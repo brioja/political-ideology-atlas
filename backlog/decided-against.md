@@ -152,3 +152,14 @@ From 2026-11-23 an audit ran as a scope phase, then a local-texts-only phase, th
 was still open (scripts/phases.js, hooks local-only.js and web-only.js). They were added while audits kept ending
 short; once that cause was found, the phases were removed and one session does the whole audit (Brandon). Kept from
 them: dropping Wikipedia citations and untied sources before the session, and sessions seeing statement text only.
+
+## Made-up takers in the tests (removed 2026-12-16)
+
+Takers with invented answers are out of `test.js` and `scripts/regression.js` (Brandon): people generated from an
+ideology's place with the model guessing their answers, mild adherents (a third of the answers turned into "Neither"),
+random mostly-neutral takers, and secular-only takers with random "Neither"s. The generated ones were circular: where
+an ideology's place is wrong, its takers are generated from the wrong place, match it, and count as a success. The
+regression set keeps takers whose every answer comes from an audit (adherents, mixes of two ideologies) and the real
+result links. Haiku answering as six kinds of believer (scripts/personas.js) stays: that is meant as a guess, not a
+baseline (Brandon).
+Own-ideology-first figures elsewhere in backlog/ dated before this come from generated takers.

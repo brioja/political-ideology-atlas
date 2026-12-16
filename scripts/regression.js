@@ -1,20 +1,23 @@
-// Regression set for matching changes: fixed simulated takers (and real result links kept outside the
-// repo), each one's top 5 recorded as a baseline, so a change shows whose results it moves.
+// Regression set for matching changes: fixed takers who answer only as audits do (and real result links kept outside
+// the repo), each one's top 5 recorded as a baseline, so a change shows whose results it moves.
 //   node scripts/regression.js                      compare today's matching with the baseline
 //   node scripts/regression.js --save               record today's results as the baseline
 // Real links: one "label<TAB>link" per line in ~/work/regression-links.txt (not in the repo, since they
 // hold people's answers); their baseline is kept next to that file.
-// Simulated takers are drawn once, from a fixed seed over the ideologies shown, and the ideologies
+// The takers are drawn once, from a fixed seed over the ideologies shown, and the ideologies
 // drawn are saved with the baseline, so a change that alters the shown set is still compared on the
 // same takers (an ideology no longer shown drops its takers).
-// Each simulated taker takes the quiz: the statements come from the next-question selector until Done, and one
+// Each taker takes the quiz: the statements come from the next-question selector until Done, and one
 // who never gets there is counted but not matched, since the site wouldn't call their result settled.
-// Only an adherent, who answers exactly as the ideology does, is expected to get that ideology. The others
-// answer differently from it, so another may fit them better: they only show whose results a change moves.
+// Only an adherent, who answers exactly as the ideology does, is expected to get that ideology. A mixed taker
+// answers as either of two, so another may fit better: it only shows whose results a change moves.
+// These answers come from audits and real links, none is invented (backlog/decided-against.md). Haiku's personas
+// (scripts/personas.js) are guesses: where their expected ideologies rank is reported, outside the baseline.
 const fs = require("fs");
 const path = require("path");
 const os = require("os");
 const { ROOT, readJson, profilePath, activeStatements } = require("./lib");
+const { PERSONAS, FILE: PERSONA_ANSWERS } = require("./personas");
 const { QUESTIONS, IDEOLOGIES, MODEL, PLACEMENT } = require(path.join(ROOT, "data.js"));
 const { decodeShare, modelFromParts, locate, fitTo, matchPeople, nextQuestion, placementProgress } = require(path.join(ROOT, "pca.js"));
 // The shipped lines, as the page places everyone on them.
@@ -71,9 +74,8 @@ function takeQuiz(view) {
   }
 }
 
-// The cases. An adherent answers as its ideology does; a mild one softens the strong answers and turns a third
-// into "Neither"; a mixed taker holds two ideologies' positions, either one's where both have one; a
-// mostly-neutral taker answers everything, mostly 0 and ±1.
+// The cases. An adherent answers as its ideology does; a mixed taker holds two ideologies' positions, either
+// one's where both have one. Both have "No opinion" where the audits are silent.
 const shownIds = new Set(IDEOLOGIES.map((i) => i.id));
 function cases(drawn) {
   const out = [];
@@ -83,25 +85,14 @@ function cases(drawn) {
   const pairs = drawn ? drawn.pairs.filter((p) => p.every((id) => shownIds.has(id))) : null;
   const add = (suite, label, expect, view) => out.push({ suite, label, expect, answers: takeQuiz(view) });
   for (const id of sample) {
-    const f = firm(id), label = `mild adherent of ${id}`;
+    const f = firm(id);
     add("adherent", `adherent of ${id}`, [id], (j) => f[j]);
-    add("mild", label, null, (j) => (f[j] == null ? null : chance(label, j) < 1 / 3 ? 0 : Math.sign(f[j]) * Math.min(1, Math.abs(f[j]))));
   }
   reseed(3);
   const usedPairs = pairs || Array.from({ length: 20 }, () => pick(IDEOLOGIES.map((i) => i.id).sort(), 2));
   for (const [a, b] of usedPairs) {
     const fa = firm(a), fb = firm(b), label = `mixed ${a} + ${b}`;
     add("mixed", label, null, (j) => (fa[j] == null ? fb[j] : fb[j] == null || chance(label, j) < 0.5 ? fa[j] : fb[j]));
-  }
-  for (let k = 0; k < 20; k++) {
-    const label = `mostly-neutral taker ${k + 1}`;
-    add("neutral", label, null, (j) => { const r = chance(label, j); return r < 0.5 ? 0 : r < 0.75 ? -1 : r < 0.95 ? 1 : r < 0.975 ? -2 : 2; });
-  }
-  // A secular-only taker: Secularism's known positions (it isn't shown), and "Neither" on a quarter of the rest.
-  const sec = firm("secularism");
-  for (let k = 0; k < 5; k++) {
-    const label = `secular-only taker ${k + 1}`;
-    add("secular", label, null, (j) => (sec[j] != null ? sec[j] : chance(label, j) < 0.25 ? 0 : null));
   }
   if (fs.existsSync(LINKS)) {
     for (const line of fs.readFileSync(LINKS, "utf8").split("\n")) {
@@ -148,6 +139,18 @@ for (const s of suites) {
   const top3 = scored.filter((r) => r.top.slice(0, 3).some((id) => r.expect.includes(id))).length;
   const short = unfinished.filter((c) => c.suite === s).length;
   console.log(`  ${s.padEnd(9)} ${rs.length} takers${short ? ` (${short} more ran out of statements before Done)` : ""}${scored.length ? `: own ideology first ${top1}/${scored.length}, in top 3 ${top3}/${scored.length}` : ""}`);
+}
+
+// Haiku's personas: the top match at Done and where the ideologies you'd expect rank.
+if (fs.existsSync(PERSONA_ANSWERS)) {
+  console.log("\nHaiku's guesses (not a baseline):");
+  for (const [k, runs] of Object.entries(readJson(PERSONA_ANSWERS).answers)) runs.forEach((given, i) => {
+    const answers = takeQuiz((j) => given[QUESTIONS[j].id] ?? null);
+    if (!answers) return console.log(`  ${k} ${i + 1}: ran out of statements before Done`);
+    const order = rank(ideos, answers).map((x) => x.id);
+    const places = PERSONAS[k].expect.map((id) => `${name[id] || id} ${order.includes(id) ? `#${order.indexOf(id) + 1}` : "not shown"}`);
+    console.log(`  ${k} ${i + 1}: ${order.slice(0, 3).map((id) => name[id]).join(", ")} | ${places.join(", ")}`);
+  });
 }
 
 // --out <file>: write each taker's top 5 for the saved takers, to compare two versions taker by taker.
