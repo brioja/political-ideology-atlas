@@ -137,7 +137,7 @@ if (!PEOPLE_ONLY) {
   const audit = lib.readJson(lib.profilePath(silent.id));
   assert(lib.activeStatements().every((s, j) => ((audit.answers[s.id] ? audit.answers[s.id].value : null) === null) === (silent.profile[j] === null)), `${silent.id}: data.js doesn't keep its 'no known position' answers as null`);
 }
-// The similarity scale (fitScale, the typical distance between two shown ideologies) ships with the
+// The similarity scale (fitScale, the furthest apart two clearly placed ideologies are) ships with the
 // model (build.js), so the page doesn't compare every pair; it must be current.
 if (!PEOPLE_ONLY) {
   const fresh = modelFromParts(IDEOLOGIES, { ...MODEL, span: undefined }, PLACEMENT);

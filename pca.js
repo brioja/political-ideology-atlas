@@ -341,25 +341,34 @@ function fitTo(model, answers, places) {
   return you && places.map((p) => distance(you, p));
 }
 
-// The similarity scale's 0% end: the typical (median) distance between two shown ideologies, so 0% is no
-// closer than two picked at random. Not the largest: one thinly sourced place can be any distance off, and it
-// would stretch the scale for everyone. Fixed for a model, whatever was answered; the build ships it
-// (MODEL.span), so the page doesn't compare every pair.
+// The similarity scale's 0% end: the furthest apart any two clearly placed ideologies are (drawable on every
+// line). Not any two: one thinly sourced place can be any distance off, and it would stretch the scale for
+// everyone. Not the typical distance either: half the list then shows 0%, and good matches read as poor ones
+// (Brandon, 2026-12-16). Fixed for a model, whatever was answered; the build ships it (MODEL.span), so the page
+// doesn't compare every pair.
 function fitScale(model) {
   if (model.span == null) {
-    const at = model.ideologies;
-    const apart = [];
-    for (let a = 0; a < at.length; a++) for (let b = a + 1; b < at.length; b++) apart.push(distance(at[a], at[b]));
-    apart.sort((x, y) => x - y);
-    model.span = apart.length ? apart[apart.length >> 1] : 0;
+    const clear = model.ideologies.filter((i) => i.bars && i.bars.every((_, k) => drawable(i.bars, k)));
+    const at = clear.length > 1 ? clear : model.ideologies;
+    let widest = 0;
+    for (let a = 0; a < at.length; a++) for (let b = a + 1; b < at.length; b++) widest = Math.max(widest, distance(at[a], at[b]));
+    model.span = widest;
   }
   return model.span;
 }
 
-// A distance as a similarity: 100% at the same position, 0% as far apart as two typical ideologies or further.
+// The distance a finished quiz can't tell from the same place: what bars at Done's average (DONE.mean) put between
+// two identical sets of views. One allowance for everyone, not each list's own bars: those would put nearly the
+// whole catalog at 100% for a thinly sourced ideology, and make A's match with B differ from B's with A.
+const sameDistance = (model) => DONE.mean * Math.sqrt(matchLines(model));
+
+// A distance as a similarity: 100% within sameDistance, 0% as far apart as any two clearly placed ideologies, or
+// further. Without the allowance, someone sharing an ideology's every view read as an 88% match, only because the
+// quiz is short (Brandon, 2026-12-16: agreeing on 15 statements and parting ways on 1 showed 83%).
 const similarity = (model, d) => {
-  const span = fitScale(model);
-  return span && d != null ? Math.max(0, 1 - d / span) : 0;
+  const span = fitScale(model), same = sameDistance(model);
+  if (!(span > same) || d == null) return 0;
+  return Math.max(0, 1 - Math.sqrt(Math.max(0, d * d - same * same) / (span * span - same * same)));
 };
 
 // "Done", in one place: the quiz is done once your place is settled on every line and overall: no real

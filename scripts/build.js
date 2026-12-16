@@ -394,7 +394,7 @@ modelFromParts(included, shippedModel, shippedPlacement).ideologies.forEach((i, 
   included[k].at = i.at.map(r6);
   included[k].bars = barsOf(judge.ctx, i.profile);
 });
-// The similarity scale's 0% end (fitScale in pca.js): the typical distance between two shown ideologies.
+// The similarity scale's 0% end (fitScale in pca.js): the furthest apart two clearly placed ideologies are.
 shippedModel.span = r6(fitScale(modelFromParts(included, shippedModel, shippedPlacement)));
 // The front page's "N statements": how many the quiz asks before Done (statementsToDone in pca.js).
 const doneStatements = statementsToDone(modelFromParts(included, shippedModel, shippedPlacement));
