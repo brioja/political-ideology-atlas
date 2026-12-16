@@ -73,8 +73,8 @@ When in doubt, the entry is audited, and gate 3 decides on the evidence.
 An audited ideology is shown in the results, and helps define the axes, only if it **takes stated
 positions on the questions the other ideologies answer**. That means enough stated answers (not `null`, and not
 the marked inferences older audits hold) across the statements to place it on every one of the
-test's dividing lines: no error bar wider than ±8 on any line, and at most ±4 on average (bars measured
-from the stated answers alone, in line units). This is the same uncertainty rule people get
+test's dividing lines: no line its stated answers don't reach. How precise the place is doesn't decide it:
+an uncertain line counts for less in a match. This is the same uncertainty rule people get
 (`uncertainty` in `pca.js`; see the README).
 
 An ideology that only speaks to one issue, or whose sources are silent on most statements, stays in the

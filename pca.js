@@ -341,19 +341,22 @@ function fitTo(model, answers, places) {
   return you && places.map((p) => distance(you, p));
 }
 
-// The similarity scale's 0% end: the largest distance between two shown ideologies. Fixed for a model,
-// whatever was answered; the build ships it (MODEL.span), so the page doesn't compare every pair.
+// The similarity scale's 0% end: the typical (median) distance between two shown ideologies, so 0% is no
+// closer than two picked at random. Not the largest: one thinly sourced place can be any distance off, and it
+// would stretch the scale for everyone. Fixed for a model, whatever was answered; the build ships it
+// (MODEL.span), so the page doesn't compare every pair.
 function fitScale(model) {
   if (model.span == null) {
     const at = model.ideologies;
-    let span = 0;
-    for (let a = 0; a < at.length; a++) for (let b = a + 1; b < at.length; b++) span = Math.max(span, distance(at[a], at[b]));
-    model.span = span;
+    const apart = [];
+    for (let a = 0; a < at.length; a++) for (let b = a + 1; b < at.length; b++) apart.push(distance(at[a], at[b]));
+    apart.sort((x, y) => x - y);
+    model.span = apart.length ? apart[apart.length >> 1] : 0;
   }
   return model.span;
 }
 
-// A distance as a similarity: 100% at the same position, 0% as far apart as the two most distant ideologies.
+// A distance as a similarity: 100% at the same position, 0% as far apart as two typical ideologies or further.
 const similarity = (model, d) => {
   const span = fitScale(model);
   return span && d != null ? Math.max(0, 1 - d / span) : 0;
@@ -362,7 +365,7 @@ const similarity = (model, d) => {
 // "Done", in one place: the quiz is done once your place is settled on every line and overall: no real
 // line's bar (lineBars: ±1 standard deviation of your place from your answers alone, as drawn:
 // lineSpread) wider than ±DONE.widest, and the bars averaging at most ±DONE.mean, in line units
-// (Brandon, 2026-11-01: half the limits of the rule for who is shown, uncertainty(): ±MAX_BAR, ±MAX_MEAN_BAR).
+// (Brandon, 2026-11-01).
 // doneGap says how far a set of bars is from that (1 or less = done); placementProgress and nextQuestion
 // both go through it, so the quiz asks for what "Done" needs.
 // The average decides: the selector narrows the widest line, so the widest-bar limit is a floor for a
@@ -696,25 +699,20 @@ function barCov(ctx, knownIdx) {
   return M.map((_, i) => solve(M, M.map((__, j) => (j === i ? 1 : 0))));
 }
 
-// A political ideology or figure takes positions across every dividing line; a list of answers that speaks
-// to only some of them holds opinions, not a full politics, and isn't shown (Brandon, 2026-10-31).
-// Measured by its bars (lineBars), in line units, the units distances are in (Brandon, 2026-11-01):
-// shown when no line's bar is wider than ±MAX_BAR and the bars average at most ±MAX_MEAN_BAR over the
-// real lines. A line its answers don't reach has an infinite bar, so it never passes. The same rule for
-// ideologies, people and AI models; the quiz's "Done" asks the same bars for half that (DONE).
-// (Replaced shares of each line's spread, at most 50% unknown per line and 25% on average: those
-// allowed the widest error on the big lines, which carry most of a distance, and barely any on the
-// small ones.) Doubled from ±4 / ±2 on 2026-12-07 (Brandon), when the bars came out 2.6x wider
-// (answeredNoise, answeredSpread).
-const MAX_BAR = 8;
-const MAX_MEAN_BAR = 4;
+// Who is shown: every ideology, person and AI model whose known positions reach every dividing line, so
+// that it has a place at all (locate). How uncertain the place is never hides it: the distance counts an
+// uncertain line for less instead. (Until 2026-12-16 no bar could be wider than ±8 or average over ±4: hand-picked
+// limits; Brandon.)
 function uncertainty(ctx, profile) {
-  const known = profile.flatMap((x, j) => (x == null ? [] : [j]));
-  const bars = lineBars(ctx, known);
+  const bars = lineBars(ctx, answeredIndexes(profile));
   const mean = bars.reduce((t, x) => t + x, 0) / bars.length, worst = Math.max(...bars);
-  return { known: known.length, bars, worst, mean, maxBar: MAX_BAR, maxMean: MAX_MEAN_BAR,
-    placed: worst <= MAX_BAR && mean <= MAX_MEAN_BAR };
+  return { known: answeredIndexes(profile).length, bars, worst, mean, placed: isFinite(worst) };
 }
+
+// Whether a place is drawn on line i (a map's axis or a line strip): its bar there is at most ±4. A drawing
+// limit only, as one far-off dot would squash all the others; ranking, lists and pages never use it (Brandon, 2026-12-16).
+const DRAWN_BAR = 4;
+const drawable = (bars, i) => bars[i] != null && bars[i] <= DRAWN_BAR;
 
 // How far off a distance may be from placement error alone, for a list of answers with positions on
 // `knownIdx`: its variance on every line, each weighted as distance() does between two such lists
@@ -798,5 +796,5 @@ function decodeShare(s, ids, slots) {
 function distinctiveness(mean, profile, j) { return Math.abs(profile[j] - mean[j]); }
 
 if (typeof module !== "undefined") {
-  module.exports = { STABLE_LINES, shownLines, matchLines, place, locate, isPlaced, positions, posteriorCov, lineSpread, distance, fitTo, fitScale, similarity, topMatch, answeredIndexes, encodeShare, decodeShare, symmetricEigen, covariance, componentsOf, buildModel, modelFromParts, varimax, match, matchPeople, nextQuestion, meaningfulAxes, placementContext, answeredNoise, uncertainty, distanceSpread, lineBars, barVariances, MAX_BAR, MAX_MEAN_BAR, DONE, doneGap, placementFromParts, placementProgress, statementsToDone, seedStatementsToDone, quizOrder, quizMinutes, describeAxis, distinctiveness };
+  module.exports = { STABLE_LINES, shownLines, matchLines, place, locate, isPlaced, positions, posteriorCov, lineSpread, drawable, distance, fitTo, fitScale, similarity, topMatch, answeredIndexes, encodeShare, decodeShare, symmetricEigen, covariance, componentsOf, buildModel, modelFromParts, varimax, match, matchPeople, nextQuestion, meaningfulAxes, placementContext, answeredNoise, uncertainty, distanceSpread, lineBars, barVariances, DONE, doneGap, placementFromParts, placementProgress, statementsToDone, seedStatementsToDone, quizOrder, quizMinutes, describeAxis, distinctiveness };
 }

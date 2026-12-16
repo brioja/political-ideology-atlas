@@ -137,7 +137,7 @@ if (!PEOPLE_ONLY) {
   const audit = lib.readJson(lib.profilePath(silent.id));
   assert(lib.activeStatements().every((s, j) => ((audit.answers[s.id] ? audit.answers[s.id].value : null) === null) === (silent.profile[j] === null)), `${silent.id}: data.js doesn't keep its 'no known position' answers as null`);
 }
-// The similarity scale (fitScale, the widest distance between two shown ideologies) ships with the
+// The similarity scale (fitScale, the typical distance between two shown ideologies) ships with the
 // model (build.js), so the page doesn't compare every pair; it must be current.
 if (!PEOPLE_ONLY) {
   const fresh = modelFromParts(IDEOLOGIES, { ...MODEL, span: undefined }, PLACEMENT);
@@ -173,8 +173,8 @@ for (const ideo of IDEOLOGIES) {
   const n = QUESTIONS.length, a = Array.from({ length: n }, (_, j) => (j % 2 ? null : 2)), b = Array.from({ length: n }, (_, j) => (j % 2 ? -2 : null));
   assert(fitTo(shipped, a, [locate(shipped, b)]) != null, "match needs shared statements: statement-based matching is back");
 }
-// The uncertainty rule (Brandon, 2026-10-31): a record is placed only when every real line is mostly
-// known. Precision on one line never makes up for another left unknown; which statements are answered
+// The uncertainty rule (Brandon, 2026-10-31): a record is placed only when its answers reach every real
+// line. Precision on one line never makes up for another left unknown; which statements are answered
 // decides it, never the answers, so a "Neither" (0) narrows a line like any answer while silence
 // (null) leaves it as unknown as before. In a distance a line counts by how precisely both are placed on it.
 {
@@ -185,11 +185,11 @@ for (const ideo of IDEOLOGIES) {
     for (let i = 1; i < k; i++) if (Math.abs(shipped.components[i].vector[j]) > Math.abs(shipped.components[best].vector[j])) best = i;
     return best;
   });
-  // Each line answered alone: never placed. At least one line's own statements must pin that line
+  // Each line answered alone: never Done (about 25 answers on one topic do give a place, with very wide bars). At least one line's own statements must pin that line
   // (which one varies with the build), so the check is about the other lines, not a vague answer set.
   const alone = Array.from({ length: k }, (_, L) => pca.uncertainty(ctx, Array.from({ length: n }, (_, j) => (lineOf[j] === L ? 2 : null))));
-  assert(alone.some((u, L) => u.bars[L] <= u.maxBar), "no line's own statements pin that line");
-  assert(alone.every((u) => !u.placed), "answering one line's statements alone passes the uncertainty rule");
+  assert(alone.some((u, L) => isFinite(u.bars[L])), "no line's own statements pin that line");
+  assert(alone.every((u) => pca.doneGap(ctx, u.bars.map((b) => b * b)) > 1), "answering one line's statements alone reaches Done");
   assert(pca.lineBars(ctx, []).every((b) => b === Infinity), "a line with nothing answered has a finite error bar");
   const j = lineOf.indexOf(1);
   const bars = (x) => pca.lineBars(ctx, pca.answeredIndexes(Array.from({ length: n }, (_, q) => (q === j ? x : 2)))); // the rest answered
@@ -252,7 +252,7 @@ const judged = (dir, list) => list.filter((p) => fs.existsSync(require("path").j
 const controls = judged(lib.CONTROLS_DIR, lib.controlsCatalog());
 for (const { p, r } of controls) {
   const bar = (b) => (isFinite(b) ? `±${b.toFixed(1)}` : "infinite");
-  const line = `${p.name}: ${r.known} positions, widest error bar ${bar(r.worst)} (at most ±${r.maxBar}), average ${bar(r.mean)} (at most ±${r.maxMean})`;
+  const line = `${p.name}: ${r.known} positions, widest error bar ${bar(r.worst)}, average ${bar(r.mean)}`;
   if (p.borderline) console.log(`Borderline control ${line} -> ${r.placed ? "included" : "excluded"}`);
   else assert(!r.placed, `control passed the uncertainty rule: ${line}`);
 }

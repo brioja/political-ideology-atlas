@@ -17,7 +17,7 @@ const fs = require("fs");
 const path = require("path");
 const { ROOT, readJson, activeStatements, unanswered, TEXTS, catalog, profilePath,
   peopleCatalog, personPath, personUncertainty, ideologyUncertainty, ideologyProfile, judgeParts, judgeFrom } = require("./lib");
-const { buildModel, modelFromParts, meaningfulAxes, placementContext, answeredNoise, matchLines, distanceSpread, varimax, matchPeople, fitScale, distance, locate, lineBars, answeredIndexes, MAX_BAR, MAX_MEAN_BAR, STABLE_LINES, distinctiveness, statementsToDone, quizOrder } = require("../pca.js");
+const { buildModel, modelFromParts, meaningfulAxes, placementContext, answeredNoise, matchLines, distanceSpread, varimax, matchPeople, fitScale, distance, locate, lineBars, answeredIndexes, STABLE_LINES, distinctiveness, statementsToDone, quizOrder } = require("../pca.js");
 
 // Summaries and roles are spelled in the English variety the entry's Wikipedia article declares (Brandon,
 // 2026-11-06; scripts/english-variety.js, scripts/spelling.js); undeclared ones stay as written.
@@ -109,7 +109,7 @@ function classify(judge = null) {
 
 // One model of the landscape: the dividing lines come from every complete ideology audit, including
 // ones that fail the uncertainty rule (a thin record still belongs to the landscape; it just isn't
-// placed on every line well enough to match against). Everything uses it: the real-line count, the
+// placed on every line, so it has no place to match against). Everything uses it: the real-line count, the
 // uncertainty of ideologies and people, and placing takers, people and the shown ideologies. Judging
 // against the shown set instead made the set depend on itself (each build shifted it).
 classify();
@@ -366,7 +366,7 @@ if (typeof module !== "undefined") module.exports = { PEOPLE, EXAMPLES };
 
 console.log(`${included.length} audited, ${missing.length} not yet audited (of ${catalog().length}).`);
 if (stale.length) console.log(`Behind the bank (missing answers count as null until their next pass): ${stale.length}`);
-if (notPlaced.length) console.log(`Excluded as not placed on every line (an error bar over ±${MAX_BAR} on one, or over ±${MAX_MEAN_BAR} on average): ${notPlaced.join(", ")}`);
+if (notPlaced.length) console.log(`Excluded as not placed on every line (their answers don't reach one): ${notPlaced.join(", ")}`);
 if (merged.length) console.log(`Indistinguishable, listed on the closer match's page: ${merged.join(", ")}`);
 if (awaiting.length) console.log(`Off the site until re-audited: ${awaiting.length}`);
 if (notIdeas.length) console.log(`Not ideas of what society should be (notIdeasOfWhatSocietyShouldBe): ${notIdeas.join(", ")}`);
@@ -394,7 +394,7 @@ modelFromParts(included, shippedModel, shippedPlacement).ideologies.forEach((i, 
   included[k].at = i.at.map(r6);
   included[k].bars = barsOf(judge.ctx, i.profile);
 });
-// The similarity scale's 0% end (fitScale in pca.js): the widest distance between two shown ideologies.
+// The similarity scale's 0% end (fitScale in pca.js): the typical distance between two shown ideologies.
 shippedModel.span = r6(fitScale(modelFromParts(included, shippedModel, shippedPlacement)));
 // The front page's "N statements": how many the quiz asks before Done (statementsToDone in pca.js).
 const doneStatements = statementsToDone(modelFromParts(included, shippedModel, shippedPlacement));

@@ -76,6 +76,9 @@ function savedResult() {
 // People placed on the same lines (people.js, loaded only where people are included).
 const PEOPLE_LIST = typeof PEOPLE === "undefined" ? [] : PEOPLE;
 const REAL_LINES = matchLines(model);
+// Those of `list` (ideologies or people) placed precisely enough to draw on every line in `lines` (drawable in pca.js):
+// the maps and line strips only.
+const drawnOn = (list, ...lines) => list.filter((r) => lines.every((i) => drawable(r.bars, i)));
 // How many dividing lines to show (shownLines in pca.js).
 const SHOWN_LINES = shownLines(model);
 // The share images have room for fewer: the card fits about 8 rows of line ends.
@@ -83,10 +86,11 @@ const CARD_LINES = Math.min(8, SHOWN_LINES);
 
 // Where a score falls along a drawn line, 0-1: scaled to the line's own extremes (plus a small
 // margin) rather than centred on zero, so a lopsided line doesn't leave one end empty.
+// A place past them (one too uncertain to draw to scale) sits at the end.
 function lineScale(vals) {
   const lo = Math.min(...vals), hi = Math.max(...vals);
   const pad = (hi - lo) * 0.025 || 1;
-  return (v) => (v - lo + pad) / (hi - lo + 2 * pad);
+  return (v) => Math.max(0, Math.min(1, (v - lo + pad) / (hi - lo + 2 * pad)));
 }
 
 // A place on a drawn line, as the range it is likely in (one standard deviation either side,
@@ -123,7 +127,7 @@ function lineInfo(i) {
   if (named) return { name: `${named.low} ↔ ${named.high}`, low: named.low, high: named.high, lowId: null, highId: null };
   // Past the drawn lines, a line with no name is titled by its number (see moreLines).
   if (i >= SHOWN_LINES) return { name: `Line ${i + 1}`, low: "Left end", high: "Right end", lowId: null, highId: null, unnamed: true };
-  const sorted = model.ideologies.slice().sort((a, b) => a.scores[i] - b.scores[i]);
+  const sorted = drawnOn(model.ideologies, i).slice().sort((a, b) => a.scores[i] - b.scores[i]);
   const pick = (ends) => ends.find((d) => d.name.length <= END_CHARS) || ends[0];
   const low = pick(sorted.slice(0, 5)), high = pick(sorted.slice(-5).reverse());
   return { name: `${low.name} ↔ ${high.name}`, low: low.name, high: high.name, lowId: low.id, highId: high.id };
@@ -196,10 +200,10 @@ function flagTint(ideo) {
 
 // A tiny map beside a name: where the ideology sits on the first two dividing lines (across and up,
 // as on the big map), scaled to the furthest ideology on each.
-const GLYPH_LIM = [0, 1].map((k) => Math.max(...model.ideologies.map((i) => Math.abs(i.scores[k] || 0))) || 1);
+const GLYPH_LIM = [0, 1].map((k) => Math.max(...drawnOn(model.ideologies, k).map((i) => Math.abs(i.scores[k] || 0))) || 1);
 function posGlyph(ideo, size = 18) {
-  const x = 8 + ((ideo.scores[0] || 0) / GLYPH_LIM[0]) * 5, y = 8 - ((ideo.scores[1] || 0) / GLYPH_LIM[1]) * 5;
-  return `<svg class="swatch-mark" width="${size}" height="${size}" viewBox="0 0 16 16" aria-hidden="true"><rect x="0.75" y="0.75" width="14.5" height="14.5" rx="3" fill="none" stroke="var(--line)" stroke-width="1.5"></rect><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="var(--ink)"></circle></svg>`;
+  const x = 8 + ((ideo.scores[0] || 0) / GLYPH_LIM[0]) * 5, y = 8 - ((ideo.scores[1] || 0) / GLYPH_LIM[1]) * 5, drawn = drawnOn([ideo], 0, 1).length;
+  return `<svg class="swatch-mark" width="${size}" height="${size}" viewBox="0 0 16 16" aria-hidden="true"><rect x="0.75" y="0.75" width="14.5" height="14.5" rx="3" fill="none" stroke="var(--line)" stroke-width="1.5"></rect>${drawn ? `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="var(--ink)"></circle>` : ""}</svg>`;
 }
 
 const pct = (x) => `${Math.round(x * 100)}%`;
@@ -223,8 +227,8 @@ function drawMap(svg, xi, yi, { you = null, highlight = null, labels = null, peo
   svg.replaceChildren();
   const W = 640, H = 520, pad = 46;
   const dots = [
-    ...(show === "ideologies" ? model.ideologies.map((i) => ({ kind: "ideology", key: i.id, item: i, name: i.name, s: i.scores })) : []),
-    ...(show === "people" ? PEOPLE_LIST.map((p) => ({ kind: "person", key: `p:${p.id}`, item: p, name: p.name, s: p.at })) : []),
+    ...(show === "ideologies" ? drawnOn(model.ideologies, xi, yi).map((i) => ({ kind: "ideology", key: i.id, item: i, name: i.name, s: i.scores })) : []),
+    ...(show === "people" ? drawnOn(PEOPLE_LIST, xi, yi).map((p) => ({ kind: "person", key: `p:${p.id}`, item: p, name: p.name, s: p.at })) : []),
   ];
   const points = dots.map((d) => [d.s[xi], d.s[yi]]);
   if (you) points.push([you[xi], you[yi]]);
@@ -868,33 +872,6 @@ function showResults(shared = null) {
         <span class="muted small">Shared by ${pct(d.on / d.taking)} of ideologies that take a side.</span></span></li>`).join("")}</ul>
     </section>` : "";
 
-  // Opposites (Brandon, 2026-11-14): the ideology and the person furthest away on the dividing lines, each with
-  // the statements where the answers are furthest apart.
-  const opposite = ranked[ranked.length - 1];
-  const oppositePerson = typeof PEOPLE !== "undefined" && PEOPLE.length
-    ? matchPeople(model, given, PEOPLE.map((p) => ({ ...p, profile: p.profile.slice(0, QUESTIONS.length) }))).at(-1) : null;
-  const oppositeItem = (name, glyph, sim, diffsOf, href, key) => {
-    const apart = diffsOf.filter((d) => d.gap >= 2).sort(apartOrder).slice(0, 3);
-    return `
-      <li><details>
-        <summary><span class="match-name">${glyph}${esc(name)}</span><span class="bar"><span style="width:${pct(sim)}"></span></span><span class="mono">${pct(sim)}</span></summary>
-        <div class="match-body">
-          ${apart.length ? `<h4>Where ${you_} differ most</h4><ul class="iconed">${apart.map((d) =>
-            versus(QUESTIONS[d.q], d.a, d.t, You, name, key)).join("")}</ul>` : ""}
-          <p><a class="more-link" href="${href}">Full page for ${esc(name)} →</a></p>
-        </div>
-      </details></li>`;
-  };
-  const oppositesSection = `
-    <section>
-      <h2>${shared ? "Their" : "Your"} opposites</h2>
-      <p class="muted small">The ideology and the figure furthest from ${shared ? "this person" : "you"} on the dividing lines.</p>
-      <ul class="matches">
-        ${oppositeItem(opposite.name, posGlyph(opposite), opposite.similarity, answeredDiffs(opposite), ideologyHref(opposite.id), linkKey(opposite))}
-        ${oppositePerson ? oppositeItem(oppositePerson.name, avatar(oppositePerson), oppositePerson.similarity, answeredDiffs(oppositePerson), personHref(oppositePerson.id), shared ? null : `p:${oppositePerson.id}`) : ""}
-      </ul>
-    </section>`;
-
   R.innerHTML = `
     ${shared ? `<div class="shared-banner"><span>You're viewing someone's shared result.</span><button class="primary" id="own-test">Take the test yourself</button></div>` : ""}
     <div class="verdict tinted" style="${flagTint(top)}">
@@ -959,7 +936,6 @@ function showResults(shared = null) {
       </ul>
     </section>` : ""}
 
-    ${oppositesSection}
 
     <section>
       <h2>Where ${you_} stand</h2>
@@ -1011,14 +987,14 @@ function showResults(shared = null) {
   const resultAxis = (i) => {
     const ax = describeAxis(model, i, QUESTIONS);
     const L = lineInfo(i);
-    const vals = model.ideologies.map((d) => d.scores[i]).concat(you[i]);
+    const vals = drawnOn(model.ideologies, i).map((d) => d.scores[i]).concat(you[i]);
     const scale = lineScale(vals);
     const pos = (v) => 6 + scale(v) * 588;
     return `<div class="axis">
       <div class="axis-head"><h3>${lineTitle(L)}</h3>${weightBar(i)}</div>
       <svg viewBox="0 0 600 34" style="width:100%;height:auto;display:block" aria-hidden="true">
         <line x1="6" x2="594" y1="17" y2="17" stroke="var(--line)" stroke-width="2"></line>
-        ${model.ideologies.map((d) => `<path d="${shapePath(styleOf(d).shape, pos(d.scores[i]), 17, 4)}" fill="${colorOf(d)}" opacity="0.45"><title>${esc(d.name)}</title></path>`).join("")}
+        ${drawnOn(model.ideologies, i).map((d) => `<path d="${shapePath(styleOf(d).shape, pos(d.scores[i]), 17, 4)}" fill="${colorOf(d)}" opacity="0.45"><title>${esc(d.name)}</title></path>`).join("")}
         ${rangeBand(pos, you[i], youSpread[i])}
       </svg>
       <details><summary>${L.unnamed ? "What divides its two ends?" : `What divides ${esc(L.low)} and ${esc(L.high)}?`}</summary>
@@ -1626,7 +1602,7 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
   for (let i = 0; i < lines; i++) {
     const ty = y + 68 + i * lh;
     const x0 = PAD + END_W + 24, x1 = W - PAD - END_W - 24;
-    const vals = model.ideologies.map((d) => d.scores[i]).concat(you[i], nearScores ? nearScores[i] : []);
+    const vals = drawnOn(model.ideologies, i).map((d) => d.scores[i]).concat(you[i], nearScores ? nearScores[i] : []);
     const scale = lineScale(vals);
     const px = (v) => x0 + scale(v) * (x1 - x0);
     const L = lineInfo(i);
@@ -1797,7 +1773,7 @@ async function drawCard(canvas, result = null, site = `${location.host}${locatio
     const L = lineInfo(i);
     const y0 = my + 64 + i * rowH;
     const x0 = mx + 36, x1 = mx + ms - 36;
-    const vals = model.ideologies.map((d) => d.scores[i]).concat(result ? [result.you[i]] : []);
+    const vals = drawnOn(model.ideologies, i).map((d) => d.scores[i]).concat(result ? [result.you[i]] : []);
     const scale = lineScale(vals);
     const px = (v) => x0 + scale(v) * (x1 - x0);
     const ty = y0 + rowH * 0.55;
@@ -1820,7 +1796,7 @@ async function drawCard(canvas, result = null, site = `${location.host}${locatio
 
     if (!result) {
       // Generic preview: every ideology as a faint dot, spread a little vertically so clusters show.
-      for (const [k, d] of model.ideologies.entries()) {
+      for (const [k, d] of drawnOn(model.ideologies, i).entries()) {
         ctx.globalAlpha = 0.18;
         ctx.fillStyle = CARD.point;
         ctx.fill(new Path2D(shapePath(styleOf(d).shape, px(d.scores[i]), ty + ((k % 5) - 2) * 4, 4)));
@@ -2020,7 +1996,7 @@ const onModel = (profile) => profile.slice(0, QUESTIONS.length);
 function lineStrips(scores, { selfId = null, other = null, spread = null, otherSpread = null, more = false } = {}) {
   const strip = (i) => {
     const L = lineInfo(i);
-    const vals = model.ideologies.map((d) => d.scores[i]).concat(scores[i], other ? other[i] : []);
+    const vals = drawnOn(model.ideologies, i).map((d) => d.scores[i]).concat([[scores, spread], [other, otherSpread]].flatMap(([s, bars]) => (s && (!bars || drawable(bars, i)) ? [s[i]] : [])));
     const scale = lineScale(vals);
     const pos = (v) => 6 + scale(v) * 588;
     const otherBand = other ? rangeBand(pos, other[i], otherSpread ? otherSpread[i] : 0, "var(--accent-2)") : "";
@@ -2029,7 +2005,7 @@ function lineStrips(scores, { selfId = null, other = null, spread = null, otherS
       <div class="axis-head"><h3>${lineTitle(L)}</h3>${weightBar(i)}</div>
       <svg viewBox="0 0 600 34" style="width:100%;height:auto;display:block" aria-hidden="true">
         <line x1="6" x2="594" y1="17" y2="17" stroke="var(--line)" stroke-width="2"></line>
-        ${model.ideologies.filter((d) => d.id !== selfId).map((d) => `<path d="${shapePath(styleOf(d).shape, pos(d.scores[i]), 17, 4)}" fill="${colorOf(d)}" opacity="0.35"><title>${esc(d.name)}</title></path>`).join("")}
+        ${drawnOn(model.ideologies, i).filter((d) => d.id !== selfId).map((d) => `<path d="${shapePath(styleOf(d).shape, pos(d.scores[i]), 17, 4)}" fill="${colorOf(d)}" opacity="0.35"><title>${esc(d.name)}</title></path>`).join("")}
         ${other ? otherBand : ""}
         ${band}
       </svg>
