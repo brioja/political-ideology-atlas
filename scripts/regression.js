@@ -12,12 +12,12 @@
 // Only an adherent, who answers exactly as the ideology does, is expected to get that ideology. A mixed taker
 // answers as either of two, so another may fit better: it only shows whose results a change moves.
 // These answers come from audits and real links, none is invented (backlog/decided-against.md). Haiku's personas
-// (scripts/personas.js) are guesses: where their expected ideologies rank is reported, outside the baseline.
+// (scripts/personas.js) are guesses: each one's top matches are listed, to read as a family, outside the baseline.
 const fs = require("fs");
 const path = require("path");
 const os = require("os");
 const { ROOT, readJson, profilePath, activeStatements } = require("./lib");
-const { PERSONAS, FILE: PERSONA_ANSWERS } = require("./personas");
+const { FILE: PERSONA_ANSWERS } = require("./personas");
 const { QUESTIONS, IDEOLOGIES, MODEL, PLACEMENT } = require(path.join(ROOT, "data.js"));
 const { decodeShare, modelFromParts, locate, fitTo, matchPeople, nextQuestion, placementProgress } = require(path.join(ROOT, "pca.js"));
 // The shipped lines, as the page places everyone on them.
@@ -141,15 +141,13 @@ for (const s of suites) {
   console.log(`  ${s.padEnd(9)} ${rs.length} takers${short ? ` (${short} more ran out of statements before Done)` : ""}${scored.length ? `: own ideology first ${top1}/${scored.length}, in top 3 ${top3}/${scored.length}` : ""}`);
 }
 
-// Haiku's personas: the top match at Done and where the ideologies you'd expect rank.
+// Haiku's personas: each one's top matches at Done. The right family is what counts, not which member is first.
 if (fs.existsSync(PERSONA_ANSWERS)) {
   console.log("\nHaiku's guesses (not a baseline):");
   for (const [k, runs] of Object.entries(readJson(PERSONA_ANSWERS).answers)) runs.forEach((given, i) => {
     const answers = takeQuiz((j) => given[QUESTIONS[j].id] ?? null);
     if (!answers) return console.log(`  ${k} ${i + 1}: ran out of statements before Done`);
-    const order = rank(ideos, answers).map((x) => x.id);
-    const places = PERSONAS[k].expect.map((id) => `${name[id] || id} ${order.includes(id) ? `#${order.indexOf(id) + 1}` : "not shown"}`);
-    console.log(`  ${k} ${i + 1}: ${order.slice(0, 3).map((id) => name[id]).join(", ")} | ${places.join(", ")}`);
+    console.log(`  ${k} ${i + 1}: ${rank(ideos, answers).slice(0, 6).map((x) => name[x.id]).join(", ")}`);
   });
 }
 

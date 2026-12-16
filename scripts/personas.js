@@ -1,6 +1,7 @@
 // Haiku answers every statement as six well-known kinds of believer (Brandon, 2026-12-15), to see whether the quiz gives
-// each the ideology you'd expect. Its answers are a guess at what such a person would say, not a baseline:
-// scripts/regression.js replays the quiz on them and reports where the expected ideologies rank, never right or wrong.
+// each the family of ideologies you'd expect. Its answers are a guess at what such a person would say, not a baseline:
+// scripts/regression.js replays the quiz on them and lists each one's top matches, to read as a family. Close
+// relatives cluster, so which of them comes first (Scientific communism or Marxism–Leninism) isn't a miss.
 //   node scripts/personas.js            answer again, two sessions per persona (about $0.10)
 // Saved by statement id in audits/regression-personas.json; a statement added since is "No opinion" until the next run.
 // Full ideologies only: green, racist and monarchist were tried and dropped.
@@ -12,14 +13,14 @@ const { ROOT } = require("./lib");
 const FILE = path.join(ROOT, "audits", "regression-personas.json");
 const MODEL = "claude-haiku-5-5";
 const RUNS = 2;
-// who: what Haiku is asked to be; expect: the ideologies such a person should land near.
+// What Haiku is asked to be.
 const PERSONAS = {
-  conservative: { who: "a conservative", expect: ["conservatism", "conservatism-in-the-united-states"] },
-  libertarian: { who: "a libertarian", expect: ["libertarianism", "right-libertarianism"] },
-  communist: { who: "a communist (Marxist-Leninist)", expect: ["marxism-leninism", "communism"] },
-  fascist: { who: "a fascist", expect: ["fascism", "italian-fascism"] },
-  anarchist: { who: "an anarchist", expect: ["anarchism", "social-anarchism"] },
-  centrist: { who: "a political moderate, a centrist", expect: ["liberalism", "liberal-democracy"] },
+  conservative: "a conservative",
+  libertarian: "a libertarian",
+  communist: "a communist (Marxist-Leninist)",
+  fascist: "a fascist",
+  anarchist: "an anarchist",
+  centrist: "a political moderate, a centrist",
 };
 
 function ask(who, questions) {
@@ -54,11 +55,11 @@ ${questions.map((q, i) => `${i + 1}. ${q.text}`).join("\n")}`;
 async function main() {
   const { QUESTIONS } = require(path.join(ROOT, "data.js"));
   const jobs = Object.keys(PERSONAS).flatMap((k) => Array.from({ length: RUNS }, (_, i) => [k, i]));
-  const runs = await Promise.all(jobs.map(([k]) => ask(PERSONAS[k].who, QUESTIONS)));
+  const runs = await Promise.all(jobs.map(([k]) => ask(PERSONAS[k], QUESTIONS)));
   const saved = { model: MODEL, answers: Object.fromEntries(Object.keys(PERSONAS).map((k) => [k, []])) };
   jobs.forEach(([k, i], j) => { saved.answers[k][i] = runs[j].answers; });
   fs.writeFileSync(FILE, `${JSON.stringify(saved, null, 1)}\n`);
   console.log(`Saved ${jobs.length} sets of answers ($${runs.reduce((t, r) => t + r.cost, 0).toFixed(2)}).`);
 }
-module.exports = { PERSONAS, FILE };
+module.exports = { FILE };
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
