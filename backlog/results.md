@@ -15,8 +15,8 @@ also captures a taker whose answers vary. Open choices:
 
 Other ways of computing it: d ± s on the lines (s = placement uncertainty), or resampling the
 taker's answers. Display options: a range ("87% (78-96%)"), ±, a band on each bar, the ideologies
-within range named. What would decide it: a replay of real links (~/work/regression-links.txt)
-showing the ranges each option gives.
+within range named. What would decide it: a replay of real results (none are
+kept: the saved ones predated the rewording and were deleted 2026-12-17) showing the ranges each option gives.
 
 ## Error bars instead of a dot (idea, 2026-10-31)
 
@@ -107,6 +107,8 @@ way. Kushner leaving the site isn't the control either.
 
 ## Uncertainty rule moved to error bars (2026-11-01)
 
+(The limits here are the ones of that day. Today's: `MAX_MEAN_BAR` and `DONE` in pca.js.)
+
 Brandon: the share-of-spread rule (each line at most 50% unknown, 25% on average, line 13 allowed 60%)
 let ideologies in that were placed poorly on the big lines. Bars now come from the known positions
 alone (no baseline: a line nothing reaches has an infinite bar), in line units, the units distances use;
@@ -134,8 +136,8 @@ law / Popular will".
 ## Closest across eras or places (idea, 2026-11-14)
 
 Beside "People who think like you": the closest historical figure next to the closest living one, or the closest
-person in each region (people already carry `born`/`living` and `region`). Offered with "Your opposites" and "What
-sets you apart" (both shipped 2026-11-14); not picked yet.
+person in each region (people already carry `born`/`living` and `region`). Offered with "Your opposites" (shipped 2026-11-14,
+removed 2026-12-16) and "What sets you apart" (shipped 2026-11-14); not picked yet.
 
 ## Which pair of lines covers the most (tabled 2026-11-15)
 

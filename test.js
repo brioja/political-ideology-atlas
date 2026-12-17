@@ -260,7 +260,7 @@ for (const { p, r } of controls) {
   else assert(!r.placed, `control passed the uncertainty rule: ${line}`);
 }
 const people = judged(lib.PEOPLE_DIR, lib.peopleCatalog());
-// people.js holds exactly the people placed on every line, less those listed on a closer match's page.
+// people.js holds exactly the people who pass the uncertainty rule, less those listed on a closer match's page.
 {
   const { PEOPLE } = require("./people.js");
   const listed = new Set(PEOPLE.flatMap((p) => [p.id, ...(p.related || []).map((r) => r.id)]));
@@ -278,7 +278,7 @@ const people = judged(lib.PEOPLE_DIR, lib.peopleCatalog());
   }).map((p) => p.id);
   assert(!stale.length, `people.js's places or bars are stale (run node scripts/build.js --people): ${stale.slice(0, 5).join(", ")}`);
 }
-console.log(`Uncertainty: ${people.filter((x) => x.r.placed).length}/${people.length} audited people are placed on every line; ` +
+console.log(`Uncertainty: ${people.filter((x) => x.r.placed).length}/${people.length} audited people pass; ` +
   `${controls.filter((x) => !x.p.borderline && !x.r.placed).length}/${controls.filter((x) => !x.p.borderline).length} controls correctly excluded.`);
 
 // 4b. Ideology colors: never only neutral shades (lib.onlyNeutralColors).

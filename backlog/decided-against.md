@@ -159,7 +159,7 @@ Takers with invented answers are out of `test.js` and `scripts/regression.js` (B
 ideology's place with the model guessing their answers, mild adherents (a third of the answers turned into "Neither"),
 random mostly-neutral takers, and secular-only takers with random "Neither"s. The generated ones were circular: where
 an ideology's place is wrong, its takers are generated from the wrong place, match it, and count as a success. The
-regression set keeps takers whose every answer comes from an audit (adherents, mixes of two ideologies) and the real
-result links. Haiku answering as six kinds of believer (scripts/personas.js) stays: that is meant as a guess, not a
+regression script keeps only adherents, whose every answer comes from an audit (mixes of two ideologies, the saved
+result links and the baseline went on 2026-12-17: they showed what moved, not what was right). Haiku answering as six kinds of believer (scripts/personas.js) stays: that is meant as a guess, not a
 baseline (Brandon).
 Own-ideology-first figures elsewhere in backlog/ dated before this come from generated takers.

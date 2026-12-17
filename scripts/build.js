@@ -109,7 +109,7 @@ function classify(judge = null) {
 
 // One model of the landscape: the dividing lines come from every complete ideology audit, including
 // ones that fail the uncertainty rule (a thin record still belongs to the landscape; it just isn't
-// placed on every line, so it has no place to match against). Everything uses it: the real-line count, the
+// shown). Everything uses it: the real-line count, the
 // uncertainty of ideologies and people, and placing takers, people and the shown ideologies. Judging
 // against the shown set instead made the set depend on itself (each build shifted it).
 classify();
@@ -280,7 +280,7 @@ if (included.length >= 3) {
 // The shown ideologies on the landscape's lines (after indistinguishable ones are set aside).
 const fullModel = included.length >= 3 ? onLandscape(included) : null;
 
-// People: included when placed on every line (the uncertainty rule, pca.js), as ideologies are. A statement added
+// People: included when they pass the uncertainty rule (pca.js), as ideologies are. A statement added
 // after their audit counts as "no known position" until their next completing pass answers it.
 // `model`: the shipped dividing lines (modelFromParts), so people are ranked the way the page ranks them.
 // `order`, `slots`: the quiz's order and the share-link slots, for the home page's examples (scripts/examples.js).
@@ -341,13 +341,13 @@ function writePeople(model, order, slots, judge = undefined) {
     p.bars = barsOf(model.placement, p.profile);
   }
   models -= dropped.filter((p) => p.kind === "model").length;
-  console.log(`${people.length - models} people included, ${excludedPeople} excluded as not placed on every line.`);
+  console.log(`${people.length - models} people included, ${excludedPeople} excluded by the uncertainty rule.`);
   if (twins.length) console.log(`Not uniquely reachable, listed on the closer match's page: ${twins.join(", ")}`);
   // Photos come from the catalog and img/people/ (scripts/images.js looks up and downloads only what's missing), so
   // a person with none usually means it hasn't run since they were added, not that no free photo exists.
   const noPhoto = people.filter((p) => p.kind !== "model" && !p.image).map((p) => p.id);
   if (noPhoto.length) console.warn(`No photo stored for ${noPhoto.join(", ")}: run node scripts/images.js (some have no free photo at all).`);
-  if (models || excludedModels) console.log(`${models} AI models included, ${excludedModels} excluded as not placed on every line.`);
+  if (models || excludedModels) console.log(`${models} AI models included, ${excludedModels} excluded by the uncertainty rule.`);
 
   if (!process.argv.includes("--status")) {
     const { examples, without } = require("./examples").makeExamples(model, people, order, statements.map((s) => s.id), slots);
@@ -366,7 +366,7 @@ if (typeof module !== "undefined") module.exports = { PEOPLE, EXAMPLES };
 
 console.log(`${included.length} audited, ${missing.length} not yet audited (of ${catalog().length}).`);
 if (stale.length) console.log(`Behind the bank (missing answers count as null until their next pass): ${stale.length}`);
-if (notPlaced.length) console.log(`Excluded as not placed on every line (their answers don't reach one): ${notPlaced.join(", ")}`);
+if (notPlaced.length) console.log(`Excluded by the uncertainty rule (a line their answers don't reach, or too thin a record): ${notPlaced.join(", ")}`);
 if (merged.length) console.log(`Indistinguishable, listed on the closer match's page: ${merged.join(", ")}`);
 if (awaiting.length) console.log(`Off the site until re-audited: ${awaiting.length}`);
 if (notIdeas.length) console.log(`Not ideas of what society should be (notIdeasOfWhatSocietyShouldBe): ${notIdeas.join(", ")}`);

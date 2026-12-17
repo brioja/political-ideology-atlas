@@ -867,7 +867,7 @@ function placement(id) {
   const code = `const lib = require("./scripts/lib"), id = ${JSON.stringify(id)};
     const a = lib.readJson(${PEOPLE} ? lib.personPath(id) : lib.profilePath(id));
     const u = a.notIdeasOfWhatSocietyShouldBe ? null : ${PEOPLE} ? lib.personUncertainty(a.answers || {}) : lib.ideologyUncertainty(a);
-    console.log(!u ? "not ideas of what society should be" : u.placed ? "placed on every line (shown)" : "not placed on every line (not shown)");`;
+    console.log(!u ? "not ideas of what society should be" : u.placed ? "passes the uncertainty rule (shown)" : "fails the uncertainty rule (not shown)");`;
   const r = run("node", ["-e", code]);
   return r.status ? "placement unknown" : r.stdout.trim();
 }
