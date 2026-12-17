@@ -46,6 +46,11 @@ agents too. This file adds what matters when running audits.
   answers kept). Before building
   a check, ask what the cheapest way past it is and whether taking it would make the answer right. Afterwards, read what
   the session sent after each refusal: fewer flags doesn't mean better answers.
+- **Misreads can be reduced, not eliminated.** Haiku sometimes quotes a passage correctly and matches it to a statement it
+  doesn't settle (Zionism: participatory-democracy, decide-locally, ban-extremist-parties, reduce-immigration). Asking
+  without the old answer, reading the passage before seeing the statement, and restating the statement first all left these
+  in place (2026-12-17). Judge a change by whether there are fewer misreads, not by whether a given one goes away, and
+  don't add a rule or check to chase a single answer. Brandon, 2026-12-17.
 - Rules in `audits/*.md` are the maintainer's decisions; check `git log` before changing one. The files
   auditors read carry no names or dates (they clutter the auditor's prompt): put who and why in the commit.
 - **Rules quiz:** before changing which sources may answer (`AUDIT_RULES.md`, `PROMPT_IDEAS.md`), run
