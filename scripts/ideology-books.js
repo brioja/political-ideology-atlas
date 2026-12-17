@@ -44,21 +44,33 @@ function parseCitation(t) {
   else title = rest.split(/\.\s|\.$/)[0];
   title = title.replace(/^In\s+/, "").trim();
   const author = who.replace(/\(eds?\.\)|,?\s*eds?\.$/g, "").split(";")[0].trim();
-  if (!title || title.length < 4) return null;
+  if (!title || title.length < 4 || /^\(?pdf\)?$/i.test(title)) return null;   // "(PDF)": a link's format, not a title
   return { author, surname: author.split(",")[0].trim(), year, title };
 }
 async function wikipediaBooks(id) {
   const html = await lib.fetchArticle({ id });
   if (!html) return [];
   const out = [];
-  let section = "", inList = false;
+  let section = "", inList = false, last = "";
+  // "———" stands for the author of the entry above, whatever kind of citation that was. Read as a name, it left the
+  // book without an author to check: Masalha's "The Zionist Bible" came in as the Protocols of the Elders of Zion
+  // (Zionism, 2026-12-17).
+  const DASHES = /^[\s\u2010-\u2015\u2E3A\u2E3B-]{2,}/;
+  const sameAuthor = (t) => {
+    if (DASHES.test(t)) return last ? t.replace(DASHES, () => `${last} `) : "";
+    const who = /^([^(]*?)\s*\((?:c\.\s*)?\d{3,4}/.exec(t);
+    if (who && who[1]) last = who[1];
+    return t;
+  };
   // Walk the article's headings, book citations and (inside "Notable works") list items, in order.
-  for (const m of html.matchAll(/<h[2-4][^>]*id="([^"]+)"|<cite[^>]*class="citation book[^"]*"[^>]*>([\s\S]*?)<\/cite>|<li>([\s\S]*?)<\/li>/g)) {
+  for (const m of html.matchAll(/<h[2-4][^>]*id="([^"]+)"|<cite[^>]*class="citation book[^"]*"[^>]*>([\s\S]*?)<\/cite>|<li>([\s\S]*?)<\/li>|<cite[^>]*>([\s\S]*?)<\/cite>/g)) {
     if (m[1]) { section = m[1]; inList = /^Notable_works/i.test(section); continue; }
     if (!SECTIONS.test(section)) continue;
     // A list item holding a citation template is that citation; a bare one counts only in "Notable works".
     const cite = m[3] && /<cite[^>]*class="citation book[^"]*"[^>]*>([\s\S]*?)<\/cite>/.exec(m[3]);
-    const text = decode(m[2] || (cite ? cite[1] : inList ? m[3] : "") || "");
+    const other = m[4] || (m[3] && !cite && (/<cite[^>]*>([\s\S]*?)<\/cite>/.exec(m[3]) || [])[1]);
+    if (other) sameAuthor(decode(other));   // an article: not looked up, but the next entry's dashes may mean its author
+    const text = sameAuthor(decode(m[2] || (cite ? cite[1] : inList ? m[3] : "") || ""));
     const c = text && parseCitation(text);
     if (c) out.push({ ...c, from: `Wikipedia, ${section.replace(/_/g, " ")}` });
   }
