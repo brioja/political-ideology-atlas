@@ -1,6 +1,6 @@
 // Check-answers run (Brandon, 2026-12-07): a cheap model (Haiku by default) checks the answers an audit already has
 // against the sources each cites, one by one, and gives each a verdict: keep (with a quote from a cited source that
-// settles it, checked against the saved copy), change (another value, with a quote) or null (no passage settles it).
+// settles it, checked against the saved copy), change (another value, or a corrected rationale, with a quote) or null (no passage settles it).
 // It looks only at answered statements, never at open ones, and searches nothing new. Haiku costs about 1/40th of
 // Opus, so it pays even if it catches a fraction of the faults.
 //   node scripts/check-answers.js <id> [--people] [--model haiku] [--effort high] [--resumes 3] [--only id,id] [--apply]

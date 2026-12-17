@@ -18,10 +18,11 @@ sources, not evidence: check it against what the sources say.
 2. Apply `audits/AUDIT_RULES.md` section 3 (Answers) and the subject's prompt (`PROMPT_PEOPLE.md` section 2 or
    `PROMPT_IDEAS.md` sections 3-4): decide what value, if any, the evidence that counts for the subject supports.
 3. Write the verdict with set_verdicts:
-   - `keep`: a passage in a cited source settles the statement at the answer's value. Give the passage as a quote
-     (the source's exact words: the tool checks them against the saved copy).
+   - `keep`: a passage in a cited source settles the statement at the answer's value, and the rationale is true to the
+     source. Give the passage as a quote (the source's exact words: the tool checks them against the saved copy).
    - `change`: a passage in one of the audit's sources settles it at another value, or at the same value when that
-     source isn't one the answer cites. Give the value, the quote, and the new rationale as `note`: one or two plain
+     source isn't one the answer cites or the rationale says something the source doesn't. A rationale that is right
+     but could be worded better is a `keep`. Give the value, the quote, and the new rationale as `note`: one or two plain
      sentences on what the source states.
    - `null`: no passage in the cited sources settles it. `note` says why: the rule it breaks, or what the sources say
      instead.

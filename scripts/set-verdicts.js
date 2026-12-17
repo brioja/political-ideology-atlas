@@ -4,7 +4,8 @@
 // answer given a verdict leaves <id>.answers.txt, the list of answers still to check. The input is a JSON array (or
 // one object) of {"id", "verdict": "keep" | "change" | "null", "value", "quotes": [{"source", "quote"}], "note"}:
 //   keep    the answer stands: quotes from the sources the answer cites that settle the statement at its value;
-//   change  a source settles it at another value, or at the same value from a source the answer doesn't cite:
+//   change  a source settles it at another value, or at the same value where the answer doesn't cite that source or its
+//           rationale isn't what the source states:
 //           "value" (-2..2), quotes from any of the audit's sources, and the new rationale as "note"; the answer it
 //           makes is validated as the audit would be, and refused if validate.js finds a new error in it;
 //   null    no passage in the cited sources settles the statement: "note" says why (the rule in
@@ -16,7 +17,7 @@
 const HELP = `- \`node scripts/set-verdicts.js <draft> <file | ->\` records verdicts on the answers being checked, as a JSON array of
   {"id", "verdict", "value", "quotes": [{"source", "quote"}], "note"}. "keep": quotes from the sources the answer
   cites that settle the statement at its value. "change": the value a source settles it at (the same value if the
-  source isn't one the answer cites), quotes from any of the audit's sources, and the new rationale as "note". "null": no "value"; "note" says why no passage in the cited sources settles it (the note goes in the commit's log, and the answer becomes null with an empty rationale, as the audit rules want).
+  source isn't one the answer cites, or if the rationale is wrong), quotes from any of the audit's sources, and the new rationale as "note". "null": no "value"; "note" says why no passage in the cited sources settles it (the note goes in the commit's log, and the answer becomes null with an empty rationale, as the audit rules want).
   Each quote is checked against the source's saved copy; nothing is written if one isn't there. Each answer given a
   verdict leaves the answers list; it then prints the next answers left to check.\n`;
 const lib = require("./lib");
@@ -75,9 +76,10 @@ if (require.main === module) {
     if (r.verdict === "change") {
       const v = Number(r.value);
       if (r.value === undefined || r.value === null || ![-2, -1, 0, 1, 2].includes(v)) bad.push(`a "change" needs "value": -2..2 (to remove the answer, the verdict is "null")`);
-      // The same value from a source the answer doesn't cite is a change of sources and rationale
-      // (akbar-hashemi-rafsanjani, 2026-12-08: no-land-for-peace was settled at its +1 by an uncited speech).
-      else if (a && v === a.value && quotes.every((q) => (a.sources || []).includes(String((q && q.source) || "").trim()))) bad.push(`value ${v} is the answer's own and the quotes come from the sources it cites: the verdict is "keep"`);
+      // The same value is a change of sources (akbar-hashemi-rafsanjani, 2026-12-08: no-land-for-peace was settled at
+      // its +1 by an uncited speech) or of a wrong rationale (abraham-lincoln, orthodox-marxism, 2026-12-16: "keep" left
+      // it in place). One that changes neither is a "keep".
+      else if (a && v === a.value && note === String(a.rationale || "").trim() && quotes.every((q) => (a.sources || []).includes(String((q && q.source) || "").trim()))) bad.push(`value ${v}, the rationale and the sources are the answer's own: the verdict is "keep", or "note" is the corrected rationale`);
       if (note.length < 20) bad.push(`a "change" needs "note": the new rationale, what the source states (20 characters or more)`);
       // The note becomes the rationale and the quotes' sources its "sources": a note naming another source fails
       // validate.js ("rationale names ... which the answer doesn't cite"), and lane.js --check then puts the audit back
