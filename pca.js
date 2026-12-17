@@ -386,7 +386,9 @@ const similarity = (model, d) => {
 // measure than the bars: they are too narrow when the quiz stops, and a taker's top match still changed after 45 answers.
 // Back to about 40 statements on 2026-12-17 (Brandon), once short quizzes no longer came out too near the middle
 // (answeredStrengths). That takes ±3: the strengths lower the noise, so the same answers give narrower bars.
-const DONE = { widest: 4, mean: 3 };
+// Then ±2.5, about 45 statements, the same day (Brandon): guessing well-documented people's hidden answers from their
+// place gets better fast up to about 45 answers and slowly after.
+const DONE = { widest: 4, mean: 2.5 };
 function doneGap(ctx, variances, done = DONE) {
   const bars = variances.map(Math.sqrt);
   return Math.max(Math.max(...bars) / done.widest, bars.reduce((t, b) => t + b, 0) / bars.length / done.mean);
