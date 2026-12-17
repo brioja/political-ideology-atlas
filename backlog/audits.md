@@ -157,3 +157,15 @@ is checked), second Haiku readings (token cost), refusing 0s whose quotes sit cl
 from bad poorly: scratchpad/split-rules/zero-dist.js over 85 check 0s). Open question first: does one passage
 against two make a 0, or is evidence weighed? With that settled, set_verdicts could flag a 0 quoting only passages the
 rationale already weighed.
+
+## Misreads: right quote, wrong statement (parked 2026-12-17; revisit when the next Haiku, 5.6, is out)
+
+Haiku quotes a passage correctly and matches it to a statement it doesn't settle. The aim is fewer of them, not none
+(AGENTS.md, Audit rules). Zionism's examples: participatory-democracy, decide-locally, ban-extremist-parties,
+reduce-immigration. Haiku 5.5 kept making them when asked without the old answer, when it read the passage before seeing
+the statement, and when it restated the statement first. Asking the check session whose view each quote gives removed
+one-person answers on Zionism but none on Indian nationalism, and refusing them got the quotes relabelled; a one-person
+rule would also hit ideologies one person defines (Nazism lists no key figure or key work). Untested idea: the audit goes
+from statement to text, so where the ideology is silent it finds the nearest sentence and takes that as a position.
+With the new Haiku, rerun the labelled Zionism answers (12 bad, 17 good; labels are Claude's) and compare:
+scratchpad/blind-read/ (`run.js`, `labels.zionism.json`; check runs in `check-runs/`).

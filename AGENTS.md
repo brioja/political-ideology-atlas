@@ -50,7 +50,7 @@ agents too. This file adds what matters when running audits.
   doesn't settle (Zionism: participatory-democracy, decide-locally, ban-extremist-parties, reduce-immigration). Asking
   without the old answer, reading the passage before seeing the statement, and restating the statement first all left these
   in place (2026-12-17). Judge a change by whether there are fewer misreads, not by whether a given one goes away, and
-  don't add a rule or check to chase a single answer. Brandon, 2026-12-17.
+  don't add a rule or check to chase a single answer. To revisit with the next Haiku: backlog/audits.md. Brandon, 2026-12-17.
 - Rules in `audits/*.md` are the maintainer's decisions; check `git log` before changing one. The files
   auditors read carry no names or dates (they clutter the auditor's prompt): put who and why in the commit.
 - **Rules quiz:** before changing which sources may answer (`AUDIT_RULES.md`, `PROMPT_IDEAS.md`), run
