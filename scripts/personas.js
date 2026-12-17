@@ -1,4 +1,4 @@
-// Haiku answers every statement as sixteen well-known kinds of believer (Brandon, 2026-12-15), to see whether the quiz gives
+// Haiku answers every statement as twenty-four well-known kinds of believer (Brandon, 2026-12-15), to see whether the quiz gives
 // each the family of ideologies you'd expect. Its answers are a guess at what such a person would say, not a baseline:
 // scripts/regression.js replays the quiz on them and lists each one's top matches, to read as a family. Close
 // relatives cluster, so which of them comes first (Scientific communism or Marxism–Leninism) isn't a miss.
@@ -6,8 +6,10 @@
 // Saved by statement id in audits/regression-personas.json; a statement added since is "No opinion" until the next run.
 // Picked from the terms most common in the catalog's names (Brandon, 2026-12-17). Some settle only part of the statements
 // (christian, feminist, nationalist, democrat), and Haiku guesses the rest from a stereotype, so read those
-// loosely. Green, racist and monarchist were tried and dropped; zionist too (2026-12-17: its answers differed from
-// the Zionism audit on about a fifth of statements, Haiku doesn't know it well enough).
+// loosely. Racist and monarchist were tried and dropped; zionist too (2026-12-17: its answers differed from
+// the Zionism audit on about a fifth of statements, Haiku doesn't know it well enough), and
+// neoconservative (13-16%). The nine added 2026-12-17 (objectivist to green, each 1-10% from its audit) are a baseline for
+// the matching: trotskyist and pacifist match their audits closely but don't rank them near the top.
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
@@ -34,6 +36,15 @@ const PERSONAS = {
   nationalist: "a nationalist",
   democrat: "someone whose main political belief is democracy (not the US party)",
   marxist: "a Marxist",
+  objectivist: "an Objectivist (follower of Ayn Rand)",
+  "anarcho-capitalist": "an anarcho-capitalist",
+  maoist: "a Maoist",
+  "social democrat": "a social democrat",
+  catholic: "a Catholic who follows Catholic social teaching",
+  trotskyist: "a Trotskyist",
+  pacifist: "a pacifist",
+  georgist: "a Georgist (follower of Henry George)",
+  green: "a Green (member of a Green party)",
 };
 
 function ask(who, questions) {
