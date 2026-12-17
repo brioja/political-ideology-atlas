@@ -110,9 +110,16 @@ async function main() {
   else {
     const txt = path.join(DIR, `${id}.txt`);
     if (!fs.existsSync(txt)) {
-      await politely(() => execFileSync("yt-dlp", ["--skip-download", "--write-subs", "--write-auto-subs", "--sub-langs", "en-orig,en,en-US,en-GB",
-        "--sub-format", "vtt", "-o", path.join(DIR, `${id}.%(ext)s`), watch], { stdio: ["ignore", "pipe", "pipe"] }));
-      const vtt = fs.readdirSync(DIR).filter((f) => f.startsWith(id + ".") && f.endsWith(".vtt")).sort((x, y) => /en-orig/.test(y) - /en-orig/.test(x))[0];
+      // Several English tracks are asked for, and a refusal of a later one used to discard the one already saved
+      // (27 videos by 2026-12-17): a saved track is used, with no new request.
+      const saved = () => fs.readdirSync(DIR).filter((f) => f.startsWith(id + ".") && f.endsWith(".vtt")).sort((x, y) => /en-orig/.test(y) - /en-orig/.test(x))[0];
+      if (!saved()) {
+        try {
+          await politely(() => execFileSync("yt-dlp", ["--skip-download", "--write-subs", "--write-auto-subs", "--sub-langs", "en-orig,en,en-US,en-GB",
+            "--sub-format", "vtt", "-o", path.join(DIR, `${id}.%(ext)s`), watch], { stdio: ["ignore", "pipe", "pipe"] }));
+        } catch (e) { if (!saved()) throw e; }
+      }
+      const vtt = saved();
       if (!vtt) { fs.writeFileSync(txt, ""); throw new Error(`no English captions for ${id}`); }
       fs.writeFileSync(txt, vttToText(fs.readFileSync(path.join(DIR, vtt), "utf8")));
     }
