@@ -32,6 +32,10 @@ const pageUrl = (u) => {
   return x.replace(/\/+$/, "").replace(/^https?:\/\/(www\.)?/, "");
 };
 const sameUrl = (a, b) => pageUrl(a) === pageUrl(b);
+// An archive.org item's pages and files are one source: a book cited by its /details/ page also counts with the text saved
+// from its /download/ or /stream/ URL (georges-bataille, 2026-12-09: the saved details page was 7 KB of metadata, the
+// book's OCR text was saved apart from it, and every quote from it failed).
+const archiveItem = (url) => { const m = /^https?:\/\/(?:www\.)?archive\.org\/(?:details|download|stream)\/([^/?#]+)/i.exec(String(url || "")); return m ? m[1].toLowerCase() : null; };
 
 function cli(help, options = []) {
   const args = process.argv.slice(2);
@@ -437,6 +441,6 @@ function formatAudit(a) {
 // The first line of a lane's statements file. An empty list says why (reactionary, 2026-11-30: "0 statements, by theme."
 // read as a broken file).
 const statementsHeader = (n) => n ? `${n} statements, by theme.` : "No statements left: every statement has been searched for. Finish the audit as the task says.";
-module.exports = { decodeEntities, statementsHeader, cli, sameUrl, WIKIPEDIA_HOSTS, isWikipediaUrl, aliasEntries, aliasNames, saturation, onlyNeutralColors, slug, restatedParts, answersTo, quizOrder, restateSimilarity, RESTATE_LIMITS, wikipediaOtherNames, wikipediaTranslations, cachedJson, articleTitle, articleHtml, articleText, fetchArticle, duplicateOf, articleKey, notable, personViews, notIdeasByTitle, WORDING, COMPARATIVES, WORDING_REASONS, wordingReason, wordingRe, wordingMarks, viewsPeriod, awaitingReaudit, linesKey, ROOT, PROFILES_DIR, readJson, writeAtomic, allStatements, activeStatements, isCandidate, TEXTS, retiredIds, retiredRe, unanswered, catalog, profilePath,
+module.exports = { decodeEntities, statementsHeader, cli, sameUrl, archiveItem, WIKIPEDIA_HOSTS, isWikipediaUrl, aliasEntries, aliasNames, saturation, onlyNeutralColors, slug, restatedParts, answersTo, quizOrder, restateSimilarity, RESTATE_LIMITS, wikipediaOtherNames, wikipediaTranslations, cachedJson, articleTitle, articleHtml, articleText, fetchArticle, duplicateOf, articleKey, notable, personViews, notIdeasByTitle, WORDING, COMPARATIVES, WORDING_REASONS, wordingReason, wordingRe, wordingMarks, viewsPeriod, awaitingReaudit, linesKey, ROOT, PROFILES_DIR, readJson, writeAtomic, allStatements, activeStatements, isCandidate, TEXTS, retiredIds, retiredRe, unanswered, catalog, profilePath,
   PEOPLE_DIR, peopleCatalog, personPath, thumbPath, shippedImage, CONTROLS_DIR, controlsCatalog, controlPath, personUncertainty, ideologyUncertainty,
   RULES, formatAudit, statedPositions, ideologyProfile, judgeParts, judgeFrom, completeIdeologies };

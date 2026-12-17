@@ -131,7 +131,7 @@ if (require.main === module) {
   console.log(`${Object.keys(out).length} verdict(s) written${replaced.length ? ` (replacing ${replaced.join(", ")})` : ""}; ${left} answer(s) left to check.${refused ? `\n\n${refused}` : ""}`);
   if (left) {
     const text = fs.readFileSync(listPath(draftPath), "utf8").split("\n"), m = text.findIndex((l) => l.startsWith("## "));
-    const next = text.slice(m).join("\n").split(/\n(?=\S+: )/).slice(0, 10).join("\n");
+    const next = text.slice(m).join("\n").split(/\n(?=\S+: )/).slice(0, 11).join("\n");
     console.log(`\nNext:\n${next.trim()}`);
   }
 }

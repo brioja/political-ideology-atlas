@@ -34,7 +34,7 @@ const LIB_DIR = path.join(lib.ROOT, "scratchpad", "sources");
 // possessive's "'s" is dropped (treatment-of-women-by-the-taliban 2026-12-05: "the Taliban’s treatment of women" didn't
 // name "Taliban treatment of women").
 const norm = (s) => ` ${lib.decodeEntities(String(s || "")).replace(/[\u00AD\u200B-\u200D\u2060\uFEFF]/g, "").replace(/(\p{L})['’]s(?!\p{L})/gu, "$1").replace(/ß/g, "ss").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim()} `;
-const sameUrl = lib.sameUrl;
+const { sameUrl, archiveItem } = lib;
 
 function readText(file) {
   // A folder copy (UN General Debate speeches saved as "ungdc/", mahathir-mohamad and recep-tayyip-erdogan 2026-12-11):
@@ -73,10 +73,6 @@ function rawSourceText(id, url) {
   const book = bookText(id, url);
   return texts.length || book ? [...texts, book].filter(Boolean).join(" ") : null;
 }
-// An archive.org item's pages and files are one source: a book cited by its /details/ page also counts with the text saved
-// from its /download/ or /stream/ URL (georges-bataille, 2026-12-09: the saved details page was 7 KB of metadata, the
-// book's OCR text was saved apart from it, and every quote from it failed).
-const archiveItem = (url) => { const m = /^https?:\/\/(?:www\.)?archive\.org\/(?:details|download|stream)\/([^/?#]+)/i.exec(String(url || "")); return m ? m[1].toLowerCase() : null; };
 // A downloaded book cited by its archive.org page, as the lane tells sessions to (neurodiversity, 2026-11-30: the
 // page had no saved copy, so the session cited the download URL instead): its text in the books folder.
 const BOOK_DIRS = ["ideology-books", "people-books"].map((d) => path.join(require("os").homedir(), ".cache", "political-ideology-atlas", "corpora", d));

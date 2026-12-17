@@ -98,7 +98,7 @@ const draftFile = () => {
     .sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs);
   return drafts[0] || [path.join(ROOT, "audits", "profiles", `${id}.json`), path.join(ROOT, "audits", "people", `${id}.json`)].find((f) => fs.existsSync(f)) || null;
 };
-const sameUrl = require("./lib").sameUrl;
+const { sameUrl, archiveItem } = require("./lib");
 const bySid = new Map(), sidOf = new Map();
 let draftSources = [], savedIndex = [];
 {
@@ -108,16 +108,21 @@ let draftSources = [], savedIndex = [];
   try { const j = JSON.parse(fs.readFileSync(path.join(LIB, "index.json"), "utf8")); index = Array.isArray(j) ? j : j.files || []; } catch {}
   savedIndex = index;
   for (const s of sources) {
-    const fl = index.filter((it) => it && it.file && sameUrl(it.url, s.url)).map((it) => path.join(LIB, it.file))
+    // An archive.org item's pages and files are one source, as in the quote check (joseph-smith, 2026-12-17: a book cited
+    // by its /details/ page was searched in that page's menus alone). Its /details/ page is left out once the text is saved.
+    const item = archiveItem(s.url), copies = index.filter((it) => it && it.file && (sameUrl(it.url, s.url) || (item && archiveItem(it.url) === item)));
+    const full = item ? copies.filter((it) => !/\/details\//i.test(it.url)) : [];
+    const fl = (full.length ? full : copies).map((it) => path.join(LIB, it.file))
       .flatMap((f) => {
         // A copy saved as a folder (UN General Debate speeches, "ungdc/", mahathir-mohamad 2026-12-11): its text files.
         if (fs.existsSync(f) && fs.statSync(f).isDirectory()) return fs.readdirSync(f).sort().filter((n) => /\.(txt|md)$/i.test(n)).map((n) => path.join(f, n));
         return [/\.(txt|md|muse)$/i.test(f) ? f : f.replace(/\.(html?|pdf)(\.gz)?$/i, "") + ".txt"];
       }).filter((f) => fs.existsSync(f));
     // A downloaded book cited by its archive.org page is that source's text too (scientific-communism, 2026-12-08).
-    try {
-      const bj = JSON.parse(fs.readFileSync(path.join(os.homedir(), ".cache", "political-ideology-atlas", "corpora", "ideology-books", id, "index.json"), "utf8"));
-      for (const b of Array.isArray(bj) ? bj : bj.books || []) if (b && b.file && (sameUrl(b.url, s.url) || sameUrl(b.text, s.url))) { const f = path.join(os.homedir(), ".cache", "political-ideology-atlas", "corpora", "ideology-books", id, b.file); if (fs.existsSync(f) && !fl.includes(f)) fl.push(f); }
+    for (const d of ["ideology-books", "people-books"]) try {
+      const dir = path.join(os.homedir(), ".cache", "political-ideology-atlas", "corpora", d, id);
+      const bj = JSON.parse(fs.readFileSync(path.join(dir, "index.json"), "utf8"));
+      for (const b of Array.isArray(bj) ? bj : bj.books || []) if (b && b.file && (sameUrl(b.url, s.url) || sameUrl(b.text, s.url))) { const f = path.join(dir, b.file); if (fs.existsSync(f)) fl.push(f); }
     } catch {}
     // A page saved as both .html.gz and .txt is one text (austromarxism, 2026-12: labelled "s16/s16").
     fl.splice(0, fl.length, ...new Set(fl));
@@ -197,7 +202,7 @@ const resolve = (x, skipUnsaved = false) => [...new Set((whole(String(x)) ? [Str
   // So is an id the draft doesn't have (angela-merkel, eugene-v-debs, leninism and 6 more, 2026-12-15/16: one wrong id
   // among many failed the whole call).
   if (!bySid.has(s) && skipUnsaved && draftSources.length) { unknownIds.push(s); return []; }
-  if (!bySid.has(s)) { console.error(draftSources.some((x) => x.id === s) ? `${s} is in the draft but has no saved copy yet: save its page with fetch_page (a downloaded book with save_book), then search it` : draftSources.length ? `${s}: not a source in the draft (it has ${draftSources.map((x) => x.id).join(", ")}); a saved page or downloaded book not yet among them is named by its file name (--files lists them)`
+  if (!bySid.has(s)) { console.error(draftSources.some((x) => x.id === s) ? `${s} is in the draft but has no saved copy${process.env.AUDIT_MODE === "check" ? ", and this session can't save one: judge the answer by its other sources" : " yet: save its page with fetch_page (a downloaded book with save_book), then search it"}` : draftSources.length ? `${s}: not a source in the draft (it has ${draftSources.map((x) => x.id).join(", ")}); a saved page or downloaded book not yet among them is named by its file name (--files lists them)`
     // 99 calls 2026-12-04..08 named s1, s2 ... before the draft had any source.
     : `${s}: the draft has no sources yet, so no s-ids: name a saved text by its file name (--files lists them), or add the sources with set_fields first`); process.exit(1); }
   return bySid.get(s);
