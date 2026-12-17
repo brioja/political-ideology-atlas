@@ -127,6 +127,15 @@
       "url": "https://www.marxists.org/history/yugoslavia/1946/foreign-policy.pdf",
       "usedFor": "Peace policy, territorial claims on Trieste, Istria and Carinthia, war criminals",
       "evidence": "words"
+    },
+    {
+      "id": "un60",
+      "kind": "primary",
+      "evidence": "words",
+      "title": "Address to the 15th session of the UN General Assembly (Mr. Tito, President of Yugoslavia, 1960), UN General Debate Corpus",
+      "author": "Josip Broz Tito",
+      "url": "https://doi.org/10.7910/DVN/0TJX8Y",
+      "usedFor": "Colonialism, aid, disarmament, coexistence, non-interference, the UN, the Congo, Algeria, South Africa."
     }
   ],
   "answers": {
@@ -306,13 +315,13 @@
     "fiscal-rules-binding": {"value":null,"sources":[],"rationale":""},
     "flat-income-tax": {"value":null,"sources":[],"rationale":""},
     "force-to-prevent-secession": {"value":null,"sources":[],"rationale":""},
-    "force-without-un": {"value":null,"sources":[],"rationale":""},
+    "force-without-un": {"value":-1,"rationale":"He told the UN General Assembly in 1960 that the fate of the world should not be left to a few states but decided jointly through the United Nations, and that force and war should be eliminated from international relations.","sources":["un60"]},
     "foreign-land-ownership": {"value":null,"sources":[],"rationale":""},
     "foreign-partition-plot": {"value":null,"sources":[],"rationale":""},
     "foreign-policy-non-interference": {"value":-1,"rationale":"In 1946-48 Yugoslavia backed a foreign civil war: \"Yugoslav support for the struggle of the Greek communists\" and, on 26 January 1948, \"Tito gave instructions to deploy Yugoslav Army units to defend Greek communist bases in Albania\" (action of intervention in another state's internal conflict, against a default of non-interference).","sources":["s16"]},
     "foreign-residents-local-vote": {"value":null,"sources":[],"rationale":""},
     "foreign-takeover-block": {"value":null,"sources":[],"rationale":""},
-    "former-empire-equal-treatment": {"value":null,"sources":[],"rationale":""},
+    "former-empire-equal-treatment": {"value":1,"rationale":"He told the UN General Assembly in 1960 that only relations based on equality between the newly independent peoples and the peoples of the colonial powers could benefit both, and condemned colonial powers keeping privileged positions.","sources":["un60"]},
     "four-day-week": {"value":null,"sources":[],"rationale":""},
     "free-basic-services-for-all": {"value":null,"sources":[],"rationale":""},
     "free-economic-experiment": {"value":null,"sources":[],"rationale":""},
@@ -356,8 +365,8 @@
     "immigration-favours-shared-culture": {"value":null,"sources":[],"rationale":""},
     "in-work-tax-credits": {"value":null,"sources":[],"rationale":""},
     "income-for-work-not-ownership": {"value":null,"sources":[],"rationale":""},
-    "independence-needs-economic-change": {"value":null,"sources":[],"rationale":""},
-    "independent-nuclear-deterrent": {"value":null,"sources":[],"rationale":""},
+    "independence-needs-economic-change": {"value":2,"rationale":"He told the UN General Assembly in 1960 that the task was now to give the new freedom full political and economic substance, and that colonial powers preserving their economic positions after independence harmed both sides.","sources":["un60"]},
+    "independent-nuclear-deterrent": {"value":-1,"rationale":"He told the UN General Assembly in 1960 that the arms balance brings insecurity, called for general and complete disarmament and a ban on nuclear tests, and condemned arming West Germany with nuclear weapons.","sources":["un60"]},
     "independent-unions": {"value":-2,"rationale":"The official trade unions lacked organisational autonomy and were controlled by the party, according to the Library of Congress country study.","sources":["s17"]},
     "indigenous-internal-justice": {"value":null,"sources":[],"rationale":""},
     "indigenous-land-authority": {"value":null,"sources":[],"rationale":""},
@@ -380,7 +389,7 @@
     "islam-incompatible": {"value":null,"sources":[],"rationale":""},
     "jewish-state-israel": {"value":null,"sources":[],"rationale":""},
     "job-guarantee": {"value":1,"rationale":"Record: in the self-management system \"workers who were permanent employees in enterprises were virtually guaranteed a job for life\", and enterprises could cut staff only with workers' consent. This is a guarantee inside the enterprise rather than a state employer of last resort, so the answer is partial.","sources":["s17"]},
-    "keep-colonial-borders": {"value":null,"sources":[],"rationale":""},
+    "keep-colonial-borders": {"value":1,"rationale":"He told the UN General Assembly in 1960 that the UN should safeguard the Congo's independence, sovereignty and territorial integrity and condemned the secession of its provinces organised from outside.","sources":["un60"]},
     "keep-nuclear-weapons": {"value":null,"sources":[],"rationale":""},
     "keep-public-institutions-small": {"value":null,"sources":[],"rationale":""},
     "kin-peoples-union": {"value":null,"sources":[],"rationale":""},
@@ -787,6 +796,14 @@
       "kept": 9,
       "changed": 1,
       "nulled": 1
+    },
+    {
+      "kind": "check-backfill",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-17",
+      "kept": 5,
+      "changed": 0,
+      "nulled": 0
     }
   ],
   "rules": 8,
