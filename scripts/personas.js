@@ -1,10 +1,12 @@
-// Haiku answers every statement as six well-known kinds of believer (Brandon, 2026-12-15), to see whether the quiz gives
+// Haiku answers every statement as sixteen well-known kinds of believer (Brandon, 2026-12-15), to see whether the quiz gives
 // each the family of ideologies you'd expect. Its answers are a guess at what such a person would say, not a baseline:
 // scripts/regression.js replays the quiz on them and lists each one's top matches, to read as a family. Close
 // relatives cluster, so which of them comes first (Scientific communism or Marxism–Leninism) isn't a miss.
-//   node scripts/personas.js            answer again, two sessions per persona (about $0.10)
+//   node scripts/personas.js            answer again, two sessions per persona (about $0.30)
 // Saved by statement id in audits/regression-personas.json; a statement added since is "No opinion" until the next run.
-// Full ideologies only: green, racist and monarchist were tried and dropped.
+// Picked from the terms most common in the catalog's names (Brandon, 2026-12-17). Some settle only part of the statements
+// (christian, feminist, nationalist, zionist, democrat), and Haiku guesses the rest from a stereotype, so read those
+// loosely. Green, racist and monarchist were tried and dropped.
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
@@ -13,6 +15,7 @@ const { ROOT } = require("./lib");
 const FILE = path.join(ROOT, "audits", "regression-personas.json");
 const MODEL = "claude-haiku-5-5";
 const RUNS = 2;
+const AT_ONCE = 8;
 // What Haiku is asked to be.
 const PERSONAS = {
   conservative: "a conservative",
@@ -21,6 +24,16 @@ const PERSONAS = {
   fascist: "a fascist",
   anarchist: "an anarchist",
   centrist: "a political moderate, a centrist",
+  socialist: "a democratic socialist",
+  liberal: "a liberal",
+  islamist: "an Islamist",
+  "christian democrat": "a Christian democrat",
+  christian: "a Christian whose politics come from their faith",
+  feminist: "a feminist",
+  nationalist: "a nationalist",
+  zionist: "a Zionist",
+  democrat: "someone whose main political belief is democracy (not the US party)",
+  marxist: "a Marxist",
 };
 
 function ask(who, questions) {
@@ -55,7 +68,14 @@ ${questions.map((q, i) => `${i + 1}. ${q.text}`).join("\n")}`;
 async function main() {
   const { QUESTIONS } = require(path.join(ROOT, "data.js"));
   const jobs = Object.keys(PERSONAS).flatMap((k) => Array.from({ length: RUNS }, (_, i) => [k, i]));
-  const runs = await Promise.all(jobs.map(([k]) => ask(PERSONAS[k], QUESTIONS)));
+  const runs = [];
+  let next = 0;
+  await Promise.all(Array.from({ length: AT_ONCE }, async () => {
+    while (next < jobs.length) {
+      const j = next++, who = PERSONAS[jobs[j][0]];
+      runs[j] = await ask(who, QUESTIONS).catch(() => ask(who, QUESTIONS)); // one retry: a failure would lose every set
+    }
+  }));
   const saved = { model: MODEL, answers: Object.fromEntries(Object.keys(PERSONAS).map((k) => [k, []])) };
   jobs.forEach(([k, i], j) => { saved.answers[k][i] = runs[j].answers; });
   fs.writeFileSync(FILE, `${JSON.stringify(saved, null, 1)}\n`);
