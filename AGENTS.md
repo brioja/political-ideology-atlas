@@ -38,6 +38,14 @@ agents too. This file adds what matters when running audits.
 - Rules on evidence (sources, answers, uncertainty) live once, in
   `audits/AUDIT_RULES.md`, for ideologies and people alike. `PROMPT_IDEAS.md` and `PROMPT_PEOPLE.md` add
   only what is specific to their subject. Put a new evidence rule in AUDIT_RULES.md so both get it.
+- **An LLM works around a check to keep its idea.** This is any LLM, not just Haiku, so a stronger model isn't the fix. Once it
+  has an answer in mind, a refusal doesn't make it reconsider: it looks for another way to push the same answer.
+  Telling it what not to do keeps the idea in front of it ("don't think of an elephant"). Seen so far: a blank read when
+  `set_verdicts` required `read_text`; a second quote from the same author, or a different sentence of the same
+  essay, when a check questioned quotes saying "I" or "we" (tried on Zionism 2026-12-17 and removed: 7 of the 9 flagged
+  answers kept). Before building
+  a check, ask what the cheapest way past it is and whether taking it would make the answer right. Afterwards, read what
+  the session sent after each refusal: fewer flags doesn't mean better answers.
 - Rules in `audits/*.md` are the maintainer's decisions; check `git log` before changing one. The files
   auditors read carry no names or dates (they clutter the auditor's prompt): put who and why in the commit.
 - **Rules quiz:** before changing which sources may answer (`AUDIT_RULES.md`, `PROMPT_IDEAS.md`), run
