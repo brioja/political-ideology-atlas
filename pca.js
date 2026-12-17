@@ -712,14 +712,15 @@ function barCov(ctx, knownIdx) {
   return M.map((_, i) => solve(M, M.map((__, j) => (j === i ? 1 : 0))));
 }
 
-// Who is shown: every ideology, person and AI model whose known positions reach every dividing line, so
-// that it has a place at all (locate). How uncertain the place is never hides it: the distance counts an
-// uncertain line for less instead. (Until 2026-12-16 no bar could be wider than ±8 or average over ±4: hand-picked
-// limits; Brandon.)
+// Who is shown: every ideology, person and AI model whose known positions reach every dividing line, so that it has
+// a place at all (locate), with bars averaging at most ±MAX_MEAN_BAR. The limit keeps out thin records, with barely
+// more answers than there are lines, whose place one answer can move a long way; not ones merely vague (Brandon,
+// 2026-12-17). No limit on a single line's bar: the distance counts an uncertain line for less instead.
+const MAX_MEAN_BAR = 8;
 function uncertainty(ctx, profile) {
   const bars = lineBars(ctx, answeredIndexes(profile));
   const mean = bars.reduce((t, x) => t + x, 0) / bars.length, worst = Math.max(...bars);
-  return { known: answeredIndexes(profile).length, bars, worst, mean, placed: isFinite(worst) };
+  return { known: answeredIndexes(profile).length, bars, worst, mean, placed: mean <= MAX_MEAN_BAR }; // an unreached line makes the mean infinite
 }
 
 // Whether a place is drawn on line i (a map's axis or a line strip): its bar there is at most ±4. A drawing
@@ -809,5 +810,5 @@ function decodeShare(s, ids, slots) {
 function distinctiveness(mean, profile, j) { return Math.abs(profile[j] - mean[j]); }
 
 if (typeof module !== "undefined") {
-  module.exports = { STABLE_LINES, shownLines, matchLines, place, locate, isPlaced, positions, posteriorCov, lineSpread, drawable, distance, fitTo, fitScale, similarity, topMatch, answeredIndexes, encodeShare, decodeShare, symmetricEigen, covariance, componentsOf, buildModel, modelFromParts, varimax, match, matchPeople, nextQuestion, meaningfulAxes, placementContext, answeredNoise, uncertainty, distanceSpread, lineBars, barVariances, DONE, doneGap, placementFromParts, placementProgress, statementsToDone, seedStatementsToDone, quizOrder, quizMinutes, describeAxis, distinctiveness };
+  module.exports = { STABLE_LINES, shownLines, matchLines, place, locate, isPlaced, positions, posteriorCov, lineSpread, drawable, distance, fitTo, fitScale, similarity, topMatch, answeredIndexes, encodeShare, decodeShare, symmetricEigen, covariance, componentsOf, buildModel, modelFromParts, varimax, match, matchPeople, nextQuestion, meaningfulAxes, placementContext, answeredNoise, uncertainty, distanceSpread, lineBars, barVariances, MAX_MEAN_BAR, DONE, doneGap, placementFromParts, placementProgress, statementsToDone, seedStatementsToDone, quizOrder, quizMinutes, describeAxis, distinctiveness };
 }

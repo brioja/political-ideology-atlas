@@ -86,17 +86,17 @@ person's own words and record, and a statement with no reliable evidence is `nul
 
 - **Uncertainty:** a political ideology or figure takes positions across every dividing line; one
   that speaks to only some of them holds opinions, not a full politics. A record is included when its
-  known positions reach every real dividing line, so that it has a place (`uncertainty` in `pca.js`). How far that
-  place may be off (its error bars, `lineBars`: ±1 standard deviation on each line, from its known
-  positions alone) never hides it: an uncertain line counts for less in the distance. The rule is the same for
+  known positions reach every real dividing line, so that it has a place, and that place isn't too thinly
+  sourced: its error bars (`lineBars`: ±1 standard deviation on each line, from its known positions alone)
+  average at most ±8 (`MAX_MEAN_BAR`, `uncertainty` in `pca.js`). One uncertain line doesn't hide it; that line
+  counts for less in the distance. The rule is the same for
   ideologies, people and AI models. Only the maps and line strips leave out a place whose bar is over
   ±4 on the axis drawn (`DRAWN_BAR`), so one far-off dot doesn't squash the rest. The quiz says you're done once no
   bar is wider than ±4 and they average at most ±1.5 (`DONE`); it picks each next statement to bring the
   bars closest to that (`nextQuestion`). There is no other bar: nothing
   compares a list of answers with the gap between neighbouring ideologies, and people are held to
   the same rule as ideologies (2026-10-31).
-  It depends on which statements have a recorded position, not on the answers, and has no
-  hand-picked cut-off. Negative controls (`audits/controls/`, apolitical celebrities outside the catalog criteria, audited with
+  It depends on which statements have a recorded position, not on the answers. Negative controls (`audits/controls/`, apolitical celebrities outside the catalog criteria, audited with
   the same instructions) must fail it; `node test.js` checks this. Excluded audits make the
   validator exit with code 2 so they aren't re-audited.
 - **Tie-break:** when two people are within 3 points of each other, the one with more English

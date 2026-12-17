@@ -174,7 +174,7 @@ for (const ideo of IDEOLOGIES) {
   assert(fitTo(shipped, a, [locate(shipped, b)]) != null, "match needs shared statements: statement-based matching is back");
 }
 // The uncertainty rule (Brandon, 2026-10-31): a record is placed only when its answers reach every real
-// line. Precision on one line never makes up for another left unknown; which statements are answered
+// line, with bars averaging at most ±MAX_MEAN_BAR (2026-12-17). Precision on one line never makes up for another left unknown; which statements are answered
 // decides it, never the answers, so a "Neither" (0) narrows a line like any answer while silence
 // (null) leaves it as unknown as before. In a distance a line counts by how precisely both are placed on it.
 {
@@ -190,6 +190,9 @@ for (const ideo of IDEOLOGIES) {
   const alone = Array.from({ length: k }, (_, L) => pca.uncertainty(ctx, Array.from({ length: n }, (_, j) => (lineOf[j] === L ? 2 : null))));
   assert(alone.some((u, L) => isFinite(u.bars[L])), "no line's own statements pin that line");
   assert(alone.every((u) => pca.doneGap(ctx, u.bars.map((b) => b * b)) > 1), "answering one line's statements alone reaches Done");
+  assert(alone.every((u) => !u.placed), "answering one line's statements alone passes the uncertainty rule");
+  const thin = IDEOLOGIES.filter((i) => !pca.uncertainty(ctx, i.profile).placed).map((i) => i.id);
+  assert(!thin.length, `shown ideologies fail the uncertainty rule (run a full build): ${thin.join(", ")}`);
   assert(pca.lineBars(ctx, []).every((b) => b === Infinity), "a line with nothing answered has a finite error bar");
   const j = lineOf.indexOf(1);
   const bars = (x) => pca.lineBars(ctx, pca.answeredIndexes(Array.from({ length: n }, (_, q) => (q === j ? x : 2)))); // the rest answered
