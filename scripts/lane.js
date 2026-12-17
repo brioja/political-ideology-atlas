@@ -348,7 +348,7 @@ function fetchBooks(id) {
   const r = run("node", ["scripts/ideology-books.js", id], { timeout: 30 * 60000 });
   let ix = null;
   try { ix = JSON.parse(fs.readFileSync(path.join(require("./ideology-books").DIR, id, "index.json"), "utf8")); } catch {}
-  log(`${id}: books: ${r.status ? `failed: ${failure(r.stdout + r.stderr)}` : ix ? `${ix.books.length} downloaded, ${ix.lending.length} lending-only, ${ix.missing.length} not on archive.org` : r.stdout.trim().split("\n").pop()}`);
+  log(`${id}: books: ${r.error ? `stopped (${r.error.code}): ${ix ? ix.books.length : 0} downloaded so far` : r.status ? `failed: ${failure(r.stdout + r.stderr)}` : ix ? `${ix.books.length} downloaded, ${ix.lending.length} lending-only, ${ix.missing.length} not on archive.org` : r.stdout.trim().split("\n").pop()}`);
   return ix;
 }
 const BOOKS_NOTE = (dir) => `They were found by title, not read: open each, and whether it is the subject's own text or scholarship defining it (audits/AUDIT_RULES.md) is your call, as for any source. Search each for the statements' topics (${TOOL_SERVER ? `passages with --in ${dir}/` : `\`grep -i -n\` in ${dir}/`}, in the book's language), cite it by the url given (its archive.org page, or another page for the book), and name the chapter or page in each rationale that rests on it. Books listed under its "lending" and "missing" in index.json are leads you may look for elsewhere.`;

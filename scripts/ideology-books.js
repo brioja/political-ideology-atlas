@@ -137,8 +137,8 @@ async function fullText(identifier) {
 
 // ---- one ideology ----
 // Looked up once: a run finds index.json and returns it. --refresh starts over. An index with no "retrieved" date
-// lists books put there by hand (the maintainer's downloads, each with a link to cite it by) before any lookup:
-// the lookup still runs, and keeps them.
+// lists books put there by hand (the maintainer's downloads, each with a link to cite it by) before any lookup, or
+// those a stopped lookup had found: the lookup still runs, and keeps them.
 async function run(id, { refresh = false } = {}) {
   const out = path.join(DIR, id), indexFile = path.join(out, "index.json");
   const prior = fs.existsSync(indexFile) ? lib.readJson(indexFile) : null;
@@ -151,6 +151,10 @@ async function run(id, { refresh = false } = {}) {
   const seen = new Set(index.looked), added = { books: 0, lending: 0, missing: 0 };
   const key = (title) => words(title).slice(0, 5).join(" ");
   fs.mkdirSync(out, { recursive: true });
+  // Saved after every book, with no "retrieved" date until the lookup ends: lane.js stops it after 30 minutes, and an
+  // index written only at the end left the session without the books already downloaded (Zionism, Liberalism and 66
+  // more, found 2026-12-17). A later run keeps these and finishes the lookup.
+  const save = () => fs.writeFileSync(indexFile, JSON.stringify(index, null, 1) + "\n");
   const take = async (doc, book) => {
     const title = [].concat(doc.title)[0] || book.title, author = [].concat(doc.creator || book.author || "")[0];
     const year = String(doc.date || book.year || "").slice(0, 4);
@@ -183,6 +187,7 @@ async function run(id, { refresh = false } = {}) {
     fs.writeFileSync(path.join(out, file), t.text);
     index.books.push({ file, title, author, year, words: n, url: `https://archive.org/details/${doc.identifier}`, text: t.url, from: book.from });
     added.books++;
+    save();
     return true;
   };
   const wanted = [...await wikipediaBooks(id), ...await fromAudit(lib.profilePath(id))];
@@ -213,7 +218,7 @@ async function run(id, { refresh = false } = {}) {
   }
   index.looked = [...seen];
   index.retrieved = new Date().toISOString().slice(0, 10);
-  fs.writeFileSync(indexFile, JSON.stringify(index, null, 1) + "\n");
+  save();
   return { ...index, added };
 }
 
