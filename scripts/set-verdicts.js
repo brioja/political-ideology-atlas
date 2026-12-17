@@ -22,7 +22,8 @@ const HELP = `- \`node scripts/set-verdicts.js <draft> <file | ->\` records verd
   source isn't one the answer cites, or if the rationale is wrong), quotes from any of the audit's sources, and the new rationale as "note". "null": no "value"; "note" says why no passage in the cited sources settles it (the note goes in the commit's log, and the answer becomes null with an empty rationale, as the audit rules want).
   A "change" note names no source id but the quotes' own, and states only the evidence (no "inferred", no "no evidence").
   For a person, its quotes come from actions or from words, not both: actions win (record over words).
-  Each quote is checked against the source's saved copy. A verdict that fails a check is refused and listed; the others
+  Each quote is checked against the source's saved copy. For a set of ideas, a quote from a primary text whose full sentence
+  speaks as "I" or "we" needs a second quote showing the position is the subject's, not only its author's. A verdict that fails a check is refused and listed; the others
   in the call are written, so send only the refused ones again. Each answer given a
   verdict leaves the answers list; it then prints the next answers left to check.\n`;
 const lib = require("./lib");
@@ -33,6 +34,8 @@ const verdictsPath = (draftPath) => draftPath.replace(/\.json$/, ".verdicts.json
 const listPath = (draftPath) => draftPath.replace(/\.json$/, ".answers.txt");
 const readVerdicts = (draftPath) => { try { return JSON.parse(fs.readFileSync(verdictsPath(draftPath), "utf8")); } catch { return {}; } };
 const known = (a) => a && a.value !== null && a.value !== undefined;
+
+const isPeople = (draftPath) => process.env.AUDIT_PEOPLE ? process.env.AUDIT_PEOPLE === "1" : fs.existsSync(lib.personPath(path.basename(draftPath, ".json")));
 
 // The answers still to check, by theme: each with its statement, value, cited sources and rationale.
 function writeList(draftPath) {
@@ -60,6 +63,7 @@ if (require.main === module) {
   try { rows = [].concat(JSON.parse(fs.readFileSync(input === "-" ? 0 : input, "utf8"))); } catch (e) { console.error(`not JSON: ${e.message}`); process.exit(1); }
   const check = require("./check-quotes").checker(path.basename(draftPath, ".json"), draft, draftPath.replace(/\.json$/, ".corpus.txt"));
   const fromCorpus = check.fromCorpus;
+  const speak = isPeople(draftPath) ? null : require("./speaker-check").speakers(path.basename(draftPath, ".json"), draft);
   const ids = new Set((draft.sources || []).map((s) => s.id)), errors = [], out = {};
   const times = new Map(); for (const r of rows) if (r && r.id) times.set(r.id, (times.get(r.id) || 0) + 1);
   for (const [i, r] of rows.entries()) {
@@ -96,6 +100,12 @@ if (require.main === module) {
     }
     if (r.verdict === "null" && note.length < 20) bad.push(`a "null" needs "note": why no passage in the cited sources settles the statement (20 characters or more)`);
     if (times.get(r.id) > 1) bad.push(`"${r.id}" given ${times.get(r.id)} times: send one verdict for it`);
+    // A quote whose full sentence speaks as "I" or "we" needs a second one showing the position is the subject's
+    // (scripts/speaker-check.js).
+    if (!bad.length && r.verdict !== "null" && speak) {
+      const why = speak.problem(quotes.map((q) => ({ source: q.source.trim(), quote: q.quote.trim() })), r.verdict === "keep" ? a.value : r.value);
+      if (why) bad.push(why + ` (the verdict is then "null", or a "change" resting on another source)`);
+    }
     if (bad.length) { errors.push(`${where}: ${bad.join("; ")}`); continue; }
     out[r.id] = { verdict: r.verdict, ...(r.verdict === "change" ? { value: Number(r.value) } : {}), quotes: quotes.map((q) => ({ source: q.source.trim(), quote: q.quote.trim(), ...(fromCorpus.has(String(q.quote || "").trim()) ? { corpus: true } : {}) })), note };
   }
@@ -105,7 +115,7 @@ if (require.main === module) {
   const changes = Object.entries(out).filter(([, x]) => x.verdict === "change");
   if (changes.length) {
     const id = path.basename(draftPath, ".json");
-    const people = process.env.AUDIT_PEOPLE ? process.env.AUDIT_PEOPLE === "1" : fs.existsSync(lib.personPath(id));
+    const people = isPeople(draftPath);
     const committed = people ? lib.personPath(id) : lib.profilePath(id);
     if (fs.existsSync(committed)) {
       const { spawnSync } = require("child_process"), os = require("os");

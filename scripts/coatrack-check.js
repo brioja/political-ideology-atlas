@@ -168,11 +168,18 @@ const quoteNorm = (quote) => norm(String(quote || "").replace(FOOTNOTE_MARK, "")
 // A transcript split by timestamps (gadebate.un.org: a line "00:12" between every few words) reads as one speech
 // (emmanuel-macron, 2026-12-09: quotes of more than a few words failed).
 const TIMESTAMP = /^[ \t]*\d{1,2}:\d{2}(?::\d{2})?[ \t]*$/gm;
-const quoteText = memoized("quote", (id, url) => {
+// The saved copy before it is normalized, and its joined copy: [joined, as saved] (speaker-check.js reads sentences in it).
+const quoteRaw = (id, url) => {
   const t = rawSourceText(id, url);
   if (t == null) return null;
   const joined = deColumn(t).replace(SPACED_LETTERS, (m) => m.replace(/ /g, "")).replace(TAG, "").replace(FOOTNOTE_MARK, "").replace(TIMESTAMP, "").replace(PAGE_HEAD, "\n").replace(NUMBER_LINE, "")
     .replace(HYPHEN_BREAK, "$1$2").replace(PAGE_BREAK, "$1$2").replace(MIDLINE_HYPHEN, "$1$2");
+  return [joined, t];
+};
+const quoteText = memoized("quote", (id, url) => {
+  const raw = quoteRaw(id, url);
+  if (!raw) return null;
+  const [joined, t] = raw;
   return joined === t ? norm(t) : norm(t) + norm(joined);
 });
 
@@ -855,4 +862,4 @@ function checkAudit(id, full, { strict = false, pass = false } = {}) {
   return { problems, unchecked, warnings };
 }
 
-module.exports = { quoteIn, DEFINING, ideologyUnnamed, workNames, namesWork, namesFigure, setWorkRedirectsForTests, workRedirectsUrl, figureEvidence, claims, setClaimsForTests, CLAIMS_FILE, figuresTaken, personKey, entryName, setProfilesForTests, setAliasPagesForTests, setTranslationNamesForTests, translationNames, countedTranslations, prefetchAliasPages, aliasPage, namesakeOf, isNamesake, samePerson, reservedFor, check, norm, separately, forms, mentions, sourceText, quoteText, quoteNorm, isWikipedia, isName, namesTaken, isSpelling, isEponym, isEponymAlias, ALIAS_REASONS, plainName, sourceNames, namesLeft };
+module.exports = { quoteRaw, quoteIn, DEFINING, ideologyUnnamed, workNames, namesWork, namesFigure, setWorkRedirectsForTests, workRedirectsUrl, figureEvidence, claims, setClaimsForTests, CLAIMS_FILE, figuresTaken, personKey, entryName, setProfilesForTests, setAliasPagesForTests, setTranslationNamesForTests, translationNames, countedTranslations, prefetchAliasPages, aliasPage, namesakeOf, isNamesake, samePerson, reservedFor, check, norm, separately, forms, mentions, sourceText, quoteText, quoteNorm, isWikipedia, isName, namesTaken, isSpelling, isEponym, isEponymAlias, ALIAS_REASONS, plainName, sourceNames, namesLeft };
