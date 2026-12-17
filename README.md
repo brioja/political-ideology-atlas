@@ -17,7 +17,9 @@ A political ideology test where the axes come from the data. You don't choose th
    while its anchor statements stay among that end's strongest; otherwise the build warns and the
    page names the ends by ideologies until the labels file is updated.
 4. Ideologies (and people) are ranked by distance on the real dividing lines, where your answers
-   place you (the fit measure in `pca.js`). A gap on a line counts for less the wider the two places'
+   place you (the fit measure in `pca.js`). Each statement counts as strongly as its answers really move along
+   the lines, measured on the ideologies that answered it (`answeredStrengths`): the analysis fills blanks with the
+   statement's average, which makes rarely answered statements look weaker than they are. A gap on a line counts for less the wider the two places'
    error bars are on it. The results show the
    top matches, flag close calls, and list the statements where you agree and disagree with your
    top match.
@@ -92,7 +94,7 @@ person's own words and record, and a statement with no reliable evidence is `nul
   counts for less in the distance. The rule is the same for
   ideologies, people and AI models. Only the maps and line strips leave out a place whose bar is over
   ±4 on the axis drawn (`DRAWN_BAR`), so one far-off dot doesn't squash the rest. The quiz says you're done once no
-  bar is wider than ±4 and they average at most ±1.5 (`DONE`); it picks each next statement to bring the
+  bar is wider than ±4 and they average at most ±3 (`DONE`); it picks each next statement to bring the
   bars closest to that (`nextQuestion`). There is no other bar: nothing
   compares a list of answers with the gap between neighbouring ideologies, and people are held to
   the same rule as ideologies (2026-10-31).

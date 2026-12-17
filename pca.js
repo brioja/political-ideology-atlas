@@ -384,7 +384,9 @@ const similarity = (model, d) => {
 // answered cells: the bars came out 2.6x wider, and ±2 / ±1 would have taken 128 statements.
 // The average lowered to ±1.5 on 2026-12-16 (Brandon), about 60 statements instead of 39, until there is a better
 // measure than the bars: they are too narrow when the quiz stops, and a taker's top match still changed after 45 answers.
-const DONE = { widest: 4, mean: 1.5 };
+// Back to about 40 statements on 2026-12-17 (Brandon), once short quizzes no longer came out too near the middle
+// (answeredStrengths). That takes ±3: the strengths lower the noise, so the same answers give narrower bars.
+const DONE = { widest: 4, mean: 3 };
 function doneGap(ctx, variances, done = DONE) {
   const bars = variances.map(Math.sqrt);
   return Math.max(Math.max(...bars) / done.widest, bars.reduce((t, b) => t + b, 0) / bars.length / done.mean);
@@ -568,8 +570,12 @@ function meaningfulAxes(model, ideologies, { runs = 60, quantile = 0.95, seed = 
 // by the leftover noise per statement (answeredNoise). Precision is judged on the lines matching uses
 // (`rotated`: the rotated real lines, which span the same space as the first k components; the
 // components themselves without).
-function placementContext(model, { lines, rotated, noise: measured } = {}) {
+// Each statement counts at its measured strength (answeredStrengths), not the one the components give it, which
+// its blanks shrink.
+function placementContext(model, { lines, rotated, noise: measured, strengths: known } = {}) {
   const k = Math.max(2, Math.min(lines ?? matchLines(model), model.components.length));
+  // `strengths`: answeredStrengths measured before on the same model (the build keeps it in audits/lines.json).
+  const strengths = known ?? answeredStrengths(model, k);
   // `noise`: answeredNoise measured before on the same model (the build keeps it in audits/lines.json).
   const noise = measured ?? answeredNoise(model, k);
   const spread = answeredSpread(model, k);
@@ -577,7 +583,87 @@ function placementContext(model, { lines, rotated, noise: measured } = {}) {
   // lines[i][a]: line i's loading on component a, so a score on line i is Σ_a lines[i][a] · score on a.
   const toLines = rotated ? rotated.slice(0, k).map((r) => comps.map((c) => dot(r.vector, c.vector)))
     : comps.map((_, i) => comps.map((__, a) => (a === i ? 1 : 0)));
-  return { model, k, noise, spread, lines: toLines };
+  return { model: { components: strengthened(comps, strengths) }, k, noise, spread, lines: toLines };
+}
+
+// The components with each statement's loadings times its strength.
+const strengthened = (comps, strengths) => comps.map((c) => ({ ...c, vector: c.vector.map((x, j) => x * strengths[j]) }));
+
+// How strongly each statement's answers really move along the first k components, as a multiple of its loadings. The
+// covariance behind the components fills each blank with the statement's mean, so a statement few ideologies answer
+// looks weaker than its answers are: on the least answered fifth, answers came out 1.6x as far from the mean as the
+// components expected. The quiz asks the well-answered statements first, so the later ones pushed a taker outward: at
+// 40 answers Haiku's personas sat at 70% of their distance from the middle with every answer, and at 93% with the
+// strengths measured (2026-12-17).
+// Each ideology is placed from its own answers, with the ideologies' spread (answeredSpread) as the starting point;
+// each statement's multiple is then fitted on the ideologies that answered it, and the two steps repeat until the
+// multiples settle. One with few answers leans on what is usual for statements answered about as often (a straight
+// line on the log of the share answering), by how much the multiples really vary around it. Nothing is set by hand.
+// Only the ratios matter to a place's shape, so they are scaled to leave the loadings' total size as it was: places
+// and bars stay in about the same units.
+function answeredStrengths(model, k) {
+  if (!model.profiles) throw new Error("This model has no profiles to measure the strengths on: build it with buildModel.");
+  const comps = model.components.slice(0, k), spread = answeredSpread(model, k), n = model.mean.length;
+  const V = Array.from({ length: n }, (_, j) => comps.map((c) => c.vector[j]));
+  const rows = model.profiles.map((p) => ({ p, known: answeredIndexes(p) })).filter((r) => r.known.length);
+  const share = V.map((_, j) => Math.log(Math.max(1, rows.filter((r) => r.p[j] != null).length) / rows.length));
+  const cells = rows.reduce((s, r) => s + r.known.length, 0);
+  let b = V.map(() => 1), noise = rows.reduce((s, r) => s + r.known.reduce((t, j) => t + (r.p[j] - model.mean[j]) ** 2, 0), 0) / cells || 1e-6;
+  for (let it = 0; it < 200; it++) {
+    const xx = new Float64Array(n), xy = new Float64Array(n), yy = new Float64Array(n);
+    for (const { p, known } of rows) {
+      const M = comps.map((_, a) => comps.map((__, c) => (a === c ? 1 / spread[a] : 0))), rhs = new Array(k).fill(0);
+      for (const j of known) {
+        const v = V[j], w = b[j] / noise, y = p[j] - model.mean[j];
+        for (let a = 0; a < k; a++) { const f = w * b[j] * v[a], row = M[a]; rhs[a] += w * v[a] * y; for (let c = a; c < k; c++) row[c] += f * v[c]; }
+      }
+      for (let a = 0; a < k; a++) for (let c = 0; c < a; c++) M[a][c] = M[c][a];
+      const C = inverse(M), z = C.map((r) => dot(r, rhs));
+      for (const j of known) {
+        const v = V[j], x = dot(v, z), y = p[j] - model.mean[j];
+        let own = 0; // the place's own uncertainty, read on this statement
+        for (let a = 0; a < k; a++) { const row = C[a]; let t = row[a] * v[a] / 2; for (let c = a + 1; c < k; c++) t += row[c] * v[c]; own += 2 * v[a] * t; }
+        xx[j] += x * x + own; xy[j] += x * y; yy[j] += y * y;
+      }
+    }
+    const js = V.map((_, j) => j).filter((j) => xx[j] > 1e-9);
+    const raw = js.map((j) => xy[j] / xx[j]), err = js.map((j) => noise / xx[j]), x = js.map((j) => share[j]);
+    let vary = 0.1, at = raw;
+    for (let r = 0; r < 100; r++) {
+      const w = err.map((e) => 1 / (e + vary)), W = w.reduce((s, y) => s + y, 0), mx = dot(w, x) / W, my = dot(w, raw) / W;
+      const sxx = w.reduce((s, y, i) => s + y * (x[i] - mx) ** 2, 0);
+      const slope = sxx > 1e-9 ? w.reduce((s, y, i) => s + y * (x[i] - mx) * (raw[i] - my), 0) / sxx : 0;
+      at = x.map((y) => my + slope * (y - mx));
+      const next = Math.max(1e-6, w.reduce((s, y, i) => s + y * y * ((raw[i] - at[i]) ** 2 - err[i]), 0) / w.reduce((s, y) => s + y * y, 0));
+      const settled = Math.abs(next - vary) < 1e-9;
+      vary = next;
+      if (settled) break;
+    }
+    const was = b;
+    b = b.slice();
+    js.forEach((j, i) => { b[j] = (raw[i] / err[i] + at[i] / vary) / (1 / err[i] + 1 / vary); });
+    noise = Math.max(1e-6, V.reduce((s, _, j) => s + yy[j] - 2 * b[j] * xy[j] + b[j] ** 2 * xx[j], 0) / cells);
+    if (Math.max(...b.map((y, j) => Math.abs(y - was[j]))) < 1e-3) break;
+  }
+  const size = (f) => V.reduce((s, v, j) => s + f(j) ** 2 * dot(v, v), 0), scale = Math.sqrt(size(() => 1) / size((j) => b[j]));
+  return b.map((y) => y * scale);
+}
+
+// The inverse of a small symmetric positive-definite matrix, in place on its upper half (sweep operator).
+function inverse(M) {
+  const n = M.length, a = M.map((r) => Float64Array.from(r)), col = new Float64Array(n);
+  for (let p = 0; p < n; p++) {
+    const d = a[p][p];
+    for (let i = 0; i < n; i++) col[i] = i < p ? a[i][p] : a[p][i];
+    for (let i = 0; i < n; i++) {
+      if (i === p) continue;
+      const f = col[i] / d, row = a[i];
+      for (let j = i; j < n; j++) if (j !== p) row[j] -= f * col[j];
+    }
+    for (let i = 0; i < n; i++) if (i < p) a[i][p] = col[i] / d; else if (i > p) a[p][i] = col[i] / d;
+    a[p][p] = -1 / d;
+  }
+  return a.map((r, i) => Array.from(r, (_, j) => -(j >= i ? a[i][j] : a[j][i])));
 }
 
 // The leftover noise per statement: how far an answer sits from what the real lines predict for it, measured
@@ -598,7 +684,7 @@ function answeredNoise(model, k) {
   let leftover = 0, spare = 0;
   for (let f = 0; f < NOISE_FOLDS; f++) {
     const fitted = buildModel(model.profiles.filter((_, i) => i % NOISE_FOLDS !== f).map((profile) => ({ profile })), { skipExtras: true });
-    const comps = fitted.components.slice(0, k);
+    const comps = strengthened(fitted.components.slice(0, k), answeredStrengths(fitted, k)); // the strengths fitted without them too
     for (const profile of model.profiles.filter((_, i) => i % NOISE_FOLDS === f)) {
       const known = answeredIndexes(profile);
       if (known.length <= k) continue;
@@ -810,5 +896,5 @@ function decodeShare(s, ids, slots) {
 function distinctiveness(mean, profile, j) { return Math.abs(profile[j] - mean[j]); }
 
 if (typeof module !== "undefined") {
-  module.exports = { STABLE_LINES, shownLines, matchLines, place, locate, isPlaced, positions, posteriorCov, lineSpread, drawable, distance, fitTo, fitScale, similarity, topMatch, answeredIndexes, encodeShare, decodeShare, symmetricEigen, covariance, componentsOf, buildModel, modelFromParts, varimax, match, matchPeople, nextQuestion, meaningfulAxes, placementContext, answeredNoise, uncertainty, distanceSpread, lineBars, barVariances, MAX_MEAN_BAR, DONE, doneGap, placementFromParts, placementProgress, statementsToDone, seedStatementsToDone, quizOrder, quizMinutes, describeAxis, distinctiveness };
+  module.exports = { STABLE_LINES, shownLines, matchLines, place, locate, isPlaced, positions, posteriorCov, lineSpread, drawable, distance, fitTo, fitScale, similarity, topMatch, answeredIndexes, encodeShare, decodeShare, symmetricEigen, covariance, componentsOf, buildModel, modelFromParts, varimax, match, matchPeople, nextQuestion, meaningfulAxes, placementContext, answeredNoise, answeredStrengths, uncertainty, distanceSpread, lineBars, barVariances, MAX_MEAN_BAR, DONE, doneGap, placementFromParts, placementProgress, statementsToDone, seedStatementsToDone, quizOrder, quizMinutes, describeAxis, distinctiveness };
 }

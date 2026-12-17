@@ -90,6 +90,7 @@ if (!PEOPLE_ONLY) {
   assert.strictEqual(lines.key, lib.linesKey(complete), "audits/lines.json is stale: run a full build");
   assert.strictEqual(lines.realLines, MEANINGFUL_LINES, "data.js's MEANINGFUL_LINES differs from audits/lines.json: run a full build");
   assert(Math.abs(lines.noise - PLACEMENT.noise) < 1e-6, "data.js's PLACEMENT.noise differs from the noise in audits/lines.json: run a full build");
+  assert(lines.strengths.length === QUESTIONS.length && lines.strengths.every((x) => Number.isFinite(x) && x > 0), "audits/lines.json should hold a strength above 0 for every statement: run a full build");
   const shown = new Set(IDEOLOGIES.map((i) => i.id));
   const related = new Set(IDEOLOGIES.flatMap((i) => (i.related || []).map((r) => r.id)));
   const awaiting = lib.awaitingReaudit();
