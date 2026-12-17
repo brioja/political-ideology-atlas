@@ -169,3 +169,10 @@ rule would also hit ideologies one person defines (Nazism lists no key figure or
 from statement to text, so where the ideology is silent it finds the nearest sentence and takes that as a position.
 With the new Haiku, rerun the labelled Zionism answers (12 bad, 17 good; labels are Claude's) and compare:
 scratchpad/blind-read/ (`run.js`, `labels.zionism.json`; check runs in `check-runs/`).
+Bad: participatory-democracy, abolish-division-of-labor, divinely-chosen-superior-people,
+civilians-legitimate-targets, distribute-by-need, ban-extremist-parties, decide-locally, cultures-equal-different,
+expand-nuclear, reduce-immigration, industrial-civilization-disaster, recognize-territorial-claims-from-conquest.
+Good: jewish-state-israel, revive-national-language, class-struggle-under-socialism, historical-land-claim,
+homeland-spiritual-bond, diaspora-return-right, rights-where-you-live, refugee-return, shared-state-rival-peoples,
+national-rebirth, clerical-rule, women-suffrage, preserve-national-culture, public-natural-resources,
+population-transfer, workers-nation, national-self-determination.
