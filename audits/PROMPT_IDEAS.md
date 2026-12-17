@@ -154,8 +154,9 @@ These answer for the subject:
 
 Outside key works and key figure's texts, a person's or organisation's text, a manifesto or platform included, answers only
 where it names the subject and says what it is, means or requires (section 1). Their other demands are their own and don't
-answer: they hold more opinions than just the subject. An opponent's polemic (a pamphlet, opinion piece or campaign written to argue against the
-subject) doesn't answer: it tends to caricature what it opposes. Scholarship and reference works answer whatever
+answer: they hold more opinions than just the subject. A piece meant to persuade people for or against the
+subject rather than describe it (a speech, pamphlet, opinion piece or campaign) doesn't answer either: it may mischaracterise the
+subject's position. Scholarship and reference works answer whatever
 their stance (Arendt on totalitarianism). A
 remark that its content varies is a 0 only where it meets one of the two grounds for 0 on the question the
 statement asks (AUDIT_RULES.md, "0 is a documented middle").
