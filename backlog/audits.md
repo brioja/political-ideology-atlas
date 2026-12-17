@@ -162,8 +162,8 @@ rationale already weighed.
 
 Haiku quotes a passage correctly and matches it to a statement it doesn't settle. The aim is fewer of them, not none
 (AGENTS.md, Audit rules). Zionism's examples: participatory-democracy, decide-locally, ban-extremist-parties,
-reduce-immigration. Haiku 5.5 kept making them when asked without the old answer, when it read the passage before seeing
-the statement, and when it restated the statement first. Asking the check session whose view each quote gives removed
+reduce-immigration. With Haiku 5.5, asking again without the old answer took out none of the labelled answers; the four other
+approaches took out 33-67% of the bad ones and 35-71% of the good ones (`count.js`). Asking the check session whose view each quote gives removed
 one-person answers on Zionism but none on Indian nationalism, and refusing them got the quotes relabelled; a one-person
 rule would also hit ideologies one person defines (Nazism lists no key figure or key work). Untested idea: the audit goes
 from statement to text, so where the ideology is silent it finds the nearest sentence and takes that as a position.
