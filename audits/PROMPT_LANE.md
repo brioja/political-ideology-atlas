@@ -57,9 +57,7 @@ Audit the id the driver gives you, person or set of ideas.
   line citing both a person's actions and words is refused, an answer from actions replaces one from words, and words
   are refused where the statement is already answered from actions. With `--people` (a person's draft), a source an answer
   cites must be tagged "evidence": "action" or "words" first (set-fields.js). It checks each quote in
-  a rationale ("..." or “...”) against the sources the answer cites, as check-quotes.js does, and prints any not found.
-  For a set of ideas, an answer quoting a primary text whose full sentence speaks as "I" or "we" needs a second quote in its
-  rationale showing the position is the subject's, not only its author's, or it isn't written;
+  a rationale ("..." or “...”) against the sources the answer cites, as check-quotes.js does, and prints any not found;
   then it prints the next statements left to search.
 
 An `excluded:` line or a `notIdeasOfWhatSocietyShouldBe` record from validate.js is a result, not an

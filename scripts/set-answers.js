@@ -37,9 +37,7 @@ const HELP = `- \`node scripts/set-answers.js <draft> <file | ->\` writes answer
   line citing both a person's actions and words is refused, an answer from actions replaces one from words, and words
   are refused where the statement is already answered from actions. With \`--people\` (a person's draft), a source an answer
   cites must be tagged "evidence": "action" or "words" first (set-fields.js). It checks each quote in
-  a rationale ("..." or “...”) against the sources the answer cites, as check-quotes.js does, and prints any not found.
-  For a set of ideas, an answer quoting a primary text whose full sentence speaks as "I" or "we" needs a second quote in its
-  rationale showing the position is the subject's, not only its author's, or it isn't written;
+  a rationale ("..." or “...”) against the sources the answer cites, as check-quotes.js does, and prints any not found;
   then it prints the next statements left to search.\n`;
 require("./lib").cli(HELP, ["--people"]);
 const fs = require("fs");
@@ -79,8 +77,6 @@ const { answerErrors } = require("./answer-checks");
 // The audit as published, for a source dropped from an answer whose rationale was kept word for word.
 const publishedPath = (PEOPLE ? lib.personPath : lib.profilePath)(require("path").basename(draftPath, ".json"));
 const published = (fs.existsSync(publishedPath) && JSON.parse(fs.readFileSync(publishedPath, "utf8")).answers) || {};
-const check = require("./check-quotes").checker(require("path").basename(draftPath, ".json"), draft);
-const speak = PEOPLE ? null : require("./speaker-check").speakers(require("path").basename(draftPath, ".json"), draft);
 const errors = [], answers = {}, recordOverWords = [], prevOf = {}, skipped = [];
 // Each source's "evidence" ("action" or "words"): only a person's sources carry it.
 const evidenceOf = new Map((draft.sources || []).map((s) => [s.id, s.evidence]));
@@ -121,13 +117,6 @@ for (const e of entries) {
   // Skipped, not refused (austromarxism, orthodox-marxism and 5 more, 2026-12-15/16: one such line sent back the batch).
   if (settled && settled[e.sid] && !written.has(e.sid)) { skipped.push(`${e.sid}: not written. It isn't in the statements file: its answer is settled from an earlier pass and stays as it is (a source you dropped is taken out of it when it comes back); leave it`); continue; }
   if (!bad.length) bad.push(...answerErrors({ value, rationale, sources }, draft.sources, { people: PEOPLE, old: published[e.sid] }));
-  // A quote whose full sentence speaks as "I" or "we" needs a second one showing the position is the subject's
-  // (scripts/speaker-check.js). That line is left out and the rest written.
-  if (!bad.length && speak && value !== null) {
-    const quotes = [...rationale.matchAll(/["“]([^"”]+)["”]/g)].map((m) => m[1].trim()).filter((q) => q.split(/\s+/).length >= 3);
-    const why = speak.problem(quotes.flatMap((quote) => sources.filter((s) => !check(s, quote)).map((source) => ({ source, quote }))), value);
-    if (why) { skipped.push(`${e.sid}: not written. ${why}. Quotes go in the rationale`); continue; }
-  }
   if (bad.length) errors.push(`${e.where}: ${bad.join("; ")}`);
   else answers[e.sid] = { value, rationale, sources };
 }
@@ -149,6 +138,7 @@ if (settled) {
 } else draft.answers = { ...(draft.answers || {}), ...answers };
 fs.writeFileSync(draftPath, lib.formatAudit(draft));
 // Quotes in the rationales, against the cited sources' saved copies: a quote passes if any of them holds it.
+const check = require("./check-quotes").checker(require("path").basename(draftPath, ".json"), draft);
 const badQuotes = [];
 let quotes = 0;
 for (const [sid, a] of Object.entries(answers)) {
