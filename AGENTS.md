@@ -46,6 +46,11 @@ agents too. This file adds what matters when running audits.
   answers kept). Before building
   a check, ask what the cheapest way past it is and whether taking it would make the answer right. Afterwards, read what
   the session sent after each refusal: fewer flags doesn't mean better answers.
+- **This includes you, the agent reading this.** Once an idea is there, an LLM does everything to continue it and doesn't
+  reevaluate from a higher level: a failed test leads to another version of the idea, and a correction gets it reworded,
+  not dropped (Opus on Haiku's misreads, 2026-12-17: an hour on one fix, then three edits that kept it in the report).
+  When a test fails or the maintainer objects, go back to the original problem and ask whether the idea is the right one
+  before changing it. When told it is wrong, take it out and rewrite from the problem. Brandon, 2026-12-17.
 - **Misreads can be reduced, not eliminated.** Haiku sometimes quotes a passage correctly and matches it to a statement it
   doesn't settle (Zionism: participatory-democracy, decide-locally, ban-extremist-parties, reduce-immigration). Asking
   without the old answer, reading the passage before seeing the statement, and restating the statement first all left these
