@@ -5,6 +5,8 @@ const lib = require("./lib");
 // Rules 3 has no inferences, so a rationale has no reason to mention one, not even to deny it: it states the evidence
 // (Brandon, 2026-11-08, after "rather than an inference" read as a confession).
 const INFERENCE = /\b(inferred|inferring|by inference|an inference|inferences?)\b/i;
+// A source's own words don't count (zionism, 2026-12-17: refused for quoting Sampter's "inferences").
+const mentionsInference = (t) => INFERENCE.test(String(t || "").replace(/"[^"]*"|\u201c[^\u201d]*\u201d/g, " "));
 // An answer whose rationale says nothing records the position is "no known position" instead (Brandon, 2026-11-08).
 const NO_EVIDENCE = /\b(inferred|by inference|no record of|no source (states|says|addresses)|no known (statement|position))\b/i;
 // Compilations that are only a way to find evidence (AUDIT_RULES.md).
@@ -48,7 +50,7 @@ function answerErrors(x, sources, { people = false, old = null } = {}) {
   if (x.value === null) return people ? [nullCitesAction(x, new Map(list(sources).map((s) => [s.id, s.evidence])))].filter(Boolean) : [];
   const out = [namesUncited(x, byId.keys()), ...list(x.sources).map((sid) => citesWikipedia(sid, byId.get(sid)))];
   if (list(x.sources).length && !out.some(Boolean) && x.sources.every((sid) => COMPILED.test((byId.get(sid) || {}).url || ""))) out.push("OnTheIssues is only a way to find evidence; cite the source it cites");
-  if (INFERENCE.test(x.rationale || "")) out.push("rationale mentions inference; rules 3 has none: state the evidence that settles the statement, and don't say whether it is an inference (or answer null if there is none)");
+  if (mentionsInference(x.rationale)) out.push("rationale mentions inference; rules 3 has none: state the evidence that settles the statement, and don't say whether it is an inference (or answer null if there is none)");
   else if (NO_EVIDENCE.test(x.rationale || "")) out.push("the rationale says there's no evidence of this position, so answer null (no known position)");
   if (people && x.value === 0) out.push(zeroWordsVsActions(x));
   const retired = lib.retiredRe(), named = retired ? [...new Set((x.rationale || "").match(retired) || [])] : [];
@@ -56,4 +58,4 @@ function answerErrors(x, sources, { people = false, old = null } = {}) {
   out.push(...droppedStillNamed(x, old, byId));
   return out.filter(Boolean);
 }
-module.exports = { INFERENCE, NO_EVIDENCE, COMPILED, namesUncited, citesWikipedia, nullCitesAction, zeroWordsVsActions, droppedStillNamed, answerErrors };
+module.exports = { mentionsInference, NO_EVIDENCE, COMPILED, namesUncited, citesWikipedia, nullCitesAction, zeroWordsVsActions, droppedStillNamed, answerErrors };

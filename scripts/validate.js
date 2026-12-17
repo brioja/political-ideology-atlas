@@ -387,12 +387,12 @@ function validate(id) {
     }
   }
   if (unansweredIds.length) errors.push(`${unansweredIds.length} statements have no answer yet (added since this audit); an audit answers every statement`);
-  const { INFERENCE, NO_EVIDENCE } = answerChecks;
+  const { mentionsInference: saysInference, NO_EVIDENCE } = answerChecks;
   const mentionsInference = [];
   for (const st of statements) {
     const ans = answers[st.id];
     if (!ans?.rationale) continue;
-    if (a.rules >= 3 && ans.value !== null && INFERENCE.test(ans.rationale)) mentionsInference.push(st.id);
+    if (a.rules >= 3 && ans.value !== null && saysInference(ans.rationale)) mentionsInference.push(st.id);
   }
   if (mentionsInference.length) errors.push(`${mentionsInference.join(", ")}: rationale mentions inference; rules 3 has none: state the evidence that settles the statement, and don't say whether it is an inference (or answer null if there is none)`);
   // Every answer needs evidence (no inferences, for every subject since rules 3; Brandon 2026-11-08, after the check
