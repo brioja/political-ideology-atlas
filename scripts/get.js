@@ -59,8 +59,11 @@ const BOT_CHECK = /captcha|cf-challenge|challenge-platform|just a moment\.\.\.|a
 function judge(file, { shortOk, status } = {}) {
   if (status && (status < 200 || status >= 300)) return { ok: false, why: `HTTP ${status}` };
   if (!fs.existsSync(file) || fs.statSync(file).size === 0) return { ok: false, why: "empty" };
-  const head = fs.readFileSync(file).subarray(0, 5).toString("latin1");
-  if (head === "%PDF-") {
+  // A PDF may have junk before its header (a form boundary, a byte-order mark: al-islam.org, main.sci.gov.in, 2026-12-17:
+  // saved as text, its raw bytes); it is cut off, as pdftotext wants the header near the start.
+  const body = fs.readFileSync(file), at = body.subarray(0, 4096).indexOf("%PDF-");
+  if (at > 0 && !/<html|<!doctype html/i.test(body.subarray(0, at).toString("latin1"))) fs.writeFileSync(file, body.subarray(at));
+  if (at === 0 || (at > 0 && fs.readFileSync(file).subarray(0, 5).toString("latin1") === "%PDF-")) {
     const txt = file + ".txt";
     // Reading order, not -layout: -layout interleaved a two-column page line by line, so right quotes failed
     // (african-socialism, sexism, 2026-12-02).
@@ -73,6 +76,9 @@ function judge(file, { shortOk, status } = {}) {
   const text = isHtml ? toText(raw) : raw.trim();
   const n = words(text);
   if (BOT_CHECK.test(raw.slice(0, 20000)) && n < 1500) return { ok: false, why: "bot check or block page" };
+  // Factba.se's page when its transcript doesn't load: menus only. Refused, so a refresh keeps the copy with the
+  // transcript (karoline-leavitt, 2026-12: three good copies overwritten).
+  if (/No transcript segments available/i.test(raw) && n < 1500) return { ok: false, why: "a transcript page without its transcript" };
   // Under 20 words is no text at all, --short-ok or not (taiwan-independence-movement, 2026-11-30: is.muni.cz's
   // JavaScript challenge page was saved as an empty copy).
   if (n < 20) return { ok: false, why: `only ${n} words (a JavaScript challenge or empty page)` };

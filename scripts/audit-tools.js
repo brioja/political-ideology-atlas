@@ -176,6 +176,8 @@ const ownFile = (x) => {
   // A saved source named without its .txt (athenian-democracy, 2026-11-30: "sep-ancient-political").
   const exact = OWN.flatMap((d) => [path.join(d, x), path.join(d, `${x}.txt`)]).map(sameName).find((f) => fs.existsSync(f) && fs.statSync(f).isFile());
   if (exact) return exact;
+  // A reference-library book by its whole file name (rosa-luxemburg, antonio-gramsci, 2026-12-15/16: cut at its commas).
+  if (/\.txt$/i.test(x) && fs.existsSync(path.join(CORPORA, "reference", "text", x))) return path.join(CORPORA, "reference", "text", x);
   const gb = gutenbergFile(x);
   if (gb) return gb;
   const slug = bySlug(OWN, x);
@@ -284,6 +286,8 @@ async function readOne({ path: p, from, to }) {
   // palestinian-nationalism, northwest-territorial-imperative, 2026-11-30 and 12-01).
   // Written from the root too (syndicalism, distributism, natural-law 2026-12-03/04: /home/.../scratchpad/sources/<id>/s16.txt).
   if (p && p.startsWith(ROOT + "/")) p = p.slice(ROOT.length + 1);
+  // And without the subject's folder, or with the id twice ("scratchpad/sources/s1", ".../conservatism/s1/s1": 2026-12-16).
+  p = (p || "").replace(/^((?:\.\/)?scratchpad\/sources\/(?:[a-z0-9-]+\/)?)([a-z]\d+)\/\2$/, "$1$2").replace(/^(?:\.\/)?scratchpad\/sources\/([a-z]\d+(?:\.txt)?)$/, "$1");
   { const m = /^(?:(?:\.\/)?scratchpad\/sources\/([a-z0-9-]+)\/)?([a-z]\d+)(?:\.txt)?$/.exec(p || ""); if (m && (!m[1] || m[1] === ID) && m[0] !== m[2]) p = m[2]; }
   if (/^[a-z]\d+$/.test(p || "")) { const a = Math.max(1, from || 1); return node("passages.js", [ID, "--lines", `${a}-${to || a + 299}`, "--in", p]); }
   // A source whose id is a word ("land", "cong2", "us"), alone or after the subject's name ("federal-europe/s6",
@@ -436,7 +440,7 @@ const TOOLS = {
     schema: { tool: { type: "string", enum: CORPUS_TOOLS }, args: { type: "array", items: { type: "string" } } }, required: ["tool", "args"],
     // A cached web tool named as a corpus (16 calls with "gutenberg", 2026-12-05..08) runs as that tool.
     // A corpus named by its folder (james-a-garfield "millercenter"; "hearings" and "reference", 2026-12-11..14, have texts but no tool).
-    call: ({ tool, args }) => tool === "millercenter" ? TOOLS.corpus.call({ tool: "miller", args }) : CORPUS_TOOLS.includes(tool) ? run(process.execPath, [path.join(CORPORA, "tools", `${tool}.js`), ...args]).then((r) => ({ ...r, text: toolNames(r.text) }))
+    call: ({ tool, args }) => tool === "--help" ? { text: `corpus runs ${CORPUS_TOOLS.join(", ")}: pass one as tool, with args ["--help"] for its usage` } : tool === "millercenter" ? TOOLS.corpus.call({ tool: "miller", args }) : CORPUS_TOOLS.includes(tool) ? run(process.execPath, [path.join(CORPORA, "tools", `${tool}.js`), ...args]).then((r) => ({ ...r, text: toolNames(r.text) }))
       : ["gutenberg", "wikipedia"].includes(tool) && TOOLS[tool] ? TOOLS[tool].call({ args: args || [] })
       : { error: `no corpus tool "${tool}": corpus runs ${CORPUS_TOOLS.join(", ")}${TOOL_NAMES_HINT(tool)}${/^\w+$/.test(tool || "") && fs.existsSync(path.join(CORPORA, tool)) ? `; search the texts in ${tool} with passages, --in corpora/${tool}` : ""}` },
   },
@@ -623,7 +627,8 @@ async function callTool(name, input) {
   // session passed the id to fetch_page, and get.js refused the call).
   // A first arg equal to the id with nothing after it, or only options, is the search itself (passages "reactionary").
   const a = input.args;
-  if (Array.isArray(a) && a.length > 1 && !String(a[1]).startsWith("-") && (a[0] === ID || path.resolve(ROOT, String(a[0])) === DRAFT)) input = { ...input, args: a.slice(1) };
+  // A corpus tool's first arg is a person's name, the id included (voteview "ron-paul" "estate", 2026-12-15: dropped).
+  if (name !== "corpus" && Array.isArray(a) && a.length > 1 && !String(a[1]).startsWith("-") && (a[0] === ID || path.resolve(ROOT, String(a[0])) === DRAFT)) input = { ...input, args: a.slice(1) };
   // "--in a,b" goes on as "--in a --in b": a part may resolve to a book whose file name holds commas
   // (political-philosophy, 2026-11-30: "knowles-dudley-political-philosophy" became "Knowles, Dudley - ...").
   // A source id written as a path in the saved sources ("scratchpad/sources/<id>/s5", esoteric-neo-nazism 2026-11-30)
@@ -696,7 +701,9 @@ async function handle(line) {
     // message keeps its end too, where the error usually is (christian-mysticism, 2026-12-01: the log kept only a list
     // of names searched).
     const short = (t) => t.length <= 800 ? t : `${t.slice(0, 300)} … ${t.slice(-500)}`;
-    if (failed && !(m.params?.name === "drop_source" && r.code === 2)) log("tool-errors.tsv", [m.params?.name, JSON.stringify(m.params?.arguments || {}).slice(0, 500), short(text)]);
+    // A quote check that found wrong quotes did its job (2026-12-17: 585 of 1,014 logged lines).
+    const checked = m.params?.name === "check_quotes" && /^(OK|BAD) /.test(text);
+    if (failed && !checked && !(m.params?.name === "drop_source" && r.code === 2)) log("tool-errors.tsv", [m.params?.name, JSON.stringify(m.params?.arguments || {}).slice(0, 500), short(text)]);
     return reply({ content: [{ type: "text", text }], isError: failed });
   }
   if (m.method === "ping") return reply({});

@@ -70,8 +70,14 @@ if (require.main === module) {
   if (!draftPath || !input) { console.error("usage: node scripts/check-quotes.js <draft.json> <quotes-file | ->"); process.exit(1); }
   const check = checker(path.basename(draftPath, ".json"), JSON.parse(fs.readFileSync(draftPath, "utf8")), draftPath.replace(/\.json$/, ".corpus.txt"));
   let bad = 0;
-  fs.readFileSync(input === "-" ? 0 : input, "utf8").split("\n").forEach((l, i) => {
+  // set_verdicts' form ([{"source", "quote"}]) is read too, and a line with a space or colon in place of the tab, when it
+  // begins with one of the draft's ids (joe-biden, 2026-12-16: every line refused, ids and all).
+  const text = fs.readFileSync(input === "-" ? 0 : input, "utf8"), ids = new Set((JSON.parse(fs.readFileSync(draftPath, "utf8")).sources || []).map((s) => s.id));
+  let lines = text.split("\n");
+  if (/^\s*[[{]/.test(text)) try { lines = [JSON.parse(text)].flat().flatMap((x) => x.quotes || [x]).map((q) => `${q.source || q.id}\t${String(q.quote || q.text || "").replace(/\s+/g, " ")}`); } catch {}
+  lines.forEach((l, i) => {
     if (!l.trim() || l.startsWith("#")) return;
+    if (!l.includes("\t")) { const m = /^\s*(?:\\t)?([A-Za-z][\w-]*)(?:\\t|\s*:\s*|\s+)(.+)$/.exec(l); if (m && ids.has(m[1])) l = `${m[1]}\t${m[2]}`; }
     const [sid, ...rest] = l.split("\t"), where = `line ${i + 1} ${sid.trim()}`;
     const why = check(sid.trim(), rest.join("\t").trim());
     if (why) { bad++; console.log(`BAD ${where}: ${why}`); } else console.log(`OK  ${where}`);

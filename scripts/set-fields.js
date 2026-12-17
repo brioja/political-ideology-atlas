@@ -23,6 +23,7 @@ require("./lib").cli(HELP, ["--show", "--people", "--answers="]);
 const fs = require("fs"), path = require("path"), os = require("os");
 const { execFileSync } = require("child_process");
 const lib = require("./lib");
+const { readVerdicts } = require("./set-verdicts");
 
 const args = process.argv.slice(2), PEOPLE = args.includes("--people");
 const [draftPath, input] = args.filter((a) => !a.startsWith("--"));
@@ -36,10 +37,15 @@ if (draftPath && args.includes("--show")) {
   const writtenFile = settledFile.replace(/\.json$/, ".written.json");
   const written = new Set(fs.existsSync(writtenFile) ? JSON.parse(fs.readFileSync(writtenFile, "utf8")) : []);
   const all = { ...settled }; for (const [k, a] of Object.entries(answers || {})) if (a && (a.value !== null || (a.sources || []).length || a.rationale)) all[k] = a;
+  // In a check session an answer shows its verdict (2026-12-15/16: 14 sessions saw the answers as they were before their
+  // verdicts and took them as not saved). The driver writes them into the audit afterwards.
+  const judged = readVerdicts(draftPath), verdicts = Object.entries(judged).filter(([k]) => all[k]);
+  for (const [k, v] of verdicts) if (v.verdict !== "keep") all[k] = v.verdict === "null" ? { value: null, sources: [], rationale: "" } : { value: v.value, sources: [...new Set((v.quotes || []).map((q) => q.source))], rationale: v.note };
   const known = Object.entries(all).filter(([, a]) => a && a.value !== null);
   const full = new Set((args.find((a) => a.startsWith("--answers=")) || "").slice(10).split(",").filter(Boolean));
   let out = JSON.stringify(fields, null, 2) + "\n";
   if (known.length) out += `\nanswers written (${known.length} with a value; id, value, sources; * = written this pass; pass ids to show_draft for a rationale):\n` + known.map(([k, a]) => `${written.has(k) ? "*" : " "}${k}\t${a.value}\t${(a.sources || []).join(",")}`).join("\n") + "\n";
+  if (verdicts.length) { const of = (w) => verdicts.filter(([, v]) => v.verdict === w).map(([k]) => k); out += `\nverdicts recorded: ${verdicts.length}, shown above as they leave the answers; changed: ${of("change").join(", ") || "none"}; made null: ${of("null").join(", ") || "none"}\n`; }
   for (const k of full) out += `\n${k}: ${all[k] ? `${all[k].value === null ? "null" : all[k].value}\t${(all[k].sources || []).join(",")}\t${all[k].rationale || ""}` : "no answer written"}\n`;
   // Exit once stdout is written, so a piped copy isn't cut short (as validate.js's was, 2026-11-29).
   process.stdout.write(out, () => process.exit(0));
@@ -131,7 +137,10 @@ const before = new Set(beforeAll.filter((e) => !NO_ANSWER.test(e)));
 // change that took it from 74 to 73 was refused as a new error).
 const COUNTED = [/^Project Gutenberg has (\d+) texts? by them not cited/, /^(\d+) Miller Center speeches? by them not cited/];
 const counted = (e) => { for (const [i, re] of COUNTED.entries()) { const m = re.exec(e); if (m) return [i, +m[1]]; } return null; };
-const knownError = (e) => { if (before.has(e)) return true; const c = counted(e); return !!c && beforeAll.some((b) => { const d = counted(b); return d && d[0] === c[0] && c[1] <= d[1]; }); };
+// An untied source's error lists the first answers citing it, which a patch can change; the error is the same one.
+const same = (e) => e.replace(/; it is cited by .*?: if none of these should rest on it, stop citing it there/g, "");
+const beforeSame = new Set([...before].map(same));
+const knownError = (e) => { if (beforeSame.has(same(e))) return true; const c = counted(e); return !!c && beforeAll.some((b) => { const d = counted(b); return d && d[0] === c[0] && c[1] <= d[1]; }); };
 const afterAll = errorsOf(next, (dir, errors) => {
   const tie = require("./tie-source");
   for (const e of errors) {
@@ -141,7 +150,10 @@ const afterAll = errorsOf(next, (dir, errors) => {
     catch (err) { ties.push(`tie-source.js failed on ${m[1]}: ${err.message}`); }
   }
 });
-const after = afterAll.filter((e) => !NO_ANSWER.test(e)).map((e) => UNTIED.test(e) ? e.replace(TIE_CMD, " What tie-source.js finds for it is below.") : e);
+// The tie command is swapped for the search's result only as a new error is printed: swapped before the comparison, an
+// untied source the draft already had looked new and every write was refused (patriot, white-nationalism, kemalism,
+// proletarian-internationalism, 2026-12-16).
+const after = afterAll.filter((e) => !NO_ANSWER.test(e)), printed = (e) => UNTIED.test(e) ? e.replace(TIE_CMD, " What tie-source.js finds for it is below.") : e;
 // In a lane, answers already written are set aside (set-answers.js), so the statements file is what is left to answer.
 const listFile = draftPath.replace(/\.json$/, ".statements.txt");
 const open = listFile !== draftPath && fs.existsSync(listFile)
@@ -156,13 +168,13 @@ const MIXED = /^[\w-]+: (cites actions \(.*\) and words \(|null cites an action 
 const exposed = after.filter((e) => !knownError(e) && MIXED.test(e) && patch.sources);
 const added = unmasked ? [] : after.filter((e) => !knownError(e) && !exposed.includes(e)), still = unmasked ? after : after.filter((e) => knownError(e));
 if (added.length) {
-  added.forEach((e) => console.log(`BAD ${e}`));
+  added.forEach((e) => console.log(`BAD ${printed(e)}`));
   ties.forEach((t) => console.log(t));
   console.log("nothing written");
   process.exit(1);
 }
 fs.writeFileSync(draftPath, lib.formatAudit(next));
-console.log(`set ${Object.keys(patch).join(", ")}${still.length ? `; errors the draft still has (${still.length}):` : ""}`);
+console.log(`set ${Object.keys(patch).join(", ")}${still.length ? `; errors the draft had before this call (${still.length}; yours only if your task covers them):` : ""}`);
 still.slice(0, 20).forEach((e) => console.log(`  ${e}`));
 if (exposed.length) { console.log(`With these tags, ${exposed.length} answer(s) cite both actions and words: write each again with set-answers.js from the actions alone (record over words):`); exposed.forEach((e) => console.log(`  ${e}`)); }
 if (open) console.log(`${open} statement(s) still to answer with set-answers.js${listFile !== draftPath && fs.existsSync(listFile) ? ` (${path.relative(process.cwd(), listFile)})` : ""}.`);

@@ -114,7 +114,8 @@ for (const e of entries) {
   }
   if (!prevOf[e.sid] && !bad.length) { const p0 = (settled && settled[e.sid]) || (draft.answers || {})[e.sid]; if (p0 && (p0.value !== null || p0.rationale)) prevOf[e.sid] = p0; }
   if (answers[e.sid]) bad.push(`"${e.sid}" given twice`);
-  if (settled && settled[e.sid] && !written.has(e.sid)) bad.push(`"${e.sid}" isn't in the statements file: its answer is settled from an earlier pass`);
+  // Skipped, not refused (austromarxism, orthodox-marxism and 5 more, 2026-12-15/16: one such line sent back the batch).
+  if (settled && settled[e.sid] && !written.has(e.sid)) { skipped.push(`${e.sid}: not written. It isn't in the statements file: its answer is settled from an earlier pass and stays as it is (a source you dropped is taken out of it when it comes back); leave it`); continue; }
   if (!bad.length) bad.push(...answerErrors({ value, rationale, sources }, draft.sources, { people: PEOPLE, old: published[e.sid] }));
   if (bad.length) errors.push(`${e.where}: ${bad.join("; ")}`);
   else answers[e.sid] = { value, rationale, sources };

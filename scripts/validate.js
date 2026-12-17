@@ -409,7 +409,9 @@ function validate(id) {
     const unmarked = statements.filter((st) => answers[st.id] && answers[st.id].value !== null
       && INFERRED.test(answers[st.id].rationale || "") && !/\bnot (contested|speculative)\b/i.test(answers[st.id].rationale)
       && !/^Inferred:/.test(answers[st.id].rationale)).map((st) => st.id);
-    if (unmarked.length) errors.push(`${unmarked.join(", ")}: an inferred answer's rationale begins "Inferred:"`);
+    // Rules 3 has no inferred answers: mentionsInference above already says so, and this told the session to write one
+    // (soviet-patriotism, 2026-12-16: both messages on one verdict).
+    if (unmarked.length && a.rules < 3) errors.push(`${unmarked.join(", ")}: an inferred answer's rationale begins "Inferred:"`);
     // Wikipedia, OnTheIssues and similar compilations are only a way to find evidence (AUDIT_RULES.md).
     const onlyFrom = (pattern) => {
       const ids = new Set(sources.filter((s) => pattern.test(s.url || "")).map((s) => s.id));

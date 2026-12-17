@@ -10,15 +10,20 @@
 //           makes is validated as the audit would be, and refused if validate.js finds a new error in it;
 //   null    no passage in the cited sources settles the statement: "note" says why (the rule in
 //           audits/AUDIT_RULES.md section 3 the answer breaks, or what the sources say instead).
-// Every quote is checked against the source's saved copy, as check-quotes.js does: nothing is written if a quote isn't
-// there, so a kept answer always rests on words the source holds. A source whose saved copy is a dataset's landing page
+// Every quote is checked against the source's saved copy, as check-quotes.js does: a verdict with a quote that isn't
+// there is refused, so a kept answer always rests on words the source holds. The batch's other verdicts are written and
+// only the refused ones are to send again (2026-12-17: one bad line sent back batches of up to 20 good ones, 320 times).
+// A source whose saved copy is a dataset's landing page
 // (Voteview, the Congressional Record) is checked in the corpus records the session looked up (<id>.corpus.txt, written
 // by the corpus tool in check mode); such a quote is marked "corpus": true. A verdict written again replaces the earlier one.
 const HELP = `- \`node scripts/set-verdicts.js <draft> <file | ->\` records verdicts on the answers being checked, as a JSON array of
   {"id", "verdict", "value", "quotes": [{"source", "quote"}], "note"}. "keep": quotes from the sources the answer
   cites that settle the statement at its value. "change": the value a source settles it at (the same value if the
   source isn't one the answer cites, or if the rationale is wrong), quotes from any of the audit's sources, and the new rationale as "note". "null": no "value"; "note" says why no passage in the cited sources settles it (the note goes in the commit's log, and the answer becomes null with an empty rationale, as the audit rules want).
-  Each quote is checked against the source's saved copy; nothing is written if one isn't there. Each answer given a
+  A "change" note names no source id but the quotes' own, and states only the evidence (no "inferred", no "no evidence").
+  For a person, its quotes come from actions or from words, not both: actions win (record over words).
+  Each quote is checked against the source's saved copy. A verdict that fails a check is refused and listed; the others
+  in the call are written, so send only the refused ones again. Each answer given a
   verdict leaves the answers list; it then prints the next answers left to check.\n`;
 const lib = require("./lib");
 const fs = require("fs"), path = require("path");
@@ -56,6 +61,7 @@ if (require.main === module) {
   const check = require("./check-quotes").checker(path.basename(draftPath, ".json"), draft, draftPath.replace(/\.json$/, ".corpus.txt"));
   const fromCorpus = check.fromCorpus;
   const ids = new Set((draft.sources || []).map((s) => s.id)), errors = [], out = {};
+  const times = new Map(); for (const r of rows) if (r && r.id) times.set(r.id, (times.get(r.id) || 0) + 1);
   for (const [i, r] of rows.entries()) {
     const where = `${(r && r.id) || `item ${i + 1}`}`, bad = [], a = r && (draft.answers || {})[r.id];
     if (!r || typeof r !== "object") { errors.push(`${where}: not an object`); continue; }
@@ -89,11 +95,10 @@ if (require.main === module) {
       if (named.length) bad.push(`"note" names ${named.join(", ")}, which no quote comes from: the note is the new rationale and cites only the quotes' sources, so take ${named.length > 1 ? "them" : "it"} out of the note or quote ${named.length > 1 ? "them" : "it"}`);
     }
     if (r.verdict === "null" && note.length < 20) bad.push(`a "null" needs "note": why no passage in the cited sources settles the statement (20 characters or more)`);
-    if (out[r.id]) bad.push(`"${r.id}" given twice`);
+    if (times.get(r.id) > 1) bad.push(`"${r.id}" given ${times.get(r.id)} times: send one verdict for it`);
     if (bad.length) { errors.push(`${where}: ${bad.join("; ")}`); continue; }
     out[r.id] = { verdict: r.verdict, ...(r.verdict === "change" ? { value: Number(r.value) } : {}), quotes: quotes.map((q) => ({ source: q.source.trim(), quote: q.quote.trim(), ...(fromCorpus.has(String(q.quote || "").trim()) ? { corpus: true } : {}) })), note };
   }
-  if (errors.length) { console.log(`Nothing written; fix these and send them all again:\n${errors.join("\n")}`); process.exit(1); }
   // A change becomes an answer as lane.js --check writes it (sources: the quotes' sources, rationale: the note), and the
   // driver puts the whole audit back when that adds a validate.js error: try it now, so the session fixes it here
   // (akbar-hashemi-rafsanjani, 2026-12-08: a change citing an action and words failed "record over words").
@@ -113,15 +118,17 @@ if (require.main === module) {
         fs.writeFileSync(path.join(dir, `${id}.json`), lib.formatAudit(audit));
         const had = errs([]), added = [...errs(["--dir", dir])].filter((e) => !had.has(e));
         const bad = changes.map(([sid]) => [sid, added.filter((e) => e.startsWith(`${sid}:`))]).filter(([, e]) => e.length);
-        if (bad.length) { console.log(`Nothing written; these changes would fail the audit's validation, fix them and send them all again:\n${bad.map(([sid, e]) => `${sid}: ${e.map((x) => x.slice(sid.length + 1).trim()).join("; ")}`).join("\n")}`); process.exit(1); }
+        for (const [sid, e] of bad) { delete out[sid]; errors.push(`${sid}: would fail the audit's validation: ${e.map((x) => x.slice(sid.length + 1).trim()).join("; ")}`); }
       } finally { fs.rmSync(dir, { recursive: true, force: true }); }
     }
   }
+  const refused = errors.length ? `${errors.length} verdict(s) refused; fix and send only these again:\n${errors.join("\n")}` : "";
+  if (!Object.keys(out).length) { console.log(refused ? `Nothing written. ${refused}` : "Nothing written: no verdicts in the input"); process.exit(1); }
   const all = readVerdicts(draftPath), replaced = Object.keys(out).filter((k) => all[k]);
   Object.assign(all, out);
   fs.writeFileSync(verdictsPath(draftPath), JSON.stringify(all, null, 1) + "\n");
   const left = writeList(draftPath);
-  console.log(`${Object.keys(out).length} verdict(s) written${replaced.length ? ` (replacing ${replaced.join(", ")})` : ""}; ${left} answer(s) left to check.`);
+  console.log(`${Object.keys(out).length} verdict(s) written${replaced.length ? ` (replacing ${replaced.join(", ")})` : ""}; ${left} answer(s) left to check.${refused ? `\n\n${refused}` : ""}`);
   if (left) {
     const text = fs.readFileSync(listPath(draftPath), "utf8").split("\n"), m = text.findIndex((l) => l.startsWith("## "));
     const next = text.slice(m).join("\n").split(/\n(?=\S+: )/).slice(0, 10).join("\n");

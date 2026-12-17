@@ -206,6 +206,9 @@ function forms(n) {
   // Spanish, Italian, Portuguese, French and German names: "zapatismo", "zapatista" (Brandon, 2026-11-26).
   const r = t.match(/^(.*?)(ismo|isme|ismus)$/);
   if (r && r[1].length >= 3) for (const e of { ismo: ["ismos", "ista", "istas", "isti"], isme: ["ismes", "iste", "istes"], ismus: ["ismen", "ist", "isten", "istisch"] }[r[2]]) out.push(r[1] + e);
+  // Russian and Ukrainian decline theirs: "рашизм", "рашизму", "рашизмом" (ruscism, 2026-12: the Rada's statement on
+  // it was refused as never naming it).
+  if (/[а-яіїєґ]{3}изм$/i.test(t)) for (const e of ["а", "у", "ом", "е", "і", "ові"]) out.push(t + e);
   return out.map((f) => ` ${f} `);
 }
 // Where a text names something: the [start, end) spans of every form of every name.

@@ -11,7 +11,8 @@
 // draft of <id> (scratchpad/lane-out/*/<id>.json, else the published audit), and labelled with its id ("s4:120" is
 // s4's line 120); other files of those folders by their name alone.
 // The regex is case-insensitive. --case, --from and --to were taken out (2026-12-02: 5, 0 and 2 uses in 355 sessions),
-// so the help the sessions read is shorter.
+// so the help the sessions read is shorter; --from N (matches from line N on) is back, as sessions
+// still pass it (willy-brandt, peronism, 2026-12-15).
 // Several regexes (each a bare regex or "label: regex", a statement id say) are searched one after another in one call,
 // each under its own heading and paged on its own (a share of the page each), so a session searches a theme's statements in one turn rather than one per turn
 // (Brandon, 2026-11-30: Hindutva's session made 106 passages calls, most of them alone in a turn).
@@ -37,12 +38,12 @@ const HELP = `- \`node scripts/passages.js <id> <regex> [<regex> ...] [--in <dir
   (\`--brief 20\` for more); \`--files\` counts matches per file. \`--lines 120-180 <s4 | file>\` reads a stretch of
   a text. Use these instead of reading whole texts. \`--counts <file>\` takes one \`label: regex\` per line (one per
   statement, say) and prints how often each matches, to choose what to search first; a bare \`--counts\` does that for
-  the regexes given (\`--counts-only\` is the same; with no regex it lists the texts). \`--context N\` (lines either side, default 4) and \`--chars N\` (default 1,200) size a passage;
+  the regexes given (\`--counts-only\` is the same; with no regex it lists the texts). \`--context N\` (lines either side, default 4) and \`--chars N\` (default 1,200) size a passage; \`--from N\` starts at line N;
   the regex is case-insensitive.\n`;
 // --counts-only is --counts on the regexes given (tikkun-olam and others, 2026-12-05..08).
 // It never takes a patterns file (steve-scalise, 2026-12-09: "--counts-only x" read "x" as one).
 process.argv = process.argv.flatMap((x) => (x === "--counts-only" ? ["--counts", "@args"] : [x]));
-require("./lib").cli(HELP, ["--in", "--page", "--brief", "--files", "--lines", "--counts", "--counts-only", "--context", "--chars"]);
+require("./lib").cli(HELP, ["--in", "--page", "--brief", "--files", "--lines", "--counts", "--counts-only", "--context", "--chars", "--from"]);
 const fs = require("fs"), path = require("path"), os = require("os");
 const ROOT = path.join(__dirname, "..");
 const PAGE_BYTES = 8000;
@@ -54,7 +55,7 @@ for (let i; (i = argv.indexOf("--in")) > -1;) { ins.push(argv[i + 1]); argv.spli
 const FILES = flag("--files");
 let BRIEF = 0;
 { const i = argv.indexOf("--brief"); if (i > -1) { const n = /^\d+$/.test(argv[i + 1] || "") ? +argv[i + 1] : 5; BRIEF = Math.max(1, n); argv.splice(i, /^\d+$/.test(argv[i + 1] || "") ? 2 : 1); } }
-const CONTEXT = +opt("--context", 4), PAGE = Math.max(1, +opt("--page", 1));
+const CONTEXT = +opt("--context", 4), PAGE = Math.max(1, +opt("--page", 1)), FROM = +opt("--from", 1) || 1;
 let CHARS = Math.max(100, +opt("--chars", 1200));
 // A bare --counts (last, or before another option) counts the patterns given as arguments (anabaptism 2026-12-01,
 // christian-anarchism 2026-12-02: "--counts" after the patterns was refused, though what it asked was plain).
@@ -85,6 +86,8 @@ const spaced = (p) => { let out = "", cls = false; for (let i = 0; i < p.length;
 // A space with its own quantifier (" *", " +") quantifies \s, not \s+ (john-lennon, 2026-12-09: "^ *JL:" was "Nothing to
 // repeat"). Inline flags ("(?i)mcconnell", mitch-mcconnell 2026-12-09; "a|(?i)b", sheikh-mujibur-rahman 2026-12-12) are dropped: every search ignores case.
 const regex = (p) => { try { return new RegExp(spaced(String(p).replace(/(?<!\\)\(\?[a-z]+\)/g, "")), "i"); } catch (e) { console.error(`bad regex ${p}: ${e.message}`); process.exit(1); } };
+// "label: regex", or a bare regex; "page: ?33" is a bare one, its space quantified (eugene-v-debs, 2026-12-15: "Nothing to repeat").
+const labelled = (l) => { const m = /^([\w-]+):\s+(?![?*+{])(.+)$/.exec(l); return m ? { label: m[1], re: regex(m[2]) } : { label: l, re: regex(l) }; };
 const home = (p) => p.replace(/^~(?=\/|$)/, os.homedir());
 
 // The draft's sources and their saved copies: source id -> files, file -> source id.
@@ -116,6 +119,8 @@ let draftSources = [], savedIndex = [];
       const bj = JSON.parse(fs.readFileSync(path.join(os.homedir(), ".cache", "political-ideology-atlas", "corpora", "ideology-books", id, "index.json"), "utf8"));
       for (const b of Array.isArray(bj) ? bj : bj.books || []) if (b && b.file && (sameUrl(b.url, s.url) || sameUrl(b.text, s.url))) { const f = path.join(os.homedir(), ".cache", "political-ideology-atlas", "corpora", "ideology-books", id, b.file); if (fs.existsSync(f) && !fl.includes(f)) fl.push(f); }
     } catch {}
+    // A page saved as both .html.gz and .txt is one text (austromarxism, 2026-12: labelled "s16/s16").
+    fl.splice(0, fl.length, ...new Set(fl));
     if (fl.length) bySid.set(s.id, fl);
     // A file several sources share (a book holding the letters and the essay cited apart) is labelled with every id
     // (communization 2026-12-04, jewish-autonomism 2026-12-08: hits came out under the last id alone).
@@ -127,10 +132,15 @@ const BOOKS = path.join(os.homedir(), ".cache", "political-ideology-atlas", "cor
 // (s2,b3,notes.txt).
 const ID_RE = /^[a-z]\d+$/;
 // A file whose own name holds commas (book titles do) is taken whole.
-const whole = (x) => [home(x), path.join(LIB, x), path.join(BOOKS, x)].find((f) => fs.existsSync(f));
+// A reference-library book is named by its file name too (rosa-luxemburg, antonio-gramsci, 2026-12-15/16: names with
+// commas were cut at the first one, as no folder searched held the whole name).
+const REFERENCE = path.join(os.homedir(), ".cache", "political-ideology-atlas", "corpora", "reference", "text");
+const whole = (x) => [home(x), path.join(LIB, x), path.join(BOOKS, x), path.join(REFERENCE, x)].find((f) => fs.existsSync(f));
 // Parts that only together name a file are joined back (christian-zionism, 2026-12-02: a book named "..., Christian
 // Zionism, And Evangelical Literalism (.txt" given with ",s5" after it).
 const parts = (x) => {
+  // Ids with spaces between them ("s15 s9 s14": blairism, ruhollah-khomeini, 2026-12-15).
+  if (/^[a-z]\d+(?:[\s,;]+[a-z]\d+)+$/.test(String(x).trim())) return String(x).trim().split(/[\s,;]+/);
   const p = String(x).split(","), out = [];
   for (let i = 0; i < p.length; i++) {
     let j = p.length;
@@ -139,7 +149,7 @@ const parts = (x) => {
   }
   return out.filter(Boolean);
 };
-const unsaved = [];
+const unsaved = [], unknownIds = [];
 // A draft's source id that isn't letter-and-number ("reform", "agri") is an id too, unless a file has that name
 // (chiang-ching-kuo, ron-johnson, 2026-12-09: 25 calls named such ids and got "no such file").
 const isId = (s) => ID_RE.test(s) || (draftSources.some((x) => x.id === s) && !whole(s));
@@ -153,7 +163,7 @@ const resolve = (x, skipUnsaved = false) => [...new Set((whole(String(x)) ? [Str
   // The label of a file several sources share ("sport/b14") names that file (ron-johnson, 2026-12-09).
   if (s.includes("/") && !whole(s) && s.split("/").every(isId)) return s.split("/").flatMap((t) => resolve(t, skipUnsaved));
   if (!isId(s)) {
-    const f = [home(s), path.join(LIB, s), path.join(BOOKS, s)].find((f) => fs.existsSync(f));
+    const f = whole(s);
     if (!f) {
       // A near name (a book is often named by the slug in its brackets): the files holding it, to pick from.
       const stem = path.basename(s).replace(/\.txt$/i, "").toLowerCase();
@@ -184,6 +194,9 @@ const resolve = (x, skipUnsaved = false) => [...new Set((whole(String(x)) ? [Str
   // Among other texts, it is left out with a note and the rest are searched (youth-rights, 2026-12-04: one unsaved id
   // in --in failed the whole call).
   if (!bySid.has(s) && skipUnsaved && draftSources.some((x) => x.id === s)) { unsaved.push(s); return []; }
+  // So is an id the draft doesn't have (angela-merkel, eugene-v-debs, leninism and 6 more, 2026-12-15/16: one wrong id
+  // among many failed the whole call).
+  if (!bySid.has(s) && skipUnsaved && draftSources.length) { unknownIds.push(s); return []; }
   if (!bySid.has(s)) { console.error(draftSources.some((x) => x.id === s) ? `${s} is in the draft but has no saved copy yet: save its page with fetch_page (a downloaded book with save_book), then search it` : draftSources.length ? `${s}: not a source in the draft (it has ${draftSources.map((x) => x.id).join(", ")}); a saved page or downloaded book not yet among them is named by its file name (--files lists them)`
     // 99 calls 2026-12-04..08 named s1, s2 ... before the draft had any source.
     : `${s}: the draft has no sources yet, so no s-ids: name a saved text by its file name (--files lists them), or add the sources with set_fields first`); process.exit(1); }
@@ -254,8 +267,10 @@ if (LINES) {
 // book or a corpus folder and got the subject's own sources first, the book's passages pushed off the page).
 const roots = [...new Set(ins.length ? ins.flatMap((x) => resolve(x, true)) : [LIB, BOOKS])];
 const unsavedNote = `${unsaved.join(", ")} ${unsaved.length > 1 ? "are" : "is"} in the draft but ${unsaved.length > 1 ? "have" : "has"} no saved copy yet: save ${unsaved.length > 1 ? "their pages" : "its page"} with fetch_page (a downloaded book with save_book), then search ${unsaved.length > 1 ? "them" : "it"}`;
-if (unsaved.length && !roots.length) { console.error(unsavedNote); process.exit(1); }
-if (unsaved.length) console.log(`(${unsavedNote}; the other texts are searched)`);
+const unknownNote = `${unknownIds.join(", ")}: not ${unknownIds.length > 1 ? "sources" : "a source"} in the draft (it has ${draftSources.map((x) => x.id).join(", ")}); a saved page or downloaded book not yet among them is named by its file name (--files lists them)`;
+const skippedNote = [unsaved.length && unsavedNote, unknownIds.length && unknownNote].filter(Boolean).join("; ");
+if (skippedNote && !roots.length) { console.error(skippedNote); process.exit(1); }
+if (skippedNote) console.log(`(${skippedNote}; the other texts are searched)`);
 const named = new Set(roots);
 const files = [];
 const walk = (p) => {
@@ -314,7 +329,7 @@ const cut = (text, re) => {
 if (COUNTS) {
   if (COUNTS !== "-" && COUNTS !== "@args" && !fs.existsSync(COUNTS)) { console.error(`${COUNTS}: no such file. --counts reads its patterns from a file, one per line ("label: regex" or a bare regex).`); process.exit(1); }
   const pats = (COUNTS === "@args" ? argv.slice(1) : fs.readFileSync(COUNTS === "-" ? 0 : COUNTS, "utf8").split("\n")).map((l) => l.trim()).filter((l) => l && !l.startsWith("#"))
-    .map((l) => { const m = /^([\w-]+):\s+(.+)$/.exec(l); return m ? { label: m[1], re: regex(m[2]) } : { label: l, re: regex(l) }; });
+    .map(labelled);
   // A bare --counts with no regexes given (autonomism, 2026-12-02: "--counts --in <folder> --brief").
   // --counts-only alone (gianni-agnelli, mark-carney, voltaire, david-lloyd-george, sri-aurobindo 2026-12-09..11): no regex
   // to count, so the texts are listed with their size, as with no pattern at all.
@@ -330,7 +345,7 @@ if (COUNTS) {
 }
 
 // Each regex given, bare or "label: regex" (as in --counts).
-const searches = argv.slice(1).map((l) => { const m = /^([\w-]+):\s+(.+)$/.exec(l); return m ? { label: m[1], re: regex(m[2]) } : { label: l, re: regex(l) }; });
+const searches = argv.slice(1).map(labelled);
 const MANY = searches.length > 1;
 if (FILES) {
   // A file at a time (a corpus folder can be large), each search's counts kept.
@@ -360,11 +375,11 @@ for (const f of files) {
     const add = (where, text) => { if (seen.has(norm(text))) return false; seen.add(norm(text)); list.push(`${where}\n${text}`); return true; };
     const hits = [];
     if (u.records) {
-      for (const r of u.records) if (re.test(r.text)) hits.push([`${show(f)}:${r.line}${r.head ? ` (${r.head})` : ""}`, r.text]);
+      for (const r of u.records) if (r.line >= FROM && re.test(r.text)) hits.push([`${show(f)}:${r.line}${r.head ? ` (${r.head})` : ""}`, r.text]);
     } else {
       const lines = u.lines;
       let shownTo = -1;
-      for (let i = 0; i < lines.length; i++) {
+      for (let i = FROM - 1; i < lines.length; i++) {
         if (i <= shownTo || !lineHit(lines, i, re)) continue;
         const ctx = BRIEF ? 1 : CONTEXT;
         let a = i, b = i;
