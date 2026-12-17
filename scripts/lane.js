@@ -210,6 +210,12 @@ function nextSubject() {
     const id = f.endsWith(".claim") ? f.slice(0, -6) : null;
     if (!id || tried.has(id) || (KIND !== "both" && PEOPLE !== people.has(id)) || (done.has(id) && !fs.existsSync(draft(id)))) continue;
     if (KIND === "both") PEOPLE = people.has(id);
+    // A claim with no draft on an audit not yet due is a check lane's, left for its next start: taking it seeded a pass
+    // the gap then refused, and the draft kept every lane off the subject (totalitarianism, kim-il-sung,
+    // kaysone-phomvihane-thought, 2026-12-12 to 12-16).
+    const committed = PEOPLE ? lib.personPath(id) : lib.profilePath(id);
+    if (!GAP_EXCEPTION && !fs.existsSync(draft(id)) && fs.existsSync(committed)
+      && require("./validate").nextPassFrom(JSON.parse(fs.readFileSync(committed, "utf8"))) > new Date().toISOString().slice(0, 10)) continue;
     return id; // a done claim is still to integrate
   }
   const next = (skip) => {
