@@ -30,6 +30,11 @@ the site, and some real visitors.
 | LibHunt | Live, auto-approved 2026-12-11 (libhunt.com/r/political-ideology-atlas) | Links to repo and homepage are followed (no rel) |
 | interneto.github.io | PR interneto/interneto.github.io#22 | Personal bookmark list with a "Political Test" section; small |
 | AltF Detour (altftool.com/detour) | Suggested 2026-12-12 via /detour/submit, category Personality Tests | Hand-sorted directory of ~1,300 sites; reply goes to hello@; whether links are followed not checked yet |
+| Discord: Political Assembly | Posted in #political-tests 2026-12-17 | Rules: unsolicited/irrelevant ads are a minor violation, self-promotion as main purpose a ban |
+| Discord: Political Debate | Ticket in #contact-staff pinging @Diplomat 2026-12-17 | Rule Con1 requires it; FindMyPolitics got its own #findmypolitics-event channel this way |
+| Discord: IDEOLOGIES | Posted in #politics 2026-12-17 | No advertising rule |
+| Discord: Blue Politics | Asked a mod by DM 2026-12-17; post goes in #political-tests | Rule 9: no ads without permission. Its bot stores members' results (&compass, &ideoshape) |
+| Discord: Epoch Politics | Waiting to DM the owner (Mellie), 2026-12-17 | Rule 9: staff permission for anything but YouTube/streams; no tests channel; Appeal/Report is for appeals only |
 | GitHub repo topics | political-compass, political-test, political-ideology, political-quiz (added 2026-12-11), quiz, ideology, pca | GitHub topic links are nofollow |
 
 ## Ruled out
@@ -46,6 +51,8 @@ the site, and some real visitors.
 | OER Commons, MERLOT | Education resource directories; the site is more entertainment than education |
 | OpenAlternative | Needs 250+ stars for repos under 6 months old, and needs a proprietary rival listed there |
 | Polcompball wikis (Miraheze, Fandom) | All down |
+| Discord: Polcompball | Wiki invites expired (checked 2026-12-17); current one is in the r/Polcompball sidebar |
+| Discord: other politics servers | Skipped 2026-12-17 as partisan or off topic: Conservative, Save America, ConservativeSocialist, The Internet International, TYT Official; Ideological Discussion is gone |
 | Slant | Site broken (Cloudflare 526) |
 | Curlie | Product-style directory, poor fit; also returned 403 to the browser extension |
 | Worth a Surf | Submit form is an unfinished template (posts to a placeholder Formspree ID) |
