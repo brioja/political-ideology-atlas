@@ -1531,10 +1531,15 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
   y += ch + 12;
 
   // Where you stand on the real dividing lines: all of them, unless the card runs out of room. Each
-  // row is "low end  ──○──  high end", so rows can sit 36px apart; the last needs ~20px above the footer.
-  const room = H - 130 - 20 - (y + 68);
+  // row is "low end  ──○──  high end", so rows can sit 36px apart. Key and rows sit in a white box like
+  // the sections above, so they read clearly over the colored wash (Brandon, 2026-12-17); the box
+  // ends ~20px above where the footer rule was.
+  const IN = 24, boxTop = y;
+  y += IN - 6;
+  const room = H - 130 - IN - (y + 68);
   const lines = Math.max(1, Math.min(CARD_LINES, Math.floor(room / 36) + 1));
   const lh = lines > 1 ? Math.min(64, room / (lines - 1)) : 0;
+  card(PAD, boxTop, W - PAD * 2, y + 68 + (lines - 1) * lh + IN + 4 - boxTop);
   // The closest person, if any, gets a third marker: a faint diamond, so shape tells the three apart.
   const near = people[0] || null;
   const nearScores = near ? positions(model, near.profile) : null;
@@ -1570,11 +1575,11 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
     const items = [[ringMark, result.subject ? surname(result.subject.name) : "You"], [dotMark, top.name]];
     if (near) items.push([diamondMark, surname(near.name)]);
     const widths = () => items.reduce((t, [, t2]) => t + 30 + ctx.measureText(t2).width + 28, -28);
-    while (widths() > W - PAD * 2 && items[1][1].length > 6) items[1][1] = items[1][1].slice(0, -2).trimEnd() + "…";
+    while (widths() > W - PAD * 2 - IN * 2 && items[1][1].length > 6) items[1][1] = items[1][1].slice(0, -2).trimEnd() + "…";
     // Spread across the full width, like justified text: equal space between the items.
     const sizes = items.map(([, text]) => 30 + ctx.measureText(text).width);
-    const gap = items.length > 1 ? (W - PAD * 2 - sizes.reduce((t, w) => t + w, 0)) / (items.length - 1) : 0;
-    let kx = PAD;
+    const gap = items.length > 1 ? (W - PAD * 2 - IN * 2 - sizes.reduce((t, w) => t + w, 0)) / (items.length - 1) : 0;
+    let kx = PAD + IN;
     items.forEach(([mark, text], n) => {
       if (mark === ringMark) {
         // Same as the marker on the lines: a ring with a dot in the middle.
@@ -1599,10 +1604,10 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
     }
     ctx.fillStyle = CARD.ink; ctx.textAlign = align; ctx.fillText(text, x, ty + 10); ctx.textAlign = "left";
   };
-  const END_W = 290;
+  const END_W = 290 - IN;
   for (let i = 0; i < lines; i++) {
     const ty = y + 68 + i * lh;
-    const x0 = PAD + END_W + 24, x1 = W - PAD - END_W - 24;
+    const x0 = PAD + IN + END_W + 24, x1 = W - PAD - IN - END_W - 24;
     const vals = drawnOn(model.ideologies, i).map((d) => d.scores[i]).concat(you[i], nearScores ? nearScores[i] : []);
     const scale = lineScale(vals);
     const px = (v) => x0 + scale(v) * (x1 - x0);
@@ -1635,8 +1640,7 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
     ctx.fillStyle = CARD.ink; ctx.beginPath(); ctx.arc(ux, ty, 4, 0, Math.PI * 2); ctx.fill();
   }
 
-  // Footer.
-  ctx.fillStyle = "rgba(23, 32, 43, 0.12)"; ctx.fillRect(PAD, H - 108, W - PAD * 2, 2);
+  // Footer: no rule above it; the box above already sets it apart.
   drawGlobe(ctx, PAD, H - 86, 44);
   ctx.fillStyle = CARD.ink; ctx.font = `500 28px ${CARD_FONTS.mono}`;
   ctx.fillText(SITE_NAME.toUpperCase(), PAD + 62, H - 54);
