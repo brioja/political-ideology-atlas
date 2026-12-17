@@ -5,8 +5,9 @@
 //   node scripts/personas.js            answer again, two sessions per persona (about $0.30)
 // Saved by statement id in audits/regression-personas.json; a statement added since is "No opinion" until the next run.
 // Picked from the terms most common in the catalog's names (Brandon, 2026-12-17). Some settle only part of the statements
-// (christian, feminist, nationalist, zionist, democrat), and Haiku guesses the rest from a stereotype, so read those
-// loosely. Green, racist and monarchist were tried and dropped.
+// (christian, feminist, nationalist, democrat), and Haiku guesses the rest from a stereotype, so read those
+// loosely. Green, racist and monarchist were tried and dropped; zionist too (2026-12-17: its answers differed from
+// the Zionism audit on about a fifth of statements, Haiku doesn't know it well enough).
 const fs = require("fs");
 const os = require("os");
 const path = require("path");
@@ -31,7 +32,6 @@ const PERSONAS = {
   christian: "a Christian whose politics come from their faith",
   feminist: "a feminist",
   nationalist: "a nationalist",
-  zionist: "a Zionist",
   democrat: "someone whose main political belief is democracy (not the US party)",
   marxist: "a Marxist",
 };
