@@ -400,7 +400,7 @@
     "equal-moral-worth": {"value":1,"sources":["s1"],"rationale":"The Ten-Point Program closes by quoting the Declaration that all men are created equal, and demands trial by a jury of peers under the Fourteenth Amendment, which supports equal legal treatment, though it does not address equal rights in general."},
     "equal-outcomes": {"value":1,"rationale":"Said every person has a right to share in the wealth, and a high standard of living regardless of education or skill.","sources":["s2","s1"]},
     "equal-parenting": {"value":null,"sources":[],"rationale":""},
-    "ethnic-nation": {"value":null,"sources":[],"rationale":""},
+    "ethnic-nation": {"value":-1,"sources":["s9"],"rationale":"Newton says nationhood, like family and tribe, rests on an exclusive sense of identity and that the nation is strictly related to the family, and he calls for a universal identity beyond family, tribe or nation. The passages reject nationhood on those grounds but don't address an ethnic majority as such, so the lean is against ethnic-based nations at -1, not the strong -2 the earlier answer gave; the earlier rationale about giving up separatist nationalism doesn't speak to the statement."},
     "ethnicity-statistics": {"value":null,"sources":[],"rationale":""},
     "every-country-ready-for-democracy": {"value":null,"sources":[],"rationale":""},
     "evolved-behavioural-sex-differences": {"value":null,"sources":[],"rationale":""},
@@ -867,6 +867,14 @@
       "kept": 67,
       "changed": 68,
       "nulled": 17
+    },
+    {
+      "kind": "check-backfill",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-17",
+      "kept": 0,
+      "changed": 1,
+      "nulled": 0
     }
   ],
   "passes": [

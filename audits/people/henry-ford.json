@@ -412,7 +412,7 @@
     "legalize-sex-work": {"value":null,"sources":[],"rationale":""},
     "limit-campaign-donations": {"value":null,"sources":[],"rationale":""},
     "limit-growth": {"value":-1,"sources":["s10","mf"],"rationale":"Ford treats growth as necessary and resources as not running out, which leans against limiting growth. Neither passage mentions the environment, so the value is -1 not stronger; the cited Ford Ideals passage cannot be checked."},
-    "limit-guns": {"value":null,"sources":[],"rationale":""},
+    "limit-guns": {"value":1,"rationale":"Ford Ideals says that in our social sense the fewer guns there are, the safer it is, and that gun use is restricted by law and custom.","sources":["fi"]},
     "limit-population": {"value":null,"sources":[],"rationale":""},
     "local-essentials-public": {"value":null,"sources":[],"rationale":""},
     "local-production": {"value":null,"sources":[],"rationale":""},
@@ -773,6 +773,14 @@
       "kept": 75,
       "changed": 15,
       "nulled": 21
+    },
+    {
+      "kind": "check-backfill",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-17",
+      "kept": 1,
+      "changed": 0,
+      "nulled": 0
     }
   ]
 }
