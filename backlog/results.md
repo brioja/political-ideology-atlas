@@ -152,3 +152,27 @@ with the drawn lines named; both. Decide on a second report or when the results 
 `#/compare/<a>/<b>` compares any two of an ideology, a person and your own answers. Left out of v1: each side's
 rationale next to a statement, and a shareable "You" side (it reads only answers saved in the browser). Decide
 if a quiz taker asks for either.
+
+## Matching can't tell one religion's theocracy from another's (open, 2026-12-17)
+
+Discord feedback (2026-12-17): a taker with a Christian tag, 95 answers, got Salafi jihadism 86%, ahead of
+Absolutism (European history) 85%, Integralismo Lusitano 84% and Traditionalism (perennialism) 82%: a 1-point
+lead among theocratic neighbours. Their card had them at the far theocracy end, near monarchism, with jihadism
+mid on monarchy.
+
+Findings (data.js as of b1693dfb0):
+- Salafi jihadism's nearest ideologies on the real lines are Integralismo Lusitano, Khomeinism, Carlism,
+  Traditionalism (perennialism), Blood and soil, Victorian morality, Falangism, Halakha. Statements separating
+  it (both answered, 2+ notches apart): Kinism 2, Halakha 3, Carlism 4, Christian fascism 6, Integralismo
+  Lusitano 9, none of them about religion except `unreligious-rulers-fought` (Halakha).
+- The religion-specific statements exist but the other religions' audits leave them null (sources don't
+  discuss them, and null is never scored): `defensive-jihad-duty` is answered by 29 of 532 ideologies, none of
+  Carlism, Kinism, Integralismo Lusitano, Christian fascism, Christian democracy, Catholic social teaching;
+  `islam-incompatible` (candidate) by 0. What the Christian traditionalists share with jihadism are the general
+  ones (`laws-from-scripture`, `scripture-inerrant`, `religions-one-truth`), which put them on the same side.
+- The persona regression (scripts/regression.js) shows the same blur in both directions: "islamist" gets
+  Hindu nationalism, Brazilian integralism, Carlism; "fascist" gets Islamic fundamentalism. The "christian"
+  persona itself lands on Christian democracy / Catholic social teaching.
+- Matching uses line distance only, so a statement asking the taker's religion directly would only change a
+  match if the other religions' audits answered it too and it carried signal on the real lines; one answered
+  only by Muslim ideologies would behave like `defensive-jihad-duty`.
