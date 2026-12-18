@@ -312,7 +312,7 @@
     "god-not-male": {"value":null,"rationale":"","sources":[]},
     "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
-    "government-production-fills-gaps": {"value":-2,"rationale":"The Green Book proposes \"collective property in which the producers are partners\", replacing private enterprise rather than a state role confined to what private business leaves unmet.","sources":["s10"]},
+    "government-production-fills-gaps": {"value":0,"sources":["s11","s10"],"rationale":"The reference entry says Islamic socialism promotes state ownership and restricted large-scale private ownership, which leans against limiting government to gap-filling. The Green Book says attempts aimed at ownership, including state ownership, have failed to solve producers' problems, which leans the other way. The subject's own sources therefore split, so 0; the earlier -2 rested on collective property replacing private enterprise, which says nothing about government's role."},
     "gradual-change": {"value":-1,"rationale":"The Green Book says past attempts at reform were \"reformative, not radical\" and calls for a fundamental solution.","sources":["s10"]},
     "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":-1,"rationale":"Al-Siba'i holds that freedom may not go beyond the limits sharia sets, a limit beyond preventing harm to others.","sources":["s2"]},
@@ -791,6 +791,14 @@
       "reviewedAt": "2026-12-18",
       "answered": 7,
       "nulls": 2
+    },
+    {
+      "kind": "check-backfill",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-18",
+      "kept": 6,
+      "changed": 1,
+      "nulled": 0
     }
   ],
   "summary": "Islamic socialism is a political philosophy that joins socialist economics with Islamic teaching. Its defining sources describe it as integrating Islamic spirituality with socialism, promoting state ownership, a wider distribution of resources and state welfare, and restricting large-scale private ownership and exploitation. Its strands differ: al-Siba'i and the South Asian thinkers stress social justice and zakat, while Gaddafi's Green Book carries it to direct democracy and the abolition of wage labour and money.",
