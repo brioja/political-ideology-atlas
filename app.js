@@ -879,15 +879,6 @@ function showResults(shared = null) {
       <span class="eyebrow">${pct(top.similarity)} match · based on ${answered} answers</span>
       <h1 class="name">${esc(top.name)}</h1>
       ${tied.length > 1 ? `<p>${shared ? "They are" : "You're"} equally close to ${tied.length} ideologies: ${listNames(tied.slice(0, 5))}${tied.length > 5 ? ` and ${tied.length - 5} more` : ""}. ${shared ? "Their" : "Your"} views sit between them; ${esc(top.name)} is listed first only by a hair.</p>` : ""}
-      ${topPeople.length ? `<a class="hero-person" href="${personHref(topPeople[0].id)}">
-          ${avatar(topPeople[0], 88)}
-          <span class="stack-tight">
-            <span class="eyebrow">Thinks most like ${shared ? "them" : "you"}</span>
-            <span class="hero-person-name">${esc(topPeople[0].name)}</span>
-            ${topPeople[0].role ? `<span class="muted small">${esc(topPeople[0].role)}</span>` : ""}
-          </span>
-          <span class="hero-person-pct">${pct(topPeople[0].similarity)}<span class="muted small"> alike</span></span>
-        </a>` : ""}
       <div class="row verdict-actions">
         <a class="more-link" href="${ideologyHref(top.id)}">Explore ${esc(top.name)} in detail →</a>
       </div>
@@ -895,6 +886,15 @@ function showResults(shared = null) {
       <p class="muted">${tied.length > 1 ? (canContinue ? `<a href="#/test">Answer more questions</a> to tell them apart.` : `It's worth reading each of them.`)
         : `${shared ? "Their" : "Your"} next closest match is <strong>${ranked[1].name}</strong>.`}</p>
     </div>
+    ${topPeople.length ? `<a class="hero-person" href="${personHref(topPeople[0].id)}">
+        ${avatar(topPeople[0], 88)}
+        <span class="stack-tight">
+          <span class="eyebrow">Thinks most like ${shared ? "them" : "you"}</span>
+          <span class="hero-person-name">${esc(topPeople[0].name)}</span>
+          ${topPeople[0].role ? `<span class="muted small">${esc(topPeople[0].role)}</span>` : ""}
+        </span>
+        <span class="hero-person-pct">${pct(topPeople[0].similarity)}<span class="muted small"> alike</span></span>
+      </a>` : ""}
     ${shared ? "" : `<div class="keep-result">
       <p><strong>Keep your result.</strong> It's saved in this browser only. Copy your link to come back to it from anywhere.</p>
       <div class="row"><button class="primary" id="copy-link-top">Copy your link</button><a class="btn" href="#share" id="to-share">Share your result <span aria-hidden="true">↓</span></a><span class="muted" id="keep-status" role="status"></span></div>
