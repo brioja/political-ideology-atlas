@@ -478,7 +478,7 @@
     "protect-kin-minorities": {"value":null,"rationale":"","sources":[]},
     "public-access-to-information": {"value":null,"rationale":"","sources":[]},
     "public-money-creation": {"value":null,"rationale":"","sources":[]},
-    "public-natural-resources": {"value":0,"rationale":"The Compendium says \"Private and public property, as well as the various mechanisms of the economic system, must be oriented to an economy of service to mankind\" (para 283), putting public and private ownership on the same footing, and for collective goods \"nor does their use fall under the exclusive competence of the State\" (para 356). These leave the form of ownership open.","sources":["s1"]},
+    "public-natural-resources": {"value":0,"sources":["s1"],"rationale":"The Compendium says the economic system must have a twofold presence of public and private activity, and that collective goods' use is not under the exclusive competence of the State, so it leans neither way on whether publicly owned resources stay public. Its paragraph 283 does not say public and private ownership stand on the same footing; it asks that both forms serve the universal destination of goods."},
     "public-ownership": {"value":-1,"rationale":"Compendium 2316, quoting Quadragesimo anno: \"Just as it is gravely wrong to take from individuals what they can accomplish by their own initiative and industry and give it to the community\". This subsidiarity principle opposes the state taking over what individuals and groups can do themselves, so -1.","sources":["s1"]},
     "public-service-media": {"value":null,"rationale":"","sources":[]},
     "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
@@ -643,7 +643,7 @@
     "unions-run-economy": {"value":null,"rationale":"","sources":[]},
     "universal-healthcare": {"value":1,"rationale":"The Compendium lists basic health care among the essential services all are owed as a demand of the common good, which the political community must serve (paragraph 166); it does not specify state financing.","sources":["s1"]},
     "universal-morality": {"value":2,"rationale":"Compendium 397 says essential moral values flow from the truth of the human being and are an objective natural law no majority can alter, and Widmer 15 says a free society must affirm some absolute truths.","sources":["s1","s4"]},
-    "universal-suffrage": {"value":1,"rationale":"The Compendium calls participation \"a duty to be fulfilled consciously by all\" (para 189), treats the denial of \"the fundamental right to participate in public life\" under dictatorships as a grave concern (para 191), and counts the electoral process among the forms of participation (para 191). It does not address adult suffrage in terms.","sources":["s1"]},
+    "universal-suffrage": {"value":null,"sources":[],"rationale":""},
     "unjust-law-not-binding": {"value":2,"rationale":"Compendium 398 quotes Aquinas that an unjust law ceases to be law and becomes an act of violence, and 399 says citizens are not bound in conscience by contrary precepts.","sources":["s1"]},
     "unlimited-reelection": {"value":-1,"rationale":"Compendium 2352 calls for \"the occasional rotation of political leaders in order to forestall the establishment of hidden privileges\", which weighs against open-ended re-election. Indirect.","sources":["s1"]},
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
@@ -725,6 +725,14 @@
       "reviewedAt": "2026-12-18",
       "answered": 8,
       "nulls": 2
+    },
+    {
+      "kind": "check-backfill",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-18",
+      "kept": 6,
+      "changed": 1,
+      "nulled": 1
     }
   ],
   "passes": [
