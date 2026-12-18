@@ -475,7 +475,7 @@
     "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
     "racial-pride": {"value":null,"rationale":"","sources":[]},
     "racial-segregation-law": {"value":null,"rationale":"","sources":[]},
-    "racial-superiority": {"value":-2,"rationale":"Smith writes that Native feminists are \"challenging not only patriarchy within Native communities, but also white supremacy and colonialism within mainstream white feminism\", and the Canadian Encyclopedia says Indigenous feminisms are \"vital in challenging racist , sexist and colonial oppression\". The sources name no claim of inherent racial superiority, but they oppose the white supremacy that asserts it.","sources":["s2","s4"]},
+    "racial-superiority": {"value":-1,"sources":["s2","s4"],"rationale":"Smith names white supremacy as one thing Native feminists challenge within mainstream white feminism, and the Canadian Encyclopedia names racist oppression as one thing Indigenous feminisms challenge. Neither states that some races are inherently superior; each is a single clause opposing racism, so the lean is -1 rather than strongly disagree."},
     "racism-not-main-obstacle": {"value":-1,"rationale":"Sources treat racism as one of the structures of oppression that \"operate together\" with sexism and colonialism, not as a secondary barrier.","sources":["s2","s4","s7"]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
     "reason-over-faith": {"value":null,"rationale":"","sources":[]},
@@ -626,7 +626,7 @@
     "unions-run-economy": {"value":null,"rationale":"","sources":[]},
     "universal-healthcare": {"value":null,"rationale":"","sources":[]},
     "universal-morality": {"value":null,"rationale":"","sources":[]},
-    "universal-suffrage": {"value":1,"rationale":"Coburn records that \"Until 1951 only men could vote in and stand for band council elections\" under the Indian Act, and cites the \"sexist clauses in the Indian Act\" as the target of Indigenous women's resistance. The sources do not state a general position on the franchise; the criticism is of sex-based exclusion from voting.","sources":["s7"]},
+    "universal-suffrage": {"value":null,"sources":[],"rationale":""},
     "unjust-law-not-binding": {"value":null,"rationale":"","sources":[]},
     "unlimited-reelection": {"value":null,"rationale":"","sources":[]},
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
@@ -720,6 +720,14 @@
       "reviewedAt": "2026-12-18",
       "answered": 4,
       "nulls": 10
+    },
+    {
+      "kind": "check-backfill",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-18",
+      "kept": 2,
+      "changed": 1,
+      "nulled": 1
     }
   ],
   "passes": [
