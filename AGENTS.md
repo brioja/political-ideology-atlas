@@ -51,6 +51,10 @@ agents too. This file adds what matters when running audits.
   not dropped (Opus on Haiku's misreads, 2026-12-17: an hour on one fix, then three edits that kept it in the report).
   When a test fails or the maintainer objects, go back to the original problem and ask whether the idea is the right one
   before changing it. When told it is wrong, take it out and rewrite from the problem. Brandon, 2026-12-17.
+- **Help the session, don't get in its way.** A tool should make the right thing easy for Haiku: do the
+  step for it, take what it meant, or say plainly what to do next. Don't add a refusal for something that does no
+  harm or that the tool could fix itself (a timestamp in a rationale, 2026-12-18: just not needed, never refused).
+  Brandon, 2026-12-18.
 - **Misreads can be reduced, not eliminated.** Haiku sometimes quotes a passage correctly and matches it to a statement it
   doesn't settle (Zionism: participatory-democracy, decide-locally, ban-extremist-parties, reduce-immigration). Of five
   approaches tried, one changed nothing and the other four took out good answers at least as often as bad ones
