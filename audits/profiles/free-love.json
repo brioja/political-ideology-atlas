@@ -170,7 +170,7 @@
     "automate-paid-work": {"value":null,"rationale":"","sources":[]},
     "automation-leaves-most-without-work": {"value":null,"rationale":"","sources":[]},
     "avoid-deficit-stimulus": {"value":null,"rationale":"","sources":[]},
-    "ban-alcohol-sales": {"value":-1,"rationale":"A Lucifer editorial on the prohibition movement describes its core as \"fanatics who think\" the world should be governed by their own laws, and defends papers opposed to prohibition; the sources say nothing else on a sales ban, so the lean is mild.","sources":["s9"]},
+    "ban-alcohol-sales": {"value":-1,"sources":["s9"],"rationale":"Moses Harman's own account in Lucifer of the Kansas prohibition amendment says that, after first favouring it as a compromise, he saw that as a political measure it would prove a failure and be disastrous to the cause of temperance, and he began to express that view in the paper. The sources say nothing on a sales ban beyond this opposition to statutory prohibition of the liquor traffic."},
     "ban-cartels": {"value":null,"rationale":"","sources":[]},
     "ban-cattle-slaughter": {"value":null,"rationale":"","sources":[]},
     "ban-extremist-parties": {"value":null,"rationale":"","sources":[]},
@@ -340,7 +340,7 @@
     "god-not-male": {"value":null,"rationale":"","sources":[]},
     "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
-    "government-production-fills-gaps": {"value":1,"rationale":"A Lucifer passage says state socialism \"is not to be thought of as a desirable finality,\" and a Lucifer editorial on government ownership wants the transport system left in private hands and the postal department sold to private owners, so the sources lean against government production beyond what private business leaves undone.","sources":["s9"]},
+    "government-production-fills-gaps": {"value":1,"sources":["s9"],"rationale":"Harman's Lucifer essay 'Individualism-Communism-Socialism-Co-operation' blames the decline of past civilisations on too much state socialism and centralisation, and prefers co-operative individualism. The sources lean against state production generally; they do not address the gap test itself. The letter under the 'No government ownership' heading is a correspondent's piece, not the paper's own position, so it is no longer relied on."},
     "gradual-change": {"value":null,"rationale":"","sources":[]},
     "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":1,"rationale":"Andrews's 'sovereignty of the individual' is freedom 'only so long as he does not encroach upon the equal freedom of all other individuals' (s7, the reply to Greeley); Harman's anarchism rested on the law of equal freedom (s4); Encyclopedia.com calls free love 'an issue of civil liberty that questioned the state's authority to regulate the individual' (s2). The sources do not discuss other grounds for state restriction, so +1.","sources":["s2","s4","s7"]},
@@ -711,7 +711,7 @@
     "unions-run-economy": {"value":null,"rationale":"","sources":[]},
     "universal-healthcare": {"value":null,"rationale":"","sources":[]},
     "universal-morality": {"value":null,"rationale":"","sources":[]},
-    "universal-suffrage": {"value":1,"rationale":"Britannica says Woodhull \"championed women’s suffrage, free love,\" so the sources support extending the vote to women; they do not address the vote for adults in general, so the answer is mild.","sources":["s1"]},
+    "universal-suffrage": {"value":null,"sources":[],"rationale":""},
     "unjust-law-not-binding": {"value":null,"rationale":"","sources":[]},
     "unlimited-reelection": {"value":null,"rationale":"","sources":[]},
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
@@ -856,6 +856,14 @@
       "reviewedAt": "2026-12-18",
       "answered": 7,
       "nulls": 3
+    },
+    {
+      "kind": "check-backfill",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-18",
+      "kept": 4,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
