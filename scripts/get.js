@@ -71,6 +71,22 @@ function judge(file, { shortOk, status } = {}) {
     const text = fs.readFileSync(txt, "utf8"); fs.rmSync(txt);
     return { ok: true, kind: "pdf", text, why: words(text) < 50 ? "a scan (no text layer)" : "" };
   }
+  // An epub is a zip of XHTML chapters: their text in the book's reading order (christian-feminism, 2026-12-18: an NYU
+  // Press epub was saved as its raw zip, and nothing in it could be searched).
+  if (body.subarray(0, 4).toString("latin1") === "PK\x03\x04") {
+    const names = run("unzip", ["-Z1", file]).out.split("\n").map((l) => l.trim()).filter(Boolean);
+    if (!names.includes("mimetype") && !names.some((n) => /\.opf$/i.test(n))) return { ok: false, why: "a zip archive, not a document" };
+    const opfName = names.find((n) => /\.opf$/i.test(n)), opf = opfName ? run("unzip", ["-p", file, opfName]).out : "";
+    const base = opfName ? path.posix.dirname(opfName) : ".";
+    const items = new Map([...opf.matchAll(/<item\b[^>]*>/gi)].map((m) => [(/\bid="([^"]+)"/.exec(m[0]) || [])[1], (/\bhref="([^"]+)"/.exec(m[0]) || [])[1]]));
+    const spine = [...opf.matchAll(/<itemref\b[^>]*\bidref="([^"]+)"/gi)].map((m) => items.get(m[1])).filter(Boolean)
+      .map((h) => path.posix.normalize(base === "." ? decodeURIComponent(h) : `${base}/${decodeURIComponent(h)}`));
+    const order = spine.length ? spine.filter((n) => names.includes(n)) : names.filter((n) => /\.x?html?$/i.test(n)).sort();
+    const text = order.map((n) => toText(run("unzip", ["-p", file, n]).out)).join("\n\n").trim();
+    return words(text) < 50 ? { ok: false, why: "an epub with no readable text (DRM or images)" } : { ok: true, kind: "epub", text };
+  }
+  // Other binary bytes (a zip, an image, a Word file) aren't a text to save.
+  if (body.subarray(0, 4096).includes(0)) return { ok: false, why: "a binary file, not text or a PDF" };
   const raw = fs.readFileSync(file, "utf8");
   const isHtml = /<html|<body|<!doctype html/i.test(raw.slice(0, 4000));
   const text = isHtml ? toText(raw) : raw.trim();

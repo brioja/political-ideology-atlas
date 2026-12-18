@@ -286,6 +286,9 @@ const entryName = (x) => (typeof x === "string" ? x : x && typeof x === "object"
   ? x.name || x.title || x.organisation || [x.first, x.last].filter(Boolean).join(" ") : "");
 // The name a key figure is matched by: their last name ("last": "de Benoist", "bin Laden").
 const figureKey = (x) => {
+  // A ruler's regnal number isn't a surname: "Frederick" "II" is matched by Frederick (enlightened-absolutism, 2026-12-18:
+  // the quote "Frederick the Great, ..." refused for lacking "II").
+  if (x && typeof x === "object" && x.last && x.first && /^[IVXL]+\.?$/i.test(x.last.trim())) return norm(x.first);
   if (x && typeof x === "object" && x.last) return norm(x.last);
   const w = entryName(x).trim().split(/\s+/);
   return norm(w[w.length - 1]);
@@ -536,7 +539,7 @@ function evidence(id, audit, field, x, strict, contains) {
   // Say what is missing (pan-turkism, 2026-12-01: "doesn't contain it" left the session guessing).
   // Which quote, when there are several (christian-mysticism, 2026-12-01: one of two quotes named him "Denys").
   const which = x.quote.trim().length > 60 ? `${x.quote.trim().slice(0, 60)}…` : x.quote.trim();
-  if (!contains(q)) return [`${label}: its quote "${which}" doesn't contain ${field === "key figure" ? `the surname "${(x && x.last) || entryName(x)}"` : field === "key work" ? `the title "${entryName(x)}"` : `the name "${entryName(x)}"`}`];
+  if (!contains(q)) return [`${label}: its quote "${which}" doesn't contain ${field === "key figure" ? `the surname "${(x && x.last && !(x.first && /^[IVXL]+\.?$/i.test(x.last.trim())) ? x.last : x && x.first) || entryName(x)}"` : field === "key work" ? `the title "${entryName(x)}"` : `the name "${entryName(x)}"`}`];
   const t = quoteText(id, src.url);
   if (t == null) return strict ? [`${label}: ${x.source} has no saved copy to check the quote against`] : [];
   if (!quoteIn(t, q)) return [`${label}: the quote isn't in ${x.source}'s saved copy`];
@@ -847,7 +850,11 @@ function checkAudit(id, full, { strict = false, pass = false } = {}) {
       if (heads.some((h) => count(others, [h]) >= 2)) continue;
     }
     // A key figure's text: its author is one the audit lists in "keyFigures" (see above).
-    if (figuresOk.length && s.author && figuresOk.some((sur) => norm(s.author).includes(sur))) continue;
+    // Spelled another way (islamic-revival, 2026-12-18: author "Maududi", key figure "Mawdudi"): the same consonants, a word
+    // of the author's name, vowels and w/y aside, as transliterations differ there (Maududi, Mawdudi, Maudoodi).
+    const skel = (w) => norm(w).replace(/[^a-z]/g, "").replace(/[aeiouwy]/g, "");
+    const sameSpelling = (sur) => { const k = skel(sur); return k.length >= 3 && norm(s.author).split(/[\s,.()'’-]+/).some((w) => w.length >= 4 && skel(w) === k && w[0] === norm(sur).trim()[0]); };
+    if (figuresOk.length && s.author && figuresOk.some((sur) => norm(s.author).includes(sur) || sameSpelling(sur))) continue;
     // No saved copy: it can't be judged either way. New audits must save every source, and validate.js
     // makes an unchecked source an error for them.
     if (t == null) { unchecked.push(s.id); continue; }

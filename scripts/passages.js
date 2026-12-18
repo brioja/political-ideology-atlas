@@ -126,6 +126,12 @@ let draftSources = [], savedIndex = [];
       const bj = JSON.parse(fs.readFileSync(path.join(dir, "index.json"), "utf8"));
       for (const b of Array.isArray(bj) ? bj : bj.books || []) if (b && b.file && (sameUrl(b.url, s.url) || sameUrl(b.text, s.url))) { const f = path.join(dir, b.file); if (fs.existsSync(f)) fl.push(f); }
     } catch {}
+    // The book is the item's text, so its /details/ page is left out as above (halakha, 2026-12-18: hits came from the book
+    // under s21, while --lines s21 read the 656-line page and found no such line).
+    if (item && !full.length && fl.some((f) => !f.startsWith(LIB + path.sep))) {
+      const pages = new Set(copies.filter((it) => /\/details\//i.test(it.url)).map((it) => path.join(LIB, it.file).replace(/\.(html?|pdf)(\.gz)?$/i, "").replace(/\.txt$/i, "") + ".txt"));
+      fl.splice(0, fl.length, ...fl.filter((f) => !pages.has(f)));
+    }
     // A video with no saved copy is the captions the youtube tool cached for it, as in the quote check.
     if (!fl.length) { const c = youtubeCaptions(s.url); if (c) fl.push(c); }
     // A page saved as both .html.gz and .txt is one text (austromarxism, 2026-12: labelled "s16/s16").
@@ -158,11 +164,20 @@ const parts = (x) => {
   }
   return out.filter(Boolean);
 };
+// archive.org's own text name ("<slug>_djvu.txt") and a trailing "*" name the file they begin or hold
+// (christian-socialism, islamic-fundamentalism, 2026-12-18).
+const stemOf = (s) => path.basename(String(s)).replace(/\*+$/, "").replace(/\.txt$/i, "").replace(/_djvu$/i, "").toLowerCase();
+const nearFiles = (s) => { const stem = stemOf(s); return [LIB, BOOKS].flatMap((d) => { try { return fs.readdirSync(d).filter((n) => /\.txt$/i.test(n) && n.toLowerCase().includes(stem)).map((n) => path.join(d, n)); } catch { return []; } }); };
+const near = nearFiles;
 const unsaved = [], unknownIds = [];
 // A draft's source id that isn't letter-and-number ("reform", "agri") is an id too, unless a file has that name
 // (chiang-ching-kuo, ron-johnson, 2026-12-09: 25 calls named such ids and got "no such file").
 const isId = (s) => ID_RE.test(s) || (draftSources.some((x) => x.id === s) && !whole(s));
-const resolve = (x, skipUnsaved = false) => [...new Set((whole(String(x)) ? [String(x)] : parts(x)).flatMap((s) => {
+// Files listed with "|" between them, as in a regex (christian-socialism, 2026-12-18: "a.txt|b.txt").
+// A name with a comma that one file holds is that file, not a list (christian-socialism, 2026-12-18: "Ballou, Adin").
+const nearOne = (s) => { const n = near(s); return n.length === 1 && stemOf(s).length >= 6 ? n[0] : null; };
+const resolve = (x, skipUnsaved = false) => [...new Set((whole(String(x)) ? [String(x)] : /\|/.test(x) ? String(x).split("|").map((t) => t.trim()).filter(Boolean) : String(x).includes(",") && nearOne(String(x)) ? [nearOne(String(x))] : parts(x)).flatMap((s) => {
+  if (/\|/.test(s) && !whole(s)) return resolve(s, skipUnsaved);
   // A saved page's URL is its copy (communism, 2026-12-14: --in "https://openlibrary.org/...").
   if (/^https?:\/\//.test(s)) {
     const f = savedIndex.filter((it) => it && it.file && sameUrl(it.url, s)).map((it) => path.join(LIB, it.file)).map((f) => (/\.(html?|pdf)(\.gz)?$/i.test(f) ? f.replace(/\.(html?|pdf)(\.gz)?$/i, "") + ".txt" : f)).filter((f) => fs.existsSync(f));
@@ -175,8 +190,7 @@ const resolve = (x, skipUnsaved = false) => [...new Set((whole(String(x)) ? [Str
     const f = whole(s);
     if (!f) {
       // A near name (a book is often named by the slug in its brackets): the files holding it, to pick from.
-      const stem = path.basename(s).replace(/\.txt$/i, "").toLowerCase();
-      const near = [LIB, BOOKS].flatMap((d) => { try { return fs.readdirSync(d).filter((n) => /\.txt$/i.test(n) && n.toLowerCase().includes(stem)).map((n) => path.join(d, n)); } catch { return []; } });
+      const stem = stemOf(s), near = nearFiles(s);
       // One match in the subject's own folders is taken from 6 characters (dominion-theology, 2026-12-01: "James Aho").
       if (near.length === 1 && stem.length >= 6) return near;
       // A name that begins several saved files (a search API's pages, "hansard-api" for hansard-api-...-01683474.txt and its
