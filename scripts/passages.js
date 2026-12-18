@@ -12,7 +12,7 @@
 // s4's line 120); other files of those folders by their name alone.
 // The regex is case-insensitive. --case, --from and --to were taken out (2026-12-02: 5, 0 and 2 uses in 355 sessions),
 // so the help the sessions read is shorter; --from N (matches from line N on) is back, as sessions
-// still pass it (willy-brandt, peronism, 2026-12-15), and --to N is taken without being in the help.
+// still pass it (willy-brandt, peronism, 2026-12-15), and --to N with it (napoleon), named in the help only beside --from as tool-help.js requires.
 // Several regexes (each a bare regex or "label: regex", a statement id say) are searched one after another in one call,
 // each under its own heading and paged on its own (a share of the page each), so a session searches a theme's statements in one turn rather than one per turn
 // (Brandon, 2026-11-30: Hindutva's session made 106 passages calls, most of them alone in a turn).
@@ -38,7 +38,7 @@ const HELP = `- \`node scripts/passages.js <id> <regex> [<regex> ...] [--in <dir
   (\`--brief 20\` for more); \`--files\` counts matches per file. \`--lines 120-180 <s4 | file>\` reads a stretch of
   a text. Use these instead of reading whole texts. \`--counts <file>\` takes one \`label: regex\` per line (one per
   statement, say) and prints how often each matches, to choose what to search first; a bare \`--counts\` does that for
-  the regexes given (\`--counts-only\` is the same; with no regex it lists the texts). \`--context N\` (lines either side, default 4) and \`--chars N\` (default 1,200) size a passage; \`--from N\` starts at line N;
+  the regexes given (\`--counts-only\` is the same; with no regex it lists the texts). \`--context N\` (lines either side, default 4) and \`--chars N\` (default 1,200) size a passage; \`--from N\` starts at line N (\`--to N\` stops there);
   the regex is case-insensitive.\n`;
 // --counts-only is --counts on the regexes given (tikkun-olam and others, 2026-12-05..08).
 // It never takes a patterns file (steve-scalise, 2026-12-09: "--counts-only x" read "x" as one).
