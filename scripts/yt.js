@@ -1,7 +1,7 @@
 // YouTube captions and search for agents, cached and paced (Brandon, 2026-11-06). YouTube answers bursts with
 // 429s and captchas, so every network call goes through here: captions and search results are cached on disk
 // (~/.cache/political-ideology-atlas/youtube/), calls are at least 20 s apart across all processes, and after a
-// 429 or a captcha nothing is sent for an hour. No audio or video is ever downloaded. A project hook blocks
+// 429 or a captcha nothing is sent for an hour, doubled for each refusal in a row (up to a day). No audio or video is ever downloaded. A project hook blocks
 // direct yt-dlp and WebFetch to YouTube.
 //   node scripts/yt.js "<video URL or id>"            the English captions as plain text (speaker labels are absent)
 //   node scripts/yt.js --search "<words>" [N]         up to N (default 15) results: id, title, channel, duration
@@ -16,7 +16,11 @@ const { execFileSync } = require("child_process");
 
 const DIR = path.join(require("os").homedir(), ".cache", "political-ideology-atlas", "youtube");
 const LAST = path.join(DIR, ".last-request"), BLOCKED = path.join(DIR, ".blocked-until");
-const GAP_MS = 20000, BLOCK_MS = 60 * 60 * 1000;
+// Refusals in a row (since the last request that worked) double the pause: 1 h, 2 h, 4 h ... up to a day (Brandon,
+// 2026-12-18: refused again after three videos, the morning after a block). Each refusal is logged with yt-dlp's own
+// words and the step refused, so a block can be looked into.
+const STRIKES = path.join(DIR, ".refusals-in-a-row"), REFUSALS_LOG = path.join(DIR, "refusals.log");
+const GAP_MS = 20000, BLOCK_MS = 60 * 60 * 1000, MAX_BLOCK_MS = 24 * BLOCK_MS;
 fs.mkdirSync(DIR, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -28,12 +32,17 @@ async function politely(run) {
   const last = fs.existsSync(LAST) ? Number(fs.readFileSync(LAST, "utf8")) : 0;
   if (Date.now() - last < GAP_MS) await sleep(GAP_MS - (Date.now() - last));
   fs.writeFileSync(LAST, String(Date.now()));
-  try { return run(); }
+  try { const out = run(); fs.rmSync(STRIKES, { force: true }); return out; }
   catch (e) {
     const msg = String(e.stderr || e.message);
     if (/429|Too Many Requests|captcha|Sign in to confirm/i.test(msg)) {
-      fs.writeFileSync(BLOCKED, String(Date.now() + BLOCK_MS));
-      throw new Error("YouTube refused (rate limit or captcha): stopping YouTube requests for an hour. Use other sources.");
+      const strikes = (Number(fs.existsSync(STRIKES) ? fs.readFileSync(STRIKES, "utf8") : 0) || 0) + 1;
+      const ms = Math.min(MAX_BLOCK_MS, BLOCK_MS * 2 ** (strikes - 1)), hours = ms / BLOCK_MS;
+      fs.writeFileSync(STRIKES, String(strikes));
+      fs.writeFileSync(BLOCKED, String(Date.now() + ms));
+      const said = msg.split("\n").filter((l) => /error|warning|429|captcha|sign in/i.test(l)).slice(-3).join(" | ").slice(0, 600);
+      fs.appendFileSync(REFUSALS_LOG, `${new Date().toISOString()}\t${(e.step || "request")}\trefusal ${strikes} in a row, ${hours} h pause\t${said}\n`);
+      throw new Error(`YouTube refused (rate limit or captcha): stopping YouTube requests for ${hours === 1 ? "an hour" : `${hours} hours`}. Use other sources.`);
     }
     throw new Error(msg.split("\n").filter(Boolean).slice(-2).join(" "));
   }
@@ -120,11 +129,12 @@ async function main() {
         const info = path.join(DIR, `.info-${process.pid}.json`);
         try {
           await politely(() => {
-            fs.writeFileSync(info, execFileSync("yt-dlp", ["-J", "--skip-download", "--ignore-no-formats-error", watch], { stdio: ["ignore", "pipe", "pipe"], maxBuffer: 1 << 26 }));
+            const step = (name, f) => { try { return f(); } catch (e) { e.step = name; throw e; } };
+            fs.writeFileSync(info, step("video info", () => execFileSync("yt-dlp", ["-J", "--skip-download", "--ignore-no-formats-error", watch], { stdio: ["ignore", "pipe", "pipe"], maxBuffer: 1 << 26 })));
             const j = JSON.parse(fs.readFileSync(info, "utf8"));
             const lang = ["en-orig", "en", "en-US", "en-GB"].find((l) => (j.subtitles || {})[l] || (j.automatic_captions || {})[l]);
-            if (lang) execFileSync("yt-dlp", ["--load-info-json", info, "--skip-download", "--ignore-no-formats-error", "--write-subs", "--write-auto-subs", "--sub-langs", lang,
-              "--sub-format", "vtt", "-o", path.join(DIR, `${id}.%(ext)s`)], { stdio: ["ignore", "pipe", "pipe"] });
+            if (lang) step(`caption track ${lang}`, () => execFileSync("yt-dlp", ["--load-info-json", info, "--skip-download", "--ignore-no-formats-error", "--write-subs", "--write-auto-subs", "--sub-langs", lang,
+              "--sub-format", "vtt", "-o", path.join(DIR, `${id}.%(ext)s`)], { stdio: ["ignore", "pipe", "pipe"] }));
           });
         } catch (e) { if (!saved()) throw e; }
         finally { fs.rmSync(info, { force: true }); }
