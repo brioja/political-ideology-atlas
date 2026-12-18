@@ -639,7 +639,7 @@
     "unions-run-economy": {"value":null,"sources":[],"rationale":""},
     "universal-healthcare": {"value":1,"rationale":"Armajani's list of Islamist ideals says \"Islamic governments must also enable the availability of health care and a wide array of social\" services.","sources":["s3"]},
     "universal-morality": {"value":null,"rationale":"","sources":[]},
-    "universal-suffrage": {"value":-1,"rationale":"Armajani says that in Mawdudi's Islamic state the emir should be \"selected by public acclamation\" but that Mawdudi \"discourages the idea of free elections.\"","sources":["s3"]},
+    "universal-suffrage": {"value":0,"sources":["s3"],"rationale":"Armajani lists among Islamist principles that governments may be democratic according to some Islamists. Mawdudi discourages free elections, and Zawahiri says the citizens who vote are adored instead of God, so the sources lean both ways on voting by citizens."},
     "unjust-law-not-binding": {"value":1,"rationale":"Qutb and Mawdudi held that \"all human attempts to create rules and laws of their own design are not only futile, but are also illegitimate.\"","sources":["s5"]},
     "unlimited-reelection": {"value":null,"sources":[],"rationale":""},
     "unpaid-domestic-work-exploitation": {"value":null,"sources":[],"rationale":""},
@@ -739,6 +739,14 @@
       "reviewedAt": "2026-12-18",
       "answered": 4,
       "nulls": 5
+    },
+    {
+      "kind": "check-backfill",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-18",
+      "kept": 3,
+      "changed": 1,
+      "nulled": 0
     }
   ],
   "rules": 8,
