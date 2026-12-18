@@ -499,7 +499,7 @@
     "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
     "racial-pride": {"value":null,"rationale":"","sources":[]},
     "racial-segregation-law": {"value":null,"rationale":"","sources":[]},
-    "racial-superiority": {"value":-1,"rationale":"Bunzel's text quotes the Islamic State's 2014 caliphate announcement, which describes a state \"joining in brotherhood non-Arab and Arab, white and black\", so the caliphate joins all races alike rather than ranking them; the sources don't address inherent superiority as such.","sources":["s1"]},
+    "racial-superiority": {"value":null,"sources":[],"rationale":""},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
     "reason-over-faith": {"value":-2,"rationale":"The creed bases every judgment on revelation (Qur'an 5:44) and the Salaf, so reason alone is not the only guide.","sources":["s1"]},
@@ -650,7 +650,7 @@
     "unions-run-economy": {"value":null,"rationale":"","sources":[]},
     "universal-healthcare": {"value":null,"rationale":"","sources":[]},
     "universal-morality": {"value":null,"rationale":"","sources":[]},
-    "universal-suffrage": {"value":-2,"rationale":"The creed holds that whoever \"participates in the political process\" is an unbeliever (s1); Abd al-Qadir says the shura \"is not for the masses, rather only for the religious scholars\" and that Salafi groups \"will have nothing to do\" with Western-type elections (s4); Maqdisi says \"the intention of voting itself is an act of disbelief if it is intended for man to make laws to rule man\" (s4).","sources":["s1","s4"]},
+    "universal-suffrage": {"value":-2,"sources":["s4","s1"],"rationale":"Abd al-Qadir says the shura is not for the masses and that Salafi groups will have nothing to do with Western-type elections. The creed declares the unbelief of those who take part in the political process but says it does not judge the generality of those entering it. Maqdisi calls voting an act of disbelief when it is intended to give men the power to make laws."},
     "unjust-law-not-binding": {"value":2,"rationale":"The Atlas summary of the jihadi writing on secular courts and laws says \"Obedience to secular laws written by disbelievers is wrong\" (s4, pp. 162-163), and of the tyrants' obedience: \"obedience to tyrannical rulers is shirk\" (s4, pp. 189-190): laws of unbelieving rulers carry no duty of obedience.","sources":["s4"]},
     "unlimited-reelection": {"value":null,"rationale":"","sources":[]},
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
@@ -764,6 +764,14 @@
       "reviewedAt": "2026-12-18",
       "answered": 7,
       "nulls": 6
+    },
+    {
+      "kind": "check-backfill",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-18",
+      "kept": 5,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
