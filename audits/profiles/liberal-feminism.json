@@ -291,7 +291,7 @@
     "god-not-male": {"value":null,"rationale":"","sources":[]},
     "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
-    "government-production-fills-gaps": {"value":0,"rationale":"Egalitarian-liberal feminists \"tend to see the state as a potential ally\" and \"endorse measures like anti-discrimination law, affirmative action, and welfare state programs\", including \"state subsidized daycare, a legal entitlement to parental leave and flextime\" (s6). Classical-liberal feminists \"tend to endorse the outcomes of largely unfettered economic and associational arrangements and oppose, for example, anti-discrimination law, affirmative action, and welfare state programs\" (s6). The passages lean opposite ways on state provision beyond private gaps.","sources":["s6"]},
+    "government-production-fills-gaps": {"value":null,"sources":[],"rationale":""},
     "gradual-change": {"value":2,"rationale":"SEP s6 on egalitarian-liberal feminism: \"Liberal feminism must offer only a gradualist approach\" to contested personal choices.","sources":["s6"]},
     "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":null,"rationale":"","sources":[]},
@@ -309,7 +309,7 @@
     "human-decline-since-golden-age": {"value":null,"rationale":"","sources":[]},
     "human-enhancement": {"value":null,"rationale":"","sources":[]},
     "humans-entitled-to-use-animals": {"value":null,"rationale":"","sources":[]},
-    "husband-greater-divorce-right": {"value":-2,"rationale":"Mill says that \"Until a conviction for personal violence, or at all events a repetition of it after a first conviction, entitles the woman\" to a divorce or judicial separation, and that \"if marriage were an equal contract, not implying the obligation of obedience\" the law would be fairer (s3). The EBSCO summary says \"Mill argues for a marriage contract based on equality before the law\" (s10).","sources":["s3","s10"]},
+    "husband-greater-divorce-right": {"value":-1,"sources":["s3"],"rationale":"Mill argues that marriage should be an equal contract and that a woman should be able to obtain a separation on just terms, which disagrees with husbands having greater divorce rights. But he sets divorce itself aside and says he is not arguing that wives should be allowed it, so the disagreement is on separation rather than divorce and is not a strongly stated one: -1, not -2."},
     "immigrants-learn-language": {"value":null,"rationale":"","sources":[]},
     "immigration-favours-shared-culture": {"value":null,"rationale":"","sources":[]},
     "in-work-tax-credits": {"value":null,"rationale":"","sources":[]},
@@ -662,7 +662,7 @@
     "unions-run-economy": {"value":null,"rationale":"","sources":[]},
     "universal-healthcare": {"value":null,"rationale":"","sources":[]},
     "universal-morality": {"value":null,"rationale":"","sources":[]},
-    "universal-suffrage": {"value":1,"rationale":"Mill argues that \"Under whatever conditions, and within whatever limits, men are admitted to the suffrage, there is not a shadow of justification for not admitting women under the same\" (s3). The EBSCO summary says \"there is no justification for excluding women\" from the vote (s10). The sources speak to the exclusion of women on the same terms as men, not to other limits on the franchise.","sources":["s3","s10"]},
+    "universal-suffrage": {"value":null,"sources":[],"rationale":""},
     "unjust-law-not-binding": {"value":null,"rationale":"","sources":[]},
     "unlimited-reelection": {"value":null,"rationale":"","sources":[]},
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
@@ -756,6 +756,14 @@
       "reviewedAt": "2026-12-18",
       "answered": 4,
       "nulls": 6
+    },
+    {
+      "kind": "check-backfill",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-18",
+      "kept": 1,
+      "changed": 1,
+      "nulled": 2
     }
   ],
   "passes": [
