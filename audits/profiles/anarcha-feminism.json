@@ -514,7 +514,7 @@
     "protect-kin-minorities": {"value":null,"sources":[],"rationale":""},
     "public-access-to-information": {"value":null,"sources":[],"rationale":""},
     "public-money-creation": {"value":null,"sources":[],"rationale":""},
-    "public-natural-resources": {"value":0,"rationale":"Kornegger's definition of anarchism aims at \"free access to the earth and full enjoyment of the necessities of life\", which leans toward common access to resources, but she also warns that \"a strong State becomes self-perpetuating\", which leans against state control; the two passages lean opposite ways, so 0.","sources":["s2"]},
+    "public-natural-resources": {"value":0,"sources":["s2","s9"],"rationale":"Kornegger's definition of anarchism guarantees free access to the earth, which favours common rather than exclusive holding of resources, while the Chicago manifesto says its analysis of the evils of the State extends to the communist version, which rejects state ownership. The two lean opposite ways on the question, so 0; the earlier second passage (a strong State becoming self-perpetuating) concerns state power generally, not who holds resources."},
     "public-ownership": {"value":-1,"rationale":"They want common ownership run by workers and communities, but reject state ownership as another hierarchy that becomes self-perpetuating.","sources":["s2"]},
     "public-service-media": {"value":null,"sources":[],"rationale":""},
     "publish-international-agreements": {"value":null,"sources":[],"rationale":""},
@@ -679,7 +679,7 @@
     "unions-run-economy": {"value":null,"sources":[],"rationale":""},
     "universal-healthcare": {"value":null,"sources":[],"rationale":""},
     "universal-morality": {"value":null,"sources":[],"rationale":""},
-    "universal-suffrage": {"value":0,"rationale":"Quiet Rumours lists \"suffrage\" among the \"very real changes\" feminist efforts won, which leans for the franchise, while it presents refusing to vote as \"a conscious political statement against a pseudo-democracy where power and money elect a political elite\", which leans against electoral participation; the two lean opposite ways, so 0.","sources":["s6"]},
+    "universal-suffrage": {"value":null,"sources":[],"rationale":""},
     "unjust-law-not-binding": {"value":1,"sources":["s6","s2"],"rationale":"Quiet Rumours says anarchists declare war on law manufactured and administered by majority rule, and Kornegger rejects obedience to 'the great anonymous voice of Authority'. Neither says unjust laws carry no moral obligation as such, so 1 rather than 2."},
     "unlimited-reelection": {"value":null,"sources":[],"rationale":""},
     "unpaid-domestic-work-exploitation": {"value":2,"rationale":"The Norwegian manifesto names economic exploitation of women as workers in the home, and the 2020 manifesto says capitalism depends on women's unpaid household labour and 'super-exploits' it.","sources":["s8","s11"]},
@@ -763,6 +763,14 @@
       "reviewedAt": "2026-12-18",
       "answered": 5,
       "nulls": 5
+    },
+    {
+      "kind": "check-backfill",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-18",
+      "kept": 3,
+      "changed": 1,
+      "nulled": 1
     }
   ],
   "aliases": [
