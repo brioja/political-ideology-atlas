@@ -263,7 +263,7 @@
     "human-decline-since-golden-age": {"value":null,"sources":[],"rationale":""},
     "human-enhancement": {"value":null,"sources":[],"rationale":""},
     "humans-entitled-to-use-animals": {"value":1,"rationale":"Pendleton reads Genesis as giving humans dominion over animals: \"let them have dominion over the fish of the sea, and over the fowl of the air, and over the cattle\" and \"have dominion over the fish of the sea, and over the fowl of the air, and over every living\".","sources":["s3","s3"]},
-    "husband-greater-divorce-right": {"value":0,"rationale":"The sources lean opposite ways. Milton says the law \"does not permit the husband to put away his wife through the mere hardness of his heart, it allows the wife to leave her husband on the most reasonable of all grounds, that of inhumanity and unkindness\", treating the wife's ground as equity. Pope says \"there is no precedent in Scripture for making them merely partners or for giving the wife independent rights\", which leans toward husbands keeping the greater authority.","sources":["s2","s6"]},
+    "husband-greater-divorce-right": {"value":-1,"sources":["s2"],"rationale":"Milton's Treatise describes the Mosaic law as denying the husband divorce on the mere hardness of his heart while letting the wife leave on inhumanity and unkindness, and counts this as equity. It favours the wife's ground over the husband's, so it leans against husbands having greater divorce rights."},
     "immigrants-learn-language": {"value":null,"sources":[],"rationale":""},
     "immigration-favours-shared-culture": {"value":null,"sources":[],"rationale":""},
     "in-work-tax-credits": {"value":null,"sources":[],"rationale":""},
@@ -331,7 +331,7 @@
     "means-match-ends": {"value":null,"sources":[],"rationale":""},
     "media-academia-power": {"value":null,"sources":[],"rationale":""},
     "member-state-blocks-federal-overreach": {"value":null,"sources":[],"rationale":""},
-    "men-more-spouses": {"value":0,"rationale":"The sources lean opposite ways on polygamy under divine law, which the statement's law is read as. Milton says \"polygamy is allowed by the law of God\", while Pope says that \"in every age Divine revelation has protested against it with more or less of vigour\".","sources":["s2","s6"]},
+    "men-more-spouses": {"value":-1,"sources":["s6","s2"],"rationale":"Pope's Compendium states that where Christianity is established monogamy must vindicate itself as the order of God, so it leans against the civil law this statement names. The Treatise's statement that polygamy is allowed by the law of God concerns divine law, not the civil law, so it does not count against this answer."},
     "military-force-beyond-defence": {"value":null,"sources":[],"rationale":""},
     "military-force-for-human-rights": {"value":null,"sources":[],"rationale":""},
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
@@ -689,6 +689,14 @@
       "reviewedAt": "2026-12-18",
       "answered": 4,
       "nulls": 0
+    },
+    {
+      "kind": "check-backfill",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-18",
+      "kept": 2,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
