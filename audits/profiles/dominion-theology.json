@@ -61,6 +61,22 @@
       "author": "Mark J. Larson, reviewing Michael J. McVicar",
       "url": "https://www.thegospelcoalition.org/themelios/review/christian-reconstruction-rushdoony-and-american-religious-conservatism/",
       "usedFor": "Account of Dominion Theology's central ideas (taking dominion over all spheres, biblical law, postmillennial eschatology) and of Rushdoony's Institutes of Biblical Law."
+    },
+    {
+      "id": "s9",
+      "kind": "primary",
+      "title": "War (Chalcedon article, dated May 1, 2000), R. J. Rushdoony",
+      "author": "R. J. Rushdoony",
+      "url": "https://chalcedon.edu/magazine/war",
+      "usedFor": "Rushdoony's view on war: the Bible is against offensive war but not against defensive warfare; interventionism rejected."
+    },
+    {
+      "id": "s10",
+      "kind": "primary",
+      "title": "The Bible and Property (Chalcedon article, reprinted from Bread Upon the Waters, 1974), R. J. Rushdoony",
+      "author": "R. J. Rushdoony",
+      "url": "https://chalcedon.edu/resources/articles/the-bible-and-property",
+      "usedFor": "Rushdoony's view of private ownership: wherever private property disappears man's liberty is gone; attempts to limit ownership are theft."
     }
   ],
   "answers": {
@@ -266,6 +282,7 @@
     "god-not-male": {"value":null,"rationale":"","sources":[]},
     "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
+    "government-production-fills-gaps": {"value":-1,"rationale":"North rejects state ownership and state planning of production, saying \"The politicians are simply not competent enough to plan for an entire economy.\"","sources":["s1"]},
     "gradual-change": {"value":2,"rationale":"North says dominion religion preaches steady transformation, in contrast to the rapid change and revolution of the power religion (chapter 5 summary).","sources":["s1"]},
     "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":-2,"rationale":"Saiya reports reconstructionists want civil law punishing adultery, witchcraft and blasphemy, offences that do not harm other people.","sources":["s3"]},
@@ -468,6 +485,7 @@
     "protect-kin-minorities": {"value":null,"rationale":"","sources":[]},
     "public-access-to-information": {"value":null,"rationale":"","sources":[]},
     "public-money-creation": {"value":-1,"rationale":"Aho reports that Bible-based political economists are skeptical of “government-printed fiat-money, government-run central banking, and progressive income taxes” (s4).","sources":["s4"]},
+    "public-natural-resources": {"value":-2,"rationale":"North rejects public (state) ownership of goods: \"There is not a shred of evidence for such a view, and massive evidence against it.\" Rushdoony writes that \"Wherever private property disappears, man's liberty is gone.\"","sources":["s1","s10"]},
     "public-ownership": {"value":-2,"rationale":"North calls ownership of property by the state the 'new theology' of modern man and says private property is a cornerstone of civilization (chapter 9 summary).","sources":["s1"]},
     "public-service-media": {"value":-1,"rationale":"Aho describes CDs as targeting state “propaganda agencies” like the Public Broadcasting System and National Public Radio (s4).","sources":["s4"]},
     "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
@@ -632,6 +650,7 @@
     "unions-run-economy": {"value":null,"rationale":"","sources":[]},
     "universal-healthcare": {"value":-2,"rationale":"North lists state-provided health care for the aged among the family functions the modern state has usurped, and assigns that care to families and churches (chapter 6).","sources":["s1"]},
     "universal-morality": {"value":2,"rationale":"North says God “calls all men to conform themselves to His ethical standards in every area of life” (s1). LCMS reports the Reconstructionist view that the Mosaic law is “God’s design for all nations of all times” (s7).","sources":["s1","s7"]},
+    "universal-suffrage": {"value":-2,"rationale":"Saiya writes that Reconstructionists, citing North, hold that the Bible should be the standard for governance, and that \"This would entail restricting the franchise to Christians only.\"","sources":["s3"]},
     "unjust-law-not-binding": {"value":null,"rationale":"","sources":[]},
     "unlimited-reelection": {"value":null,"rationale":"","sources":[]},
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
@@ -644,6 +663,7 @@
     "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
     "war-builds-character": {"value":null,"rationale":"","sources":[]},
     "war-by-public-vote": {"value":null,"rationale":"","sources":[]},
+    "war-morally-wrong": {"value":-2,"rationale":"Rushdoony writes: \"Here the Bible is against offensive war, but is not against defensive warfare.\"","sources":["s9"]},
     "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
     "welfare-for-citizens": {"value":null,"rationale":"","sources":[]},
     "widespread-small-property": {"value":null,"rationale":"","sources":[]},
@@ -675,6 +695,13 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-10",
       "nulled": 1
+    },
+    {
+      "kind": "backfill",
+      "reviewer": "scripts/backfill.js (haiku)",
+      "reviewedAt": "2026-12-18",
+      "answered": 4,
+      "nulls": 0
     }
   ],
   "passes": [
