@@ -170,9 +170,13 @@ Findings (data.js as of b1693dfb0):
   Carlism, Kinism, Integralismo Lusitano, Christian fascism, Christian democracy, Catholic social teaching;
   `islam-incompatible` (candidate) by 0. What the Christian traditionalists share with jihadism are the general
   ones (`laws-from-scripture`, `scripture-inerrant`, `religions-one-truth`), which put them on the same side.
-- The persona regression (scripts/regression.js) shows the same blur in both directions: "islamist" gets
-  Hindu nationalism, Brazilian integralism, Carlism; "fascist" gets Islamic fundamentalism. The "christian"
-  persona itself lands on Christian democracy / Catholic social teaching.
+- The persona regression (scripts/regression.js) reproduces it for Islam, so it can be checked without
+  the taker's answers: the "islamist" persona's top 6 are Religious democracy, National conservatism, Islamic
+  republic, Patria Grande, East Turkestan, Katarism in one run, and Hindu nationalism, Brazilian
+  integralism, Integralismo Lusitano, Orbanism, Carlism, Traditionalism (Spain) in the other, with no Islamic
+  ideology at all. "fascist" gets Islamic fundamentalism. The "christian" persona is fine (Christian
+  democracy, Catholic social teaching), which fits mainstream Christian ideologies having many neighbours of
+  their own; the theocratic Christian ones are where the blur is.
 - Matching uses line distance only, so a statement asking the taker's religion directly would only change a
   match if the other religions' audits answered it too and it carried signal on the real lines; one answered
   only by Muslim ideologies would behave like `defensive-jihad-duty`.
