@@ -141,7 +141,7 @@
     "automate-paid-work": {"value":null,"sources":[],"rationale":""},
     "automation-leaves-most-without-work": {"value":null,"sources":[],"rationale":""},
     "avoid-deficit-stimulus": {"value":null,"sources":[],"rationale":""},
-    "ban-alcohol-sales": {"value":1,"rationale":"Kepel quotes Shukri condemning state-aligned clerics for \"approval of prostitution and wine in the name of Islam\", treating the legal sanction of wine as illicit; the passage does not address a sales ban directly.","sources":["s4"]},
+    "ban-alcohol-sales": {"value":null,"sources":[],"rationale":""},
     "ban-cartels": {"value":null,"sources":[],"rationale":""},
     "ban-cattle-slaughter": {"value":null,"sources":[],"rationale":""},
     "ban-extremist-parties": {"value":null,"sources":[],"rationale":""},
@@ -238,7 +238,7 @@
     "diversity-weakens-cohesion": {"value":null,"sources":[],"rationale":""},
     "divine-source-of-authority": {"value":2,"rationale":"Kepel: \"In the Muslim view, the source of a ruler's authority is neither his predecessors nor the people but God.\"","sources":["s4"]},
     "divinely-chosen-superior-people": {"value":null,"sources":[],"rationale":""},
-    "divorce-illegal": {"value":-1,"rationale":"Kepel reports Shukri's Society of Muslims letting a wife seek divorce on grounds of divergence of creed, and says that \"even if that was refused her, she would not have to return to her husband\"; this is the group's rule, not state law, but it treats divorce as available.","sources":["s4"]},
+    "divorce-illegal": {"value":null,"sources":[],"rationale":""},
     "domestic-violence-symmetry": {"value":null,"sources":[],"rationale":""},
     "dominated-front": {"value":null,"sources":[],"rationale":""},
     "domination-women-nature": {"value":null,"sources":[],"rationale":""},
@@ -329,7 +329,7 @@
     "human-decline-since-golden-age": {"value":null,"sources":[],"rationale":""},
     "human-enhancement": {"value":null,"sources":[],"rationale":""},
     "humans-entitled-to-use-animals": {"value":null,"sources":[],"rationale":""},
-    "husband-greater-divorce-right": {"value":-1,"rationale":"In the same Shukri passage, a wife's divorce would stand \"even if that was refused her, she would not have to return to her husband\", which leans against giving husbands the greater right to divorce; the passage is a single group's ruling on one case.","sources":["s4"]},
+    "husband-greater-divorce-right": {"value":0,"sources":["s4"],"rationale":"Kepel's account gives passages on both sides of the question: a husband's repudiation is a simple formality while a wife's step is sacrilege, but a wife may seek divorce on grounds of divergence of creed and need not return even if refused. The two lean opposite ways, so the record is mixed (0)."},
     "immigrants-learn-language": {"value":null,"sources":[],"rationale":""},
     "immigration-favours-shared-culture": {"value":null,"sources":[],"rationale":""},
     "in-work-tax-credits": {"value":null,"sources":[],"rationale":""},
@@ -763,6 +763,14 @@
       "reviewedAt": "2026-12-18",
       "answered": 5,
       "nulls": 5
+    },
+    {
+      "kind": "check-backfill",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-18",
+      "kept": 2,
+      "changed": 1,
+      "nulled": 2
     }
   ]
 }
