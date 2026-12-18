@@ -158,7 +158,7 @@
     "diversity-weakens-cohesion": {"value":null,"rationale":"","sources":[]},
     "divine-source-of-authority": {"value":null,"rationale":"","sources":[]},
     "divinely-chosen-superior-people": {"value":null,"rationale":"","sources":[]},
-    "divorce-illegal": {"value":-1,"rationale":"The SEP says socially conservative equity feminists \"hold that the state should not force citizens to accept traditional family forms\", which a legal ban on divorce would do.","sources":["s5"]},
+    "divorce-illegal": {"value":-1,"sources":["s5"],"rationale":"The SEP calls a recommendation that the state make divorce 'costly' 'un-libertarian', and says socially conservative equity feminists do not use state power to promote traditional values. It does not address a legal ban on divorce directly, so the answer is -1."},
     "domestic-violence-symmetry": {"value":1,"rationale":"The SEP lists advantages for women in the legal treatment of domestic violence among the preferential treatment that classical-liberal feminists oppose.","sources":["s5"]},
     "dominated-front": {"value":null,"rationale":"","sources":[]},
     "domination-women-nature": {"value":null,"rationale":"","sources":[]},
@@ -231,7 +231,7 @@
     "god-not-male": {"value":null,"rationale":"","sources":[]},
     "government-encourage-intercultural-contact": {"value":null,"rationale":"","sources":[]},
     "government-nudges": {"value":null,"rationale":"","sources":[]},
-    "government-production-fills-gaps": {"value":-1,"rationale":"The SEP says classical-liberal feminists \"endorse the outcomes of largely unfettered economic and associational arrangements and oppose, for example, anti-discrimination law, affirmative action, and welfare state programs\".","sources":["s5"]},
+    "government-production-fills-gaps": {"value":-1,"sources":["s5"],"rationale":"The SEP says the state's role is exclusively to protect citizens' rights and that classical-liberal feminists oppose welfare state programs. It does not discuss government production itself, so the answer is -1."},
     "gradual-change": {"value":null,"rationale":"","sources":[]},
     "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
     "harm-principle": {"value":1,"rationale":"The SEP says the state's role is exclusively to protect citizens from coercive interference; that is narrower than preventing any harm to others.","sources":["s5"]},
@@ -602,7 +602,7 @@
     "unions-run-economy": {"value":null,"rationale":"","sources":[]},
     "universal-healthcare": {"value":null,"rationale":"","sources":[]},
     "universal-morality": {"value":null,"rationale":"","sources":[]},
-    "universal-suffrage": {"value":1,"rationale":"The SEP reports Joan Kennedy Taylor's view that the feminist \"goal of equal political liberty for women has been pretty much reached in the United States\", a view that treats equal voting rights as the settled aim.","sources":["s5"]},
+    "universal-suffrage": {"value":null,"sources":[],"rationale":""},
     "unjust-law-not-binding": {"value":null,"rationale":"","sources":[]},
     "unlimited-reelection": {"value":null,"rationale":"","sources":[]},
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
@@ -615,7 +615,7 @@
     "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
     "war-builds-character": {"value":null,"rationale":"","sources":[]},
     "war-by-public-vote": {"value":null,"sources":[],"rationale":""},
-    "war-morally-wrong": {"value":-1,"rationale":"The SEP holds that coercive state power is justified \"only to the extent necessary to protect the right to freedom from coercive interference\" and recognises a right to \"defend oneself against sexual aggression, including the use of firearms\", a defensive-force principle that tells against calling defensive war wrong.","sources":["s5"]},
+    "war-morally-wrong": {"value":null,"sources":[],"rationale":""},
     "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
     "welfare-for-citizens": {"value":null,"rationale":"","sources":[]},
     "widespread-small-property": {"value":null,"rationale":"","sources":[]},
@@ -678,6 +678,14 @@
       "reviewedAt": "2026-12-18",
       "answered": 6,
       "nulls": 8
+    },
+    {
+      "kind": "check-backfill",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-18",
+      "kept": 2,
+      "changed": 2,
+      "nulled": 2
     }
   ],
   "passes": [
