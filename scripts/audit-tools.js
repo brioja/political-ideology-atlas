@@ -406,7 +406,16 @@ const TOOLS = {
     // A marxists.org page goes to the marxists corpus, which has its own cached fetch (titoism, marxism and others,
     // 2026-12-03/04: refused and retried with --refresh); --grep becomes its keyword.
     const url = args.find((a) => /^https?:\/\/([\w-]+\.)?marxists\.org\//i.test(String(a))), g = args.indexOf("--grep");
-    if (url && CORPUS_TOOLS.includes("marxists")) return run(process.execPath, [path.join(CORPORA, "tools", "marxists.js"), "--fetch", url, ...(g >= 0 && args[g + 1] ? [args[g + 1]] : [])]).then((r) => ({ ...r, text: toolNames(r.text) }));
+    // The text it saves becomes the saved copy of the page's URL too, as save_book would make it (classical-marxism,
+    // 2026-12-18: set_fields refused the cited page as having no saved copy until save_book was run).
+    if (url && CORPUS_TOOLS.includes("marxists")) return run(process.execPath, [path.join(CORPORA, "tools", "marxists.js"), "--fetch", url, ...(g >= 0 && args[g + 1] ? [args[g + 1]] : [])]).then(async (r) => {
+      const t = /(?:^|\s)(text\/\S+?\.txt)\b/.exec(r.text || ""), abs = t && path.join(CORPORA, "marxists", t[1]);
+      let idx = []; try { const j = JSON.parse(fs.readFileSync(path.join(ROOT, "scratchpad", "sources", ID, "index.json"), "utf8")); idx = Array.isArray(j) ? j : j.files || []; } catch {}
+      const have = idx.some((e) => e && e.url && require("./lib").sameUrl(e.url, url));
+      const added = abs && fs.existsSync(abs) && !have ? await node("add-source.js", [ID, url, abs]) : null;
+      const note = have ? `\n(saved already as the copy of ${url}: cite it by that URL)` : added && added.code === 0 ? `\n(saved as the copy of ${url}: cite it by that URL)` : added ? `\n(not saved as the copy of ${url}: ${String(added.text).slice(0, 300)})` : "";
+      return { ...r, text: toolNames(r.text) + note };
+    });
     // A YouTube page runs the youtube tool, which saves the captions as the copy of the video's URL; a Project Gutenberg
     // page its book's text through the gutenberg tool (clavicular-influencer, matt-walsh-political-commentator,
     // 2026-12-10/11: fetch_page refused YouTube URLs and the quotes had no saved copy).
