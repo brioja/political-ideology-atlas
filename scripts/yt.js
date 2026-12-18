@@ -114,10 +114,20 @@ async function main() {
       // (27 videos by 2026-12-17): a saved track is used, with no new request.
       const saved = () => fs.readdirSync(DIR).filter((f) => f.startsWith(id + ".") && f.endsWith(".vtt")).sort((x, y) => /en-orig/.test(y) - /en-orig/.test(x))[0];
       if (!saved()) {
+        // One track is downloaded, the one used (Brandon, 2026-12-18: asking for every English track cost two or three
+        // subtitle requests a video, and YouTube's refusals came at that volume): the video's info first, then that
+        // track alone from the saved info, so the page isn't requested again.
+        const info = path.join(DIR, `.info-${process.pid}.json`);
         try {
-          await politely(() => execFileSync("yt-dlp", ["--skip-download", "--write-subs", "--write-auto-subs", "--sub-langs", "en-orig,en,en-US,en-GB",
-            "--sub-format", "vtt", "-o", path.join(DIR, `${id}.%(ext)s`), watch], { stdio: ["ignore", "pipe", "pipe"] }));
+          await politely(() => {
+            fs.writeFileSync(info, execFileSync("yt-dlp", ["-J", "--skip-download", "--ignore-no-formats-error", watch], { stdio: ["ignore", "pipe", "pipe"], maxBuffer: 1 << 26 }));
+            const j = JSON.parse(fs.readFileSync(info, "utf8"));
+            const lang = ["en-orig", "en", "en-US", "en-GB"].find((l) => (j.subtitles || {})[l] || (j.automatic_captions || {})[l]);
+            if (lang) execFileSync("yt-dlp", ["--load-info-json", info, "--skip-download", "--ignore-no-formats-error", "--write-subs", "--write-auto-subs", "--sub-langs", lang,
+              "--sub-format", "vtt", "-o", path.join(DIR, `${id}.%(ext)s`)], { stdio: ["ignore", "pipe", "pipe"] });
+          });
         } catch (e) { if (!saved()) throw e; }
+        finally { fs.rmSync(info, { force: true }); }
       }
       const vtt = saved();
       if (!vtt) { fs.writeFileSync(txt, ""); throw new Error(`no English captions for ${id}`); }
