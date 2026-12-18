@@ -188,7 +188,7 @@
     "diversity-weakens-cohesion": {"value":null,"sources":[],"rationale":""},
     "divine-source-of-authority": {"value":2,"rationale":"Matthes: \"Nach der Corpus Christianum-Idee hat und weiß dagegen der Staat seinen letzten Ursprung und Zweck nicht aus sich selbst\". The Catholic Encyclopedia says civil power \"receives some kind of Divine sanction\".","sources":["s1","s3"]},
     "divinely-chosen-superior-people": {"value":null,"sources":[],"rationale":""},
-    "divorce-illegal": {"value":1,"rationale":"Leans for, from one quoted papal letter. Allies quotes Pope Stephen to the Frankish kings: \"It is not lawful for you to repudiate them. To take other wives would be an impiety. Heathens only can so act\" (s8). The letter concerns kings repudiating lawful wives, not divorce law in general, so this is a single-source lean.","sources":["s8"]},
+    "divorce-illegal": {"value":null,"sources":[],"rationale":""},
     "domestic-violence-symmetry": {"value":null,"sources":[],"rationale":""},
     "dominated-front": {"value":null,"sources":[],"rationale":""},
     "domination-women-nature": {"value":null,"sources":[],"rationale":""},
@@ -421,7 +421,7 @@
     "patriarchy-structural": {"value":null,"sources":[],"rationale":""},
     "patriotic-education": {"value":null,"sources":[],"rationale":""},
     "patriotism-serves-workers": {"value":null,"sources":[],"rationale":""},
-    "patriotism-virtue": {"value":0,"rationale":"Split between two sources. Egar praises the layman as \"patriotic by instinct and forethought both; he is devoted to his country, because it is the defender and safeguard of his hearth and home\" (s7). The Catholic Encyclopedia describes Christendom as \"a polity as well as a religion, for a nation as well as for a people\" but also stresses \"Christian cosmopolitanism\" and says national divisions \"had broken up the social unity of Christendom at least two centuries before the Reformation\" (s3). The two lean opposite ways, so the middle is recorded.","sources":["s3","s7"]},
+    "patriotism-virtue": {"value":1,"sources":["s7"],"rationale":"Egar praises the wise layman as patriotic and devoted to his country, and says the Eastern population would have withstood the Mohammedan invasion had it been filled with the spirit of patriotism. The Catholic Encyclopedia's remark on national divisions concerns the loss of Christendom's unity, not whether love of country is a virtue, so it does not offset these passages."},
     "pay-for-effort": {"value":null,"sources":[],"rationale":""},
     "pay-off-national-debt": {"value":null,"sources":[],"rationale":""},
     "people-in-arms": {"value":null,"sources":[],"rationale":""},
@@ -645,7 +645,7 @@
     "wages-fall-to-bare-minimum": {"value":null,"sources":[],"rationale":""},
     "war-builds-character": {"value":null,"sources":[],"rationale":""},
     "war-by-public-vote": {"value":null,"sources":[],"rationale":""},
-    "war-morally-wrong": {"value":-1,"rationale":"Leans against. The Catholic Encyclopedia says of the Crusades that \"The Crusades, too, had consecrated the devotion of the poor pilgrims as well as knightly valour\" (s3), treating armed war in a Christian cause as consecrated, not morally wrong. The source does not address self-defence as such, so this is a single-source lean.","sources":["s3"]},
+    "war-morally-wrong": {"value":-1,"sources":["s3","s8"],"rationale":"The sources treat armed defence as right: the Catholic Encyclopedia quotes Charlemagne's letter to Pope Leo III that his part is to defend the Church by force of arms from external attacks, and Allies quotes Pope Stephen II urging Pepin to contend with all speed for the Church and the papal defence against the Lombards. The Crusades passage concerns offensive war and says nothing about self-defence, so it is not the basis of this answer."},
     "wealth-concentration-endangers-liberty": {"value":null,"sources":[],"rationale":""},
     "welfare-for-citizens": {"value":null,"sources":[],"rationale":""},
     "widespread-small-property": {"value":null,"sources":[],"rationale":""},
@@ -700,6 +700,14 @@
       "reviewedAt": "2026-12-18",
       "answered": 4,
       "nulls": 6
+    },
+    {
+      "kind": "check-backfill",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-18",
+      "kept": 1,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
