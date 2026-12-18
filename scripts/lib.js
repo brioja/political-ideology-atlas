@@ -22,7 +22,19 @@ function writeAtomic(p, data) { const tmp = `${p}.${process.pid}.tmp`; fs.writeF
 // gameo.org/index.php?title=... page was one page, so a quote passed against a source that didn't hold it; so were all
 // youtube.com/watch?v=... videos).
 const TRACKING = /^(utm_\w+|fbclid|gclid|mc_cid|mc_eid|ref|ref_src|cmpid|source|via|share|s)$/i;
+// A YouTube video is its id, however its URL is written (justin-welby, 2026-12-17: a source cited as
+// watch?si=...&t=2042&v=<id>&feature=youtu.be had no saved copy, the captions being saved as watch?v=<id>).
+const YOUTUBE_ID = /^(?:https?:\/\/)?(?:(?:www|m|music)\.)?(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/|v\/)|youtu\.be\/)([\w-]{11})(?![\w-])/i;
+const youtubeId = (u) => (YOUTUBE_ID.exec(String(u || "").trim().replace(/^https?:\/\/web\.archive\.org\/web\/\d+[a-z_]*\//, "")) || [])[1] || null;
+// The captions the youtube tool (yt.js) cached for a video's URL, or null: the text a session read, so the copy of a
+// video cited without one being saved in its library (450 video sources in the audits 2026-12-18, 55 of them so).
+const youtubeCaptions = (u) => {
+  const v = youtubeId(u), f = v && path.join(require("os").homedir(), ".cache", "political-ideology-atlas", "youtube", `${v}.txt`);
+  return f && fs.existsSync(f) && fs.statSync(f).size > 0 ? f : null;
+};
 const pageUrl = (u) => {
+  const yt = youtubeId(u);
+  if (yt) return `youtube.com/watch?v=${yt}`;
   let x = String(u || "").trim().replace(/ /g, "%20").replace(/^https?:\/\/web\.archive\.org\/web\/\d+[a-z_]*\//, "").replace(/#.*$/, "");
   const q = x.indexOf("?");
   if (q > -1) {
@@ -441,6 +453,6 @@ function formatAudit(a) {
 // The first line of a lane's statements file. An empty list says why (reactionary, 2026-11-30: "0 statements, by theme."
 // read as a broken file).
 const statementsHeader = (n) => n ? `${n} statements, by theme.` : "No statements left: every statement has been searched for. Finish the audit as the task says.";
-module.exports = { decodeEntities, statementsHeader, cli, sameUrl, archiveItem, WIKIPEDIA_HOSTS, isWikipediaUrl, aliasEntries, aliasNames, saturation, onlyNeutralColors, slug, restatedParts, answersTo, quizOrder, restateSimilarity, RESTATE_LIMITS, wikipediaOtherNames, wikipediaTranslations, cachedJson, articleTitle, articleHtml, articleText, fetchArticle, duplicateOf, articleKey, notable, personViews, notIdeasByTitle, WORDING, COMPARATIVES, WORDING_REASONS, wordingReason, wordingRe, wordingMarks, viewsPeriod, awaitingReaudit, linesKey, ROOT, PROFILES_DIR, readJson, writeAtomic, allStatements, activeStatements, isCandidate, TEXTS, retiredIds, retiredRe, unanswered, catalog, profilePath,
+module.exports = { decodeEntities, statementsHeader, cli, sameUrl, youtubeId, youtubeCaptions, archiveItem, WIKIPEDIA_HOSTS, isWikipediaUrl, aliasEntries, aliasNames, saturation, onlyNeutralColors, slug, restatedParts, answersTo, quizOrder, restateSimilarity, RESTATE_LIMITS, wikipediaOtherNames, wikipediaTranslations, cachedJson, articleTitle, articleHtml, articleText, fetchArticle, duplicateOf, articleKey, notable, personViews, notIdeasByTitle, WORDING, COMPARATIVES, WORDING_REASONS, wordingReason, wordingRe, wordingMarks, viewsPeriod, awaitingReaudit, linesKey, ROOT, PROFILES_DIR, readJson, writeAtomic, allStatements, activeStatements, isCandidate, TEXTS, retiredIds, retiredRe, unanswered, catalog, profilePath,
   PEOPLE_DIR, peopleCatalog, personPath, thumbPath, shippedImage, CONTROLS_DIR, controlsCatalog, controlPath, personUncertainty, ideologyUncertainty,
   RULES, formatAudit, statedPositions, ideologyProfile, judgeParts, judgeFrom, completeIdeologies };

@@ -12,7 +12,7 @@
 // s4's line 120); other files of those folders by their name alone.
 // The regex is case-insensitive. --case, --from and --to were taken out (2026-12-02: 5, 0 and 2 uses in 355 sessions),
 // so the help the sessions read is shorter; --from N (matches from line N on) is back, as sessions
-// still pass it (willy-brandt, peronism, 2026-12-15).
+// still pass it (willy-brandt, peronism, 2026-12-15), and --to N is taken without being in the help.
 // Several regexes (each a bare regex or "label: regex", a statement id say) are searched one after another in one call,
 // each under its own heading and paged on its own (a share of the page each), so a session searches a theme's statements in one turn rather than one per turn
 // (Brandon, 2026-11-30: Hindutva's session made 106 passages calls, most of them alone in a turn).
@@ -43,7 +43,7 @@ const HELP = `- \`node scripts/passages.js <id> <regex> [<regex> ...] [--in <dir
 // --counts-only is --counts on the regexes given (tikkun-olam and others, 2026-12-05..08).
 // It never takes a patterns file (steve-scalise, 2026-12-09: "--counts-only x" read "x" as one).
 process.argv = process.argv.flatMap((x) => (x === "--counts-only" ? ["--counts", "@args"] : [x]));
-require("./lib").cli(HELP, ["--in", "--page", "--brief", "--files", "--lines", "--counts", "--counts-only", "--context", "--chars", "--from"]);
+require("./lib").cli(HELP, ["--in", "--page", "--brief", "--files", "--lines", "--counts", "--counts-only", "--context", "--chars", "--from", "--to"]);
 const fs = require("fs"), path = require("path"), os = require("os");
 const ROOT = path.join(__dirname, "..");
 const PAGE_BYTES = 8000;
@@ -56,6 +56,8 @@ const FILES = flag("--files");
 let BRIEF = 0;
 { const i = argv.indexOf("--brief"); if (i > -1) { const n = /^\d+$/.test(argv[i + 1] || "") ? +argv[i + 1] : 5; BRIEF = Math.max(1, n); argv.splice(i, /^\d+$/.test(argv[i + 1] || "") ? 2 : 1); } }
 const CONTEXT = +opt("--context", 4), PAGE = Math.max(1, +opt("--page", 1)), FROM = +opt("--from", 1) || 1;
+// --to N (matches up to line N) is taken as passed, though the help leaves it out (napoleon, 2026-12-17).
+const TO = +opt("--to", Infinity) || Infinity;
 let CHARS = Math.max(100, +opt("--chars", 1200));
 // A bare --counts (last, or before another option) counts the patterns given as arguments (anabaptism 2026-12-01,
 // christian-anarchism 2026-12-02: "--counts" after the patterns was refused, though what it asked was plain).
@@ -98,7 +100,7 @@ const draftFile = () => {
     .sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs);
   return drafts[0] || [path.join(ROOT, "audits", "profiles", `${id}.json`), path.join(ROOT, "audits", "people", `${id}.json`)].find((f) => fs.existsSync(f)) || null;
 };
-const { sameUrl, archiveItem } = require("./lib");
+const { sameUrl, archiveItem, youtubeCaptions } = require("./lib");
 const bySid = new Map(), sidOf = new Map();
 let draftSources = [], savedIndex = [];
 {
@@ -124,6 +126,8 @@ let draftSources = [], savedIndex = [];
       const bj = JSON.parse(fs.readFileSync(path.join(dir, "index.json"), "utf8"));
       for (const b of Array.isArray(bj) ? bj : bj.books || []) if (b && b.file && (sameUrl(b.url, s.url) || sameUrl(b.text, s.url))) { const f = path.join(dir, b.file); if (fs.existsSync(f)) fl.push(f); }
     } catch {}
+    // A video with no saved copy is the captions the youtube tool cached for it, as in the quote check.
+    if (!fl.length) { const c = youtubeCaptions(s.url); if (c) fl.push(c); }
     // A page saved as both .html.gz and .txt is one text (austromarxism, 2026-12: labelled "s16/s16").
     fl.splice(0, fl.length, ...new Set(fl));
     if (fl.length) bySid.set(s.id, fl);
@@ -252,7 +256,7 @@ if (LINES) {
   if (!fs.existsSync(f)) { console.error(`no file ${f}`); process.exit(1); }
   // "." taken as the pattern lands here as a folder (a session's `<id> "." --in s1 --lines a-b`, 2026-11-29).
   if (!fs.statSync(f).isFile()) { console.error(`--lines reads one source or file, without a pattern: node scripts/passages.js ${argv[0]} --lines ${LINES} <s4 | file>`); process.exit(1); }
-  const lines = fs.readFileSync(f, "utf8").split("\n"), a = Math.max(1, +m[1]), b = Math.min(lines.length, m[2] ? +m[2] : lines.length);
+  const lines = textLines(fs.readFileSync(f, "utf8")), a = Math.max(1, +m[1]), b = Math.min(lines.length, m[2] ? +m[2] : lines.length);
   const marks = pageMarks(lines), out = [];
   let size = 0, i = a - 1;
   while (i < b) {
@@ -298,18 +302,20 @@ if (OVERVIEW) {
   process.exit(0);
 }
 
+// A text's lines. One saved as very long lines (totalitarianism 2026-12-08: Arendt's copy gave one passage, its first
+// match) has them cut into pieces of about 1,000 characters ending at a sentence, each a line of its own, so --lines
+// reads the passage a hit is labelled with (totalitarianism 2026-12-17: every hit was "s1:1").
+function textLines(raw) {
+  const lines = raw.split("\n");
+  if (!lines.some((l) => l.length > 20000)) return lines;
+  return lines.flatMap((l) => l.length <= 20000 ? [l] : (l.match(/[^]{1,1000}(?:[.!?]["'”’)]?\s+|$)|[^]{1,1000}/g) || []).map((x) => x.trim()).filter(Boolean).flatMap((x) => [x, ""]));
+}
 // Each file as units to search: a text's lines, or a .jsonl file's records.
 const norm = (t) => t.replace(/[\d\W_]+/g, " ").trim().toLowerCase();
 function units(f) {
   const raw = fs.readFileSync(f, "utf8");
   if (!/\.jsonl$/i.test(f)) {
-    const lines = raw.split("\n");
-    // A text saved as one very long line (totalitarianism 2026-12-08: Arendt's copy gave one passage, its first match)
-    // is searched in pieces of about 1,000 characters ending at a sentence, each labelled with its line.
-    if (!lines.some((l) => l.length > 20000)) return { raw, lines };
-    const records = [];
-    lines.forEach((l, i) => { for (const piece of l.match(/[^]{1,1000}(?:[.!?]["'”’)]?\s+|$)|[^]{1,1000}/g) || []) if (piece.trim()) records.push({ line: i + 1, text: piece.trim(), head: "" }); });
-    return { raw, records };
+    return { raw, lines: textLines(raw) };
   }
   const records = [];
   raw.split("\n").forEach((l, i) => {
@@ -380,11 +386,11 @@ for (const f of files) {
     const add = (where, text) => { if (seen.has(norm(text))) return false; seen.add(norm(text)); list.push(`${where}\n${text}`); return true; };
     const hits = [];
     if (u.records) {
-      for (const r of u.records) if (r.line >= FROM && re.test(r.text)) hits.push([`${show(f)}:${r.line}${r.head ? ` (${r.head})` : ""}`, r.text]);
+      for (const r of u.records) if (r.line >= FROM && r.line <= TO && re.test(r.text)) hits.push([`${show(f)}:${r.line}${r.head ? ` (${r.head})` : ""}`, r.text]);
     } else {
       const lines = u.lines;
       let shownTo = -1;
-      for (let i = FROM - 1; i < lines.length; i++) {
+      for (let i = FROM - 1; i < Math.min(lines.length, TO); i++) {
         if (i <= shownTo || !lineHit(lines, i, re)) continue;
         const ctx = BRIEF ? 1 : CONTEXT;
         let a = i, b = i;
@@ -403,7 +409,7 @@ for (const f of files) {
       if (add(w, cut(t, re))) { list[list.length - 1] = list[list.length - 1].replace("\n", "  "); n++; }
     }
     CHARS = keep;
-    if (hits.length > n) list.push(`  (${show(f)}: ${hits.length - n} more; --in ${sidOf.has(f) ? sidOf.get(f)[0] : show(f)} --brief ${hits.length} for all)`);
+    if (hits.length > n) list.push(`  (${show(f)}: ${hits.length - n} more; --in ${sidOf.has(f) ? sidOf.get(f)[0] : show(f)} --brief ${hits.length}${FROM > 1 ? ` --from ${FROM}` : ""}${TO < Infinity ? ` --to ${TO}` : ""} for all)`);
   });
 }
 // Pages of about PAGE_BYTES each; with several searches, each search is paged on its own, with its share of about

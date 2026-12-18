@@ -71,7 +71,10 @@ function rawSourceText(id, url) {
   // A downloaded book counts with a saved page for the same URL (scientific-communism, 2026-12-08: the saved copies
   // were archive.org landing pages, menus and metadata, and every quote from the books failed).
   const book = bookText(id, url);
-  return texts.length || book ? [...texts, book].filter(Boolean).join(" ") : null;
+  if (texts.length || book) return [...texts, book].filter(Boolean).join(" ");
+  // A video with none: the captions the youtube tool cached for it.
+  const yt = lib.youtubeCaptions(url);
+  return yt ? fs.readFileSync(yt, "utf8") : null;
 }
 // A downloaded book cited by its archive.org page, as the lane tells sessions to (neurodiversity, 2026-11-30: the
 // page had no saved copy, so the session cited the download URL instead): its text in the books folder.

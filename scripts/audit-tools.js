@@ -289,7 +289,8 @@ async function readOne({ path: p, from, to }) {
   // And without the subject's folder, or with the id twice ("scratchpad/sources/s1", ".../conservatism/s1/s1": 2026-12-16).
   p = (p || "").replace(/^((?:\.\/)?scratchpad\/sources\/(?:[a-z0-9-]+\/)?)([a-z]\d+)\/\2$/, "$1$2").replace(/^(?:\.\/)?scratchpad\/sources\/([a-z]\d+(?:\.txt)?)$/, "$1");
   { const m = /^(?:(?:\.\/)?scratchpad\/sources\/([a-z0-9-]+)\/)?([a-z]\d+)(?:\.txt)?$/.exec(p || ""); if (m && (!m[1] || m[1] === ID) && m[0] !== m[2]) p = m[2]; }
-  if (/^[a-z]\d+$/.test(p || "")) { const a = Math.max(1, from || 1); return node("passages.js", [ID, "--lines", `${a}-${to || a + 299}`, "--in", p]); }
+  // A file several sources share, by the label passages prints for it ("s1/b4"; mahatma-gandhi, 2026-12-17).
+  if (/^[a-z]\d+(?:\/[a-z]\d+)*$/.test(p || "")) { const a = Math.max(1, from || 1); return node("passages.js", [ID, "--lines", `${a}-${to || a + 299}`, "--in", p]); }
   // A source whose id is a word ("land", "cong2", "us"), alone or after the subject's name ("federal-europe/s6",
   // "sources/third-way/s6.txt", "scratchpad/sources/henry-ford/mf"), is read as passages reads it (vladimir-lenin,
   // adolf-hitler, winston-churchill and others, 2026-12-11..15).
@@ -497,9 +498,20 @@ const TOOLS = {
 // A check-answers session's tools: the answers to check, the cited sources' texts, and its verdicts.
 const CHECK_TOOLS = ["answers", "read_text", "notes", "passages", "corpus", "check_quotes", "show_draft", "set_verdicts", "mark_done", "report_issue"];
 TOOLS.answers = {
-  description: "Prints the answers left to check, by theme: each statement's id and text, the answer's value, the sources it cites and its rationale. An answer you give a verdict with set_verdicts leaves the list. A long list comes in parts: pass `part` for the next one.",
-  schema: { part: { type: "integer", description: "which part, from 1 (default 1)" } },
-  call: ({ part }) => {
+  description: "Prints the answers left to check, by theme: each statement's id and text, the answer's value, the sources it cites and its rationale. An answer you give a verdict with set_verdicts leaves the list. A long list comes in parts: pass `part` for the next one. Pass `ids` to print those statements' text and their answer as the draft has it now, checked or not.",
+  schema: { part: { type: "integer", description: "which part, from 1 (default 1)" }, ids: { type: "array", items: { type: "string" }, description: "statement ids to print, checked or not" } },
+  call: ({ part, ids }) => {
+    // A statement's text once its answer has left the list (totalitarianism, 2026-12-17: re-reading verdicts already
+    // written against the statement's wording, the session found no way to see it).
+    if (Array.isArray(ids) && ids.length) {
+      const text = new Map(require("./lib").allStatements().map((s) => [s.id, s.text]));
+      let answers = {}; try { answers = JSON.parse(fs.readFileSync(DRAFT, "utf8")).answers || {}; } catch {}
+      return { text: ids.map((i) => {
+        const a = answers[i];
+        if (!text.has(i)) return `${i}: no such statement`;
+        return `${i}: ${text.get(i)}\n  ${a ? `value ${a.value}; sources ${(a.sources || []).join(", ") || "none"}\n  ${a.rationale || ""}` : "no answer in the draft"}`;
+      }).join("\n\n") };
+    }
     if (!fs.existsSync(ANSWERS_LIST)) return { text: "(no answers list)" };
     // The list's header line is a chunk of its own: it goes with the first theme, never alone (ayn-rand, 2026-12-08: its
     // first theme was too long to join it, and part 1 was the header with no answers under it).
