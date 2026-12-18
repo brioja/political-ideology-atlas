@@ -506,7 +506,7 @@
     "human-decline-since-golden-age": {"value":null,"rationale":"","sources":[]},
     "human-enhancement": {"value":null,"rationale":"","sources":[]},
     "humans-entitled-to-use-animals": {"value":1,"rationale":"The Kitzur and the Guide III:26 treat slaughter and eating of permitted animals as lawful.","sources":["s18","s19"]},
-    "husband-greater-divorce-right": {"value":2,"rationale":"Amram states that the husband's ancient right to divorce \"is the central thought in the entire system of Jewish divorce law\", and Maimonides rules that \"If a woman is divorced against her husband's will, the divorce is invalid.\" The sources give the wife no comparable right to initiate divorce.","sources":["s21","s14"]},
+    "husband-greater-divorce-right": {"value":0,"sources":["s21","s14"],"rationale":"Amram calls the husband's divorce right the central thought of Jewish divorce law, but also says Rabbi Gershom's decree formally abolished the husband's absolute right to divorce at will. The Sefaria text of Mishneh Torah, Divorce 1 notes that Rabbenu Gershom ordained that a man may not divorce his wife without her consent, so the sources lean both ways on the question and the answer is 0."},
     "immigrants-learn-language": {"value":null,"rationale":"","sources":[]},
     "immigration-favours-shared-culture": {"value":null,"rationale":"","sources":[]},
     "in-work-tax-credits": {"value":null,"rationale":"","sources":[]},
@@ -950,6 +950,14 @@
       "reviewedAt": "2026-12-18",
       "answered": 5,
       "nulls": 5
+    },
+    {
+      "kind": "check-backfill",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-18",
+      "kept": 4,
+      "changed": 1,
+      "nulled": 0
     }
   ]
 }
