@@ -27,7 +27,7 @@ const { readVerdicts } = require("./set-verdicts");
 
 const args = process.argv.slice(2), PEOPLE = args.includes("--people");
 const [draftPath, input] = args.filter((a) => !a.startsWith("--"));
-// --show also lists the answers already written, one line each (id, value, sources; "*" = written this pass), and
+// --show also lists the answers written this pass, one line each (id, value, sources; "*" = written this pass), and
 // --answers=<id,id,...> prints those ids' full rationales (mohamed-bin-zayed-al-nahyan, 2026-12-09: show_draft left
 // out the answers, so a session couldn't see what it had written). In a lane the answers sit in .settled/<id>.json.
 if (draftPath && args.includes("--show")) {
@@ -36,7 +36,9 @@ if (draftPath && args.includes("--show")) {
   const settled = fs.existsSync(settledFile) ? JSON.parse(fs.readFileSync(settledFile, "utf8")) : {};
   const writtenFile = settledFile.replace(/\.json$/, ".written.json");
   const written = new Set(fs.existsSync(writtenFile) ? JSON.parse(fs.readFileSync(writtenFile, "utf8")) : []);
-  const all = { ...settled }; for (const [k, a] of Object.entries(answers || {})) if (a && (a.value !== null || (a.sources || []).length || a.rationale)) all[k] = a;
+  // Only this pass's answers: the earlier passes' are kept aside unseen (SESSION.md), and listing them sent sessions
+  // after answers they can't change (carlism, masculism, christian-socialism, 2026-12-18).
+  const all = Object.fromEntries(Object.entries(settled).filter(([k]) => written.has(k))); for (const [k, a] of Object.entries(answers || {})) if (a && (a.value !== null || (a.sources || []).length || a.rationale)) all[k] = a;
   // In a check session an answer shows its verdict (2026-12-15/16: 14 sessions saw the answers as they were before their
   // verdicts and took them as not saved). The driver writes them into the audit afterwards.
   const judged = readVerdicts(draftPath), verdicts = Object.entries(judged).filter(([k]) => all[k]);
@@ -46,7 +48,7 @@ if (draftPath && args.includes("--show")) {
   let out = JSON.stringify(fields, null, 2) + "\n";
   if (known.length) out += `\nanswers written (${known.length} with a value; id, value, sources; * = written this pass; pass ids to show_draft for a rationale):\n` + known.map(([k, a]) => `${written.has(k) ? "*" : " "}${k}\t${a.value}\t${(a.sources || []).join(",")}`).join("\n") + "\n";
   if (verdicts.length) { const of = (w) => verdicts.filter(([, v]) => v.verdict === w).map(([k]) => k); out += `\nverdicts recorded: ${verdicts.length}, shown above as they leave the answers; changed: ${of("change").join(", ") || "none"}; made null: ${of("null").join(", ") || "none"}\n`; }
-  for (const k of full) out += `\n${k}: ${all[k] ? `${all[k].value === null ? "null" : all[k].value}\t${(all[k].sources || []).join(",")}\t${all[k].rationale || ""}` : "no answer written"}\n`;
+  for (const k of full) out += `\n${k}: ${all[k] ? `${all[k].value === null ? "null" : all[k].value}\t${(all[k].sources || []).join(",")}\t${all[k].rationale || ""}` : "no answer written this pass"}\n`;
   // Exit once stdout is written, so a piped copy isn't cut short (as validate.js's was, 2026-11-29).
   process.stdout.write(out, () => process.exit(0));
   return;
