@@ -37,6 +37,14 @@
       "author": "Stanton Coit",
       "url": "https://archive.org/details/nationalidealism00coit",
       "usedFor": "Argument for a state church as the religious expression of the nation."
+    },
+    {
+      "id": "s5",
+      "kind": "primary",
+      "title": "Catholic Church and Christian State, essays (1876, translation of Hergenröther; archive.org full text)",
+      "author": "Joseph Adam Gustav Hergenröther",
+      "url": "https://archive.org/stream/catholicchurcha00herggoog/catholicchurcha00herggoog_djvu.txt",
+      "usedFor": "Full text of the 1876 translation of Hergenröther's essays: the Catholic doctrine that the marriage tie is indissoluble by natural law and civil authority cannot sanction divorce."
     }
   ],
   "answers": {
@@ -172,6 +180,7 @@
     "diversity-weakens-cohesion": {"value":null,"sources":[],"rationale":""},
     "divine-source-of-authority": {"value":2,"rationale":"Hergenröther: \"It would be hard to find a Catholic theologian who has opposed the doctrine that sovereignty is of God\"; he also states that civil power is from God.","sources":["s1"]},
     "divinely-chosen-superior-people": {"value":null,"sources":[],"rationale":""},
+    "divorce-illegal": {"value":1,"rationale":"Hergenröther presents Catholic doctrine that \"the marriage tie is indissoluble\" by natural law, so \"civil authority cannot sanction divorce\"; he also cites the Syllabus condemning the view that civil authority may pronounce divorce. Only this one source speaks to it, so +1.","sources":["s5"]},
     "domestic-violence-symmetry": {"value":null,"sources":[],"rationale":""},
     "dominated-front": {"value":null,"sources":[],"rationale":""},
     "domination-women-nature": {"value":null,"sources":[],"rationale":""},
@@ -262,6 +271,7 @@
     "human-decline-since-golden-age": {"value":null,"sources":[],"rationale":""},
     "human-enhancement": {"value":null,"sources":[],"rationale":""},
     "humans-entitled-to-use-animals": {"value":null,"sources":[],"rationale":""},
+    "husband-greater-divorce-right": {"value":-1,"rationale":"Hergenröther draws no distinction between husbands and wives: he holds that \"civil authority cannot sanction divorce\", so no spouse has a legal right to divorce, and the claim that husbands should have greater such rights is rejected.","sources":["s5"]},
     "immigrants-learn-language": {"value":null,"sources":[],"rationale":""},
     "immigration-favours-shared-culture": {"value":null,"sources":[],"rationale":""},
     "in-work-tax-credits": {"value":null,"sources":[],"rationale":""},
@@ -329,6 +339,7 @@
     "means-match-ends": {"value":null,"sources":[],"rationale":""},
     "media-academia-power": {"value":null,"sources":[],"rationale":""},
     "member-state-blocks-federal-overreach": {"value":null,"sources":[],"rationale":""},
+    "men-more-spouses": {"value":null,"sources":[],"rationale":""},
     "military-force-beyond-defence": {"value":-1,"rationale":"Bevan praises Alfred because \"he did not use them for purposes of aggression\", and criticises militarism: \"The dictum of force has been offered as the gospel of peace\". Bevan does not address force beyond defence in general terms.","sources":["s3"]},
     "military-force-for-human-rights": {"value":null,"sources":[],"rationale":""},
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
@@ -402,6 +413,7 @@
     "patriarchy-structural": {"value":null,"sources":[],"rationale":""},
     "patriotic-education": {"value":1,"rationale":"Coit calls the nation \"educator and inspirer of young and old\" and says \"schools for children are churches for children\", treating the nation's teaching as its civic and religious role; this supports schools forming national loyalty, so +1 (indirect; he does not use the word patriotism for schooling).","sources":["s4"]},
     "patriotism-serves-workers": {"value":null,"sources":[],"rationale":""},
+    "patriotism-virtue": {"value":1,"rationale":"Batten says the American name \"must always exalt the just pride of patriotism\"; Bevan calls \"devotion to one's country\" the medium in which the individual can make life worth living; Coit calls holding aloof from the national church \"an unpatriotic neglect of the supreme civic duty\". Bevan's and Batten's criticism of militarism concerns false patriotism, not patriotism itself.","sources":["s2","s3","s4"]},
     "pay-for-effort": {"value":1,"rationale":"Batten ties pay to contribution (\"the gains to each shall be adjusted according to the measure of his contribution\"), which is close to but not the same as pay by effort, so +1.","sources":["s2"]},
     "pay-off-national-debt": {"value":null,"sources":[],"rationale":""},
     "people-in-arms": {"value":null,"sources":[],"rationale":""},
@@ -779,6 +791,13 @@
       "kept": 114,
       "changed": 7,
       "nulled": 29
+    },
+    {
+      "kind": "backfill",
+      "reviewer": "scripts/backfill.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-18",
+      "answered": 3,
+      "nulls": 1
     }
   ]
 }
