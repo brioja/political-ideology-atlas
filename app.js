@@ -462,7 +462,7 @@ function setHeaderAction(mode) {
 }
 
 const PAGES = ["home", "test", "results", "ideologies", "ideology", "people", "person", "compare", "about"];
-const PAGE_TITLES = { home: "", test: "Test", results: "Results", ideologies: "Ideologies", people: "People", compare: "Compare", about: "About" };
+const PAGE_TITLES = { home: "Political Ideology Test", test: "Test", results: "Results", ideologies: "Ideologies", people: "People", compare: "Compare", about: "About" };
 const NAV_FOR = { ideology: "ideologies", person: "people" };
 
 function show(page, { scroll = true, title = null } = {}) {
