@@ -94,4 +94,5 @@ alongside it (WCAG 2.2 SC 1.4.1), and colors meet 3:1 contrast in light and dark
   re-anchor or rename it in `audits/line-labels.json`. The smaller lines (past the drawn ones) change from build
   to build, so they look themselves up in a bank of names (`smaller` in the same file); `node
   scripts/line-names-check.js` lists the lines no name fits, with their strongest statements, and checks a
-  proposed name against the naming rules (`--proposal <file>`).
+  proposed name against the naming rules (`--proposal <file>`). Renaming a smaller line adds a set; old sets stay in the
+  bank, so their name comes back if their line does.
