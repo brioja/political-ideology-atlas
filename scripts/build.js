@@ -258,6 +258,21 @@ const labels = named.map((n, i) => {
 });
 const unnamedSmaller = labels.map((n, i) => (n || i < SHOWN ? 0 : i + 1)).filter(Boolean);
 if (unnamedSmaller.length) console.log(`Smaller line${unnamedSmaller.length > 1 ? "s" : ""} ${unnamedSmaller.join(", ")} fit no name in the bank: node scripts/line-names-check.js lists their statements.`);
+// Every unnamed line, drawn or smaller, is listed in scratchpad/lane-out/unnamed-lines.tsv for the agent that works
+// through the lanes' open files to name (AGENTS.md "After each run"); the file goes away once every line has a name
+// (Brandon, 2026-12-19: check that every line is named).
+{
+  const file = path.join(ROOT, "scratchpad", "lane-out", "unnamed-lines.tsv");
+  const rows = labels.map((n, i) => (n ? null : i)).filter((i) => i != null).map((i) => {
+    const order = endOrder(lines[i].vector);
+    const ids = (js) => js.slice(0, 3).map((j) => statements[j].id).join(", ");
+    return `${i + 1}\t${(lines[i].share * 100).toFixed(1)}%\t${ids(order)}\t${ids(order.slice().reverse())}`;
+  });
+  if (rows.length) {
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, `# line\tshare\tlow end (strongest)\thigh end (strongest); written ${new Date().toISOString().slice(0, 10)} by scripts/build.js\n${rows.join("\n")}\n`);
+  } else fs.rmSync(file, { force: true });
+}
 // Any set of ideologies placed on the rotated lines, as the page does (modelFromParts), with the
 // shipped placement context (below), which every distance measures with.
 const onLandscape = (ideos) => modelFromParts(ideos, { mean: landscape.mean, components: rotatedLines, kept: landscape.kept, realLines: meaningful }, shippedPlacement);

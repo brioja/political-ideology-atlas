@@ -104,6 +104,10 @@ agents too. This file adds what matters when running audits.
   take unclear instructions to the maintainer, and clear each line once it is fixed or answered. Not issues, cleared as they come: whether a source shows the subject's position (the session judges it;
   no rule for it), and the naming check refusing a source that never names the subject. Lines left in place
   are reported again as open.
+- Name the lines in `scratchpad/lane-out/unnamed-lines.tsv` (written by each build while a real line has no name):
+  `node scripts/line-names-check.js --unnamed` shows their statements; check a name with `--proposal <file>` and add
+  one that passes to `smaller` in `audits/line-labels.json`, keeping the old names. The next build removes the file
+  once every line is named. Brandon, 2026-12-19.
 - Work through `scratchpad/lane-out/slow-steps.tsv` (lane steps over their CPU budget, `scripts/lane.js` CPU_BUDGET):
   profile the step (`node --cpu-prof`), take out the work it repeats or doesn't need, and clear its lines.
 - Check the report for audits that weren't produced, failed tests and new `notIdeasOfWhatSocietyShouldBe` records.
