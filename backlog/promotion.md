@@ -12,8 +12,9 @@ the site, and some real visitors.
   test) from sourced audits of each ideology, then asks the statements (486 active) that best place you.
   Compares you with hundreds of political figures. No ads, accounts or tracking. Shareable results.
 - Contact address: hello@ideologyatlas.fyi (forwards to the maintainer).
-- Constraints: no paid listings; no posting as the maintainer in communities (Reddit, HN); entertainment
-  rather than coursework, so education directories don't fit.
+- Constraints: no paid listings; entertainment rather than coursework, so education directories don't fit.
+- Reddit and HN are open to the maintainer posting himself. Claude can't do it: the browser extension is
+  blocked on reddit.com, and Claude doesn't post in communities on the maintainer's behalf.
 
 ## Done
 
@@ -41,7 +42,6 @@ the site, and some real visitors.
 
 | Idea | Why |
 |---|---|
-| Reddit posts | Maintainer's choice: no self-promotion posts |
 | Reddit wikis (r/PoliticalCompassMemes etc.) | Wikis disabled; links would be nofollow and mod-only anyway |
 | Show HN | Draft written, then scrapped: the framing made the test look weak, and the dataset isn't rigorous enough for HN |
 | Posting the dataset (Kaggle, data portals) | Same reason: not a rigorous dataset |
