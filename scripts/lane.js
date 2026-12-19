@@ -49,8 +49,8 @@
 //     session to fix), drop sources the audit never uses (scripts/cleanup.js), move the draft into audits/, merge an ideology's color, commit with no attribution
 //     line. Site data is rebuilt (build, test, commit) only before a push; pushes go out at most every PUSH_MINUTES
 //     across all lanes, and when the last running driver stops.
-// Between subjects: for people, prefetch-books.js and triage.js every
-// BOOKS_EVERY people; for ideologies, statement-signal.js --apply once, when the lane stops (Brandon, 2026-11-20: it takes
+// Before each person not yet started: their books (prefetch-books.js --id; a person with wanted works is held 14 days).
+// Between subjects: for people, triage.js every TRIAGE_EVERY people; for ideologies, statement-signal.js --apply once, when the lane stops (Brandon, 2026-11-20: it takes
 // about 9 minutes inside the integrate lock, so running it every 5 ideologies slowed both lanes by about a fifth; since
 // 2026-11-23 it takes about half a minute, refits in parallel), skipped when another lane's is already waiting or running.
 // Log: scratchpad/lane-out/<lane>/driver.log, one line per step; integrated subjects in INTEGRATED.txt.
@@ -102,7 +102,7 @@ if (!["codex", "claude"].includes(ENGINE) || !["people", "ideologies", "both"].i
 }
 // A lane on both kinds sets PEOPLE to the kind of the subject in hand (nextSubject, checkLoop).
 let PEOPLE = KIND === "people";
-const PUSH_MINUTES = 60, BOOKS_EVERY = 5, FIX_ROUNDS = 3;
+const PUSH_MINUTES = 60, TRIAGE_EVERY = 5, FIX_ROUNDS = 3;
 const deadline = UNTIL ? (() => { const d = new Date(); d.setHours(+UNTIL.slice(0, 2), +UNTIL.slice(3), 0, 0); return d.getTime(); })() : Infinity;
 const timeLeft = () => Date.now() < deadline;
 // Graceful stop: touch scratchpad/lane-out/<lane>/STOP (this lane) or scratchpad/lane-out/STOP (every lane). The
@@ -934,24 +934,29 @@ function integrate(id) {
 }
 
 // ---- between subjects ----
-// One lane at a time: two people lanes checked the same next 15 people at once, 40 minutes each (2026-12-19). A lane
-// that finds another checking skips this round; the other's check covers the same people.
-const BOOKS_LOCK = path.join(LANES, ".books.lock");
-function books() {
-  try { fs.mkdirSync(BOOKS_LOCK); } catch {
-    if (!leftBehind(BOOKS_LOCK)) { log("books: another lane is checking the next people; skipped"); return booksTriage(); }
-    breakIfLeft(BOOKS_LOCK);
-    try { fs.mkdirSync(BOOKS_LOCK); } catch { log("books: another lane is checking the next people; skipped"); return booksTriage(); }
-  }
-  fs.writeFileSync(path.join(BOOKS_LOCK, "owner"), `${process.pid}\n`);
-  log(`books: checking the next ${BOOKS_EVERY * 3} people`);
-  let r;
-  try { r = timed("books", () => run("node", ["scripts/prefetch-books.js", "--next", String(BOOKS_EVERY * 3)])); }
-  finally { if (ownerOf(BOOKS_LOCK) === process.pid) fs.rmSync(BOOKS_LOCK, { recursive: true, force: true }); }
-  log(`books: ${r.status ? `failed: ${failure(r.stdout + r.stderr)}` : (r.stdout || r.stderr).trim().split("\n").pop()}`);
-  booksTriage();
+// A person's books, checked as they come up (scripts/prefetch-books.js --id; Brandon, 2026-12-19): their Gutenberg
+// books are downloaded, and when works of theirs are wanted that nobody has looked for, the person is held for 14 days
+// (waiting-for-books.js hold) so the maintainer can look, and the lane moves on. A person is held once: after the
+// hold the audit runs with what is on disk. Until then the lane checked the next 15 people every 5, and two people
+// lanes checked the same 15 at once, about 40 minutes each. Returns true when the person is now held.
+function personBooks(id) {
+  const r = timed("books", () => run("node", ["scripts/prefetch-books.js", "--id", id]));
+  let out = null;
+  try { out = JSON.parse((r.stdout || "").trim().split("\n").pop()); } catch {}
+  if (r.status || !out) { log(`${id}: books: ${r.status ? `failed: ${failure(r.stdout + r.stderr)}` : "no result"}; auditing anyway`); return false; }
+  const added = out.gutenbergAdded ? `${out.gutenbergAdded} Gutenberg book(s) downloaded; ` : "";
+  if (!out.hold) { log(`${id}: books: ${added}${out.wanted} wanted work(s)${out.wanted ? ", looked for or held before" : ""}`); return false; }
+  const failed = locked(() => {
+    const h = run("node", ["scripts/waiting-for-books.js", "hold", id]);
+    if (h.status) return `hold failed: ${failure(h.stdout + h.stderr)}`;
+    return commit(`Books wanted: ${id} held 14 days for ${out.wanted} work(s) of their own`, ["audits/waiting-for-books.json", "audits/reaudit-queue.json"]);
+  });
+  if (failed) { log(`${id}: books: ${failed}; auditing anyway`); return false; }
+  log(`${id}: books: ${added}held 14 days for ${out.wanted} wanted work(s) (~/work/books-wanted.md); next subject`);
+  return true;
 }
-function booksTriage() {
+// Triage refits at most once a day (scripts/triage.js), so it is asked at the start and every TRIAGE_EVERY people.
+function refitTriage() {
   locked(() => {
     const t = timed("triage", () => run("node", ["scripts/triage.js"]));
     log(`triage: ${t.status ? `failed: ${failure(t.stdout + t.stderr)}` : (t.stdout || t.stderr).trim().split("\n").pop()}`);
@@ -1171,7 +1176,7 @@ else (async () => {
 let count = 0, people = 0, ideologies = 0;
 log(`lane ${LANE} (${ENGINE}, ${ENGINE === "claude" ? CLAUDE_MODEL : MODEL || "codex default"}, ${EFFORT} effort, ${KIND}) started${UNTIL ? `, until ${UNTIL}` : ""}`);
 maybePush();
-if (KIND !== "ideologies") books();
+if (KIND !== "ideologies") refitTriage();
 while (timeLeft()) {
   // The steps between subjects are synchronous, so a Ctrl-C waits in the event loop until something awaits: yield
   // before each stop check, or the stop shows only once the next subject has started (2026-11-20, naomi-klein).
@@ -1182,6 +1187,12 @@ while (timeLeft()) {
   await settle();
   if (stopRequested()) { log("stopping before the next subject"); break; }
   fs.writeFileSync(path.join(OUT, `${id}.claim`), `${new Date().toISOString()}\n`);
+  // A person not yet started is checked for books first; one held for them waits (personBooks). Subjects named with
+  // --subjects and drafts already started go ahead.
+  if (PEOPLE && !SUBJECTS && !COMPARE && !fs.existsSync(draft(id)) && !doneIds().has(id) && personBooks(id)) {
+    try { fs.unlinkSync(path.join(OUT, `${id}.claim`)); } catch {}
+    tried.add(id); continue;
+  }
   log(`start ${id}${KIND === "both" ? ` (${PEOPLE ? "person" : "ideology"})` : ""}`);
   // A session a stopped run left (<id>.session) is resumed rather than replaced by a new one.
   let thread = savedThread(id);
@@ -1257,7 +1268,7 @@ while (timeLeft()) {
   log(`done ${id} (${name}): ${result}${rounds ? ` [${rounds} fix round${rounds > 1 ? "s" : ""}]` : ""}`);
   count++;
   if (PEOPLE) people++; else ideologies++;
-  if (PEOPLE && people % BOOKS_EVERY === 0) books();
+  if (PEOPLE && people % TRIAGE_EVERY === 0) refitTriage();
   maybePush();
 }
 PEOPLE = false;

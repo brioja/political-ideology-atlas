@@ -1,13 +1,15 @@
-// Before a people run (Brandon, 2026-11-06): the next people in triage order get their own books into the local
-// corpora first, since audits that read a person's own books pass more often (about +12 points at the same triage
-// score). For each of the next N pending people:
+// Books before a person's audit (Brandon, 2026-11-06): audits that read a person's own books pass more often (about
+// +12 points at the same triage score). A people lane runs it with --id as each person comes up (lane.js; until
+// 2026-12-19 it looked 15 people ahead every 5, and two lanes checked the same people at once). For each person:
 //   - public-domain books on Project Gutenberg (official catalog, matched by surname and birth year) are added to
 //     the local Gutenberg corpus through its mirror route (corpora/gutenberg/fetch.sh) and converted;
 //   - what is already local is listed (Gutenberg, Marxists Internet Archive section, maintainer reference library);
 //   - their works that are NOT local (Wikidata: works with the person as author, scholarly articles left out, most
 //     linked first) go into a "books wanted" document for the maintainer to look for.
-// Nobody is reordered or skipped by this; it only fetches and reports.
-//   node scripts/prefetch-books.js [--next N] [--skip id,id] [--doc ~/work/books-wanted.md]
+// With --id it prints {id, gutenbergAdded, wanted, hold} as JSON: hold is true when the person has wanted works and was
+// neither looked for (books-sought.json) nor held before, and lane.js then holds them for 14 days (waiting-for-books.js
+// hold) so the maintainer can look. Without --id it checks the next N pending people and holds nobody.
+//   node scripts/prefetch-books.js [--id <person id> | --next N [--skip id,id]] [--doc ~/work/books-wanted.md]
 "use strict";
 const fs = require("fs");
 const path = require("path");
@@ -17,6 +19,7 @@ const lib = require("./lib");
 
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > -1 ? process.argv[i + 1] : d; };
 const N = Number(arg("--next", 10));
+const ID = arg("--id", null);
 const SKIP = new Set((arg("--skip", "") || "").split(",").filter(Boolean));
 const DOC = arg("--doc", path.join(os.homedir(), "work", "books-wanted.md"));
 const STATE = DOC.replace(/\.md$/, ".json");
@@ -116,54 +119,85 @@ GROUP BY ?w ?label ORDER BY DESC(?n) LIMIT 25`);
     .filter((w) => !w.title.includes("/") && !seen.has(fold(w.title)) && seen.add(fold(w.title)));
 }
 
+// Adding Gutenberg books goes one process at a time: two lanes appending to selection.tsv and running fetch.sh at once
+// would clash. A lock older than 45 minutes is from a process killed inside it.
+function withGutenbergLock(fn) {
+  const lock = path.join(GUT, ".add.lock");
+  for (;;) {
+    try { fs.mkdirSync(lock); break; } catch {
+      try { if (Date.now() - fs.statSync(lock).mtimeMs > 45 * 60000) fs.rmSync(lock, { recursive: true, force: true }); } catch {}
+      execFileSync("sleep", ["5"]);
+    }
+  }
+  try { return fn(); } finally { fs.rmSync(lock, { recursive: true, force: true }); }
+}
+const readState = () => { try { return JSON.parse(fs.readFileSync(STATE, "utf8")); } catch { return {}; } };
+
 async function main() {
-  const pending = JSON.parse(execFileSync("node", [path.join(__dirname, "pending.js"), "--people", "--triage", "--limit", String(N + SKIP.size)]).toString())
-    .filter((p) => !SKIP.has(p.id)).slice(0, N);
+  const ids = ID ? [ID] : JSON.parse(execFileSync("node", [path.join(__dirname, "pending.js"), "--people", "--triage", "--limit", String(N + SKIP.size)]).toString())
+    .filter((p) => !SKIP.has(p.id)).slice(0, N).map((p) => p.id);
   const people = new Map(lib.peopleCatalog().map((p) => [p.id, p]));
+  if (ID && !people.has(ID)) throw new Error(`${ID}: not in the people catalog`);
   const scores = lib.readJson(path.join(lib.ROOT, "audits", "people-triage.json")).scores;
   const catalog = readCsv(path.join(GUT, "raw", "pg_catalog.csv"));
   const selected = new Set(fs.readFileSync(path.join(GUT, "selection.tsv"), "utf8").split("\n").map((l) => l.split("\t")[0]));
   const refFiles = fs.readdirSync(path.join(CORPORA, "reference", "text"));
-  const state = fs.existsSync(STATE) ? JSON.parse(fs.readFileSync(STATE, "utf8")) : {};
-  const added = [];
-  for (const { id } of pending) {
+  const before = readState(), today = new Date().toISOString().slice(0, 10);
+  const added = [], checked = {};
+  for (const id of ids) {
     const p = people.get(id);
     const books = gutenbergBooks(catalog, p);
     for (const r of books) if (!selected.has(r["Text#"])) { added.push([r["Text#"], r.Authors.replace(/\s+/g, " "), r.Title.replace(/\s+/g, " ").slice(0, 100)]); selected.add(r["Text#"]); }
     const surname = fold(p.name.split(/\s+/).pop());
     const marxists = fs.existsSync(path.join(CORPORA, "marxists", "text", surname)) ? `marxists/text/${surname}` : null;
     const reference = refFiles.filter(nameMatcher(p));
-    // Each round (every 5 people, over the next 15) re-checked the people the last round had checked: their works
-    // list is reused for WORKS_DAYS instead of asking Wikidata again (2026-12-19: 15 lookups took 40 minutes).
-    const prev = state[id], fresh = !!(prev && prev.worksChecked && Date.now() - Date.parse(prev.worksChecked) < WORKS_DAYS * 864e5);
+    // A works list is reused for WORKS_DAYS instead of asking Wikidata again (2026-12-19: rounds over the next 15
+    // people re-asked for the ones the last round had, and 15 lookups took 40 minutes).
+    const prev = before[id], fresh = !!(prev && prev.worksChecked && Date.now() - Date.parse(prev.worksChecked) < WORKS_DAYS * 864e5);
     let works = fresh ? prev.works || [] : [], worksChecked = fresh ? prev.worksChecked : null;
     if (!fresh) {
-      try { works = p.wikidata ? await wantedWorks(p.wikidata) : []; worksChecked = new Date().toISOString().slice(0, 10); }
+      try { works = p.wikidata ? await wantedWorks(p.wikidata) : []; worksChecked = today; }
       catch (e) { console.warn(`${id}: Wikidata works lookup failed (${e.message})`); }
     }
     const local = (t) => books.some((b) => fold(b.Title).includes(fold(t).slice(0, 25))) || reference.some((f) => fold(f).includes(fold(t).slice(0, 25)));
-    state[id] = { name: p.name, triage: scores[id], checked: new Date().toISOString().slice(0, 10),
+    checked[id] = { name: p.name, triage: scores[id], checked: today,
       gutenberg: books.map((b) => b.Title.replace(/\s+/g, " ").slice(0, 80)), marxists, reference,
       works, worksChecked, wanted: works.filter((w) => !local(w.title)) };
   }
-  if (added.length) {
-    fs.appendFileSync(path.join(GUT, "selection.tsv"), added.map((r) => r.join("\t")).join("\n") + "\n");
+  if (added.length) withGutenbergLock(() => {
+    // Another process may have added some of them while this one looked.
+    const now = new Set(fs.readFileSync(path.join(GUT, "selection.tsv"), "utf8").split("\n").map((l) => l.split("\t")[0]));
+    const fresh = added.filter((r) => !now.has(r[0]));
+    if (!fresh.length) return;
+    fs.appendFileSync(path.join(GUT, "selection.tsv"), fresh.map((r) => r.join("\t")).join("\n") + "\n");
     execFileSync(path.join(GUT, "fetch.sh"), { stdio: "ignore", timeout: 30 * 60 * 1000 });
     execFileSync("node", [path.join(CORPORA, "tools", "gutenberg.js"), "--build"], { stdio: "ignore" });
+  });
+  // --id: hold the person for their wanted books (lane.js does the hold), unless they were looked for or held before:
+  // after the hold, the audit runs with whatever is on disk (Brandon, 2026-12-19).
+  const sought = require("./waiting-for-books").sought();
+  let hold = false;
+  if (ID) {
+    const c = checked[ID], heldOn = before[ID] && before[ID].heldOn;
+    if (heldOn) c.heldOn = heldOn;
+    else if (c.wanted.length && !sought[ID]) { hold = true; c.heldOn = today; }
   }
+  // Read again just before writing: another lane's check may have written it meanwhile.
+  const state = { ...readState(), ...checked };
   // People audited since they were listed leave the document. Only since: one with an older audit, due for a later
   // pass, stays (2026-12-19: every re-audit was dropped as soon as it was checked, so its books never got listed).
   const auditedAt = (id) => { try { return lib.readJson(lib.personPath(id)).auditedAt || ""; } catch { return ""; } };
   for (const id of Object.keys(state)) if (fs.existsSync(lib.personPath(id)) && auditedAt(id) >= state[id].checked) delete state[id];
-  fs.writeFileSync(STATE, JSON.stringify(state, null, 1));
+  const tmp = `${STATE}.${process.pid}`;
+  fs.writeFileSync(tmp, JSON.stringify(state, null, 1)); fs.renameSync(tmp, STATE);
   const order = Object.entries(state).sort((a, b) => (b[1].triage || 0) - (a[1].triage || 0));
   const md = ["# Books wanted for people audits", "",
-    "Written by `scripts/prefetch-books.js` before each people run (political_ideology_test). People are in triage order (most likely to pass first).",
+    "Written by `scripts/prefetch-books.js` as each person comes up in a people lane (political_ideology_test). People are in triage order (most likely to pass first).",
     "Public-domain books on Gutenberg are fetched automatically; the books below are the person's own works that are not in the local corpora.",
+    "A person with wanted works is held out of the queue for 14 days (`waiting-for-books.js`; `add` or `sought` ends the hold), then audited with what is on disk.",
     "Put any you find in `~/Documents/ideology reference/<Name>/`. A person leaves this list once audited.", ""];
-  const sought = require("./waiting-for-books").sought();
   for (const [id, s] of order) {
-    md.push(`## ${s.name} (triage ${s.triage})`);
+    md.push(`## ${s.name} (triage ${s.triage})${s.heldOn ? `, held ${s.heldOn}` : ""}`);
     const have = [s.gutenberg.length ? `${s.gutenberg.length} on Gutenberg (local)` : null, s.marxists ? "Marxists Internet Archive section (local)" : null,
       s.reference.length ? `${s.reference.length} in the reference library` : null].filter(Boolean);
     md.push(`- Local: ${have.length ? have.join("; ") : "nothing"}`);
@@ -175,8 +209,10 @@ async function main() {
     md.push("");
   }
   fs.mkdirSync(path.dirname(DOC), { recursive: true });
-  fs.writeFileSync(DOC, md.join("\n"));
-  console.log(`${pending.length} people checked; ${added.length} Gutenberg books added to the local corpus; ${order.reduce((n, [, s]) => n + s.wanted.length, 0)} wanted works listed in ${DOC}.`);
+  const tmpDoc = `${DOC}.${process.pid}`;
+  fs.writeFileSync(tmpDoc, md.join("\n")); fs.renameSync(tmpDoc, DOC);
+  if (ID) console.log(JSON.stringify({ id: ID, gutenbergAdded: added.length, wanted: checked[ID].wanted.length, hold }));
+  else console.log(`${ids.length} people checked; ${added.length} Gutenberg books added to the local corpus; ${order.reduce((n, [, s]) => n + s.wanted.length, 0)} wanted works listed in ${DOC}.`);
 }
 // Own books already on disk for a person (Brandon: download first, then check locally), counting full-length
 // books only (Brandon, 2026-11-06: papers, speeches and articles would make the triage look easier to pass):
