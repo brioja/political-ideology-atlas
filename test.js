@@ -109,6 +109,13 @@ if (!PEOPLE_ONLY) {
   const drawn = Math.min(STABLE_LINES, MODEL.components.length, Math.max(2, real));
   const unnamed = Array.from({ length: drawn }, (_, i) => i).filter((i) => !(MODEL.labels || [])[i]).map((i) => i + 1);
   if (unnamed.length) console.warn(`warning: dividing line${unnamed.length > 1 ? "s" : ""} ${unnamed.join(", ")} ha${unnamed.length > 1 ? "ve" : "s"} no name: add or update its anchors in audits/line-labels.json`);
+  // Every name in the file follows the naming rules (scripts/line-names.js); a warning too, for the same reason.
+  const { nameProblems } = require("./scripts/line-names");
+  const file = JSON.parse(require("fs").readFileSync("audits/line-labels.json", "utf8"));
+  const sets = [...file.lines, ...(file.smaller || [])];
+  const active = new Set(require("./scripts/lib").activeStatements().map((s) => s.id));
+  const broken = sets.map((s) => nameProblems(s, active, sets)).filter((p) => p.length);
+  if (broken.length) console.warn(`warning: line names break the naming rules (node scripts/line-names-check.js): ${broken.flat().join("; ")}`);
 }
 // "What it stands for" comes from strongly held stated positions only: no inference, silence or leaning.
 {

@@ -91,4 +91,7 @@ alongside it (WCAG 2.2 SC 1.4.1), and colors meet 3:1 contrast in light and dark
   `"basis": "guess"` with a note starting "guess: ". Entries filled from general knowledge rather
   than a looked-up source carry `"verified": false` so they can be revisited.
 - **Dividing-line names:** if `node scripts/build.js` warns that a line's name no longer holds,
-  re-anchor or rename it in `audits/line-labels.json`.
+  re-anchor or rename it in `audits/line-labels.json`. The smaller lines (past the drawn ones) change from build
+  to build, so they look themselves up in a bank of names (`smaller` in the same file); `node
+  scripts/line-names-check.js` lists the lines no name fits, with their strongest statements, and checks a
+  proposed name against the naming rules (`--proposal <file>`).

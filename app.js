@@ -125,7 +125,7 @@ function lineInfo(i) {
   // A rotated line named in audits/line-labels.json (see build.js) is named by its theme.
   const named = model.labels && model.labels[i];
   if (named) return { name: `${named.low} ↔ ${named.high}`, low: named.low, high: named.high, lowId: null, highId: null };
-  // Past the drawn lines, a line with no name is titled by its number (see moreLines).
+  // Past the drawn lines, a line no name in the bank fits is titled by its number (see moreLines).
   if (i >= SHOWN_LINES) return { name: `Line ${i + 1}`, low: "Left end", high: "Right end", lowId: null, highId: null, unnamed: true };
   const sorted = drawnOn(model.ideologies, i).slice().sort((a, b) => a.scores[i] - b.scores[i]);
   const pick = (ends) => ends.find((d) => d.name.length <= END_CHARS) || ends[0];
@@ -133,8 +133,9 @@ function lineInfo(i) {
   return { name: `${low.name} ↔ ${high.name}`, low: low.name, high: high.name, lowId: low.id, highId: high.id };
 }
 // The real lines past the drawn ones (SHOWN_LINES..REAL_LINES), in a collapsed section; `strip(i)` draws
-// line i. They don't hold up when the ideologies are resampled (STABLE_LINES in pca.js), so they are
-// titled by their number, and their statements say what they divide.
+// line i. They don't hold up when the ideologies are resampled (STABLE_LINES in pca.js), so each build looks
+// them up in a bank of names (audits/line-labels.json `smaller`); one no name fits is titled by its number, and
+// their statements say what they divide.
 function moreLines(strip) {
   const n = REAL_LINES - SHOWN_LINES;
   if (n <= 0) return "";

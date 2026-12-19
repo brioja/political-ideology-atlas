@@ -1,5 +1,5 @@
 {
- "_comment": "Names for the rotated dividing lines, chosen the way factor names are in personality research: by reading the statements that load most on each line. Each end lists anchor statements whose agreement pushes toward it. build.js gives a line these names only while at least 2 anchors of each end are among that end's 10 strongest statements; otherwise it warns and the page falls back to naming the ends by ideologies. Rename or re-anchor here when the build warns. Entries are tried in order, so a former name is kept at the end of the list: the build goes back to it by itself if the current name's anchors stop holding and the former one's hold again (Centralism / Decentralism, line 6's name before Statism / Anarchism).",
+ "_comment": "Names for the rotated dividing lines, chosen the way factor names are in personality research: by reading the statements that load most on each line. Each end lists anchor statements whose agreement pushes toward it. build.js gives a line these names only while at least 2 anchors of each end are among that end's 10 strongest statements; otherwise it warns and the page falls back to naming the ends by ideologies. Rename or re-anchor here when the build warns. `smaller` is the bank for the lines past the drawn ones, which change from build to build: each build looks them up there (after drawn name sets left unused), and a line no set fits is shown as \"Line N\". An end with no anchors is named only as the other end's opposite, for lines that load on one end. Check names with node scripts/line-names-check.js (rules in scripts/line-names.js). Entries are tried in order, so a former name is kept at the end of the list: the build goes back to it by itself if the current name's anchors stop holding and the former one's hold again (Centralism / Decentralism, line 6's name before Statism / Anarchism).",
  "lines": [
   {
    "ends": [
@@ -180,6 +180,324 @@
       "direct-votes",
       "direct-action",
       "cooperative-communities"
+     ]
+    }
+   ]
+  }
+ ],
+ "smaller": [
+  {
+   "ends": [
+    {
+     "name": "Militarism",
+     "anchors": [
+      "military-force-beyond-defence",
+      "territorial-expansion",
+      "military-superiority"
+     ]
+    },
+    {
+     "name": "Non-intervention",
+     "anchors": [
+      "end-foreign-alliances",
+      "foreign-policy-non-interference",
+      "arms-reduction"
+     ]
+    }
+   ]
+  },
+  {
+   "ends": [
+    {
+     "name": "Reform",
+     "anchors": [
+      "gradual-change",
+      "small-step-social-reform",
+      "parliamentary-road-socialism"
+     ]
+    },
+    {
+     "name": "Revolution",
+     "anchors": [
+      "smash-state-machine",
+      "direct-action",
+      "socialism-needs-revolutionary-war"
+     ]
+    }
+   ]
+  },
+  {
+   "ends": [
+    {
+     "name": "Welfare state",
+     "anchors": [
+      "social-market-economy",
+      "decent-living-guarantee",
+      "tax-the-wealthy"
+     ]
+    },
+    {
+     "name": "Low taxes",
+     "anchors": [
+      "abolish-income-tax",
+      "taxation-theft",
+      "no-central-bank"
+     ]
+    }
+   ]
+  },
+  {
+   "ends": [
+    {
+     "name": "Traditional family",
+     "anchors": [
+      "traditional-family",
+      "distinct-gender-roles",
+      "criminalize-homosexuality"
+     ]
+    },
+    {
+     "name": "Gender equality",
+     "anchors": [
+      "shared-marital-authority",
+      "gender-social-construct",
+      "abortion-legal"
+     ]
+    }
+   ]
+  },
+  {
+   "ends": [
+    {
+     "name": "Rule of law",
+     "anchors": [
+      "separated-powers",
+      "promulgated-standing-laws",
+      "entrenched-bill-of-rights"
+     ]
+    },
+    {
+     "name": "Absolute power",
+     "anchors": [
+      "sovereign-above-law",
+      "suppress-opposition",
+      "strong-leader"
+     ]
+    }
+   ]
+  },
+  {
+   "ends": [
+    {
+     "name": "Secular law",
+     "anchors": []
+    },
+    {
+     "name": "Religious law",
+     "anchors": [
+      "divine-source-of-authority",
+      "laws-from-scripture",
+      "scripture-inerrant"
+     ]
+    }
+   ]
+  },
+  {
+   "ends": [
+    {
+     "name": "Limited state",
+     "anchors": []
+    },
+    {
+     "name": "Total state",
+     "anchors": [
+      "total-state",
+      "suppress-opposition",
+      "leader-cult"
+     ]
+    }
+   ]
+  },
+  {
+   "ends": [
+    {
+     "name": "Protectionism",
+     "anchors": [
+      "tariffs-protect-industry",
+      "state-directs-investment",
+      "capital-controls"
+     ]
+    },
+    {
+     "name": "Free trade",
+     "anchors": [
+      "free-trade",
+      "markets-allocate-better"
+     ]
+    }
+   ]
+  },
+  {
+   "ends": [
+    {
+     "name": "Rule by experts",
+     "anchors": [
+      "experts-over-public",
+      "natural-rulers"
+     ]
+    },
+    {
+     "name": "Democracy",
+     "anchors": [
+      "participatory-democracy",
+      "democracy-best",
+      "direct-votes"
+     ]
+    }
+   ]
+  },
+  {
+   "ends": [
+    {
+     "name": "Collectivism",
+     "anchors": [
+      "duties-before-rights",
+      "distribute-by-need",
+      "abolish-wage-labour"
+     ]
+    },
+    {
+     "name": "Individualism",
+     "anchors": [
+      "harm-principle",
+      "person-over-state",
+      "individual-rights-only"
+     ]
+    }
+   ]
+  },
+  {
+   "ends": [
+    {
+     "name": "Tech optimism",
+     "anchors": [
+      "capitalism-progressive",
+      "accelerate-technology",
+      "tech-solves-problems"
+     ]
+    },
+    {
+     "name": "Simple living",
+     "anchors": [
+      "industrial-civilization-disaster",
+      "limit-growth",
+      "simple-living"
+     ]
+    }
+   ]
+  },
+  {
+   "ends": [
+    {
+     "name": "National unity",
+     "anchors": [
+      "force-to-prevent-secession",
+      "single-official-language"
+     ]
+    },
+    {
+     "name": "Self-determination",
+     "anchors": [
+      "national-self-determination",
+      "right-to-secede",
+      "minority-territorial-autonomy"
+     ]
+    }
+   ]
+  },
+  {
+   "ends": [
+    {
+     "name": "Owner control",
+     "anchors": []
+    },
+    {
+     "name": "Worker ownership",
+     "anchors": [
+      "profit-exploitation",
+      "workplace-democracy",
+      "worker-ownership"
+     ]
+    }
+   ]
+  },
+  {
+   "ends": [
+    {
+     "name": "Armed defence",
+     "anchors": [
+      "armed-resistance-to-occupation",
+      "conscription"
+     ]
+    },
+    {
+     "name": "Pacifism",
+     "anchors": [
+      "abolish-armed-forces",
+      "never-kill-self-defence",
+      "soldiers-refuse-war"
+     ]
+    }
+   ]
+  },
+  {
+   "ends": [
+    {
+     "name": "Anti-colonialism",
+     "anchors": [
+      "cultures-equal-different",
+      "end-colonial-rule",
+      "race-social-construct"
+     ]
+    },
+    {
+     "name": "Colonialism",
+     "anchors": [
+      "racial-superiority",
+      "civilizing-tutelage",
+      "colonies-serve-metropole"
+     ]
+    }
+   ]
+  },
+  {
+   "ends": [
+    {
+     "name": "Multiparty politics",
+     "anchors": []
+    },
+    {
+     "name": "One-party rule",
+     "anchors": [
+      "one-party-rule",
+      "vanguard-party",
+      "dictatorship-of-proletariat"
+     ]
+    }
+   ]
+  },
+  {
+   "ends": [
+    {
+     "name": "Civic nation",
+     "anchors": []
+    },
+    {
+     "name": "Ethnic nation",
+     "anchors": [
+      "ethnic-nation",
+      "co-ethnic-territorial-claim",
+      "kin-peoples-union"
      ]
     }
    ]

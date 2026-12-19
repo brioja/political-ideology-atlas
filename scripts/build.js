@@ -23,6 +23,7 @@ const { buildModel, modelFromParts, meaningfulAxes, placementContext, answeredNo
 // 2026-11-06; scripts/english-variety.js, scripts/spelling.js); undeclared ones stay as written.
 const VARIETY_FILE = path.join(ROOT, "audits", "english-variety.json");
 const variety = fs.existsSync(VARIETY_FILE) ? readJson(VARIETY_FILE).entries : {};
+const { fit, nameLines, endOrder } = require("./line-names");
 const spelled = (id, text) => require("./spelling").spell(text, variety[id]);
 const COLORS_FILE = path.join(ROOT, "audits", "ideology-colors.json");
 const traditionalColors = fs.existsSync(COLORS_FILE) ? readJson(COLORS_FILE) : {};
@@ -191,17 +192,15 @@ function keepLineOrder(rotated, k) {
   // (Brandon, 2026-11-12: Centralism/Decentralism slipped to slot 12 behind the smallest line).
   const sets = readJson(path.join(ROOT, "audits", "line-labels.json")).lines;
   const qi = Object.fromEntries(statements.map((s, j) => [s.id, j]));
-  (prev.MODEL.labels || []).forEach((lab, slot) => {
+  // Only the drawn slots: the smaller lines' names (the `smaller` bank) don't decide which lines are drawn.
+  const drawnLabels = (prev.MODEL.labels || []).slice(0, SHOWN);
+  drawnLabels.forEach((lab, slot) => {
     if (!lab || slot >= old.length) return;
     const set = sets.find((s) => s.ends.some((e) => e.name === lab.low) && s.ends.some((e) => e.name === lab.high));
     if (!set) return;
-    const holds = (end, top) => end.anchors.filter((id) => top.has(qi[id])).length >= Math.min(2, end.anchors.length);
     for (let i = 0; i < k; i++) {
       if (taken.has(i)) continue;
-      const order = rotated[i].vector.map((w, j) => [w, j]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
-      const lo = new Set(order.slice(0, 10)), hi = new Set(order.slice(-10));
-      const [a, b] = set.ends;
-      if ((holds(a, lo) && holds(b, hi)) || (holds(b, lo) && holds(a, hi))) {
+      if (fit(rotated[i].vector, set, qi)) {
         const c = pairs.find((p) => p.i === i && p.slot === slot).c;
         bySlot.set(slot, { i, slot, c }); taken.add(i); break;
       }
@@ -210,16 +209,13 @@ function keepLineOrder(rotated, k) {
   // A shown slot whose line has no name takes a line that holds a name no slot holds, biggest first, so a
   // stable named line isn't left among the smaller lines while an unnamed one is drawn (Brandon, 2026-11-30:
   // Globalism / Nationalism sat unnamed at line 9 by size while slot 8 held a line that failed the resampling test).
-  const placed = new Set((prev.MODEL.labels || []).filter(Boolean).map((lab) => `${lab.low}|${lab.high}`));
+  const placed = new Set(drawnLabels.filter(Boolean).map((lab) => `${lab.low}|${lab.high}`));
   const unused = sets.filter((s) => !placed.has(`${s.ends[0].name}|${s.ends[1].name}`) && !placed.has(`${s.ends[1].name}|${s.ends[0].name}`));
   for (let slot = 0; slot < Math.min(SHOWN, old.length) && unused.length; slot++) {
     if (bySlot.has(slot)) continue;
     for (let i = 0; i < k && !bySlot.has(slot); i++) {
       if (taken.has(i)) continue;
-      const order = rotated[i].vector.map((w, j) => [w, j]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
-      const lo = new Set(order.slice(0, 10)), hi = new Set(order.slice(-10));
-      const holds = (end, top) => end.anchors.filter((id) => top.has(qi[id])).length >= Math.min(2, end.anchors.length);
-      const n = unused.findIndex(({ ends: [a, b] }) => (holds(a, lo) && holds(b, hi)) || (holds(b, lo) && holds(a, hi)));
+      const n = unused.findIndex((set) => fit(rotated[i].vector, set, qi));
       if (n < 0) continue;
       unused.splice(n, 1);
       bySlot.set(slot, pairs.find((p) => p.i === i && p.slot === slot)); taken.add(i);
@@ -239,23 +235,29 @@ function keepLineOrder(rotated, k) {
   // size (Brandon, 2026-11-14: the About page's bar chart had lines 9 and up out of order).
   return [...order.slice(0, SHOWN), ...order.slice(SHOWN).sort((a, b) => b.share - a.share), ...rotated.slice(k)];
 }
-const labelSets = readJson(path.join(ROOT, "audits", "line-labels.json")).lines;
+// The drawn lines take names from the file's `lines`; the smaller ones (up to the real lines) look themselves up
+// in any drawn name set left unused, then in the `smaller` bank, since they change from build to build
+// (scripts/line-names.js).
+const labelFile = readJson(path.join(ROOT, "audits", "line-labels.json"));
 const qIndex = Object.fromEntries(statements.map((s, j) => [s.id, j]));
 const used = new Set();
-const labels = lines.slice(0, SHOWN).map((c, i) => {
-  const order = c.vector.map((w, j) => [w, j]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
-  const lowTop = new Set(order.slice(0, 10)), highTop = new Set(order.slice(-10));
-  const holds = (end, top) => end.anchors.filter((id) => top.has(qIndex[id])).length >= Math.min(2, end.anchors.length);
-  for (const [k, set] of labelSets.entries()) {
-    if (used.has(k)) continue;
-    const [a, b] = set.ends;
-    if (holds(a, lowTop) && holds(b, highTop)) { used.add(k); return { low: a.name, high: b.name }; }
-    if (holds(b, lowTop) && holds(a, highTop)) { used.add(k); c.vector = c.vector.map((x) => -x); return { low: a.name, high: b.name }; }
+const vectors = lines.map((c) => c.vector);
+const named = [
+  ...nameLines(vectors, labelFile.lines, qIndex, 0, SHOWN, used, (k) => `lines ${k}`),
+  ...nameLines(vectors, [...labelFile.lines, ...(labelFile.smaller || [])], qIndex, SHOWN, Math.min(lines.length, meaningful), used,
+    (k) => (k < labelFile.lines.length ? `lines ${k}` : `smaller ${k - labelFile.lines.length}`)),
+];
+const labels = named.map((n, i) => {
+  if (n && n.flip) lines[i].vector = lines[i].vector.map((x) => -x);
+  if (!n && i < SHOWN) {
+    const order = endOrder(lines[i].vector);
+    const top = (ids) => ids.slice(0, 3).map((j) => statements[j].id).join(", ");
+    console.warn(`Line ${i + 1} matches no name in audits/line-labels.json (strongest statements: ${top(order)} | ${top(order.slice().reverse())}); its ends are named by ideologies.`);
   }
-  const top = (ids) => ids.slice(0, 3).map((j) => statements[j].id).join(", ");
-  console.warn(`Line ${i + 1} matches no name in audits/line-labels.json (strongest statements: ${top(order)} | ${top(order.slice().reverse())}); its ends are named by ideologies.`);
-  return null;
+  return n && { low: n.low, high: n.high };
 });
+const unnamedSmaller = labels.map((n, i) => (n || i < SHOWN ? 0 : i + 1)).filter(Boolean);
+if (unnamedSmaller.length) console.log(`Smaller line${unnamedSmaller.length > 1 ? "s" : ""} ${unnamedSmaller.join(", ")} fit no name in the bank: node scripts/line-names-check.js lists their statements.`);
 // Any set of ideologies placed on the rotated lines, as the page does (modelFromParts), with the
 // shipped placement context (below), which every distance measures with.
 const onLandscape = (ideos) => modelFromParts(ideos, { mean: landscape.mean, components: rotatedLines, kept: landscape.kept, realLines: meaningful }, shippedPlacement);
