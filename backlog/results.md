@@ -137,7 +137,7 @@ law / Popular will".
 
 Beside "People who think like you": the closest historical figure next to the closest living one, or the closest
 person in each region (people already carry `born`/`living` and `region`). Offered with "Your opposites" (shipped 2026-11-14,
-removed 2026-12-16) and "What sets you apart" (shipped 2026-11-14); not picked yet.
+removed 2026-12-16, back 2026-12-19) and "What sets you apart" (shipped 2026-11-14); not picked yet.
 
 ## Which pair of lines covers the most (tabled 2026-11-15)
 
