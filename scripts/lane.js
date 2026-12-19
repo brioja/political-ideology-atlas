@@ -934,10 +934,24 @@ function integrate(id) {
 }
 
 // ---- between subjects ----
+// One lane at a time: two people lanes checked the same next 15 people at once, 40 minutes each (2026-12-19). A lane
+// that finds another checking skips this round; the other's check covers the same people.
+const BOOKS_LOCK = path.join(LANES, ".books.lock");
 function books() {
+  try { fs.mkdirSync(BOOKS_LOCK); } catch {
+    if (!leftBehind(BOOKS_LOCK)) { log("books: another lane is checking the next people; skipped"); return booksTriage(); }
+    breakIfLeft(BOOKS_LOCK);
+    try { fs.mkdirSync(BOOKS_LOCK); } catch { log("books: another lane is checking the next people; skipped"); return booksTriage(); }
+  }
+  fs.writeFileSync(path.join(BOOKS_LOCK, "owner"), `${process.pid}\n`);
   log(`books: checking the next ${BOOKS_EVERY * 3} people`);
-  const r = timed("books", () => run("node", ["scripts/prefetch-books.js", "--next", String(BOOKS_EVERY * 3)]));
+  let r;
+  try { r = timed("books", () => run("node", ["scripts/prefetch-books.js", "--next", String(BOOKS_EVERY * 3)])); }
+  finally { if (ownerOf(BOOKS_LOCK) === process.pid) fs.rmSync(BOOKS_LOCK, { recursive: true, force: true }); }
   log(`books: ${r.status ? `failed: ${failure(r.stdout + r.stderr)}` : (r.stdout || r.stderr).trim().split("\n").pop()}`);
+  booksTriage();
+}
+function booksTriage() {
   locked(() => {
     const t = timed("triage", () => run("node", ["scripts/triage.js"]));
     log(`triage: ${t.status ? `failed: ${failure(t.stdout + t.stderr)}` : (t.stdout || t.stderr).trim().split("\n").pop()}`);

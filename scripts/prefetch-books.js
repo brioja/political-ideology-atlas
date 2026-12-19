@@ -20,6 +20,7 @@ const N = Number(arg("--next", 10));
 const SKIP = new Set((arg("--skip", "") || "").split(",").filter(Boolean));
 const DOC = arg("--doc", path.join(os.homedir(), "work", "books-wanted.md"));
 const STATE = DOC.replace(/\.md$/, ".json");
+const WORKS_DAYS = 30; // a person's works list from Wikidata is looked up again after this many days
 const CORPORA = path.join(os.homedir(), ".cache", "political-ideology-atlas", "corpora");
 const GUT = path.join(CORPORA, "gutenberg");
 // Letters NFD doesn't split into base + accent ("Søren", "Wałęsa") are mapped by hand, so a file named "Soren
@@ -132,20 +133,28 @@ async function main() {
     const surname = fold(p.name.split(/\s+/).pop());
     const marxists = fs.existsSync(path.join(CORPORA, "marxists", "text", surname)) ? `marxists/text/${surname}` : null;
     const reference = refFiles.filter(nameMatcher(p));
-    let works = [];
-    try { works = p.wikidata ? await wantedWorks(p.wikidata) : []; } catch (e) { console.warn(`${id}: Wikidata works lookup failed (${e.message})`); }
+    // Each round (every 5 people, over the next 15) re-checked the people the last round had checked: their works
+    // list is reused for WORKS_DAYS instead of asking Wikidata again (2026-12-19: 15 lookups took 40 minutes).
+    const prev = state[id], fresh = !!(prev && prev.worksChecked && Date.now() - Date.parse(prev.worksChecked) < WORKS_DAYS * 864e5);
+    let works = fresh ? prev.works || [] : [], worksChecked = fresh ? prev.worksChecked : null;
+    if (!fresh) {
+      try { works = p.wikidata ? await wantedWorks(p.wikidata) : []; worksChecked = new Date().toISOString().slice(0, 10); }
+      catch (e) { console.warn(`${id}: Wikidata works lookup failed (${e.message})`); }
+    }
     const local = (t) => books.some((b) => fold(b.Title).includes(fold(t).slice(0, 25))) || reference.some((f) => fold(f).includes(fold(t).slice(0, 25)));
     state[id] = { name: p.name, triage: scores[id], checked: new Date().toISOString().slice(0, 10),
       gutenberg: books.map((b) => b.Title.replace(/\s+/g, " ").slice(0, 80)), marxists, reference,
-      wanted: works.filter((w) => !local(w.title)) };
+      works, worksChecked, wanted: works.filter((w) => !local(w.title)) };
   }
   if (added.length) {
     fs.appendFileSync(path.join(GUT, "selection.tsv"), added.map((r) => r.join("\t")).join("\n") + "\n");
     execFileSync(path.join(GUT, "fetch.sh"), { stdio: "ignore", timeout: 30 * 60 * 1000 });
     execFileSync("node", [path.join(CORPORA, "tools", "gutenberg.js"), "--build"], { stdio: "ignore" });
   }
-  // People audited since they were listed leave the document.
-  for (const id of Object.keys(state)) if (fs.existsSync(lib.personPath(id))) delete state[id];
+  // People audited since they were listed leave the document. Only since: one with an older audit, due for a later
+  // pass, stays (2026-12-19: every re-audit was dropped as soon as it was checked, so its books never got listed).
+  const auditedAt = (id) => { try { return lib.readJson(lib.personPath(id)).auditedAt || ""; } catch { return ""; } };
+  for (const id of Object.keys(state)) if (fs.existsSync(lib.personPath(id)) && auditedAt(id) >= state[id].checked) delete state[id];
   fs.writeFileSync(STATE, JSON.stringify(state, null, 1));
   const order = Object.entries(state).sort((a, b) => (b[1].triage || 0) - (a[1].triage || 0));
   const md = ["# Books wanted for people audits", "",

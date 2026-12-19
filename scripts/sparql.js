@@ -15,21 +15,25 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let next = 0;
 const unreachable = new Set(); // skipped for the rest of the run while another endpoint works
 
-// Returns the result bindings.
+// Returns the result bindings. A 429 first sends the query on to the next endpoint; only when every endpoint is
+// throttling does a second round wait them out (politeFetch). Waiting first cost 3 minutes a query on qlever.dev
+// while the other endpoint answered in seconds (2026-12-19).
 async function sparql(query) {
   const failures = [];
-  for (let k = 0; k < ENDPOINTS.length; k++) {
-    const url = ENDPOINTS[(next + k) % ENDPOINTS.length];
+  for (let k = 0; k < 2 * ENDPOINTS.length; k++) {
+    const url = ENDPOINTS[(next + k) % ENDPOINTS.length], wait = k >= ENDPOINTS.length;
     if (unreachable.has(url) && unreachable.size < ENDPOINTS.length) continue;
+    // The second round is only for endpoints that throttled: any other failure already ended the query there.
+    if (wait && !failures.some((f) => f.startsWith(`${url}: 429`))) continue;
     for (let attempt = 0; attempt < 3; attempt++) {
       try {
-        const res = await politeFetch(url, { method: "POST", headers: HEADERS, body: new URLSearchParams({ query }), signal: AbortSignal.timeout(TIMEOUT_MS) });
+        const res = await politeFetch(url, { method: "POST", headers: HEADERS, body: new URLSearchParams({ query }), signal: AbortSignal.timeout(TIMEOUT_MS), waitOn429: wait });
         if (res.ok) {
           next = (next + k + 1) % ENDPOINTS.length;
           return (await res.json()).results.bindings;
         }
         failures.push(`${url}: ${res.status} ${(await res.text()).slice(0, 200)}`);
-        if (res.status < 500) break; // the query itself was refused; another endpoint may accept it (429s are waited out in politeFetch)
+        if (res.status < 500) break; // refused or throttled; another endpoint may accept it (429s are waited out in the second round)
         await sleep(5000 * (attempt + 1));
       } catch (e) {
         failures.push(`${url}: ${e.cause?.code || e.name || e.message}`);
