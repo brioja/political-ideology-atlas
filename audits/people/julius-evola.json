@@ -268,7 +268,7 @@
     "extrajudicial-killing": {"value":null,"sources":[],"rationale":""},
     "family-wage": {"value":null,"sources":[],"rationale":""},
     "farm-price-support": {"value":null,"sources":[],"rationale":""},
-    "femininity-compatible-with-feminism": {"value":-1,"rationale":"Evola says that \"so-called feminism\" has no personality for women \"other than by imitating the male personality\", treating feminism as imitation of men rather than an expression of femininity.","sources":["s7"]},
+    "femininity-compatible-with-feminism": {"value":-2,"sources":["s7"],"rationale":"Evola says 'so-called feminism' gives women no personality 'other than by imitating the male personality', and that women who follow it 'betray the pure essence of femininity'. That is a strong rejection of the claim that feminism and femininity go together."},
     "filial-duty": {"value":null,"sources":[],"rationale":""},
     "financial-transactions-tax": {"value":null,"sources":[],"rationale":""},
     "fiscal-rules-binding": {"value":null,"sources":[],"rationale":""},
@@ -299,7 +299,7 @@
     "gendered-self-government": {"value":null,"sources":[],"rationale":""},
     "generational-constitutional-review": {"value":null,"sources":[],"rationale":""},
     "gm-crops": {"value":null,"sources":[],"rationale":""},
-    "god-not-male": {"value":-2,"rationale":"Evola's traditional symbolism assigns the supernatural to the masculine: \"the principle of nature and of becoming\" is \"feminine\", and \"the male principle\" is the one that rises toward the higher order; he rejects levelling of these distinctions as decline.","sources":["s7"]},
+    "god-not-male": {"value":-2,"sources":["s7"],"rationale":"Evola's traditional symbolism conceives the supernatural principle as masculine and the principle of nature and becoming as feminine, and he describes the male principle's loss into the feminine as the fall. The rationale's claim that the male principle rises toward the higher order is not in the passage."},
     "government-encourage-intercultural-contact": {"value":null,"sources":[],"rationale":""},
     "government-nudges": {"value":null,"sources":[],"rationale":""},
     "government-production-fills-gaps": {"value":null,"sources":[],"rationale":""},
@@ -392,7 +392,7 @@
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
     "military-organisation-revolutionary-party": {"value":null,"sources":[],"rationale":""},
     "military-superiority": {"value":null,"sources":[],"rationale":""},
-    "minority-conspiracy": {"value":-1,"rationale":"Evola calls the Protocols' Jewish-led plot \"obviously an exaggeration\" and rejects \"the simplistic formula of a Jewish-Masonic global plot\", though he also says \"many Jews have been and still are among the promoters of modern disorder\".","sources":["s1"]},
+    "minority-conspiracy": {"value":0,"sources":["s1"],"rationale":"Evola calls the Protocols' Jewish-led plot 'obviously an exaggeration' and warns against the Jewish-Masonic formula, but also holds that the disorder of recent times 'is not accidental, since it corresponds to a plan' carried out by secret forces. The evidence points both ways, so the rating is neutral rather than disagree."},
     "minority-language-support": {"value":null,"sources":[],"rationale":""},
     "minority-territorial-autonomy": {"value":null,"sources":[],"rationale":""},
     "minority-veto": {"value":null,"sources":[],"rationale":""},
@@ -407,7 +407,7 @@
     "municipal-businesses-mixed-economy": {"value":null,"sources":[],"rationale":""},
     "municipal-property": {"value":-2,"rationale":"Evola associates the plebeian \"popular\" form of property, \"of a promiscuous type, like the Russian mir\", with degeneration, and rejects shared communal ownership as part of the \"collectivist and promiscuous concept of property\".","sources":["s7"]},
     "mutual-intelligibility-defines-language": {"value":null,"sources":[],"rationale":""},
-    "nation-first": {"value":-1,"rationale":"Evola's European design puts a supranational order ahead of national units: \"Thus 'European Empire,' and not 'Nation Europa'\", and he says \"What should be excluded is nationalism\" (not a direct test of national interest versus global cooperation).","sources":["s1"]},
+    "nation-first": {"value":1,"sources":["s1"],"rationale":"Evola calls for a concerted exit of all European nations from the United Nations, which he calls 'an illegitimate, promiscuous, and hypocritical association', and for Europe to be emancipated from both the United States and the USSR. That puts a regional bloc's independence ahead of global cooperation, though he also rejects nationalism."},
     "national-church-status": {"value":null,"sources":[],"rationale":""},
     "national-cultural-autonomy": {"value":null,"sources":[],"rationale":""},
     "national-law-over-international": {"value":null,"sources":[],"rationale":""},
@@ -416,7 +416,7 @@
     "national-resource-control": {"value":null,"sources":[],"rationale":""},
     "national-self-determination": {"value":-1,"rationale":"Evola on modern nation-states: \"political nations and nation-states emerged from the decline of the medieval ecumenical unity\" and the nation is \"the secondary and derived element\"; he also says \"What should be excluded is nationalism\" (s1), while allowing ethnic communities to exist.","sources":["s6","s1"]},
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
-    "natural-rulers": {"value":1,"rationale":"Evola holds that \"innate or acquired superiority over the human condition\" qualifies beings to rule, though he allows acquired as well as innate quality.","sources":["s7"]},
+    "natural-rulers": {"value":0,"sources":["s7"],"rationale":"Evola says rulers embody power from above 'by virtue of their innate or acquired superiority over the human condition', so acquired qualities also qualify, which cuts against the 'only those born with' clause, while he also treats superiority as the qualification. The evidence is mixed, so the rating is neutral."},
     "nature-as-capital": {"value":null,"sources":[],"rationale":""},
     "nature-intrinsic-value": {"value":null,"sources":[],"rationale":""},
     "negative-income-tax": {"value":null,"sources":[],"rationale":""},
@@ -784,6 +784,16 @@
     {
       "library": "Julius Evola master set - traditionandtheright.txt",
       "reason": "Evola text on tradition and the Right (Kopff); not opened for this audit. Answers rest on s1-s9."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-23",
+      "kept": 86,
+      "changed": 5,
+      "nulled": 0
     }
   ]
 }
