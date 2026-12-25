@@ -76,14 +76,6 @@
       "usedFor": "Report of Villa’s expulsion of Paulist monks, closure of their seminary, and demands on clergy."
     },
     {
-      "id": "sabinas",
-      "kind": "reference",
-      "evidence": "action",
-      "title": "Memórica, Pacto de Sabinas",
-      "url": "https://memoricamexico.gob.mx/es/memorica/Pacto_de_Sabinas",
-      "usedFor": "Terms under which Villa disarmed his forces and made peace with the interim government."
-    },
-    {
       "id": "reed-interview",
       "kind": "primary",
       "evidence": "words",
@@ -103,7 +95,7 @@
     }
   ],
   "answers": {
-    "abolish-armed-forces": {"value":-2,"rationale":"Villa retained a military command under the Convention government. In the Sabinas agreement he disarmed his own force and arranged a federally paid military escort.","sources":["sabinas","convention"]},
+    "abolish-armed-forces": {"value":-2,"sources":["administration"],"rationale":"Sabinas records Villa laying down his arms on retiring in 1920, which concerns his own retirement and does not address whether countries should keep armed forces. The value rests on Villa's command of armed forces as recorded in the administration documents."},
     "abolish-central-banks": {"value":-1,"rationale":"Villa's December 1913 decree set up a state bank of issue to print paper money backed by minted coin, a record of state rather than free-market money.","sources":["chihuahua"]},
     "abolish-division-of-labor": {"value":null,"sources":[],"rationale":""},
     "abolish-hereditary-privilege": {"value":null,"sources":[],"rationale":""},
@@ -169,7 +161,7 @@
     "civilians-legitimate-targets": {"value":1,"rationale":"The Library of Congress records that Villa ordered attacks on captured women in Namiquipa in retaliation for an officer’s betrayal during his campaign against Carranza.","sources":["convention"]},
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
     "civilizing-tutelage": {"value":null,"sources":[],"rationale":""},
-    "class-collaboration": {"value":-1,"rationale":"The 1915 agrarian law's preamble targets the dependence of the landless labouring class on a minority of landowners, and the 1913 decrees confiscated the estates of the Terrazas and Creel families, while the same preamble aims to reconcile \"los derechos de todos\" where possible.","sources":["agrarian","chihuahua"]},
+    "class-collaboration": {"value":0,"sources":["agrarian","chihuahua"],"rationale":"Two passages lean opposite ways: the agrarian preamble's aim to reconcile the rights of all, and the 1913 decree confiscating the property of named capitalists and families, so the record gives 0."},
     "class-struggle-history": {"value":null,"sources":[],"rationale":""},
     "class-struggle-under-socialism": {"value":null,"sources":[],"rationale":""},
     "clerical-rule": {"value":-2,"rationale":"Villa's Chihuahua government expelled priests and monks and confiscated church property (consular report), and McLynn reports that clerics were sent to the firing squad in Chihuahua in 1913–14.","sources":["consular-religion","s12"]},
@@ -220,7 +212,7 @@
     "democracy-needs-political-clash": {"value":null,"sources":[],"rationale":""},
     "democratic-peace": {"value":null,"sources":[],"rationale":""},
     "dense-cities": {"value":null,"sources":[],"rationale":""},
-    "destroy-worshipped-objects": {"value":1,"rationale":"McLynn reports that under Villa in 1913–14 \"churches desecrated\" in Durango, a sign of acting against objects of worship.","sources":["s12"]},
+    "destroy-worshipped-objects": {"value":null,"sources":[],"rationale":""},
     "diaspora-return-right": {"value":null,"sources":[],"rationale":""},
     "dictatorship-of-proletariat": {"value":null,"sources":[],"rationale":""},
     "direct-action": {"value":1,"rationale":"Villa's record was armed revolt followed by rule by decree (his 2 February 1915 decree assumed extraordinary powers), and the Library of Congress account says that after losing U.S. support he \"continued to fight\".","sources":["convention","administration"]},
@@ -229,7 +221,7 @@
     "discourage-race-mixing": {"value":null,"sources":[],"rationale":""},
     "disparate-impact-discrimination": {"value":null,"sources":[],"rationale":""},
     "disputed-territory-plebiscite": {"value":null,"sources":[],"rationale":""},
-    "distinct-gender-roles": {"value":1,"rationale":"In Reed's interview Villa said women are \"objeto de protección, de amor\" who lack \"firmeza de mente\", and when asked whether women would vote he first said \"Vaya, no creo\", so his words separate public roles by sex.","sources":["reed-interview"]},
+    "distinct-gender-roles": {"value":0,"sources":["reed-interview"],"rationale":"Villa said 'Vaya, no creo' to women voting, then said that if women vote in the United States 'no veo la razon para no hacerlo aqui', and that he had 'nunca lo habia pensado'. The passages lean opposite ways, so the value is 0."},
     "distribute-by-need": {"value":null,"sources":[],"rationale":""},
     "distribution-by-process": {"value":null,"sources":[],"rationale":""},
     "diversity-weakens-cohesion": {"value":null,"sources":[],"rationale":""},
@@ -259,7 +251,7 @@
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
     "equal-moral-worth": {"value":-1,"rationale":"Villa’s expulsion order applied to Spaniards in Chihuahua on the basis of their nationality and threatened execution for remaining in the state.","sources":["reed-record"]},
-    "equal-outcomes": {"value":1,"rationale":"Villa's Ley General Agraria of 24 May 1915 declares large landholdings incompatible with peace and redistributes surplus land \"equitably\" to the landless, a record of land redistribution that outweighs his 1922 words against equal outcomes.","sources":["agrarian","s12"]},
+    "equal-outcomes": {"value":1,"sources":["agrarian"],"rationale":"The value rests on the agrarian law's provision for distributing surplus estates equitably. The 1922 words in the earlier rationale are dropped because they are not in the sources this answer cites."},
     "equal-parenting": {"value":null,"sources":[],"rationale":""},
     "ethnic-nation": {"value":null,"sources":[],"rationale":""},
     "ethnicity-statistics": {"value":null,"sources":[],"rationale":""},
@@ -321,7 +313,7 @@
     "holocaust-denial": {"value":null,"sources":[],"rationale":""},
     "homeland-cultural-centre": {"value":null,"sources":[],"rationale":""},
     "homeland-spiritual-bond": {"value":null,"sources":[],"rationale":""},
-    "homestead-ownership": {"value":1,"rationale":"The agrarian law voids a land sale if the buyer leaves the land uncultivated for two years and limits each buyer to land they can cultivate, tying ownership to use.","sources":["agrarian"]},
+    "homestead-ownership": {"value":null,"sources":[],"rationale":""},
     "human-caused-global-warming": {"value":null,"sources":[],"rationale":""},
     "human-decline-since-golden-age": {"value":null,"sources":[],"rationale":""},
     "human-enhancement": {"value":null,"sources":[],"rationale":""},
@@ -564,7 +556,7 @@
     "representatives-worker-pay": {"value":null,"sources":[],"rationale":""},
     "reserved-seats-excluded-groups": {"value":null,"sources":[],"rationale":""},
     "residents-only-property": {"value":null,"sources":[],"rationale":""},
-    "resist-lawless-ruler": {"value":2,"rationale":"Villa commanded revolutionary forces against Huerta after the overthrow of the constitutional Madero government.","sources":["convention"]},
+    "resist-lawless-ruler": {"value":2,"sources":["reed-record","s12"],"rationale":"The convention source does not state Huerta's seizure of power or the overthrow of Madero. Reed records that Huerta usurped the presidency and that Carranza would have no dealings with 'un asesino y usurpador'; McLynn records Villa's vengeance for Madero's death, so Villa's armed opposition to Huerta is supported."},
     "resist-oppression-despite-death": {"value":1,"rationale":"After the 1915 Celaya defeats and the loss of U.S. support, the Library of Congress account says Villa \"was not prepared to quit\" and marched on with a few trusted generals.","sources":["convention"]},
     "resources-common-ownership": {"value":null,"sources":[],"rationale":""},
     "restore-past-order": {"value":null,"sources":[],"rationale":""},
@@ -652,7 +644,7 @@
     "suppress-opposition": {"value":1,"rationale":"As military governor, Villa expelled political opponents, held Luis Terrazas hostage, and had some of the people identified as political enemies executed in the penitentiary.","sources":["reed-record"]},
     "surveillance-ok": {"value":null,"sources":[],"rationale":""},
     "targeted-social-spending": {"value":null,"sources":[],"rationale":""},
-    "tariffs-protect-industry": {"value":1,"rationale":"The San Andrés programme suspends trade with the United States in order to encourage the Mexican manufacturer, a protective aim, though it uses a trade ban rather than tariffs.","sources":["san-andres"]},
+    "tariffs-protect-industry": {"value":null,"sources":[],"rationale":""},
     "tax-holding-cash": {"value":null,"sources":[],"rationale":""},
     "tax-inheritance": {"value":null,"sources":[],"rationale":""},
     "tax-the-wealthy": {"value":null,"sources":[],"rationale":""},
@@ -679,7 +671,7 @@
     "unions-run-economy": {"value":null,"sources":[],"rationale":""},
     "universal-healthcare": {"value":null,"sources":[],"rationale":""},
     "universal-morality": {"value":null,"sources":[],"rationale":""},
-    "universal-suffrage": {"value":-1,"rationale":"McLynn reports that \"democratic elections could not be permitted\" while Villa's veterans were at the front, which the record sets against the words of San Andrés.","sources":["s12"]},
+    "universal-suffrage": {"value":-1,"sources":["s12"],"rationale":"McLynn reports that democratic elections could not be permitted while Villa's veterans were at the front, so the recorded action withheld elections during the war. The earlier rationale's comparison with San Andres is dropped because the answer cites only McLynn."},
     "unjust-law-not-binding": {"value":null,"sources":[],"rationale":""},
     "unlimited-reelection": {"value":null,"sources":[],"rationale":""},
     "unpaid-domestic-work-exploitation": {"value":null,"sources":[],"rationale":""},
@@ -698,7 +690,7 @@
     "widespread-small-property": {"value":2,"rationale":"The 1915 law capped large estates and directed the states to sell the land they expropriated as small plots on favorable terms.","sources":["agrarian"]},
     "wife-divorce-without-consent": {"value":null,"sources":[],"rationale":""},
     "withdraw-from-politics": {"value":null,"sources":[],"rationale":""},
-    "women-distinct-values": {"value":2,"rationale":"In the same conversation Villa described women as particularly compassionate and said that a woman would be reluctant to order someone executed.","sources":["reed-interview"]},
+    "women-distinct-values": {"value":1,"sources":["reed-interview"],"rationale":"Villa's remark is offhand and makes no explicit comparison with men; he said he had 'nunca lo habia pensado', so the value is 1 rather than 2."},
     "women-equality-needs-economic-change": {"value":null,"sources":[],"rationale":""},
     "women-in-religious-leadership": {"value":null,"sources":[],"rationale":""},
     "women-must-cover": {"value":null,"sources":[],"rationale":""},
@@ -743,5 +735,15 @@
       "auditedAt": "2026-12-23"
     }
   ],
-  "summary": "Pancho Villa (1878–1923), Mexican revolutionary commander and provisional governor of Chihuahua (1913–1914). Answers rest mainly on the record: the 1915 Ley General Agraria (agrarian), the December 1913 Chihuahua decrees on the state bank and confiscations (chihuahua), the 1915 decree assuming extraordinary powers and reserving military operations to Villa (administration), US consular reports on the 1913–15 orders against priests and church property (consular-religion), John Reed's account of Villa's government (reed-record), the Library of Congress exhibit on Villa's administration and fighting (convention), and Frank McLynn's biography Villa and Zapata (s12), which reports anticlericalism in 1913–14, price fixing, the outlawing of mineworkers' unions, the blocking of elections while his veterans were at the front, and the Columbus raid of March 1916. Words are used only where no record was found and are cited on their own: the San Andrés platform (san-andres), and Reed's conversation with Villa on women's political rights (reed-interview). Most statements on the list are not about anything these sources address and are left unanswered; the search covered the government, world, religion, unions and economy topics most fully."
+  "summary": "Pancho Villa (1878–1923), Mexican revolutionary commander and provisional governor of Chihuahua (1913–1914). Answers rest mainly on the record: the 1915 Ley General Agraria (agrarian), the December 1913 Chihuahua decrees on the state bank and confiscations (chihuahua), the 1915 decree assuming extraordinary powers and reserving military operations to Villa (administration), US consular reports on the 1913–15 orders against priests and church property (consular-religion), John Reed's account of Villa's government (reed-record), the Library of Congress exhibit on Villa's administration and fighting (convention), and Frank McLynn's biography Villa and Zapata (s12), which reports anticlericalism in 1913–14, price fixing, the outlawing of mineworkers' unions, the blocking of elections while his veterans were at the front, and the Columbus raid of March 1916. Words are used only where no record was found and are cited on their own: the San Andrés platform (san-andres), and Reed's conversation with Villa on women's political rights (reed-interview). Most statements on the list are not about anything these sources address and are left unanswered; the search covered the government, world, religion, unions and economy topics most fully.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-25",
+      "kept": 69,
+      "changed": 7,
+      "nulled": 3
+    }
+  ]
 }
