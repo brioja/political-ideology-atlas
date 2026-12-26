@@ -93,6 +93,9 @@ async function main() {
   if (!arg) { console.error("usage: node scripts/wiki.js [--html | --links | --info | --redirects | --search] <title, URL or words>"); process.exit(1); }
   if (flag === "--search") {
     const r = await cached(apiUrl({ action: "query", list: "search", srsearch: arg, srlimit: "20" }));
+    // An API reply with no results part (an error reply; two searches, 2026-12) ended in a crash.
+    if (!r.query || !r.query.search) { console.error(`Wikipedia's search gave no result list${r.error ? ` (${r.error.info || r.error.code})` : ""}: try fewer or simpler words`); process.exit(1); }
+    if (!r.query.search.length) console.log("(no article matches)");
     for (const s of r.query.search) console.log(s.title);
     return;
   }

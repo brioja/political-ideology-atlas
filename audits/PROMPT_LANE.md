@@ -40,7 +40,7 @@ Audit the id the driver gives you, person or set of ideas.
 - `node scripts/set-fields.js <draft> --show` prints the draft's fields (sources, scope, aliases and the rest) and a line per answer written; `--show --answers=<ids>` (comma-separated statement ids) also prints those answers' rationales.
 - `node scripts/set-fields.js <draft> <file | ->` sets the draft's other fields from a JSON object: `scope`,
   `aliases`, `keyFigures`, `keyWorks` and the like replace the draft's (`null` removes one, such as `notIdeasOfWhatSocietyShouldBe`); `sources` entries are merged by id: an
-  entry's fields are set on the source with that id (`{"id": "b2", "evidence": "words"}` tags one; `null` removes a field), a new id like `s4` adds one
+  entry's fields are set on the source with that id (`{"id": "b2", "evidence": "words"}` tags one; `null` removes a field), a new id like `s4` adds one, with `kind` (primary, scholarly, reference, program ...), `title` and `url`
   (`{"id": "s4", "remove": true}` removes one; Wikipedia and sites built from it, such as Grokipedia, are refused). It checks the result as the driver will and writes nothing if that shows an
   error the draft didn't have; unanswered statements aren't its errors, only their count is shown. Add `--people` for a person's draft.
 - `node scripts/wiki.js "<title or URL>"` prints a Wikipedia article as plain text, from the project's cache.

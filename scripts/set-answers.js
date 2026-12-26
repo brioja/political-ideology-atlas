@@ -57,7 +57,7 @@ if (/^\s*\{/.test(raw)) {
   entries = raw.split("\n").map((l, i) => [l, i + 1]).filter(([l]) => l.trim() && !l.startsWith("#")).map(([l, n]) => {
     // The sources column may be written as a JSON list ("[]", "[\"s1\", \"s4\"]"): spencer-cox, 2026-12-09, "[]" was refused.
     const [sid, value, sources = "", ...rest] = l.split("\t");
-    return { where: `line ${n}`, sid: sid.trim(), value: value === undefined ? undefined : value.trim(), sources: sources.replace(/[[\]"']/g, "").split(",").map((s) => s.trim()).filter(Boolean), rationale: rest.join("\t").trim() };
+    return { where: `line ${n}`, sid: sid.trim(), value: value === undefined ? undefined : value.trim(), sources: sources.replace(/[[\]"']/g, "").split(/[,;]/).map((s) => s.trim()).filter(Boolean), rationale: rest.join("\t").trim() };
   });
 }
 
@@ -81,8 +81,8 @@ const errors = [], answers = {}, recordOverWords = [], prevOf = {}, skipped = []
 // Each source's "evidence" ("action" or "words"): only a person's sources carry it.
 const evidenceOf = new Map((draft.sources || []).map((s) => [s.id, s.evidence]));
 for (const e of entries) {
-  const value = e.value === "null" || e.value === null || e.value === "" ? null : Number(e.value);
-  const sources = (Array.isArray(e.sources) ? e.sources : String(e.sources || "").split(",")).map((s) => String(s).trim())
+  const value = e.value === "null" || e.value === "\\N" || e.value === null || e.value === "" ? null : Number(e.value);
+  const sources = (Array.isArray(e.sources) ? e.sources : String(e.sources || "").split(/[,;]/)).map((s) => String(s).trim())
     // "none" or "-" for a row without a source (eco-socialism, 2026-12-02: 74 null rows refused for "none").
     .filter((s) => s && !/^(none|-|—|n\/a)$/i.test(s));
   const rationale = String(e.rationale || "").trim();

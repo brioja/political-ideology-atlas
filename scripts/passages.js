@@ -87,7 +87,13 @@ const OVERVIEW = !pattern && !COUNTS && !LINES;
 const spaced = (p) => { let out = "", cls = false; for (let i = 0; i < p.length; i++) { const c = p[i]; if (c === "\\") { out += c + (p[i + 1] || ""); i++; continue; } if (c === "[") cls = true; else if (c === "]") cls = false; if (c === " " && !cls) { while (p[i + 1] === " ") i++; out += /[*+?{]/.test(p[i + 1] || "") ? "\\s" : "\\s+"; } else out += c; } return out; };
 // A space with its own quantifier (" *", " +") quantifies \s, not \s+ (john-lennon, 2026-12-09: "^ *JL:" was "Nothing to
 // repeat"). Inline flags ("(?i)mcconnell", mitch-mcconnell 2026-12-09; "a|(?i)b", sheikh-mujibur-rahman 2026-12-12) are dropped: every search ignores case.
-const regex = (p) => { try { return new RegExp(spaced(String(p).replace(/(?<!\\)\(\?[a-z]+\)/g, "")), "i"); } catch (e) { console.error(`bad regex ${p}: ${e.message}`); process.exit(1); } };
+const regex = (p) => { try { return new RegExp(spaced(paired(String(p)).replace(/(?<!\\)\(\?[a-z]+\)/g, "")), "i"); } catch (e) { console.error(`bad regex ${p}: ${e.message}`); process.exit(1); } };
+// A parenthesis with no partner ("reason ('aql|", "Evans (2008|": khomeinism, responsibility-to-protect, 2026-12) is the character.
+const paired = (p) => {
+  const open = [], lone = []; let cls = false;
+  for (let i = 0; i < p.length; i++) { const c = p[i]; if (c === "\\") i++; else if (cls) cls = c !== "]"; else if (c === "[") cls = true; else if (c === "(") open.push(i); else if (c === ")" && open.pop() === undefined) lone.push(i); }
+  return [...lone, ...open].sort((a, b) => b - a).reduce((t, i) => `${t.slice(0, i)}\\${t.slice(i)}`, p);
+};
 // "label: regex", or a bare regex; "page: ?33" is a bare one, its space quantified (eugene-v-debs, 2026-12-15: "Nothing to repeat").
 const labelled = (l) => { const m = /^([\w-]+):\s+(?![?*+{])(.+)$/.exec(l); return m ? { label: m[1], re: regex(m[2]) } : { label: l, re: regex(l) }; };
 const home = (p) => p.replace(/^~(?=\/|$)/, os.homedir());
@@ -100,7 +106,7 @@ const draftFile = () => {
     .sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs);
   return drafts[0] || [path.join(ROOT, "audits", "profiles", `${id}.json`), path.join(ROOT, "audits", "people", `${id}.json`)].find((f) => fs.existsSync(f)) || null;
 };
-const { sameUrl, archiveItem, youtubeCaptions } = require("./lib");
+const lib = require("./lib"), { sameUrl, archiveItem, youtubeCaptions } = lib;
 const bySid = new Map(), sidOf = new Map();
 let draftSources = [], savedIndex = [];
 {
@@ -150,7 +156,8 @@ const ID_RE = /^[a-z]\d+$/;
 // A reference-library book is named by its file name too (rosa-luxemburg, antonio-gramsci, 2026-12-15/16: names with
 // commas were cut at the first one, as no folder searched held the whole name).
 const REFERENCE = path.join(os.homedir(), ".cache", "political-ideology-atlas", "corpora", "reference", "text");
-const whole = (x) => [home(x), path.join(LIB, x), path.join(BOOKS, x), path.join(REFERENCE, x)].find((f) => fs.existsSync(f));
+// So is a long output the server saved to the subject's helper folder (pele, 2026-12: "output-....txt").
+const whole = (x) => [home(x), path.join(LIB, x), path.join(BOOKS, x), path.join(REFERENCE, x), path.join(ROOT, "scratchpad", `helpers-${id}`, x)].find((f) => fs.existsSync(f));
 // Parts that only together name a file are joined back (christian-zionism, 2026-12-02: a book named "..., Christian
 // Zionism, And Evangelical Literalism (.txt" given with ",s5" after it).
 const parts = (x) => {
@@ -167,9 +174,16 @@ const parts = (x) => {
 // archive.org's own text name ("<slug>_djvu.txt") and a trailing "*" name the file they begin or hold
 // (christian-socialism, islamic-fundamentalism, 2026-12-18).
 const stemOf = (s) => path.basename(String(s)).replace(/\*+$/, "").replace(/\.txt$/i, "").replace(/_djvu$/i, "").toLowerCase();
-const nearFiles = (s) => { const stem = stemOf(s); return [LIB, BOOKS].flatMap((d) => { try { return fs.readdirSync(d).filter((n) => /\.txt$/i.test(n) && n.toLowerCase().includes(stem)).map((n) => path.join(d, n)); } catch { return []; } }); };
+const nearFiles = (s) => {
+  const stem = stemOf(s), listing = (d) => { try { return fs.readdirSync(d); } catch { return []; } };
+  const holding = [LIB, BOOKS].flatMap((d) => listing(d).filter((n) => /\.txt$/i.test(n) && n.toLowerCase().includes(stem)).map((n) => path.join(d, n)));
+  if (holding.length) return holding;
+  // Then the name spelled or cut another way, and a whole file name of the reference library (lib.looseNames).
+  const own = [LIB, BOOKS].flatMap((d) => lib.looseNames(listing(d), s).map((n) => path.join(d, n)));
+  return own.length || !/\.txt$/i.test(s) ? own : lib.looseNames(listing(REFERENCE), s).map((n) => path.join(REFERENCE, n));
+};
 const near = nearFiles;
-const unsaved = [], unknownIds = [];
+const unsaved = [], unknownIds = [], noFile = [];
 // A draft's source id that isn't letter-and-number ("reform", "agri") is an id too, unless a file has that name
 // (chiang-ching-kuo, ron-johnson, 2026-12-09: 25 calls named such ids and got "no such file").
 const isId = (s) => ID_RE.test(s) || (draftSources.some((x) => x.id === s) && !whole(s));
@@ -196,7 +210,8 @@ const resolve = (x, skipUnsaved = false) => [...new Set((whole(String(x)) ? [Str
       // A name that begins several saved files (a search API's pages, "hansard-api" for hansard-api-...-01683474.txt and its
       // siblings) is all of them (harriet-harman, 2026-12-11: refused, the session searched them one by one).
       const lead = near.filter((f) => path.basename(f).toLowerCase().startsWith(stem));
-      if (lead.length > 1 && stem.length >= 6 && !fs.existsSync(path.join(LIB, s))) return lead;
+      // A short one too, when every file holding it begins with it ("crec", "adl", "hrw", 2026-12-26).
+      if (lead.length > 1 && (stem.length >= 6 || (stem.length >= 3 && lead.length === near.length)) && !fs.existsSync(path.join(LIB, s))) return lead;
       // A saved file's name is cut short (about 70 characters): a longer name it begins is that file (james-comer,
       // 2026-12-09: the page's full slug given).
       const cut = [LIB, BOOKS].flatMap((d) => { try { return fs.readdirSync(d).filter((n) => /\.txt$/i.test(n) && n.length >= 40 && stem.startsWith(n.replace(/\.txt$/i, "").toLowerCase())).map((n) => path.join(d, n)); } catch { return []; } });
@@ -208,8 +223,10 @@ const resolve = (x, skipUnsaved = false) => [...new Set((whole(String(x)) ? [Str
       // (deism, 2026-12-01: "pts.txt" for "Palmer, Elihu - Principles of nature ... [pts.txt").
       const bySlug = near.filter((f) => new RegExp(`\\[${stem.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(\\]|\\.txt$)`, "i").test(path.basename(f)));
       if (bySlug.length === 1) return bySlug;
-      console.error(`${s}: no such file or folder (not a path, and not in scratchpad/sources/${id}/ or the downloaded books)${near.length ? `; did you mean: ${near.slice(0, 5).map((f) => path.basename(f)).join(" | ")}` : "; --files with no --in lists the texts that match"}`);
-      process.exit(1);
+      // Among other texts a name that is no file is left out with a note, as an unknown id is.
+      const why = `${s}: no such file or folder (not a path, and not in scratchpad/sources/${id}/ or the downloaded books)${near.length ? `; did you mean: ${near.slice(0, 5).map((f) => path.basename(f)).join(" | ")}` : "; --files with no --in lists the texts that match"}`;
+      if (skipUnsaved) { noFile.push(why); return []; }
+      console.error(why); process.exit(1);
     }
     return [f];
   }
@@ -265,8 +282,11 @@ if (LINES) {
     given = [...(ins.length === 1 ? ins : []), ...argv.slice(1)], target = given.find((x) => isId(x) || (x !== "." && whole(x))) || given[0];
   if (!m || !target) { console.error(USAGE); process.exit(1); }
   // Several texts after --in (thomas-aquinas, barack-obama, 2026-12-11..14: "no such file" for the regex).
-  if (ins.length > 1 && !given.some((x) => isId(x) || (x !== "." && whole(x)))) { console.error(`--lines reads one text at a time: give it with one of ${ins.join(", ")}`); process.exit(1); }
-  const f = resolve(target)[0];
+  // Now the same lines of each are read (jerry-brown, malcolm-turnbull, anarcho-syndicalism, 2026-12-26).
+  const several = ins.length > 1 && !argv.slice(1).some((x) => isId(x) || (x !== "." && whole(x)));
+  // A folder with a file's name beside it (mafia-state, 2026-12: "--in <folder> --lines 7555-7590 luke-harding-mafia") is that file.
+  const inFolder = (t) => { const d = whole(t); if (!d || !fs.statSync(d).isDirectory()) return null; for (const w of argv.slice(1)) { const n = fs.readdirSync(d).filter((x) => /\.txt$/i.test(x) && x.toLowerCase().includes(stemOf(w))), hit = n.length ? n : lib.looseNames(fs.readdirSync(d), w); if (hit.length === 1) return path.join(d, hit[0]); } return null; };
+  for (const f of several ? [...new Set(ins.map((x) => resolve(x)[0]))] : [inFolder(target) || resolve(target)[0]]) {
   if (!fs.existsSync(f)) { console.error(`no file ${f}`); process.exit(1); }
   // "." taken as the pattern lands here as a folder (a session's `<id> "." --in s1 --lines a-b`, 2026-11-29).
   if (!fs.statSync(f).isFile()) { console.error(`--lines reads one source or file, without a pattern: node scripts/passages.js ${argv[0]} --lines ${LINES} <s4 | file>`); process.exit(1); }
@@ -283,6 +303,7 @@ if (LINES) {
     out.push(para); size += para.length; i = j + 1;
   }
   console.log(out.join("\n\n") + `\n[${show(f)}, lines ${a}-${Math.min(i, b)} of ${lines.length}]`);
+  }
   process.exit(0);
 }
 
@@ -291,7 +312,7 @@ if (LINES) {
 const roots = [...new Set(ins.length ? ins.flatMap((x) => resolve(x, true)) : [LIB, BOOKS])];
 const unsavedNote = `${unsaved.join(", ")} ${unsaved.length > 1 ? "are" : "is"} in the draft but ${unsaved.length > 1 ? "have" : "has"} no saved copy yet: save ${unsaved.length > 1 ? "their pages" : "its page"} with fetch_page (a downloaded book with save_book), then search ${unsaved.length > 1 ? "them" : "it"}`;
 const unknownNote = `${unknownIds.join(", ")}: not ${unknownIds.length > 1 ? "sources" : "a source"} in the draft (it has ${draftSources.map((x) => x.id).join(", ")}); a saved page or downloaded book not yet among them is named by its file name (--files lists them)`;
-const skippedNote = [unsaved.length && unsavedNote, unknownIds.length && unknownNote].filter(Boolean).join("; ");
+const skippedNote = [unsaved.length && unsavedNote, unknownIds.length && unknownNote, ...noFile].filter(Boolean).join("; ");
 if (skippedNote && !roots.length) { console.error(skippedNote); process.exit(1); }
 if (skippedNote) console.log(`(${skippedNote}; the other texts are searched)`);
 const named = new Set(roots);
@@ -302,6 +323,8 @@ const walk = (p) => {
   if (st.isDirectory()) for (const f of fs.readdirSync(p).sort()) walk(path.join(p, f));
   else if (/\.(txt|md|muse|jsonl)$/i.test(p) || named.has(p)) files.push(p);
 };
+// The corpora all at once are too much to search (christmas-controversies, 2026-12: out of memory).
+{ const all = path.join(os.homedir(), ".cache", "political-ideology-atlas", "corpora"); if (roots.some((r) => path.resolve(r) === all)) { console.error(`the corpora are too large to search together: name one folder, as --in corpora/reference/text (they are ${fs.readdirSync(all, { withFileTypes: true }).filter((e) => e.isDirectory() && e.name !== "tools").map((e) => e.name).join(", ")})`); process.exit(1); } }
 roots.forEach(walk);
 if (!files.length) { console.log(`no texts in ${roots.map((r) => r.replace(os.homedir(), "~")).join(", ")}`); process.exit(0); }
 if (OVERVIEW) {

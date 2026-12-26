@@ -453,6 +453,55 @@ function formatAudit(a) {
 // The first line of a lane's statements file. An empty list says why (reactionary, 2026-11-30: "0 statements, by theme."
 // read as a broken file).
 const statementsHeader = (n) => n ? `${n} statements, by theme.` : "No statements left: every statement has been searched for. Finish the audit as the task says.";
-module.exports = { decodeEntities, statementsHeader, cli, sameUrl, youtubeId, youtubeCaptions, archiveItem, WIKIPEDIA_HOSTS, isWikipediaUrl, aliasEntries, aliasNames, saturation, onlyNeutralColors, slug, restatedParts, answersTo, quizOrder, restateSimilarity, RESTATE_LIMITS, wikipediaOtherNames, wikipediaTranslations, cachedJson, articleTitle, articleHtml, articleText, fetchArticle, duplicateOf, articleKey, notable, personViews, notIdeasByTitle, WORDING, COMPARATIVES, WORDING_REASONS, wordingReason, wordingRe, wordingMarks, viewsPeriod, awaitingReaudit, linesKey, ROOT, PROFILES_DIR, readJson, writeAtomic, allStatements, activeStatements, isCandidate, TEXTS, retiredIds, retiredRe, unanswered, catalog, profilePath,
+// The file names a session's name for a text was meant for, best kind of match only: the same letters and digits
+// ("DTIC_ADA302943" for "... DTIC ADA302943 ...", a URL-encoded or accented name), a part of the name, a name longer than
+// the library's 70-character cut, a name shortened with "..." in the middle, or most of its words ("mussolini-racism" for
+// "mussolinis-racism", a title without its "Vol. I") with every number the same (2026-12-26: 80 lookups in tool-errors.tsv).
+// The caller takes a single hit and offers several.
+function looseNames(names, x) {
+  let s = String(x).replace(/^.*\//, ""); try { s = decodeURIComponent(s); } catch {}
+  const strip = (n) => n.replace(/\.(txt|html?|pdf)$/i, "").replace(/\.(html?|pdf)$/i, "").normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
+  const key = (n) => strip(n).replace(/[^\p{L}\p{N}]+/gu, "");
+  const want = key(s), texts = names.filter((n) => /\.txt$/i.test(n)).map((n) => [n, key(n)]);
+  if (want.length < 6) return [];
+  const pick = (test) => texts.filter(([n, k]) => test(k, n)).map(([n]) => n);
+  const pieces = s.split(/\.\.\.|…/).map(key).filter(Boolean);
+  const inOrder = (k) => { let at = 0; for (const p of pieces) { const i = k.indexOf(p, at); if (i < 0) return false; at = i + p.length; } return true; };
+  for (const test of [(k) => k === want, (k) => k.includes(want), (k) => k.length >= 30 && want.startsWith(k), (k) => pieces.length > 1 && want.length >= 8 && inOrder(k)]) { const hits = pick(test); if (hits.length) return hits; }
+  const words = (n) => [...new Set(strip(n).split(/[^\p{L}\p{N}]+/u).filter((w) => (w.length >= 3 || /\d/.test(w)) && !/^(www|com|org|net|htm|html|txt|pdf|the|and)$/.test(w)))];
+  const mine = words(s), numbers = mine.filter((w) => /\d/.test(w));
+  if (mine.length < 3) return [];
+  const scored = texts.map(([n, k]) => { const has = new Set(words(n)); return [n, numbers.every((w) => has.has(w)) ? mine.filter((w) => has.has(w) || (w.length >= 4 && k.includes(w))).length / mine.length : 0]; });
+  const top = Math.max(0, ...scored.map(([, v]) => v));
+  return top >= 0.75 ? scored.filter(([, v]) => v === top).map(([n]) => n) : [];
+}
+
+// JSON a session wrote with something after its end (a stray "}" or a note: set_color, chavismo, multilateralism) or with
+// unquoted keys ({name: "white"}, jewish-state) is read as meant; what can't be read is refused with the text around the
+// place, as a position alone says little (fat-acceptance-movement, saparmurat-niyazov, 2026-12-26: 18 refusals).
+function looseJson(text) {
+  const s = String(text).trim();
+  let first; try { return JSON.parse(s); } catch (e) { first = e; }
+  const whole = (t) => {
+    let depth = 0, str = false;
+    for (let i = 0; i < t.length; i++) {
+      const c = t[i];
+      if (str) { if (c === "\\") i++; else if (c === '"') str = false; continue; }
+      if (c === '"') str = true; else if (c === "{" || c === "[") depth++; else if (c === "}" || c === "]") { if (--depth === 0) return [t.slice(0, i + 1), t.slice(i + 1)]; }
+    }
+    return [t, ""];
+  };
+  // Only brackets, quotes and white space, or words, may follow: another object or key there is content that would be lost.
+  const [head, rest] = whole(s);
+  if (/^[{[]/.test(s) && rest && !/[{:]/.test(rest)) try { return JSON.parse(head); } catch {}
+  if (/^\{\s*[A-Za-z_]\w*\s*:/.test(s) || /[{,]\s*[A-Za-z_]\w*\s*:/.test(s)) {
+    const quoted = s.split(/("(?:[^"\\]|\\.)*")/).map((p, i) => (i % 2 ? p : p.replace(/([{,]\s*)([A-Za-z_]\w*)(\s*:)/g, '$1"$2"$3'))).join("");
+    for (const t of [quoted, whole(quoted)[0]]) if (t === quoted || !/[{:]/.test(whole(quoted)[1])) try { return JSON.parse(t); } catch {}
+  }
+  const at = /position (\d+)/.exec(first.message), i = at ? +at[1] : s.length;
+  throw new Error(`${first.message}. Near: ${JSON.stringify(s.slice(Math.max(0, i - 60), i + 40)).slice(1, -1).replace(/\\"/g, '"')} (a quotation mark inside a text is written \\")`);
+}
+
+module.exports = { looseNames, looseJson, decodeEntities, statementsHeader, cli, sameUrl, youtubeId, youtubeCaptions, archiveItem, WIKIPEDIA_HOSTS, isWikipediaUrl, aliasEntries, aliasNames, saturation, onlyNeutralColors, slug, restatedParts, answersTo, quizOrder, restateSimilarity, RESTATE_LIMITS, wikipediaOtherNames, wikipediaTranslations, cachedJson, articleTitle, articleHtml, articleText, fetchArticle, duplicateOf, articleKey, notable, personViews, notIdeasByTitle, WORDING, COMPARATIVES, WORDING_REASONS, wordingReason, wordingRe, wordingMarks, viewsPeriod, awaitingReaudit, linesKey, ROOT, PROFILES_DIR, readJson, writeAtomic, allStatements, activeStatements, isCandidate, TEXTS, retiredIds, retiredRe, unanswered, catalog, profilePath,
   PEOPLE_DIR, peopleCatalog, personPath, thumbPath, shippedImage, CONTROLS_DIR, controlsCatalog, controlPath, personUncertainty, ideologyUncertainty,
   RULES, formatAudit, statedPositions, ideologyProfile, judgeParts, judgeFrom, completeIdeologies };

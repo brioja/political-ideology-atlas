@@ -57,7 +57,7 @@ if (require.main === module) {
   if (!draftPath || !input) { console.error("usage: node scripts/set-verdicts.js <draft.json> <verdicts-file | ->"); process.exit(1); }
   const draft = JSON.parse(fs.readFileSync(draftPath, "utf8"));
   let rows;
-  try { rows = [].concat(JSON.parse(fs.readFileSync(input === "-" ? 0 : input, "utf8"))); } catch (e) { console.error(`not JSON: ${e.message}`); process.exit(1); }
+  try { rows = [].concat(lib.looseJson(fs.readFileSync(input === "-" ? 0 : input, "utf8"))); } catch (e) { console.error(`not JSON: ${e.message}`); process.exit(1); }
   const check = require("./check-quotes").checker(path.basename(draftPath, ".json"), draft, draftPath.replace(/\.json$/, ".corpus.txt"));
   const fromCorpus = check.fromCorpus;
   const ids = new Set((draft.sources || []).map((s) => s.id)), errors = [], out = {};
@@ -72,6 +72,13 @@ if (require.main === module) {
     if (r.verdict === "keep" || r.verdict === "change") {
       if (!quotes.length) bad.push(`a "${r.verdict}" needs quotes: [{"source", "quote"}] from the source that settles the statement`);
       for (const q of quotes) {
+        // A cited source's address, or a chapter's page at it with only a query added, is that source (manchester-liberalism,
+        // 2026-12-25/26: hrstMS.html?chapter_num=11 for s9, the book at hrstMS.html).
+        if (q && /^https?:\/\//.test(String(q.source || "").trim())) {
+          const u = q.source.trim(), at = (x) => x.url && (lib.sameUrl(x.url, u) || (/\.html?$/i.test(x.url) && u.startsWith(`${x.url}?`)));
+          const cited = (draft.sources || []).filter(at).sort((x, y) => (a?.sources || []).includes(y.id) - (a?.sources || []).includes(x.id))[0];
+          if (cited) q.source = cited.id;
+        }
         const sid = String((q && q.source) || "").trim();
         if (r.verdict === "keep" && a && !(a.sources || []).includes(sid)) { bad.push(`${sid || "a quote with no source"}: a kept answer rests on the sources it cites (${(a.sources || []).join(", ")}); a quote from another source is a "change"`); continue; }
         if (!ids.has(sid)) { bad.push(`${sid || "a quote with no source"}: not one of the audit's sources (${[...ids].join(", ")})`); continue; }

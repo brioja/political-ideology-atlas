@@ -16,7 +16,7 @@
 const HELP = `- \`node scripts/set-fields.js <draft> --show\` prints the draft's fields (sources, scope, aliases and the rest) and a line per answer written; \`--show --answers=<ids>\` (comma-separated statement ids) also prints those answers' rationales.
 - \`node scripts/set-fields.js <draft> <file | ->\` sets the draft's other fields from a JSON object: \`scope\`,
   \`aliases\`, \`keyFigures\`, \`keyWorks\` and the like replace the draft's (\`null\` removes one, such as \`notIdeasOfWhatSocietyShouldBe\`); \`sources\` entries are merged by id: an
-  entry's fields are set on the source with that id (\`{"id": "b2", "evidence": "words"}\` tags one; \`null\` removes a field), a new id like \`s4\` adds one
+  entry's fields are set on the source with that id (\`{"id": "b2", "evidence": "words"}\` tags one; \`null\` removes a field), a new id like \`s4\` adds one, with \`kind\` (primary, scholarly, reference, program ...), \`title\` and \`url\`
   (\`{"id": "s4", "remove": true}\` removes one; Wikipedia and sites built from it, such as Grokipedia, are refused). It checks the result as the driver will and writes nothing if that shows an
   error the draft didn't have; unanswered statements aren't its errors, only their count is shown. Add \`--people\` for a person's draft.\n`;
 require("./lib").cli(HELP, ["--show", "--people", "--answers="]);
@@ -56,7 +56,7 @@ if (draftPath && args.includes("--show")) {
 if (!draftPath || !input) { console.error("usage: node scripts/set-fields.js <draft.json> <patch.json | -> [--people]"); process.exit(1); }
 const draft = JSON.parse(fs.readFileSync(draftPath, "utf8"));
 let patch;
-try { patch = JSON.parse(fs.readFileSync(input === "-" ? 0 : input, "utf8")); } catch (e) { console.error(`patch is not JSON: ${e.message}`); process.exit(1); }
+try { patch = require("./lib").looseJson(fs.readFileSync(input === "-" ? 0 : input, "utf8")); } catch (e) { console.error(`patch is not JSON: ${e.message}`); process.exit(1); }
 if (!patch || typeof patch !== "object" || Array.isArray(patch)) { console.error("the patch must be a JSON object"); process.exit(1); }
 if ("answers" in patch) { console.error('"answers" is set with scripts/set-answers.js; nothing written'); process.exit(1); }
 
@@ -88,6 +88,8 @@ for (const [k, v] of Object.entries(patch)) {
       continue;
     }
     // Wikipedia and the sites built from it are never a source (lib.isWikipediaUrl; Brandon, 2026-11-29).
+    // A URL copied with its spaces (gustavo-petro s50, patriot-movement s7, 2026-12) is the page with them encoded.
+    if (typeof s.url === "string") s.url = s.url.trim().replace(/ /g, "%20");
     if (lib.isWikipediaUrl(s.url)) { problems.push(`${s.id}: ${new URL(s.url).host} is Wikipedia or built from it, never a source: cite the sources it cites`); continue; }
     if (i >= 0) { const m = { ...list[i], ...s }; for (const [f, x] of Object.entries(m)) if (x === null) delete m[f]; list[i] = m; }
     else if (typeof s.url !== "string" || !s.title) {

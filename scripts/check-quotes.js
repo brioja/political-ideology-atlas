@@ -27,6 +27,23 @@ function checker(id, draft, corpusFile) {
     const lib = path.join(__dirname, "..", "scratchpad", "sources", id);
     try { const j = JSON.parse(fs.readFileSync(path.join(lib, "index.json"), "utf8")); return (Array.isArray(j) ? j : j.files || []).find((e) => e && e.url && e.file === path.basename(sid))?.url || sid; } catch { return sid; }
   };
+  // Other saved texts of the same source, for one whose own page is only a landing page or a table of contents:
+  // - <id>.txt, a text saved before copies were indexed, for a source with a word for an id (xi-jinping's gc, enver-hoxha's
+  //   as: 5 right quotes refused 2026-12-19..25). Never s1 or b2: each pass numbers those anew.
+  // - pages at the source's own address with only a query added, a book's chapters (manchester-liberalism's
+  //   hrstMS.html?chapter_num=23: 6 right quotes refused 2026-12-25).
+  const moreTexts = new Map();
+  const moreOf = (sid, url) => {
+    if (moreTexts.has(url)) return moreTexts.get(url);
+    const dir = path.join(__dirname, "..", "scratchpad", "sources", id);
+    let index = [];
+    try { const j = JSON.parse(fs.readFileSync(path.join(dir, "index.json"), "utf8")); index = Array.isArray(j) ? j : j.files || []; } catch {}
+    const out = [], own = path.join(dir, `${sid}.txt`);
+    if (/^[a-z][a-z-]+$/i.test(sid) && !index.some((e) => e && e.file === `${sid}.txt`) && fs.existsSync(own)) out.push(quoteNorm(fs.readFileSync(own, "utf8")));
+    if (/\.html?$/i.test(url || "")) for (const e of index) if (e && String(e.url).startsWith(`${url}?`)) { const t = textOf(e.url); if (t) out.push(t); }
+    moreTexts.set(url, out);
+    return out;
+  };
   const check = (sid, quote) => {
     sid = urlOfFile(sid);
     // Several ids ("s7,b11", as an answer's sources column) or a shared file's label ("s4/b24", as passages prints it):
@@ -48,9 +65,10 @@ function checker(id, draft, corpusFile) {
     if (!src) return `not a source in the draft (it has ${(draft.sources || []).map((s) => s.id).join(", ") || "none"}): add the source with set_fields first, or give the saved page's URL in place of the id`;
     if (quote.length < 10) return "quote missing or under 10 characters";
     const t = textOf(src.url);
-    if (t == null) return `no saved copy of ${src.url}`;
     const q = quoteNorm(quote).trim();
-    if (quoteIn(t, q)) return null;
+    if (t != null && quoteIn(t, q)) return null;
+    if (moreOf(sid, src.url).some((x) => quoteIn(x, q))) return null;
+    if (t == null) return `no saved copy of ${src.url}`;
     // A hyphen at a line break that the PDF's text dropped leaves the halves joined ("interest-\ngroup" saved as
     // "interestgroup"; liberal-democracy 2026-12-08): the quote's hyphenated words are tried joined too.
     // Each hyphen may be joined or not ("Madisonian-style" kept, "interest-group" joined in one sentence).
