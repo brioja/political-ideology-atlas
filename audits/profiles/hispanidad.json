@@ -94,7 +94,7 @@
     "armed-group-creates-revolution": {"value":null,"sources":[],"rationale":""},
     "armed-resistance-to-occupation": {"value":null,"sources":[],"rationale":""},
     "arms-reduction": {"value":null,"sources":[],"rationale":""},
-    "assimilate-immigrants": {"value":1,"rationale":"Lira: \"no se pueden aceptar inmigrantes sino de acuerdo con la capacidad asimiladora de una nación determinada\" (s4 l.5208). Admission tied to a nation's capacity to assimilate newcomers; moderate, since the statement asks for full replacement of original culture.","sources":["s4"]},
+    "assimilate-immigrants": {"value":null,"sources":[],"rationale":""},
     "assisted-dying": {"value":null,"sources":[],"rationale":""},
     "automate-paid-work": {"value":null,"sources":[],"rationale":""},
     "automation-leaves-most-without-work": {"value":1,"rationale":"Maeztu, on labour-saving machinery: \"el ahorro de trabajo tiene que llegar a dejar sin comer a los trabajadores, a menos que las máquinas que los sustituyen les aseguren la pitanza\" (s1 p.178-180). A moderate, conditional prediction; not a claim about \"most\".","sources":["s1"]},
@@ -155,7 +155,7 @@
     "consumerism-harmful": {"value":null,"sources":[],"rationale":""},
     "cooperative-communities": {"value":null,"sources":[],"rationale":""},
     "corporate-influence": {"value":null,"sources":[],"rationale":""},
-    "corporatist-bargaining": {"value":1,"rationale":"Lira describes social classes selecting their best members \"para defender sus intereses específicos en el organismo representativo de la soberanía social ante el Poder político\", within a \"representación social de tipo corporativo\". Interest bodies of this kind speaking for their members to the state fit a corporatist model, though he does not mention wage-setting, so +1.","sources":["s4"]},
+    "corporatist-bargaining": {"value":null,"sources":[],"rationale":""},
     "correct-racial-injustice": {"value":null,"sources":[],"rationale":""},
     "country-wealth-only-from-land": {"value":null,"sources":[],"rationale":""},
     "courts-bound-by-majority": {"value":null,"sources":[],"rationale":""},
@@ -163,7 +163,7 @@
     "criminalize-genocide-denial": {"value":null,"sources":[],"rationale":""},
     "criminalize-homosexuality": {"value":null,"sources":[],"rationale":""},
     "culture-before-state": {"value":null,"sources":[],"rationale":""},
-    "cultures-equal-different": {"value":1,"rationale":"Maeztu says \"No hay nación más reacia que la nuestra a admitir la superioridad de unos pueblos sobre los otros\", presenting Spain as unwilling to rank peoples. This is a moderate endorsement that no people is inherently superior, so +1.","sources":["s1"]},
+    "cultures-equal-different": {"value":0,"sources":["s1"],"rationale":"Maeztu says Spain has never admitted that some peoples are superior to others, but also says that the moral principles of Hispanidad in the sixteenth century are superior to those conceived in other countries. The two passages lean opposite ways on whether one culture is superior."},
     "customary-chiefs-lawmaking": {"value":null,"sources":[],"rationale":""},
     "cut-consumption-tax": {"value":null,"sources":[],"rationale":""},
     "death-penalty": {"value":null,"sources":[],"rationale":""},
@@ -187,7 +187,7 @@
     "direct-action": {"value":null,"sources":[],"rationale":""},
     "direct-election-head-of-state": {"value":-1,"rationale":"García Morente: \"al que no tenga más título para la jefatura que un nombramiento legal o una votación nutrida, el español no le entregará fácilmente su obediencia\" (s2 l.4722). Indirect, since he is discussing leadership in general.","sources":["s2"]},
     "direct-votes": {"value":null,"sources":[],"rationale":""},
-    "discourage-race-mixing": {"value":-2,"rationale":"Maeztu criticises the United States for refusing mixing: \"El norteamericano no quiere mestizajes\", and for its \"política de desdén y exclusión respecto de los negros\". He presents the Hispanic community as including \"blancos, negros, indios, malayos o mestizos que hablan nuestra lengua y profesan nuestra fe\" (Defensa, p.69-71).","sources":["s1"]},
+    "discourage-race-mixing": {"value":-1,"sources":["s1"],"rationale":"Maeztu criticises the United States for refusing racial mixing, but the passage is about US policy and the Hispanic community's membership, not about families. That is an indirect disagreement, so -1 rather than -2."},
     "disparate-impact-discrimination": {"value":null,"sources":[],"rationale":""},
     "disputed-territory-plebiscite": {"value":null,"sources":[],"rationale":""},
     "distinct-gender-roles": {"value":null,"sources":[],"rationale":""},
@@ -222,7 +222,7 @@
     "equal-moral-worth": {"value":null,"sources":[],"rationale":""},
     "equal-outcomes": {"value":-2,"rationale":"Maeztu rejects levelling social differences: \"no hay más rasero nivelador que el de la muerte\", so the only equalising force is death. Equal outcomes are therefore not an ideal for him, so -2.","sources":["s1"]},
     "equal-parenting": {"value":null,"sources":[],"rationale":""},
-    "ethnic-nation": {"value":-1,"rationale":"Lira Pérez says no people can claim racial purity: \"pueda vanagloriarse de pureza racial\" (Hispanidad y Mestizaje). This rejects a racially pure national majority, but he does not address an ethnic majority directly, so the value is -1.","sources":["s4"]},
+    "ethnic-nation": {"value":-1,"sources":["s4"],"rationale":"Lira Pérez says biological mixing has little influence on a nation's intellectual and cultural order, which he calls the nation's specific order, and that no people can claim racial purity. This speaks against defining a nation by ethnic composition, but does not address an ethnic majority directly."},
     "ethnicity-statistics": {"value":null,"sources":[],"rationale":""},
     "every-country-ready-for-democracy": {"value":null,"sources":[],"rationale":""},
     "evolved-behavioural-sex-differences": {"value":null,"sources":[],"rationale":""},
@@ -738,6 +738,16 @@
       "title": "Defensa de la Hispanidad (Maeztu, 1934), archive.org copy",
       "url": "https://archive.org/details/DefensaDeLaHispanidadRamiroDeMaeztuV",
       "note": "Maeztu's own text of the doctrine, in Spanish."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-27",
+      "kept": 81,
+      "changed": 3,
+      "nulled": 2
     }
   ]
 }
