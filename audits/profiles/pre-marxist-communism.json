@@ -317,7 +317,7 @@
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":1,"rationale":"Whaley (s7) on Icaria: \"Each person works because he realizes that it is for the good of the community.\"","sources":["s7"]},
     "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
-    "more-religion-public": {"value":-2,"rationale":"Whaley (s7) says the French communist exiles' resolution held that \"All religious teachings would be prohibited,\" and Pillot wrote \"Only science, which destroys all the myths\" reveals life's true conditions.","sources":["s7"]},
+    "more-religion-public": {"value":-2,"sources":["s7"],"rationale":"Whaley reports Pillot's view that the fundamental cause of human misfortune is ignorance, kept alive by religion, whose myths serve the exploiters; the exiles' programme would prohibit all religious teaching. Both oppose a major public role for religion."},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":-1,"rationale":"Whaley (s7) on Icaria: \"The units of production and distribution are owned by the State,\" which the statement rules out in favour of local ownership.","sources":["s7"]},
@@ -366,7 +366,7 @@
     "paid-care-work": {"value":null,"rationale":"","sources":[]},
     "parents-choose-intersex-surgery": {"value":null,"rationale":"","sources":[]},
     "parliament-supreme": {"value":null,"rationale":"","sources":[]},
-    "parliamentary-road-socialism": {"value":-2,"rationale":"Whaley (s7): democratic means to socialism are possible in theory, but \"in practice this does not represent a viable option.\"","sources":["s7"]},
+    "parliamentary-road-socialism": {"value":-1,"sources":["s7"],"rationale":"Whaley says democratic means to socialism are possible in theory but in practice not a viable option, yet Cabet's tactical programme includes a legal conquest of political power by a communist majority, so the record is mixed and leans against the statement."},
     "participatory-democracy": {"value":1,"rationale":"Whaley (s7) on Icaria: in each factory \"the rules are deliberated and the functionaries elected by the workers themselves.\"","sources":["s7"]},
     "party-commands-army": {"value":null,"rationale":"","sources":[]},
     "party-controls-media": {"value":null,"rationale":"","sources":[]},
@@ -661,6 +661,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-11",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-27",
+      "kept": 82,
+      "changed": 2,
+      "nulled": 0
     }
   ],
   "passes": [
