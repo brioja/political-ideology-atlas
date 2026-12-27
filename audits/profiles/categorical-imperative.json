@@ -63,14 +63,6 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Categorical_imperative",
   "sources": [
     {
-      "id": "s1",
-      "kind": "scholarly",
-      "title": "Kant's Moral Philosophy (Stanford Encyclopedia of Philosophy)",
-      "author": "Stanford Encyclopedia of Philosophy",
-      "url": "https://plato.stanford.edu/entries/kant-moral/",
-      "usedFor": "Scope, formulations, key figures and works"
-    },
-    {
       "id": "s2",
       "kind": "scholarly",
       "title": "Kant, Immanuel (Internet Encyclopedia of Philosophy)",
@@ -146,7 +138,7 @@
     "ban-patents-on-life": {"value":null,"rationale":"","sources":[]},
     "ban-spanking": {"value":null,"rationale":"","sources":[]},
     "basic-income": {"value":null,"rationale":"","sources":[]},
-    "bound-labor": {"value":-2,"rationale":"Kant says a settled subject does not become \"a bondman\" (s7), and that a person cannot give himself to a master as property. Binding farmers to estates is rejected. -2.","sources":["s7"]},
+    "bound-labor": {"value":-2,"sources":["s7"],"rationale":"Kant says a settled tenant who pays rent under a lease does not thereby become a bondman annexed to the estate, and that a man is not his own proprietor and cannot dispose of himself at pleasure. Binding farmers to their estates by law is therefore rejected."},
     "boycott-minority-shops": {"value":null,"rationale":"","sources":[]},
     "budget-needs-parliament": {"value":1,"rationale":"Kant says the legislative power must control the government \"not only with regard to the taxing of the subjects\", namely \"to prevent it from contracting new debts by either prodigality or war\".","sources":["s7"]},
     "build-apartments-freely": {"value":null,"rationale":"","sources":[]},
@@ -181,7 +173,7 @@
     "colonial-reparations": {"value":null,"rationale":"","sources":[]},
     "colonial-socialism-democratic-stage": {"value":null,"rationale":"","sources":[]},
     "colonial-treaties-void": {"value":null,"rationale":"","sources":[]},
-    "colonies-serve-metropole": {"value":-1,"rationale":"Kant says \"A colony or a province is a nation, which has its own constitution, legislation, and ground\" (s7). He also objects to founding colonies by force or fraud (s7). A colony is not treated as a resource for the ruling country, but the economic benefit is not addressed, so -1.","sources":["s7"]},
+    "colonies-serve-metropole": {"value":null,"sources":[],"rationale":""},
     "common-currency": {"value":null,"rationale":"","sources":[]},
     "communal-electorates": {"value":null,"rationale":"","sources":[]},
     "competition-drives-progress": {"value":null,"rationale":"","sources":[]},
@@ -250,7 +242,7 @@
     "emergency-suspend-protections": {"value":null,"rationale":"","sources":[]},
     "empower-international-orgs": {"value":-2,"rationale":"Kant says a league \"must involve no sovereign power (as in a civil constitution), but only a confederation\" (s7), so it should not have power to enforce its decisions. -2.","sources":["s7"]},
     "encourage-eccentricity": {"value":null,"rationale":"","sources":[]},
-    "end-colonial-rule": {"value":1,"rationale":"Kant says \"A colony or a province is a nation, which has its own constitution, legislation, and ground\" (s7). Colonised lands are nations with their own constitution, so +1.","sources":["s7"]},
+    "end-colonial-rule": {"value":0,"sources":["s7"],"rationale":"Kant says a colony is a nation with its own constitution and legislation, and that the daughter-state 'is ruled by the other but yet governed by itself' through its own parliament under a viceroy of the mother-state. The two passages lean opposite ways on colonised peoples governing themselves, so the answer is 0."},
     "end-foreign-alliances": {"value":null,"rationale":"","sources":[]},
     "end-racial-preferences": {"value":null,"rationale":"","sources":[]},
     "entrenched-bill-of-rights": {"value":null,"rationale":"","sources":[]},
@@ -318,7 +310,7 @@
     "holocaust-denial": {"value":null,"rationale":"","sources":[]},
     "homeland-cultural-centre": {"value":null,"rationale":"","sources":[]},
     "homeland-spiritual-bond": {"value":null,"rationale":"","sources":[]},
-    "homestead-ownership": {"value":1,"rationale":"Kant says \"The first taking possession has then a proper title\" (s7), and original acquisition is by occupation (s7). Taking possession, not later use, is the title. +1.","sources":["s7"]},
+    "homestead-ownership": {"value":0,"sources":["s7"],"rationale":"Kant says first taking possession of a ground gives a proper title, but that first cultivation of a ground 'can give no title to the acquisition of it'. The statement's 'first puts it to use' is answered by both passages, which lean opposite ways, so the answer is 0."},
     "human-caused-global-warming": {"value":null,"rationale":"","sources":[]},
     "human-decline-since-golden-age": {"value":null,"rationale":"","sources":[]},
     "human-enhancement": {"value":null,"rationale":"","sources":[]},
@@ -466,7 +458,7 @@
     "pay-for-effort": {"value":null,"rationale":"","sources":[]},
     "pay-off-national-debt": {"value":null,"rationale":"","sources":[]},
     "people-in-arms": {"value":null,"rationale":"","sources":[]},
-    "person-over-state": {"value":1,"rationale":"Kant, Groundwork (Abbott trans.), Second Section, humanity formula: every rational being must be regarded in all actions as an end and never merely as a means. This is stated for all agents and rejects treating anyone merely as a tool; Kant's text doesn't address the state by name.","sources":["s4"]},
+    "person-over-state": {"value":2,"sources":["s7","s4"],"rationale":"Kant's Doctrine of Right says a person can never be treated as a bare means to another's views, nor punished to draw profit for the community, which bears on the state's treatment of persons. The Groundwork says every rational being exists as an end in himself, not merely as a means."},
     "personal-loyalty-rule": {"value":null,"rationale":"","sources":[]},
     "personal-possessions-private": {"value":null,"rationale":"","sources":[]},
     "physical-labour-duty": {"value":null,"rationale":"","sources":[]},
@@ -613,7 +605,7 @@
     "single-unit-for-people": {"value":null,"rationale":"","sources":[]},
     "slavery-not-civil-war-cause": {"value":null,"rationale":"","sources":[]},
     "slavery-reparations": {"value":null,"rationale":"","sources":[]},
-    "small-step-social-reform": {"value":1,"rationale":"Kant says the constitution should be altered \"by degrees and continually, if it cannot be done at once\" (s7), and that revolution is \"an overthrow of all civil juridical relation\" (s7). Gradual change is favoured, so +1.","sources":["s7"]},
+    "small-step-social-reform": {"value":0,"sources":["s7"],"rationale":"Kant says the constitution's forms are held necessary only through ancient custom and subjectively, and that the constitutive power must alter them by degrees toward a republic, so existing institutions are not treated as binding in themselves. He also calls mutiny in a subsisting constitution an overthrow of all civil juridical relation. The passages lean opposite ways, so the answer is 0."},
     "smash-state-machine": {"value":null,"rationale":"","sources":[]},
     "social-market-economy": {"value":null,"rationale":"","sources":[]},
     "socialism-needs-revolutionary-war": {"value":null,"rationale":"","sources":[]},
@@ -737,6 +729,16 @@
       "title": "Categorical imperative (Encyclopaedia Britannica)",
       "url": "https://www.britannica.com/topic/categorical-imperative",
       "note": "Short reference entry giving the two classic formulations of the imperative."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-27",
+      "kept": 78,
+      "changed": 5,
+      "nulled": 1
     }
   ]
 }
