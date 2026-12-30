@@ -41,9 +41,10 @@ const MAX_OUT = 40000;
 // <id>.corpus.txt beside the draft, and set-verdicts.js checks a quote there when the source's saved copy lacks it.
 const CHECK = process.env.AUDIT_MODE === "check";
 const ANSWERS_LIST = DRAFT.replace(/\.json$/, ".answers.txt");
+const RECORDS = DRAFT.replace(/\.json$/, ".corpus.txt");
 const DOCS = CHECK ? ["PROMPT_CHECK_ANSWERS.md", "AUDIT_RULES.md", PEOPLE ? "PROMPT_PEOPLE.md" : "PROMPT_IDEAS.md"]
   : ["PROMPT_LANE.md", "AUDIT_RULES.md", ...(PEOPLE ? ["PROMPT_PEOPLE.md"] : ["PROMPT_IDEAS.md", "namesakes.json", "statements/STANDARD.md", "PROMPT_STATEMENTS.md"])];
-const READ_ROOTS = CHECK ? [path.join(ROOT, "scratchpad", "sources", ID), HELPERS, CORPORA, ...DOCS.map((f) => path.join(ROOT, "audits", f)), ANSWERS_LIST]
+const READ_ROOTS = CHECK ? [path.join(ROOT, "scratchpad", "sources", ID), HELPERS, CORPORA, ...DOCS.map((f) => path.join(ROOT, "audits", f)), ANSWERS_LIST, RECORDS]
   : [path.join(ROOT, "scratchpad", "sources", ID), HELPERS, CORPORA, ...DOCS.map((f) => path.join(ROOT, "audits", f)), STATEMENTS];
 const DENY = [path.join(CORPORA, "tools")];
 const under = (p, root) => p === root || p.startsWith(root + path.sep);
@@ -706,14 +707,14 @@ if (CHECK) {
   const corpus = TOOLS.corpus.call;
   TOOLS.corpus = { ...TOOLS.corpus, call: async (input) => {
     const r = await corpus(input);
-    if (r && r.text && !r.error) fs.appendFileSync(DRAFT.replace(/\.json$/, ".corpus.txt"), `\n=== corpus ${input.tool} ${(input.args || []).join(" ")}\n${r.text}\n${input.tool === "ungdc" ? unSpeeches(r.text) : ""}`);
+    if (r && r.text && !r.error) fs.appendFileSync(RECORDS, `\n=== corpus ${input.tool} ${(input.args || []).join(" ")}\n${r.text}\n${input.tool === "ungdc" ? unSpeeches(r.text) : ""}`);
     return r;
   } };
   // A dataset's landing page has none of its records, so a search of it finds nothing while check_quotes takes a quote
   // from the records looked up (elizabeth-warren, gamal-abdel-nasser, 2026-12-30): say where they are.
   const search = TOOLS.passages.call;
   TOOLS.passages = { ...TOOLS.passages, call: async (input) => {
-    const r = await search(input), records = DRAFT.replace(/\.json$/, ".corpus.txt");
+    const r = await search(input), records = RECORDS;
     if (r && r.text && !r.error && /^no match in /m.test(r.text) && fs.existsSync(records) && !(input.args || []).some((a) => String(a).includes(".corpus.txt")))
       r.text += `\n(This searched saved copies. The records the corpus tool gave you in this session are in ${path.relative(process.cwd(), path.resolve(records))}: --in that file searches them, and check_quotes reads them too.)`;
     return r;
