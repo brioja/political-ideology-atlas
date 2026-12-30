@@ -283,7 +283,7 @@ const pageAt = (marks, i) => {
 if (LINES) {
   // With one --in, --lines reads it, and a word given before it is ignored (`<id> Confucian --in s8 --lines 120-145`).
   // A range may be written a-b, a,b or a:b (apartheid, 2026-12-02: "160,166"). One number reads from that line on, a page at most (clintonism, 2026-12-01: `--lines 123 s26`).
-  const m = /^(\d+)(?:\s*[-,:\u2013]\s*(\d+))?$/.exec(LINES), // "4311, 4318": vladimir-lenin, 2026-12-15
+  const m = /^(\d+)(?:(?:\s*[-,:\u2013]\s*|\s+)(\d+))?$/.exec(LINES), // "4311, 4318": vladimir-lenin, 2026-12-15
     // Words given beside the text ("<regex> --lines a-b <file>"; ethnocentrism, feudalism, thomas-aquinas, nandan-nilekani
     // 2026-12-12..15: "no such file" for the regex) are passed over: the first that names a text is read.
     given = [...(ins.length === 1 ? ins : []), ...argv.slice(1)], target = given.find((x) => isId(x) || (x !== "." && whole(x))) || given[0];

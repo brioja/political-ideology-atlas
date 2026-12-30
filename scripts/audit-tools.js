@@ -186,7 +186,10 @@ const ownFile = (x) => {
     const inCorpora = path.join(CORPORA, x.replace(/^(?:\.\/)?(?:scratchpad\/|corpora\/)+/, "")), inOwn = sameName(path.join(OWN[0], x));
     if (!x.startsWith("/") && fs.existsSync(inOwn) && under(inOwn, OWN[0])) return inOwn;
     const dir = [abs, inCorpora].find((c) => OWN.includes(path.dirname(c)) || (path.dirname(c) === path.join(CORPORA, "reference", "text") && /\.txt$/i.test(c)));
-    return (dir && ownFile(path.basename(dir))) || gutenbergFile(x);
+    // A book written as a folder and its slug ("<author - title>/<slug>.txt" for "<author - title> [<slug>.txt";
+    // national-syndicalism, 2026-12-30).
+    const book = !dir && [abs, inCorpora].find((c) => OWN.includes(path.dirname(path.dirname(c))) && !fs.existsSync(path.dirname(c)));
+    return (dir && ownFile(path.basename(dir))) || (book && bySlug(OWN, path.basename(book))) || gutenbergFile(x);
   }
   if (fs.existsSync(path.resolve(ROOT, x))) return undefined;
   // A saved source named without its .txt (athenian-democracy, 2026-11-30: "sep-ancient-political").
@@ -663,12 +666,20 @@ if (!PEOPLE && !hasColor) TOOLS.set_color = {
   },
 };
 
+// The whole text of each UN speech a lookup showed a passage of (or listed, when it gave no keyword): the lookup prints
+// about 300 characters around the word, and a quote reaching past them was refused though the speech holds it
+// (cyril-ramaphosa, nawaz-sharif, 2026-12-30). A speech only listed beside others' passages isn't added.
+function unSpeeches(text) {
+  const rows = text.split("\n"), listed = rows.map((l, i) => [/(\/\S.*\/ungdc\/TXT\/.+\.txt)\s*$/.exec(l), /^ {4}\d{4}: \.\.\./.test(rows[i + 1] || "")]).filter(([m]) => m);
+  const shown = listed.some(([, p]) => p) ? listed.filter(([, p]) => p) : listed;
+  return shown.slice(0, 40).map(([m]) => { try { return `\n== ${path.basename(m[1])}\n${fs.readFileSync(m[1], "utf8")}\n`; } catch { return ""; } }).join("");
+}
 if (CHECK) {
   for (const k of Object.keys(TOOLS)) if (!CHECK_TOOLS.includes(k)) delete TOOLS[k];
   const corpus = TOOLS.corpus.call;
   TOOLS.corpus = { ...TOOLS.corpus, call: async (input) => {
     const r = await corpus(input);
-    if (r && r.text && !r.error) fs.appendFileSync(DRAFT.replace(/\.json$/, ".corpus.txt"), `\n=== corpus ${input.tool} ${(input.args || []).join(" ")}\n${r.text}\n`);
+    if (r && r.text && !r.error) fs.appendFileSync(DRAFT.replace(/\.json$/, ".corpus.txt"), `\n=== corpus ${input.tool} ${(input.args || []).join(" ")}\n${r.text}\n${input.tool === "ungdc" ? unSpeeches(r.text) : ""}`);
     return r;
   } };
   TOOLS.mark_done = { description: "Marks the check finished, once every answer has a verdict (the answers tool lists none left). Then end your turn.", schema: {},

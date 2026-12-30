@@ -215,6 +215,8 @@ function forms(n) {
   const t = n.trim();
   if (!t) return [];
   const out = [t, `${t}s`];
+  // "Strongman": "strongmen" (political-strongman, 2026-12-30: two studies of strongmen "never named" it).
+  if (/[a-z]{3}man$/.test(t)) out.push(t.replace(/man$/, "men"));
   const m = t.match(/^(.*?)ism$/);
   if (m && m[1].length >= 3) for (const e of ["isms", "ist", "ists", "istic", "ian", "ians", "i"]) out.push(m[1] + e);
   // Spanish, Italian, Portuguese, French and German names: "zapatismo", "zapatista" (Brandon, 2026-11-26).
