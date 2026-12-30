@@ -47,12 +47,12 @@
 //       and validate.js errors go back to the same session to fix (FIX).
 //  3. Integrate (under a lock shared by all lanes): validate (errors go back to the
 //     session to fix), drop sources the audit never uses (scripts/cleanup.js), move the draft into audits/, merge an ideology's color, commit with no attribution
-//     line. Site data is rebuilt (build, test, commit) only before a push; pushes go out at most every PUSH_MINUTES
-//     across all lanes, and when the last running driver stops.
+//     line. Pushes go out at most every PUSH_MINUTES across all lanes, and when the last running driver stops. Site
+//     data is rebuilt (build, test, commit) before a push at most every BUILD_HOURS, and at that last one.
 // Before each person not yet started: their books (prefetch-books.js --id; a person with wanted works is held 14 days).
-// Between subjects: for people, triage.js every TRIAGE_EVERY people; for ideologies, statement-signal.js --apply once, when the lane stops (Brandon, 2026-11-20: it takes
+// Between subjects: for people, triage.js every TRIAGE_EVERY people; for ideologies, statement-signal.js --apply once, when the last lane stops (Brandon, 2026-11-20: it takes
 // about 9 minutes inside the integrate lock, so running it every 5 ideologies slowed both lanes by about a fifth; since
-// 2026-11-23 it takes about half a minute, refits in parallel), skipped when another lane's is already waiting or running.
+// 2026-11-23 it takes about half a minute, refits in parallel).
 // Log: scratchpad/lane-out/<lane>/driver.log, one line per step; integrated subjects in INTEGRATED.txt.
 // What a session sees and doesn't is listed in SESSION.md: change it with any change to what a session gets.
 const { spawn, spawnSync, execFileSync } = require("child_process");
@@ -102,7 +102,7 @@ if (!["codex", "claude"].includes(ENGINE) || !["people", "ideologies", "both"].i
 }
 // A lane on both kinds sets PEOPLE to the kind of the subject in hand (nextSubject, checkLoop).
 let PEOPLE = KIND === "people";
-const PUSH_MINUTES = 60, TRIAGE_EVERY = 5, FIX_ROUNDS = 3;
+const PUSH_MINUTES = 60, BUILD_HOURS = 6, TRIAGE_EVERY = 5, FIX_ROUNDS = 3;
 const deadline = UNTIL ? (() => { const d = new Date(); d.setHours(+UNTIL.slice(0, 2), +UNTIL.slice(3), 0, 0); return d.getTime(); })() : Infinity;
 const timeLeft = () => Date.now() < deadline;
 // Graceful stop: touch scratchpad/lane-out/<lane>/STOP (this lane) or scratchpad/lane-out/STOP (every lane). The
@@ -819,13 +819,21 @@ const sinceLastPush = () => { try { return Date.now() - fs.statSync(LAST_PUSH).m
 const unpushed = () => git("rev-list", "--count", "origin/main..HEAD").stdout.trim() !== "0";
 const pushDue = (force) => unpushed() && (force || sinceLastPush() >= PUSH_MINUTES * 60000);
 const maybePush = () => { if (pushDue(false)) locked(() => push(false)); };
+// A driver on its way out has listed its pid in .leaving (finish()) and no longer counts as running.
+const LEAVING = path.join(LANES, ".leaving");
+const leaving = () => { try { return fs.readFileSync(LEAVING, "utf8").split("\n").filter(Boolean); } catch { return []; } };
 const otherDrivers = () => fs.readdirSync("/proc").some((p) => {
-  if (!/^\d+$/.test(p) || +p === process.pid) return false;
+  if (!/^\d+$/.test(p) || +p === process.pid || leaving().includes(p)) return false;
   try { const a = fs.readFileSync(`/proc/${p}/cmdline`, "utf8").split("\0"); return /(^|\/)node$/.test(a[0]) && /(^|\/)scripts\/lane\.js$/.test(a[1] || "") && !a.includes("--dry"); } catch { return false; }
 });
-// Site data is rebuilt once before each push, not after every audit (Brandon, 2026-11-28: build and test took about 100
-// seconds inside the lock per audit, which capped all lanes together at about 36 audits an hour; data.js running up to
-// an hour behind the audits is fine). A kind is rebuilt when its inputs changed since its last build (.last-build-*).
+// Site data isn't rebuilt after every audit (Brandon, 2026-11-28: build and test took about 100 seconds inside the lock
+// per audit, which capped all lanes together at about 36 audits an hour; data.js running behind the audits is fine), nor
+// before every push (2026-12-30: a build grows with the audits and had reached several minutes an hour): at most
+// every BUILD_HOURS across lanes, and when the last driver stops. Timed from the last try, not the last success
+// (.last-build-try): a build whose tests failed was thrown away and run again at each push, 50 times over one slow
+// pick. A kind is rebuilt when its inputs changed since its last build (.last-build-*).
+const BUILD_TRY = path.join(LANES, ".last-build-try");
+const buildDue = () => { try { return Date.now() - fs.statSync(BUILD_TRY).mtimeMs >= BUILD_HOURS * 3600000; } catch { return true; } };
 const BUILT = (kind) => path.join(LANES, `.last-build-${kind}`);
 const INPUTS = { ideologies: ["audits/profiles", "audits/ideology-colors.json", "audits/key-figure-claims.json", "statements.json"], people: ["audits/people"] };
 const changedSince = (kind) => {
@@ -842,7 +850,7 @@ function rebuildData() {
 }
 function push(force) {
   if (!pushDue(force)) return;
-  rebuild();
+  if (buildDue()) rebuild();
   git("fetch", "-q", "origin");
   // --autostash: someone else's uncommitted edits in this checkout (the integrator recording books, 2026-11-20) are
   // set aside for the rebase and put back, instead of failing every push. If putting them back conflicts, git keeps
@@ -857,6 +865,7 @@ function push(force) {
 const GENERATED = ["data.js", "people.js", "img", "audits/lines.json", "audits/statements/texts.json", "audits/share-slots.json", "audits/people-catalog.json", "audits/catalog.json"];
 // people: only people.js; images: also fetch thumbnails first (scripts/images.js, both kinds), as people lanes always have.
 function buildAndCommit(message, extra = [], people = PEOPLE, images = PEOPLE) {
+  fs.writeFileSync(BUILD_TRY, `${new Date().toISOString()}\n`);
   const build = [...(images ? [["scripts/images.js"]] : []), people ? ["scripts/build.js", "--people"] : ["scripts/build.js"]];
   for (const b of build) { const r = run("node", b); if (r.status) return `build failed: ${failure(r.stderr || r.stdout)}`; }
   const t = run("node", ["test.js", ...(people ? ["--people"] : [])]);
@@ -964,34 +973,38 @@ function refitTriage() {
     if (failed) log(`triage: ${failed}`);
   });
 }
-// One signal step at a time across lanes: a lane whose step finds another lane's step already waiting for the lock or
-// running skips its own. That step takes the lock after this lane's last integration, so it covers these audits too.
-// Back-to-back runs on the same audits flip borderline statements back and forth (lanes stopped one after another,
-// 2026-11-25: seven signal commits in 20 minutes). The marker holds the owner's pid; a dead owner's marker is taken over.
-const SIGNAL_MARK = path.join(LANES, ".signal.pending");
-const alive = (pid) => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === "EPERM"; } };
-function signal() {
-  try { fs.writeFileSync(SIGNAL_MARK, String(process.pid), { flag: "wx" }); } catch {
-    const owner = +fs.readFileSync(SIGNAL_MARK, "utf8").trim() || 0;
-    if (owner && alive(owner)) { log(`signal: skipped; another lane's signal step (pid ${owner}) covers these audits`); return; }
-    fs.writeFileSync(SIGNAL_MARK, String(process.pid));
-  }
-  try { signalStep(); } finally { try { if (+fs.readFileSync(SIGNAL_MARK, "utf8") === process.pid) fs.unlinkSync(SIGNAL_MARK); } catch {} }
-}
-// Skipped when the local HEAD is already a signal commit: no audit landed since, so the step would only re-run on the
-// same audits (Brandon, 2026-11-28: two signal commits in a row, 3d151586c on fc156f9f9). Local HEAD, not origin's.
-const SIGNAL_SUBJECT = "Statements: promote/demote by signal on the real lines";
-function signalStep() {
+// The end of a driver's run. The last driver to stop runs the signal step, the site build and the push for all of them;
+// one that stops while others run leaves these to them (2026-12-30: three lanes stopping together each ran the signal
+// step's build and tests, then a build before the push). Decided inside the lock, and a driver leaving lists its pid
+// there, so of two stopping together the second still counts itself last.
+function finish() {
   locked(() => {
-    if ((git("log", "-1", "--format=%s").stdout || "").trim() === SIGNAL_SUBJECT) { log("signal: skipped; the last commit is already a signal step"); return; }
-    const r = timed("signal", () => run("node", ["scripts/statement-signal.js", "--apply"]));
-    const tail = (r.stdout || "").trim().split("\n").filter((l) => /^(Promoted|Demoted)/.test(l));
-    log(`signal: ${r.status ? `failed: ${failure(r.stdout + r.stderr)}` : tail.join("; ") || (r.stderr || "").trim().split("\n").pop()}`);
-    if (git("diff", "--quiet", "--", "statements.json").status) {
-      const why = buildAndCommit(`${SIGNAL_SUBJECT}\n\n${tail.join("\n")}`, ["statements.json"]);
-      if (why) { git("checkout", "--", "statements.json"); log(`signal: ${why}; statements.json restored`); }
-    }
+    if (otherDrivers()) { push(false); fs.appendFileSync(LEAVING, `${process.pid}\n`); return; }
+    fs.rmSync(LEAVING, { force: true });
+    PEOPLE = false;
+    signalStep();
+    rebuild(); // also when every audit is already pushed: pushes between builds leave the site data behind
+    push(true);
   });
+}
+// A pid listed by an earlier run (its last driver was killed, or the machine restarted) may be this driver's now.
+function startRun() { if (leaving().includes(String(process.pid))) locked(() => fs.rmSync(LEAVING, { force: true })); }
+// Skipped when no ideology audit or statement changed since the last signal step: it would only re-run on the same
+// audits and flip borderline statements back and forth (Brandon, 2026-11-28: two signal commits in a row, 3d151586c on
+// fc156f9f9; 2026-11-25: seven in 20 minutes). .last-signal holds the commit it last ran on.
+const SIGNAL_SUBJECT = "Statements: promote/demote by signal on the real lines", LAST_SIGNAL = path.join(LANES, ".last-signal");
+function signalStep() {
+  let base = ""; try { base = fs.readFileSync(LAST_SIGNAL, "utf8").trim(); } catch {}
+  if (!base || git("cat-file", "-e", `${base}^{commit}`).status) base = git("log", "-1", "--format=%H", `--grep=^${SIGNAL_SUBJECT}`).stdout.trim();
+  if (base && git("rev-list", "--count", `${base}..HEAD`, "--", "audits/profiles", "statements.json").stdout.trim() === "0") { log("signal: skipped; no ideology audit since the last signal step"); return; }
+  const r = timed("signal", () => run("node", ["scripts/statement-signal.js", "--apply"]));
+  const tail = (r.stdout || "").trim().split("\n").filter((l) => /^(Promoted|Demoted)/.test(l));
+  log(`signal: ${r.status ? `failed: ${failure(r.stdout + r.stderr)}` : tail.join("; ") || (r.stderr || "").trim().split("\n").pop()}`);
+  if (git("diff", "--quiet", "--", "statements.json").status) {
+    const why = buildAndCommit(`${SIGNAL_SUBJECT}\n\n${tail.join("\n")}`, ["statements.json"]);
+    if (why) { git("checkout", "--", "statements.json"); log(`signal: ${why}; statements.json restored`); return; }
+  }
+  if (!r.status) fs.writeFileSync(LAST_SIGNAL, `${git("rev-parse", "HEAD").stdout.trim()}\n`);
 }
 
 // ---- check lane (--check) ----
@@ -1136,7 +1149,8 @@ function nextCheckAnyKind() {
   return null;
 }
 async function checkLoop() {
-  let count = 0, ideologies = 0;
+  let count = 0;
+  startRun();
   log(`check lane ${LANE} (claude, ${CLAUDE_MODEL}, ${EFFORT} effort, ${KIND}) started${UNTIL ? `, until ${UNTIL}` : ""}`);
   maybePush();
   while (timeLeft()) {
@@ -1154,12 +1168,9 @@ async function checkLoop() {
     integrated.add(id);
     log(`done ${id} (${done}), ${placement(id)}`);
     count++;
-    if (!PEOPLE) ideologies++;
     maybePush();
   }
-  PEOPLE = false;
-  if (ideologies) signal();
-  if (pushDue(true)) locked(() => push(!otherDrivers()));
+  finish();
   log("driver finished");
   process.exit(0);
 }
@@ -1184,7 +1195,8 @@ if (SHOW_MESSAGES) {
 }
 if (CHECK) checkLoop();
 else (async () => {
-let count = 0, people = 0, ideologies = 0;
+let count = 0, people = 0;
+startRun();
 log(`lane ${LANE} (${ENGINE}, ${ENGINE === "claude" ? CLAUDE_MODEL : MODEL || "codex default"}, ${EFFORT} effort, ${KIND}) started${UNTIL ? `, until ${UNTIL}` : ""}`);
 maybePush();
 if (KIND !== "ideologies") refitTriage();
@@ -1278,14 +1290,11 @@ while (timeLeft()) {
   integrated.add(id);
   log(`done ${id} (${name}): ${result}${rounds ? ` [${rounds} fix round${rounds > 1 ? "s" : ""}]` : ""}`);
   count++;
-  if (PEOPLE) people++; else ideologies++;
+  if (PEOPLE) people++;
   if (PEOPLE && people % TRIAGE_EVERY === 0) refitTriage();
   maybePush();
 }
-PEOPLE = false;
-if (ideologies) signal();
-// The last driver to stop pushes everything; one that stops while others run leaves it to them.
-if (pushDue(true)) locked(() => push(!otherDrivers()));
+finish();
 log("driver finished");
 process.exit(0);
 })();

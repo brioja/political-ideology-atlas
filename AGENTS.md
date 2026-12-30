@@ -7,7 +7,7 @@ agents too. This file adds what matters when running audits.
 
 - **Audits run as lanes:** `node scripts/lane.js --engine codex|claude [--kind people|ideologies]` (both kinds without `--kind`) runs one session per
   subject following [audits/PROMPT_LANE.md](audits/PROMPT_LANE.md) and integrates each finished audit itself
-  (validate, move into `audits/`, commit; the site build and test run once before each batched push). What a session sees and doesn't: [SESSION.md](SESSION.md). One session per subject does the whole audit (an ideology's scope included) from local texts and the web. Before it, the driver takes Wikipedia citations and sources not tied to the subject out of the answers (`scripts/cleanup.js` dropFailing), and the session sees each statement's text alone, never the site's agree/disagree explanations or notes (`.claude/hooks/statement-text-only.js`). Before each person it checks their books (one with wanted works waits 14 days for the maintainer to look); between subjects it runs the triage and signal steps. Lanes write only their own drafts, in `scratchpad/lane-out/<lane>/`, never into `audits/`.
+  (validate, move into `audits/`, commit; the site build and test run before a push at most every 6 hours, and once when the last lane stops). What a session sees and doesn't: [SESSION.md](SESSION.md). One session per subject does the whole audit (an ideology's scope included) from local texts and the web. Before it, the driver takes Wikipedia citations and sources not tied to the subject out of the answers (`scripts/cleanup.js` dropFailing), and the session sees each statement's text alone, never the site's agree/disagree explanations or notes (`.claude/hooks/statement-text-only.js`). Before each person it checks their books (one with wanted works waits 14 days for the maintainer to look); between subjects it runs the triage and signal steps. Lanes write only their own drafts, in `scratchpad/lane-out/<lane>/`, never into `audits/`.
   The serial-audits workflow it replaced was removed 2026-11-20 (Brandon): the lanes did all it did, and the subject
   lanes left for it went unaudited while it wasn't running.
 - **Check lanes:** `node scripts/lane.js --check [--kind people|ideologies]` (shell: `lane-check`; a person and an ideology in turn without `--kind`) runs
@@ -117,4 +117,4 @@ agents too. This file adds what matters when running audits.
   `audits/statements/STANDARD.md`; `node scripts/statements-check.js` lists them as Ready), and
   demote an active statement that loses it (`node scripts/statement-signal.js`). Brandon, 2026-11-05.
   An audit written before a promotion counts that statement as null until its next pass. Lanes run
-  `statement-signal.js --apply` once, when they stop.
+  `statement-signal.js --apply` once, when the last one stops.
