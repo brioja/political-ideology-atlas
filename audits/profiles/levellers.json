@@ -80,15 +80,6 @@
       "usedFor": "Account of the movement, its press demand and its disclaimer of levelling estates"
     },
     {
-      "id": "s6",
-      "kind": "reference",
-      "evidence": "words",
-      "title": "Col. Thomas Rainborowe: 'The poorest he that is in England hath a right to live as the greatest he'",
-      "author": "Stephen Roberts, The History of Parliament",
-      "url": "https://historyofparliament.com/2013/04/18/col-thomas-rainborowe/",
-      "usedFor": "Rainborowe and the call for a universal male franchise"
-    },
-    {
       "id": "s7",
       "kind": "reference",
       "evidence": "words",
@@ -272,7 +263,7 @@
     "domination-women-nature": {"value":null,"sources":[],"rationale":""},
     "drastic-climate-action": {"value":null,"sources":[],"rationale":""},
     "duties-before-rights": {"value":null,"sources":[],"rationale":""},
-    "dynastic-succession": {"value":-2,"rationale":"Milner (s9): the Remonstrance demanded \"the abolition of the monarchy and the House of Lords\"; the Levellers' programme ended hereditary rule.","sources":["s9"]},
+    "dynastic-succession": {"value":-2,"sources":["s9"],"rationale":"Milner reports that the Remonstrance of Many Thousand Citizens demanded abolition of the monarchy and the House of Lords, so the programme rejects rule by a hereditary monarch; it does not say the programme ended hereditary rule in general."},
     "economic-freedom": {"value":null,"sources":[],"rationale":""},
     "economic-self-sufficiency": {"value":null,"sources":[],"rationale":""},
     "economy-in-majority-hands": {"value":null,"sources":[],"rationale":""},
@@ -367,7 +358,7 @@
     "indigenous-internal-justice": {"value":null,"sources":[],"rationale":""},
     "indigenous-land-authority": {"value":null,"sources":[],"rationale":""},
     "indigenous-political-leadership": {"value":null,"sources":[],"rationale":""},
-    "indirect-election": {"value":-2,"rationale":"Agreement (s1): \"the people shall of course, chuse a Parliament once every year\"; the Petition (s2): \"all the Free-born people have freely elected their\" Representers in Parliament.","sources":["s1","s2"]},
+    "indirect-election": {"value":0,"sources":["s1","s2"],"rationale":"The Agreement has the people elect Parliament directly, but the Petition has chosen parish Representatives elect the sheriffs, justices and other county ministers of justice, so the sources lean both ways."},
     "individual-pension-accounts": {"value":null,"sources":[],"rationale":""},
     "individual-rights-only": {"value":null,"sources":[],"rationale":""},
     "industrial-civilization-disaster": {"value":null,"sources":[],"rationale":""},
@@ -445,7 +436,7 @@
     "municipal-property": {"value":null,"sources":[],"rationale":""},
     "mutual-intelligibility-defines-language": {"value":null,"sources":[],"rationale":""},
     "nation-first": {"value":null,"sources":[],"rationale":""},
-    "national-church-status": {"value":-2,"rationale":"Agreement (s1): \"it shall not be in their power to impose Ministers upon any\"; Petition (s2) asks that statutes \"injoyning all to hear the Book of Common\" be repealed; EBSCO (s7): the Levellers rejected \"to impose a Presbyterian theocracy or national church\"; Milner (s9): \"the abolition of all tithes and tolls\".","sources":["s1","s2","s7","s9"]},
+    "national-church-status": {"value":-1,"sources":["s7","s1","s2"],"rationale":"The Agreement gives no special office or legal status for any religion and ends compulsory maintenance of ministers, and EBSCO says the Levellers rejected a national church; but the January 1648 Petition, as Wolfe notes, did not seek abolition of the state church, so the sources lean against this status only in part."},
     "national-cultural-autonomy": {"value":null,"sources":[],"rationale":""},
     "national-law-over-international": {"value":null,"sources":[],"rationale":""},
     "national-mission": {"value":null,"sources":[],"rationale":""},
@@ -537,7 +528,7 @@
     "property-franchise": {"value":-2,"rationale":"Agreement (s1) gives the vote to \"all men of the age of one and twenty yeers and upwards\" with no property qualification; the Petition (s2) excludes only those \"under 21 years of age, or servants, or beggers\".","sources":["s1","s2"]},
     "property-fundamental": {"value":2,"rationale":"Agreement (s1): no Representative may \"nor level mens Estates, destroy Propriety, or make all things Common\", on pain of High Treason.","sources":["s1"]},
     "property-sabotage-justified": {"value":null,"sources":[],"rationale":""},
-    "property-serves-common-good": {"value":-1,"rationale":"The Agreement treats property as a security the representatives may not touch, not as a holding justified by its service to the common good.","sources":["s1"]},
+    "property-serves-common-good": {"value":null,"sources":[],"rationale":""},
     "proportional-representation": {"value":null,"sources":[],"rationale":""},
     "protect-kin-minorities": {"value":null,"sources":[],"rationale":""},
     "public-access-to-information": {"value":1,"rationale":"Petition (s2): the accounts are to \"publish their Accompts every moneth\" and be \"open to the view of all men\".","sources":["s2"]},
@@ -707,7 +698,7 @@
     "unions-run-economy": {"value":null,"sources":[],"rationale":""},
     "universal-healthcare": {"value":null,"sources":[],"rationale":""},
     "universal-morality": {"value":null,"sources":[],"rationale":""},
-    "universal-suffrage": {"value":1,"rationale":"Agreement (s1): the vote goes to \"all men of the age of one and twenty yeers and upwards\" except servants and alms-receivers; Rainborowe (s6) was the figure at Putney \"to call for universal male franchise\"; EBSCO (s7): the Levellers demanded \"universal male suffrage\"; Milner (s9): the Levellers \"demanded a form of universal suffrage but did not include hired labourers\".","sources":["s1","s6","s7","s9"]},
+    "universal-suffrage": {"value":0,"sources":["s7","s9","s1","s11"],"rationale":"The Levellers' sources demand universal male suffrage, but the Agreement and Curelly's account limit the vote to men, so the statement 'every adult citizen' is supported in part and contradicted in part."},
     "unjust-law-not-binding": {"value":1,"rationale":"Agreement (s1): \"all Laws made, or that shall be made contrary to any part of this Agreement, are\" declared \"null and void\".","sources":["s1"]},
     "unlimited-reelection": {"value":null,"sources":[],"rationale":""},
     "unpaid-domestic-work-exploitation": {"value":null,"sources":[],"rationale":""},
@@ -808,6 +799,16 @@
           "quote": "Under the changed circumstances the Leveller party had to resort to the strategy of petitioning parliament. The “Earnest Petition'' of January 1648"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-30",
+      "kept": 72,
+      "changed": 4,
+      "nulled": 1
     }
   ]
 }
