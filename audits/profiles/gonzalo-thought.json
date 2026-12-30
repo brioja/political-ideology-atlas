@@ -147,7 +147,7 @@
     "death-penalty": {"value":null,"rationale":"","sources":[]},
     "decent-living-guarantee": {"value":null,"rationale":"","sources":[]},
     "decide-locally": {"value":null,"rationale":"","sources":[]},
-    "defeat-communism": {"value":-2,"rationale":"The party's aim is communism worldwide, so it opposes defeating it.","sources":["s1"]},
+    "defeat-communism": {"value":null,"sources":[],"rationale":""},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
     "defend-planned-state": {"value":null,"rationale":"","sources":[]},
     "defensive-jihad-duty": {"value":null,"rationale":"","sources":[]},
@@ -309,7 +309,7 @@
     "legalize-sex-work": {"value":null,"rationale":"","sources":[]},
     "limit-campaign-donations": {"value":null,"rationale":"","sources":[]},
     "limit-growth": {"value":null,"rationale":"","sources":[]},
-    "limit-guns": {"value":-1,"rationale":"The 1988 document praises Mao for taking \"más adelante que nadie el armamento general del pueblo\" (general armament of the people).","sources":["s1"]},
+    "limit-guns": {"value":-2,"sources":["s1"],"rationale":"The programme praises Mao for carrying the general armament of the people further than anyone, toward an armed sea of masses."},
     "limit-population": {"value":null,"rationale":"","sources":[]},
     "local-essentials-public": {"value":null,"rationale":"","sources":[]},
     "local-production": {"value":null,"rationale":"","sources":[]},
@@ -340,7 +340,7 @@
     "minority-veto": {"value":null,"rationale":"","sources":[]},
     "mixed-constitution": {"value":null,"rationale":"","sources":[]},
     "mixed-public-service-providers": {"value":null,"rationale":"","sources":[]},
-    "monarchy-legitimate": {"value":-2,"rationale":"The programme's goal is a People's Republic as a class front under the proletariat, with the exploiting classes' state demolished, which excludes a hereditary monarch.","sources":["s1"]},
+    "monarchy-legitimate": {"value":-1,"sources":["s1"],"rationale":"The programme names the state a People's Republic of Peru; it contains no statement on a hereditary monarchy or a ceremonial head of state."},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
     "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
@@ -404,7 +404,7 @@
     "patriotism-serves-workers": {"value":null,"rationale":"","sources":[]},
     "pay-for-effort": {"value":null,"rationale":"","sources":[]},
     "pay-off-national-debt": {"value":null,"rationale":"","sources":[]},
-    "people-in-arms": {"value":0,"rationale":"The text carries Lenin's popular militia further toward an armed sea of masses, yet also builds a separate new-type army under the Party, so the position points both ways.","sources":["s1"]},
+    "people-in-arms": {"value":1,"sources":["s1"],"rationale":"The programme develops Lenin's popular militia further toward the general arming of the people and an armed sea of the masses."},
     "person-over-state": {"value":null,"rationale":"","sources":[]},
     "personal-loyalty-rule": {"value":null,"rationale":"","sources":[]},
     "personal-possessions-private": {"value":null,"rationale":"","sources":[]},
@@ -440,7 +440,7 @@
     "promulgated-standing-laws": {"value":null,"rationale":"","sources":[]},
     "pronatalist-incentives": {"value":null,"rationale":"","sources":[]},
     "property-franchise": {"value":null,"rationale":"","sources":[]},
-    "property-fundamental": {"value":-2,"rationale":"Confiscation of imperialist, bureaucratic-capitalist and semi-feudal property is the democratic revolution's central programme.","sources":["s1"]},
+    "property-fundamental": {"value":-1,"sources":["s1"],"rationale":"The programme orders confiscation of imperialist, bureaucratic-capitalist and semi-feudal property for the new state, while respecting the property and rights of the national bourgeoisie."},
     "property-sabotage-justified": {"value":null,"rationale":"","sources":[]},
     "property-serves-common-good": {"value":null,"rationale":"","sources":[]},
     "proportional-representation": {"value":null,"rationale":"","sources":[]},
@@ -556,7 +556,7 @@
     "smash-state-machine": {"value":2,"rationale":"The first objective of the democratic revolution is to demolish the Peruvian state, its armed forces and its whole bureaucratic apparatus.","sources":["s1"]},
     "social-market-economy": {"value":null,"rationale":"","sources":[]},
     "socialism-needs-revolutionary-war": {"value":2,"rationale":"Violence is a universal law and people's war the proletariat's universal military theory; revolution in imperialist countries can only be conceived as revolutionary war.","sources":["s1","s2"]},
-    "socialism-needs-workers-power": {"value":1,"rationale":"The 1988 programme: \"sirva a construir el nuevo poder para el proletariado y el pueblo\" (building new power for the proletariat and the people).","sources":["s1"]},
+    "socialism-needs-workers-power": {"value":2,"sources":["s1"],"rationale":"The programme names power for the proletariat as the core of Maoism and says the dictatorship of the proletariat is needed to march toward communism."},
     "socialism-one-country": {"value":2,"rationale":"The text stresses world revolution as a unit, quoting 'we all enter communism or no one does', and ties power in Peru to proletarian power worldwide.","sources":["s1"]},
     "socialized-care": {"value":null,"rationale":"","sources":[]},
     "socialized-markets": {"value":null,"rationale":"","sources":[]},
@@ -701,6 +701,16 @@
     {
       "title": "El Diario: Interview with Chairman Gonzalo (1988), part I",
       "url": "https://cedema.org/digital_items/655"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-30",
+      "kept": 65,
+      "changed": 5,
+      "nulled": 1
     }
   ]
 }
