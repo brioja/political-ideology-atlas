@@ -170,6 +170,9 @@ const whole = (x) => [home(x), path.join(LIB, x), path.join(BOOKS, x), path.join
 const parts = (x) => {
   // Ids with spaces between them ("s15 s9 s14": blairism, ruhollah-khomeini, 2026-12-15).
   if (/^[a-z]\d+(?:[\s,;]+[a-z]\d+)+$/.test(String(x).trim())) return String(x).trim().split(/[\s,;]+/);
+  // So are named ids and saved files' names ("b2 sovereignty", "un2021 un2022": mario-draghi, 2026-12-30).
+  const words = String(x).trim().split(/[\s,;]+/);
+  if (words.length > 1 && !nearOne(String(x)) && words.every((w) => draftSources.some((d) => d.id === w) || whole(w) || whole(`${w}.txt`))) return words;
   const p = String(x).split(","), out = [];
   for (let i = 0; i < p.length; i++) {
     let j = p.length;
@@ -190,6 +193,11 @@ const nearFiles = (s) => {
   return own.length || !/\.txt$/i.test(s) ? own : lib.looseNames(listing(REFERENCE), s).map((n) => path.join(REFERENCE, n));
 };
 const near = nearFiles;
+// The names to use instead of an s-id the draft doesn't have yet, so no second call is needed to list them (2026-12-30).
+const savedNames = () => {
+  const names = [LIB, BOOKS].flatMap((d) => { try { return fs.readdirSync(d).filter((n) => /\.txt$/i.test(n)); } catch { return []; } });
+  return names.length ? `: ${names.slice(0, 15).join(" | ")}${names.length > 15 ? ` | ... (${names.length - 15} more: --files lists them)` : ""}` : " (none is saved yet: fetch_page saves one)";
+};
 const unsaved = [], unknownIds = [], noFile = [];
 // A draft's source id that isn't letter-and-number ("reform", "agri") is an id too, unless a file has that name
 // (chiang-ching-kuo, ron-johnson, 2026-12-09: 25 calls named such ids and got "no such file").
@@ -213,7 +221,8 @@ const resolve = (x, skipUnsaved = false) => [...new Set((whole(String(x)) ? [Str
       // A near name (a book is often named by the slug in its brackets): the files holding it, to pick from.
       const stem = stemOf(s), near = nearFiles(s);
       // One match in the subject's own folders is taken from 6 characters (dominion-theology, 2026-12-01: "James Aho").
-      if (near.length === 1 && stem.length >= 6) return near;
+      // A "*" says the name is cut short, so any length does ("Lee*", 2026-12-30).
+      if (near.length === 1 && (stem.length >= 6 || (stem.length >= 3 && /\*$/.test(s)))) return near;
       // A name that begins several saved files (a search API's pages, "hansard-api" for hansard-api-...-01683474.txt and its
       // siblings) is all of them (harriet-harman, 2026-12-11: refused, the session searched them one by one).
       const lead = near.filter((f) => path.basename(f).toLowerCase().startsWith(stem));
@@ -246,7 +255,7 @@ const resolve = (x, skipUnsaved = false) => [...new Set((whole(String(x)) ? [Str
   if (!bySid.has(s) && skipUnsaved && draftSources.length) { unknownIds.push(s); return []; }
   if (!bySid.has(s)) { console.error(draftSources.some((x) => x.id === s) ? `${s} is in the draft but has no saved copy${process.env.AUDIT_MODE === "check" ? ", and this session can't save one: judge the answer by its other sources" : " yet: save its page with fetch_page (a downloaded book with save_book), then search it"}` : draftSources.length ? `${s}: not a source in the draft (it has ${draftSources.map((x) => x.id).join(", ")}); a saved page or downloaded book not yet among them is named by its file name (--files lists them)`
     // 99 calls 2026-12-04..08 named s1, s2 ... before the draft had any source.
-    : `${s}: the draft has no sources yet, so no s-ids: name a saved text by its file name (--files lists them), or add the sources with set_fields first`); process.exit(1); }
+    : `${s}: the draft has no sources yet, so no s-ids: name a saved text by its file name${savedNames()}, or add the sources with set_fields first`); process.exit(1); }
   return bySid.get(s);
 }))];
 // A file is named by its source id, by its name alone if it's in the subject's library or books folder, else by path.

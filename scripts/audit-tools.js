@@ -544,7 +544,12 @@ const TOOLS = {
       // A reference-library book named by its file name alone (mike-pence, kurt-vonnegut, bertrand-russell,
       // ludwig-wittgenstein 2026-12-10/11: "isn't a downloaded book" for a file in reference/text/).
       const inRef = file && !/[\/~]/.test(file) && [path.join(CORPORA, "reference", "text", file), path.join(CORPORA, "reference", file)].map(sameName).find((f) => fs.existsSync(f));
-      const abs = (inMarxists && fs.existsSync(inMarxists) && inMarxists) || ownFile(file) || inRef || readable(file || "");
+      // A Project Gutenberg text by its number (religion-of-humanity, 2026-12-30: "53799"), and a book whose bracket slug
+      // was cut to a few letters ("social.txt" for "... [social.txt": female-education, 2026-12-30).
+      const oneIn = (d, test) => { try { const n = fs.readdirSync(d).filter(test); return n.length === 1 ? path.join(d, n[0]) : undefined; } catch { return undefined; } };
+      const cutSlug = file && OWN.slice(1).map((d) => oneIn(d, (n) => n.toLowerCase().endsWith(`[${path.basename(file).toLowerCase().replace(/\.txt$/, "")}.txt`))).find(Boolean);
+      const found = (inMarxists && fs.existsSync(inMarxists) && inMarxists) || ownFile(file) || inRef || readable(file || "");
+      const abs = found && fs.existsSync(found) ? found : gutenbergFile(file || "", true) || cutSlug || found;
       // Any downloaded book, whichever subject's folder it landed in (german-nationalism, 2026-12-01: Kohn's
       // Nationalism, downloaded for nationalism), and a marxists.org text from the local corpus, cited by its
       // marxists.org page (christian-communism, 2026-12-01: fetch_page sends marxists.org to the corpus), and a Project

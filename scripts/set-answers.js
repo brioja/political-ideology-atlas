@@ -164,10 +164,11 @@ if (listFile !== draftPath && fs.existsSync(listFile)) {
   // The first theme left, to search next.
   const at = kept.findIndex((l) => /^## /.test(l)), end = kept.findIndex((l, i) => i > at && /^## /.test(l));
   // At most NEXT_MAX of them (african-socialism, 2026-12-02: a theme of 130 statements, about 3,500 tokens, came back
-  // after every call); the statements tool lists the rest.
+  // after every call); the statements tool lists the rest. The call is spelled out, as after a compaction this hint was
+  // taken for the statements tool's own output (environmental-justice, 2026-12-30: part 1 never asked for).
   const theme = kept.slice(at, end > -1 ? end : undefined).filter((l) => l.trim()), NEXT_MAX = 25;
   const more = theme.length - 1 - NEXT_MAX;
-  if (at > -1) next = `\n\nNext to search:\n${theme.slice(0, NEXT_MAX + 1).join("\n")}${more > 0 ? `\n(${more} more in this theme: the statements tool)` : ""}${end > -1 ? `\n(the other themes, ${kept.slice(end).filter((l) => /^## /.test(l)).map((l) => l.slice(3).trim()).join(", ")}: the statements tool)` : ""}`;
+  if (at > -1) next = `\n\nNext to search:\n${theme.slice(0, NEXT_MAX + 1).join("\n")}${more > 0 ? `\n(${more} more in this theme: call the statements tool with part 1)` : ""}${end > -1 ? `\n(the other themes, ${kept.slice(end).filter((l) => /^## /.test(l)).map((l) => l.slice(3).trim()).join(", ")}: the statements tool lists them all, part 1 and then part 2)` : ""}`;
 }
 // A replaced answer is printed in full: it is out of the draft, and the session may want to merge it into the new one.
 // Each answer written over an earlier one is printed in full with the sources it no longer cites and their tags

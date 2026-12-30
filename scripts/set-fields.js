@@ -68,6 +68,16 @@ if (Array.isArray(patch.missingStatements)) patch.missingStatements = patch.miss
   if (q && typeof q === "object" && typeof q.text !== "string") { const { quote, q: qq, passage, id, ...rest } = q; const text = quote || qq || passage; return text ? { text, ...rest, source: q.source || id || one } : q; }
   return q;
 }) });
+// A work not found given as { title, placesTried: ["place: what was done"] } is { work, tried: [{ where, how }] }
+// (examples-of-totalitarian-regimes, 2026-12-30).
+if (Array.isArray(patch.notFound)) patch.notFound = patch.notFound.map((e) => {
+  if (!e || typeof e !== "object" || Array.isArray(e)) return e;
+  const { title, placesTried, ...rest } = e, tried = rest.tried ?? placesTried;
+  return { ...rest, ...(rest.work ?? title ? { work: rest.work ?? title } : {}), ...(tried !== undefined ? { tried: !Array.isArray(tried) ? tried : tried.map((t) => {
+    const m = typeof t === "string" && /^(.+?):\s+(.+)$/s.exec(t);
+    return m ? { where: m[1], how: m[2] } : t;
+  }) } : {}) };
+});
 const next = JSON.parse(JSON.stringify(draft)), problems = [];
 for (const [k, v] of Object.entries(patch)) {
   // null removes a field (analytical-feminism, 2026-11-29: a refused notIdeasOfWhatSocietyShouldBe record had no way out).
