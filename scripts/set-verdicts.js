@@ -19,7 +19,7 @@
 const HELP = `- \`node scripts/set-verdicts.js <draft> <file | ->\` records verdicts on the answers being checked, as a JSON array of
   {"id", "verdict", "value", "quotes": [{"source", "quote"}], "note"}. "keep": quotes from the sources the answer
   cites that settle the statement at its value. "change": the value a source settles it at (the same value if the
-  source isn't one the answer cites, or if the rationale is wrong), quotes from any of the audit's sources, and the new rationale as "note". "null": no "value"; "note" says why no passage in the cited sources settles it (the note goes in the commit's log, and the answer becomes null with an empty rationale, as the audit rules want).
+  source isn't one the answer cites, or if the rationale is wrong), quotes from any of the audit's sources, and the new rationale as "note". "null": no "value"; "note" says in 20 characters or more why no passage in the cited sources settles it (the note goes in the commit's log, and the answer becomes null with an empty rationale, as the audit rules want).
   A "change" note names no source id but the quotes' own, and states only the evidence (no "inferred", no "no evidence").
   For a person, its quotes come from actions or from words, not both: actions win (record over words).
   Each quote is checked against the source's saved copy. A verdict that fails a check is refused and listed; the others
@@ -135,7 +135,9 @@ if (require.main === module) {
   Object.assign(all, out);
   fs.writeFileSync(verdictsPath(draftPath), JSON.stringify(all, null, 1) + "\n");
   const left = writeList(draftPath);
-  console.log(`${Object.keys(out).length} verdict(s) written${replaced.length ? ` (replacing ${replaced.join(", ")})` : ""}; ${left} answer(s) left to check.${refused ? `\n\n${refused}` : ""}`);
+  // A keep's note was dropped without a word (2026-12-28).
+  const keptNotes = Object.entries(out).filter(([, x]) => x.verdict === "keep" && x.note).map(([k]) => k);
+  console.log(`${Object.keys(out).length} verdict(s) written${replaced.length ? ` (replacing ${replaced.join(", ")})` : ""}; ${left} answer(s) left to check.${keptNotes.length ? `\nA "keep" leaves the answer as it is, its rationale too: the note on ${keptNotes.join(", ")} isn't applied. If the rationale is wrong, send "change" at the same value with the new rationale as "note".` : ""}${refused ? `\n\n${refused}` : ""}`);
   if (left) {
     const text = fs.readFileSync(listPath(draftPath), "utf8").split("\n"), m = text.findIndex((l) => l.startsWith("## "));
     const next = text.slice(m).join("\n").split(/\n(?=\S+: )/).slice(0, 11).join("\n");

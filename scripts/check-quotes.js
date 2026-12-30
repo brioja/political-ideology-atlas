@@ -76,7 +76,11 @@ function checker(id, draft, corpusFile) {
     const words = q.split(" ");
     let n = 0;
     while (n < words.length && t.includes(` ${words.slice(0, n + 1).join(" ")}`)) n++;
-    return `not in the saved copy; its first ${n} of ${words.length} words are${n < words.length ? `, then "${words.slice(n, n + 6).join(" ")}" doesn't follow` : ""}`;
+    // What the copy has there instead, so an OCR slip or a dropped word is seen without another call (nick-fuentes,
+    // 2026-12-27: quotes were cut down to a line, as the break couldn't be seen).
+    const at = n >= 3 && n < words.length ? t.indexOf(` ${words.slice(0, n).join(" ")}`) : -1, start = at < 0 ? 0 : at + 1 + words.slice(0, n).join(" ").length;
+    const goesOn = at < 0 ? "" : t.slice(start, start + 90).replace(/\s\S*$/, "").trim();
+    return `not in the saved copy; its first ${n} of ${words.length} words are${n < words.length ? `, then "${words.slice(n, n + 6).join(" ")}" doesn't follow${goesOn ? `: the copy goes on "${goesOn}"` : ""}` : ""}`;
   };
   return check;
 }
@@ -92,9 +96,14 @@ if (require.main === module) {
   // begins with one of the draft's ids (joe-biden, 2026-12-16: every line refused, ids and all).
   const text = fs.readFileSync(input === "-" ? 0 : input, "utf8"), ids = new Set((JSON.parse(fs.readFileSync(draftPath, "utf8")).sources || []).map((s) => s.id));
   let lines = text.split("\n");
-  if (/^\s*[[{]/.test(text)) try { lines = [JSON.parse(text)].flat().flatMap((x) => x.quotes || [x]).map((q) => `${q.source || q.id}\t${String(q.quote || q.text || "").replace(/\s+/g, " ")}`); } catch {}
+  if (/^\s*[[{]/.test(text)) try { lines = [JSON.parse(text)].flat().flatMap((x) => x.quotes || [x]).map((q) => typeof q === "string" ? q : `${q.source || q.id}\t${String(q.quote || q.text || "").replace(/\s+/g, " ")}`); } catch {}
+  // A list of strings that isn't quite JSON (a tab inside the strings) is read one string a line, and a line's own mark
+  // before the id (">", "-", "*") is dropped (malcolm-x, 2026-12-27: right quotes were "not a source in the draft").
+  if (/^\s*\[\s*"/.test(text) && lines.join("\n") === text) lines = text.trim().replace(/^\[\s*"|"\s*\]$/g, "").split(/"\s*,\s*"/);
   lines.forEach((l, i) => {
     if (!l.trim() || l.startsWith("#")) return;
+    const marked = /^\s*(?:[>*\-•]\s*|["'`])([A-Za-z][\w-]*)(?=\\?t|[\s:])/.exec(l);
+    if (marked && ids.has(marked[1])) l = l.slice(l.indexOf(marked[1]));
     if (!l.includes("\t")) { const m = /^\s*(?:\\t)?([A-Za-z][\w-]*)(?:\\t|\s*:\s*|\s+)(.+)$/.exec(l); if (m && ids.has(m[1])) l = `${m[1]}\t${m[2]}`; }
     const [sid, ...rest] = l.split("\t"), where = `line ${i + 1} ${sid.trim()}`;
     const why = check(sid.trim(), rest.join("\t").trim());

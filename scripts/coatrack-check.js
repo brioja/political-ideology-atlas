@@ -33,7 +33,7 @@ const LIB_DIR = path.join(lib.ROOT, "scratchpad", "sources");
 // Any script's letters count (ahimsa, charvaka 2026-12-05: a name or quote in Devanagari came out empty), and a
 // possessive's "'s" is dropped (treatment-of-women-by-the-taliban 2026-12-05: "the Taliban’s treatment of women" didn't
 // name "Taliban treatment of women").
-const norm = (s) => ` ${lib.decodeEntities(String(s || "")).replace(/[\u00AD\u200B-\u200D\u2060\uFEFF]/g, "").replace(/(\p{L})['’]s(?!\p{L})/gu, "$1").replace(/ß/g, "ss").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim()} `;
+const norm = (s) => ` ${lib.decodeEntities(String(s || "")).replace(/[\u00AD\u200B-\u200D\u2060\uFEFF]/g, "").replace(/(\p{L})['’‘´`ʼ′]s(?!\p{L})/gu, "$1").replace(/ß/g, "ss").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim()} `;
 const { sameUrl, archiveItem } = lib;
 
 function readText(file) {
@@ -164,6 +164,20 @@ function deColumn(t) {
   };
   return t.split("\f").map((page) => split(page.split("\n"), 0).join("\n")).join("\f");
 }
+// A table drawn with "|" (giorgia-meloni, 2026-12-27: a law from Normattiva, each note running down its own cell beside the
+// article's text) is read a column at a time as well: consecutive rows with the same number of cells, up to a rule.
+function deTable(t) {
+  const out = [], cells = (l) => /^\s*\|.*\|\s*$/.test(l) && /\p{L}|\s/u.test(l.replace(/\|/g, "")) ? l.trim().slice(1, -1).split("|") : null;
+  let rows = [];
+  const flush = () => { if (rows.length > 1) for (let c = 0; c < rows[0].length; c++) out.push(...rows.map((r) => r[c].trimEnd()).filter((x) => x.trim())); rows = []; };
+  for (const l of t.split("\n")) {
+    const c = cells(l);
+    if (!c || c.length < 2 || (rows.length && rows[0].length !== c.length)) flush();
+    if (c && c.length > 1) rows.push(c);
+  }
+  flush();
+  return out.join("\n");
+}
 // Letter-spaced words ("n o r m a l l y", "a n d"; androgyny, 2026-12-03) are joined in that copy.
 const SPACED_LETTERS = /(?<!\p{L})\p{L}(?: \p{L}(?!\p{L}))+(?!\p{L})/gu;
 // A quote is normalized without its footnote marks too, so "Christianarchy” [31] or" matches the joined copy.
@@ -174,7 +188,8 @@ const TIMESTAMP = /^[ \t]*\d{1,2}:\d{2}(?::\d{2})?[ \t]*$/gm;
 const quoteText = memoized("quote", (id, url) => {
   const t = rawSourceText(id, url);
   if (t == null) return null;
-  const joined = deColumn(t).replace(SPACED_LETTERS, (m) => m.replace(/ /g, "")).replace(TAG, "").replace(FOOTNOTE_MARK, "").replace(TIMESTAMP, "").replace(PAGE_HEAD, "\n").replace(NUMBER_LINE, "")
+  const table = /^\s*\|.*\|.*\|\s*$/m.test(t) ? deTable(t) : "";
+  const joined = (deColumn(t) + (table && `\n${table}`)).replace(SPACED_LETTERS, (m) => m.replace(/ /g, "")).replace(TAG, "").replace(FOOTNOTE_MARK, "").replace(TIMESTAMP, "").replace(PAGE_HEAD, "\n").replace(NUMBER_LINE, "")
     .replace(HYPHEN_BREAK, "$1$2").replace(PAGE_BREAK, "$1$2").replace(MIDLINE_HYPHEN, "$1$2");
   return joined === t ? norm(t) : norm(t) + norm(joined);
 });

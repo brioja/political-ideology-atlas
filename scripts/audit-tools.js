@@ -600,10 +600,12 @@ TOOLS.answers = {
     if (Array.isArray(ids) && ids.length) {
       const text = new Map(require("./lib").allStatements().map((s) => [s.id, s.text]));
       let answers = {}; try { answers = JSON.parse(fs.readFileSync(DRAFT, "utf8")).answers || {}; } catch {}
+      // With its verdict, as show_draft gives it: a changed answer shown with its old sources read as not saved (2026-12-28).
+      const judged = require("./set-verdicts").readVerdicts(DRAFT);
       return { text: ids.map((i) => {
-        const a = answers[i];
+        const v = judged[i], a = v && v.verdict === "change" ? { value: v.value, sources: [...new Set((v.quotes || []).map((q) => q.source))], rationale: v.note } : answers[i];
         if (!text.has(i)) return `${i}: no such statement`;
-        return `${i}: ${text.get(i)}\n  ${a ? `value ${a.value}; sources ${(a.sources || []).join(", ") || "none"}\n  ${a.rationale || ""}` : "no answer in the draft"}`;
+        return `${i}: ${text.get(i)}\n  ${v ? `your verdict: ${v.verdict}${v.verdict === "null" ? ` (${v.note})` : ""}; ` : ""}${a ? `value ${a.value}; sources ${(a.sources || []).join(", ") || "none"}\n  ${a.rationale || ""}` : "no answer in the draft"}`;
       }).join("\n\n") };
     }
     if (!fs.existsSync(ANSWERS_LIST)) return { text: "(no answers list)" };
@@ -825,7 +827,8 @@ async function handle(line) {
     // A quote check that found wrong quotes did its job (2026-12-17: 585 of 1,014 logged lines).
     const checked = m.params?.name === "check_quotes" && /^(OK|BAD) /.test(text);
     if (failed && !checked && !(m.params?.name === "drop_source" && r.code === 2)) log("tool-errors.tsv", [m.params?.name, JSON.stringify(m.params?.arguments || {}).slice(0, 500), short(text)]);
-    return reply({ content: [{ type: "text", text }], isError: failed });
+    // Nor is it an error to the session: shown as one, right quotes in the same reply were taken as refused (2026-12-26..29).
+    return reply({ content: [{ type: "text", text }], isError: failed && !checked });
   }
   if (m.method === "ping") return reply({});
   send({ jsonrpc: "2.0", id: m.id, error: { code: -32601, message: `unknown method ${m.method}` } });

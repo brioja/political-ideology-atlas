@@ -84,7 +84,7 @@ if (!id) { console.error(USAGE); process.exit(1); }
 const OVERVIEW = !pattern && !COUNTS && !LINES;
 // A space in a regex matches any run of white space, a line break included (consistent-life-ethic 2026-12-04, voluntaryism
 // 2026-12-08: "reverence for all life" broke across a line, "Chinese walls" was double-spaced).
-const spaced = (p) => { let out = "", cls = false; for (let i = 0; i < p.length; i++) { const c = p[i]; if (c === "\\") { out += c + (p[i + 1] || ""); i++; continue; } if (c === "[") cls = true; else if (c === "]") cls = false; if (c === " " && !cls) { while (p[i + 1] === " ") i++; out += /[*+?{]/.test(p[i + 1] || "") ? "\\s" : "\\s+"; } else out += c; } return out; };
+const spaced = (p) => { let out = "", cls = false; for (let i = 0; i < p.length; i++) { const c = p[i]; if (c === "\\") { out += c + (p[i + 1] || ""); i++; continue; } if (c === "[") cls = true; else if (c === "]") cls = false; if (c === " " && !cls) { while (p[i + 1] === " ") i++; out += /[*+?{]/.test(p[i + 1] || "") ? "\\s" : "[,;:]?\\s+"; } else out += c; } return out; };
 // A space with its own quantifier (" *", " +") quantifies \s, not \s+ (john-lennon, 2026-12-09: "^ *JL:" was "Nothing to
 // repeat"). Inline flags ("(?i)mcconnell", mitch-mcconnell 2026-12-09; "a|(?i)b", sheikh-mujibur-rahman 2026-12-12) are dropped: every search ignores case.
 const regex = (p) => { try { return new RegExp(spaced(paired(String(p)).replace(/(?<!\\)\(\?[a-z]+\)/g, "")), "i"); } catch (e) { console.error(`bad regex ${p}: ${e.message}`); process.exit(1); } };
@@ -118,13 +118,17 @@ let draftSources = [], savedIndex = [];
   for (const s of sources) {
     // An archive.org item's pages and files are one source, as in the quote check (joseph-smith, 2026-12-17: a book cited
     // by its /details/ page was searched in that page's menus alone). Its /details/ page is left out once the text is saved.
-    const item = archiveItem(s.url), copies = index.filter((it) => it && it.file && (sameUrl(it.url, s.url) || (item && archiveItem(it.url) === item)));
+    const item = archiveItem(s.url), all = index.filter((it) => it && it.file && (sameUrl(it.url, s.url) || (item && archiveItem(it.url) === item)));
+    // A source with a "library" book is that book, not the catalog page or the other books cited by it (save-sources.js).
+    const book = s.library ? all.filter((it) => it.library === s.library && fs.existsSync(path.join(LIB, it.file))) : [], copies = book.length ? book : all;
     const full = item ? copies.filter((it) => !/\/details\//i.test(it.url)) : [];
     const fl = (full.length ? full : copies).map((it) => path.join(LIB, it.file))
       .flatMap((f) => {
         // A copy saved as a folder (UN General Debate speeches, "ungdc/", mahathir-mohamad 2026-12-11): its text files.
         if (fs.existsSync(f) && fs.statSync(f).isDirectory()) return fs.readdirSync(f).sort().filter((n) => /\.(txt|md)$/i.test(n)).map((n) => path.join(f, n));
-        return [/\.(txt|md|muse)$/i.test(f) ? f : f.replace(/\.(html?|pdf)(\.gz)?$/i, "") + ".txt"];
+        // Data saved as it came (votes.json, hansard_all.json: emily-thornberry's b1 and b2, 2026-12-26..29, were "no saved
+        // copy" though the files were there) is read as it is.
+        return [/\.(txt|md|muse|jsonl?|csv|xml)$/i.test(f) ? f : f.replace(/\.(html?|pdf)(\.gz)?$/i, "") + ".txt"];
       }).filter((f) => fs.existsSync(f));
     // A downloaded book cited by its archive.org page is that source's text too (scientific-communism, 2026-12-08).
     for (const d of ["ideology-books", "people-books"]) try {
@@ -291,6 +295,8 @@ if (LINES) {
   // "." taken as the pattern lands here as a folder (a session's `<id> "." --in s1 --lines a-b`, 2026-11-29).
   if (!fs.statSync(f).isFile()) { console.error(`--lines reads one source or file, without a pattern: node scripts/passages.js ${argv[0]} --lines ${LINES} <s4 | file>`); process.exit(1); }
   const lines = textLines(fs.readFileSync(f, "utf8")), a = Math.max(1, +m[1]), b = Math.min(lines.length, m[2] ? +m[2] : lines.length);
+  // A range past the end was printed as "lines 396-1 of 1" with nothing above it (syrian-nationalism, 2026-12-26).
+  if (a > lines.length) { console.log(`${show(f)} has only ${lines.length} line${lines.length > 1 ? "s" : ""}, so there is no line ${a}${lines.length < 40 ? ": this saved copy holds little text; --files lists the subject's other texts" : ""}`); continue; }
   const marks = pageMarks(lines), out = [];
   let size = 0, i = a - 1;
   while (i < b) {
@@ -310,7 +316,7 @@ if (LINES) {
 // --in searches only what it names: source ids, files, folders (Brandon, 2026-11-30: three sessions gave a reference
 // book or a corpus folder and got the subject's own sources first, the book's passages pushed off the page).
 const roots = [...new Set(ins.length ? ins.flatMap((x) => resolve(x, true)) : [LIB, BOOKS])];
-const unsavedNote = `${unsaved.join(", ")} ${unsaved.length > 1 ? "are" : "is"} in the draft but ${unsaved.length > 1 ? "have" : "has"} no saved copy yet: save ${unsaved.length > 1 ? "their pages" : "its page"} with fetch_page (a downloaded book with save_book), then search ${unsaved.length > 1 ? "them" : "it"}`;
+const unsavedNote = process.env.AUDIT_MODE === "check" ? `${unsaved.join(", ")} ${unsaved.length > 1 ? "have" : "has"} no saved copy, and this session can't save one: judge the answers by their other sources` : `${unsaved.join(", ")} ${unsaved.length > 1 ? "are" : "is"} in the draft but ${unsaved.length > 1 ? "have" : "has"} no saved copy yet: save ${unsaved.length > 1 ? "their pages" : "its page"} with fetch_page (a downloaded book with save_book), then search ${unsaved.length > 1 ? "them" : "it"}`;
 const unknownNote = `${unknownIds.join(", ")}: not ${unknownIds.length > 1 ? "sources" : "a source"} in the draft (it has ${draftSources.map((x) => x.id).join(", ")}); a saved page or downloaded book not yet among them is named by its file name (--files lists them)`;
 const skippedNote = [unsaved.length && unsavedNote, unknownIds.length && unknownNote, ...noFile].filter(Boolean).join("; ");
 if (skippedNote && !roots.length) { console.error(skippedNote); process.exit(1); }
@@ -368,9 +374,10 @@ function units(f) {
 // line-end hyphen).
 const joinNext = (a, b) => /[-¬]\s*$/.test(a) ? a.replace(/[-¬]\s*$/, "") + b.trimStart() : a + " " + b.trimStart();
 const lineHit = (lines, i, re) => re.test(lines[i]) || (i + 1 < lines.length && lines[i].trim() !== "" && lines[i + 1].trim() !== "" && !re.test(lines[i + 1]) && re.test(joinNext(lines[i], lines[i + 1])));
+const cutStart = (text, re, chars) => Math.max(0, Math.min(Math.max(0, text.search(re)) - chars / 2, text.length - chars));
 const cut = (text, re) => {
   if (text.length <= CHARS) return text;
-  const m = Math.max(0, text.search(re)), start = Math.max(0, Math.min(m - CHARS / 2, text.length - CHARS));
+  const start = cutStart(text, re, CHARS);
   return (start ? "…" : "") + text.slice(start, start + CHARS) + (start + CHARS < text.length ? "…" : "");
 };
 
@@ -433,20 +440,29 @@ for (const f of files) {
         let a = i, b = i;
         while (a > 0 && lines[a - 1].trim() && i - a < ctx) a--;
         while (b < lines.length - 1 && lines[b + 1].trim() && b - i < ctx) b++;
-        shownTo = BRIEF ? i + 2 : b;
-        hits.push([`${show(f)}:${i + 1}${pageAt(marks, i)}`, flat(lines.slice(a, b + 1).join("\n"))]);
+        const text = flat(lines.slice(a, b + 1).join("\n")), chars = BRIEF ? 250 : CHARS;
+        // Later matches are skipped only as far as the cut text reaches (hillary-clinton, 2026-12-27: a long paragraph's
+        // further matches were neither shown nor counted).
+        shownTo = b;
+        if (text.length > chars) {
+          const end = cutStart(text, re, chars) + chars;
+          for (shownTo = i; shownTo < b && flat(lines.slice(a, shownTo + 2).join("\n")).length <= end;) shownTo++;
+        }
+        hits.push([`${show(f)}:${i + 1}${pageAt(marks, i)}`, text]);
       }
     }
     if (!BRIEF) { hits.forEach(([w, t]) => add(w, cut(t, re))); return; }
     const keep = CHARS;
     CHARS = 250;
-    let n = 0;
+    let n = 0, tried = 0;
     for (const [w, t] of hits) {
       if (n >= BRIEF) break;
+      tried++;
       if (add(w, cut(t, re))) { list[list.length - 1] = list[list.length - 1].replace("\n", "  "); n++; }
     }
     CHARS = keep;
-    if (hits.length > n) list.push(`  (${show(f)}: ${hits.length - n} more; --in ${sidOf.has(f) ? sidOf.get(f)[0] : show(f)} --brief ${hits.length}${FROM > 1 ? ` --from ${FROM}` : ""}${TO < Infinity ? ` --to ${TO}` : ""} for all)`);
+    if (tried > n) list.push(`  (${show(f)}: ${tried - n} more repeat a passage shown)`);
+    if (hits.length > tried) list.push(`  (${show(f)}: ${hits.length - tried} more; --in ${sidOf.has(f) ? sidOf.get(f)[0] : show(f)} --brief ${hits.length}${FROM > 1 ? ` --from ${FROM}` : ""}${TO < Infinity ? ` --to ${TO}` : ""} for all)`);
   });
 }
 // Pages of about PAGE_BYTES each; with several searches, each search is paged on its own, with its share of about

@@ -58,6 +58,39 @@ function libraryFile(name) {
   return bookFiles.get(n) || bookFiles.get(n + ".txt") || null;
 }
 
+// A source's "library" text goes into the audit's library beside the page it is cited by, when that page's own copy is
+// only a catalog or shop page (malcolm-x, mario-vargas-llosa, 2026-12-28: every quote from the books failed; 150 sources
+// of 48 audits were saved so). It is a further entry for the same URL, with the book's name in `library`, so several
+// books cited by one page keep each its own text (antonio-gramsci's three volumes). A "library" that names a file of the
+// subject's own folder, saved under another address, is that file (postliberalism's pabst-article.txt).
+// Returns what it did, or null if there was nothing to add.
+function addLibrary(id, s) {
+  if (!s || !s.library || !/^https?:\/\//.test(s.url || "")) return null;
+  const dir = path.join(ROOT, "scratchpad", "sources", id), idxFile = path.join(dir, "index.json");
+  let idx = []; try { idx = JSON.parse(fs.readFileSync(idxFile, "utf8")); } catch {}
+  const list = Array.isArray(idx) ? idx : (idx.files = idx.files || []);
+  const at = list.filter((e) => e && e.file && lib.sameUrl(e.url, s.url));
+  if (at.some((e) => e.library === s.library && fs.existsSync(path.join(dir, e.file)))) return null;
+  const size = (f) => { try { return fs.statSync(f).size; } catch { return 0; } };
+  const book = libraryFile(s.library);
+  let file, own = false;
+  if (book) {
+    if (at.some((e) => !e.library && /\.txt$/i.test(e.file) && size(path.join(dir, e.file)) >= size(book) * 0.8)) return null;
+    file = `library-${require("crypto").createHash("sha1").update(path.basename(book)).digest("hex").slice(0, 10)}.txt`;
+    fs.mkdirSync(dir, { recursive: true });
+    fs.copyFileSync(book, path.join(dir, file));
+  } else {
+    file = path.basename(String(s.library)); own = true;
+    if (!/\.txt$/i.test(file)) file += ".txt";
+    if (!size(path.join(dir, file)) || at.some((e) => e.file === file)) return null;
+  }
+  const entry = { file, title: path.basename(String(s.library)), url: s.url, downloaded: new Date().toISOString().slice(0, 10), agent: "local-corpus", library: s.library };
+  const i = list.findIndex((e) => e && e.library === s.library && lib.sameUrl(e.url, s.url));
+  if (i >= 0) list[i] = entry; else list.push(entry);
+  fs.writeFileSync(idxFile, JSON.stringify(idx, null, 1) + "\n");
+  return own ? "its library text, saved under another address, added" : "its book's text added from the book library";
+}
+
 function saveOne(id, url, library) {
   const book = libraryFile(library);
   if (book) { addLocal(id, url, book); return "saved from the book library"; }
@@ -85,6 +118,8 @@ function saveOne(id, url, library) {
 function saveSources(id, file) {
   const a = JSON.parse(fs.readFileSync(file, "utf8")), out = [];
   for (const s of Array.isArray(a.sources) ? a.sources : []) {
+    const added = addLibrary(id, s);
+    if (added) { out.push({ source: s.id, url: s.url, result: added }); continue; }
     if (!s || typeof s.url !== "string" || !/^https?:\/\//.test(s.url) || sourceText(id, s.url) != null) continue;
     const result = saveOne(id, s.url, s.library);
     if (result) out.push({ source: s.id, url: s.url, result });
@@ -92,7 +127,7 @@ function saveSources(id, file) {
   return out;
 }
 
-module.exports = { saveSources, libraryFile, addLocal };
+module.exports = { saveSources, libraryFile, addLibrary, addLocal };
 
 if (require.main === module) {
   const args = process.argv.slice(2), id = args.find((x) => !x.startsWith("--") && args[args.indexOf(x) - 1] !== "--dir");

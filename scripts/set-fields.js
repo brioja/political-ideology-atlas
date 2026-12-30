@@ -178,6 +178,8 @@ if (added.length) {
   process.exit(1);
 }
 fs.writeFileSync(draftPath, lib.formatAudit(next));
+// A new source's "library" book is its text from now on, not the catalog page it is cited by (save-sources.js addLibrary).
+if (Array.isArray(patch.sources)) for (const s of patch.sources) { const r = s && !s.remove && require("./save-sources").addLibrary(id, next.sources.find((x) => x.id === s.id)); if (r) console.log(`${s.id}: ${r}: passages and check_quotes read it under ${s.id}`); }
 console.log(`set ${Object.keys(patch).join(", ")}${still.length ? `; errors the draft had before this call (${still.length}; yours only if your task covers them):` : ""}`);
 still.slice(0, 20).forEach((e) => console.log(`  ${e}`));
 if (exposed.length) { console.log(`With these tags, ${exposed.length} answer(s) cite both actions and words: write each again with set-answers.js from the actions alone (record over words):`); exposed.forEach((e) => console.log(`  ${e}`)); }
