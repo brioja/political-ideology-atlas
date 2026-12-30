@@ -223,6 +223,9 @@ function forms(n) {
   // Russian and Ukrainian decline theirs: "рашизм", "рашизму", "рашизмом" (ruscism, 2026-12: the Rada's statement on
   // it was refused as never naming it).
   if (/[а-яіїєґ]{3}изм$/i.test(t)) for (const e of ["а", "у", "ом", "е", "і", "ові"]) out.push(t + e);
+  // A German name's adjective is declined: "preußische Tugenden", "den preußischen Tugenden" (prussian-virtues, 2026-12-25).
+  const g = t.match(/^(\p{L}{3,}sch)e (.+)$/u);
+  if (g) for (const e of ["en", "er", "es", "em"]) out.push(`${g[1]}${e} ${g[2]}`);
   return out.map((f) => ` ${f} `);
 }
 // Where a text names something: the [start, end) spans of every form of every name.
@@ -292,7 +295,8 @@ const isName = (al, name) => { const w = norm(al).trim().split(" "); if (w.lengt
   // An acronym of the name's words ("TERF" for trans-exclusionary radical feminism).
   const initials = norm(name).trim().split(" ").map((x) => x[0]).join("");
   if (w[0].length >= 3 && (w[0] === initials || w[0] === initials + "s")) return true;
-  return /(isms?|ists?|ians?)$/.test(w[0]) || (w[0].length >= 3 && flat.startsWith(w[0])) || (w[0].length >= 5 && flat.slice(0, 4) === w[0].slice(0, 4)); };
+  // "-ism" in the languages of Wikipedia's other editions too (chekism, 2026-12-26: "Чекизм", said to count, didn't).
+  return /(isms?|ists?|ians?|ismo|isme|ismus|izm|izmus|изм|ізм|ызм)$/.test(w[0]) || (w[0].length >= 3 && flat.startsWith(w[0])) || (w[0].length >= 5 && flat.slice(0, 4) === w[0].slice(0, 4)); };
 
 // Every ideology audit's name and aliases, normalized, for the uniqueness check.
 // An alias, key figure or key work is a string (older audits) or carries its evidence:

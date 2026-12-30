@@ -55,6 +55,24 @@ const words = (t) => t.split(/\s+/).filter(Boolean).length;
 // Challenge and block pages: a copy that is one of these is not the document.
 const BOT_CHECK = /captcha|cf-challenge|challenge-platform|just a moment\.\.\.|attention required! \| cloudflare|checking your browser|are you a (robot|human)|verify you are (a )?human|datadome|px-captcha|incapsula incident|request unsuccessful|access denied|enable javascript and cookies to continue|<title>\s*(403|forbidden|429|too many requests)/i;
 
+// The text of a scanned PDF, by OCR (kristi-noem, andy-beshear, sarah-palin, 2026-12: signed veto letters and orders were
+// saved as empty copies, so no quote from them could be checked). Tesseract has English only here: other Latin-script
+// languages come out readable without their accents, which the quote check ignores; other scripts don't, and stay empty.
+const OCR_PAGES = 60;
+function ocr(file) {
+  const dir = fs.mkdtempSync(path.join(require("os").tmpdir(), "ocr-"));
+  try {
+    execFileSync("pdftoppm", ["-r", "200", "-gray", "-l", String(OCR_PAGES), file, path.join(dir, "p")], { stdio: "ignore", timeout: 60000 });
+    const pages = fs.readdirSync(dir).filter((f) => /\.pgm$/.test(f)).sort();
+    if (!pages.length) return { text: "" };
+    execFileSync("xargs", ["-P", "6", "-I", "{}", "tesseract", "{}", "{}", "-l", "eng"], { input: pages.map((f) => path.join(dir, f)).join("\n"), stdio: ["pipe", "ignore", "ignore"], env: { ...process.env, OMP_THREAD_LIMIT: "1" }, timeout: 90000 });
+    const text = pages.map((f) => { try { return fs.readFileSync(path.join(dir, `${f}.txt`), "utf8"); } catch { return ""; } }).join("\n\f");
+    // Another script read as English is noise: few of its words are ordinary ones.
+    const w = text.match(/\p{L}+/gu) || [], long = w.filter((x) => /^\p{Lu}?\p{Ll}{3,}$/u.test(x));
+    return long.length < w.length * 0.35 ? { text: "" } : { text, cut: pages.length === OCR_PAGES };
+  } catch { return { text: "" }; } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+}
+
 // Judge a downloaded file. Returns { ok, why, kind, text }.
 function judge(file, { shortOk, status } = {}) {
   if (status && (status < 200 || status >= 300)) return { ok: false, why: `HTTP ${status}` };
@@ -69,7 +87,9 @@ function judge(file, { shortOk, status } = {}) {
     // (african-socialism, sexism, 2026-12-02).
     try { execFileSync("pdftotext", [file, txt], { stdio: "ignore" }); } catch { return { ok: false, why: "unreadable PDF" }; }
     const text = fs.readFileSync(txt, "utf8"); fs.rmSync(txt);
-    return { ok: true, kind: "pdf", text, why: words(text) < 50 ? "a scan (no text layer)" : "" };
+    if (words(text) >= 50) return { ok: true, kind: "pdf", text, why: "" };
+    const read = ocr(file);
+    return words(read.text) >= 50 ? { ok: true, kind: "pdf", text: read.text, why: `a scan, read by OCR${read.cut ? ` (its first ${OCR_PAGES} pages)` : ""}: check odd words against the page` } : { ok: true, kind: "pdf", text, why: "a scan (no text layer)" };
   }
   // An epub is a zip of XHTML chapters: their text in the book's reading order (christian-feminism, 2026-12-18: an NYU
   // Press epub was saved as its raw zip, and nothing in it could be searched).
