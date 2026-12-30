@@ -19,7 +19,7 @@
 const HELP = `- \`node scripts/set-verdicts.js <draft> <file | ->\` records verdicts on the answers being checked, as a JSON array of
   {"id", "verdict", "value", "quotes": [{"source", "quote"}], "note"}. "keep": quotes from the sources the answer
   cites that settle the statement at its value. "change": the value a source settles it at (the same value if the
-  source isn't one the answer cites, or if the rationale is wrong), quotes from any of the audit's sources, and the new rationale as "note". "null": no "value"; "note" says in 20 characters or more why no passage in the cited sources settles it (the note goes in the commit's log, and the answer becomes null with an empty rationale, as the audit rules want).
+  source isn't one the answer cites, or if the rationale is wrong), quotes from any of the audit's sources, and the new rationale as "note"; the quotes' sources become the answer's sources. "null": no "value"; "note" says in 20 characters or more why no passage in the cited sources settles it (the note goes in the commit's log, and the answer becomes null with an empty rationale, as the audit rules want).
   A "change" note names no source id but the quotes' own, and states only the evidence (no "inferred", no "no evidence").
   For a person, its quotes come from actions or from words, not both: actions win (record over words).
   Each quote is checked against the source's saved copy. A verdict that fails a check is refused and listed; the others

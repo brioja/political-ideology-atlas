@@ -62,12 +62,22 @@ if ("answers" in patch) { console.error('"answers" is set with scripts/set-answe
 
 // A missing statement's quotes are {text, source, where}; one written as set_answers takes it (a string, "s4<TAB>quote",
 // or {source, quote}) is read the same (citizenship, 2026-12-05: two entries refused as "0 quote(s)").
+// Its text given as "statement" is its "text" (refusal-of-work, 2026-12-30).
+if (Array.isArray(patch.missingStatements)) patch.missingStatements = patch.missingStatements.map((m) => { if (!m || typeof m !== "object" || m.text !== undefined || typeof m.statement !== "string") return m; const { statement, ...rest } = m; return { text: statement, ...rest }; });
 if (Array.isArray(patch.missingStatements)) patch.missingStatements = patch.missingStatements.map((m) => !m || !Array.isArray(m.quotes) ? m : { ...m, quotes: m.quotes.map((q) => {
   const one = Array.isArray(m.sources) && m.sources.length === 1 ? m.sources[0] : undefined;
   if (typeof q === "string") { const t = /^([a-z]\d+)\t(.+)$/s.exec(q); return t ? { text: t[2], source: t[1] } : { text: q, ...(one ? { source: one } : {}) }; }
   if (q && typeof q === "object" && typeof q.text !== "string") { const { quote, q: qq, passage, id, ...rest } = q; const text = quote || qq || passage; return text ? { text, ...rest, source: q.source || id || one } : q; }
   return q;
 }) });
+// An alias's source and quote given inside "evidence", as a key figure's are, are the alias's own
+// (proposals-for-the-united-states-to-withdraw-from-the-united-nations, 2026-12-30: refused five times).
+if (Array.isArray(patch.aliases)) patch.aliases = patch.aliases.map((a) => {
+  const ev = a && typeof a === "object" && a.source === undefined && a.quote === undefined ? [].concat(a.evidence ?? []) : [];
+  if (!ev[0] || typeof ev[0] !== "object") return a;
+  const { evidence, ...rest } = a;
+  return { ...rest, source: ev[0].source, quote: ev[0].quote };
+});
 // A work not found given as { title, placesTried: ["place: what was done"] } is { work, tried: [{ where, how }] }
 // (examples-of-totalitarian-regimes, 2026-12-30).
 if (Array.isArray(patch.notFound)) patch.notFound = patch.notFound.map((e) => {

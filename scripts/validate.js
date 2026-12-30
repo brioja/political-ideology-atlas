@@ -127,7 +127,9 @@ function personTexts(name, born) {
   const path = require("path"), root = path.join(require("os").homedir(), ".cache", "political-ideology-atlas", "corpora");
   if (textsCache === undefined) {
     try {
-      const t = fs.readFileSync(path.join(root, "gutenberg", "raw", "pg_catalog.csv"), "utf8"), rows = []; let row = [], f = "", q = false;
+      const csv = path.join(root, "gutenberg", "raw", "pg_catalog.csv"), speeches = path.join(root, "millercenter", "speeches.jsonl");
+      const { gutenberg, miller } = lib.derived("person-texts", [lib.fileStamp(csv), lib.fileStamp(speeches), lib.fileStamp(__filename)].join(" "), () => {
+      const t = fs.readFileSync(csv, "utf8"), rows = []; let row = [], f = "", q = false;
       for (let i = 0; i < t.length; i++) {
         const c = t[i];
         if (q) { if (c === '"') { if (t[i + 1] === '"') { f += '"'; i++; } else q = false; } else f += c; }
@@ -136,27 +138,29 @@ function personTexts(name, born) {
       }
       const [head, ...rest] = rows, col = (k) => head.indexOf(k);
       const gutenberg = rest.filter((r) => r[col("Language")] === "en" && r[col("Type")] === "Text")
-        .map((r) => ({ id: r[col("Text#")], title: r[col("Title")].replace(/\s+/g, " "), authors: r[col("Authors")] }));
-      const miller = fs.readFileSync(path.join(root, "millercenter", "speeches.jsonl"), "utf8").split("\n").filter(Boolean)
-        .map((l) => { const j = JSON.parse(l); return { speaker: j.speaker, url: j.url, title: j.title }; });
+        .map((r) => ({ id: r[col("Text#")], title: r[col("Title")].replace(/\s+/g, " "), authors: r[col("Authors")] }))
+        .map((b) => ({ ...b, folded: fold(b.authors) }));
+      const miller = fs.readFileSync(speeches, "utf8").split("\n").filter(Boolean)
+        .map((l) => { const j = JSON.parse(l); return { speaker: j.speaker, url: j.url, title: j.title, folded: fold(j.speaker) }; });
+      return { gutenberg, miller };
+      });
       const members = fs.readFileSync(path.join(root, "voteview", "HSall_members.csv"), "utf8");
       // Folded and indexed once per process, not per person (2026-12-07): Gutenberg authors by the surname before each
       // author's comma, Miller Center speakers folded, Voteview rows by the surname before the bioname's comma.
       const bySurname = new Map();
-      for (const b of gutenberg) for (let x of fold(b.authors).split(";")) {
+      for (const { folded, ...b } of gutenberg) for (let x of folded.split(";")) {
         x = x.trim(); const k = x.split(",")[0];
         if (!bySurname.has(k)) bySurname.set(k, []);
         bySurname.get(k).push({ b, x });
       }
       const memberRows = new Map();
       for (const l of members.split("\n")) { const m = l.match(/^[^"]*"([^",]*),/); if (m) { const k = m[1].toUpperCase(); memberRows.set(k, (memberRows.get(k) || "") + l + "\n"); } }
-      textsCache = { gutenberg, miller: miller.map((m) => ({ ...m, folded: fold(m.speaker) })), bySurname, memberRows };
+      textsCache = { miller, bySurname, memberRows };
     } catch { textsCache = null; }
   }
   if (!textsCache) return null;
   const parts = fold(name).split(/\s+/).filter(Boolean), surname = parts[parts.length - 1], first = parts[0];
-  const hits = new Set((textsCache.bySurname.get(surname) || []).filter(({ x }) => born ? x.includes(String(born)) : x.includes(first)).map(({ b }) => b));
-  const gutenberg = textsCache.gutenberg.filter((b) => hits.has(b));
+  const gutenberg = [...new Set((textsCache.bySurname.get(surname) || []).filter(({ x }) => born ? x.includes(String(born)) : x.includes(first)).map(({ b }) => b))];
   const miller = textsCache.miller.filter((m) => m.folded === parts.join(" ")).map(({ folded, ...m }) => m);
   const rows = textsCache.memberRows.get(surname.toUpperCase()) || "";
   const voteview = born ? rows.includes(`"${surname.toUpperCase()}, ${first[0].toUpperCase()}${first.slice(1)}`) &&

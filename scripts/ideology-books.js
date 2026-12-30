@@ -139,12 +139,12 @@ async function titleHits(name) {
 async function fullText(identifier) {
   const meta = await cachedJson(`https://archive.org/metadata/${identifier}`).catch(() => null);
   if (!meta || meta.is_dark || meta.metadata?.["access-restricted-item"] === "true") return null;
-  const f = (meta.files || []).filter((x) => /_djvu\.txt$/.test(x.name)).sort((a, b) => (+b.size || 0) - (+a.size || 0))[0];
+  const texts = (meta.files || []).filter((x) => /_djvu\.txt$/.test(x.name)).sort((a, b) => (+b.size || 0) - (+a.size || 0)), f = texts[0];
   if (!f) return null;
   const url = `https://archive.org/download/${identifier}/${encodeURIComponent(f.name).replace(/%2F/g, "/")}`;
   const r = await politeFetch(url);
   if (!r.ok) return null;
-  return { url, text: await r.text() };
+  return { url, text: await r.text(), part: texts.length > 1 ? path.basename(f.name).replace(/_djvu\.txt$/, "") : null };
 }
 
 // ---- one ideology ----
@@ -168,7 +168,7 @@ async function run(id, { refresh = false } = {}) {
   // more, found 2026-12-17). A later run keeps these and finishes the lookup.
   const save = () => fs.writeFileSync(indexFile, JSON.stringify(index, null, 1) + "\n");
   const take = async (doc, book) => {
-    const title = [].concat(doc.title)[0] || book.title, author = [].concat(doc.creator || book.author || "")[0];
+    let title = [].concat(doc.title)[0] || book.title, author = [].concat(doc.creator || book.author || "")[0];
     const year = String(doc.date || book.year || "").slice(0, 4);
     if (doc["access-restricted-item"]) return false;
     if (index.books.some((b) => b.url.endsWith(`/${doc.identifier}`))) return true;
@@ -193,6 +193,14 @@ async function run(id, { refresh = false } = {}) {
     // Wikipedia articles printed as a book (PediaPress and the like: "Text and image sources, contributors, and
     // licenses"; 2026-11-25, archive.org/details/LibertarianSocialism) are Wikipedia, not a book on the subject.
     if (/Text and image sources, contributors, and licen[cs]es|upload\.wikimedia\.org\/wikipedia\/commons/i.test(t.text.slice(-200000))) return false;
+    // An item can hold several books: the text is one of them, so it is named by its own file, and has the item's author
+    // only if the text names them near its start (religious-tolerance, 2026-12-30: Gaddis's book saved as one by William
+    // Penn and John Locke).
+    if (t.part) {
+      const sn = fold(author.includes(",") ? author.split(",")[0] : author.split(/\s+/).pop() || "");
+      title = `${title}: ${t.part}`;
+      if (sn && !` ${fold(t.text.slice(0, 30000))} `.includes(` ${sn} `)) author = "";
+    }
     // The same scan uploaded twice under other identifiers: same length to within 1%.
     if (index.books.some((b) => Math.abs(b.words - n) <= n / 100)) return true;
     const file = safe(`${author ? `${author.replace(/,\s*\d.*$/, "")} - ` : ""}${title}${year ? ` (${year})` : ""} [${doc.identifier}]`) + ".txt";

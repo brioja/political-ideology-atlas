@@ -74,6 +74,18 @@ const allStatements = () => readJson(path.join(ROOT, "statements.json")).stateme
 // lines (audits/statements/STANDARD.md test 2, scripts/statement-signal.js).
 const isCandidate = (s) => s.status === "candidate";
 const activeStatements = () => allStatements().filter((s) => !isCandidate(s));
+// What a check works out from large files that seldom change, kept in the cache folder until `stamp` (the files' sizes
+// and times, the code that reads them) is another: `validate.js` runs twice for every set_fields call and read a
+// 60,000-row catalogue and all the audits each time (2026-12-30). Never needed: a missing or unwritable one is made again.
+const DERIVED = path.join(process.env.XDG_CACHE_HOME || path.join(require("os").homedir(), ".cache"), "political-ideology-atlas", "derived");
+function derived(name, stamp, make, fresh = false) {
+  const file = path.join(DERIVED, `${name}.json`);
+  if (!fresh) try { const d = JSON.parse(fs.readFileSync(file, "utf8")); if (d.stamp === stamp) return d.value; } catch {}
+  const value = make();
+  try { fs.mkdirSync(DERIVED, { recursive: true }); const tmp = `${file}.${process.pid}.tmp`; fs.writeFileSync(tmp, JSON.stringify({ stamp, value })); fs.renameSync(tmp, file); } catch {}
+  return value;
+}
+const fileStamp = (f) => { const s = fs.statSync(f); return `${s.size}:${s.mtimeMs}`; };
 const catalog = () => readJson(path.join(ROOT, "audits", "catalog.json")).ideologies;
 
 // Wikipedia and Wikidata requests go through the fetch library (scripts/fetch.js): cached on disk, paced,
@@ -502,6 +514,6 @@ function looseJson(text) {
   throw new Error(`${first.message}. Near: ${JSON.stringify(s.slice(Math.max(0, i - 60), i + 40)).slice(1, -1).replace(/\\"/g, '"')} (a quotation mark inside a text is written \\")`);
 }
 
-module.exports = { looseNames, looseJson, decodeEntities, statementsHeader, cli, sameUrl, youtubeId, youtubeCaptions, archiveItem, WIKIPEDIA_HOSTS, isWikipediaUrl, aliasEntries, aliasNames, saturation, onlyNeutralColors, slug, restatedParts, answersTo, quizOrder, restateSimilarity, RESTATE_LIMITS, wikipediaOtherNames, wikipediaTranslations, cachedJson, articleTitle, articleHtml, articleText, fetchArticle, duplicateOf, articleKey, notable, personViews, notIdeasByTitle, WORDING, COMPARATIVES, WORDING_REASONS, wordingReason, wordingRe, wordingMarks, viewsPeriod, awaitingReaudit, linesKey, ROOT, PROFILES_DIR, readJson, writeAtomic, allStatements, activeStatements, isCandidate, TEXTS, retiredIds, retiredRe, unanswered, catalog, profilePath,
+module.exports = { derived, fileStamp, looseNames, looseJson, decodeEntities, statementsHeader, cli, sameUrl, youtubeId, youtubeCaptions, archiveItem, WIKIPEDIA_HOSTS, isWikipediaUrl, aliasEntries, aliasNames, saturation, onlyNeutralColors, slug, restatedParts, answersTo, quizOrder, restateSimilarity, RESTATE_LIMITS, wikipediaOtherNames, wikipediaTranslations, cachedJson, articleTitle, articleHtml, articleText, fetchArticle, duplicateOf, articleKey, notable, personViews, notIdeasByTitle, WORDING, COMPARATIVES, WORDING_REASONS, wordingReason, wordingRe, wordingMarks, viewsPeriod, awaitingReaudit, linesKey, ROOT, PROFILES_DIR, readJson, writeAtomic, allStatements, activeStatements, isCandidate, TEXTS, retiredIds, retiredRe, unanswered, catalog, profilePath,
   PEOPLE_DIR, peopleCatalog, personPath, thumbPath, shippedImage, CONTROLS_DIR, controlsCatalog, controlPath, personUncertainty, ideologyUncertainty,
   RULES, formatAudit, statedPositions, ideologyProfile, judgeParts, judgeFrom, completeIdeologies };

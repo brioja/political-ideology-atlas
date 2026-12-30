@@ -345,6 +345,22 @@ function usage(id, n) {
   usageCache.set(key, u);
   return u;
 }
+// Each committed audit's name and aliases, normalized, kept with its file's size and time: only audits that changed
+// since are read again.
+function auditNames() {
+  const stamp = `${lib.fileStamp(__filename)} ${lib.fileStamp(path.join(__dirname, "lib.js"))}`, files = fs.readdirSync(lib.PROFILES_DIR).filter((f) => f.endsWith(".json"));
+  const stamps = Object.fromEntries(files.map((f) => [f, lib.fileStamp(path.join(lib.PROFILES_DIR, f))]));
+  const all = lib.derived("audit-names", stamp, () => ({})), out = {};
+  let changed = files.length !== Object.keys(all).length;
+  for (const f of files) {
+    if (all[f] && all[f][0] === stamps[f]) { out[f] = all[f]; continue; }
+    let a; try { a = JSON.parse(fs.readFileSync(path.join(lib.PROFILES_DIR, f), "utf8")); } catch { continue; }
+    changed = true;
+    out[f] = [stamps[f], [a.name, ...lib.aliasNames(a.aliases)].filter(Boolean).map((n) => [norm(n), n === a.name])];
+  }
+  if (changed) lib.derived("audit-names", stamp, () => out, true);
+  return out;
+}
 function namesTaken() {
   if (taken) return taken;
   taken = new Map();
@@ -355,16 +371,12 @@ function namesTaken() {
     if (plainName(t) !== t) continue;
     const k = norm(t); if (!redirectNames.has(k)) redirectNames.set(k, new Set()); redirectNames.get(k).add(e.id);
   }
-  for (const f of fs.readdirSync(lib.PROFILES_DIR)) {
-    if (!f.endsWith(".json")) continue;
-    let a; try { a = JSON.parse(fs.readFileSync(path.join(lib.PROFILES_DIR, f), "utf8")); } catch { continue; }
+  for (const [f, [, names]] of Object.entries(auditNames())) {
     const id = f.slice(0, -5);
-    for (const n of [a.name, ...lib.aliasNames(a.aliases)]) {
-      if (!n) continue;
-      const k = norm(n);
+    for (const [k, own] of names) {
       if (!taken.has(k)) taken.set(k, new Set());
       taken.get(k).add(id);
-      if (n === a.name) { if (!ownNames.has(k)) ownNames.set(k, new Set()); ownNames.get(k).add(id); }
+      if (own) { if (!ownNames.has(k)) ownNames.set(k, new Set()); ownNames.get(k).add(id); }
     }
   }
   return taken;
@@ -606,7 +618,10 @@ const surnameSpellings = (x) => {
   const last = (personNames[id] || []).map((n) => norm(n).trim().split(" ").pop());
   return [...new Set(last)].filter((w) => w !== sur && w.length >= 5 && w.slice(-3) === sur.slice(-3) && lev(w, sur) <= 3);
 };
-const namesFigure = (x, quote) => norm(quote).includes(figureKey(x)) || surnameSpellings(x).some((w) => ` ${norm(quote).trim()} `.includes(` ${w} `));
+// A noble goes by the title's place: "de Caritat, marquis de Condorcet" is named by "Condorcet" (progress, 2026-12-30).
+const TITLED = /,\s*(?:marquis|marquess|comte|count|earl|duke|duc|baron|viscount|vicomte|lord|prince)e?\s+(?:de la |de |du |d['’]|of |von )?(.+)$/i;
+const titleName = (x) => { const m = TITLED.exec((x && typeof x === "object" && x.last) || ""); return m ? norm(m[1]).trim() : ""; };
+const namesFigure = (x, quote) => norm(quote).includes(figureKey(x)) || (titleName(x) && ` ${norm(quote).trim()} `.includes(` ${titleName(x)} `)) || surnameSpellings(x).some((w) => ` ${norm(quote).trim()} `.includes(` ${w} `));
 function passages(id, audit, field, x, strict, vouches = () => false) {
   const work = field === "key work", label = `${field} "${entryName(x)}"`, list = Array.isArray(x.evidence) ? x.evidence : [], out = [];
   const from = work ? "defining sources or primary texts that name the subject themselves" : "defining sources";

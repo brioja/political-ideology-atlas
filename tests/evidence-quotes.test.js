@@ -60,6 +60,10 @@ const CASES = [
   { ideology: "Islamic modernism", figure: { first: "Namik", last: "Kemal" }, quotes: [
     { quote: "Namik Kemal (1840-1888) was an Islamic modernist and, as a member of the Young Ottomans, an avid supporter of constitutionalism in the Ottoman Empire.", work: true, ideology: true, why: "\"Islamic modernist\" is a form of the name" },
   ] },
+  { ideology: "Idea of progress", figure: { first: "Marie Jean Antoine Nicolas", last: "de Caritat, marquis de Condorcet" }, quotes: [
+    { quote: "Condorcet gave the idea of progress its fullest statement", work: true, ideology: true, why: "a noble by the title's place" },
+    { quote: "Turgot gave the idea of progress its first statement", work: false, ideology: true },
+  ] },
   { ideology: "Islamic modernism", figure: { first: "Sayyid Ahmad", last: "Khan" }, quotes: [
     { quote: "In India, the early modernist trend is primarily associated with the name of Sir Sayyid Ahmad Khan (1817–1898).", work: true, ideology: false, why: "\"modernist\" alone isn't the ideology's name" },
   ] },

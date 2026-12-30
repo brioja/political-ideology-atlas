@@ -389,6 +389,10 @@ async function get(id, url, { shortOk = false, refresh = false, addedBy, only = 
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "pit-get-"));
   const tried = [];
   let fetchUrl = url; // what the agents fetch; the copy is filed under `url`
+  // The University of North Texas web archive answers with a JavaScript frame around the page; its raw form, the time
+  // followed by "id_", is the page itself (elaine-chao, 2026-12-30: nine fetches "only 0 words").
+  const unt = /^(https?:\/\/webarchive\.library\.unt\.edu\/[^/]+\/\d{4,14})(\/https?:.*)$/i.exec(url);
+  if (unt) fetchUrl = `${unt[1]}id_${unt[2]}`;
   try {
     if (/^https?:\/\/(www\.)?github\.com\/alexlitel\/congresstweets\/?$/i.test(url)) throw new Error(`${url} is the dataset's page, not a tweet: cite each tweet by its twitter.com URL, as the congresstweets corpus tool prints it, and fetch_page that URL`);
     const tweet = corpusTweet(url);

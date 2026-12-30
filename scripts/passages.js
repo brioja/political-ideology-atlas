@@ -77,14 +77,14 @@ const countsRegex = (v) => v !== "-" && v !== "@args" && !/\/|\.\w{1,4}$/.test(v
   if (f && (fs.statSync(f).isDirectory() || own.some((d) => f.startsWith(d)))) { argv.splice(i + 1, 1, "@args"); ins.push(path.basename(f) === "index.json" ? path.dirname(f) : f); }
 } }
 const COUNTS = opt("--counts", null), LINES = opt("--lines", null);
-const [id, pattern] = argv;
+let [id, pattern] = argv;
 const USAGE = "usage: node scripts/passages.js <id> <regex> [<regex> ...] [--in <dir | file | s2,s5> ...] [--brief [N]] [--context N] [--chars N] [--page N] [--files]\n       node scripts/passages.js <id> --counts <patterns-file | -> [--in ...]\n       node scripts/passages.js <id> --lines <a-b> <s4 | file>";
 if (!id) { console.error(USAGE); process.exit(1); }
 // Options with no pattern said only "usage: ..." (2026-12-02: about 15 calls such as "--in s1,s2 --brief 12"): say what is missing.
 // With no pattern at all, the texts are listed instead (2026-12-04..08: 147 calls such as "--in s1 --brief" or "--files --in
 // <folder>" were refused, sessions wanting to see what a text or folder holds before searching it): each one's name, size
 // and opening, then how to go on.
-const OVERVIEW = !pattern && !COUNTS && !LINES;
+let OVERVIEW = !pattern && !COUNTS && !LINES;
 // A space in a regex matches any run of white space, a line break included (consistent-life-ethic 2026-12-04, voluntaryism
 // 2026-12-08: "reverence for all life" broke across a line, "Chinese walls" was double-spaced).
 const spaced = (p) => { let out = "", cls = false; for (let i = 0; i < p.length; i++) { const c = p[i]; if (c === "\\") { out += c + (p[i + 1] || ""); i++; continue; } if (c === "[") cls = true; else if (c === "]") cls = false; if (c === " " && !cls) { while (p[i + 1] === " ") i++; out += /[*+?{]/.test(p[i + 1] || "") ? "\\s" : "[,;:]?\\s+"; } else out += c; } return out; };
@@ -155,6 +155,9 @@ let draftSources = [], savedIndex = [];
     fl.forEach((f) => sidOf.set(f, [...(sidOf.get(f) || []), s.id]));
   }
 }
+// The draft's source ids given first, without --in, say where to search (rob-jetten, 2026-12-30: "s9" was searched for as a word).
+if (!ins.length) while (/^[a-z]\d+$/.test(argv[1] || "") && draftSources.some((x) => x.id === argv[1])) ins.push(...argv.splice(1, 1));
+pattern = argv[1]; OVERVIEW = !pattern && !COUNTS && !LINES;
 const BOOKS = path.join(os.homedir(), ".cache", "political-ideology-atlas", "corpora", "ideology-books", id);
 // --in takes a source id (s2, b3, or a named one such as "reform"), a file or a path, or several joined with commas
 // (s2,b3,notes.txt).
@@ -164,7 +167,9 @@ const ID_RE = /^[a-z]\d+$/;
 // commas were cut at the first one, as no folder searched held the whole name).
 const REFERENCE = path.join(os.homedir(), ".cache", "political-ideology-atlas", "corpora", "reference", "text");
 // So is a long output the server saved to the subject's helper folder (pele, 2026-12: "output-....txt").
-const whole = (x) => [home(x), path.join(LIB, x), path.join(BOOKS, x), path.join(REFERENCE, x), path.join(ROOT, "scratchpad", `helpers-${id}`, x)].find((f) => fs.existsSync(f));
+const whole = (x) => [home(x), path.join(LIB, x), path.join(BOOKS, x), path.join(REFERENCE, x), path.join(ROOT, "scratchpad", `helpers-${id}`, x),
+  // A day of Hansard by the file name its corpus tool prints (randolph-churchill, 2026-12-30).
+  ...(/^debates\d{4}-\d\d-\d\d[a-z]?\.xml$/.test(x) ? [path.join(REFERENCE, "..", "..", "hansard", "debates", x)] : [])].find((f) => fs.existsSync(f));
 // Parts that only together name a file are joined back (christian-zionism, 2026-12-02: a book named "..., Christian
 // Zionism, And Evangelical Literalism (.txt" given with ",s5" after it).
 const parts = (x) => {

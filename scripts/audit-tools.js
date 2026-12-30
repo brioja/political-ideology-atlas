@@ -627,7 +627,8 @@ TOOLS.answers = {
       else parts.push(chunk);
     }
     const want = part || 1;
-    if (parts.length === 1) return { text: parts[0] };
+    // Asked for a part 2 it didn't have, it gave part 1 again without a word (jb-pritzker, 2026-12-30).
+    if (parts.length === 1) return { text: want === 1 ? parts[0] : `The answers left all fit in part 1; there is no part ${want}.` };
     if (want < 1 || want > parts.length) return { text: `There are ${parts.length} parts; part ${want} doesn't exist.` };
     return { text: `${parts[want - 1].trimEnd()}\n\n[part ${want} of ${parts.length}]` };
   },
@@ -687,6 +688,15 @@ if (CHECK) {
   TOOLS.corpus = { ...TOOLS.corpus, call: async (input) => {
     const r = await corpus(input);
     if (r && r.text && !r.error) fs.appendFileSync(DRAFT.replace(/\.json$/, ".corpus.txt"), `\n=== corpus ${input.tool} ${(input.args || []).join(" ")}\n${r.text}\n${input.tool === "ungdc" ? unSpeeches(r.text) : ""}`);
+    return r;
+  } };
+  // A dataset's landing page has none of its records, so a search of it finds nothing while check_quotes takes a quote
+  // from the records looked up (elizabeth-warren, gamal-abdel-nasser, 2026-12-30): say where they are.
+  const search = TOOLS.passages.call;
+  TOOLS.passages = { ...TOOLS.passages, call: async (input) => {
+    const r = await search(input), records = DRAFT.replace(/\.json$/, ".corpus.txt");
+    if (r && r.text && !r.error && /^no match in /m.test(r.text) && fs.existsSync(records) && !(input.args || []).some((a) => String(a).includes(".corpus.txt")))
+      r.text += `\n(This searched saved copies. The records the corpus tool gave you in this session are in ${path.relative(process.cwd(), path.resolve(records))}: --in that file searches them, and check_quotes reads them too.)`;
     return r;
   } };
   TOOLS.mark_done = { description: "Marks the check finished, once every answer has a verdict (the answers tool lists none left). Then end your turn.", schema: {},
