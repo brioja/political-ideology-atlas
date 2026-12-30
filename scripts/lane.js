@@ -102,7 +102,7 @@ if (!["codex", "claude"].includes(ENGINE) || !["people", "ideologies", "both"].i
 }
 // A lane on both kinds sets PEOPLE to the kind of the subject in hand (nextSubject, checkLoop).
 let PEOPLE = KIND === "people";
-const PUSH_MINUTES = 60, BUILD_HOURS = 6, TRIAGE_EVERY = 5, FIX_ROUNDS = 3;
+const PUSH_MINUTES = 60, BUILD_HOURS = 24, TRIAGE_EVERY = 5, FIX_ROUNDS = 3;
 const deadline = UNTIL ? (() => { const d = new Date(); d.setHours(+UNTIL.slice(0, 2), +UNTIL.slice(3), 0, 0); return d.getTime(); })() : Infinity;
 const timeLeft = () => Date.now() < deadline;
 // Graceful stop: touch scratchpad/lane-out/<lane>/STOP (this lane) or scratchpad/lane-out/STOP (every lane). The
@@ -828,7 +828,7 @@ const otherDrivers = () => fs.readdirSync("/proc").some((p) => {
 });
 // Site data isn't rebuilt after every audit (Brandon, 2026-11-28: build and test took about 100 seconds inside the lock
 // per audit, which capped all lanes together at about 36 audits an hour; data.js running behind the audits is fine), nor
-// before every push (2026-12-30: a build grows with the audits and had reached several minutes an hour): at most
+// before every push (2026-12-30: a build grows with the audits and had reached several minutes an hour; once a day is enough, Brandon): at most
 // every BUILD_HOURS across lanes, and when the last driver stops. Timed from the last try, not the last success
 // (.last-build-try): a build whose tests failed was thrown away and run again at each push, 50 times over one slow
 // pick. A kind is rebuilt when its inputs changed since its last build (.last-build-*).
