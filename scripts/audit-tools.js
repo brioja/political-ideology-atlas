@@ -348,6 +348,8 @@ async function readOne({ path: p, from, to }) {
   if (!fs.existsSync(abs) && /\.\.\.|…/.test(path.basename(abs))) {
     const [head, ...rest] = path.basename(abs).split(/\s*(?:\.\.\.|…)\s*/), tail = rest.pop() || "";
     let near = []; try { near = fs.readdirSync(path.dirname(abs)).filter((n) => head.length + tail.length >= 8 && n.startsWith(head.trim()) && n.endsWith(tail.trim())); } catch {}
+    // Its end may be past the library's 70-character cut (radical-politics, 2026-12-30): then its start alone, if long enough.
+    if (!near.length && head.trim().length >= 16) try { near = fs.readdirSync(path.dirname(abs)).filter((n) => /\.txt$/i.test(n) && n.length >= 60 && n.startsWith(head.trim())); } catch {}
     if (near.length === 1) abs = path.join(path.dirname(abs), near[0]);
   }
   // A saved page's name written out from its URL, longer than the library's 70-character cut or with its dots kept
