@@ -75,7 +75,7 @@
     "abolish-armed-forces": {"value":null,"sources":[],"rationale":""},
     "abolish-caste": {"value":null,"sources":[],"rationale":""},
     "abolish-central-banks": {"value":null,"sources":[],"rationale":""},
-    "abolish-division-of-labor": {"value":-1,"rationale":"The IEP entry says socialism keeps the division of labour: \"Socialism, like capitalism, will feature occupational specialization.\" It reserves elimination of the division of labour for the higher phase of communism: \"only the latter also eliminates the division of labor\". Value -1 for the socialist stage.","sources":["s1"]},
+    "abolish-division-of-labor": {"value":0,"sources":["s1"],"rationale":"The IEP says socialism keeps occupational specialization but says communism, the ideal end, eliminates the division of labour: passages lean opposite ways on abolition, so 0."},
     "abolish-hereditary-privilege": {"value":null,"sources":[],"rationale":""},
     "abolish-income-tax": {"value":-1,"rationale":"Beckwith says a general revenue tax may be needed in a socialist economy, and that \"personal-income taxes might be needed to raise revenue even though they should not be used to equalize income\". He keeps a revenue income tax rather than abolishing it, so the value is -1.","sources":["s4"]},
     "abolish-ip": {"value":null,"sources":[],"rationale":""},
@@ -89,7 +89,7 @@
     "ageing-research-funding": {"value":null,"sources":[],"rationale":""},
     "algorithmic-government": {"value":null,"sources":[],"rationale":""},
     "alienated-labor": {"value":1,"rationale":"Wilczynski's glossary defines alienation as \"estrangement of workers from capitalist employers because, although selling their own labour, they have no control over its use\", which matches the claim that the wage system under capitalism separates workers from their own activity.","sources":["s2"]},
-    "all-land-state-owned": {"value":1,"rationale":"Wilczynski traces the nationalisation or socialisation of land to Marx, who \"raised it to the rank of 'social necessity'\", and records that \"The commitment of the Communist Parties to the socialization of land and farming\" was a settled policy. Hyndman doubts state land ownership under colonial rule in India, so the value is 1 rather than 2.","sources":["s2"]},
+    "all-land-state-owned": {"value":1,"sources":["s2"],"rationale":"Wilczynski records Marx raising land nationalisation to a social necessity and the Communist Parties' commitment to socialising land and farming; the source does not state all land state-owned, so 1. The earlier Hyndman citation is dropped."},
     "allow-dual-citizenship": {"value":null,"sources":[],"rationale":""},
     "animal-suffering-matters": {"value":null,"sources":[],"rationale":""},
     "animal-use-humane": {"value":null,"sources":[],"rationale":""},
@@ -129,7 +129,7 @@
     "capitalism-progressive": {"value":null,"sources":[],"rationale":""},
     "censor-art-for-virtue": {"value":null,"sources":[],"rationale":""},
     "central-bank-independence": {"value":null,"sources":[],"rationale":""},
-    "central-planning": {"value":1,"rationale":"The Soviet-era textbook calls centralism in planning \"the supreme advantage of the socialist economy\" and cites the growth record as proof of planning's advantages. Gabriele and Jabbour cut the other way: \"simplistic, over-centralized solutions to the core problem of economic governance and planning are neither efficient nor ultimately sustainable.\" Value 1, not 2, because the sources differ.","sources":["s8","s5"]},
+    "central-planning": {"value":0,"sources":["s8","s5"],"rationale":"The Soviet textbook calls centralism in planning the supreme advantage of the socialist economy, while Gabriele and Jabbour say over-centralized planning is neither efficient nor sustainable: passages lean opposite ways, so 0."},
     "change-traditions-that-no-longer-suit": {"value":null,"sources":[],"rationale":""},
     "character-from-environment": {"value":null,"sources":[],"rationale":""},
     "charity-over-state-aid": {"value":null,"sources":[],"rationale":""},
@@ -330,7 +330,7 @@
     "intervene-in-bloc": {"value":null,"sources":[],"rationale":""},
     "islam-incompatible": {"value":null,"sources":[],"rationale":""},
     "jewish-state-israel": {"value":null,"sources":[],"rationale":""},
-    "job-guarantee": {"value":1,"rationale":"Gabriele and Jabbour: \"socialization of investment will prove the only means of securing an approximation to full employment\". They tie full employment to state-directed investment rather than to a job guarantee as such.","sources":["s5"]},
+    "job-guarantee": {"value":1,"sources":["s2"],"rationale":"Wilczynski says socialist countries are committed to continuous full employment, ensured at the planning level by output targets designed to absorb all available labour: a state commitment to jobs, not a stated employer-of-last-resort guarantee, so 1."},
     "keep-colonial-borders": {"value":null,"sources":[],"rationale":""},
     "keep-nuclear-weapons": {"value":null,"sources":[],"rationale":""},
     "keep-public-institutions-small": {"value":null,"sources":[],"rationale":""},
@@ -361,12 +361,12 @@
     "mandatory-environmental-reporting": {"value":null,"sources":[],"rationale":""},
     "mandatory-sentences": {"value":null,"sources":[],"rationale":""},
     "market-under-party-rule": {"value":1,"rationale":"Xue Muqiao: \"Without a doubt, a socialist society must have a unified socialist market with state commerce in the lead.\" Gabriele and Jabbour describe \"market socialism with Chinese characteristics\" under a Communist Party that controls the state-owned sector, though they also say the system \"may be\" a form of state capitalism. Support is clear in Xue but party leadership is only indirectly addressed.","sources":["s7","s5"]},
-    "markets-allocate-better": {"value":-2,"rationale":"Beckwith lists as a principal argument for Socialism \"that it will eliminate the huge wastes due to competition\"; Hyndman calls for \"the substitution of complete social cooperation for anarchical competition\". Both treat competitive markets as wasteful, so they reject the claim that free markets allocate better.","sources":["s4","s6"]},
+    "markets-allocate-better": {"value":0,"sources":["s2","s6","s4"],"rationale":"Wilczynski says a substantially free market mechanism overcomes central planning's failures in the micro sphere, while Hyndman and Beckwith treat competition as wasteful: passages lean opposite ways, so 0."},
     "martyrs-honoured": {"value":null,"sources":[],"rationale":""},
     "mass-culture-pacifies": {"value":null,"sources":[],"rationale":""},
     "material-conditions-drive-history": {"value":-1,"rationale":"Hyndman, in his preface, says Marx's material-basis theory \"has been pushed very much farther, to the exclusion of all other considerations, than, certainly, would have been approved by Marx himself\". He accepts it only with modifications and says it lights up \"some of its aspects\", so he rejects the claim that economic organisation outranks every other explanation. The value is -1 because the source rejects the strong form, not the theory.","sources":["s6"]},
     "material-over-identity": {"value":null,"sources":[],"rationale":""},
-    "maximum-personal-income": {"value":2,"rationale":"Beckwith states the position for a socialist economy: \"In a Socialist economy a maximum limit to wage income should be set in order to prevent a few workers from receiving excessive incomes.\" The source limits this to wage income and proposes a ratio of about three times the average wage, so it is explicit but covers wage income only.","sources":["s4"]},
+    "maximum-personal-income": {"value":1,"sources":["s4"],"rationale":"Beckwith sets an upper limit on wage income only, not on personal income as a whole, so the source settles only part of the statement: 1."},
     "means-match-ends": {"value":null,"sources":[],"rationale":""},
     "media-academia-power": {"value":null,"sources":[],"rationale":""},
     "member-state-blocks-federal-overreach": {"value":null,"sources":[],"rationale":""},
@@ -673,7 +673,7 @@
     "vote-at-sixteen": {"value":null,"sources":[],"rationale":""},
     "vote-delegation": {"value":null,"sources":[],"rationale":""},
     "voter-id": {"value":null,"sources":[],"rationale":""},
-    "wages-fall-to-bare-minimum": {"value":1,"rationale":"Hyndman describes the wage system under capitalism as one in which the workers produce all the wealth \"in return for wages which represent no more than a moderate subsistence, and sometimes not even that\". He describes the current condition rather than a law that wages must fall, so the value is 1.","sources":["s6"]},
+    "wages-fall-to-bare-minimum": {"value":2,"sources":["s6"],"rationale":"Hyndman states that so long as the capitalist system endures, wages on average in every trade must be no more than the subsistence rate regulated by competition: an explicit claim that wages are bound to subsistence under capitalism."},
     "war-builds-character": {"value":null,"sources":[],"rationale":""},
     "war-by-public-vote": {"value":null,"sources":[],"rationale":""},
     "war-morally-wrong": {"value":null,"sources":[],"rationale":""},
@@ -692,7 +692,7 @@
     "work-centre-of-life": {"value":null,"sources":[],"rationale":""},
     "work-for-welfare": {"value":null,"sources":[],"rationale":""},
     "worker-farmer-alliance": {"value":null,"sources":[],"rationale":""},
-    "worker-ownership": {"value":1,"rationale":"Sources split on who owns the firm. The IEP entry says of socialism: \"Workers own the means of production together\", and Wilczynski says \"a Socialist country is a workers’ state, where workers own the entities in which they are employed\", but he also says \"the employer is the State\", so the value is 1.","sources":["s1","s2"]},
+    "worker-ownership": {"value":0,"sources":["s1","s2"],"rationale":"The IEP says workers own the means of production together, but Wilczynski calls workers' ownership one side of the coin and says the state is the effective owner and employer: a split, so 0."},
     "workers-anti-imperialist-capitalist-alliance": {"value":null,"sources":[],"rationale":""},
     "workers-councils": {"value":null,"sources":[],"rationale":""},
     "workers-nation": {"value":null,"sources":[],"rationale":""},
@@ -782,6 +782,16 @@
           "quote": "Socialist Economic Development in the 21st Century A Century after the Bolshevik Revolution"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-30",
+      "kept": 63,
+      "changed": 8,
+      "nulled": 0
     }
   ]
 }
