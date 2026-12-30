@@ -91,6 +91,13 @@ for (const [k, v] of Object.entries(patch)) {
     // A URL copied with its spaces (gustavo-petro s50, patriot-movement s7, 2026-12) is the page with them encoded.
     if (typeof s.url === "string") s.url = s.url.trim().replace(/ /g, "%20");
     if (lib.isWikipediaUrl(s.url)) { problems.push(`${s.id}: ${new URL(s.url).host} is Wikipedia or built from it, never a source: cite the sources it cites`); continue; }
+    // A newspaper's report has its kind in the rules (PROMPT_IDEAS.md: journalism is "secondary"; for a person a press
+    // report is "scholarly"), so "news" is read as that (john-mccain, robert-mugabe, ziaism ..., 2026-12-30: the whole call refused).
+    if (/^(news|press|newspaper|journalism|media)$/i.test(s.kind || "") || (PEOPLE && s.kind === "secondary")) {
+      const kind = PEOPLE ? "scholarly" : "secondary";
+      console.log(`${s.id}: kind "${s.kind}" saved as "${kind}"${PEOPLE ? ' (a press report of them; if it is their own text or an interview with them, set "primary")' : ""}`);
+      s.kind = kind;
+    }
     if (i >= 0) { const m = { ...list[i], ...s }; for (const [f, x] of Object.entries(m)) if (x === null) delete m[f]; list[i] = m; }
     else if (typeof s.url !== "string" || !s.title) {
       // A patch for an id the draft doesn't have is read as a new source and refused for the fields it lacks (virginia-foxx,

@@ -29,7 +29,7 @@ function checker(id, draft, corpusFile) {
   };
   // Other saved texts of the same source, for one whose own page is only a landing page or a table of contents:
   // - <id>.txt, a text saved before copies were indexed, for a source with a word for an id (xi-jinping's gc, enver-hoxha's
-  //   as: 5 right quotes refused 2026-12-19..25). Never s1 or b2: each pass numbers those anew.
+  //   as: 5 right quotes refused 2026-12-19..25; george-w-bush's tax01, 2026-12-30). Never s1 or b2: each pass numbers those anew.
   // - pages at the source's own address with only a query added, a book's chapters (manchester-liberalism's
   //   hrstMS.html?chapter_num=23: 6 right quotes refused 2026-12-25).
   const moreTexts = new Map();
@@ -39,7 +39,7 @@ function checker(id, draft, corpusFile) {
     let index = [];
     try { const j = JSON.parse(fs.readFileSync(path.join(dir, "index.json"), "utf8")); index = Array.isArray(j) ? j : j.files || []; } catch {}
     const out = [], own = path.join(dir, `${sid}.txt`);
-    if (/^[a-z][a-z-]+$/i.test(sid) && !index.some((e) => e && e.file === `${sid}.txt`) && fs.existsSync(own)) out.push(quoteNorm(fs.readFileSync(own, "utf8")));
+    if (/^[a-z][a-z-]+\d*$/i.test(sid) && !index.some((e) => e && e.file === `${sid}.txt`) && fs.existsSync(own)) out.push(quoteNorm(fs.readFileSync(own, "utf8")));
     if (/\.html?$/i.test(url || "")) for (const e of index) if (e && String(e.url).startsWith(`${url}?`)) { const t = textOf(e.url); if (t) out.push(t); }
     moreTexts.set(url, out);
     return out;
