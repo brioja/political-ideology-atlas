@@ -26,6 +26,7 @@ Each redirect uses this form:
 |---|---|---|---|
 | Militant democracy | Defensive democracy#Germany | `[[Defensive democracy]]`, `{{R from alternative name}}` | The article's first sentence says "also frequently referred to as militant democracy". The name isn't only German (Loewenstein, Sajó, Rijpkema). |
 | Christofascism | Christian fascism#American history and politics | `[[Christian fascism]]`, `{{R from alternative spelling}}` | The best-known use is Dorothee Sölle's, in another section. "Christo-fascism" already points to the whole article. |
+| Defense Planning Guidance | Wolfowitz Doctrine#DPG, Wolfowitz Doctrine, and NSS | `[[Wolfowitz Doctrine]]`, `{{R from alternative name}}` | The article's subject is the 1992 draft of this document, and its sources use this name. Its 2026-12-30 audit has no answers because none of its sources say "Wolfowitz Doctrine"; re-audit it once the name counts. |
 
 ## Missing redirects
 
