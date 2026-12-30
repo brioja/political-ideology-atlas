@@ -33,7 +33,7 @@ const LIB_DIR = path.join(lib.ROOT, "scratchpad", "sources");
 // Any script's letters count (ahimsa, charvaka 2026-12-05: a name or quote in Devanagari came out empty), and a
 // possessive's "'s" is dropped (treatment-of-women-by-the-taliban 2026-12-05: "the Taliban’s treatment of women" didn't
 // name "Taliban treatment of women").
-const norm = (s) => ` ${lib.decodeEntities(String(s || "")).replace(/[\u00AD\u200B-\u200D\u2060\uFEFF]/g, "").replace(/(\p{L})['’‘´`ʼ′]s(?!\p{L})/gu, "$1").replace(/ß/g, "ss").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim()} `;
+const norm = (s) => ` ${lib.decodeEntities(String(s || "")).replace(/[\u00AD\u200B-\u200D\u2060\uFEFF]/g, "").replace(/(\p{L})['’‘´`ʼ′][sS](?!\p{L})/gu, "$1").replace(/ß/g, "ss").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^\p{L}\p{N}\p{M}]+/gu, " ").trim()} `;
 const { sameUrl, archiveItem } = lib;
 
 function readText(file) {

@@ -305,8 +305,8 @@ function validate(id) {
   }
   const reading = Array.isArray(a.furtherReading) ? a.furtherReading : [];
   if (!PEOPLE && (reading.length < 2 || reading.length > 4)) errors.push(`"furtherReading" needs 2 to 4 items, has ${reading.length}`);
-  for (const r of reading) {
-    if (!r.title || !/^https?:\/\/\S+$/.test(r.url || "")) errors.push(`furtherReading item needs a title and an http(s) url`);
+  for (const [i, r] of reading.entries()) {
+    if (!r || !r.title || !/^https?:\/\/\S+$/.test(r.url || "")) errors.push(`furtherReading[${i}] needs { "title": "...", "url": "https://..." }; it is ${String(JSON.stringify(r)).slice(0, 120)}`);
   }
 
   const sources = Array.isArray(a.sources) ? a.sources : [];

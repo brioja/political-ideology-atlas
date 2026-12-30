@@ -92,6 +92,9 @@ const resolveRaw = (p) => {
   // detournement, 2026-12-12..14).
   const mx = /^(?:scratchpad\/sources\/[\w-]+\/)?(text\/.+)$/.exec(rel);
   if (mx && !fs.existsSync(abs)) { const f = marxistsText(path.join(CORPORA, "marxists", mx[1])); if (fs.existsSync(f)) return f; }
+  // A marxists text named without its "text/" or the .txt after .pdf ("chernenko/sovietdemocracychernenko.pdf";
+  // konstantin-chernenko, 2026-12-30).
+  if (!rel.startsWith("..") && rel.includes(path.sep) && !fs.existsSync(abs)) { const f = [rel, `${rel}.txt`].map((r) => path.join(CORPORA, "marxists", "text", r)).find((x) => fs.existsSync(x) && fs.statSync(x).isFile()); if (f) return f; }
   // A path written from the corpora's root ("ideology-books/<id>/<file>") names the corpora's copy.
   return !rel.startsWith("..") && !fs.existsSync(abs) && fs.existsSync(path.join(CORPORA, rel)) ? path.join(CORPORA, rel) : abs;
 };
@@ -583,6 +586,20 @@ const TOOLS = {
         const all = path.join(HELPERS, "ungdc-speeches.txt");
         fs.writeFileSync(all, `${before ? before + "\n\n" : ""}== ${path.basename(abs)}\n\n${speech}\n`);
         return node("add-source.js", [ID, had ? had.url : url, all]);
+      }
+      // A second book cited by the page a first is saved for (one catalog page for a publisher's books:
+      // paramahansa-yogananda, 2026-12-30) goes after it, or it would replace the first and that one's quotes.
+      {
+        let idx = []; try { const j = JSON.parse(fs.readFileSync(path.join(mine, "index.json"), "utf8")); idx = Array.isArray(j) ? j : j.files || []; } catch {}
+        const had = idx.find((e) => e && e.addedBy === "maintainer" && e.url && require("./lib").sameUrl(e.url, url)), copy = had && path.join(mine, had.file || "");
+        const before = copy && fs.existsSync(copy) && fs.statSync(copy).isFile() ? fs.readFileSync(copy, "utf8").trim() : "", book = fs.readFileSync(abs, "utf8").trim();
+        if (before && before.includes(book)) return { text: `that book is in the saved copy of ${had.url} already: cite it by that URL` };
+        if (before) {
+          fs.mkdirSync(HELPERS, { recursive: true });
+          const all = path.join(HELPERS, "books-of-one-page.txt");
+          fs.writeFileSync(all, `${before}\n\n== ${path.basename(abs)}\n\n${book}\n`);
+          return node("add-source.js", [ID, had.url, all]);
+        }
       }
       // A marxists.org text is a whole document however short (mao-zedong, 254 words).
       return node("add-source.js", [ID, url, abs, ...(under(abs, path.join(CORPORA, "marxists", "text")) ? ["--short-ok"] : [])]);
