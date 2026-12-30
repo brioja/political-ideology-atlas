@@ -73,6 +73,13 @@ function findTies(id, sid, { people = false, dir = null } = {}) {
     for (const m of t.matchAll(selfRe)) out.self.push({ where: path.join("scratchpad/sources", id, it.file), name: m[0], quote: snippet(t, m.index, m.index + m[0].length) });
   }
 
+  // A downloaded book or library text isn't in the subject's own folder: read where the other checks read it
+  // (criticism-of-democracy's Spitz, 2026-12-23: "never names the subject", 21 times in its text).
+  if (!index.some((it) => it && it.file && sameUrl(it.url, src.url))) {
+    const t = ct.sourceText(id, src.url) || "";
+    for (const m of t.matchAll(selfRe)) out.self.push({ where: "its saved copy", name: m[0], quote: snippet(t, m.index, m.index + m[0].length) });
+  }
+
   // 2. Passages naming the source near a name of the subject.
   const nearHits = (t, srcRe) => {
     const hits = [];
