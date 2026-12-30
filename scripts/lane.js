@@ -48,9 +48,9 @@
 //  3. Integrate (under a lock shared by all lanes): validate (errors go back to the
 //     session to fix), drop sources the audit never uses (scripts/cleanup.js), move the draft into audits/, merge an ideology's color, commit with no attribution
 //     line. Pushes go out at most every PUSH_MINUTES across all lanes, and when the last running driver stops. Site
-//     data is rebuilt (build, test, commit) before a push at most every BUILD_HOURS, and at that last one.
+//     data is rebuilt (build, test, commit) before a push, or at that last stop, at most every BUILD_HOURS.
 // Before each person not yet started: their books (prefetch-books.js --id; a person with wanted works is held 14 days).
-// Between subjects: for people, triage.js every TRIAGE_EVERY people; for ideologies, statement-signal.js --apply once, when the last lane stops (Brandon, 2026-11-20: it takes
+// Between subjects: for people, triage.js every TRIAGE_EVERY people; for ideologies, statement-signal.js --apply when the last lane stops, at most every BUILD_HOURS (Brandon, 2026-11-20: it takes
 // about 9 minutes inside the integrate lock, so running it every 5 ideologies slowed both lanes by about a fifth; since
 // 2026-11-23 it takes about half a minute, refits in parallel).
 // Log: scratchpad/lane-out/<lane>/driver.log, one line per step; integrated subjects in INTEGRATED.txt.
@@ -829,7 +829,7 @@ const otherDrivers = () => fs.readdirSync("/proc").some((p) => {
 // Site data isn't rebuilt after every audit (Brandon, 2026-11-28: build and test took about 100 seconds inside the lock
 // per audit, which capped all lanes together at about 36 audits an hour; data.js running behind the audits is fine), nor
 // before every push (2026-12-30: a build grows with the audits and had reached several minutes an hour; once a day is enough, Brandon): at most
-// every BUILD_HOURS across lanes, and when the last driver stops. Timed from the last try, not the last success
+// every BUILD_HOURS across lanes, the last driver's stop included. Timed from the last try, not the last success
 // (.last-build-try): a build whose tests failed was thrown away and run again at each push, 50 times over one slow
 // pick. A kind is rebuilt when its inputs changed since its last build (.last-build-*).
 const BUILD_TRY = path.join(LANES, ".last-build-try");
@@ -982,8 +982,10 @@ function finish() {
     if (otherDrivers()) { push(false); fs.appendFileSync(LEAVING, `${process.pid}\n`); return; }
     fs.rmSync(LEAVING, { force: true });
     PEOPLE = false;
-    signalStep();
-    rebuild(); // also when every audit is already pushed: pushes between builds leave the site data behind
+    // Both at most once a day here too: stopping and restarting the lanes built three times in one morning (2026-12-30,
+    // Brandon: only the minimum of builds). What is left waits for the next run's build.
+    if (signalDue()) signalStep();
+    if (buildDue()) rebuild(); // also when every audit is already pushed: pushes between builds leave the site data behind
     push(true);
   });
 }
@@ -993,6 +995,7 @@ function startRun() { if (leaving().includes(String(process.pid))) locked(() => 
 // audits and flip borderline statements back and forth (Brandon, 2026-11-28: two signal commits in a row, 3d151586c on
 // fc156f9f9; 2026-11-25: seven in 20 minutes). .last-signal holds the commit it last ran on.
 const SIGNAL_SUBJECT = "Statements: promote/demote by signal on the real lines", LAST_SIGNAL = path.join(LANES, ".last-signal");
+const signalDue = () => { try { return Date.now() - fs.statSync(LAST_SIGNAL).mtimeMs >= BUILD_HOURS * 3600000; } catch { return true; } };
 function signalStep() {
   let base = ""; try { base = fs.readFileSync(LAST_SIGNAL, "utf8").trim(); } catch {}
   if (!base || git("cat-file", "-e", `${base}^{commit}`).status) base = git("log", "-1", "--format=%H", `--grep=^${SIGNAL_SUBJECT}`).stdout.trim();
