@@ -134,14 +134,19 @@ function covariance(rows) {
   });
   const centered = rows.map((r) => r.map((x, j) => (x == null ? 0 : x - mean[j])));
 
-  const cov = Array.from({ length: n }, () => new Array(n));
-  for (let i = 0; i < n; i++) {
-    for (let j = i; j < n; j++) {
-      let s = 0;
-      for (let r = 0; r < m; r++) s += centered[r][i] * centered[r][j];
-      cov[i][j] = cov[j][i] = s / (m - 1);
+  // Row by row over the answered statements alone: a blank is 0 after centring and adds nothing to any sum, and four in
+  // five are blank. The sums are the same numbers, added in the same order.
+  const sums = Array.from({ length: n }, () => new Float64Array(n));
+  for (const row of centered) {
+    const at = [];
+    for (let j = 0; j < n; j++) if (row[j] !== 0) at.push(j);
+    for (let p = 0; p < at.length; p++) {
+      const x = row[at[p]], sum = sums[at[p]];
+      for (let q = p; q < at.length; q++) sum[at[q]] += x * row[at[q]];
     }
   }
+  const cov = Array.from({ length: n }, () => new Array(n));
+  for (let i = 0; i < n; i++) for (let j = i; j < n; j++) cov[i][j] = cov[j][i] = sums[i][j] / (m - 1);
   return { mean, cov, centered };
 }
 
