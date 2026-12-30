@@ -398,7 +398,12 @@ const cutStart = (text, re, chars) => Math.max(0, Math.min(Math.max(0, text.sear
 const cut = (text, re) => {
   if (text.length <= CHARS) return text;
   const start = cutStart(text, re, CHARS);
-  return (start ? "…" : "") + text.slice(start, start + CHARS) + (start + CHARS < text.length ? "…" : "");
+  const shown = text.slice(start, start + CHARS);
+  // Other terms of the regex that the cut leaves out are named (revisionist-zionism, 2026-12-30: a paragraph cut round
+  // "evacuation" hid its "liquidation").
+  const all = [...new Set([...text.matchAll(new RegExp(re.source, re.flags.replace(/[gy]/g, "") + "g"))].map((m) => m[0].toLowerCase().trim()).filter((m) => m && m.length <= 60))];
+  const hidden = all.filter((m) => !shown.toLowerCase().includes(m));
+  return (start ? "…" : "") + shown + (start + CHARS < text.length ? "…" : "") + (hidden.length ? ` [cut from this passage: ${hidden.slice(0, 8).join(", ")}]` : "");
 };
 
 if (COUNTS) {

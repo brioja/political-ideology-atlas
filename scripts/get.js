@@ -55,6 +55,9 @@ const words = (t) => t.split(/\s+/).filter(Boolean).length;
 // A page's text in its own encoding: one in Latin-1 or windows-1251 read as UTF-8 lost every accented or Cyrillic letter,
 // and right quotes failed (artiguism, 2026-12-30). A few bad bytes in a page otherwise in UTF-8 leave it as UTF-8.
 function decode(body) {
+  // UTF-16, by its byte order mark (bengali-nationalism, 2026-12-30: Bangladesh's laws were saved as NUL-spaced text).
+  if (body[0] === 0xFF && body[1] === 0xFE) return new TextDecoder("utf-16le").decode(body);
+  if (body[0] === 0xFE && body[1] === 0xFF) return new TextDecoder("utf-16be").decode(body);
   const utf8 = body.toString("utf8"), bad = (utf8.match(/\uFFFD/g) || []).length;
   if (!bad || (utf8.match(/[^\x00-\x7F\uFFFD]/g) || []).length >= bad) return utf8;
   const named = (/<meta[^>]*charset\s*=\s*["']?\s*([\w-]+)/i.exec(utf8.slice(0, 8000)) || [])[1];
@@ -365,6 +368,16 @@ function crecGranule(url) {
   return { day, gran, year: m[2], details: /\/app\/details\//i.test(url), file: gran ? path.join(CORPUS_CREC, m[2], day, gran + ".htm") : null };
 }
 
+// Other govinfo.gov app/details pages (hearings, bills, laws) hold only the document's title and dates too: a hearing is
+// saved from the local hearings corpus when that holds it, else the document's own text page is fetched (cesar-chavez,
+// 2026-12-30: his hearing's copy was the landing page).
+function govinfoText(url) {
+  const m = /^https?:\/\/(?:www\.)?govinfo\.gov\/app\/details\/((?:CHRG-(\d+)|BILLS-|PLAW-)[\w-]+)/i.exec(url);
+  if (!m) return null;
+  const file = m[2] ? path.join(path.dirname(path.dirname(CORPUS_CREC)), "hearings", m[2], m[1], `${m[1]}.txt`) : null;
+  return { url: `https://www.govinfo.gov/content/pkg/${m[1]}/html/${m[1]}.htm`, file: file && fs.existsSync(file) ? file : null };
+}
+
 // A tweet's twitter.com/x.com URL is saved from the local congresstweets corpus when that holds it (its status id
 // gives the year), and the dataset's GitHub page is refused: it holds no tweet (don-bacon, 2026-12-11: two sources
 // cited github.com/alexlitel/congresstweets and their saved copies had no tweet text).
@@ -412,6 +425,14 @@ async function get(id, url, { shortOk = false, refresh = false, addedBy, only = 
       return { ...save(id, url, out, v, { agent: "congress-corpus", ...(addedBy ? { addedBy } : {}) }), tried, note: "" };
     }
     if (crec && crec.details) { fetchUrl = `https://www.govinfo.gov/content/pkg/${crec.day}/html/${crec.gran}.htm`; shortOk = true; }
+    const gov = govinfoText(url);
+    if (gov && gov.file) {
+      const out = path.join(tmp, "corpus.download");
+      fs.copyFileSync(gov.file, out);
+      tried.push({ agent: "hearings-corpus", result: "ok" });
+      return { ...save(id, url, out, { ok: true, kind: "text", text: fs.readFileSync(out, "utf8") }, { agent: "hearings-corpus", ...(addedBy ? { addedBy } : {}) }), tried, note: "" };
+    }
+    if (gov) { fetchUrl = gov.url; shortOk = true; }
     if (!only) {
       const c = await coreApi(fetchUrl, tmp, shortOk, tried);
       if (c) return { ...save(id, url, c.out, c.v, { agent: "core-api", ...(addedBy ? { addedBy } : {}) }), tried, note: c.v.why };

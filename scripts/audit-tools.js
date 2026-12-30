@@ -159,7 +159,7 @@ function missing(p, abs) {
   // The subject's own folder before anything is saved in it (95 reads, 2026-12-11..15, were shown the other subjects' folders).
   const own = OWN.find((d) => (abs === d || under(abs, d)) && !fs.existsSync(d));
   if (own) return `${p}: ${own === OWN[0] ? "no page has been saved for this subject yet (fetch_page saves one)" : "no books are downloaded for this subject"}`;
-  return `${p}: no such file${names.length ? `. ${path.relative(ROOT, dir).startsWith("..") ? dir : path.relative(ROOT, dir)}/ holds: ${names.slice(0, 40).join(" | ")}` : ""}`;
+  return `${p}: no such file${names.length ? `. ${path.relative(ROOT, dir).startsWith("..") ? dir : path.relative(ROOT, dir)}/ holds: ${names.slice(0, 40).join(" | ")}${names.length > 40 ? ` | ... (${names.length} in all: read_text on the folder lists them)` : ""}` : ""}`;
 }
 // A bare file name after --in or --lines is looked up among the subject's saved sources and downloaded books.
 const OWN = [path.join(ROOT, "scratchpad", "sources", ID), path.join(CORPORA, "ideology-books", ID), path.join(CORPORA, "people-books", ID)];
@@ -377,7 +377,14 @@ async function readOne({ path: p, from, to }) {
   if (!fs.existsSync(abs) && abs === NOTES) return { text: "(no notes yet: the notes tool writes them)" };
   if (OWN.includes(abs) && !fs.existsSync(abs)) return { text: missing(p, abs) };
   if (!fs.existsSync(abs)) return { error: missing(p, abs) };
-  if (fs.statSync(abs).isDirectory()) return { text: fs.readdirSync(abs, { withFileTypes: true }).map((e) => e.name + (e.isDirectory() ? "/" : "")).sort().join("\n") || "(empty)" };
+  if (fs.statSync(abs).isDirectory()) {
+    // A long folder is listed a range at a time, as a file is read (disability-rights-movement, erik-prince, 2026-12-30).
+    const names = fs.readdirSync(abs, { withFileTypes: true }).map((e) => e.name + (e.isDirectory() ? "/" : "")).sort();
+    if (!from && !to) return { text: names.join("\n") || "(empty)" };
+    const a = Math.max(1, from || 1), b = Math.min(names.length, to || a + 299);
+    if (a > names.length) return { text: `${p} has only ${names.length} entries` };
+    return { text: `${p}, entries ${a}-${b} of ${names.length}\n${names.slice(a - 1, b).join("\n")}` };
+  }
   let buf = fs.readFileSync(abs);
   if (abs.endsWith(".gz")) buf = require("zlib").gunzipSync(buf);
   let body = buf.toString("utf8");
