@@ -547,7 +547,9 @@ const TOOLS = {
       // A Project Gutenberg text by its number (religion-of-humanity, 2026-12-30: "53799"), and a book whose bracket slug
       // was cut to a few letters ("social.txt" for "... [social.txt": female-education, 2026-12-30).
       const oneIn = (d, test) => { try { const n = fs.readdirSync(d).filter(test); return n.length === 1 ? path.join(d, n[0]) : undefined; } catch { return undefined; } };
-      const cutSlug = file && OWN.slice(1).map((d) => oneIn(d, (n) => n.toLowerCase().endsWith(`[${path.basename(file).toLowerCase().replace(/\.txt$/, "")}.txt`))).find(Boolean);
+      // Or by its whole archive.org id ("SPMGR.txt" for "... [SPMGR].txt": peace-movement, 2026-12-30).
+      const slug = file && path.basename(file).toLowerCase().replace(/\.txt$/, "");
+      const cutSlug = slug && OWN.slice(1).map((d) => oneIn(d, (n) => [`[${slug}.txt`, `[${slug}].txt`].some((e) => n.toLowerCase().endsWith(e)))).find(Boolean);
       const found = (inMarxists && fs.existsSync(inMarxists) && inMarxists) || ownFile(file) || inRef || readable(file || "");
       const abs = found && fs.existsSync(found) ? found : gutenbergFile(file || "", true) || cutSlug || found;
       // Any downloaded book, whichever subject's folder it landed in (german-nationalism, 2026-12-01: Kohn's
