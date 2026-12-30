@@ -106,7 +106,9 @@ if (require.main === module) {
     if (marked && ids.has(marked[1])) l = l.slice(l.indexOf(marked[1]));
     if (!l.includes("\t")) { const m = /^\s*(?:\\t)?([A-Za-z][\w-]*)(?:\\t|\s*:\s*|\s+)(.+)$/.exec(l); if (m && ids.has(m[1])) l = `${m[1]}\t${m[2]}`; }
     const [sid, ...rest] = l.split("\t"), where = `line ${i + 1} ${sid.trim()}`;
-    const why = check(sid.trim(), rest.join("\t").trim());
+    // A quote copied out of JSON has its letters as escapes (artiguism, 2026-12-30: "pol\\u00edtica").
+    const quote = rest.join("\t").trim().replace(/\\u([0-9a-fA-F]{4})/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
+    const why = check(sid.trim(), quote);
     if (why) { bad++; console.log(`BAD ${where}: ${why}`); } else console.log(`OK  ${where}`);
   });
   process.exit(bad ? 1 : 0);

@@ -52,6 +52,16 @@ function toText(html) {
   return require("./lib").decodeEntities(t).replace(/\u00a0/g, " ").replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n\n").trim();
 }
 const words = (t) => t.split(/\s+/).filter(Boolean).length;
+// A page's text in its own encoding: one in Latin-1 or windows-1251 read as UTF-8 lost every accented or Cyrillic letter,
+// and right quotes failed (artiguism, 2026-12-30). A few bad bytes in a page otherwise in UTF-8 leave it as UTF-8.
+function decode(body) {
+  const utf8 = body.toString("utf8"), bad = (utf8.match(/\uFFFD/g) || []).length;
+  if (!bad || (utf8.match(/[^\x00-\x7F\uFFFD]/g) || []).length >= bad) return utf8;
+  const named = (/<meta[^>]*charset\s*=\s*["']?\s*([\w-]+)/i.exec(utf8.slice(0, 8000)) || [])[1];
+  try { if (named && !/^utf-?8$/i.test(named)) return new TextDecoder(named).decode(body); } catch {}
+  return new TextDecoder("windows-1252").decode(body);
+}
+
 // Challenge and block pages: a copy that is one of these is not the document.
 const BOT_CHECK = /captcha|cf-challenge|challenge-platform|just a moment\.\.\.|attention required! \| cloudflare|checking your browser|are you a (robot|human)|verify you are (a )?human|datadome|px-captcha|incapsula incident|request unsuccessful|access denied|enable javascript and cookies to continue|<title>\s*(403|forbidden|429|too many requests)/i;
 
@@ -107,7 +117,7 @@ function judge(file, { shortOk, status } = {}) {
   }
   // Other binary bytes (a zip, an image, a Word file) aren't a text to save.
   if (body.subarray(0, 4096).includes(0)) return { ok: false, why: "a binary file, not text or a PDF" };
-  const raw = fs.readFileSync(file, "utf8");
+  const raw = decode(body);
   const isHtml = /<html|<body|<!doctype html/i.test(raw.slice(0, 4000));
   const text = isHtml ? toText(raw) : raw.trim();
   const n = words(text);
@@ -246,7 +256,7 @@ function docTitle(url, file, verdict) {
     const item = /^https?:\/\/archive\.org\/(?:download|details|stream)\/([^/?#]+)/.exec(url);
     if (item) { const t = ok(JSON.parse(execFileSync("curl", ["-sL", "--max-time", "20", `https://archive.org/metadata/${item[1]}/metadata/title`], { encoding: "utf8" })).result); if (t) return t; }
     if (verdict.kind === "html") {
-      const m = /<title[^>]*>([^<]{6,300})<\/title>/i.exec(fs.readFileSync(file, "utf8"));
+      const m = /<title[^>]*>([^<]{6,300})<\/title>/i.exec(decode(fs.readFileSync(file)));
       if (m) return ok(m[1].replace(/&amp;/g, "&").replace(/&#0?39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)));
     }
     if (verdict.kind === "pdf" && has("pdfinfo")) { const m = /^Title:\s*(.+)$/m.exec(execFileSync("pdfinfo", [file], { encoding: "utf8", timeout: 20000 })); if (m) return ok(m[1]); }
@@ -422,7 +432,7 @@ async function get(id, url, { shortOk = false, refresh = false, addedBy, only = 
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
 
-module.exports = { get, judge, save, toText };
+module.exports = { get, judge, save, toText, decode };
 
 if (require.main === module) {
   require("./lib").cli(HELP, ["--no-wayback", "--short-ok", "--refresh", "--agents=", "--grep", "--context"]);
@@ -461,7 +471,7 @@ if (require.main === module) {
       // The text copy, not the saved .html.gz (youth-rights, 2026-12-04: a page already in the library was searched as
       // gzip bytes and printed 0 passages).
       const f = path.join(__dirname, "..", r.dir, r.entry.file), txt = f.replace(/\.html?\.gz$/i, ".txt");
-      const t = fs.existsSync(txt) ? fs.readFileSync(txt, "utf8") : f.endsWith(".gz") ? require("zlib").gunzipSync(fs.readFileSync(f)).toString("utf8") : fs.readFileSync(f, "utf8"), opt = (k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
+      const t = fs.existsSync(txt) ? fs.readFileSync(txt, "utf8") : f.endsWith(".gz") ? decode(require("zlib").gunzipSync(fs.readFileSync(f))) : fs.readFileSync(f, "utf8"), opt = (k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
       const kw = opt("--grep"), ctx = +(opt("--context") || 300);
       if (kw) {
         const fold = (x) => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(), ft = fold(t);
