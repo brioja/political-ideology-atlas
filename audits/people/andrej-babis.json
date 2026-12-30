@@ -203,7 +203,7 @@
     "domestic-violence-symmetry": {"value":null,"sources":[],"rationale":""},
     "dominated-front": {"value":null,"sources":[],"rationale":""},
     "domination-women-nature": {"value":null,"sources":[],"rationale":""},
-    "drastic-climate-action": {"value":-2,"rationale":"The cabinet rejected transposing the EU ETS2 emissions-allowance system in December 2025, opposing the EU's main carbon-pricing measure for buildings and road transport.","sources":["s1"]},
+    "drastic-climate-action": {"value":-1,"sources":["s1"],"rationale":"The cabinet rejected transposing the EU's ETS2 emissions-allowance system for buildings and road transport, a rejection of one climate measure rather than a statement on climate action as a whole."},
     "duties-before-rights": {"value":null,"sources":[],"rationale":""},
     "dynastic-succession": {"value":null,"sources":[],"rationale":""},
     "economic-freedom": {"value":null,"sources":[],"rationale":""},
@@ -213,7 +213,7 @@
     "elective-rulers": {"value":null,"sources":[],"rationale":""},
     "elite-replacement": {"value":null,"sources":[],"rationale":""},
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
-    "empower-international-orgs": {"value":-1,"rationale":"The programme refuses to transfer decision-making powers to the WHO and says the EU may not impose decisions on member states, which opposes binding enforcement powers for international bodies.","sources":["s8"]},
+    "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
     "end-colonial-rule": {"value":null,"sources":[],"rationale":""},
     "end-foreign-alliances": {"value":-2,"rationale":"The programme describes the Czech Republic as a firm ally within NATO and commits to NATO and EU membership, which rejects leaving permanent military alliances.","sources":["s8"]},
@@ -232,7 +232,7 @@
     "exclude-trans-women-women-only-spaces": {"value":null,"sources":[],"rationale":""},
     "existential-risk-priority": {"value":null,"sources":[],"rationale":""},
     "exit-over-voice": {"value":null,"sources":[],"rationale":""},
-    "expand-fossil-fuels": {"value":1,"rationale":"The government programme says coal and gas should keep a place in a realistic energy mix alongside nuclear and renewables, which supports allowing some fossil fuel use but is not an explicit call for new extraction.","sources":["s8"]},
+    "expand-fossil-fuels": {"value":null,"sources":[],"rationale":""},
     "expand-nuclear": {"value":2,"rationale":"The government programme starts construction proceedings for the new Dukovany 5 and 6 nuclear units and calls nuclear the future of Czech energy.","sources":["s8"]},
     "experts-over-public": {"value":null,"sources":[],"rationale":""},
     "extrajudicial-killing": {"value":null,"sources":[],"rationale":""},
@@ -272,7 +272,7 @@
     "god-not-male": {"value":null,"sources":[],"rationale":""},
     "government-encourage-intercultural-contact": {"value":null,"sources":[],"rationale":""},
     "government-nudges": {"value":null,"sources":[],"rationale":""},
-    "government-production-fills-gaps": {"value":-1,"rationale":"The announced state takeover of ČEZ's production goes beyond filling gaps that private firms leave.","sources":["s15"]},
+    "government-production-fills-gaps": {"value":-1,"sources":["s15"],"rationale":"The state plans to take full control of ČEZ, a company in the energy sector; that goes beyond filling gaps that private firms leave."},
     "gradual-change": {"value":null,"sources":[],"rationale":""},
     "harassment-claims-court-access": {"value":null,"sources":[],"rationale":""},
     "harm-principle": {"value":null,"sources":[],"rationale":""},
@@ -369,7 +369,7 @@
     "minority-territorial-autonomy": {"value":null,"sources":[],"rationale":""},
     "minority-veto": {"value":null,"sources":[],"rationale":""},
     "mixed-constitution": {"value":null,"sources":[],"rationale":""},
-    "mixed-public-service-providers": {"value":1,"rationale":"The programme expands private funding in long-term care and public-private partnerships for student housing and housing construction.","sources":["s8"]},
+    "mixed-public-service-providers": {"value":1,"sources":["s8"],"rationale":"The programme says a revised funding system will allow more private money into long-term care, and it proposes public-private partnership models for financing construction projects."},
     "monarchy-legitimate": {"value":null,"sources":[],"rationale":""},
     "money-backed-by-precious-metals": {"value":null,"sources":[],"rationale":""},
     "moral-incentives": {"value":null,"sources":[],"rationale":""},
@@ -590,7 +590,7 @@
     "socialism-needs-revolutionary-war": {"value":null,"sources":[],"rationale":""},
     "socialism-needs-workers-power": {"value":null,"sources":[],"rationale":""},
     "socialism-one-country": {"value":null,"sources":[],"rationale":""},
-    "socialized-care": {"value":-1,"rationale":"The programme backs home and outpatient care so people can live among relatives and supports informal carers, rather than replacing family care with public services.","sources":["s8"]},
+    "socialized-care": {"value":-1,"sources":["s8"],"rationale":"The programme supports home care so that patients can stay in their natural environment, and it gives material security to informal carers, rather than having public services replace home care."},
     "socialized-markets": {"value":null,"sources":[],"rationale":""},
     "soldiers-refuse-war": {"value":null,"sources":[],"rationale":""},
     "sovereign-above-law": {"value":null,"sources":[],"rationale":""},
@@ -684,5 +684,15 @@
   },
   "living": true,
   "role": "Czech prime minister (2017–2021 and since December 2025); leader of ANO",
-  "summary": "Czech businessman and politician, leader of the ANO movement, who has been prime minister in 2017–2021 and again since December 2025. His government's 2026 programme statement sets out positions on energy, migration, EU policy, taxation and public media."
+  "summary": "Czech businessman and politician, leader of the ANO movement, who has been prime minister in 2017–2021 and again since December 2025. His government's 2026 programme statement sets out positions on energy, migration, EU policy, taxation and public media.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-30",
+      "kept": 62,
+      "changed": 4,
+      "nulled": 2
+    }
+  ]
 }
