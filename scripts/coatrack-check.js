@@ -605,7 +605,10 @@ function workRedirects(x) {
   return [page.title, ...(page.redirects || []).filter((r) => !r.fragment).map((r) => r.title)].map(plainName);
 }
 const workNames = (x) => [...new Set([norm(entryName(x)), ...titleHeads(x && x.title), ...workRedirects(x).map(norm)])].filter((n) => n.trim());
-const namesWork = (x, quote) => workNames(x).some((n) => norm(quote).includes(n));
+// A title of three words or more also matches where a compound is written apart ("A TEXT-BOOK OF MARXIST PHILOSOPHY" for
+// "A Textbook of Marxist Philosophy", 2026-12-30).
+const joined = (t) => t.replace(/ /g, "");
+const namesWork = (x, quote) => workNames(x).some((n) => norm(quote).includes(n) || (n.trim().split(" ").length >= 3 && joined(norm(quote)).includes(joined(n))));
 // Or their surname as another source spells it, among the names Wikipedia files for the person (audits/people-aliases.json):
 // "Qaddafi" and "Qadhdhafi" for Gaddafi (third-international-theory, 2026-12-23: every defining source spelled it another
 // way, so no key figure could be given). A spelling is within three letters and ends the same.
