@@ -46,6 +46,15 @@ function uncheckable(draftPath) {
     !x.library && !CORPUS_PAGES.test(x.url || "") && sourceText(id, x.url) == null]));
   return Object.entries(draft.answers || {}).filter(([sid, a]) => known(a) && !done[sid] && (a.sources || []).length && a.sources.every((x) => none.get(x))).map(([sid]) => sid);
 }
+// validate.js errors about answers, as answer id -> messages ("a, b: message" is one for each).
+function errorsByAnswer(errors) {
+  const out = new Map();
+  for (const e of errors) {
+    const m = /^((?:[a-z0-9-]+, )*[a-z0-9-]+): ([^]*)$/.exec(e);
+    if (m) for (const sid of m[1].split(", ")) out.set(sid, [...(out.get(sid) || []), m[2].trim()]);
+  }
+  return out;
+}
 function writeList(draftPath) {
   const draft = JSON.parse(fs.readFileSync(draftPath, "utf8")), done = readVerdicts(draftPath), byTheme = new Map(), skip = new Set(uncheckable(draftPath));
   let n = 0;
@@ -60,7 +69,7 @@ function writeList(draftPath) {
   fs.writeFileSync(listPath(draftPath), head + "\n" + [...byTheme].map(([t, l]) => `\n## ${t || "Other"}\n${l.join("\n")}`).join("\n") + "\n");
   return n;
 }
-module.exports = { writeList, uncheckable, readVerdicts, verdictsPath, listPath };
+module.exports = { errorsByAnswer, writeList, uncheckable, readVerdicts, verdictsPath, listPath };
 
 if (require.main === module) {
   lib.cli(HELP, []);
@@ -134,9 +143,11 @@ if (require.main === module) {
       const dir = fs.mkdtempSync(path.join(os.tmpdir(), "set-verdicts-"));
       try {
         fs.writeFileSync(path.join(dir, `${id}.json`), lib.formatAudit(audit));
-        const had = errs([]), added = [...errs(["--dir", dir])].filter((e) => !had.has(e));
-        const bad = changes.map(([sid]) => [sid, added.filter((e) => e.startsWith(`${sid}:`))]).filter(([, e]) => e.length);
-        for (const [sid, e] of bad) { delete out[sid]; errors.push(`${sid}: would fail the audit's validation: ${e.map((x) => x.slice(sid.length + 1).trim()).join("; ")}`); }
+        // One message may name several answers ("a, b: the rationale says ..."), so it is read answer by answer: matched
+        // whole, erdoganism's went through and its 122 verdicts were put back eight times (2026-12).
+        const had = errorsByAnswer(errs([])), added = errorsByAnswer(errs(["--dir", dir]));
+        const bad = changes.map(([sid]) => [sid, (added.get(sid) || []).filter((e) => !(had.get(sid) || []).includes(e))]).filter(([, e]) => e.length);
+        for (const [sid, e] of bad) { delete out[sid]; errors.push(`${sid}: would fail the audit's validation: ${e.join("; ")}`); }
       } finally { fs.rmSync(dir, { recursive: true, force: true }); }
     }
   }

@@ -1096,7 +1096,18 @@ function applyCheck(id) {
       if (dropped.length) log(`${id}: cleanup dropped ${dropped.length} source(s) no answer uses any more: ${dropped.join(", ")}`);
     } catch (e) { log(`${id}: cleanup failed, applied as it is: ${e.message.split("\n")[0]}`); }
     const added = [...validationErrors(["--dir", path.relative(ROOT, STAGE)], id)].filter((e) => !had.has(sameError(e)));
-    if (added.length) { fs.unlinkSync(path.join(STAGE, `${id}.json`)); return restore(`the verdicts add validate.js errors:\n${added.join("\n")}`); }
+    if (added.length) {
+      fs.unlinkSync(path.join(STAGE, `${id}.json`));
+      // The verdicts the errors name go, so the next check gives them anew; kept, they failed the same way at every start
+      // (erdoganism, 2026-12: eight times).
+      const file = path.join(CHECK_DIR, `${id}.verdicts.json`);
+      try {
+        const v = JSON.parse(fs.readFileSync(file, "utf8")), bad = [...require("./set-verdicts").errorsByAnswer(added.map((e) => e.trim().replace(/^error: /, ""))).keys()].filter((sid) => v[sid] && v[sid].verdict === "change");
+        for (const sid of bad) delete v[sid];
+        if (bad.length) { fs.writeFileSync(file, JSON.stringify(v, null, 1) + "\n"); log(`${id}: verdict(s) to give again: ${bad.join(", ")}`); }
+      } catch {}
+      return restore(`the verdicts add validate.js errors:\n${added.join("\n")}`);
+    }
     fs.renameSync(path.join(STAGE, `${id}.json`), target);
     const a = JSON.parse(fs.readFileSync(target, "utf8")), n = [...(a.reviews || [])].reverse().find((x) => x && x.kind === "check-answers") || {};
     const model = (/\((.+)\)$/.exec(n.reviewer || "") || [])[1] || CLAUDE_MODEL;
