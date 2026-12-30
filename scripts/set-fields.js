@@ -78,6 +78,18 @@ if (Array.isArray(patch.aliases)) patch.aliases = patch.aliases.map((a) => {
   const { evidence, ...rest } = a;
   return { ...rest, source: ev[0].source, quote: ev[0].quote };
 });
+// An alias that is already one of the subject's Wikipedia names counts by itself: left out, whatever its reason, not refused
+// for its quote (anti-people-s-republic-of-china-sentiment, 2026-12-30: "anti-PRC", a redirect, given as SUPPORTED).
+if (!PEOPLE && Array.isArray(patch.aliases)) {
+  const { norm, plainName, translationNames } = require("./coatrack-check"), subject = path.basename(draftPath, ".json");
+  const counted = new Set([...lib.wikipediaOtherNames(subject).map(plainName), ...translationNames(subject)].map((n) => norm(n).trim()).filter(Boolean));
+  patch.aliases = patch.aliases.filter((a) => {
+    const name = typeof a === "string" ? a : a && a.name;
+    if (typeof name !== "string" || !counted.has(norm(name).trim())) return true;
+    console.log(`alias "${name}" left out: it is one of the subject's Wikipedia names, which count by themselves`);
+    return false;
+  });
+}
 // A work not found given as { title, placesTried: ["place: what was done"] } is { work, tried: [{ where, how }] }
 // (examples-of-totalitarian-regimes, 2026-12-30).
 if (Array.isArray(patch.notFound)) patch.notFound = patch.notFound.map((e) => {
