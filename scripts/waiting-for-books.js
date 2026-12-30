@@ -51,7 +51,8 @@ function queuedDownloads() {
 // holds a download naming the person, and when the queue can't be read, until more of their books are
 // on disk than when they were added. Counting books on disk reads the corpora, so only listed people are counted.
 // held() counts them only when the queue can't be read: matching the Gutenberg catalog takes seconds, and next.js
-// calls held() on every pick (2026-12-05: picks took 15 minutes with 50 lanes running).
+// calls held() on every pick (2026-12-05: picks took 15 minutes with 50 lanes running). It then counts only the people
+// whose hold the count can end: not those still being looked for, nor those past their days (2026-12-30).
 function status({ books: wantBooks = true, kind } = {}) {
   // Entries with "works" are ideologies (their notFound works), the rest people: a pick of one kind reads only its own.
   const people = read().people.filter((e) => !kind || (kind === "ideologies") === !!e.works);
@@ -60,7 +61,7 @@ function status({ books: wantBooks = true, kind } = {}) {
   const catalog = new Map(lib.peopleCatalog().map((p) => [p.id, p]));
   const downloads = queuedDownloads();
   const counts = wantBooks || !downloads
-    ? prefetch.availableBooks(people.filter((e) => !e.works).map((e) => catalog.get(e.id)).filter(Boolean)) : {};
+    ? prefetch.availableBooks(people.filter((e) => !e.works && (wantBooks || (!e.searching && today() < addDays(e.since, GRACE_DAYS)))).map((e) => catalog.get(e.id)).filter(Boolean)) : {};
   return people.map((e) => {
     const until = addDays(e.since, GRACE_DAYS), books = counts[e.id] ?? 0;
     const p = catalog.get(e.id), match = e.works ? (n) => (e.downloads || []).includes(n) || e.works.some((w) => workMatch(w, n)) : p ? prefetch.nameMatcher(p) : () => false;

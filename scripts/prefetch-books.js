@@ -260,6 +260,9 @@ const SUFFIXES = new Set(["jr", "sr"]), PARTICLES = new Set(["de", "del", "la", 
 const ROMAN = /^[ivxl]+$/, GENERATIONS = new Set(["jr", "sr", "ii", "iii", "iv"]);
 // "Can't" and "Mohammed's" leave no stray "t" or "s" to pass for an initial.
 const words = (s) => fold(s).replace(/['’](s|t|d|ll|re|ve|m)\b/g, "").split(/[^a-z0-9]+/).filter(Boolean);
+// A file name's words, split once per process: each held person is matched against every reference book, and splitting
+// the same names again for each took most of a pick (0.7 s of CPU, twice per pick; 2026-12-30).
+const fileWords = new Map();
 function nameMatcher(person) {
   const title = decodeURIComponent(String(person.wikipedia || "").replace(/^.*\/wiki\//, "")).replace(/_/g, " ").replace(/\s*\([^)]*\)$/, "");
   // Text after a comma is a title or a suffix, not the name ("Stephen, King of England", "Henry Louis Gates, Jr.").
@@ -284,7 +287,9 @@ function nameMatcher(person) {
   // (2026-11-20: biographies of Kierkegaard and Fanon, Corey Robin's book on Clarence Thomas).
   return (file) => {
     if (/\(about [^)]*\bby\b/i.test(file)) return false;
-    const fw = words(file), joined = ` ${fw.join(" ")} `;
+    let split = fileWords.get(file);
+    if (!split) { const w = words(file); fileWords.set(file, split = { fw: w, joined: ` ${w.join(" ")} ` }); }
+    const { fw, joined } = split;
     return forms.some((f) => joined.includes(` ${f.full} `) || (f.given.size > 0 && fw.some((x, i) => {
       if (!f.surnames.has(x)) return false;
       const near = fw.slice(Math.max(0, i - 3), i + 4);
