@@ -196,7 +196,7 @@
     "deference-to-leading-power": {"value":null,"sources":[],"rationale":""},
     "delink-world-market": {"value":null,"sources":[],"rationale":""},
     "democracy-becomes-oligarchy": {"value":null,"sources":[],"rationale":""},
-    "democracy-best": {"value":1,"rationale":"He advocates democratic government protecting fundamental rights and a just economic order.","sources":["s2"]},
+    "democracy-best": {"value":null,"sources":[],"rationale":""},
     "democracy-is-procedure": {"value":-1,"rationale":"The fourth pastoral letter calls for a truly democratic state that defends the fundamental rights of all citizens and rests on a just economic order, which goes beyond electoral procedure.","sources":["s3"]},
     "democracy-needs-political-clash": {"value":null,"sources":[],"rationale":""},
     "democratic-peace": {"value":null,"sources":[],"rationale":""},
@@ -455,7 +455,7 @@
     "physical-labour-duty": {"value":null,"sources":[],"rationale":""},
     "political-borders-follow-ecosystems": {"value":null,"sources":[],"rationale":""},
     "political-decisions-consensus": {"value":null,"sources":[],"rationale":""},
-    "political-elite-corrupt": {"value":2,"rationale":"He describes ruling officers as unscrupulous servants of oligarchic interests.","sources":["s6"]},
+    "political-elite-corrupt": {"value":null,"sources":[],"rationale":""},
     "political-violence-legitimate": {"value":0,"rationale":"Romero's letters allow violence only in legitimate defence or exceptional insurrection under strict conditions, and condemn terrorist, guerrilla and repressive violence.","sources":["s2","s3"]},
     "politics-spiritual-struggle": {"value":null,"sources":[],"rationale":""},
     "pollution-taxes": {"value":null,"sources":[],"rationale":""},
@@ -467,7 +467,7 @@
     "power-shapes-accepted-knowledge": {"value":null,"sources":[],"rationale":""},
     "power-sharing-divided-societies": {"value":null,"sources":[],"rationale":""},
     "precautionary-principle": {"value":null,"sources":[],"rationale":""},
-    "premarital-sex": {"value":-2,"rationale":"In his 7 October 1979 homily Romero lists premarital relationships among practices that place bodily functions at the service of pleasure and criticises free love and premarital sex.","sources":["s8"]},
+    "premarital-sex": {"value":-2,"sources":["s8"],"rationale":"Romero, quoting Puebla, names the acceptability of free love and pre-marital sex among the harms promoted by the media that contribute to the situation of marriage and family, and he condemns such propaganda."},
     "preserve-contested-monuments": {"value":null,"sources":[],"rationale":""},
     "preserve-national-culture": {"value":null,"sources":[],"rationale":""},
     "press-owned-by-wealth": {"value":null,"sources":[],"rationale":""},
@@ -610,7 +610,7 @@
     "sovereign-debt-cancellation": {"value":null,"sources":[],"rationale":""},
     "soviet-state-capitalist": {"value":null,"sources":[],"rationale":""},
     "space-expansion": {"value":null,"sources":[],"rationale":""},
-    "spiritual-nature": {"value":2,"rationale":"He presents liberation as personal, communal, and transcendent, beyond material improvement alone.","sources":["s5"]},
+    "spiritual-nature": {"value":1,"sources":["s5"],"rationale":"Romero presents transcendence as the true and definitive dimension of the liberation the Church serves, alongside personal and communal liberation. He does not state that politics should serve spiritual needs, so the claim is weaker than strong agreement."},
     "state-arms-monopoly": {"value":null,"sources":[],"rationale":""},
     "state-as-business": {"value":null,"sources":[],"rationale":""},
     "state-class-instrument": {"value":null,"sources":[],"rationale":""},
@@ -639,7 +639,7 @@
     "technology-design-reflects-political-interests": {"value":null,"sources":[],"rationale":""},
     "term-limits": {"value":null,"sources":[],"rationale":""},
     "territorial-expansion": {"value":null,"sources":[],"rationale":""},
-    "torture-always-illegal": {"value":1,"rationale":"Romero condemns torture as destroying life and violating rights and asks that the government guarantee fundamental rights; he does not address a legal ban directly.","sources":["s6","s4"]},
+    "torture-always-illegal": {"value":null,"sources":[],"rationale":""},
     "total-state": {"value":-2,"rationale":"He condemns subjecting the individual completely to the state.","sources":["s3"]},
     "totalitarianisms-equivalent": {"value":null,"sources":[],"rationale":""},
     "trade-labor-env-standards": {"value":null,"sources":[],"rationale":""},
@@ -652,7 +652,7 @@
     "unbroken-national-continuity": {"value":null,"sources":[],"rationale":""},
     "uniform-civil-code": {"value":null,"sources":[],"rationale":""},
     "uniformed-youth": {"value":null,"sources":[],"rationale":""},
-    "unions-good": {"value":2,"rationale":"The third pastoral letter affirms the human right to found labour unions freely, and Romero repeatedly defends the right of popular organisations to organise.","sources":["s2"]},
+    "unions-good": {"value":2,"sources":["s3"],"rationale":"Romero calls trade unionism a definite gain for the working classes in all democratic countries, and says it neither can nor should be rejected in El Salvador."},
     "unions-run-economy": {"value":null,"sources":[],"rationale":""},
     "universal-healthcare": {"value":null,"sources":[],"rationale":""},
     "universal-morality": {"value":null,"sources":[],"rationale":""},
@@ -706,5 +706,15 @@
     }
   ],
   "rules": 8,
-  "summary": "Archbishop of San Salvador whose pastoral letters, homilies and editorials denounced poverty, repression by the state and military, and the exclusion of organised workers and peasants, and called for land reform, unions, a democratic opening and nonviolence. He opposed abortion and artificial contraception, rejected both capitalist and Marxist absolutes, and in his later homilies voiced support for the Salvadoran poor's struggle for liberation."
+  "summary": "Archbishop of San Salvador whose pastoral letters, homilies and editorials denounced poverty, repression by the state and military, and the exclusion of organised workers and peasants, and called for land reform, unions, a democratic opening and nonviolence. He opposed abortion and artificial contraception, rejected both capitalist and Marxist absolutes, and in his later homilies voiced support for the Salvadoran poor's struggle for liberation.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-30",
+      "kept": 64,
+      "changed": 3,
+      "nulled": 3
+    }
+  ]
 }
