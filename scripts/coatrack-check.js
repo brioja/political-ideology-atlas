@@ -592,7 +592,19 @@ function workRedirects(x) {
 }
 const workNames = (x) => [...new Set([norm(entryName(x)), ...titleHeads(x && x.title), ...workRedirects(x).map(norm)])].filter((n) => n.trim());
 const namesWork = (x, quote) => workNames(x).some((n) => norm(quote).includes(n));
-const namesFigure = (x, quote) => norm(quote).includes(figureKey(x));
+// Or their surname as another source spells it, among the names Wikipedia files for the person (audits/people-aliases.json):
+// "Qaddafi" and "Qadhdhafi" for Gaddafi (third-international-theory, 2026-12-23: every defining source spelled it another
+// way, so no key figure could be given). A spelling is within three letters and ends the same.
+let personNames = null;
+const surnameSpellings = (x) => {
+  const sur = figureKey(x).trim();
+  if (sur.length < 5) return [];
+  if (!personNames) { try { personNames = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "audits", "people-aliases.json"), "utf8")).people; } catch { personNames = {}; } }
+  const id = norm(entryName(x)).trim().replace(/ +/g, "-");
+  const last = (personNames[id] || []).map((n) => norm(n).trim().split(" ").pop());
+  return [...new Set(last)].filter((w) => w !== sur && w.length >= 5 && w.slice(-3) === sur.slice(-3) && lev(w, sur) <= 3);
+};
+const namesFigure = (x, quote) => norm(quote).includes(figureKey(x)) || surnameSpellings(x).some((w) => ` ${norm(quote).trim()} `.includes(` ${w} `));
 function passages(id, audit, field, x, strict, vouches = () => false) {
   const work = field === "key work", label = `${field} "${entryName(x)}"`, list = Array.isArray(x.evidence) ? x.evidence : [], out = [];
   const from = work ? "defining sources or primary texts that name the subject themselves" : "defining sources";
@@ -727,7 +739,7 @@ function checkAudit(id, full, { strict = false, pass = false } = {}) {
   // and key works' quotes name the ideology anywhere (ideologyUnnamed): their quotes come from sources that discuss the ideology, and whether such a source presents them
   // as its own is the auditor's call.
   const untied = (field, x, list) => list.filter((e) => e && typeof e.quote === "string" && e.quote.trim())
-    .filter((e) => !separately(norm(e.quote), names, field === "key work" ? [norm(entryName(x))] : [norm(entryName(x)), figureKey(x)]))
+    .filter((e) => !separately(norm(e.quote), names, field === "key work" ? [norm(entryName(x))] : [norm(entryName(x)), figureKey(x), ...surnameSpellings(x)]))
     .map((e) => `${field} "${entryName(x)}": the quote "${e.quote.trim()}" doesn't name the subject by any of its names (${shown.map((n) => `"${n}"`).join(", ")}); each quote names both the subject and ${field === "key work" ? "the work" : "the person"}, so it shows the source tying them`);
   const cited = (o, where, acc) => {
     if (Array.isArray(o)) { o.forEach((x, i) => cited(x, `${where}[${i}]`, acc)); return acc; }
