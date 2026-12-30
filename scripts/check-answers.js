@@ -53,10 +53,12 @@ if (args.includes("--apply")) {
     lines.push(`${sid}: ${ans.value} -> ${x.verdict === "null" ? "null" : x.value} (${x.note})`);
   }
   // The check goes in the audit's reviews, as the nulling sweeps do: which model, when, and what it did.
+  // `unchecked`: answers left as audited because no source they cite has a saved copy (set-verdicts.js uncheckable).
+  const unchecked = sv.uncheckable(DRAFT).filter((sid) => known(a.answers[sid]) && (!ONLY || ONLY.has(sid)));
   const n = { kept: 0, changed: 0, nulled: 0 };
   for (const x of Object.values(v)) n[{ keep: "kept", change: "changed", null: "nulled" }[x.verdict]]++;
   let model = MODEL; try { model = fs.readFileSync(DRAFT.replace(/\.json$/, ".model"), "utf8").trim() || MODEL; } catch {}
-  a.reviews = [...(a.reviews || []), { kind: ONLY ? "check-backfill" : "check-answers", reviewer: `scripts/check-answers.js (${model})`, reviewedAt: new Date().toISOString().slice(0, 10), ...n }];
+  a.reviews = [...(a.reviews || []), { kind: ONLY ? "check-backfill" : "check-answers", reviewer: `scripts/check-answers.js (${model})`, reviewedAt: new Date().toISOString().slice(0, 10), ...n, ...(unchecked.length ? { unchecked } : {}) }];
   fs.writeFileSync(committed, lib.formatAudit(a));
   console.log(`${path.relative(ROOT, committed)}: ${lines.length} answer(s) changed (validate, build and commit it):\n${lines.join("\n")}`);
   process.exit(0);
@@ -80,7 +82,9 @@ const bank = new Set(lib.allStatements().map((s) => s.id));
 const total = Object.entries(audit.answers || {}).filter(([sid, a]) => bank.has(sid) && known(a)).length;
 let left = sv.writeList(DRAFT);
 if (fs.existsSync(DONE)) fs.unlinkSync(DONE);
+const skipped = sv.uncheckable(DRAFT);
 log(`${total} answered statement(s), ${left} left to check; model ${MODEL}, ${EFFORT} effort`);
+if (skipped.length) log(`not checked, no saved copy of any source they cite: ${skipped.join(", ")}`);
 
 const USAGE_LIMIT = /hit your .*limit|usage limit/i; // as scripts/lane.js
 const ISOLATED = { ENABLE_CLAUDEAI_MCP_SERVERS: "false", CLAUDE_CODE_DISABLE_AUTO_MEMORY: "1", CLAUDE_CODE_DISABLE_CLAUDE_MDS: "1", CLAUDE_CODE_SILENT_TURN_REMINDER: "0", CLAUDE_CODE_DISABLE_1M_CONTEXT: "1", ENABLE_TOOL_SEARCH: "false" };
@@ -125,7 +129,7 @@ function claude(prompt, thread) {
 
 (async () => {
   let thread = null, cost = 0;
-  for (let i = 0; i <= RESUMES && !fs.existsSync(DONE); i++) {
+  for (let i = 0; left && i <= RESUMES && !fs.existsSync(DONE); i++) {
     const before = left;
     const r = await claude(thread ? RESUME : START, thread);
     thread = r.id; cost += r.cost;

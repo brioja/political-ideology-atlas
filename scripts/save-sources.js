@@ -110,7 +110,10 @@ function saveOne(id, url, library) {
     addLocal(id, url, f);
     return "saved from the Gutenberg corpus";
   }
-  const r = run("node", ["scripts/get.js", id, url], 600000);
+  let r = run("node", ["scripts/get.js", id, url], 600000);
+  // A cited page that is short because it is short (penny-wong's s47, 187 words: the motion and who moved it, 2026-12-30).
+  const words = r.ok ? 0 : Math.max(0, ...[...r.out.matchAll(/only (\d+) words \(a landing page/g)].map((m) => +m[1]));
+  if (words >= 120) r = run("node", ["scripts/get.js", id, url, "--short-ok"], 600000);
   return r.ok ? "saved" : `not saved: ${(r.out.trim().split("\n").pop() || "").slice(0, 160)}`;
 }
 

@@ -35,12 +35,23 @@ const readVerdicts = (draftPath) => { try { return JSON.parse(fs.readFileSync(ve
 const known = (a) => a && a.value !== null && a.value !== undefined;
 
 // The answers still to check, by theme: each with its statement, value, cited sources and rationale.
+// The answers a check can't judge: every source they cite has no saved copy, the driver has just tried to save each
+// (scripts/save-sources.js), and none is a page a local corpus answers for. They stay as they were audited and are named
+// in the review; before, one such answer kept the other verdicts from ever being applied (penny-wong, enver-hoxha,
+// 2026-12-27..30: 72 verdicts, five sessions).
+const CORPUS_PAGES = /voteview|congress\.gov|govinfo|parliament\.uk|theyworkforyou|legifrance|europarl|howtheyvote|marxists\.org|dataverse|doi\.org\/10\.7910|mediasum|millercenter|presidency\.ucsb|knesset|aph\.gov\.au|youtube\.com|youtu\.be|lexfridman|transcripts\.cnn|npr\.org/i;
+function uncheckable(draftPath) {
+  const draft = JSON.parse(fs.readFileSync(draftPath, "utf8")), done = readVerdicts(draftPath), id = path.basename(draftPath, ".json");
+  const { sourceText } = require("./coatrack-check"), none = new Map((draft.sources || []).map((x) => [x.id,
+    !x.library && !CORPUS_PAGES.test(x.url || "") && sourceText(id, x.url) == null]));
+  return Object.entries(draft.answers || {}).filter(([sid, a]) => known(a) && !done[sid] && (a.sources || []).length && a.sources.every((x) => none.get(x))).map(([sid]) => sid);
+}
 function writeList(draftPath) {
-  const draft = JSON.parse(fs.readFileSync(draftPath, "utf8")), done = readVerdicts(draftPath), byTheme = new Map();
+  const draft = JSON.parse(fs.readFileSync(draftPath, "utf8")), done = readVerdicts(draftPath), byTheme = new Map(), skip = new Set(uncheckable(draftPath));
   let n = 0;
   for (const s of lib.allStatements()) {
     const a = (draft.answers || {})[s.id];
-    if (!known(a) || done[s.id]) continue;
+    if (!known(a) || done[s.id] || skip.has(s.id)) continue;
     n++;
     if (!byTheme.has(s.theme)) byTheme.set(s.theme, []);
     byTheme.get(s.theme).push(`${s.id}: ${s.text}\n  answer: ${a.value} (${WORD[a.value]}); cites ${(a.sources || []).join(", ")}\n  rationale: ${a.rationale}`);
@@ -49,7 +60,7 @@ function writeList(draftPath) {
   fs.writeFileSync(listPath(draftPath), head + "\n" + [...byTheme].map(([t, l]) => `\n## ${t || "Other"}\n${l.join("\n")}`).join("\n") + "\n");
   return n;
 }
-module.exports = { writeList, readVerdicts, verdictsPath, listPath };
+module.exports = { writeList, uncheckable, readVerdicts, verdictsPath, listPath };
 
 if (require.main === module) {
   lib.cli(HELP, []);

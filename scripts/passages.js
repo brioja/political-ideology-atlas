@@ -43,6 +43,9 @@ const HELP = `- \`node scripts/passages.js <id> <regex> [<regex> ...] [--in <dir
 // --counts-only is --counts on the regexes given (tikkun-olam and others, 2026-12-05..08).
 // It never takes a patterns file (steve-scalise, 2026-12-09: "--counts-only x" read "x" as one).
 process.argv = process.argv.flatMap((x) => (x === "--counts-only" ? ["--counts", "@args"] : [x]));
+// Near-miss options do what they mean (yamato-damashii, fujimorism, ben-shapiro, 2026-12-26..28): --in2 is another --in,
+// --list-texts is --files.
+process.argv = process.argv.map((a) => /^--in\d$/.test(a) ? "--in" : /^--(list-(texts|files)|texts|list)$/.test(a) ? "--files" : a);
 require("./lib").cli(HELP, ["--in", "--page", "--brief", "--files", "--lines", "--counts", "--counts-only", "--context", "--chars", "--from", "--to"]);
 const fs = require("fs"), path = require("path"), os = require("os");
 const ROOT = path.join(__dirname, "..");
@@ -329,8 +332,11 @@ const walk = (p) => {
   if (st.isDirectory()) for (const f of fs.readdirSync(p).sort()) walk(path.join(p, f));
   else if (/\.(txt|md|muse|jsonl)$/i.test(p) || named.has(p)) files.push(p);
 };
-// The corpora all at once are too much to search (christmas-controversies, 2026-12: out of memory).
-{ const all = path.join(os.homedir(), ".cache", "political-ideology-atlas", "corpora"); if (roots.some((r) => path.resolve(r) === all)) { console.error(`the corpora are too large to search together: name one folder, as --in corpora/reference/text (they are ${fs.readdirSync(all, { withFileTypes: true }).filter((e) => e.isDirectory() && e.name !== "tools").map((e) => e.name).join(", ")})`); process.exit(1); } }
+// The corpora all at once are too much to search (christmas-controversies, 2026-12: out of memory), and so are every
+// subject's downloaded books (paul-biya, 2026-12-28).
+{ const all = path.join(os.homedir(), ".cache", "political-ideology-atlas", "corpora"); const books = path.join(all, "ideology-books");
+  if (roots.some((r) => path.resolve(r) === books)) { console.error(`ideology-books holds every subject's books, too many to search together: name one subject's folder, as --in ${path.join(books, argv[0])}${fs.existsSync(path.join(books, argv[0])) ? "" : " (this subject has none downloaded)"}`); process.exit(1); }
+  if (roots.some((r) => path.resolve(r) === all)) { console.error(`the corpora are too large to search together: name one folder, as --in corpora/reference/text (they are ${fs.readdirSync(all, { withFileTypes: true }).filter((e) => e.isDirectory() && e.name !== "tools").map((e) => e.name).join(", ")})`); process.exit(1); } }
 roots.forEach(walk);
 if (!files.length) { console.log(`no texts in ${roots.map((r) => r.replace(os.homedir(), "~")).join(", ")}`); process.exit(0); }
 if (OVERVIEW) {
