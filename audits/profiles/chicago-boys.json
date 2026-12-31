@@ -33,7 +33,7 @@
   ],
   "answers": {
     "abolish-armed-forces": {"value":null,"sources":[],"rationale":""},
-    "abolish-central-banks": {"value":-2,"rationale":"El Ladrillo keeps the Banco Central and assigns it monetary functions such as regulating the foreign-exchange market and recording capital flows, so it does not favour a free market in money in place of central banking.","sources":["s1"]},
+    "abolish-central-banks": {"value":-1,"sources":["s1"],"rationale":"The source keeps the Banco Central with a regulating role in the foreign-exchange market but does not discuss central banking as a principle."},
     "abolish-division-of-labor": {"value":null,"sources":[],"rationale":""},
     "abolish-hereditary-privilege": {"value":null,"sources":[],"rationale":""},
     "abolish-income-tax": {"value":-1,"rationale":"El Ladrillo keeps income tax, proposing \"impuestos progresivos a la renta de las personas\", so it does not seek abolition.","sources":["s1"]},
@@ -104,7 +104,7 @@
     "clerical-rule": {"value":null,"sources":[],"rationale":""},
     "close-ties-china": {"value":null,"sources":[],"rationale":""},
     "co-ethnic-territorial-claim": {"value":null,"sources":[],"rationale":""},
-    "collective-bargaining": {"value":1,"rationale":"El Ladrillo says that in the private sector \"las remuneraciones se pactan entre las partes\", so wages are agreed between employers and workers, while it wants external competition to force \"tanto a sindicatos como a empresarios\" to be realistic.","sources":["s1"]},
+    "collective-bargaining": {"value":0,"sources":["s1"],"rationale":"Wages in the private sector are agreed between the parties, while the source also says the strongest unions' group pressure would be checked, so the record is mixed."},
     "collective-defense": {"value":null,"sources":[],"rationale":""},
     "collective-farming": {"value":-1,"rationale":"El Ladrillo leaves the form of farm ownership to farmers, saying it should be \"sea cooperativa, comunitaria, individual o cualquier\" form they wish, so it does not favour collective farms replacing individual ones.","sources":["s1"]},
     "colonial-reparations": {"value":null,"sources":[],"rationale":""},
@@ -237,7 +237,7 @@
     "government-encourage-intercultural-contact": {"value":null,"sources":[],"rationale":""},
     "government-nudges": {"value":null,"sources":[],"rationale":""},
     "government-production-fills-gaps": {"value":1,"rationale":"El Ladrillo says the state acts indirectly and that \"solo por exception los organismos fiscales realizan la gestion de empresas o servicios\", which fits limiting state production to exceptions, though not framed as needs private firms leave unmet.","sources":["s1"]},
-    "gradual-change": {"value":-1,"rationale":"El Ladrillo's presentation says that for its economic programme \"la gradualidad llevarfa al fracaso del programa\", rejecting gradual reform for that programme; the statement is about social reform generally.","sources":["s1"]},
+    "gradual-change": {"value":-1,"sources":["s1"],"rationale":"The source says that for its socioeconomic programme gradualism would lead to the programme's failure, which is a position on the pace of its reforms, not only on economic measures."},
     "harassment-claims-court-access": {"value":null,"sources":[],"rationale":""},
     "harm-principle": {"value":null,"sources":[],"rationale":""},
     "head-commands-forces": {"value":null,"sources":[],"rationale":""},
@@ -265,7 +265,7 @@
     "indigenous-land-authority": {"value":null,"sources":[],"rationale":""},
     "indigenous-political-leadership": {"value":null,"sources":[],"rationale":""},
     "indirect-election": {"value":null,"sources":[],"rationale":""},
-    "individual-pension-accounts": {"value":1,"rationale":"El Ladrillo's pension chapter calls for \"sistemas descentralizados y competitivos\" in pensions and a \"nuevo sistema previsional\", but does not state that individual savings accounts should replace pay-as-you-go pensions.","sources":["s1"]},
+    "individual-pension-accounts": {"value":2,"sources":["s1"],"rationale":"The Fondos de Pension are individual contractual savings accounts meant to replace the Cajas, with funds from the Cajas moved into the new system."},
     "individual-rights-only": {"value":null,"sources":[],"rationale":""},
     "industrial-civilization-disaster": {"value":null,"sources":[],"rationale":""},
     "industrial-unions": {"value":null,"sources":[],"rationale":""},
@@ -358,7 +358,7 @@
     "night-watchman-state": {"value":null,"sources":[],"rationale":""},
     "no-bailouts": {"value":null,"sources":[],"rationale":""},
     "no-business-privileges": {"value":2,"rationale":"El Ladrillo criticises state favours to firms: \"el exito de las actividades productivas emprendidas dependa mucho mas del padrinazgo politico\" (tax exemptions, tariff exemptions and price favours), and calls for competition in their place.","sources":["s1"]},
-    "no-central-bank": {"value":-2,"rationale":"El Ladrillo keeps the Banco Central and assigns it functions in reserves, exchange rates and capital flows, so it does not accept the abolition of central banking.","sources":["s1"]},
+    "no-central-bank": {"value":-1,"sources":["s1"],"rationale":"The source keeps the Banco Central with a regulating role in the foreign-exchange market but does not discuss central banking as a principle."},
     "no-denominational-politics": {"value":null,"sources":[],"rationale":""},
     "no-duty-to-obey": {"value":null,"sources":[],"rationale":""},
     "no-fault-divorce": {"value":null,"sources":[],"rationale":""},
@@ -562,7 +562,7 @@
     "state-arms-monopoly": {"value":null,"sources":[],"rationale":""},
     "state-as-business": {"value":null,"sources":[],"rationale":""},
     "state-class-instrument": {"value":null,"sources":[],"rationale":""},
-    "state-directs-investment": {"value":-2,"rationale":"El Ladrillo says that foreign investment in most activities would let \"los recursos economicos se orientaran automaticamente hacia los sectores mas productivos\", leaving investment to markets rather than to state direction.","sources":["s1"]},
+    "state-directs-investment": {"value":-1,"sources":["s1"],"rationale":"Investment is left to flow automatically to the most productive sectors, while only the strategic mining and basic firms are kept in state hands."},
     "state-finances-worker-businesses": {"value":null,"sources":[],"rationale":""},
     "state-harmful": {"value":null,"sources":[],"rationale":""},
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
@@ -680,6 +680,16 @@
       "title": "Hoover Institution: Chicago Boys interview collection",
       "url": "https://www.hoover.org/index%2Ephp/node/90541",
       "note": "Hoover's guide to its collection on the Chicago Boys, with El Ladrillo and the group's history."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-31",
+      "kept": 48,
+      "changed": 6,
+      "nulled": 0
     }
   ]
 }
