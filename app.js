@@ -1731,12 +1731,14 @@ function detailedCardAlt(result) {
     `Below that, your place on ${REAL_LINES} dividing lines${n ? `, and ${n} answers that set you apart` : ""}.`;
 }
 
-// The answers that set the taker apart: the three the fewest ideologies share, then the three the fewest people share.
+// The answers under half of both ideologies and people share, at most six, lowest total of the two shares first
+// (Brandon, 2026-12-31), so every row has both figures.
 function detailedApart({ given }) {
-  const ideologies = setsApart(given, model.ideologies, 3).map((d) => ({ ...d, of: "of ideologies" }));
-  // An answer rare among both is listed once, with ideologies; people then get their next one.
-  const people = setsApart(given, PEOPLE_LIST, 6).filter((d) => !ideologies.some((i) => i.q === d.q)).slice(0, 3);
-  return [...ideologies, ...people.map((d) => ({ ...d, of: "of people" }))];
+  return given.flatMap((a, q) => {
+    if (!a) return [];
+    const ideologies = shareOnSide(model.ideologies, q, a), people = shareOnSide(PEOPLE_LIST, q, a);
+    return ideologies != null && people != null && Math.max(ideologies, people) < 0.5 ? [{ q, a, ideologies, people }] : [];
+  }).sort((x, y) => (x.ideologies + x.people) - (y.ideologies + y.people)).slice(0, 6);
 }
 
 // The detailed share image (1500 wide, as tall as it needs), for places where people open the image: the closest
@@ -1753,9 +1755,9 @@ async function drawDetailedCard(canvas, result, site = `${location.host}${locati
   const font = (weight, size, family) => { ctx.font = `${weight} ${size}px ${CARD_FONTS[family]}`; };
 
   // Measured first, since the card's height depends on them.
-  const apart = detailedApart(result), PCT_W = 290, APART_LH = 34;
+  const apart = detailedApart(result), PCT_W = 150, APART_LH = 34;
   font(400, 27, "body");
-  const apartLines = apart.map((d) => wrapLines(ctx, stance(QUESTIONS[d.q], d.a).text, W - PAD * 2 - IN * 2 - PCT_W - 20, 2));
+  const apartLines = apart.map((d) => wrapLines(ctx, stance(QUESTIONS[d.q], d.a).text, W - PAD * 2 - IN * 2 - PCT_W * 2 - 20, 2));
   const LINE_H = 47, perCol = Math.ceil(REAL_LINES / 2);
   const topH = people.length ? 640 : 300, linesH = 122 + perCol * LINE_H;
   const apartH = apart.length ? 100 + apartLines.reduce((t, l) => t + l.length * APART_LH + 24, 0) : 0;
@@ -1881,22 +1883,20 @@ async function drawDetailedCard(canvas, result, site = `${location.host}${locati
     topMark(px(top.scores[i]), cy);
   });
 
-  // The answers that set the taker apart, each with the share of ideologies or of people
-  // it is rare among (Brandon, 2026-12-31: showing both put a 56% next to a rare answer).
+  // The answers that set the taker apart, with the share of ideologies and of people on the same side.
   if (apart.length) {
     box(PAD, apartY, W - PAD * 2, apartH, "What sets you apart");
     const end = W - PAD - IN;
     ctx.fillStyle = CARD.muted; font(400, 23, "body");
-    right("shared by only", end, apartY + 48);
+    right("shared by only:", end - PCT_W * 2, apartY + 48);
+    right("ideologies", end - PCT_W, apartY + 48); right("people", end, apartY + 48);
     let ty = apartY + 78;
     apart.forEach((d, i) => {
       const h = apartLines[i].length * APART_LH + 24, mid = ty + h / 2;
       ctx.fillStyle = CARD.line; ctx.fillRect(PAD + IN, ty, W - PAD * 2 - IN * 2, 1.5);
       ctx.fillStyle = CARD.ink; font(400, 27, "body");
       apartLines[i].forEach((l, n) => ctx.fillText(l, PAD + IN, ty + 40 + n * APART_LH));
-      font(400, 23, "body"); ctx.fillStyle = CARD.muted; right(d.of, end, mid + 9);
-      const ofW = ctx.measureText(d.of).width;
-      font(500, 28, "mono"); ctx.fillStyle = CARD.ink; right(pct(d.share), end - ofW - 12, mid + 10);
+      font(500, 28, "mono"); right(pct(d.ideologies), end - PCT_W, mid + 10); right(pct(d.people), end, mid + 10);
       ty += h;
     });
   }
