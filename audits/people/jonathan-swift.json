@@ -431,7 +431,7 @@
     "minority-veto": {"value":null,"sources":[],"rationale":""},
     "mixed-constitution": {"value":null,"sources":[],"rationale":""},
     "mixed-public-service-providers": {"value":null,"sources":[],"rationale":""},
-    "monarchy-legitimate": {"value":1,"rationale":"He holds no form of government more acceptable to God than another and praises the English limited monarchy as the best constitution.","sources":["s1"]},
+    "monarchy-legitimate": {"value":null,"sources":[],"rationale":""},
     "money-backed-by-precious-metals": {"value":null,"sources":[],"rationale":""},
     "moral-incentives": {"value":null,"sources":[],"rationale":""},
     "morality-needs-religion": {"value":2,"rationale":"In the \"Project for the Advancement of Religion\", Swift says that a reformation of religion and morals \"would be the best natural means for advancing the public felicity of the state\", and that \"faith and morality\" could be raised if pursued; the case rests on religion as the support of morals.","sources":["s1"]},
@@ -502,7 +502,7 @@
     "physical-labour-duty": {"value":null,"sources":[],"rationale":""},
     "political-borders-follow-ecosystems": {"value":null,"sources":[],"rationale":""},
     "political-decisions-consensus": {"value":null,"sources":[],"rationale":""},
-    "political-elite-corrupt": {"value":1,"rationale":"He says party leaders on each side set their hearts on getting or keeping employments rather than the public good, but he speaks of leaders, not most politicians.","sources":["s1"]},
+    "political-elite-corrupt": {"value":1,"sources":["s1"],"rationale":"Sentiments says that of nine ill-executed offices in ten the defect is common honesty, and that a few party leaders on each side put getting employments above the public weal. It does not give a share of all politicians."},
     "political-violence-legitimate": {"value":-1,"rationale":"In his Sacramental Test tracts Swift says a national religion may be changed only \"provided the work might be done without blood or tumults\", and condemns the rebellion that ended with \"the murder of their King and of many thousands of his best subjects\", though he allows that resistance may be needed when oppression is unbearable in the Martyrdom sermon.","sources":["s3"]},
     "politics-spiritual-struggle": {"value":null,"sources":[],"rationale":""},
     "pollution-taxes": {"value":null,"sources":[],"rationale":""},
@@ -555,12 +555,12 @@
     "racial-superiority": {"value":null,"sources":[],"rationale":""},
     "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
     "raise-minimum-wage": {"value":null,"sources":[],"rationale":""},
-    "reason-over-faith": {"value":-2,"rationale":"His sermon On the Trinity says people should not rest so much on their own reason in religion, and that faith in what is above reason is the great virtue.","sources":["s3"]},
+    "reason-over-faith": {"value":-2,"sources":["s3"],"rationale":"The sermon On the Trinity calls faith a virtue that makes what God commands certain though it cannot be conceived, and says people should not lay so much weight on their own reason in religion, which is weak and wavering. It does not call faith the great virtue."},
     "recall-officials": {"value":null,"sources":[],"rationale":""},
     "recallable-delegates": {"value":null,"sources":[],"rationale":""},
     "recognise-genocide": {"value":null,"sources":[],"rationale":""},
     "recognize-territorial-claims-from-conquest": {"value":null,"sources":[],"rationale":""},
-    "reduce-immigration": {"value":-1,"rationale":"In his Examiner paper on the Palatines Swift says the foreigners invited under the general Naturalization Act \"bred contagious diseases, by which we lost in natives, thrice the number of what we gained in foreigners\", and admits he had hoped \"that law would be repealed\"; he does not, however, call for banishing them.","sources":["s4"]},
+    "reduce-immigration": {"value":null,"sources":[],"rationale":""},
     "refugee-return": {"value":null,"sources":[],"rationale":""},
     "refuse-lender-austerity": {"value":null,"sources":[],"rationale":""},
     "refuse-to-join-illegitimate-government": {"value":null,"sources":[],"rationale":""},
@@ -752,5 +752,15 @@
       "auditedAt": "2026-12-11"
     }
   ],
-  "summary": "Swift was a clergyman and pamphleteer who called himself a Whig in politics, accepting the 1688 settlement, and a Tory in religion, defending the Church of England. His writings defend hereditary monarchy, a balanced constitution in which parliament is supreme, an established church, obedience to the powers in being, and consent as the basis of taxation, while attacking arbitrary power, standing armies and corruption. Most of his work is satire in ironic voices, and on economic and social questions the surviving texts settle few statements in his own voice."
+  "summary": "Swift was a clergyman and pamphleteer who called himself a Whig in politics, accepting the 1688 settlement, and a Tory in religion, defending the Church of England. His writings defend hereditary monarchy, a balanced constitution in which parliament is supreme, an established church, obedience to the powers in being, and consent as the basis of taxation, while attacking arbitrary power, standing armies and corruption. Most of his work is satire in ironic voices, and on economic and social questions the surviving texts settle few statements in his own voice.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-31",
+      "kept": 43,
+      "changed": 2,
+      "nulled": 2
+    }
+  ]
 }
