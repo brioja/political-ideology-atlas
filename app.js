@@ -783,14 +783,22 @@ function sideShare(q, a) {
   return sideShares.get(key);
 }
 
-// How many of `list` (ideologies or people) are on the same side of statement q as answer a, as a share of those that
-// take a side on it. Null when none do. No minimum of them (Brandon, 2026-12-31): few answers rest on a handful, and a
-// quarter of the list, tried first, hid about two thirds of the least shared ones.
+// How many of `list` (ideologies or people) hold answer a to statement q at least as strongly, as a share of those that
+// take a side on it, so "strongly agree" is compared with "strongly agree" alone and "agree" with both. `side`: the
+// share on the same side at any strength. Null when none take a side. No minimum of them (Brandon, 2026-12-31): few
+// answers rest on a handful, and a quarter of the list, tried first, hid about two thirds of the least shared ones.
 // Both counts are shown beside the share.
-function shareOnSide(list, q, a) {
-  let on = 0, taking = 0;
-  for (const x of list) { const v = x.profile[q]; if (!v) continue; taking++; if (Math.sign(v) === Math.sign(a)) on++; }
-  return taking ? { on, taking, share: on / taking } : null;
+function shareHolding(list, q, a) {
+  let on = 0, same = 0, taking = 0;
+  for (const x of list) {
+    const v = x.profile[q];
+    if (!v) continue;
+    taking++;
+    if (Math.sign(v) !== Math.sign(a)) continue;
+    same++;
+    if (Math.abs(v) >= Math.abs(a)) on++;
+  }
+  return taking ? { on, taking, share: on / taking, side: same / taking } : null;
 }
 
 function showResults(shared = null) {
@@ -878,12 +886,12 @@ function showResults(shared = null) {
   const apartTable = (rows) => `
       <table class="apart">
         <thead><tr><th scope="col"><span class="visually-hidden">Answer</span></th><th scope="col">Ideologies</th><th scope="col">People</th></tr></thead>
-        <tbody>${rows.map((d) => `<tr><td><span class="apart-answer">${topicIcon(QUESTIONS[d.q])}<span>${statementLink(QUESTIONS[d.q], stance(QUESTIONS[d.q], d.a).text, shared ? null : [])}</span></span></td>${[d.ideologies, d.people].map((s) => `<td>${pct(s.share)}<span class="apart-count">${s.on} of ${s.taking}</span></td>`).join("")}</tr>`).join("")}</tbody>
+        <tbody>${rows.map((d) => `<tr><td><span class="apart-answer">${topicIcon(QUESTIONS[d.q])}<span>${isStrong(d.a) ? `<strong>${STRONGLY}</strong>` : ""}${statementLink(QUESTIONS[d.q], stance(QUESTIONS[d.q], d.a).text, shared ? null : [])}</span></span></td>${[d.ideologies, d.people].map((s) => `<td>${pct(s.share)}<span class="apart-count">${s.on} of ${s.taking}</span></td>`).join("")}</tr>`).join("")}</tbody>
       </table>`;
   const apartSection = apart.length ? `
     <section>
       <h2>What sets ${shared ? "them" : "you"} apart</h2>
-      <p class="muted small">${shared ? "Their" : "Your"} least common answers, and how many of the Atlas's ideologies and people agree, out of those that take a side.</p>
+      <p class="muted small">${shared ? "Their" : "Your"} least common answers, and how many of the Atlas's ideologies and people agree at least as strongly, out of those that take a side.</p>
       ${apartTable(apart.slice(0, CARD_ROWS))}
       ${apart.length > CARD_ROWS ? `<details class="apart-more"><summary>Show ${apart.length - CARD_ROWS} more</summary>${apartTable(apart.slice(CARD_ROWS))}</details>` : ""}
     </section>` : "";
@@ -1361,9 +1369,42 @@ function wrapLines(ctx, text, maxWidth, maxLines) {
     let last = lines[maxLines - 1];
     // Cut between words; within one only when it is wider than the line by itself.
     while (ctx.measureText(`${last}…`).width > maxWidth && last.length > 1) last = last.includes(" ") ? last.slice(0, last.lastIndexOf(" ")) : last.slice(0, -1);
+    last = last.replace(/(?<=\S)\s*\([^)]*$/, ""); // not ending inside a parenthesis
     lines[maxLines - 1] = `${last.replace(/[\s,;(–-]+$/, "").replace(/ (and|of|the|for|to|in|from)$/, "")}…`;
   }
   return lines;
+}
+
+// Like wrapLines, but also breaking after dashes: a name like "Marxism–Leninism–Maoism" has no spaces.
+function breakLines(ctx, text, maxW, maxLines) {
+  const parts = String(text).match(/[^\s–-]+[–-]?\s*/g) || [String(text)];
+  const lines = [];
+  let line = "";
+  for (const part of parts) {
+    if (line && ctx.measureText((line + part).trimEnd()).width > maxW) { lines.push(line.trimEnd()); line = part; } else line += part;
+  }
+  lines.push(line.trimEnd());
+  if (lines.length > maxLines) {
+    lines.length = maxLines;
+    let last = lines[maxLines - 1];
+    while (ctx.measureText(`${last}…`).width > maxW && last.length > 1) last = last.slice(0, -1);
+    lines[maxLines - 1] = `${last.trimEnd()}…`;
+  }
+  return lines;
+}
+// A name on one line or two, whichever sets it larger (one when equal), its font left set for drawing. `sizes` is the
+// largest size for one line and for two; each shrinks until the whole name fits.
+function nameFit(ctx, name, width, sizes, weight, family) {
+  const fit = (n) => {
+    for (let size = sizes[n - 1]; ; size--) {
+      ctx.font = `${weight} ${size}px ${family}`;
+      const lines = breakLines(ctx, name, width, n);
+      if (size <= 16 || (lines.join("").replace(/\s/g, "") === name.replace(/\s/g, "") && lines.every((l) => ctx.measureText(l).width <= width))) return { size, lines };
+    }
+  };
+  const one = fit(1), best = one.size === sizes[0] ? one : [one, fit(2)].reduce((a, b) => (b.size > a.size ? b : a));
+  ctx.font = `${weight} ${best.size}px ${family}`;
+  return best;
 }
 
 // A person's name in at most two lines, as large as fits (from `size` down), its font left set for drawing.
@@ -1375,17 +1416,19 @@ function nameLines2(ctx, name, width, size) {
   }
 }
 // A person's role in at most `room` px of height: smaller type (down to 20px) before any of it is cut, then without
-// its last parts after a semicolon, then cut between words.
+// its last parts after a semicolon, as large as those fit, then cut between words.
 function roleLines(ctx, role, width, room, size) {
-  for (;; size--) {
-    ctx.font = `400 ${size}px ${CARD_FONTS.body}`;
-    const lh = Math.round(size * 1.2), max = Math.max(1, Math.floor(room / lh) + 1);
-    const whole = (text) => { const lines = wrapLines(ctx, text, width, Infinity); return lines.length <= max ? lines : null; };
-    let lines = whole(role);
-    if (!lines && size > 20) continue;
-    for (let text = role; !lines && text.includes(";");) { text = text.slice(0, text.lastIndexOf(";")); lines = whole(text); }
-    return { lh, lines: lines || wrapLines(ctx, role, width, max) };
-  }
+  const fit = (text, cut) => {
+    for (let s = size; ; s--) {
+      ctx.font = `400 ${s}px ${CARD_FONTS.body}`;
+      const lh = Math.round(s * 1.2), max = Math.max(1, Math.floor(room / lh) + 1), lines = wrapLines(ctx, text, width, Infinity);
+      if (lines.length <= max) return { lh, lines };
+      if (s <= 20) return cut ? { lh, lines: wrapLines(ctx, text, width, max) } : null;
+    }
+  };
+  let text = role, found = fit(text);
+  while (!found && text.includes(";")) { text = text.slice(0, text.lastIndexOf(";")); found = fit(text); }
+  return found || fit(text, true);
 }
 // The photo in its frame, or the person's initials when there is none (as avatar() does on the page).
 function drawFace(ctx, img, p, x, y, w, h) {
@@ -1408,6 +1451,15 @@ function cardKickers(result, withMatch) {
   const tied = tiedWith(ranked), tie = tied ? [tied, ", tied"] : [""];
   const count = !subject && answered != null ? [` · based on ${answered} answers`, ` · ${answered} answers`] : [""];
   return tie.flatMap((t) => count.map((c) => `${whose}${t}${withMatch ? ` · ${match} match` : ""}${c}`.toUpperCase()));
+}
+// Draws it: the fullest that fits, else the shortest in smaller type.
+function drawKicker(ctx, result, withMatch, x, y, width, size) {
+  const kickers = cardKickers(result, withMatch);
+  const set = (s) => { ctx.font = `500 ${s}px ${CARD_FONTS.mono}`; };
+  set(size);
+  const text = kickers.find((k) => ctx.measureText(k).width <= width) || kickers.at(-1);
+  while (ctx.measureText(text).width > width && size > 16) set(--size);
+  ctx.fillText(text, x, y);
 }
 
 async function cardFonts() {
@@ -1474,12 +1526,9 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
   // ideology name, then how close and on how many answers (Brandon, 2026-12-09: the label reads before
   // the thing it names, but shouldn't take much room). The site is named in the footer, beside its address.
   const kickerW = W - PAD * 2;
-  // One line: whose closest ideology, how close, and on how many answers ("based on" goes first when
-  // the line is too long, then the line is shortened).
-  ctx.fillStyle = CARD.muted; ctx.font = `500 26px ${CARD_FONTS.mono}`;
-  const kickers = cardKickers(result, true);
-  const kicker = kickers.find((k) => ctx.measureText(k).width <= kickerW) || kickers.at(-1);
-  ctx.fillText(wrapLines(ctx, kicker, kickerW, 1)[0], PAD, 74);
+  // One line: whose closest ideology, how close, and on how many answers.
+  ctx.fillStyle = CARD.muted;
+  drawKicker(ctx, result, true, PAD, 74, kickerW, 26);
   // The name on a band in the ideology's mark color, bleeding off the left edge, so it anchors the
   // card. The mark color stands out 3:1 against the light background, so white text on it does too.
   const bandY = 90, bandH = 108, bandInset = 28;
@@ -1489,8 +1538,8 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
   // as the band can go; past that the icon is background behind the name's end, never a reason to shrink
   // the name. The default one isn't worth the room.
   const bandIcon = ICONS[top.icon] ? 120 : 0;
-  fitText(ctx, top.name, W - PAD * 2 + 8 - bandInset * 2, 84, 700, CARD_FONTS.display);
-  const bandW = Math.min(PAD + bandInset * 2 + ctx.measureText(top.name).width + bandIcon, W - PAD + 8);
+  const title = nameFit(ctx, top.name, W - PAD * 2 + 8 - bandInset * 2, [84, 44], 700, CARD_FONTS.display);
+  const bandW = Math.min(PAD + bandInset * 2 + Math.max(...title.lines.map((l) => ctx.measureText(l).width)) + bandIcon, W - PAD + 8);
   ctx.fillStyle = markColor(top);
   ctx.beginPath(); ctx.roundRect(-20, bandY, bandW + 20, bandH, 20); ctx.fill();
   if (bandIcon) {
@@ -1503,7 +1552,7 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
   }
   ctx.fillStyle = "#ffffff";
   const capH = ctx.measureText("H").actualBoundingBoxAscent;
-  ctx.fillText(wrapLines(ctx, top.name, W - PAD * 2 + 8 - bandInset * 2, 1)[0], PAD, bandY + (bandH + capH) / 2);
+  title.lines.forEach((l, i) => ctx.fillText(l, PAD, bandY + (bandH + capH) / 2 + (i - (title.lines.length - 1) / 2) * title.size * 1.06));
   const subY = bandY + bandH;
 
   const card = (x, y, w, h) => {
@@ -1563,28 +1612,10 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
   const IDEO_FIXED = 64 + 76, IDEO_PX = 28, GAP = 28, TILE_GAP = 14, TILE_W = 190;
   const rowW = W - PAD * 2;
   const ideoW = morePeople.length ? rowW - GAP - TILE_W * 2 - TILE_GAP : rowW;
-  // Names in this row wrap at spaces and after dashes (a long name like "Marxism–Leninism–Maoism" has no
-  // spaces); one cut short gets an ellipsis.
-  const breakLines = (text, maxW, maxLines) => {
-    const parts = String(text).match(/[^\s–-]+[–-]?\s*/g) || [String(text)];
-    const lines = [];
-    let line = "";
-    for (const part of parts) {
-      if (line && ctx.measureText((line + part).trimEnd()).width > maxW) { lines.push(line.trimEnd()); line = part; } else line += part;
-    }
-    lines.push(line.trimEnd());
-    if (lines.length > maxLines) {
-      lines.length = maxLines;
-      let last = lines[maxLines - 1];
-      while (ctx.measureText(`${last}…`).width > maxW && last.length > 1) last = last.slice(0, -1);
-      lines[maxLines - 1] = `${last.trimEnd()}…`;
-    }
-    return lines;
-  };
   // Whether every name fits in `maxLines` lines at the current font, with no piece wider than the room.
   const allFit = (names, maxW, maxLines) => names.every((t) =>
     (String(t).match(/[^\s–-]+[–-]?/g) || []).every((p) => ctx.measureText(p).width <= maxW) &&
-    breakLines(t, maxW, maxLines + 1).length <= maxLines);
+    breakLines(ctx, t, maxW, maxLines + 1).length <= maxLines);
   card(PAD, y, ideoW, ch);
   const ICON = 40;
   const ideoNameW = ideoW - IDEO_FIXED - ICON - 4;
@@ -1593,7 +1624,7 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
   let ideoSize = IDEO_PX, ideoLines;
   for (;; ideoSize--) {
     ctx.font = `600 ${ideoSize}px ${CARD_FONTS.body}`;
-    ideoLines = closeIdeos.map((r) => breakLines(r.name, ideoNameW, 2));
+    ideoLines = closeIdeos.map((r) => breakLines(ctx, r.name, ideoNameW, 2));
     const used = ideoLines.reduce((t, l) => t + l.length * (ideoSize + 4), 0);
     if (ideoSize <= 22 || (allFit(closeIdeos.map((r) => r.name), ideoNameW, 2) && used <= ch - HEAD - 64)) break;
   }
@@ -1632,7 +1663,7 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
     morePeople.forEach((p, i) => {
       const tx = x0 + i * (tw + TILE_GAP);
       ctx.font = `600 ${size}px ${CARD_FONTS.body}`;
-      const nameLines = breakLines(p.name, inner, maxLines);
+      const nameLines = breakLines(ctx, p.name, inner, maxLines);
       // The percentage goes at the right of the name's last line when it fits there, else on its own below.
       const pctText = pct(p.similarity);
       const lastW = ctx.measureText(nameLines.at(-1)).width;
@@ -1707,7 +1738,10 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
     const items = [[ringMark, result.subject ? surname(result.subject.name) : "You"], [dotMark, top.name]];
     if (near) items.push([diamondMark, surname(near.name)]);
     const widths = () => items.reduce((t, [, t2]) => t + 30 + ctx.measureText(t2).width + 28, -28);
-    while (widths() > W - PAD * 2 - IN * 2 && items[1][1].length > 6) items[1][1] = items[1][1].slice(0, -2).trimEnd() + "…";
+    // Smaller type before anything is cut, then between words.
+    const roomW = W - PAD * 2 - IN * 2;
+    for (let size = 25; widths() > roomW && size >= 20; size--) ctx.font = `400 ${size}px ${CARD_FONTS.body}`;
+    if (widths() > roomW) items[1][1] = wrapLines(ctx, top.name, roomW - (widths() - ctx.measureText(top.name).width), 1)[0];
     // Spread across the full width, like justified text: equal space between the items.
     const sizes = items.map(([, text]) => 30 + ctx.measureText(text).width);
     const gap = items.length > 1 ? (W - PAD * 2 - IN * 2 - sizes.reduce((t, w) => t + w, 0)) / (items.length - 1) : 0;
@@ -1792,15 +1826,18 @@ function detailedCardAlt(result) {
     `Below that, your place on ${REAL_LINES} dividing lines${n ? `, and ${n} answers that set you apart` : ""}.`;
 }
 
-// The answers under half of both ideologies and people share, at most `n`, lowest total of the two shares first
-// (Brandon, 2026-12-31), so every row has both figures.
+// The answers whose side under half of both ideologies and people are on, at most `n`, lowest total of the two shares
+// holding them as strongly first (Brandon, 2026-12-31), so every row has both figures. The side decides what is listed,
+// so a strong answer on a side most take isn't called unusual for its strength alone.
 function detailedApart({ given }, n = 6) {
   return given.flatMap((a, q) => {
     if (!a) return [];
-    const ideologies = shareOnSide(model.ideologies, q, a), people = shareOnSide(PEOPLE_LIST, q, a);
-    return ideologies != null && people != null && Math.max(ideologies.share, people.share) < 0.5 ? [{ q, a, ideologies, people }] : [];
+    const ideologies = shareHolding(model.ideologies, q, a), people = shareHolding(PEOPLE_LIST, q, a);
+    return ideologies && people && Math.max(ideologies.side, people.side) < 0.5 ? [{ q, a, ideologies, people }] : [];
   }).sort((x, y) => (x.ideologies.share + x.people.share) - (y.ideologies.share + y.people.share)).slice(0, n);
 }
+const STRONGLY = "Strongly: "; // before a strong answer there
+const isStrong = (a) => Math.abs(a) === 2;
 
 // The detailed share image (1500 wide, as tall as it needs), for places where people open the image: the closest
 // ideology and person, the next three of each, the furthest of each, every named dividing line, and the answers that
@@ -1818,10 +1855,18 @@ async function drawDetailedCard(canvas, result, site = `${location.host}${locati
   // Measured first, since the card's height depends on them.
   const apart = detailedApart(result), PCT_W = 200, APART_LH = 34, EMOJI_W = 48;
   font(400, 27, "body");
-  const apartLines = apart.map((d) => wrapLines(ctx, stance(QUESTIONS[d.q], d.a).text, W - PAD * 2 - IN * 2 - PCT_W * 2 - EMOJI_W - 20, 2));
+  const apartLines = apart.map((d) => wrapLines(ctx, (isStrong(d.a) ? STRONGLY : "") + stance(QUESTIONS[d.q], d.a).text, W - PAD * 2 - IN * 2 - PCT_W * 2 - EMOJI_W - 20, Infinity)); // whole, however long: cut, a statement could say something else
   const rowH = (lines) => Math.max(lines.length * APART_LH + 24, 78); // room for a share with its count under it
   const LINE_H = 50, perCol = Math.ceil(REAL_LINES / 2);
-  const topH = people.length ? 640 : 300, linesH = 110 + perCol * LINE_H;
+  // The closest person's box, taller when their role needs it even in the smallest type.
+  const HERO_W = 290, heroTw = COL - HERO_W - 32 - IN, heroRoom = (names, hh) => hh - 26 - 42 - 12 - (90 + (names.length - 1) * 43 + 34);
+  let heroH = 312;
+  if (people.length && people[0].role) {
+    const names = nameLines2(ctx, people[0].name, heroTw, 42);
+    font(400, 20, "body");
+    heroH += Math.max(0, (wrapLines(ctx, people[0].role, heroTw, Infinity).length - 1) * 24 - heroRoom(names, heroH));
+  }
+  const topH = people.length ? heroH + 328 : 300, linesH = 110 + perCol * LINE_H;
   const apartH = apart.length ? 100 + apartLines.reduce((t, l) => t + rowH(l), 0) : 0;
   const linesY = BAND + GAP + topH + GAP, apartY = linesY + linesH + GAP;
   const H = apartY + (apartH ? apartH + GAP : 0) + 126;
@@ -1845,10 +1890,9 @@ async function drawDetailedCard(canvas, result, site = `${location.host}${locati
   // One match: its picture (`mark`, 64px), name and percentage, centred on cy.
   const row = (x, cy, w, name, similarity, mark) => {
     mark(x + IN, cy - 32);
-    ctx.fillStyle = CARD.ink; font(600, 31, "body");
-    const max = w - IN * 2 - 64 - 20 - 90;
-    fitText(ctx, name, max, 31, 600, CARD_FONTS.body);
-    ctx.fillText(clip(name, max), x + IN + 84, cy + 10);
+    ctx.fillStyle = CARD.ink;
+    const { lines, size } = nameFit(ctx, name, w - IN * 2 - 64 - 20 - 90, [31, 27], 600, CARD_FONTS.body), lh = size + 3;
+    lines.forEach((l, i) => ctx.fillText(l, x + IN + 84, cy + 10 + (i - (lines.length - 1) / 2) * lh));
     ctx.fillStyle = CARD.muted; font(500, 29, "mono"); right(pct(similarity), x + w - IN, cy + 10);
   };
   const ideologyMark = (r) => (x, y) => drawIcon(ctx, r, x + 6, y + 6, 52, cardColor(r));
@@ -1867,9 +1911,8 @@ async function drawDetailedCard(canvas, result, site = `${location.host}${locati
     drawIcon(ctx, top, W - 400, -30, 370, `rgb(${faint.map((v) => Math.round(v + (255 - v) * 0.18)).join(", ")})`);
     ctx.restore();
   }
-  ctx.fillStyle = "#ffffff"; font(500, 27, "mono");
-  const kickers = cardKickers(result, false), kickerW = W - PAD * 2 - (result.example ? 170 : 0);
-  ctx.fillText(clip(kickers.find((k) => ctx.measureText(k).width <= kickerW) || kickers.at(-1), kickerW), PAD, 78);
+  ctx.fillStyle = "#ffffff";
+  drawKicker(ctx, result, false, PAD, 78, W - PAD * 2 - (result.example ? 170 : 0), 27);
   if (result.example) { // marked as on the short card, so a screenshot isn't taken for someone's result
     font(600, 26, "mono");
     const w = ctx.measureText("EXAMPLE").width + 36;
@@ -1880,13 +1923,13 @@ async function drawDetailedCard(canvas, result, site = `${location.host}${locati
   const matchW = ctx.measureText(pct(top.similarity)).width;
   right(pct(top.similarity), W - PAD, 222);
   font(500, 26, "mono"); right("MATCH", W - PAD, 260);
-  fitText(ctx, top.name, W - PAD * 2 - Math.max(matchW, 90) - 50, 116, 700, CARD_FONTS.display);
-  ctx.fillText(clip(top.name, W - PAD * 2 - Math.max(matchW, 90) - 50), PAD, 222);
+  const title = nameFit(ctx, top.name, W - PAD * 2 - Math.max(matchW, 90) - 50, [116, 76], 700, CARD_FONTS.display);
+  title.lines.forEach((l, i) => ctx.fillText(l, PAD, title.lines.length > 1 ? 172 + i * title.size * 1.06 : 222));
 
   // Closest person and the next three on the left; the next three ideologies and the furthest of each on the right.
   const y = BAND + GAP, ideologyRows = ranked.slice(1, 4).map((r) => [r.name, r.similarity, ideologyMark(r)]);
   if (people.length) {
-    const p = people[0], pw = 290, hh = people.length > 1 ? 312 : topH, tx = PAD + pw + 32, tw = COL - pw - 32 - IN;
+    const p = people[0], pw = HERO_W, hh = people.length > 1 ? heroH : topH, tx = PAD + pw + 32, tw = heroTw;
     box(PAD, y, COL, hh);
     ctx.save(); ctx.beginPath(); ctx.roundRect(PAD, y, pw, hh, [20, 0, 0, 20]); ctx.clip();
     drawFace(ctx, photos[0], p, PAD, y, pw, hh);
@@ -1895,7 +1938,7 @@ async function drawDetailedCard(canvas, result, site = `${location.host}${locati
     ctx.fillStyle = CARD.ink; const names = nameLines2(ctx, p.name, tw, 42), ry = y + 90 + (names.length - 1) * 43 + 34;
     names.forEach((l, i) => ctx.fillText(l, tx, y + 90 + i * 43));
     if (p.role) {
-      const { lh, lines } = roleLines(ctx, p.role, tw, y + hh - 26 - 42 - 12 - ry, 24);
+      const { lh, lines } = roleLines(ctx, p.role, tw, heroRoom(names, hh), 24);
       ctx.fillStyle = CARD.muted;
       lines.forEach((l, i) => ctx.fillText(l, tx, ry + i * lh));
     }
@@ -1926,7 +1969,7 @@ async function drawDetailedCard(canvas, result, site = `${location.host}${locati
   };
   {
     font(400, 25, "body");
-    const name = clip(top.name, 520), end = W - PAD - IN, nx = end - ctx.measureText(name).width;
+    const name = clip(top.name, 640), end = W - PAD - IN, nx = end - ctx.measureText(name).width;
     ctx.fillStyle = CARD.muted; ctx.fillText(name, nx, linesY + 48); topMark(nx - 18, linesY + 40);
     const key = "Your estimated range", yx = nx - 60 - ctx.measureText(key).width;
     ctx.fillStyle = CARD.muted; ctx.fillText(key, yx, linesY + 48); youMark(yx - 46, yx - 12, linesY + 40);
@@ -1955,7 +1998,7 @@ async function drawDetailedCard(canvas, result, site = `${location.host}${locati
     box(PAD, apartY, W - PAD * 2, apartH, "What sets you apart");
     const end = W - PAD - IN;
     ctx.fillStyle = CARD.muted; font(400, 23, "body");
-    right("who agrees, of those that take a side:", end - PCT_W * 2 + 10, apartY + 48);
+    right("who agrees at least as strongly, of those that take a side:", end - PCT_W * 2 + 10, apartY + 48);
     right("Ideologies", end - PCT_W, apartY + 48); right("People", end, apartY + 48);
     let ty = apartY + 78;
     apart.forEach((d, i) => {
@@ -1963,7 +2006,11 @@ async function drawDetailedCard(canvas, result, site = `${location.host}${locati
       ctx.fillStyle = CARD.line; ctx.fillRect(PAD + IN, ty, W - PAD * 2 - IN * 2, 1.5);
       ctx.fillStyle = CARD.ink; font(400, 27, "body");
       ctx.fillText(QUESTIONS[d.q].icon || "•", PAD + IN, mid + 10); // the emoji the results page shows beside it
-      apartLines[i].forEach((l, n) => ctx.fillText(l, PAD + IN + EMOJI_W, first + n * APART_LH));
+      apartLines[i].forEach((l, n) => {
+        const tag = !n && isStrong(d.a) ? STRONGLY : "", x = PAD + IN + EMOJI_W;
+        if (tag) { ctx.fillStyle = color; ctx.fillText(tag, x, first); ctx.fillStyle = CARD.ink; }
+        ctx.fillText(l.slice(tag.length), x + ctx.measureText(tag).width, first + n * APART_LH);
+      });
       [[d.ideologies, end - PCT_W], [d.people, end]].forEach(([s, x]) => {
         ctx.fillStyle = CARD.ink; font(500, 28, "mono"); right(pct(s.share), x, mid + 1);
         ctx.fillStyle = CARD.muted; font(400, 20, "mono"); right(`${s.on} of ${s.taking}`, x, mid + 26);
@@ -2265,7 +2312,11 @@ function avatar(p, size = 36) {
   }
   return `<span class="avatar initials" style="width:${size}px;height:${size}px" aria-hidden="true">${esc(initials(p.name))}</span>`;
 }
-function initials(name) { return name.split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join(""); }
+// Of the first two capitalized words: a particle ("du", "bin") isn't one.
+function initials(name) {
+  const words = name.split(/\s+/).filter(Boolean), named = words.filter((w) => w[0] !== w[0].toLowerCase());
+  return (named.length ? named : words).map((w) => w[0]).slice(0, 2).join("");
+}
 const imageCredit = (p) => p.image
   ? `<p class="credit">${p.image.logo ? "Logo" : "Photo"}: ${esc(p.image.artist)}, <a href="${esc(p.image.source)}" target="_blank" rel="noopener">${esc(p.image.license)}</a>, via Wikimedia Commons</p>`
   : "";
