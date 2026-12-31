@@ -115,6 +115,12 @@ function rangeBand(pos, x, sd, color = "var(--accent)") {
     <line x1="${f(x2)}" x2="${f(x2)}" y1="5" y2="29" stroke="${color}" stroke-width="2.5" vector-effect="non-scaling-stroke"></line></g>`;
 }
 
+// The same range in words, for screen readers.
+function rangeText(L, pos, x, sd, whose) {
+  const [a, b] = rangeEnds(pos, x, sd, 6, 594).map((v) => pct((v - 6) / 588));
+  return `${whose} likely range: ${a} to ${b} of the way from ${esc(L.low)} to ${esc(L.high)}.`;
+}
+
 // Dividing line i, named by the ideologies at its two ends (no hand-written names: the lines are
 // found from the data and mix many issues, so a fixed label would go stale). An end whose most extreme
 // ideology has a long name (over END_CHARS) is named by the next one in that fits, from the five
@@ -145,7 +151,7 @@ function lineInfo(i) {
 function moreLines(strip) {
   const n = REAL_LINES - SHOWN_LINES;
   if (n <= 0) return "";
-  return `<details class="more-lines"><summary>${n} smaller dividing line${n === 1 ? "" : "s"}</summary>
+  return `<details class="more-lines"><summary>${n} more dividing line${n === 1 ? "" : "s"}</summary>
     ${Array.from({ length: n }, (_, k) => strip(SHOWN_LINES + k)).join("")}</details>`;
 }
 // Three of the line's cluster statements per end. A rotated line often loads on one end only, so
@@ -212,6 +218,12 @@ const GLYPH_LIM = [0, 1].map((k) => Math.max(...drawnOn(model.ideologies, k).map
 function posGlyph(ideo, size = 18) {
   const at = (k) => 5 * Math.max(-1, Math.min(1, (ideo.scores[k] || 0) / GLYPH_LIM[k])), x = 8 + at(0), y = 8 - at(1);
   return `<svg class="swatch-mark" width="${size}" height="${size}" viewBox="0 0 16 16" aria-hidden="true"><rect x="0.75" y="0.75" width="14.5" height="14.5" rx="3" fill="none" stroke="var(--line)" stroke-width="1.5"></rect><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="var(--ink)"></circle></svg>`;
+}
+
+// An ideology's own icon and color, as on the share cards, on the cards' light background in dark mode too.
+function ideologyIcon(ideo) {
+  const icon = ICONS[ideo.icon] || ICONS.default, [x, y, s] = icon.box;
+  return `<span class="ideo-icon" style="background:${CARD.bg}"><svg width="20" height="20" viewBox="${x} ${y} ${s} ${s}" fill="${cardColor(ideo)}" fill-rule="evenodd" aria-hidden="true">${icon.d.map((d) => `<path d="${d}"></path>`).join("")}</svg></span>`;
 }
 
 const pct = (x) => `${Math.round(x * 100)}%`;
@@ -751,8 +763,9 @@ function readMore(ideo) {
   return links.length ? `<p class="read-more small"><span class="muted">Read more:</span> ${links.join('<span class="muted"> · </span>')}</p>` : "";
 }
 
-function aboutIdeology(ideo) {
-  return (ideo.summary ? `<p>${esc(ideo.summary)}</p>` : "") + relatedLine(ideo) + readMore(ideo);
+// `links: false` leaves the reading links to the caller (the results page puts them with the ideology's profile, lower down).
+function aboutIdeology(ideo, { links = true } = {}) {
+  return (ideo.summary ? `<p>${esc(ideo.summary)}</p>` : "") + relatedLine(ideo) + (links ? readMore(ideo) : "");
 }
 
 // Ideologies whose positions can't be told apart from this one (scripts/build.js).
@@ -765,13 +778,13 @@ function relatedLine(ideo) {
 
 // The description with the Wikipedia article's lead image beside it (when it has a free one), for
 // the places that show one ideology in full: the results' top match and the ideology page.
-function aboutWithImage(ideo) {
+function aboutWithImage(ideo, opts) {
   const im = ideo.image;
-  if (!im) return aboutIdeology(ideo);
+  if (!im) return aboutIdeology(ideo, opts);
   return `<div class="with-figure"><figure class="ideo-figure">
       <img src="${esc(im.url)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">
       <figcaption class="credit">Image: ${esc(im.artist)}, <a href="${esc(im.source)}" target="_blank" rel="noopener">${esc(im.license)}</a>, via Wikimedia Commons</figcaption>
-    </figure>${aboutIdeology(ideo)}</div>`;
+    </figure>${aboutIdeology(ideo, opts)}</div>`;
 }
 
 // Pass `shared` (decoded answers) to show someone else's result from a link.
@@ -855,6 +868,7 @@ function showResults(shared = null) {
   const disagreeAll = diffs.filter((d) => d.a * d.t < 0);
   const disagree = disagreeAll.slice().sort(apartOrder).slice(0, 4);
   const statements = (n) => `${n} statement${n === 1 ? "" : "s"}`;
+  const showing = (listed, all) => (listed.length < all.length ? `<p class="muted small">Showing ${listed.length} of ${all.length}.</p>` : "");
   // Ideologies showing the same percentage as the top one: to the reader they are a tie, so the page
   // says the result sits between them rather than implying one clear winner.
   const tied = ranked.filter((r) => pct(r.similarity) === pct(top.similarity));
@@ -868,7 +882,7 @@ function showResults(shared = null) {
     const apart = answeredDiffs(r).filter((d) => d.gap >= 2).sort(apartOrder).slice(0, 2);
     return `
       <li><details>
-        <summary><span class="match-name">${posGlyph(r)}${esc(r.name)}</span><span class="bar"><span style="width:${pct(r.similarity)}"></span></span><span class="mono">${pct(r.similarity)}</span></summary>
+        <summary><span class="match-name">${ideologyIcon(r)}${esc(r.name)}</span><span class="bar"><span style="width:${pct(r.similarity)}"></span></span><span class="mono">${pct(r.similarity)}</span></summary>
         <div class="match-body">
           ${aboutIdeology(r)}
           ${beliefSection(r, 4, "h4")}
@@ -883,10 +897,11 @@ function showResults(shared = null) {
   // the card can be found and opened here (2026-12-31).
   // The rest that few of both share are under "Show more".
   const apart = detailedApart({ given }, Infinity), CARD_ROWS = detailedApart({ given }).length;
+  // Roles are written out because the phone layout restyles the table as a grid, and Safari then drops them.
   const apartTable = (rows) => `
-      <table class="apart">
-        <thead><tr><th scope="col"><span class="visually-hidden">Answer</span></th><th scope="col">Ideologies</th><th scope="col">People</th></tr></thead>
-        <tbody>${rows.map((d) => `<tr><td><span class="apart-answer">${topicIcon(QUESTIONS[d.q])}<span>${isStrong(d.a) ? `<strong>${STRONGLY}</strong>` : ""}${statementLink(QUESTIONS[d.q], stance(QUESTIONS[d.q], d.a).text, shared ? null : [])}</span></span></td>${[d.ideologies, d.people].map((s) => `<td>${pct(s.share)}<span class="apart-count">${s.on} of ${s.taking}</span></td>`).join("")}</tr>`).join("")}</tbody>
+      <table class="apart" role="table">
+        <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader"><span class="visually-hidden">Answer</span></th><th scope="col" role="columnheader">Ideologies</th><th scope="col" role="columnheader">People</th></tr></thead>
+        <tbody role="rowgroup">${rows.map((d) => `<tr role="row"><td role="cell"><span class="apart-answer">${topicIcon(QUESTIONS[d.q])}<span>${isStrong(d.a) ? `<strong>${STRONGLY}</strong>` : ""}${statementLink(QUESTIONS[d.q], stance(QUESTIONS[d.q], d.a).text, shared ? null : [])}</span></span></td>${[d.ideologies, d.people].map((s, k) => `<td role="cell"><span class="apart-label" aria-hidden="true">${k ? "People" : "Ideologies"}</span>${pct(s.share)}<span class="apart-count">${s.on} of ${s.taking}</span></td>`).join("")}</tr>`).join("")}</tbody>
       </table>`;
   const apartSection = apart.length ? `
     <section>
@@ -916,9 +931,9 @@ function showResults(shared = null) {
   const oppositesSection = `
     <section>
       <h2>${shared ? "Their" : "Your"} opposites</h2>
-      <p class="muted small">The ideology and the figure furthest from ${shared ? "this person" : "you"} on the dividing lines.</p>
+      <p class="muted small">The ideology and the figure furthest from ${shared ? "this person" : "you"}.</p>
       <ul class="matches">
-        ${oppositeItem(opposite.name, posGlyph(opposite), opposite.similarity, answeredDiffs(opposite), ideologyHref(opposite.id), linkKey(opposite))}
+        ${oppositeItem(opposite.name, ideologyIcon(opposite), opposite.similarity, answeredDiffs(opposite), ideologyHref(opposite.id), linkKey(opposite))}
         ${oppositePerson ? oppositeItem(oppositePerson.name, avatar(oppositePerson), oppositePerson.similarity, answeredDiffs(oppositePerson), personHref(oppositePerson.id), shared ? null : `p:${oppositePerson.id}`) : ""}
       </ul>
     </section>`;
@@ -926,15 +941,14 @@ function showResults(shared = null) {
   R.innerHTML = `
     ${shared ? `<div class="shared-banner"><span>You're viewing someone's shared result.</span><button class="primary" id="own-test">Take the test yourself</button></div>` : ""}
     <div class="verdict tinted" style="${flagTint(top)}">
-      <span class="eyebrow">${pct(top.similarity)} match · based on ${answered} answers</span>
+      <span class="eyebrow">${shared ? "Their" : "Your"} closest ideology${done ? "" : " so far"} · ${pct(top.similarity)} match · based on ${answered} answers</span>
       <h1 class="name">${esc(top.name)}</h1>
-      ${tied.length > 1 ? `<p>${shared ? "They are" : "You're"} equally close to ${tied.length} ideologies: ${listNames(tied.slice(0, 5))}${tied.length > 5 ? ` and ${tied.length - 5} more` : ""}. ${shared ? "Their" : "Your"} views sit between them; ${esc(top.name)} is listed first only by a hair.</p>` : ""}
+      ${tied.length > 1 ? `<p>${shared ? "They are" : "You're"} equally close to ${tied.length} ideologies: ${listNames(tied.slice(0, 5))}${tied.length > 5 ? ` and ${tied.length - 5} more` : ""}. ${shared ? "Their" : "Your"} views sit between them; ${esc(top.name)} is listed first only by a hair.${canContinue ? ` <a href="#/test">Answer more questions</a> to tell them apart.` : ""}</p>` : ""}
+      <p class="muted small">Match percentages measure how close ${your} views are on the dividing lines, not how many answers ${you_} share.</p>
       <div class="row verdict-actions">
         <a class="more-link" href="${ideologyHref(top.id)}">Explore ${esc(top.name)} in detail →</a>
       </div>
-      ${aboutWithImage(top)}
-      <p class="muted">${tied.length > 1 ? (canContinue ? `<a href="#/test">Answer more questions</a> to tell them apart.` : `It's worth reading each of them.`)
-        : `${shared ? "Their" : "Your"} next closest match is <strong>${ranked[1].name}</strong>.`}</p>
+      ${aboutWithImage(top, { links: false })}
     </div>
     ${topPeople.length ? `<a class="hero-person" href="${personHref(topPeople[0].id)}">
         ${avatar(topPeople[0], 88)}
@@ -943,30 +957,31 @@ function showResults(shared = null) {
           <span class="hero-person-name">${esc(topPeople[0].name)}</span>
           ${topPeople[0].role ? `<span class="muted small">${esc(topPeople[0].role)}</span>` : ""}
         </span>
-        <span class="hero-person-pct">${pct(topPeople[0].similarity)}<span class="muted small"> alike</span></span>
+        <span class="hero-person-pct">${pct(topPeople[0].similarity)}<span class="muted small"> match</span></span>
       </a>` : ""}
     ${shared ? "" : `<div class="keep-result">
-      <p><strong>Keep your result.</strong> It's saved in this browser only. Copy your link to come back to it from anywhere.</p>
+      <p><strong>Keep your result.</strong> It's saved in this browser only. Copy your link to come back to it from anywhere. Anyone with the link can see all your answers.</p>
       <div class="row"><button class="primary" id="copy-link-top">Copy your link</button><a class="btn" href="#share" id="to-share">Share your result <span aria-hidden="true">↓</span></a><span class="muted" id="keep-status" role="status"></span></div>
     </div>`}
 
-    ${top.beliefs.length ? `<section>
-      <h2>What ${top.name} stands for</h2>
-      ${beliefList(top)}
-    </section>` : ""}
-
-    ${keyFiguresAndWorks(top)}
-
     <section>
       <h2>Why ${you_} matched</h2>
-      <div class="diffs">
-        <div class="stack"><h3>${You} agree on ${statements(agreeAll.length)}</h3><ul class="iconed">${agree.map((d) => `<li>${topicIcon(QUESTIONS[d.q])}<span>${statementLink(QUESTIONS[d.q], stance(QUESTIONS[d.q], d.a).text, linkKey(top))}</span></li>`).join("") || "<li class='muted'>No exact matches on strong views.</li>"}</ul></div>
-        <div class="stack"><h3>${You} part ways on ${statements(disagreeAll.length)}</h3><ul class="iconed">${disagree.map((d) => versus(QUESTIONS[d.q], d.a, d.t, You, top.name, linkKey(top))).join("") || (disagreeAll.length ? "<li class='muted'>No major disagreements.</li>" : "")}</ul></div>
-      </div>
+      ${agreeAll.length || disagreeAll.length ? `<div class="diffs">
+        ${agreeAll.length ? `<div class="stack"><h3>${disagreeAll.length ? `${You} agree on ${statements(agreeAll.length)}`
+          : `${You} agree on ${agreeAll.length > 1 ? "all " : ""}${statements(agreeAll.length)} where ${shared ? "" : "you "}both take a side`}</h3>${showing(agree, agreeAll)}<ul class="iconed">${agree.map((d) => `<li>${topicIcon(QUESTIONS[d.q])}<span>${statementLink(QUESTIONS[d.q], stance(QUESTIONS[d.q], d.a).text, linkKey(top))}</span></li>`).join("")}</ul></div>` : ""}
+        ${disagreeAll.length ? `<div class="stack"><h3>${You} part ways on ${statements(disagreeAll.length)}</h3>${showing(disagree, disagreeAll)}<ul class="iconed">${disagree.map((d) => versus(QUESTIONS[d.q], d.a, d.t, You, top.name, linkKey(top))).join("")}</ul></div>` : ""}
+      </div>` : `<p>${You} and ${esc(top.name)} haven't taken a side on any of the same statements.</p>`}
       ${shared ? "" : `<div class="row"><a class="btn" href="${compareHref("me", `i:${top.id}`)}">Full comparison with ${esc(top.name)}</a><a class="btn" href="#/compare">Compare with anyone</a></div>`}
     </section>
 
     ${apartSection}
+
+    <section>
+      <h2>Where ${you_} stand</h2>
+      <p>The Atlas finds dividing lines by looking at how the ideologies answer. The ${SHOWN_LINES} below account for about ${pct(model.components.slice(0, SHOWN_LINES).reduce((sum, c) => sum + c.share, 0))} of how ideologies differ.</p>
+      <p class="axis-key muted small"><span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="${POINT}" opacity="0.6"></circle></svg> an ideology</span><span>${bandSwatch("var(--accent)")} ${your} likely range</span><span><span class="bar line-weight" aria-hidden="true"><span style="width:60%"></span></span> how much the line divides ideologies</span></p>
+      <div id="axes"></div>
+    </section>
 
     <section>
       <h2>Other close matches</h2>
@@ -977,7 +992,6 @@ function showResults(shared = null) {
     ${typeof PEOPLE !== "undefined" && PEOPLE.length ? `
     <section>
       <h2>People who think like ${shared ? "them" : "you"}</h2>
-      <p class="muted small">The figures who fall closest to ${shared ? "this person" : "you"} on the dividing lines, not a count of shared answers.</p>
       <ul class="matches">${matchPeople(model, given, PEOPLE).slice(0, 5).map((p) => `
         <li><details>
           <summary><span class="match-name">${avatar(p)}${esc(p.name)}</span><span class="bar"><span style="width:${pct(p.similarity)}"></span></span><span class="mono">${pct(p.similarity)}</span></summary>
@@ -989,19 +1003,21 @@ function showResults(shared = null) {
 
     ${oppositesSection}
 
-    <section>
-      <h2>Where ${you_} stand</h2>
-      <p>Most disagreement between ideologies comes down to a few big dividing lines. The test found them by looking at how the ideologies answer, rather than deciding them in advance. The ${SHOWN_LINES} below come out the same however the ideologies are sampled.${REAL_LINES > SHOWN_LINES ? ` The ${REAL_LINES - SHOWN_LINES} smaller ones after them also stand out from random noise, but they shift as ideologies are added or revised, so their names can change.` : ""}</p>
-      <div id="axes"></div>
-    </section>
+    ${top.beliefs.length ? `<section>
+      <h2>What ${top.name} stands for</h2>
+      ${beliefList(top)}
+    </section>` : ""}
+
+    ${keyFiguresAndWorks(top)}
+    ${readMore(top)}
 
     <section>
       <h2>The map</h2>
       <figure>
         <div class="row map-pickers">
-          <label for="result-across">Across</label><select id="result-across" class="across"></select>
-          <label for="result-up">Up</label><select id="result-up" class="up"></select>
-          <label for="result-show">Show</label><select id="result-show" class="show"></select>
+          <span class="map-picker"><label for="result-across">Across</label><select id="result-across" class="across"></select></span>
+          <span class="map-picker"><label for="result-up">Up</label><select id="result-up" class="up"></select></span>
+          <span class="map-picker"><label for="result-show">Show</label><select id="result-show" class="show"></select></span>
         </div>
         <svg id="result-map" class="chart" viewBox="0 0 640 520" role="img" aria-label="Map of the ideologies on two dividing lines"></svg>
         <figcaption class="map-note"></figcaption>
@@ -1010,7 +1026,7 @@ function showResults(shared = null) {
     </section>
 
     <section id="share">
-      <h2>${shared ? "Share this result" : "Share your result"}</h2>
+      <h2 tabindex="-1">${shared ? "Share this result" : "Share your result"}</h2>
       <p>Anyone with the link can open this result and see every answer. The link contains only ${your} answers.</p>
       <div class="share-link">
         <input id="share-url" readonly aria-label="Link to ${your} result">
@@ -1055,6 +1071,7 @@ function showResults(shared = null) {
         ${drawnOn(model.ideologies, i).map((d) => `<path d="${shapePath(styleOf(d).shape, pos(d.scores[i]), 17, 4)}" fill="${colorOf(d)}" opacity="0.45"><title>${esc(d.name)}</title></path>`).join("")}
         ${rangeBand(pos, you[i], youSpread[i])}
       </svg>
+      <p class="visually-hidden">${rangeText(L, pos, you[i], youSpread[i], shared ? "Their" : "Your")}</p>
       <details><summary>What divides the two sides?${L.unnamed ? "" : `<span class="visually-hidden"> ${esc(L.low)} and ${esc(L.high)}</span>`}</summary>
         ${lineSides(L, ax.cluster, !shared)}
       </details>
@@ -1073,7 +1090,7 @@ function showResults(shared = null) {
       ? personPickCard($("result-pick"), item, { similarity: personSim.get(item.id), onClose: () => $("result-map").unpick() })
       : pickCard($("result-pick"), item, { similarity: simById.get(item.id), onClose: () => $("result-map").unpick() })),
     onUnpick: () => { $("result-pick").hidden = true; } },
-    { extraNote: `Close dots answer alike. ${shared ? "Their" : "Your"} match list uses every answer, not just these lines.` });
+    { extraNote: `Nearby dots have similar positions on these two lines.` });
 
   const fresh = () => {
     if (shared) history.replaceState(null, "", `${location.pathname}#/test`);
@@ -1114,7 +1131,7 @@ function listLineSizes(box) {
   // The smaller lines in a collapsed section, as on the results page (moreLines).
   const n = lines.length - SHOWN_LINES;
   box.innerHTML = `<ol class="line-sizes">${lines.slice(0, SHOWN_LINES).join("")}</ol>` + (n > 0
-    ? `<details class="more-lines"><summary>${n} smaller dividing line${n === 1 ? "" : "s"}</summary>` +
+    ? `<details class="more-lines"><summary>${n} more dividing line${n === 1 ? "" : "s"}</summary>` +
       // Why their names can change (STABLE_LINES in pca.js; backlog/decided-against.md), in plain words.
       `<p class="ls-why">Each of these is small, and what goes into it shifts as ideologies are added or revised, ` +
       `so its name can change. ` +
@@ -1141,6 +1158,7 @@ function setUpSharing(given, ranked, you, shared, answered) {
   if (!shared) $("to-share").addEventListener("click", (e) => {
     e.preventDefault();
     $("share").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    $("share").querySelector("h2").focus({ preventScroll: true });
   });
   // The phone's share sheet, where the browser has one.
   if (navigator.share) {
@@ -1154,7 +1172,7 @@ function setUpSharing(given, ranked, you, shared, answered) {
       await navigator.clipboard.writeText(url);
       $("keep-status").textContent = "Link copied. Bookmark it or save it somewhere.";
     } catch {
-      location.hash = "#share";
+      $("share").scrollIntoView(); // not the hash: that is the router's, and an unknown one opens the front page
       $("share-url").select();
       status.textContent = "Press Ctrl+C (or ⌘C) to copy the selected link.";
     }
@@ -1497,7 +1515,7 @@ function shareCardAlt(result, shown = 3) {
   const { ranked } = result, [top] = ranked, people = (result.people || []).slice(0, shown);
   const parts = [`${result.example ? "Example result card" : "Political Ideology Atlas result card"}${result.subject ? ` for ${result.subject.name}` : ""}.`,
     `Closest ideology${result.early ? " so far" : ""}: ${top.name}${tiedWith(ranked)}, ${pct(top.similarity)} match${result.answered != null ? `, based on ${result.answered} answers` : ""}.`];
-  if (people.length) parts.push(`Closest public figure: ${people[0].name}, ${pct(people[0].similarity)} alike.`);
+  if (people.length) parts.push(`Closest public figure: ${people[0].name}, ${pct(people[0].similarity)} match.`);
   parts.push(`Also close: ${ranked.slice(1, 4).map((r) => `${r.name} ${pct(r.similarity)}`).join(", ")}.`);
   if (people.length > 1) parts.push(`Other similar people: ${people.slice(1).map((p) => `${p.name} ${pct(p.similarity)}`).join(", ")}.`);
   parts.push("Match percentages measure closeness on the dividing lines.");
@@ -1596,7 +1614,7 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
     ctx.fillText(pct(p.similarity), tx, y + hh - 28);
     const pw2 = ctx.measureText(pct(p.similarity)).width;
     ctx.fillStyle = CARD.muted; ctx.font = `400 30px ${CARD_FONTS.body}`;
-    ctx.fillText("alike", tx + pw2 + 14, y + hh - 32);
+    ctx.fillText("match", tx + pw2 + 14, y + hh - 32);
     y += hh + 20;
   }
 
@@ -1945,7 +1963,7 @@ async function drawDetailedCard(canvas, result, site = `${location.host}${locati
     }
     ctx.fillStyle = CARD.ink; font(700, 58, "display"); ctx.fillText(pct(p.similarity), tx, y + hh - 26);
     const w = ctx.measureText(pct(p.similarity)).width;
-    ctx.fillStyle = CARD.muted; font(400, 26, "body"); ctx.fillText("alike", tx + w + 12, y + hh - 28);
+    ctx.fillStyle = CARD.muted; font(400, 26, "body"); ctx.fillText("match", tx + w + 12, y + hh - 28);
     if (people.length > 1) listBox(PAD, y + hh + GAP, topH - hh - GAP, "Next closest people",
       people.slice(1).map((q, i) => [q.name, q.similarity, (x, ty) => face(photos[i + 1], q, x, ty, 64)]));
   }
@@ -2220,10 +2238,10 @@ const mapPick = (box, svgId) => (item, kind) => (kind === "person" ? personPickC
 mountMap($("ideo-map").closest("figure"), { spread: 14,
   onPick: mapPick("ideo-pick", "ideo-map"),
   onUnpick: () => { $("ideo-pick").hidden = true; } },
-  { extraNote: "Close dots answer alike. The names are picked at random: two near the edges, then others spread out so they don't overlap." });
+  { extraNote: "Nearby dots have similar positions on these two lines. The names are picked at random: two near the edges, then others spread out so they don't overlap." });
 // The People page map: people only, with the same Across and Up pickers as the other maps.
 if (PEOPLE_LIST.length) mountMap($("people-map").closest("figure"), { show: "people", spread: 14, onPick: mapPick("people-pick", "people-map"), onUnpick: () => { $("people-pick").hidden = true; } },
-  { extraNote: "Close dots answer alike. The names are picked at random: two near the edges, then others spread out so they don't overlap." });
+  { extraNote: "Nearby dots have similar positions on these two lines. The names are picked at random: two near the edges, then others spread out so they don't overlap." });
 else $("people-map").closest("figure").hidden = true;
 // The deploy writes the count in already (scripts/pages.js --stamp); rewriting the same text would
 // repaint the hero paragraph, which browsers then report as the page's main paint.

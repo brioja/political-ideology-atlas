@@ -179,8 +179,11 @@ ul.plain { margin: 0; padding-left: 1.1rem; display: grid; grid-template-columns
 .verdict a, .match-body a { color: var(--accent); }
 
 .axis { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; padding-block: 0.75rem; border-top: 1px solid var(--line); }
-.axis-head { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; flex-wrap: wrap; }
-.line-weight { width: 5rem; height: 6px; align-self: center; }
+.axis-head { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+.axis-head h3 { min-width: 0; }
+.axis-key { display: flex; flex-wrap: wrap; gap: 0.3rem 1.25rem; }
+.axis-key .line-weight { display: inline-block; width: 2.5rem; vertical-align: 1px; }
+.line-weight { width: 5rem; height: 6px; align-self: center; flex: none; }
 /* About page: how much each dividing line covers, as rows of name, bar and share (readable at any width). */
 .line-sizes { list-style: none; margin: 0 0 0.75rem; padding: 0; display: grid; gap: 0.6rem; }
 .line-sizes li { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "name pct" "bar bar"; gap: 0.2rem 0.75rem; align-items: center; }
@@ -216,6 +219,7 @@ select { font: 400 0.9rem var(--mono); padding: 0.35rem; border-radius: 6px; bor
 
 .diffs { display: grid; align-items: start; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 1.25rem; }
 .diffs ul { margin: 0; align-content: start; padding-left: 1.1rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; font-size: 0.95rem; }
+.diffs .iconed { padding-left: 0; }
 .diffs .mono { font-size: 0.8rem; color: var(--muted); }
 a.button {
   font: 500 0.95rem/1 var(--display); border-radius: 6px; border: 1px solid var(--line);
@@ -251,13 +255,19 @@ a.button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; 
 .apart th + th, .apart td + td { width: 6.5rem; padding-left: 0.75rem; text-align: right; }
 .apart td + td { font: 500 1rem var(--mono); }
 .apart-answer { display: flex; gap: 0.6rem; align-items: center; }
+.apart-label { display: none; }
 .apart-count { display: block; color: var(--muted); font-size: 0.8rem; white-space: nowrap; }
 .apart-more summary { cursor: pointer; color: var(--accent); font: 600 0.95rem var(--display); padding: 0.6rem 0; }
 .apart-more summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 @media (max-width: 480px) {
-  .apart th { font-size: 0.8rem; }
-  .apart th + th, .apart td + td { width: 3.9rem; padding-left: 0.4rem; }
-  .apart td + td { font-size: 0.9rem; }
+  /* Each answer over its two figures; the headings stay for screen readers, and each figure says whose it is. */
+  .apart, .apart tbody { display: block; }
+  .apart thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .apart tr { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem 1rem; padding: 0.8rem 0; border-top: 1px solid var(--line); }
+  .apart td, .apart td + td { width: auto; border: 0; padding: 0; text-align: left; }
+  .apart td:first-child { grid-column: 1 / -1; }
+  .apart td:nth-child(2) { padding-left: 2.1rem; }
+  .apart-label { display: block; color: var(--muted); font: 400 0.8rem var(--body); }
 }
 .card-figure { display: grid; gap: 0.9rem; }
 .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
@@ -266,6 +276,7 @@ a.button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; 
 #card-open { display: block; }
 .card-preview { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 12px; }
 .map-pickers { font-size: 0.9rem; gap: 0.5rem 0.75rem; }
+.map-picker { display: inline-flex; align-items: center; gap: 0.5rem; max-width: 100%; }
 .map-pickers select { max-width: 100%; min-width: 0; }
 
 /* ---------- Site chrome ---------- */
@@ -352,6 +363,7 @@ a.btn.big { padding: 1rem 1.5rem; font-size: 1.05rem; }
 .footer-links a:hover { color: var(--accent); text-decoration: underline; }
 
 /* Position glyph: a tiny map showing where an ideology sits on the first two lines */
+.ideo-icon { flex: none; display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; margin-right: 0.6rem; }
 .swatch-mark { flex: none; vertical-align: -2px; margin-right: 0.35rem; }
 .matches summary .match-name { display: inline-flex; align-items: center; }
 .explore h3 { align-items: center; }
@@ -654,8 +666,8 @@ a.btn.big { padding: 1rem 1.5rem; font-size: 1.05rem; }
       </div>
       <figure>
         <div class="row map-pickers">
-          <label for="ideo-across">Across</label><select id="ideo-across" class="across"></select>
-          <label for="ideo-up">Up</label><select id="ideo-up" class="up"></select>
+          <span class="map-picker"><label for="ideo-across">Across</label><select id="ideo-across" class="across"></select></span>
+          <span class="map-picker"><label for="ideo-up">Up</label><select id="ideo-up" class="up"></select></span>
         </div>
         <svg id="ideo-map" class="chart" viewBox="0 0 640 520" role="img" aria-label="Map of the ideologies on two dividing lines"></svg>
         <figcaption class="map-note"></figcaption>
@@ -697,8 +709,8 @@ a.btn.big { padding: 1rem 1.5rem; font-size: 1.05rem; }
       <p class="notice" id="people-status" hidden></p>
       <figure>
         <div class="row map-pickers">
-          <label for="people-across">Across</label><select id="people-across" class="across"></select>
-          <label for="people-up">Up</label><select id="people-up" class="up"></select>
+          <span class="map-picker"><label for="people-across">Across</label><select id="people-across" class="across"></select></span>
+          <span class="map-picker"><label for="people-up">Up</label><select id="people-up" class="up"></select></span>
         </div>
         <svg id="people-map" class="chart" viewBox="0 0 640 520" role="img" aria-label="Map of the people on two dividing lines"></svg>
         <figcaption class="map-note"></figcaption>
