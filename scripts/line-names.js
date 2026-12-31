@@ -71,7 +71,7 @@ function nameProblems(set, active, others = []) {
     if (n.split(/\s+/).length > MAX_WORDS) out.push(`"${n}": more than ${MAX_WORDS} words; one short name per end`);
     if (/[\/,;&()+:]|\b(and|or|vs|versus)\b/i.test(n)) out.push(`"${n}": one name per end, not a list or a pair`);
     if (/[^A-Za-z' -]/.test(n.replace(/[\/,;&()+:]/g, ""))) out.push(`"${n}": letters, spaces, hyphens and apostrophes only`);
-    if (!/^[A-Z]/.test(n) || n.split(/\s+/).slice(1).some((w) => /^[A-Z]/.test(w))) out.push(`"${n}": sentence case ("Free trade")`);
+    if (!/^[A-Z]/.test(n) || n.split(/\s+/).slice(1).some((w) => /^[A-Z]/.test(w) && w !== "God")) out.push(`"${n}": sentence case ("Free trade")`);
     if (!Array.isArray(end.anchors)) { out.push(`"${n}": anchors must be a list`); continue; }
     for (const id of end.anchors) if (!active.has(id)) out.push(`"${n}": anchor ${id} isn't an active statement`);
     if (new Set(end.anchors).size !== end.anchors.length) out.push(`"${n}": an anchor is listed twice`);
