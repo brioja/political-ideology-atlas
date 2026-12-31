@@ -193,7 +193,7 @@
     "assisted-dying": {"value":null,"sources":[],"rationale":""},
     "automate-paid-work": {"value":null,"sources":[],"rationale":""},
     "automation-leaves-most-without-work": {"value":null,"sources":[],"rationale":""},
-    "avoid-deficit-stimulus": {"value":2,"rationale":"In his 2007 Financial Times interview Mbeki described the 1996 GEAR debate: critics said GEAR \"meant belt tightening and because of the demands that government must spend more, borrow more,\" and he replied \"We kept saying no\" to that route, adding that it \"cannot take this route.\" His 2004 State of the Nation Address credited the reduction of the budget deficit from 9.5% of GDP. Both show a deliberate rejection of deficit-financed spending, so value +2.","sources":["s11","s13"]},
+    "avoid-deficit-stimulus": {"value":2,"sources":["s13","s11"],"rationale":"In the 2007 FT interview Mbeki said of the 1997 GEAR debate that the route of spending more and borrowing more 'cannot take this route' and that 'We kept saying no'; the 2004 SONA lists the 1994 budget deficit of 9.5% of GDP among the country's unhealthy economic legacies."},
     "ban-alcohol-sales": {"value":null,"sources":[],"rationale":""},
     "ban-cartels": {"value":null,"sources":[],"rationale":""},
     "ban-cattle-slaughter": {"value":null,"sources":[],"rationale":""},
@@ -251,7 +251,7 @@
     "cooperative-communities": {"value":null,"sources":[],"rationale":""},
     "corporate-influence": {"value":null,"sources":[],"rationale":""},
     "corporatist-bargaining": {"value":null,"sources":[],"rationale":""},
-    "correct-racial-injustice": {"value":2,"rationale":"The Broad-Based Black Economic Empowerment Act, assented to on 7 January 2004 during Mbeki's presidency, is a statute of state action to redress racial economic disadvantage.","sources":["s7"]},
+    "correct-racial-injustice": {"value":2,"sources":["s7"],"rationale":"The Broad-Based Black Economic Empowerment Act, 2003, assented to 7 January 2004, is a statute of state action whose title names black economic empowerment, a remedy for racial economic exclusion."},
     "country-wealth-only-from-land": {"value":null,"sources":[],"rationale":""},
     "courts-bound-by-majority": {"value":null,"sources":[],"rationale":""},
     "creationism-in-schools": {"value":null,"sources":[],"rationale":""},
@@ -309,7 +309,7 @@
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
     "end-colonial-rule": {"value":2,"rationale":"In his 1998 United Nations University speech Mbeki described the colonial era as having \"progressed to its ultimate historical burial grounds\" and insisted that \"We are our own liberators!\" He presents self-government for colonised Africans as the proper outcome; value +2.","sources":["s14"]},
     "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
-    "end-racial-preferences": {"value":-2,"rationale":"The Broad-Based Black Economic Empowerment Act, assented to on 7 January 2004 during Mbeki's presidency, is a statute promoting black economic empowerment, a race-based policy that the record shows his government kept in force.","sources":["s7"]},
+    "end-racial-preferences": {"value":-2,"sources":["s7"],"rationale":"The Broad-Based Black Economic Empowerment Act, 2003, assented to 7 January 2004, is a statute whose title names black economic empowerment, a race-based preference in economic life, which the Mbeki government put in law."},
     "entrenched-bill-of-rights": {"value":1,"rationale":"The 1996 speech presents the constitution's protection of fundamental rights against \"the use of state power\" as a safeguard against tyranny; it does not address how hard the bill of rights is to amend.","sources":["s6"]},
     "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
@@ -344,7 +344,7 @@
     "foreign-takeover-block": {"value":null,"sources":[],"rationale":""},
     "former-empire-equal-treatment": {"value":null,"sources":[],"rationale":""},
     "four-day-week": {"value":null,"sources":[],"rationale":""},
-    "free-basic-services-for-all": {"value":0,"rationale":"In the 14 Feb 2003 State of the Nation Address Mbeki announced free basic electricity, and expansion of free basic water, for \"poor households\" and those \"eligible\" for the free basic supply, not for every household. The record is targeted free basic services, which is a documented middle between universal free provision and user charges; value 0.","sources":["s18"]},
+    "free-basic-services-for-all": {"value":-1,"sources":["s18"],"rationale":"The 2003 State of the Nation Address announces free basic electricity for poor households and free basic water for those eligible, not free services for every household."},
     "free-economic-experiment": {"value":null,"sources":[],"rationale":""},
     "free-public-college": {"value":null,"sources":[],"rationale":""},
     "free-trade": {"value":1,"rationale":"In the 1998 UNU speech Mbeki said \"The developed world has to follow more generous trade policies, which should ensure easier access of African products into their markets\"; he favours trade access, though he does not endorse free trade unconditionally.","sources":["s14"]},
@@ -594,7 +594,7 @@
     "recognize-territorial-claims-from-conquest": {"value":null,"sources":[],"rationale":""},
     "reduce-immigration": {"value":null,"sources":[],"rationale":""},
     "refugee-return": {"value":null,"sources":[],"rationale":""},
-    "refuse-lender-austerity": {"value":-1,"rationale":"At the 3 June 2007 International Monetary Conference Mbeki said \"It is difficult to overstate the importance of the World Bank and the International Monetary Fund to countries that require their resources to avoid major reductions in their public spending,\" and called for both institutions to be \"recapitalised\" and made more legitimate. He treats IMF/World Bank lending as essential rather than something to refuse, so value -1.","sources":["s17"]},
+    "refuse-lender-austerity": {"value":null,"sources":[],"rationale":""},
     "refuse-to-join-illegitimate-government": {"value":null,"sources":[],"rationale":""},
     "region-keeps-system": {"value":null,"sources":[],"rationale":""},
     "regional-powers-revocable": {"value":null,"sources":[],"rationale":""},
@@ -776,5 +776,15 @@
   },
   "role": "South African president (1999–2008), ANC president (1997–2007), deputy president (1994–1999)",
   "summary": "Thabo Mbeki, South African president from 1999 to 2008, is documented as a pan-Africanist who pressed for African self-reliance, a restructured world economy and a stronger UN. In office he kept macroeconomic policy close to market-friendly GEAR principles while keeping social programmes and expanding black economic empowerment. The record also includes his 'quiet diplomacy' toward Zimbabwe and delayed HIV/AIDS treatment policy.",
-  "living": true
+  "living": true,
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-31",
+      "kept": 44,
+      "changed": 4,
+      "nulled": 1
+    }
+  ]
 }
