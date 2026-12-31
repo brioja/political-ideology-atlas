@@ -97,7 +97,7 @@
     "collective-farming": {"value":null,"sources":[],"rationale":""},
     "colonial-reparations": {"value":1,"rationale":"Kymlicka writes that \"indigenous peoples have suffered terrible wrongs in being dispossessed of their lands, and that they should be compensated for this in some way.\" He is writing about indigenous peoples in former British colonies, not about colonial powers in general, so +1.","sources":["s2"]},
     "colonial-socialism-democratic-stage": {"value":null,"sources":[],"rationale":""},
-    "colonial-treaties-void": {"value":-1,"rationale":"Kymlicka writes that \"Respect for such agreements is important, I believe, not only to respect the self-determination of the minority\" and that \"it is a serious breach of trust to renege on them.\" His point concerns historical agreements that were signed, not treaties that divided a people without consultation, so the value is -1, not -2.","sources":["s2"]},
+    "colonial-treaties-void": {"value":null,"sources":[],"rationale":""},
     "colonies-serve-metropole": {"value":null,"sources":[],"rationale":""},
     "common-currency": {"value":null,"sources":[],"rationale":""},
     "communal-electorates": {"value":null,"sources":[],"rationale":""},
@@ -167,7 +167,7 @@
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
     "empower-international-orgs": {"value":1,"rationale":"Kymlicka writes that \"virtually everyone today agrees that only an internationally\" accepted body such as the UN could have authority to intervene forcibly, and that \"Some liberals hope that the United Nations will someday command the authority to intervene forcibly in foreign countries on behalf of human rights.\" This supports UN coercive authority, but the statement is about enforcing decisions against member states generally, so +1.","sources":["s2"]},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
-    "end-colonial-rule": {"value":1,"rationale":"Kymlicka presents as a liberal tenet that \"The injustice was rather the denial of their national rights to self-government, which were seen as an essential complement to individual rights.\" This concerns national minorities in multinational empires and indigenous peoples generally, not colonised peoples as such. He endorses self-government for such peoples, so +1.","sources":["s2"]},
+    "end-colonial-rule": {"value":1,"sources":["s2"],"rationale":"Kymlicka states that indigenous peoples have rights of self-government, which he does not base on historical property claims; he writes of indigenous peoples in former British colonies, not colonised peoples generally."},
     "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
     "end-racial-preferences": {"value":-1,"rationale":"Kymlicka defends affirmative action for disadvantaged racial groups as a temporary remedial measure: \"Affirmative action is generally defended as a temporary measure which is needed to move more rapidly towards a 'colour-blind' society\", and he argues that group-specific \"affirmative action can be made if the actual operation of the economic market-place works to the disadvantage of certain groups\". He treats it as a justified exception, not as something to abolish.","sources":["s2"]},
     "entrenched-bill-of-rights": {"value":null,"sources":[],"rationale":""},
@@ -241,7 +241,7 @@
     "human-caused-global-warming": {"value":null,"sources":[],"rationale":""},
     "human-decline-since-golden-age": {"value":null,"sources":[],"rationale":""},
     "human-enhancement": {"value":null,"sources":[],"rationale":""},
-    "humans-entitled-to-use-animals": {"value":-1,"rationale":"The SEP entry reports that \"Donaldson and Kymlicka's main objective is to secure the rights of animals against the terrible and unjust consequences of human beings' lordship over them\", and that \"one should also recognize domestic animals as co-citizens\". This opposes a human entitlement to use animals as they please, but the entry does not discuss this statement's wording, so it is -1 rather than -2.","sources":["s1"]},
+    "humans-entitled-to-use-animals": {"value":null,"sources":[],"rationale":""},
     "immigrants-learn-language": {"value":0,"rationale":"The SEP documents a split on the requirement. It says liberal democracies require \"requiring minimal linguistic proficiency in the majority language as a condition of citizenship\" and that some theorists, \"like Carens (2010a), have argued that they are basically unjust, no matter what form they take.\" Others \"have taken a more positive view\" and find \"nothing deeply objectionable to them\" if conditions are met. Value 0 because the split is documented.","sources":["s1"]},
     "immigration-favours-shared-culture": {"value":null,"sources":[],"rationale":""},
     "in-work-tax-credits": {"value":null,"sources":[],"rationale":""},
@@ -435,7 +435,7 @@
     "purge-loanwords": {"value":null,"sources":[],"rationale":""},
     "race-based-immigration-restrictions": {"value":-2,"rationale":"Kymlicka writes that \"National membership should be open in principle to anyone, regardless of race or colour, who is willing to learn the\" language and history of the society. Restricting immigration by race contradicts this explicit position, so -2.","sources":["s2"]},
     "race-social-construct": {"value":null,"sources":[],"rationale":""},
-    "racial-community-economic-control": {"value":-2,"rationale":"Kymlicka cites apartheid as a case where claims to resources go beyond what equal opportunity requires: \"This was clearly the case with apartheid, where whites constituting under 20 per cent of the population controlled 87 per cent of the land mass of the country.\" Giving each racial community control of its own economy is the kind of arrangement he treats as unjust, so -2.","sources":["s2"]},
+    "racial-community-economic-control": {"value":-1,"sources":["s2"],"rationale":"Kymlicka states that liberal justice cannot accept rights that let one group oppress or exploit others, as in apartheid, and that external protections are legitimate only insofar as they promote equality between groups. He does not address racial communities controlling their own economies as such, so the disagreement is -1 rather than -2."},
     "racial-franchise": {"value":-2,"rationale":"Kymlicka writes that \"Such descent-based approaches to national membership have obvious racist overtones, and are manifestly unjust.\" Limiting the vote to one ethnic group is a descent-based restriction on political membership, so -2.","sources":["s2"]},
     "racial-group-interests": {"value":null,"sources":[],"rationale":""},
     "racial-oppression-before-sexism": {"value":null,"sources":[],"rationale":""},
@@ -659,6 +659,16 @@
           "how": "fetch_page: the link returned only a landing page (about 115 words), not the text"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-31",
+      "kept": 66,
+      "changed": 2,
+      "nulled": 2
     }
   ]
 }
