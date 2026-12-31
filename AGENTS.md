@@ -104,10 +104,12 @@ agents too. This file adds what matters when running audits.
   take unclear instructions to the maintainer, and clear each line once it is fixed or answered. Not issues, cleared as they come: whether a source shows the subject's position (the session judges it;
   no rule for it), and the naming check refusing a source that never names the subject. Lines left in place
   are reported again as open.
-- Name the lines in `scratchpad/lane-out/unnamed-lines.tsv` (written by each build while a real line has no name) first:
-  `test.js` fails until every line has one, which keeps new audits off the site. The lanes put `data.js` back after that failure, so run `node scripts/build.js`; then `node scripts/line-names-check.js --unnamed` shows their statements; check a name with `--proposal <file>` and add
-  one that passes to `smaller` in `audits/line-labels.json`, keeping the old names. The next build removes the file
-  once every line is named. Brandon, 2026-12-19.
+- `test.js` fails while a real dividing line has no name, which keeps new audits off the site. The lanes' build has Opus
+  name such a line (`scripts/name-lines.js`) and builds again; the names are in the "Rebuild site data" commit. If
+  `scratchpad/lane-out/unnamed-lines.tsv` is still there, that failed (`line names:` in a lane's `driver.log` says why): the lanes
+  put `data.js` back after a failed test, so run `node scripts/build.js`, then `node scripts/name-lines.js`, or name it yourself:
+  `node scripts/line-names-check.js --unnamed` shows the statements; check a name with `--proposal <file>` and add
+  one that passes to `smaller` in `audits/line-labels.json`, keeping the old names. Then build again. Brandon, 2026-12-31.
 - Work through `scratchpad/lane-out/slow-steps.tsv` (lane steps over their CPU budget, `scripts/lane.js` CPU_BUDGET):
   profile the step (`node --cpu-prof`), take out the work it repeats or doesn't need, and clear its lines.
 - Check the report for audits that weren't produced, failed tests and new `notIdeasOfWhatSocietyShouldBe` records.
@@ -117,4 +119,4 @@ agents too. This file adds what matters when running audits.
   `audits/statements/STANDARD.md`; `node scripts/statements-check.js` lists them as Ready), and
   demote an active statement that loses it (`node scripts/statement-signal.js`). Brandon, 2026-11-05.
   An audit written before a promotion counts that statement as null until its next pass. Lanes run
-  `statement-signal.js --apply` when the last one stops, at most once a day.
+  `statement-signal.js --apply` just before the day's build.

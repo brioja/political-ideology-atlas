@@ -125,7 +125,7 @@ function lineInfo(i) {
   // A rotated line named in audits/line-labels.json (see build.js) is named by its theme.
   const named = model.labels && model.labels[i];
   if (named) return { name: `${named.low} ↔ ${named.high}`, low: named.low, high: named.high, lowId: null, highId: null };
-  // Past the drawn lines, a line no name in the bank fits is titled by its number (see moreLines).
+  // Past the drawn lines, a line no name in the bank fits is titled by its number; test.js keeps such a build off the site.
   if (i >= SHOWN_LINES) return { name: `Line ${i + 1}`, low: "Left end", high: "Right end", lowId: null, highId: null, unnamed: true };
   const sorted = drawnOn(model.ideologies, i).slice().sort((a, b) => a.scores[i] - b.scores[i]);
   const pick = (ends) => ends.find((d) => d.name.length <= END_CHARS) || ends[0];
@@ -134,7 +134,7 @@ function lineInfo(i) {
 }
 // The real lines past the drawn ones (SHOWN_LINES..REAL_LINES), in a collapsed section; `strip(i)` draws
 // line i. They don't hold up when the ideologies are resampled (STABLE_LINES in pca.js), so each build looks
-// them up in a bank of names (audits/line-labels.json `smaller`); one no name fits is titled by its number, and
+// them up in a bank of names (audits/line-labels.json `smaller`), and
 // their statements say what they divide.
 function moreLines(strip) {
   const n = REAL_LINES - SHOWN_LINES;
@@ -1007,6 +1007,11 @@ function showResults(shared = null) {
         <button class="primary" id="copy-link">Copy link</button>
         <button id="native-share" hidden>Share…</button>
       </div>
+      <fieldset class="row card-kind">
+        <legend class="visually-hidden">Image</legend>
+        <label><input type="radio" name="card-kind" value="short" checked> Short card</label>
+        <label><input type="radio" name="card-kind" value="detailed"> Detailed card</label>
+      </fieldset>
       <div class="row">
         <button id="save-image">Save image</button>
         <button id="share-image" hidden>Share image…</button>
@@ -1014,7 +1019,7 @@ function showResults(shared = null) {
       </div>
       <figure>
         <canvas id="card" class="card-preview" width="1080" height="1350" aria-label="Shareable image of ${your} result"></canvas>
-        <figcaption>Save the image to post alongside ${shared ? "the" : "your"} link.</figcaption>
+        <figcaption id="card-note"></figcaption>
       </figure>
       <p class="support-line">Enjoyed it? The test is free, ad-free and doesn't track you. <a href="https://ko-fi.com/sibshops" target="_blank" rel="noopener">Support it on Ko-fi ♥</a></p>
     </section>
@@ -1151,32 +1156,55 @@ function setUpSharing(given, ranked, you, shared, answered) {
     }
   });
 
-  const canvas = $("card");
+  // Two images: the short card, readable in a feed and without any answers, and the detailed one, which shows the few
+  // answers that set the taker apart, so its note says so before it is saved (Brandon, 2026-12-31).
+  const canvas = $("card"), shareBtn = $("share-image");
   const cardResult = { ranked, you, people: cardPeople(given), answered };
-  const drawn = drawShareCard(canvas, cardResult);
-  const fileName = `political-ideology-${ranked[0].name.toLowerCase().replace(/[^a-z]+/g, "-")}.png`;
-  // The phone's share sheet with the image and a line of text the app pre-fills (the site, not the answers).
-  // The file is made ahead: Safari only opens the sheet straight from the tap.
+  const slug = ranked[0].name.toLowerCase().replace(/[^a-z]+/g, "-");
+  const KINDS = {
+    short: { file: `political-ideology-${slug}.png`, note: `Contains none of ${shared ? "their" : "your"} answers. Save the image to post alongside ${shared ? "the" : "your"} link.`,
+      draw: (c) => drawShareCard(c, cardResult), alt: () => shareCardAlt(cardResult) },
+    detailed: { file: `political-ideology-${slug}-detailed.png`, note: `Shows a few of ${shared ? "their" : "your"} answers: the ones that set ${shared ? "them" : "you"} apart.`,
+      draw: (c) => drawDetailedCard(c, detailedResult()), alt: () => detailedCardAlt(detailedResult()) },
+  };
+  let details = null;
+  const detailedResult = () => (details = details || { ...cardResult, given, spread: lineSpread(model, given),
+    oppositePerson: PEOPLE_LIST.length ? matchPeople(model, given, PEOPLE_LIST).at(-1) : null });
+  // Each kind is drawn once, on its own canvas, then copied to the one on the page, so switching quickly can't mix them.
   // Text fields saying where the image came from (the site, not the answers); most platforms strip them on upload.
-  const png = () => drawn.then(() => pngWithText(canvas, {
-    Title: `${ranked[0].name}: closest political ideology`,
-    Description: `Political Ideology Atlas result. Take the test at ${location.origin}`,
-    URL: location.origin,
-  }, shareCardAlt(cardResult)));
+  const made = {};
+  const make = (kind) => (made[kind] = made[kind] || (async () => {
+    const c = document.createElement("canvas");
+    await KINDS[kind].draw(c);
+    const blob = await pngWithText(c, {
+      Title: `${ranked[0].name}: closest political ideology`,
+      Description: `Political Ideology Atlas result. Take the test at ${location.origin}`,
+      URL: location.origin,
+    }, KINDS[kind].alt());
+    return { canvas: c, blob, files: [new File([blob], KINDS[kind].file, { type: "image/png" })] };
+  })());
+  let kind = "short", ready = null;
+  const show = async (k) => {
+    kind = k; ready = null; shareBtn.disabled = true;
+    $("card-note").textContent = KINDS[k].note;
+    const m = await make(k);
+    if (kind !== k) return;
+    canvas.width = m.canvas.width; canvas.height = m.canvas.height;
+    canvas.getContext("2d").drawImage(m.canvas, 0, 0);
+    canvas.setAttribute("role", "img"); canvas.setAttribute("aria-label", KINDS[k].alt());
+    // The file is made ahead: Safari only opens the share sheet straight from the tap.
+    ready = m; shareBtn.disabled = false;
+    shareBtn.hidden = !(navigator.canShare && navigator.canShare({ files: m.files }));
+  };
+  document.querySelectorAll('input[name="card-kind"]').forEach((r) => r.addEventListener("change", () => { status.textContent = ""; show(r.value); }));
+  show("short");
   // The phone's share sheet with the image and a line of text the app pre-fills (the site, not the answers).
-  // The file is made ahead: Safari only opens the sheet straight from the tap.
-  if (navigator.canShare) png().then((blob) => {
-    const files = [new File([blob], fileName, { type: "image/png" })];
-    if (!navigator.canShare({ files })) return;
-    const btn = $("share-image");
-    btn.hidden = false;
-    const text = `${shared ? "" : "I got "}${ranked[0].name} on ${location.origin}`; // the scheme makes chat apps link it
-    btn.addEventListener("click", () => navigator.share({ files, text }).catch(() => {}));
-  });
+  const text = `${shared ? "" : "I got "}${ranked[0].name} on ${location.origin}`; // the scheme makes chat apps link it
+  shareBtn.addEventListener("click", () => { if (ready) navigator.share({ files: ready.files, text }).catch(() => {}); });
   $("save-image").addEventListener("click", async () => {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(await png());
-    a.download = fileName;
+    const k = kind, a = document.createElement("a");
+    a.href = URL.createObjectURL((await make(k)).blob);
+    a.download = KINDS[k].file;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
     status.textContent = "Image saved.";
@@ -1326,6 +1354,33 @@ function wrapLines(ctx, text, maxWidth, maxLines) {
   return lines;
 }
 
+async function cardFonts() {
+  try {
+    await Promise.all([
+      document.fonts.load(`700 72px ${CARD_FONTS.display}`),
+      document.fonts.load(`400 24px ${CARD_FONTS.body}`),
+      document.fonts.load(`400 18px ${CARD_FONTS.mono}`),
+    ]);
+  } catch {}
+}
+function cardWash(ctx, top, W, H) {
+  // Background: neutral, with a soft wash of the top ideology's traditional colors (or its mark
+  // color when it has none), blended corner to corner so the colors set a mood without being a flag,
+  // and three large soft glows of the same colors, in the colors' own order.
+  ctx.fillStyle = CARD.bg; ctx.fillRect(0, 0, W, H);
+  const wash = top.flag && top.flag.colors.length ? top.flag.colors.map((x) => x.hex) : [cardColor(top)];
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  (wash.length === 1 ? [wash[0], wash[0]] : wash).forEach((col, i, all) => grad.addColorStop(i / (all.length - 1), col));
+  ctx.globalAlpha = 0.16; ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+  // Glows: top right, bottom left, lower right.
+  [[W * 0.95, H * 0.08, W * 0.75], [W * 0.05, H * 0.95, W * 0.85], [W * 0.9, H * 0.7, W * 0.5]].forEach(([x, y0, r], i) => {
+    const col = wash[i % wash.length], glow = ctx.createRadialGradient(x, y0, 0, x, y0, r);
+    glow.addColorStop(0, col); glow.addColorStop(1, col.slice(0, 7) + "00");
+    ctx.globalAlpha = 0.12; ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+  });
+  ctx.globalAlpha = 1;
+}
+
 // `result.subject` ({ name }) draws a person's card: the labels speak about them instead of "you".
 // What the share card shows, in words: the canvas's label for screen readers and the saved image's alt text.
 function shareCardAlt(result) {
@@ -1342,13 +1397,7 @@ function shareCardAlt(result) {
 async function drawShareCard(canvas, result, site = `${location.host}${location.pathname.replace(/\/$/, "")}`) {
   canvas.setAttribute("role", "img");
   canvas.setAttribute("aria-label", shareCardAlt(result));
-  try {
-    await Promise.all([
-      document.fonts.load(`700 72px ${CARD_FONTS.display}`),
-      document.fonts.load(`400 24px ${CARD_FONTS.body}`),
-      document.fonts.load(`400 18px ${CARD_FONTS.mono}`),
-    ]);
-  } catch {}
+  await cardFonts();
   // A feed shows the card at about a third of its size, so nothing that should be read in the feed
   // is set below ~26px, and the card shows only what fits at that size.
   const W = 1080, H = 1350, PAD = 72;
@@ -1360,21 +1409,7 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
   const markColor = cardColor;
   const photos = await Promise.all(people.map(loadPhoto));
 
-  // Background: neutral, with a soft wash of the top ideology's traditional colors (or its mark
-  // color when it has none), blended corner to corner so the colors set a mood without being a flag,
-  // and three large soft glows of the same colors, in the colors' own order.
-  ctx.fillStyle = CARD.bg; ctx.fillRect(0, 0, W, H);
-  const wash = top.flag && top.flag.colors.length ? top.flag.colors.map((x) => x.hex) : [markColor(top)];
-  const grad = ctx.createLinearGradient(0, 0, W, H);
-  (wash.length === 1 ? [wash[0], wash[0]] : wash).forEach((col, i, all) => grad.addColorStop(i / (all.length - 1), col));
-  ctx.globalAlpha = 0.16; ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
-  // Glows: top right, bottom left, lower right.
-  [[W * 0.95, H * 0.08, W * 0.75], [W * 0.05, H * 0.95, W * 0.85], [W * 0.9, H * 0.7, W * 0.5]].forEach(([x, y0, r], i) => {
-    const col = wash[i % wash.length], glow = ctx.createRadialGradient(x, y0, 0, x, y0, r);
-    glow.addColorStop(0, col); glow.addColorStop(1, col.slice(0, 7) + "00");
-    ctx.globalAlpha = 0.12; ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
-  });
-  ctx.globalAlpha = 1;
+  cardWash(ctx, top, W, H);
   ctx.textBaseline = "alphabetic";
 
   // Header: a small label saying whose closest ideology this is, set tight above the band with the
@@ -1687,6 +1722,190 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
   ctx.textAlign = "right"; ctx.fillText(site.toUpperCase(), W - PAD, H - 54); ctx.textAlign = "left";
 }
 
+// What the detailed card shows, in words. It goes into the saved file too, so the answers are only counted here.
+function detailedCardAlt(result) {
+  const { ranked, oppositePerson } = result, far = ranked.at(-1), n = detailedApart(result).length;
+  return `${shareCardAlt({ ...result, people: result.people.slice(0, 4) }).replace(/ Below that, .*$/, "")} ` +
+    `Furthest away: ${far.name} ${pct(far.similarity)}${oppositePerson ? `, ${oppositePerson.name} ${pct(oppositePerson.similarity)}` : ""}. ` +
+    `Below that, your place on ${REAL_LINES} dividing lines${n ? `, and ${n} answers that set you apart` : ""}.`;
+}
+
+// The answers that set the taker apart: the three the fewest ideologies share, then the three the fewest people share.
+function detailedApart({ given }) {
+  const ideologies = setsApart(given, model.ideologies, 3).map((d) => ({ ...d, of: "of ideologies" }));
+  // An answer rare among both is listed once, with ideologies; people then get their next one.
+  const people = setsApart(given, PEOPLE_LIST, 6).filter((d) => !ideologies.some((i) => i.q === d.q)).slice(0, 3);
+  return [...ideologies, ...people.map((d) => ({ ...d, of: "of people" }))];
+}
+
+// The detailed share image (1500 wide, as tall as it needs), for places where people open the image: the closest
+// ideology and person, the next three of each, the furthest of each, every named dividing line, and the answers that
+// set the taker apart. Only the next three: ranks further down are too close together to mean much (Brandon, 2026-12-31).
+// `result` is the short card's, plus { given, spread, oppositePerson }.
+async function drawDetailedCard(canvas, result, site = `${location.host}${location.pathname.replace(/\/$/, "")}`) {
+  await cardFonts();
+  const { ranked, you, spread, oppositePerson } = result, top = ranked[0], people = result.people.slice(0, 4);
+  const photos = await Promise.all([...people, oppositePerson].map(loadPhoto));
+  const W = 1500, PAD = 62, GAP = 24, COL = (W - PAD * 2 - GAP) / 2, IN = 30, BAND = 300, RIGHT = PAD + COL + GAP;
+  const ctx = canvas.getContext("2d");
+  const color = cardColor(top);
+  const font = (weight, size, family) => { ctx.font = `${weight} ${size}px ${CARD_FONTS[family]}`; };
+
+  // Measured first, since the card's height depends on them.
+  const apart = detailedApart(result), PCT_W = 290, APART_LH = 34;
+  font(400, 27, "body");
+  const apartLines = apart.map((d) => wrapLines(ctx, stance(QUESTIONS[d.q], d.a).text, W - PAD * 2 - IN * 2 - PCT_W - 20, 2));
+  const LINE_H = 47, perCol = Math.ceil(REAL_LINES / 2);
+  const topH = people.length ? 640 : 300, linesH = 122 + perCol * LINE_H;
+  const apartH = apart.length ? 100 + apartLines.reduce((t, l) => t + l.length * APART_LH + 24, 0) : 0;
+  const linesY = BAND + GAP + topH + GAP, apartY = linesY + linesH + GAP;
+  const H = apartY + (apartH ? apartH + GAP : 0) + 84;
+  canvas.width = W; canvas.height = H; // clears the context, so everything is set again below
+  cardWash(ctx, top, W, H);
+  ctx.textBaseline = "alphabetic";
+
+  const right = (text, x, y) => { ctx.textAlign = "right"; ctx.fillText(text, x, y); ctx.textAlign = "left"; };
+  const box = (x, y, w, h, title) => {
+    ctx.fillStyle = CARD.surface; ctx.strokeStyle = "rgba(23, 32, 43, 0.08)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.roundRect(x, y, w, h, 20); ctx.fill(); ctx.stroke();
+    if (title) { ctx.fillStyle = color; font(600, 23, "mono"); ctx.fillText(title.toUpperCase(), x + IN, y + 48); }
+  };
+  // Shortened to fit `w` at the current font.
+  const clip = (text, w) => wrapLines(ctx, text, w, 1)[0];
+  const face = (img, x, y, d) => {
+    ctx.save(); ctx.beginPath(); ctx.arc(x + d / 2, y + d / 2, d / 2, 0, Math.PI * 2); ctx.clip();
+    ctx.fillStyle = CARD.line; ctx.fillRect(x, y, d, d);
+    if (img) drawPhoto(ctx, img, x, y, d, d);
+    ctx.restore();
+  };
+  // One match: its picture (`mark`, 64px), name and percentage, centred on cy.
+  const row = (x, cy, w, name, similarity, mark) => {
+    mark(x + IN, cy - 32);
+    ctx.fillStyle = CARD.ink; font(600, 31, "body");
+    const max = w - IN * 2 - 64 - 20 - 90;
+    fitText(ctx, name, max, 31, 600, CARD_FONTS.body);
+    ctx.fillText(clip(name, max), x + IN + 84, cy + 10);
+    ctx.fillStyle = CARD.muted; font(500, 29, "mono"); right(pct(similarity), x + w - IN, cy + 10);
+  };
+  const ideologyMark = (r) => (x, y) => drawIcon(ctx, r, x + 6, y + 6, 52, cardColor(r));
+  // Rows spread evenly under a box's title.
+  const listBox = (x, y, h, title, rows) => {
+    box(x, y, COL, h, title);
+    const step = (h - 76) / rows.length;
+    rows.forEach(([name, similarity, mark], i) => row(x, y + 66 + step * (i + 0.5), COL, name, similarity, mark));
+  };
+
+  // Header: a band in the ideology's color with its icon, faint, behind the name's end.
+  ctx.fillStyle = color; ctx.fillRect(0, 0, W, BAND);
+  const faint = color.startsWith("#") ? [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16)) : color.match(/\d+/g).map(Number);
+  if (ICONS[top.icon]) {
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, BAND); ctx.clip();
+    drawIcon(ctx, top, W - 400, -30, 370, `rgb(${faint.map((v) => Math.round(v + (255 - v) * 0.18)).join(", ")})`);
+    ctx.restore();
+  }
+  ctx.fillStyle = "#ffffff"; font(500, 27, "mono");
+  ctx.fillText(`Your closest ideology · based on ${result.answered} answers`.toUpperCase(), PAD, 78);
+  font(700, 88, "display");
+  const matchW = ctx.measureText(pct(top.similarity)).width;
+  right(pct(top.similarity), W - PAD, 222);
+  font(500, 26, "mono"); right("MATCH", W - PAD, 260);
+  fitText(ctx, top.name, W - PAD * 2 - Math.max(matchW, 90) - 50, 116, 700, CARD_FONTS.display);
+  ctx.fillText(top.name, PAD, 222);
+
+  // Closest person and the next three on the left; the next three ideologies and the furthest of each on the right.
+  const y = BAND + GAP, ideologyRows = ranked.slice(1, 4).map((r) => [r.name, r.similarity, ideologyMark(r)]);
+  if (people.length) {
+    const p = people[0], hh = 290, tx = PAD + hh + 32, tw = COL - hh - 32 - IN;
+    box(PAD, y, COL, hh);
+    ctx.save(); ctx.beginPath(); ctx.roundRect(PAD, y, hh, hh, [20, 0, 0, 20]); ctx.clip();
+    ctx.fillStyle = CARD.line; ctx.fillRect(PAD, y, hh, hh);
+    if (photos[0]) drawPhoto(ctx, photos[0], PAD, y, hh, hh);
+    ctx.restore();
+    ctx.fillStyle = color; font(600, 21, "mono"); ctx.fillText("THINKS MOST LIKE YOU", tx, y + 44);
+    ctx.fillStyle = CARD.ink; font(700, 42, "display");
+    const names = wrapLines(ctx, p.name, tw, 2);
+    names.forEach((l, i) => ctx.fillText(l, tx, y + 94 + i * 46));
+    if (p.role) {
+      ctx.fillStyle = CARD.muted; font(400, 24, "body");
+      wrapLines(ctx, p.role, tw, names.length > 1 ? 2 : 3).forEach((l, i) => ctx.fillText(l, tx, y + 94 + names.length * 46 - 8 + i * 29));
+    }
+    ctx.fillStyle = CARD.ink; font(700, 58, "display"); ctx.fillText(pct(p.similarity), tx, y + hh - 26);
+    const w = ctx.measureText(pct(p.similarity)).width;
+    ctx.fillStyle = CARD.muted; font(400, 26, "body"); ctx.fillText("alike", tx + w + 12, y + hh - 28);
+    if (people.length > 1) listBox(PAD, y + hh + GAP, topH - hh - GAP, "Next closest people",
+      people.slice(1).map((q, i) => [q.name, q.similarity, (x, ty) => face(photos[i + 1], x, ty, 64)]));
+  }
+  const far = ranked.at(-1), farH = people.length ? 270 : 0;
+  const ideologyX = people.length ? RIGHT : PAD;
+  listBox(ideologyX, y, people.length ? topH - farH - GAP : topH, "Next closest ideologies", ideologyRows);
+  listBox(RIGHT, people.length ? y + topH - farH : y, people.length ? farH : topH, "Furthest from you", [
+    [far.name, far.similarity, ideologyMark(far)],
+    ...(oppositePerson ? [[oppositePerson.name, oppositePerson.similarity, (x, ty) => face(photos.at(-1), x, ty, 64)]] : []),
+  ]);
+
+  // Every named dividing line, in two columns read down: your range on it (as on the results page) and your ideology.
+  box(PAD, linesY, W - PAD * 2, linesH, "Where you stand");
+  const youMark = (x1, x2, cy) => {
+    ctx.fillStyle = CARD.accent; ctx.globalAlpha = 0.6; ctx.beginPath(); ctx.roundRect(x1, cy - 8, x2 - x1, 16, 8); ctx.fill();
+    ctx.globalAlpha = 1; ctx.strokeStyle = CARD.accent; ctx.lineWidth = 2.5; ctx.stroke();
+  };
+  const topMark = (x, cy) => {
+    const d = new Path2D(shapePath(styleOf(top).shape, x, cy, 7.5));
+    ctx.fillStyle = color; ctx.fill(d); ctx.strokeStyle = CARD.surface; ctx.lineWidth = 2; ctx.stroke(d);
+  };
+  {
+    font(400, 25, "body");
+    const name = clip(top.name, 520), end = W - PAD - IN, nx = end - ctx.measureText(name).width;
+    ctx.fillStyle = CARD.muted; ctx.fillText(name, nx, linesY + 48); topMark(nx - 18, linesY + 40);
+    const yx = nx - 60 - ctx.measureText("You").width;
+    ctx.fillStyle = CARD.muted; ctx.fillText("You", yx, linesY + 48); youMark(yx - 46, yx - 12, linesY + 40);
+  }
+  const inner = (W - PAD * 2 - IN * 2 - 44) / 2, END_W = 212;
+  const endName = (text, x, cy, align) => {
+    fitText(ctx, text, END_W, 24, 600, CARD_FONTS.display); // stops at 24
+    for (let s = 23; ctx.measureText(text).width > END_W && s >= 18; s--) font(600, s, "display");
+    ctx.fillStyle = CARD.ink; ctx.textAlign = align; ctx.fillText(clip(text, END_W), x, cy + 8); ctx.textAlign = "left";
+  };
+  Array.from({ length: REAL_LINES }, (_, i) => i).forEach((i, k) => {
+    const x = PAD + IN + Math.floor(k / perCol) * (inner + 44), cy = linesY + 102 + (k % perCol) * LINE_H;
+    const x0 = x + END_W + 16, x1 = x + inner - END_W - 16, L = lineInfo(i);
+    const scale = lineScale(drawnOn(model.ideologies, i).map((d) => d.scores[i]).concat(you[i])), px = (v) => x0 + scale(v) * (x1 - x0);
+    endName(L.low, x0 - 16, cy, "right"); endName(L.high, x1 + 16, cy, "left");
+    ctx.strokeStyle = "rgba(23, 32, 43, 0.22)"; ctx.lineWidth = 4; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(x0, cy); ctx.lineTo(x1, cy); ctx.stroke(); ctx.lineCap = "butt";
+    ctx.strokeStyle = "rgba(23, 32, 43, 0.45)"; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo((x0 + x1) / 2, cy - 11); ctx.lineTo((x0 + x1) / 2, cy + 11); ctx.stroke();
+    const c = px(you[i]), half = Math.max(9, (px(you[i] + spread[i]) - px(you[i] - spread[i])) / 2);
+    youMark(Math.max(x0, c - half), Math.min(x1, c + half), cy);
+    topMark(px(top.scores[i]), cy);
+  });
+
+  // The answers that set the taker apart, each with the share of ideologies or of people
+  // it is rare among (Brandon, 2026-12-31: showing both put a 56% next to a rare answer).
+  if (apart.length) {
+    box(PAD, apartY, W - PAD * 2, apartH, "What sets you apart");
+    const end = W - PAD - IN;
+    ctx.fillStyle = CARD.muted; font(400, 23, "body");
+    right("shared by only", end, apartY + 48);
+    let ty = apartY + 78;
+    apart.forEach((d, i) => {
+      const h = apartLines[i].length * APART_LH + 24, mid = ty + h / 2;
+      ctx.fillStyle = CARD.line; ctx.fillRect(PAD + IN, ty, W - PAD * 2 - IN * 2, 1.5);
+      ctx.fillStyle = CARD.ink; font(400, 27, "body");
+      apartLines[i].forEach((l, n) => ctx.fillText(l, PAD + IN, ty + 40 + n * APART_LH));
+      font(400, 23, "body"); ctx.fillStyle = CARD.muted; right(d.of, end, mid + 9);
+      const ofW = ctx.measureText(d.of).width;
+      font(500, 28, "mono"); ctx.fillStyle = CARD.ink; right(pct(d.share), end - ofW - 12, mid + 10);
+      ty += h;
+    });
+  }
+
+  drawGlobe(ctx, PAD, H - 76, 42);
+  ctx.fillStyle = CARD.ink; font(500, 27, "mono");
+  ctx.fillText(SITE_NAME.toUpperCase(), PAD + 60, H - 46);
+  right(site.toUpperCase(), W - PAD, H - 46);
+}
+
 // The people closest to a set of answers, for the result card (empty until people are audited).
 function cardPeople(answers, include = () => true) {
   const list = typeof PEOPLE === "undefined" ? [] : PEOPLE.filter(include);
@@ -1695,13 +1914,7 @@ function cardPeople(answers, include = () => true) {
 
 // Draws a 1200x630 result card. With no `result`, draws the generic link-preview image.
 async function drawCard(canvas, result = null, site = `${location.host}${location.pathname.replace(/\/$/, "")}`) {
-  try {
-    await Promise.all([
-      document.fonts.load(`700 72px ${CARD_FONTS.display}`),
-      document.fonts.load(`400 24px ${CARD_FONTS.body}`),
-      document.fonts.load(`400 18px ${CARD_FONTS.mono}`),
-    ]);
-  } catch {}
+  await cardFonts();
   const ctx = canvas.getContext("2d");
   const W = 1200, H = 630;
   ctx.fillStyle = CARD.bg;

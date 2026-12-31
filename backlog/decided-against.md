@@ -96,6 +96,8 @@ person pages, map axes, About chart); the share card and og image keep 8 rows, a
 On 2026-11-29 line 11 went back to the unnamed lines (10 named and drawn): it wasn't stable after all. Its
 military-alliances end drifted out of its strongest statements within days, and the name that fit what was
 left (Popular sovereignty / Third Position) was too hard to understand (Brandon).
+Since 2026-12-19 every smaller line is named from a bank, and since 2026-12-31 a line without a name fails `test.js`; the
+results and About pages say these names can change.
 
 - **Rewording the active bank's "rather than" statements into priority form** (2026-11-04): 62
   active statements use "X rather than Y"; turning them into "X should matter more than Y" would

@@ -16,7 +16,8 @@ A political ideology test where the axes come from the data. You don't choose th
    `audits/line-labels.json`. A name holds only
    while its anchor statements stay among that end's strongest; otherwise the build warns and
    `test.js` fails until the labels file is updated. The smaller lines past them
-   change from build to build, so each build looks them up in a bank of names in the same file.
+   change from build to build, so each build looks them up in a bank of names in the same file; the lanes'
+   build has Opus name a line that fits none (`scripts/name-lines.js`).
 4. Ideologies (and people) are ranked by distance on the real dividing lines, where your answers
    place you (the fit measure in `pca.js`). Each statement counts as strongly as its answers really move along
    the lines, measured on the ideologies that answered it (`answeredStrengths`): the analysis fills blanks with the

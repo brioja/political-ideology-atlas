@@ -107,7 +107,7 @@ if (!PEOPLE_ONLY) {
   const { matchLines, modelFromParts } = require("./pca.js");
   const real = matchLines(modelFromParts([], MODEL));
   const unnamed = Array.from({ length: real }, (_, i) => i).filter((i) => !(MODEL.labels || [])[i]).map((i) => i + 1);
-  assert(!unnamed.length, `dividing line${unnamed.length > 1 ? "s" : ""} ${unnamed.join(", ")} ha${unnamed.length > 1 ? "ve" : "s"} no name: run node scripts/build.js, then node scripts/line-names-check.js --unnamed for the statements, add a name to audits/line-labels.json and build again`);
+  assert(!unnamed.length, `dividing line${unnamed.length > 1 ? "s" : ""} ${unnamed.join(", ")} ha${unnamed.length > 1 ? "ve" : "s"} no name: run node scripts/build.js, then node scripts/line-names-check.js --unnamed for the statements, add a name to audits/line-labels.json (or let node scripts/name-lines.js do it) and build again`);
   // Every name in the file follows the naming rules (scripts/line-names.js); only a warning, since a name that breaks one still reads as a name.
   const { nameProblems } = require("./scripts/line-names");
   const file = JSON.parse(require("fs").readFileSync("audits/line-labels.json", "utf8"));

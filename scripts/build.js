@@ -231,7 +231,7 @@ function keepLineOrder(rotated, k) {
       order.push(p.c < 0 ? { ...rotated[p.i], vector: rotated[p.i].vector.map((x) => -x) } : rotated[p.i]);
     } else order.push(rotated[free.shift()]);
   }
-  // Only the named lines need stable slots; the lines after them are unnamed, so they're kept in order of
+  // Only the named lines need stable slots; the lines after them look their names up in the bank, so they're kept in order of
   // size (Brandon, 2026-11-14: the About page's bar chart had lines 9 and up out of order).
   return [...order.slice(0, SHOWN), ...order.slice(SHOWN).sort((a, b) => b.share - a.share), ...rotated.slice(k)];
 }
@@ -258,8 +258,8 @@ const labels = named.map((n, i) => {
 });
 const unnamedSmaller = labels.map((n, i) => (n || i < SHOWN ? 0 : i + 1)).filter(Boolean);
 if (unnamedSmaller.length) console.log(`Smaller line${unnamedSmaller.length > 1 ? "s" : ""} ${unnamedSmaller.join(", ")} fit no name in the bank: node scripts/line-names-check.js lists their statements.`);
-// Every unnamed line, drawn or smaller, is listed in scratchpad/lane-out/unnamed-lines.tsv for the agent that works
-// through the lanes' open files to name (AGENTS.md "After each run"); the file goes away once every line has a name
+// Every unnamed line, drawn or smaller, is listed in scratchpad/lane-out/unnamed-lines.tsv for the lanes' build
+// to name (scripts/name-lines.js; AGENTS.md "After each run"); the file goes away once every line has a name
 // (Brandon, 2026-12-19: check that every line is named).
 {
   const file = path.join(ROOT, "scratchpad", "lane-out", "unnamed-lines.tsv");

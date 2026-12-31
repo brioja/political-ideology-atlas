@@ -90,9 +90,9 @@ alongside it (WCAG 2.2 SC 1.4.1), and colors meet 3:1 contrast in light and dark
   none is documented, a best guess grounded in the ideology's imagery beats a grey card, marked
   `"basis": "guess"` with a note starting "guess: ". Entries filled from general knowledge rather
   than a looked-up source carry `"verified": false` so they can be revisited.
-- **Dividing-line names:** if `node scripts/build.js` warns that a line's name no longer holds,
-  re-anchor or rename it in `audits/line-labels.json`. The smaller lines (past the drawn ones) change from build
+- **Dividing-line names:** every real line needs a name, or `test.js` fails. If `node scripts/build.js` warns that a line's
+  name no longer holds, re-anchor or rename it in `audits/line-labels.json`. The smaller lines (past the drawn ones) change from build
   to build, so they look themselves up in a bank of names (`smaller` in the same file); `node
   scripts/line-names-check.js` lists the lines no name fits, with their strongest statements, and checks a
-  proposed name against the naming rules (`--proposal <file>`). Renaming a smaller line adds a set; old sets stay in the
+  proposed name against the naming rules (`--proposal <file>`); `node scripts/name-lines.js` has Opus name them, as the lanes' build does. Renaming a smaller line adds a set; old sets stay in the
   bank, so their name comes back if their line does.

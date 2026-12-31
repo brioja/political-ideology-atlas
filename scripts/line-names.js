@@ -90,4 +90,4 @@ function nameProblems(set, active, others = []) {
   return out;
 }
 
-module.exports = { END_CHARS, TOP, endOrder, fit, nameLines, nameProblems };
+module.exports = { END_CHARS, MAX_WORDS, TOP, endOrder, fit, nameLines, nameProblems };

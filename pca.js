@@ -532,8 +532,8 @@ function nextQuestion(model, answers, asked, done = DONE) {
 
 // How many dividing lines are stable enough to name and draw (build.js, app.js), however many beat noise: the
 // lines that come back the same when the ideologies are resampled (bootstrap of the rotated lines: congruence >= 0.85 with the
-// full-data line in at least 80% of resamples, at 17 and at 18 real lines). Lines past it stay "Line N", in a
-// collapsed section, since each resample gives a different line there. Lines once counted stable can stop passing
+// full-data line in at least 80% of resamples, at 17 and at 18 real lines). Lines past it are in a
+// collapsed section, named from a bank (audits/line-labels.json `smaller`), since each resample gives a different line there. Lines once counted stable can stop passing
 // as audits come in (gender roles and regional autonomy did), so the test is rerun when named lines lose their names.
 const STABLE_LINES = 8;
 

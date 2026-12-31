@@ -50,7 +50,7 @@
 //     line. Pushes go out at most every PUSH_MINUTES across all lanes, and when the last running driver stops. Site
 //     data is rebuilt (build, test, commit) before a push, or at that last stop, at most every BUILD_HOURS.
 // Before each person not yet started: their books (prefetch-books.js --id; a person with wanted works is held 14 days).
-// Between subjects: for people, triage.js every TRIAGE_EVERY people; for ideologies, statement-signal.js --apply when the last lane stops, at most every BUILD_HOURS (Brandon, 2026-11-20: it takes
+// Between subjects: for people, triage.js every TRIAGE_EVERY people; for ideologies, statement-signal.js --apply with the day's build (dailyBuild; Brandon, 2026-11-20: it takes
 // about 9 minutes inside the integrate lock, so running it every 5 ideologies slowed both lanes by about a fifth; since
 // 2026-11-23 it takes about half a minute, refits in parallel).
 // Log: scratchpad/lane-out/<lane>/driver.log, one line per step; integrated subjects in INTEGRATED.txt.
@@ -841,6 +841,15 @@ const changedSince = (kind) => {
   if (!base || git("cat-file", "-e", `${base}^{commit}`).status) base = git("log", "-1", "--format=%H", "--", kind === "people" ? "people.js" : "data.js").stdout.trim();
   return !base || git("rev-list", "--count", `${base}..HEAD`, "--", ...INPUTS[kind]).stdout.trim() !== "0";
 };
+// The day's one build. The signal step builds with the statements it changed, so it runs first and the plain rebuild
+// only when it built nothing. It used to run apart from this, on its own daily limit when the last lane stopped, which
+// could make a second build in a day (Brandon, 2026-12-31). After a signal build that failed, the next one is plain, so
+// a statement change that fails the tests can't keep new audits off the site.
+function dailyBuild() {
+  if (!buildDue()) return;
+  if (fs.existsSync(SIGNAL_FAILED)) fs.rmSync(SIGNAL_FAILED); else signalStep();
+  if (buildDue()) rebuild();
+}
 function rebuild() { timed("rebuild", rebuildData); }
 function rebuildData() {
   const full = changedSince("ideologies"), people = changedSince("people");
@@ -850,7 +859,7 @@ function rebuildData() {
 }
 function push(force) {
   if (!pushDue(force)) return;
-  if (buildDue()) rebuild();
+  dailyBuild();
   git("fetch", "-q", "origin");
   // --autostash: someone else's uncommitted edits in this checkout (the integrator recording books, 2026-11-20) are
   // set aside for the rebase and put back, instead of failing every push. If putting them back conflicts, git keeps
@@ -862,14 +871,28 @@ function push(force) {
   if (p.status) { log(`push failed: ${p.stderr.trim().split("\n").pop()}`); return; }
   fs.writeFileSync(LAST_PUSH, `${new Date().toISOString()}\n`); log("pushed");
 }
+const LINE_LABELS = path.join(ROOT, "audits", "line-labels.json");
 const GENERATED = ["data.js", "people.js", "img", "audits/lines.json", "audits/statements/texts.json", "audits/share-slots.json", "audits/people-catalog.json", "audits/catalog.json"];
 // people: only people.js; images: also fetch thumbnails first (scripts/images.js, both kinds), as people lanes always have.
 function buildAndCommit(message, extra = [], people = PEOPLE, images = PEOPLE) {
   fs.writeFileSync(BUILD_TRY, `${new Date().toISOString()}\n`);
   const build = [...(images ? [["scripts/images.js"]] : []), people ? ["scripts/build.js", "--people"] : ["scripts/build.js"]];
   for (const b of build) { const r = run("node", b); if (r.status) return `build failed: ${failure(r.stderr || r.stdout)}`; }
+  // A line the bank has no name for would fail test.js: Opus names it (scripts/name-lines.js) and the site is built again
+  // with the name, on the same audits, so the lines are the same ones (Brandon, 2026-12-31).
+  const labelsBefore = fs.readFileSync(LINE_LABELS);
+  if (!people && fs.existsSync(path.join(LANES, "unnamed-lines.tsv"))) {
+    const n = run("node", ["scripts/name-lines.js"]);
+    log(`line names: ${n.status ? `failed: ${failure(n.stderr || n.stdout)}` : n.stdout.trim()}`);
+    if (!n.status) {
+      const r = run("node", ["scripts/build.js"]);
+      if (r.status) { fs.writeFileSync(LINE_LABELS, labelsBefore); return `build failed: ${failure(r.stderr || r.stdout)}`; }
+      extra = [...extra, "audits/line-labels.json"];
+      message += `\n\nDividing lines: ${n.stdout.trim().replace(/ \(\$.*$/, "")}.`;
+    }
+  }
   const t = run("node", ["test.js", ...(people ? ["--people"] : [])]);
-  if (t.status) { git("checkout", "--", ...GENERATED.filter((f) => fs.existsSync(path.join(ROOT, f)))); return `tests failed: ${failure(t.stdout + t.stderr)}`; }
+  if (t.status) { if (extra.includes("audits/line-labels.json")) fs.writeFileSync(LINE_LABELS, labelsBefore); git("checkout", "--", ...GENERATED.filter((f) => fs.existsSync(path.join(ROOT, f)))); return `tests failed: ${failure(t.stdout + t.stderr)}`; }
   const why = commit(message, [...extra, ...GENERATED.filter((f) => fs.existsSync(path.join(ROOT, f)))]);
   // A full build rewrites people.js too.
   if (!why) { const head = git("rev-parse", "HEAD").stdout.trim(); for (const k of people ? ["people"] : ["ideologies", "people"]) fs.writeFileSync(BUILT(k), `${head}\n`); }
@@ -973,7 +996,7 @@ function refitTriage() {
     if (failed) log(`triage: ${failed}`);
   });
 }
-// The end of a driver's run. The last driver to stop runs the signal step, the site build and the push for all of them;
+// The end of a driver's run. The last driver to stop runs the day's build, if still due, and the push for all of them;
 // one that stops while others run leaves these to them (2026-12-30: three lanes stopping together each ran the signal
 // step's build and tests, then a build before the push). Decided inside the lock, and a driver leaving lists its pid
 // there, so of two stopping together the second still counts itself last.
@@ -982,10 +1005,9 @@ function finish() {
     if (otherDrivers()) { push(false); fs.appendFileSync(LEAVING, `${process.pid}\n`); return; }
     fs.rmSync(LEAVING, { force: true });
     PEOPLE = false;
-    // Both at most once a day here too: stopping and restarting the lanes built three times in one morning (2026-12-30,
+    // At most once a day here too: stopping and restarting the lanes built three times in one morning (2026-12-30,
     // Brandon: only the minimum of builds). What is left waits for the next run's build.
-    if (signalDue()) signalStep();
-    if (buildDue()) rebuild(); // also when every audit is already pushed: pushes between builds leave the site data behind
+    dailyBuild(); // also when every audit is already pushed: pushes between builds leave the site data behind
     push(true);
   });
 }
@@ -994,8 +1016,7 @@ function startRun() { if (leaving().includes(String(process.pid))) locked(() => 
 // Skipped when no ideology audit or statement changed since the last signal step: it would only re-run on the same
 // audits and flip borderline statements back and forth (Brandon, 2026-11-28: two signal commits in a row, 3d151586c on
 // fc156f9f9; 2026-11-25: seven in 20 minutes). .last-signal holds the commit it last ran on.
-const SIGNAL_SUBJECT = "Statements: promote/demote by signal on the real lines", LAST_SIGNAL = path.join(LANES, ".last-signal");
-const signalDue = () => { try { return Date.now() - fs.statSync(LAST_SIGNAL).mtimeMs >= BUILD_HOURS * 3600000; } catch { return true; } };
+const SIGNAL_SUBJECT = "Statements: promote/demote by signal on the real lines", LAST_SIGNAL = path.join(LANES, ".last-signal"), SIGNAL_FAILED = path.join(LANES, ".signal-build-failed");
 function signalStep() {
   let base = ""; try { base = fs.readFileSync(LAST_SIGNAL, "utf8").trim(); } catch {}
   if (!base || git("cat-file", "-e", `${base}^{commit}`).status) base = git("log", "-1", "--format=%H", `--grep=^${SIGNAL_SUBJECT}`).stdout.trim();
@@ -1004,8 +1025,8 @@ function signalStep() {
   const tail = (r.stdout || "").trim().split("\n").filter((l) => /^(Promoted|Demoted)/.test(l));
   log(`signal: ${r.status ? `failed: ${failure(r.stdout + r.stderr)}` : tail.join("; ") || (r.stderr || "").trim().split("\n").pop()}`);
   if (git("diff", "--quiet", "--", "statements.json").status) {
-    const why = buildAndCommit(`${SIGNAL_SUBJECT}\n\n${tail.join("\n")}`, ["statements.json"]);
-    if (why) { git("checkout", "--", "statements.json"); log(`signal: ${why}; statements.json restored`); return; }
+    const why = buildAndCommit(`${SIGNAL_SUBJECT}\n\n${tail.join("\n")}`, ["statements.json"], false, changedSince("people"));
+    if (why) { git("checkout", "--", "statements.json"); fs.writeFileSync(SIGNAL_FAILED, ""); log(`signal: ${why}; statements.json restored`); return; }
   }
   if (!r.status) fs.writeFileSync(LAST_SIGNAL, `${git("rev-parse", "HEAD").stdout.trim()}\n`);
 }
