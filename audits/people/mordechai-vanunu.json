@@ -85,7 +85,7 @@
     "arbitrator-settles-disputes": {"value":null,"sources":[],"rationale":""},
     "arm-foreign-insurgents": {"value":null,"sources":[],"rationale":""},
     "armed-group-creates-revolution": {"value":null,"sources":[],"rationale":""},
-    "armed-resistance-to-occupation": {"value":-1,"rationale":"He says \"I am anti-violence\" and that Palestinians \"cause damage to themselves\" by choosing suicide attacks, but he says nothing on armed resistance as such (s6).","sources":["s6"]},
+    "armed-resistance-to-occupation": {"value":-1,"sources":["s6"],"rationale":"He calls violent Palestinian responses to Israel's aggression self-damaging and says he is anti-violence, so he rejects violent resistance as the answer to occupation. The statement is about armed resistance to occupation, which these passages address directly."},
     "arms-reduction": {"value":2,"rationale":"He asks for \"Zero nuclear weapons\" and says \"Israel should abolish its nuclear weapons\" (s2), and says \"Part of evolution in every state should be to abolish the army\" (s2).","sources":["s2"]},
     "assimilate-immigrants": {"value":null,"sources":[],"rationale":""},
     "assisted-dying": {"value":null,"sources":[],"rationale":""},
@@ -112,7 +112,7 @@
     "censor-art-for-virtue": {"value":null,"sources":[],"rationale":""},
     "central-bank-independence": {"value":null,"sources":[],"rationale":""},
     "central-planning": {"value":null,"sources":[],"rationale":""},
-    "change-traditions-that-no-longer-suit": {"value":1,"rationale":"He says of Muslims: \"they should change certain things that are primitive\" and that Islam should be modernised, \"I wrote about the Muslims who modernised their faith\" (s2).","sources":["s2"]},
+    "change-traditions-that-no-longer-suit": {"value":null,"sources":[],"rationale":""},
     "character-from-environment": {"value":null,"sources":[],"rationale":""},
     "charity-over-state-aid": {"value":null,"sources":[],"rationale":""},
     "church-by-bishops": {"value":null,"sources":[],"rationale":""},
@@ -332,13 +332,13 @@
     "local-production": {"value":null,"sources":[],"rationale":""},
     "local-veto-new-housing": {"value":null,"sources":[],"rationale":""},
     "long-naturalization-wait": {"value":null,"sources":[],"rationale":""},
-    "majority-settlement": {"value":-1,"rationale":"He criticises \"building settlements\" and says \"This militaristic attitude should end\" (s2), and says Israel is \"building their wall, check points, settlements\" and \"What Israel wants is to continue building its wall and its settlements!\" (s4).","sources":["s2","s4"]},
+    "majority-settlement": {"value":-1,"sources":["s2","s4"],"rationale":"He criticises Israel's building of settlements, including the wall and settlements that take land, and says what Israel wants is to continue building its settlements. These passages concern settlements in occupied territory, not a general policy of encouraging settlement."},
     "male-disadvantage-attention": {"value":null,"sources":[],"rationale":""},
     "mandatory-environmental-reporting": {"value":null,"sources":[],"rationale":""},
     "mandatory-sentences": {"value":null,"sources":[],"rationale":""},
     "market-under-party-rule": {"value":null,"sources":[],"rationale":""},
     "markets-allocate-better": {"value":null,"sources":[],"rationale":""},
-    "martyrs-honoured": {"value":-1,"rationale":"He says \"I am anti-suicide bombers\" and that the Palestinians \"cause damage to themselves\" by choosing suicide attacks, and \"They cannot hide themselves behind suicide killers\" (s6); he does not address honours for the dead.","sources":["s6"]},
+    "martyrs-honoured": {"value":null,"sources":[],"rationale":""},
     "mass-culture-pacifies": {"value":null,"sources":[],"rationale":""},
     "material-conditions-drive-history": {"value":null,"sources":[],"rationale":""},
     "material-over-identity": {"value":null,"sources":[],"rationale":""},
@@ -679,5 +679,15 @@
     }
   ],
   "rules": 8,
-  "summary": "Mordechai Vanunu is an Israeli former nuclear technician who disclosed details of Israel's nuclear weapons programme and was imprisoned for it. In his interviews he calls for nuclear disarmament, equal secular rights for all citizens and a single state, and he calls for the abolition of the military."
+  "summary": "Mordechai Vanunu is an Israeli former nuclear technician who disclosed details of Israel's nuclear weapons programme and was imprisoned for it. In his interviews he calls for nuclear disarmament, equal secular rights for all citizens and a single state, and he calls for the abolition of the military.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-31",
+      "kept": 47,
+      "changed": 2,
+      "nulled": 2
+    }
+  ]
 }
