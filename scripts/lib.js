@@ -514,6 +514,16 @@ function looseJson(text) {
   throw new Error(`${first.message}. Near: ${JSON.stringify(s.slice(Math.max(0, i - 60), i + 40)).slice(1, -1).replace(/\\"/g, '"')} (a quotation mark inside a text is written \\")`);
 }
 
-module.exports = { derived, fileStamp, looseNames, looseJson, decodeEntities, statementsHeader, cli, sameUrl, youtubeId, youtubeCaptions, archiveItem, WIKIPEDIA_HOSTS, isWikipediaUrl, aliasEntries, aliasNames, saturation, onlyNeutralColors, slug, restatedParts, answersTo, quizOrder, restateSimilarity, RESTATE_LIMITS, wikipediaOtherNames, wikipediaTranslations, cachedJson, articleTitle, articleHtml, articleText, fetchArticle, duplicateOf, articleKey, notable, personViews, notIdeasByTitle, WORDING, COMPARATIVES, WORDING_REASONS, wordingReason, wordingRe, wordingMarks, viewsPeriod, awaitingReaudit, linesKey, ROOT, PROFILES_DIR, readJson, writeAtomic, allStatements, activeStatements, isCandidate, TEXTS, retiredIds, retiredRe, unanswered, catalog, profilePath,
+// A text's lines. One saved as very long lines (totalitarianism 2026-12-08: Arendt's copy gave one passage, its first
+// match) has them cut into pieces of about 1,000 characters ending at a sentence, each a line of its own, so --lines
+// reads the passage a hit is labelled with (totalitarianism 2026-12-17: every hit was "s1:1").
+// read_text numbers a text the same way (james-callaghan, 2026-12-30: its lines were not the ones passages named).
+function textLines(raw) {
+  const lines = raw.split("\n");
+  if (!lines.some((l) => l.length > 20000)) return lines;
+  return lines.flatMap((l) => l.length <= 20000 ? [l] : (l.match(/[^]{1,1000}(?:[.!?]["'”’)]?\s+|$)|[^]{1,1000}/g) || []).map((x) => x.trim()).filter(Boolean).flatMap((x) => [x, ""]));
+}
+
+module.exports = { textLines, derived, fileStamp, looseNames, looseJson, decodeEntities, statementsHeader, cli, sameUrl, youtubeId, youtubeCaptions, archiveItem, WIKIPEDIA_HOSTS, isWikipediaUrl, aliasEntries, aliasNames, saturation, onlyNeutralColors, slug, restatedParts, answersTo, quizOrder, restateSimilarity, RESTATE_LIMITS, wikipediaOtherNames, wikipediaTranslations, cachedJson, articleTitle, articleHtml, articleText, fetchArticle, duplicateOf, articleKey, notable, personViews, notIdeasByTitle, WORDING, COMPARATIVES, WORDING_REASONS, wordingReason, wordingRe, wordingMarks, viewsPeriod, awaitingReaudit, linesKey, ROOT, PROFILES_DIR, readJson, writeAtomic, allStatements, activeStatements, isCandidate, TEXTS, retiredIds, retiredRe, unanswered, catalog, profilePath,
   PEOPLE_DIR, peopleCatalog, personPath, thumbPath, shippedImage, CONTROLS_DIR, controlsCatalog, controlPath, personUncertainty, ideologyUncertainty,
   RULES, formatAudit, statedPositions, ideologyProfile, judgeParts, judgeFrom, completeIdeologies };

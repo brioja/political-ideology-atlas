@@ -109,7 +109,7 @@ const draftFile = () => {
     .sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs);
   return drafts[0] || [path.join(ROOT, "audits", "profiles", `${id}.json`), path.join(ROOT, "audits", "people", `${id}.json`)].find((f) => fs.existsSync(f)) || null;
 };
-const lib = require("./lib"), { sameUrl, archiveItem, youtubeCaptions } = lib;
+const lib = require("./lib"), { sameUrl, archiveItem, youtubeCaptions, textLines } = lib;
 const bySid = new Map(), sidOf = new Map();
 let draftSources = [], savedIndex = [];
 {
@@ -356,7 +356,7 @@ if (!files.length) { console.log(`no texts in ${roots.map((r) => r.replace(os.ho
 if (OVERVIEW) {
   const out = [];
   for (const f of files.slice(0, 40)) {
-    const raw = fs.readFileSync(f, "utf8"), lines = raw.split("\n").length;
+    const raw = fs.readFileSync(f, "utf8"), lines = textLines(raw).length;
     const open = flat(raw.slice(0, 4000)).slice(0, 250);
     out.push(`${show(f)}\t${lines} lines, ${Math.round(raw.length / 1000)} kB\n  ${open}${open.length < raw.trim().length ? "…" : ""}`);
   }
@@ -365,14 +365,6 @@ if (OVERVIEW) {
   process.exit(0);
 }
 
-// A text's lines. One saved as very long lines (totalitarianism 2026-12-08: Arendt's copy gave one passage, its first
-// match) has them cut into pieces of about 1,000 characters ending at a sentence, each a line of its own, so --lines
-// reads the passage a hit is labelled with (totalitarianism 2026-12-17: every hit was "s1:1").
-function textLines(raw) {
-  const lines = raw.split("\n");
-  if (!lines.some((l) => l.length > 20000)) return lines;
-  return lines.flatMap((l) => l.length <= 20000 ? [l] : (l.match(/[^]{1,1000}(?:[.!?]["'”’)]?\s+|$)|[^]{1,1000}/g) || []).map((x) => x.trim()).filter(Boolean).flatMap((x) => [x, ""]));
-}
 // Each file as units to search: a text's lines, or a .jsonl file's records.
 const norm = (t) => t.replace(/[\d\W_]+/g, " ").trim().toLowerCase();
 function units(f) {

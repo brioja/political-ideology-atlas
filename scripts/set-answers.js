@@ -82,7 +82,7 @@ const errors = [], answers = {}, recordOverWords = [], prevOf = {}, skipped = []
 const evidenceOf = new Map((draft.sources || []).map((s) => [s.id, s.evidence]));
 for (const e of entries) {
   const value = e.value === "null" || e.value === "\\N" || e.value === null || e.value === "" ? null : Number(e.value);
-  const sources = (Array.isArray(e.sources) ? e.sources : String(e.sources || "").split(/[,;]/)).map((s) => String(s).trim())
+  const sources = [...new Set((Array.isArray(e.sources) ? e.sources : String(e.sources || "").split(/[,;]/)).map((s) => String(s).trim()))]
     // "none" or "-" for a row without a source (eco-socialism, 2026-12-02: 74 null rows refused for "none").
     .filter((s) => s && !/^(none|-|—|n\/a)$/i.test(s));
   const rationale = String(e.rationale || "").trim();

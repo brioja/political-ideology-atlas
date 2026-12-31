@@ -152,9 +152,10 @@ const AGENTS = [
     return { status: codes.length ? Number(codes.at(-1)[1]) : 0, err: r.code ? r.err.split("\n").slice(-3).join(" ") : "" };
   } },
   { name: "wget2", cmd: "wget2", get(url, out) {
-    const r = run("wget2", ["--server-response", "--check-certificate=off", "--timeout=60", "--tries=1", "-O", out, url]);
+    const r = run("wget2", ["--server-response", "--no-hpkp", "--check-certificate=off", "--timeout=60", "--tries=1", "-O", out, url]);
     const codes = [...(r.err + r.out).matchAll(/(?:HTTP\/[\d.]+ |:status: )(\d{3})/g)];
     // Its certificate warnings (certificates go unchecked) are no reason for a failure: the report leaves them out
+    // (--no-hpkp: its pin file, once malformed, hid the reason behind a "could not parse pin line", 2026-12-30.)
     // (2026-12-04..07: 70 reports said "WARNING: The certificate is NOT trusted" where the server had refused).
     return { status: codes.length ? Number(codes.at(-1)[1]) : r.code === 0 ? 200 : 0, err: r.code ? r.err.split("\n").filter((l) => !/^WARNING: The certificate/.test(l.trim())).slice(-3).join(" ") : "" };
   } },

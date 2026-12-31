@@ -392,7 +392,7 @@ async function readOne({ path: p, from, to }) {
   // The Tools section repeats the tools' own descriptions (2026-12-02: 196 of 207 sessions read it, about 4,000
   // characters seen twice).
   if (abs === path.join(ROOT, "audits", "PROMPT_LANE.md")) body = body.replace(/(## Tools\n\n)((?:[-\s] .*\n|  .*\n)+)/, "$1Each tool's description gives its usage.\n");
-  const lines = body.split("\n"), a = Math.max(1, from || 1), b = Math.min(lines.length, to || a + 299);
+  const lines = /\.txt(\.gz)?$/i.test(abs) ? require("./lib").textLines(body) : body.split("\n"), a = Math.max(1, from || 1), b = Math.min(lines.length, to || a + 299);
   // Its real name, when the one given was only near it, so a wrong guess shows.
   const name = path.basename(abs) === path.basename(p) || p.length < 6 ? p : `${p} (read as ${path.basename(abs)})`;
   return { text: `${name}, lines ${a}-${b} of ${lines.length}\n` + lines.slice(a - 1, b).map((l, i) => `${a + i}\t${l}`).join("\n") };
@@ -714,7 +714,15 @@ if (CHECK) {
   const corpus = TOOLS.corpus.call;
   TOOLS.corpus = { ...TOOLS.corpus, call: async (input) => {
     const r = await corpus(input);
-    if (r && r.text && !r.error) fs.appendFileSync(RECORDS, `\n=== corpus ${input.tool} ${(input.args || []).join(" ")}\n${r.text}\n${input.tool === "ungdc" ? unSpeeches(r.text) : ""}`);
+    // Hansard's too, each matching speech whole (james-callaghan, 2026-12-30: true quotes past the "…" were refused).
+    let whole = input.tool === "ungdc" && r && r.text ? unSpeeches(r.text) : "";
+    if (input.tool === "hansard" && r && !r.error && /^== /m.test(r.text)) {
+      const args = (input.args || []).map(String), at = args.indexOf("--context");
+      if (at >= 0) args.splice(at, 2);
+      const full = await corpus({ tool: "hansard", args: [...args, "--context", "1000000"] });
+      if (full && full.text && !full.error) whole = full.text;
+    }
+    if (r && r.text && !r.error) fs.appendFileSync(RECORDS, `\n=== corpus ${input.tool} ${(input.args || []).join(" ")}\n${r.text}\n${whole}`);
     return r;
   } };
   // A dataset's landing page has none of its records, so a search of it finds nothing while check_quotes takes a quote
