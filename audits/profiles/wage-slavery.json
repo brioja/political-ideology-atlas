@@ -320,7 +320,7 @@
     "mandatory-environmental-reporting": {"value":null,"sources":[],"rationale":""},
     "mandatory-sentences": {"value":null,"sources":[],"rationale":""},
     "market-under-party-rule": {"value":null,"sources":[],"rationale":""},
-    "markets-allocate-better": {"value":0,"rationale":"Split. Ellerman defends a \"private property market economy\" as the alternative to the employment system. Bersford describes the socialist aim as replacing production \"regulated on behalf of society, only by the free competition of private enterprises\" with collective capital, and Heydon says the wage fixed by supply and demand is \"the purest accident of circumstances\". The defining sources disagree on whether markets allocate well, so 0.","sources":["s1","s2","s3"]},
+    "markets-allocate-better": {"value":0,"sources":["s1","s3"],"rationale":"Ellerman defends a private-property market economy of self-employed worker firms as the alternative to the employment system. Bersford describes the present system as production regulated only by the free competition of private enterprises, which socialism would replace with collective capital. The two lean opposite ways on markets, so 0."},
     "martyrs-honoured": {"value":null,"sources":[],"rationale":""},
     "mass-culture-pacifies": {"value":null,"sources":[],"rationale":""},
     "material-conditions-drive-history": {"value":2,"rationale":"Bersford: \"they maintain that the basic factor, determining the constitution of society, is its material and economic condition, and that this, therefore, is the key to the reconstruction of society.\" Economic conditions as the basic determinant of society, stated as the socialist view.","sources":["s3"]},
@@ -448,7 +448,7 @@
     "public-access-to-information": {"value":null,"sources":[],"rationale":""},
     "public-money-creation": {"value":null,"sources":[],"rationale":""},
     "public-natural-resources": {"value":null,"sources":[],"rationale":""},
-    "public-ownership": {"value":0,"rationale":"Split. Bersford: \"this collective ownership is the ideal for which socialists, all over the world, are striving\". Ellerman: \"Both capitalism and socialism (as public enterprise capitalism) have assumed that basic relationship\". Heydon: \"intrusive legislation must check injustice at every turn is simply State Socialism.\" Bersford's collective ownership vs. Ellerman's and Heydon's rejection of state enterprise.","sources":["s1","s2","s3"]},
+    "public-ownership": {"value":0,"sources":["s3","s1"],"rationale":"Bersford calls collective ownership of the means of production the socialist ideal, but rejects the public ownership that landlords and middle-class reformers want. Ellerman calls the public-versus-private employment debate conceptually wrong-headed, so the sources do not settle it one way."},
     "public-service-media": {"value":null,"sources":[],"rationale":""},
     "publish-international-agreements": {"value":null,"sources":[],"rationale":""},
     "punish-blasphemy": {"value":null,"sources":[],"rationale":""},
@@ -588,7 +588,7 @@
     "tariffs-protect-industry": {"value":null,"sources":[],"rationale":""},
     "tax-holding-cash": {"value":null,"sources":[],"rationale":""},
     "tax-inheritance": {"value":null,"sources":[],"rationale":""},
-    "tax-the-wealthy": {"value":1,"rationale":"Heydon: \"No doubt it is fair enough to tax more heavily the more profitable industries, though even this view loses force somewhat\". Supports heavier taxation of high earners in profitable industries, but qualified and not a general wealth-tax position.","sources":["s2"]},
+    "tax-the-wealthy": {"value":1,"sources":["s2"],"rationale":"Heydon says it is fair enough to tax more heavily the more profitable industries, though that view loses force when shares have changed hands at high prices. The remark concerns industries rather than individuals' incomes, so it supports only a qualified +1."},
     "taxation-theft": {"value":-2,"rationale":"Heydon: \"The Government is admittedly entitled to, and as a matter of course does, claim so much as it requires, in the form of taxation, and applies it for the general purposes of government in the interests of all.\" He accepts taxation as legitimate; the \"theft\" view is rejected.","sources":["s2"]},
     "tech-solves-problems": {"value":null,"sources":[],"rationale":""},
     "tech-with-ancestral-values": {"value":null,"sources":[],"rationale":""},
@@ -684,6 +684,16 @@
           "how": "found the citation and a JSTOR Daily summary only; no open full text"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-31",
+      "kept": 51,
+      "changed": 3,
+      "nulled": 0
     }
   ]
 }
