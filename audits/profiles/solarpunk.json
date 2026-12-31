@@ -248,7 +248,7 @@
     "democracy-is-procedure": {"value":null,"sources":[],"rationale":""},
     "democracy-needs-political-clash": {"value":null,"sources":[],"rationale":""},
     "democratic-peace": {"value":null,"sources":[],"rationale":""},
-    "dense-cities": {"value":1,"rationale":"Hudson writes that \"Urban density means transportation efficiency\" and that suburbs are \"even if the suburban alternative is worse per capita\"; the source speaks of energy and waste per capita, not emissions specifically.","sources":["s8"]},
+    "dense-cities": {"value":null,"sources":[],"rationale":""},
     "destroy-worshipped-objects": {"value":null,"sources":[],"rationale":""},
     "diaspora-return-right": {"value":null,"sources":[],"rationale":""},
     "dictatorship-of-proletariat": {"value":-2,"rationale":"Gillam rejects a post-revolution state: \"a transitionary, revolutionary state (e.g., state socialism) is as equally dangerous as a capitalist state given it consolidates power and authority to a few.\"","sources":["s3"]},
@@ -258,7 +258,7 @@
     "discourage-race-mixing": {"value":null,"sources":[],"rationale":""},
     "disparate-impact-discrimination": {"value":null,"sources":[],"rationale":""},
     "disputed-territory-plebiscite": {"value":null,"sources":[],"rationale":""},
-    "distinct-gender-roles": {"value":-2,"rationale":"The SFE entry says solarpunk politics \"encompass the condemnation of racism (see Race in SF ) and sexism,\" which rejects laws assigning different public roles by sex.","sources":["s1"]},
+    "distinct-gender-roles": {"value":null,"sources":[],"rationale":""},
     "distribute-by-need": {"value":null,"sources":[],"rationale":""},
     "distribution-by-process": {"value":null,"sources":[],"rationale":""},
     "diversity-weakens-cohesion": {"value":null,"sources":[],"rationale":""},
@@ -532,7 +532,7 @@
     "property-franchise": {"value":null,"sources":[],"rationale":""},
     "property-fundamental": {"value":-1,"rationale":"Gillam (s3) says the post-scarcity process he presents as solarpunk's includes abolishing private property; the manifesto (s4) is 'post-capitalistic'. Only Gillam is explicit.","sources":["s3","s4"]},
     "property-sabotage-justified": {"value":null,"sources":[],"rationale":""},
-    "property-serves-common-good": {"value":1,"rationale":"Gillam describes the post-scarcity anarchist process: \"Part of this process would be the abolition of private property\".","sources":["s3"]},
+    "property-serves-common-good": {"value":-1,"sources":["s3"],"rationale":"Gillam presents the abolition of private property as part of the post-scarcity anarchist process. That treats private property as something to abolish, not as justified when it serves the common good, so it disagrees with the statement rather than agreeing."},
     "proportional-representation": {"value":null,"sources":[],"rationale":""},
     "protect-kin-minorities": {"value":null,"sources":[],"rationale":""},
     "public-access-to-information": {"value":null,"sources":[],"rationale":""},
@@ -549,7 +549,7 @@
     "racial-group-interests": {"value":null,"sources":[],"rationale":""},
     "racial-oppression-before-sexism": {"value":null,"sources":[],"rationale":""},
     "racial-pride": {"value":null,"sources":[],"rationale":""},
-    "racial-segregation-law": {"value":-2,"rationale":"The SFE entry says solarpunk politics \"encompass the condemnation of racism (see Race in SF ) and sexism,\" which rejects a law enforcing racial segregation.","sources":["s1"]},
+    "racial-segregation-law": {"value":null,"sources":[],"rationale":""},
     "racial-superiority": {"value":-2,"rationale":"The SFE entry says solarpunk politics \"encompass the condemnation of racism (see Race in SF ) and sexism,\" which rejects the claim that some races are inherently superior.","sources":["s1"]},
     "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
     "raise-minimum-wage": {"value":null,"sources":[],"rationale":""},
@@ -713,7 +713,7 @@
     "wages-fall-to-bare-minimum": {"value":null,"sources":[],"rationale":""},
     "war-builds-character": {"value":null,"sources":[],"rationale":""},
     "war-by-public-vote": {"value":null,"sources":[],"rationale":""},
-    "wealth-concentration-endangers-liberty": {"value":1,"rationale":"Hudson writes that \"The power of these capitalists will widen and invade nearly every aspect of human life, pushing out most other kinds of power\" and calls for ending \"the chokehold of the plutocracy.\"","sources":["s8"]},
+    "wealth-concentration-endangers-liberty": {"value":1,"sources":["s8"],"rationale":"Hudson writes that the power of the capitalists will widen and push out most other kinds of power, and that the chokehold of the plutocracy will loosen once solarpunk shows it does not need them. The earlier rationale said he calls for ending it; the source predicts and urges loosening it."},
     "welfare-for-citizens": {"value":null,"sources":[],"rationale":""},
     "widespread-small-property": {"value":null,"sources":[],"rationale":""},
     "wife-divorce-without-consent": {"value":null,"sources":[],"rationale":""},
@@ -771,6 +771,16 @@
       "title": "On the Political Dimensions of Solarpunk (Andrew Dana Hudson, 2015)",
       "url": "https://medium.com/solarpunks/on-the-political-dimensions-of-solarpunk-c5a7b4bf8df4",
       "note": "Long essay setting out solarpunk's political contrasts with the present."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-31",
+      "kept": 45,
+      "changed": 2,
+      "nulled": 3
     }
   ]
 }
