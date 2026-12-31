@@ -775,6 +775,21 @@ function sideShare(q, a) {
   return sideShares.get(key);
 }
 
+// How many of `list` (ideologies or people) are on the same side of statement q as answer a, as a share of those that
+// take a side on it (so a statement few answer doesn't look rare). Null when under a quarter of them do.
+function shareOnSide(list, q, a) {
+  let on = 0, taking = 0;
+  for (const x of list) { const v = x.profile[q]; if (!v) continue; taking++; if (Math.sign(v) === Math.sign(a)) on++; }
+  return taking && taking >= list.length / 4 ? on / taking : null;
+}
+// The answers the fewest of `list` share, at most `n`, each shared by under half of them.
+function setsApart(given, list, n = 4) {
+  return given.flatMap((a, q) => {
+    const share = a ? shareOnSide(list, q, a) : null;
+    return share != null && share < 0.5 ? [{ q, a, share }] : [];
+  }).sort((x, y) => x.share - y.share || Math.abs(y.a) - Math.abs(x.a)).slice(0, n);
+}
+
 function showResults(shared = null) {
   const given = shared || lastAnswers;
   // No result until the answers give every line a finite bar (isPlaced): your own go back to the test;
@@ -854,24 +869,20 @@ function showResults(shared = null) {
       </details></li>`;
   }).join("");
 
-  // What sets you apart (Brandon, 2026-11-14): your answers that the fewest ideologies share, counting only
-  // ideologies that take a side on the statement (so a statement few ideologies answer doesn't look rare) and only
-  // statements at least a quarter of them take a side on.
-  const sideOf = (q, a) => {
-    let on = 0, taking = 0;
-    for (const i of model.ideologies) { const v = i.profile[q]; if (v == null || v === 0) continue; taking++; if (Math.sign(v) === Math.sign(a)) on++; }
-    return { on, taking };
+  // What sets you apart (Brandon, 2026-11-14; people added 2026-12-31): your answers the fewest ideologies share,
+  // then the ones the fewest people share.
+  const apartList = (list, noun) => {
+    const items = setsApart(given, list);
+    return items.length ? `
+      <p class="muted small">${shared ? "Their" : "Your"} answers that the fewest ${noun} share.</p>
+      <ul class="iconed">${items.map((d) => `<li>${topicIcon(QUESTIONS[d.q])}<span><span class="who">${You}, ${stance(QUESTIONS[d.q], d.a).tag.toLowerCase()}:</span> ${statementLink(QUESTIONS[d.q], stance(QUESTIONS[d.q], d.a).text, shared ? null : [])}<br>
+        <span class="muted small">Shared by ${pct(d.share)} of ${noun} ${noun === "people" ? "who" : "that"} take a side.</span></span></li>`).join("")}</ul>` : "";
   };
-  const apartFromMost = given.map((a, q) => (a == null || a === 0 ? null : { q, a, ...sideOf(q, a) }))
-    .filter((d) => d && d.taking >= model.ideologies.length / 4)
-    .sort((x, y) => x.on / x.taking - y.on / y.taking || Math.abs(y.a) - Math.abs(x.a))
-    .slice(0, 4).filter((d) => d.on / d.taking < 0.5);
-  const apartSection = apartFromMost.length ? `
+  const apartIdeologies = apartList(model.ideologies, "ideologies"), apartPeople = apartList(PEOPLE_LIST, "people");
+  const apartSection = apartIdeologies || apartPeople ? `
     <section>
       <h2>What sets ${shared ? "them" : "you"} apart</h2>
-      <p class="muted small">${shared ? "Their" : "Your"} answers that the fewest ideologies share.</p>
-      <ul class="iconed">${apartFromMost.map((d) => `<li>${topicIcon(QUESTIONS[d.q])}<span><span class="who">${You}, ${stance(QUESTIONS[d.q], d.a).tag.toLowerCase()}:</span> ${statementLink(QUESTIONS[d.q], stance(QUESTIONS[d.q], d.a).text, shared ? null : [])}<br>
-        <span class="muted small">Shared by ${pct(d.on / d.taking)} of ideologies that take a side.</span></span></li>`).join("")}</ul>
+      ${apartIdeologies && apartPeople ? `<h3>From ideologies</h3>${apartIdeologies}<h3>From people</h3>${apartPeople}` : apartIdeologies || apartPeople}
     </section>` : "";
 
   // Opposites (Brandon, 2026-11-14): the ideology and the person furthest away on the dividing lines, each with
