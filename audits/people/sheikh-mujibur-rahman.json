@@ -166,7 +166,7 @@
     "colonial-reparations": {"value":null,"sources":[],"rationale":""},
     "colonial-socialism-democratic-stage": {"value":null,"sources":[],"rationale":""},
     "colonial-treaties-void": {"value":null,"sources":[],"rationale":""},
-    "colonies-serve-metropole": {"value":-2,"rationale":"In his 1974 UN address Mujib presented the struggle against colonial rule as a \"universal struggle\" and said decolonization \"has yet to reach its ultimate goal\" (words; the statement's colonial-exploitation premise is rejected in the anti-colonial framing).","sources":["s4"]},
+    "colonies-serve-metropole": {"value":-2,"sources":["s4"],"rationale":"The UN address opposes colonial domination and calls decolonization unfinished; it does not address economic exploitation by the ruling state, so the answer rests on the anti-colonial stance alone."},
     "common-currency": {"value":null,"sources":[],"rationale":""},
     "communal-electorates": {"value":-2,"rationale":"The constitution provides for one electoral roll per constituency and that \"no special electoral roll shall be prepared so as to classify electors according to religion, race caste or sex.\"","sources":["s2"]},
     "competition-drives-progress": {"value":null,"sources":[],"rationale":""},
@@ -497,7 +497,7 @@
     "public-money-creation": {"value":null,"sources":[],"rationale":""},
     "public-natural-resources": {"value":null,"sources":[],"rationale":""},
     "public-ownership": {"value":2,"rationale":"The 1972 Nationalisation Order placed named industrial enterprises under state corporations, and Article 13 of the constitution provides for state ownership of the key sectors of the economy.","sources":["s1","s2"]},
-    "public-service-media": {"value":-1,"rationale":"Under BAKSAL, the Newspaper Ordinance (June 1975) annulled the declarations of all but four state-owned newspapers, which tightened government control of the press rather than leaving public media free of editorial control.","sources":["s3"]},
+    "public-service-media": {"value":null,"sources":[],"rationale":""},
     "publish-international-agreements": {"value":null,"sources":[],"rationale":""},
     "punish-blasphemy": {"value":null,"sources":[],"rationale":""},
     "purge-loanwords": {"value":null,"sources":[],"rationale":""},
@@ -543,7 +543,7 @@
     "rent-control": {"value":null,"sources":[],"rationale":""},
     "replace-appointed-officials": {"value":null,"sources":[],"rationale":""},
     "representatives-worker-pay": {"value":null,"sources":[],"rationale":""},
-    "reserved-seats-excluded-groups": {"value":1,"rationale":"The constitution (as amended in 2004) reserves seats in Parliament for women: \"there shall be reserved forty five seats exclusively for women members\". This is one reserved group among the historically excluded.","sources":["s2"]},
+    "reserved-seats-excluded-groups": {"value":1,"sources":["s2","s8"],"rationale":"The constitution's directive provides special representation for peasants, workers and women in local government institutions, and the 1973 parliamentary election table lists 15 reserved women seats. The 45-seat reserved clause the earlier rationale cited comes from a 2004 amendment, not from the 1972 text."},
     "residents-only-property": {"value":null,"sources":[],"rationale":""},
     "resist-lawless-ruler": {"value":null,"sources":[],"rationale":""},
     "resist-oppression-despite-death": {"value":1,"rationale":"In his 7 March 1971 address Sheikh Mujib told listeners \"The Bangali people have learnt how to die for a cause\" and that \"we will give more\" blood, a words-only source with no record on the point.","sources":["s9"]},
@@ -582,7 +582,7 @@
     "scripture-inerrant": {"value":null,"sources":[],"rationale":""},
     "scripture-judged-by-women": {"value":null,"sources":[],"rationale":""},
     "second-chamber": {"value":-1,"rationale":"The constitution creates one legislative body: \"Parliament shall consist of three hundred members to be elected in accordance with law\", with no second chamber.","sources":["s2"]},
-    "security-forces-accountable": {"value":-2,"rationale":"Banglapedia reports that after press reports of the Raksi Bahini's excesses, the government's 18 October 1973 ordinance gave its activities retrospective legality and barred legal proceedings against members for acts done in good faith.","sources":["s10"]},
+    "security-forces-accountable": {"value":-1,"sources":["s10"],"rationale":"Banglapedia reports the 18 October 1973 ordinance gave the Raksi Bahini's activities retrospective legality and barred proceedings against its members for acts done in good faith. It concerns one paramilitary force, and a 1975 amendment made its officers triable for offences, so the record is only a partial rejection of accountability."},
     "self-interest-moral": {"value":null,"sources":[],"rationale":""},
     "self-ownership": {"value":null,"sources":[],"rationale":""},
     "self-reliance-over-aid": {"value":null,"sources":[],"rationale":""},
@@ -618,7 +618,7 @@
     "state-arms-monopoly": {"value":null,"sources":[],"rationale":""},
     "state-as-business": {"value":null,"sources":[],"rationale":""},
     "state-class-instrument": {"value":null,"sources":[],"rationale":""},
-    "state-directs-investment": {"value":1,"rationale":"The constitution provides for state ownership \"embracing the key sectors of the economy\", which places investment in key sectors under the state.","sources":["s2"]},
+    "state-directs-investment": {"value":1,"sources":["s2"],"rationale":"The constitution has the State own the key sectors of the economy and makes attaining growth through planned economic growth a fundamental responsibility of the State. This is state planning and ownership, not an explicit statement about directing investment."},
     "state-finances-worker-businesses": {"value":null,"sources":[],"rationale":""},
     "state-harmful": {"value":null,"sources":[],"rationale":""},
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
@@ -701,5 +701,15 @@
   },
   "role": "First prime minister and president of Bangladesh (1971-1975); leader of the Awami League",
   "summary": "Sheikh Mujibur Rahman led the Bengali nationalist movement in East Pakistan and the 1971 war of independence, then governed Bangladesh as prime minister and later president. His early government pursued nationalisation and a state-led socialist program under the 1972 constitution's principles of nationalism, socialism, democracy and secularism. In 1975 he replaced the multiparty system with a single state-sponsored party (BAKSAL) and tightened control of the press before being assassinated in August 1975.",
-  "living": false
+  "living": false,
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-31",
+      "kept": 57,
+      "changed": 4,
+      "nulled": 1
+    }
+  ]
 }
