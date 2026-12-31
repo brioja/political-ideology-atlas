@@ -212,7 +212,7 @@
     "equal-moral-worth": {"value":1,"rationale":"The Encyclopaedia Judaica records the Romanian government's obligation \"to grant equal rights to all its citizens\", which Jewish societies invoked. It is a claim for equality before the law, not a general theory of human worth, so the score is 1.","sources":["s2"]},
     "equal-outcomes": {"value":1,"rationale":"The Encyclopaedia Judaica says the Socialist Zionists \"strove for a socialist, economically egalitarian, secularist Jewish society\". Egalitarian aims are stated, though not equality of outcomes in those words, so the score is 1.","sources":["s2"]},
     "equal-parenting": {"value":null,"sources":[],"rationale":""},
-    "ethnic-nation": {"value":1,"rationale":"The Encyclopaedia Judaica says the mass movement \"would immediately achieve majority status for Jews in Palestine\", and that the mainstream sought formulas with \"no absolute minority ceiling would be placed on the Jews\". The sources aim at a Jewish majority in their own state without stating a general principle, so the score is 1.","sources":["s2"]},
+    "ethnic-nation": {"value":null,"sources":[],"rationale":""},
     "ethnicity-statistics": {"value":null,"sources":[],"rationale":""},
     "every-country-ready-for-democracy": {"value":null,"sources":[],"rationale":""},
     "evolved-behavioural-sex-differences": {"value":null,"sources":[],"rationale":""},
@@ -317,7 +317,7 @@
     "land-use-tenure": {"value":null,"sources":[],"rationale":""},
     "land-value-tax": {"value":null,"sources":[],"rationale":""},
     "language-defines-nation": {"value":null,"sources":[],"rationale":""},
-    "laws-from-scripture": {"value":0,"rationale":"The Encyclopaedia Judaica describes Orthodox Jews fighting \"for the ever wider influence of traditional Jewish practice on the life and the law of the yishuv\", while many pioneers were \"anti-religious in a doctrinaire way\".","sources":["s2"]},
+    "laws-from-scripture": {"value":0,"sources":["s2","s1"],"rationale":"Orthodox Jews pressed for the wider influence of traditional Jewish practice on the law, while the secular pioneers saw Jewish law as antiquated; the two passages lean opposite ways."},
     "leader-cult": {"value":null,"sources":[],"rationale":""},
     "left-right-obsolete": {"value":null,"sources":[],"rationale":""},
     "legal-duty-to-work": {"value":null,"sources":[],"rationale":""},
@@ -350,7 +350,7 @@
     "military-force-for-human-rights": {"value":null,"sources":[],"rationale":""},
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
     "military-organisation-revolutionary-party": {"value":null,"sources":[],"rationale":""},
-    "military-superiority": {"value":1,"rationale":"The Encyclopaedia Judaica describes the Zionist military as \"a substantial power in the immediate region\". The sources treat armed strength as part of the Zionist vision but do not state a doctrine of superiority over rivals, so the score is 1.","sources":["s2"]},
+    "military-superiority": {"value":null,"sources":[],"rationale":""},
     "minority-conspiracy": {"value":null,"sources":[],"rationale":""},
     "minority-language-support": {"value":1,"rationale":"The Encyclopaedia Judaica records the Zionist demand for \"the right to conduct educational institutions with public money in their own national language\" for Jewish minorities in Eastern Europe.","sources":["s2"]},
     "minority-territorial-autonomy": {"value":null,"sources":[],"rationale":""},
@@ -534,12 +534,12 @@
     "return-to-pre-conversion-religion": {"value":null,"sources":[],"rationale":""},
     "reunify-divided-nation": {"value":null,"sources":[],"rationale":""},
     "revive-national-language": {"value":2,"rationale":"Unpacked says Ben-Yehuda led the revival of Hebrew and that Jews \"cannot become a living nation without returning to their ancestral language\". The Encyclopaedia Judaica lists \"the revitalization and modernization of the Hebrew language\" among the features absorbed into Zionist ideology.","sources":["s1","s2"]},
-    "revolution-legitimate": {"value":0,"rationale":"The Encyclopaedia Judaica says \"The Zionists countered these visions of a new, revolutionary era by insisting\" that the Jewish problem needed a Zionist answer, while Ha-Shomer ha-Tza'ir was the \"ultimately Marxist pro-communism\" wing; the sources lean both ways.","sources":["s2"]},
+    "revolution-legitimate": {"value":null,"sources":[],"rationale":""},
     "rich-countries-aid-poor": {"value":null,"sources":[],"rationale":""},
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
     "right-to-secede": {"value":null,"sources":[],"rationale":""},
-    "rights-where-you-live": {"value":0,"rationale":"Unpacked's Political Zionism says \"Finally, Jews must return to their ancient homeland\", while its Diaspora Zionists were \"a proud Jewish citizen of America\" with no intention of living in the land. The two passages lean opposite ways.","sources":["s1"]},
+    "rights-where-you-live": {"value":-1,"sources":["s1"],"rationale":"Herzl's Political Zionism says attempts to merge into the surrounding communities failed, so Jews must return to their homeland; it rejects equal rights where Jews live as the path. The Diaspora Zionists' staying abroad is not an argument for prioritising equal rights."},
     "rule-by-example": {"value":null,"sources":[],"rationale":""},
     "ruling-class-consent": {"value":null,"sources":[],"rationale":""},
     "rural-life-healthier": {"value":null,"sources":[],"rationale":""},
@@ -697,6 +697,16 @@
     {
       "title": "A Zionist Reader For Chaotic Times (review of Gil Troy, The Zionist Ideas), JTA",
       "url": "https://jta.org/?p=1775004"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-31",
+      "kept": 49,
+      "changed": 2,
+      "nulled": 3
     }
   ]
 }
