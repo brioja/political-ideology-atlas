@@ -129,7 +129,7 @@
     "ageing-research-funding": {"value":null,"sources":[],"rationale":""},
     "algorithmic-government": {"value":null,"sources":[],"rationale":""},
     "alienated-labor": {"value":null,"sources":[],"rationale":""},
-    "all-land-state-owned": {"value":1,"rationale":"In Sadr's account land is by nature the Imam's (the state office's) property, and individuals hold only a right earned by labour; he does not call all wealth state property. \"The land is by its nature the property of Imām and no individual possesses the right to its permanent ownership\" (s7)","sources":["s7"]},
+    "all-land-state-owned": {"value":2,"sources":["s7"],"rationale":"Sadr states the land is by its nature the property of the Imam and that no individual possesses its permanent ownership; land whose holder neglects it comes back to the state as its whole and sole property. Individuals hold only a usufruct earned by labour."},
     "allow-dual-citizenship": {"value":null,"sources":[],"rationale":""},
     "animal-suffering-matters": {"value":null,"sources":[],"rationale":""},
     "animal-use-humane": {"value":null,"sources":[],"rationale":""},
@@ -234,7 +234,7 @@
     "diaspora-return-right": {"value":null,"sources":[],"rationale":""},
     "dictatorship-of-proletariat": {"value":null,"sources":[],"rationale":""},
     "direct-action": {"value":null,"sources":[],"rationale":""},
-    "direct-election-head-of-state": {"value":-2,"rationale":"\"Islam prohibits anyone from holding leadership unless it includes prior designation\" (s5): the Mudarrisi/Shirazi leader is designated by God through the jurist, not chosen by popular vote.","sources":["s5"]},
+    "direct-election-head-of-state": {"value":-2,"sources":["s5"],"rationale":"Scharbrodt says Mudarrisi rejects even a limited popular sovereignty, and that the just jurisconsult's leadership rests on jurisprudential knowledge and justice, not on any popular choice. The earlier prior-designation quote is Hasan al-Shirazi's, not Mudarrisi's, so it is dropped."},
     "direct-votes": {"value":null,"sources":[],"rationale":""},
     "discourage-race-mixing": {"value":null,"sources":[],"rationale":""},
     "disparate-impact-discrimination": {"value":null,"sources":[],"rationale":""},
@@ -256,7 +256,7 @@
     "economic-self-sufficiency": {"value":null,"sources":[],"rationale":""},
     "economy-in-majority-hands": {"value":null,"sources":[],"rationale":""},
     "educated-out-of-touch": {"value":null,"sources":[],"rationale":""},
-    "elective-rulers": {"value":-2,"rationale":"\"Islam prohibits anyone from holding leadership unless it includes prior designation\" (s5); the Iranian system makes \"the ruling jurisconsult ( valī-ye faqīh ) the head of state who holds supreme executive, legislative and judicial authority\" (s5), with Mudarrisi's leader defined by divine designation rather than election.","sources":["s5"]},
+    "elective-rulers": {"value":-2,"sources":["s5"],"rationale":"Scharbrodt says Mudarrisi rejects even a limited popular sovereignty, and that the just jurisconsult's leadership rests on jurisprudential knowledge and justice, not on election. The Iranian constitutional system and Hasan al-Shirazi's designation quote are not Mudarrisi's position and are dropped."},
     "elite-replacement": {"value":null,"sources":[],"rationale":""},
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
     "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
@@ -639,7 +639,7 @@
     "socialized-care": {"value":null,"sources":[],"rationale":""},
     "socialized-markets": {"value":null,"sources":[],"rationale":""},
     "soldiers-refuse-war": {"value":null,"sources":[],"rationale":""},
-    "sovereign-above-law": {"value":-2,"rationale":"Mudarrisi considers the jurist's authority \"to be absolute, unrestricted and including the state's executive, legislative and judicial powers\" (s5), which gives the ruler no legal check.","sources":["s5"]},
+    "sovereign-above-law": {"value":0,"sources":["s5"],"rationale":"Scharbrodt describes Mudarrisi's jurist as having absolute, unrestricted authority over the state's executive, legislative and judicial powers, which leaves the ruler no legal check; but Sadr's Usus restricts the state's legislative and judicial authority and requires it to conform to Islamic principles. The two passages lean opposite ways, so 0."},
     "sovereign-debt-cancellation": {"value":null,"sources":[],"rationale":""},
     "soviet-state-capitalist": {"value":null,"sources":[],"rationale":""},
     "space-expansion": {"value":null,"sources":[],"rationale":""},
@@ -711,7 +711,7 @@
     "women-distinct-values": {"value":null,"sources":[],"rationale":""},
     "women-equality-needs-economic-change": {"value":null,"sources":[],"rationale":""},
     "women-in-religious-leadership": {"value":null,"sources":[],"rationale":""},
-    "women-must-cover": {"value":-2,"rationale":"Sadr's Principle 2: \"an Islamic state does not enforce an Islamic way of life on its Muslim citizens\" (s5); the state treats them as Muslims \"regardless of their conduct\" (s5).","sources":["s5"]},
+    "women-must-cover": {"value":-1,"sources":["s5"],"rationale":"Sadr's Usus Principle 2 says an Islamic state does not enforce an Islamic way of life on its Muslim citizens, treating them as Muslims regardless of conduct. This is a general principle against state enforcement of religious conduct; the source does not address dress, so it is a lean rather than a forceful rejection."},
     "women-organise-apart-from-men": {"value":null,"sources":[],"rationale":""},
     "women-property-inheritance": {"value":null,"sources":[],"rationale":""},
     "women-suffrage": {"value":null,"sources":[],"rationale":""},
@@ -877,6 +877,14 @@
       "reviewedAt": "2026-12-18",
       "answered": 0,
       "nulls": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-31",
+      "kept": 56,
+      "changed": 5,
+      "nulled": 0
     }
   ]
 }
