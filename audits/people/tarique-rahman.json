@@ -272,7 +272,7 @@
     "domestic-violence-symmetry": {"value":null,"sources":[],"rationale":""},
     "dominated-front": {"value":null,"sources":[],"rationale":""},
     "domination-women-nature": {"value":null,"sources":[],"rationale":""},
-    "drastic-climate-action": {"value":2,"rationale":"Rahman launched a nationwide program to plant 250 million trees and a large-scale program to restore canals and other waterways.","sources":["s18"]},
+    "drastic-climate-action": {"value":1,"sources":["s18"],"rationale":"The source records Rahman inaugurating a nationwide tree-plantation programme, which is climate-related action; it doesn't describe the measure as drastic, so 1 rather than 2."},
     "duties-before-rights": {"value":null,"sources":[],"rationale":""},
     "dynastic-succession": {"value":null,"sources":[],"rationale":""},
     "economic-freedom": {"value":null,"sources":[],"rationale":""},
@@ -306,7 +306,7 @@
     "family-wage": {"value":null,"sources":[],"rationale":""},
     "farm-price-support": {"value":2,"rationale":"Rahman launched the Farmer Card, which gives farmers access to fair-price sales for their produce.","sources":["s15"]},
     "femininity-compatible-with-feminism": {"value":null,"sources":[],"rationale":""},
-    "filial-duty": {"value":2,"rationale":"Program promises enforcement of parents’ maintenance obligations.","sources":["s3"]},
+    "filial-duty": {"value":1,"sources":["s3"],"rationale":"The manifesto commits to effective implementation of the Parents' Maintenance Law, which enforces children's duty to maintain their parents; it is one line of the programme, so 1 rather than 2."},
     "financial-transactions-tax": {"value":null,"sources":[],"rationale":""},
     "fiscal-rules-binding": {"value":null,"sources":[],"rationale":""},
     "flat-income-tax": {"value":null,"sources":[],"rationale":""},
@@ -328,7 +328,7 @@
     "freedom-is-self-government-of-desire": {"value":null,"sources":[],"rationale":""},
     "freedom-to-discriminate": {"value":null,"sources":[],"rationale":""},
     "future-generations": {"value":null,"sources":[],"rationale":""},
-    "gender-equality-agencies": {"value":2,"rationale":"Program establishes specialized local women’s support cells.","sources":["s3"]},
+    "gender-equality-agencies": {"value":1,"sources":["s3"],"rationale":"The manifesto commits to establishing specialized women support cells at union level, a local body for women's support; it names no dedicated agency for gender equality, so 1 rather than 2."},
     "gender-identity-recognition": {"value":null,"sources":[],"rationale":""},
     "gender-parity-bodies": {"value":null,"sources":[],"rationale":""},
     "gender-social-construct": {"value":null,"sources":[],"rationale":""},
@@ -750,5 +750,15 @@
     }
   ],
   "rules": 8,
-  "summary": "Tarique Rahman has proposed limits on prime-ministerial tenure and stronger checks among Bangladesh’s branches of government. As prime minister, he launched cash assistance for low-income households, support for small farmers, and public stipends for religious leaders across several faiths."
+  "summary": "Tarique Rahman has proposed limits on prime-ministerial tenure and stronger checks among Bangladesh’s branches of government. As prime minister, he launched cash assistance for low-income households, support for small farmers, and public stipends for religious leaders across several faiths.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-31",
+      "kept": 47,
+      "changed": 3,
+      "nulled": 0
+    }
+  ]
 }
