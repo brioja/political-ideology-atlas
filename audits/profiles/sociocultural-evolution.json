@@ -79,7 +79,7 @@
     "ban-cattle-slaughter": {"value":null,"sources":[],"rationale":""},
     "ban-extremist-parties": {"value":null,"sources":[],"rationale":""},
     "ban-interest": {"value":null,"sources":[],"rationale":""},
-    "ban-interracial-marriage": {"value":-1,"rationale":"Stern, Lewis Henry Morgan, pp.70-71 (Morgan's letter to Daniel Wilson on Indian-white marriage): \"a transfer of the posterity to our ranks. I hope to see that day arrive\". Brown, The Evolution of Society, pp.131-132 (frustration chapter), on Brazil: \"have intermarried and live together in perfect amity. There is no racial feeling whatever.\" Both approve of intermarriage; neither addresses a legal ban directly.","sources":["s5","s4"]},
+    "ban-interracial-marriage": {"value":null,"sources":[],"rationale":""},
     "ban-patents-on-life": {"value":null,"sources":[],"rationale":""},
     "ban-spanking": {"value":null,"sources":[],"rationale":""},
     "ban-weight-discrimination": {"value":null,"sources":[],"rationale":""},
@@ -192,7 +192,7 @@
     "empower-international-orgs": {"value":1,"rationale":"Keller, Through War to Peace (1921), ch. \"The International Peace-Group\" (pp. 89–103): \"There is no inherent reason why the extension of the peace-group must be limited by national boundaries.\" He treats an international peace-group as the next stage of organisation, though \"the international peace-group has not as yet taken form sufficiently to have developed apparatus for guaranteeing anything\" (p. 103). The sources state support for a developed international body, not only a present one.","sources":["s3"]},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
     "end-colonial-rule": {"value":null,"sources":[],"rationale":""},
-    "end-foreign-alliances": {"value":0,"rationale":"Mixed, so 0. Keller, Through War to Peace, chapter on the peace-group: alliances are praised as diplomacy's product: \"it has unquestionably staved off international conflict and brought nations into alliance for a common cause\" (line ~3597). Keller also criticises the same arrangements: \"They are untrustworthy and always imply a threat of violence\" and \"these associations are only as strong as their weakest\" (lines ~3544–3548). Neither passage addresses permanent alliances as policy for a single country.","sources":["s3"]},
+    "end-foreign-alliances": {"value":0,"sources":["s3"],"rationale":"Keller calls the alliance arrangements of the period untrustworthy and a threat of violence, but also says they have staved off international conflict and brought nations into alliance for a common cause. The two passages lean opposite ways on whether a country should stay out of alliances, so 0."},
     "end-racial-preferences": {"value":null,"sources":[],"rationale":""},
     "entrenched-bill-of-rights": {"value":null,"sources":[],"rationale":""},
     "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
@@ -466,7 +466,7 @@
     "punish-blasphemy": {"value":-1,"rationale":"Brown, The Evolution of Society, pp.39–40, on the history of law: \"After the French Revolution laws tended to become purely secular, although in England and certain other countries there still remain laws against blasphemy and other relics of a more religious age.\" Brown treats blasphemy laws as survivals of an earlier age, a lean against criminalising blasphemy, but he does not argue the point explicitly, so -1 not -2.","sources":["s4"]},
     "purge-loanwords": {"value":null,"sources":[],"rationale":""},
     "race-based-immigration-restrictions": {"value":null,"sources":[],"rationale":""},
-    "race-social-construct": {"value":2,"rationale":"Brown, The Evolution of Society, ch. \"Crime and Punishment\"/race chapters pp.181–182: \"All so-called racial differences are essentially due to these conditions, and nothing else.\" pp.61–62: \"not a shred of historical or scientific evidence to support such claims of racial superiority\". Differences attributed to social conditions, not biology.","sources":["s4"]},
+    "race-social-construct": {"value":1,"sources":["s4"],"rationale":"Brown says racial differences are due to social conditions and that racial superiority is a myth, but he does not state that racial categories themselves are social constructs. That is a lean toward the statement, so +1 rather than +2."},
     "races-live-apart": {"value":null,"sources":[],"rationale":""},
     "racial-community-economic-control": {"value":null,"sources":[],"rationale":""},
     "racial-franchise": {"value":null,"sources":[],"rationale":""},
@@ -538,7 +538,7 @@
     "rights-differ-by-race": {"value":null,"sources":[],"rationale":""},
     "rights-where-you-live": {"value":null,"sources":[],"rationale":""},
     "rule-by-example": {"value":null,"sources":[],"rationale":""},
-    "ruling-class-consent": {"value":0,"rationale":"Mixed, so 0. White, Evolution of Culture, ch. on civil society and classes (lines ~11756–11768): \"The use of force is therefore supplemented with theology,\" with the masses taught to submit. Brown, The Evolution of Society, pp.178–179: \"The law, and morality in general, being that of the ruling class, had to be imposed from above, and religion was one of the means of compelling observance.\" Ideology is needed alongside force in both, but neither says public acceptance outweighs force.","sources":["s1","s4"]},
+    "ruling-class-consent": {"value":-1,"sources":["s1","s4"],"rationale":"White says the ruling class relies on military force and that force is supplemented with theology; Brown says the law of the ruling class had to be imposed from above, with religion as a means of compelling observance, and no longer derived its sanction from universal consent. Both put force or imposition first, against the claim that acceptance keeps a ruling class in power more than force."},
     "rural-life-healthier": {"value":null,"sources":[],"rationale":""},
     "sacred-nation": {"value":null,"sources":[],"rationale":""},
     "sacred-ruler": {"value":null,"sources":[],"rationale":""},
@@ -686,6 +686,16 @@
       "title": "Keller, Societal Evolution (1915)",
       "url": "https://archive.org/details/societalevoluti00kellgoog",
       "note": "An early-20th-century statement of social evolution as the basis of the science of society."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-31",
+      "kept": 45,
+      "changed": 3,
+      "nulled": 1
     }
   ]
 }
