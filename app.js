@@ -980,7 +980,7 @@ function showResults(shared = null) {
 
     <section>
       <h2>Where ${you_} stand</h2>
-      <p>Most disagreement between ideologies comes down to a few big dividing lines. The test found them by looking at how the ideologies answer, rather than deciding them in advance. The ${SHOWN_LINES} below come out the same however the ideologies are sampled, so each has a name.${REAL_LINES > SHOWN_LINES ? ` The ${REAL_LINES - SHOWN_LINES} smaller ones after them also stand out from random noise, but shift too much to name.` : ""}</p>
+      <p>Most disagreement between ideologies comes down to a few big dividing lines. The test found them by looking at how the ideologies answer, rather than deciding them in advance. The ${SHOWN_LINES} below come out the same however the ideologies are sampled.${REAL_LINES > SHOWN_LINES ? ` The ${REAL_LINES - SHOWN_LINES} smaller ones after them also stand out from random noise, but they shift as ideologies are added or revised, so their names can change.` : ""}</p>
       <div id="axes"></div>
     </section>
 
@@ -1098,10 +1098,9 @@ function listLineSizes(box) {
   const n = lines.length - SHOWN_LINES;
   box.innerHTML = `<ol class="line-sizes">${lines.slice(0, SHOWN_LINES).join("")}</ol>` + (n > 0
     ? `<details class="more-lines"><summary>${n} smaller dividing line${n === 1 ? "" : "s"}</summary>` +
-      // Why they have no names (STABLE_LINES in pca.js; backlog/decided-against.md), in plain words.
-      `<p class="ls-why">These lines have no names. Each ` +
-      `is small and mixes several issues rather than one clear idea, ` +
-      `and what goes into it shifts as ideologies are added or revised, so any name would mislead or soon go out of date. ` +
+      // Why their names can change (STABLE_LINES in pca.js; backlog/decided-against.md), in plain words.
+      `<p class="ls-why">Each of these is small, and what goes into it shifts as ideologies are added or revised, ` +
+      `so its name can change. ` +
       `They still count: your matches use all ${REAL_LINES} lines, and your results list the statements behind each one.</p>` +
       `<ol class="line-sizes">${lines.slice(SHOWN_LINES).join("")}</ol></details>`
     : "");
