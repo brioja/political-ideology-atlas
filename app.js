@@ -940,10 +940,10 @@ function showResults(shared = null) {
       <div class="row"><button class="primary" id="copy-link-top">Copy your link</button><a class="btn" href="#share" id="to-share">Share your result <span aria-hidden="true">↓</span></a><span class="muted" id="keep-status" role="status"></span></div>
     </div>`}
 
-    <section>
+    ${top.beliefs.length ? `<section>
       <h2>What ${top.name} stands for</h2>
       ${beliefList(top)}
-    </section>
+    </section>` : ""}
 
     ${keyFiguresAndWorks(top)}
 
