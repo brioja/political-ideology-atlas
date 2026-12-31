@@ -335,7 +335,7 @@
     "mandatory-environmental-reporting": {"value":null,"sources":[],"rationale":""},
     "mandatory-sentences": {"value":null,"sources":[],"rationale":""},
     "market-under-party-rule": {"value":null,"sources":[],"rationale":""},
-    "markets-allocate-better": {"value":-1,"rationale":"Britannica says modern liberals \"sought to modify and control the system rather than to abolish it\" and that the market \"biased the allocation\" of resources toward consumer appetites.","sources":["s15"]},
+    "markets-allocate-better": {"value":0,"sources":["s15"],"rationale":"Two passages lean opposite ways: liberals appreciated the market's real achievements and rejected replacing it with the state, yet held that the market biased the allocation of resources and left basic needs unmet, so the source takes no clear side on whether markets allocate better than governments."},
     "martyrs-honoured": {"value":null,"sources":[],"rationale":""},
     "mass-culture-pacifies": {"value":null,"sources":[],"rationale":""},
     "material-conditions-drive-history": {"value":null,"sources":[],"rationale":""},
@@ -455,7 +455,7 @@
     "promulgated-standing-laws": {"value":null,"sources":[],"rationale":""},
     "pronatalist-incentives": {"value":null,"sources":[],"rationale":""},
     "property-franchise": {"value":null,"sources":[],"rationale":""},
-    "property-fundamental": {"value":-1,"rationale":"The Stanford Encyclopedia says new liberals reject property as 'the guardian of every other right', holding that property rights 'foster an unjust inequality of power', a theme it calls central to American liberalism.","sources":["s3"]},
+    "property-fundamental": {"value":0,"sources":["s3","s17"],"rationale":"The Stanford Encyclopedia says property rights foster an unjust inequality of power and are not the guardian of every other right, while Schlesinger says liberals have perhaps stood more consistently for property rights in Locke's sense; the two lean opposite ways, so the answer is a split."},
     "property-sabotage-justified": {"value":null,"sources":[],"rationale":""},
     "property-serves-common-good": {"value":null,"sources":[],"rationale":""},
     "proportional-representation": {"value":null,"sources":[],"rationale":""},
@@ -591,7 +591,7 @@
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
     "state-promotes-atheism": {"value":null,"sources":[],"rationale":""},
     "state-strengthens-encirclement": {"value":null,"sources":[],"rationale":""},
-    "state-supports-good-ways-of-life": {"value":-2,"rationale":"Liberalism \"has sought to foster a plurality of different ways of life, or different conceptions of the 'good life'\", a neutrality principle that opposes the state backing the ways of life it judges good, -2.","sources":["s16"]},
+    "state-supports-good-ways-of-life": {"value":-1,"sources":["s16"],"rationale":"Britannica says liberalism has sought to foster a plurality of ways of life and conceptions of the good life; this favours pluralism over the state backing one judged good, but does not say the state must not support any way of life, so only a mild disagreement."},
     "stay-neutral-between-blocs": {"value":null,"sources":[],"rationale":""},
     "strong-leader": {"value":null,"sources":[],"rationale":""},
     "student-debt-relief": {"value":null,"sources":[],"rationale":""},
@@ -726,6 +726,14 @@
       "reviewer": "claude-sonnet-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 262
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-31",
+      "kept": 46,
+      "changed": 3,
+      "nulled": 0
     }
   ],
   "rules": 8,
