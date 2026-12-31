@@ -224,7 +224,7 @@
     "domestic-violence-symmetry": {"value":null,"sources":[],"rationale":""},
     "dominated-front": {"value":null,"sources":[],"rationale":""},
     "domination-women-nature": {"value":null,"sources":[],"rationale":""},
-    "drastic-climate-action": {"value":-1,"rationale":"The manifesto says: \"We believe technology is the solution to environmental degradation and crisis,\" and lists \"sustainability\" among the campaigns it opposes, not drastic state action.","sources":["s2"]},
+    "drastic-climate-action": {"value":-1,"sources":["s2"],"rationale":"The manifesto says technology is the solution to environmental degradation and crisis, and lists sustainability among the campaigns it opposes."},
     "duties-before-rights": {"value":null,"sources":[],"rationale":""},
     "dynastic-succession": {"value":null,"sources":[],"rationale":""},
     "economic-freedom": {"value":null,"sources":[],"rationale":""},
@@ -251,7 +251,7 @@
     "every-country-ready-for-democracy": {"value":null,"sources":[],"rationale":""},
     "evolved-behavioural-sex-differences": {"value":null,"sources":[],"rationale":""},
     "exclude-trans-women-women-only-spaces": {"value":null,"sources":[],"rationale":""},
-    "existential-risk-priority": {"value":-2,"rationale":"Torres reports that accelerationists believe AGI risks are very low or nonexistent: \"Accelerationists are techno- optimistic: They believe the risks are very low or nonexistent.\" The manifesto lists \"existential risk\" among the names of the campaign it calls its enemy: under varying names like “existential risk”.","sources":["s5","s2"]},
+    "existential-risk-priority": {"value":0,"sources":["s5","s2"],"rationale":"Torres says e/acc holds AGI's existential risks negligible and regulating them pointless, yet also that e/acc agrees on mitigating existential risk and aims to minimize it; the manifesto lists 'existential risk' among the names of a demoralization campaign. The sources lean both ways, so the answer is a split."},
     "exit-over-voice": {"value":null,"sources":[],"rationale":""},
     "expand-fossil-fuels": {"value":null,"sources":[],"rationale":""},
     "expand-nuclear": {"value":2,"rationale":"The manifesto calls nuclear fission the silver bullet for unlimited clean energy and says to build it, and fusion too.","sources":["s2"]},
@@ -719,6 +719,14 @@
       "reviewer": "claude-sonnet-5-5",
       "reviewedAt": "2026-11-24",
       "nulled": 90
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-31",
+      "kept": 50,
+      "changed": 2,
+      "nulled": 0
     }
   ],
   "aliases": [],
