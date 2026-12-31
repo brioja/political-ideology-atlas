@@ -98,18 +98,17 @@ if (!PEOPLE_ONLY) {
     ? !shown.has(id) && !related.has(id) : shown.has(id)).map(({ id }) => id);
   assert(!misjudged.length, `the shown ideologies don't match the uncertainty judge (run a full build): ${misjudged.join(", ")}`);
 }
-// Every dividing line the page draws should have a name from audits/line-labels.json. A line whose anchor statements are no
-// longer among its strongest loses its name (build.js warns); it is renamed deliberately. Until then it is a warning, not a
-// failure (Brandon, 2026-11-29: "don't let this block a push to the site"): a failing test.js kept the lanes' audits off
-// the site.
+// Every real dividing line has a name from audits/line-labels.json, the smaller ones too: the page lists them all, and an
+// unnamed one shows as "Line 14". A failure, not a warning, so the site keeps its last build until the line is named
+// (Brandon, 2026-12-31; it only warned from 2026-11-29, when a failure had kept the lanes' audits off the site). The
+// lanes put data.js back when this fails, so naming the line starts with a build.
 {
   const { MODEL } = require("./data.js");
-  const { STABLE_LINES, matchLines, modelFromParts } = require("./pca.js");
+  const { matchLines, modelFromParts } = require("./pca.js");
   const real = matchLines(modelFromParts([], MODEL));
-  const drawn = Math.min(STABLE_LINES, MODEL.components.length, Math.max(2, real));
-  const unnamed = Array.from({ length: drawn }, (_, i) => i).filter((i) => !(MODEL.labels || [])[i]).map((i) => i + 1);
-  if (unnamed.length) console.warn(`warning: dividing line${unnamed.length > 1 ? "s" : ""} ${unnamed.join(", ")} ha${unnamed.length > 1 ? "ve" : "s"} no name: add or update its anchors in audits/line-labels.json`);
-  // Every name in the file follows the naming rules (scripts/line-names.js); a warning too, for the same reason.
+  const unnamed = Array.from({ length: real }, (_, i) => i).filter((i) => !(MODEL.labels || [])[i]).map((i) => i + 1);
+  assert(!unnamed.length, `dividing line${unnamed.length > 1 ? "s" : ""} ${unnamed.join(", ")} ha${unnamed.length > 1 ? "ve" : "s"} no name: run node scripts/build.js, then node scripts/line-names-check.js --unnamed for the statements, add a name to audits/line-labels.json and build again`);
+  // Every name in the file follows the naming rules (scripts/line-names.js); only a warning, since a name that breaks one still reads as a name.
   const { nameProblems } = require("./scripts/line-names");
   const file = JSON.parse(require("fs").readFileSync("audits/line-labels.json", "utf8"));
   const sets = [...file.lines, ...(file.smaller || [])];
