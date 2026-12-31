@@ -40,7 +40,7 @@ function names(extra) {
   const used = new Set(), all = [...drawnSets, ...bank, ...extra];
   return [
     ...nameLines(vectors, drawnSets, qIndex, 0, shown, used),
-    ...nameLines(vectors, all, qIndex, shown, real, used),
+    ...nameLines(vectors, all, qIndex, shown, real, used, (k) => k, true),
   ].map((n) => n && all.findIndex((s) => s.ends[0].name === n.low && s.ends[1].name === n.high));
 }
 const before = names([]);

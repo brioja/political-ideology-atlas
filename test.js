@@ -116,13 +116,15 @@ if (!PEOPLE_ONLY) {
   const broken = sets.map((s) => nameProblems(s, active, sets)).filter((p) => p.length);
   if (broken.length) console.warn(`warning: line names break the naming rules (node scripts/line-names-check.js): ${broken.flat().join("; ")}`);
 }
-// "What it stands for" comes from strongly held stated positions only: no inference, silence or leaning.
+// "What it stands for" comes from strongly held stated positions only: no inference, silence or leaning. An ideology with
+// none has an empty list, and its page leaves the section out.
 {
   const lib = require("./scripts/lib");
   const bad = [];
   for (const i of IDEOLOGIES) {
     const stated = lib.statedPositions(lib.readJson(lib.profilePath(i.id)));
-    if (!i.beliefs || !i.beliefs.length || i.beliefs.some((q) => !stated.has(QUESTIONS[q].id) || Math.abs(i.profile[q]) !== 2)) bad.push(i.id);
+    const strong = QUESTIONS.some((s, q) => stated.has(s.id) && Math.abs(i.profile[q]) === 2);
+    if (!i.beliefs || !i.beliefs.length === strong || i.beliefs.some((q) => !stated.has(QUESTIONS[q].id) || Math.abs(i.profile[q]) !== 2)) bad.push(i.id);
   }
   assert(!bad.length, `"What it stands for" is missing or not from stated positions (run a full build): ${bad.slice(0, 5).join(", ")}`);
 }

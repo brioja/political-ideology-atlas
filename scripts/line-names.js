@@ -8,7 +8,11 @@
 //
 // `lines` names the drawn lines (1-8). `smaller` is the bank for the lines past them: they change from build to
 // build, so each build looks every one of them up in the bank (after any drawn name set left unused), and a name
-// comes back by itself when its line does (Brandon, 2026-12-19). A line no set fits stays "Line N".
+// comes back by itself when its line does (Brandon, 2026-12-19). Smaller lines still without a name then take a set
+// under a looser rule (`led`): an end also holds when its single strongest statement is one of its anchors, for a line
+// that is still about the same thing but lost a second anchor from the TOP. Counting anchors across both ends (3 of 4)
+// was tried instead: on 25 past builds it named 14 lines, all wrongly at one end; this named 2, both rightly
+// (2026-12-31). A line no set fits stays "Line N", which fails test.js.
 
 // The longest end name the page fits on phones and the share card (END_CHARS in app.js).
 const END_CHARS = 20;
@@ -18,34 +22,37 @@ const MAX_WORDS = 3;
 // The statement indexes of a line, from its low end to its high end.
 const endOrder = (vector) => vector.map((w, j) => [w, j]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
 
-const holds = (end, top, qIndex) => end.anchors.filter((id) => top.has(qIndex[id])).length >= Math.min(2, end.anchors.length);
+// `ids`: the line's statements, this end's strongest first.
+const holds = (end, ids, qIndex, led) => {
+  const top = new Set(ids.slice(0, TOP));
+  return end.anchors.filter((id) => top.has(qIndex[id])).length >= Math.min(2, end.anchors.length)
+    || (led && end.anchors.some((id) => qIndex[id] === ids[0]));
+};
 
 // 1 when the set's first end is the line's low end, -1 when it is the high end, 0 when the set doesn't fit.
-function fit(vector, set, qIndex) {
-  const order = endOrder(vector);
-  const low = new Set(order.slice(0, TOP)), high = new Set(order.slice(-TOP));
+function fit(vector, set, qIndex, led = false) {
+  const low = endOrder(vector), high = low.slice().reverse();
   const [a, b] = set.ends;
-  if (holds(a, low, qIndex) && holds(b, high, qIndex)) return 1;
-  if (holds(b, low, qIndex) && holds(a, high, qIndex)) return -1;
+  if (holds(a, low, qIndex, led) && holds(b, high, qIndex, led)) return 1;
+  if (holds(b, low, qIndex, led) && holds(a, high, qIndex, led)) return -1;
   return 0;
 }
 
 // Names lines from..to-1 (`vectors[i]`) from `sets`, tried in order, skipping keys in `used` (which it fills).
 // Returns one entry per line: { low, high, flip } (flip: the vector must be negated so the first end is low),
-// or null.
-function nameLines(vectors, sets, qIndex, from, to, used, key = (k) => k) {
-  const out = [];
-  for (let i = from; i < to; i++) {
-    let got = null;
+// or null. `backup`: a second pass over the lines left without a name, under the looser rule.
+function nameLines(vectors, sets, qIndex, from, to, used, key = (k) => k, backup = false) {
+  const out = Array(Math.max(0, to - from)).fill(null);
+  for (const led of backup ? [false, true] : [false]) for (let i = from; i < to; i++) {
+    if (out[i - from]) continue;
     for (const [k, set] of sets.entries()) {
       if (used.has(key(k))) continue;
-      const f = fit(vectors[i], set, qIndex);
+      const f = fit(vectors[i], set, qIndex, led);
       if (!f) continue;
       used.add(key(k));
-      got = { low: set.ends[0].name, high: set.ends[1].name, flip: f < 0 };
+      out[i - from] = { low: set.ends[0].name, high: set.ends[1].name, flip: f < 0 };
       break;
     }
-    out.push(got);
   }
   return out;
 }

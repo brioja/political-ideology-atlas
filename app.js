@@ -685,6 +685,9 @@ function beliefList(ideo, n = 4) {
   }).join("")}</ul>`;
 }
 
+// The list under its heading; nothing for an ideology with no strongly held stated position.
+const beliefSection = (ideo, n, tag) => ideo.beliefs.length ? `<${tag}>What it stands for</${tag}>${beliefList(ideo, n)}` : "";
+
 // A position's text, linked to its statement in the test when `key` names the side compared with you
 // (or, as a list, both sides of a comparison that doesn't include you).
 const statementLink = (q, text, key) => key
@@ -714,8 +717,7 @@ function pickCard(container, ideo, { similarity = null, onClose = null } = {}) {
       ${similarity != null ? `<span class="mono small">${pct(similarity)} match</span>` : ""}
       ${onClose ? `<button type="button" class="pick-close" aria-label="Close">×</button>` : ""}</div>
     ${aboutIdeology(ideo)}
-    <h4>What it stands for</h4>
-    ${beliefList(ideo, 3)}
+    ${beliefSection(ideo, 3, "h4")}
     <p><a class="more-link" href="${ideologyHref(ideo.id)}">Open the full page for ${esc(ideo.name)} →</a></p>`;
   if (onClose) container.querySelector(".pick-close").onclick = onClose;
 }
@@ -860,8 +862,7 @@ function showResults(shared = null) {
         <summary><span class="match-name">${posGlyph(r)}${esc(r.name)}</span><span class="bar"><span style="width:${pct(r.similarity)}"></span></span><span class="mono">${pct(r.similarity)}</span></summary>
         <div class="match-body">
           ${aboutIdeology(r)}
-          <h4>What it stands for</h4>
-          ${beliefList(r)}
+          ${beliefSection(r, 4, "h4")}
           <p><a class="more-link" href="${ideologyHref(r.id)}">Full page for ${esc(r.name)} →</a></p>
           ${apart.length ? `<h4>Where ${you_} differ most</h4><ul class="iconed">${apart.map((d) =>
             versus(QUESTIONS[d.q], d.a, d.t, You, r.name, linkKey(r))).join("")}</ul>` : ""}
@@ -2187,7 +2188,7 @@ function renderIdeologyPage(id) {
         ${audit && audit.scope ? `<p class="muted small"><strong>Scope:</strong> ${esc(audit.scope)}</p>` : ""}
         ${yourMatchLine(yours, ideo.name)}
       </div>
-      <section class="stack"><h2>What it stands for</h2>${beliefList(ideo, 6)}</section>
+      ${ideo.beliefs.length ? `<section class="stack">${beliefSection(ideo, 6, "h2")}</section>` : ""}
       ${keyFiguresAndWorks(ideo)}
       <section class="stack"><h2>Where it sits</h2>${lineStrips(ideo.scores, { selfId: ideo.id, spread: lineSpread(model, ideo), more: true })}</section>
       <section class="stack"><h2>Closest ideologies</h2><ul class="matches">${neighbors.map(ideologyRow).join("")}</ul></section>

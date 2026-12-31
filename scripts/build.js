@@ -245,7 +245,7 @@ const vectors = lines.map((c) => c.vector);
 const named = [
   ...nameLines(vectors, labelFile.lines, qIndex, 0, SHOWN, used, (k) => `lines ${k}`),
   ...nameLines(vectors, [...labelFile.lines, ...(labelFile.smaller || [])], qIndex, SHOWN, Math.min(lines.length, meaningful), used,
-    (k) => (k < labelFile.lines.length ? `lines ${k}` : `smaller ${k - labelFile.lines.length}`)),
+    (k) => (k < labelFile.lines.length ? `lines ${k}` : `smaller ${k - labelFile.lines.length}`), true),
 ];
 const labels = named.map((n, i) => {
   if (n && n.flip) lines[i].vector = lines[i].vector.map((x) => -x);
