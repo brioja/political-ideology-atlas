@@ -139,13 +139,13 @@
     "criminalize-genocide-denial": {"value":null,"sources":[],"rationale":""},
     "criminalize-homosexuality": {"value":null,"sources":[],"rationale":""},
     "culture-before-state": {"value":1,"rationale":"Drábik says Europe-A-Nation held that the common culture of the European nations \"would make it possible for them to voluntarily agree on political and economic union\", so culture came before the political union.","sources":["s1"]},
-    "cultures-equal-different": {"value":-1,"rationale":"Meleady quotes Mosley that \"the black colonies cannot fit into a united Europe because they are a different people with a different standard and way of life\".","sources":["s3"]},
+    "cultures-equal-different": {"value":-2,"sources":["s4"],"rationale":"Mosley's text says less advanced peoples would become bondsmen of the more advanced, so it holds that some peoples are more advanced than others."},
     "customary-chiefs-lawmaking": {"value":null,"sources":[],"rationale":""},
     "cut-consumption-tax": {"value":null,"sources":[],"rationale":""},
     "death-penalty": {"value":null,"sources":[],"rationale":""},
     "decent-living-guarantee": {"value":null,"sources":[],"rationale":""},
     "decide-locally": {"value":-1,"rationale":"Meleady says that in the three-tier system national and local governments \"would be subservient to the European government\".","sources":["s3"]},
-    "defeat-communism": {"value":2,"rationale":"Macklin says the union of Europe could \"defeat the 'red death' of Communism\", and Drábik describes Mosley's \"utopian fantasy of defending Europe from 'red communist hordes'\".","sources":["s2","s1"]},
+    "defeat-communism": {"value":0,"sources":["s2","s1"],"rationale":"The sources lean both ways: one says a European union could defeat communism, while the 1962 programme makes peace depend on continuing contact between the great powers, including the Soviet Union."},
     "defeat-own-government-war": {"value":null,"sources":[],"rationale":""},
     "defend-planned-state": {"value":null,"sources":[],"rationale":""},
     "defensive-jihad-duty": {"value":null,"sources":[],"rationale":""},
@@ -564,7 +564,7 @@
     "socialism-needs-workers-power": {"value":null,"sources":[],"rationale":""},
     "socialism-one-country": {"value":null,"sources":[],"rationale":""},
     "socialized-care": {"value":null,"sources":[],"rationale":""},
-    "socialized-markets": {"value":1,"rationale":"Drábik says small firms under private ownership would, once they reached a certain size, \"pass into the ownership of the workers\".","sources":["s1"]},
+    "socialized-markets": {"value":0,"sources":["s1"],"rationale":"The source describes small firms staying in private ownership while larger ones would pass into workers' ownership, so the economy would be mixed rather than made up of worker-owned businesses."},
     "soldiers-refuse-war": {"value":null,"sources":[],"rationale":""},
     "sovereign-above-law": {"value":null,"sources":[],"rationale":""},
     "sovereign-debt-cancellation": {"value":null,"sources":[],"rationale":""},
@@ -744,6 +744,16 @@
           "how": "searched for the full text; only catalogue records, a 1947 Spectator review and the Drábik and Macklin accounts were found"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-31",
+      "kept": 47,
+      "changed": 3,
+      "nulled": 0
     }
   ]
 }
