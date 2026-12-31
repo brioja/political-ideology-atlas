@@ -432,7 +432,7 @@
     "parents-choose-intersex-surgery": {"value":null,"sources":[],"rationale":""},
     "parliament-supreme": {"value":null,"sources":[],"rationale":""},
     "parliamentary-road-socialism": {"value":-2,"rationale":"He says the system \"has to be overthrown\" and that its voting route was destroyed, rejecting electoral change as the way forward.","sources":["s3"]},
-    "participatory-democracy": {"value":2,"rationale":"He testified that the aim was a situation in which people take part and become their own leaders; in 1980 he said problems must be worked out by the people from the bottom up.","sources":["s2","s4"]},
+    "participatory-democracy": {"value":2,"sources":["s2","s4"],"rationale":"He testified the Yippies aimed at a situation in which people take part and become their own leaders, and in 1980 he said complex problems have to be worked out by the people."},
     "party-commands-army": {"value":null,"sources":[],"rationale":""},
     "party-controls-media": {"value":null,"sources":[],"rationale":""},
     "party-discipline-binding": {"value":null,"sources":[],"rationale":""},
@@ -471,7 +471,7 @@
     "price-stability-first": {"value":null,"sources":[],"rationale":""},
     "priority-to-poor": {"value":null,"sources":[],"rationale":""},
     "private-courts-defense": {"value":null,"sources":[],"rationale":""},
-    "production-for-use": {"value":1,"rationale":"Steal This Book's demand is a community where technology produces goods and services for whoever needs them, not for profit-making institutions he calls corporate feudalism.","sources":["s1"]},
+    "production-for-use": {"value":1,"sources":["s1"],"rationale":"The book describes a community where technology produces goods and services for whoever needs them, and it criticises inflated prices that guarantee large profits."},
     "profit-exploitation": {"value":null,"sources":[],"rationale":""},
     "prohibit-child-medical-transition": {"value":null,"sources":[],"rationale":""},
     "promote-democracy-abroad": {"value":null,"sources":[],"rationale":""},
@@ -537,7 +537,7 @@
     "reserved-seats-excluded-groups": {"value":null,"sources":[],"rationale":""},
     "residents-only-property": {"value":null,"sources":[],"rationale":""},
     "resist-lawless-ruler": {"value":2,"rationale":"He said the system had abridged the constitutional right to amend it by voting and, quoting Lincoln, that the people have a revolutionary duty to overthrow that government.","sources":["s3"]},
-    "resist-oppression-despite-death": {"value":1,"rationale":"In a 1968 Yippie workshop speech he told organisers \"You be prepared to die to prove your point. You gotta die.\"","sources":["s5"]},
+    "resist-oppression-despite-death": {"value":0,"sources":["s5","s1"],"rationale":"A 1968 speech tells guerrilla-theatre organisers to be prepared to die to prove a point, while the book says revolution is not about suicide and a revolutionary's duty is to stay alive."},
     "resources-common-ownership": {"value":null,"sources":[],"rationale":""},
     "restore-past-order": {"value":null,"sources":[],"rationale":""},
     "restrict-conversion": {"value":null,"sources":[],"rationale":""},
@@ -600,7 +600,7 @@
     "socialism-one-country": {"value":null,"sources":[],"rationale":""},
     "socialized-care": {"value":null,"sources":[],"rationale":""},
     "socialized-markets": {"value":null,"sources":[],"rationale":""},
-    "soldiers-refuse-war": {"value":1,"rationale":"The book promotes underground G.I. papers opposing \"the war\" and gives soldiers advice on getting out of military service.","sources":["s1"]},
+    "soldiers-refuse-war": {"value":1,"sources":["s1"],"rationale":"The book urges soldiers to start underground G.I. papers with articles on the war and advice on getting out of military service."},
     "sovereign-above-law": {"value":null,"sources":[],"rationale":""},
     "sovereign-debt-cancellation": {"value":null,"sources":[],"rationale":""},
     "soviet-state-capitalist": {"value":null,"sources":[],"rationale":""},
@@ -700,5 +700,15 @@
       "auditedAt": "2026-12-27"
     }
   ],
-  "summary": "Abbie Hoffman was an American New Left activist and co-founder of the Youth International Party (the Yippies). In his own books, sworn testimony and interviews he favoured direct action, playful and leaderless protest, and the replacement of established institutions, and he rejected reform through electoral politics as a sufficient route to change. He was highly critical of politicians, the press and the state, and in later years he also spoke against nuclear power and for drug-law reform."
+  "summary": "Abbie Hoffman was an American New Left activist and co-founder of the Youth International Party (the Yippies). In his own books, sworn testimony and interviews he favoured direct action, playful and leaderless protest, and the replacement of established institutions, and he rejected reform through electoral politics as a sufficient route to change. He was highly critical of politicians, the press and the state, and in later years he also spoke against nuclear power and for drug-law reform.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-31",
+      "kept": 50,
+      "changed": 4,
+      "nulled": 0
+    }
+  ]
 }
