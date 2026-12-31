@@ -237,9 +237,31 @@ a.button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; 
   flex: 1; min-width: 0; font: 400 0.85rem var(--mono); padding: 0.7rem; border-radius: 6px;
   border: 1px solid var(--line); background: var(--surface); color: var(--ink);
 }
-.card-kind { border: 0; margin: 0; padding: 0; }
-.card-kind label { display: inline-flex; align-items: center; gap: 0.4rem; }
-.card-preview { width: 100%; max-width: 26rem; height: auto; display: block; border: 1px solid var(--line); border-radius: 12px; }
+/* Radios drawn as tabs over the card: arrow keys and screen readers work as for any radio group. */
+.card-kind { display: flex; border: 0; border-bottom: 1px solid var(--line); margin: 1.5rem 0 0; padding: 0; min-width: 0; }
+.card-kind label { position: relative; flex: 1; cursor: pointer; }
+.card-kind input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.card-kind span { display: block; padding: 0.85rem 0.5rem; margin-bottom: -1px; text-align: center; color: var(--muted); border-bottom: 3px solid transparent; font: 600 1rem/1 var(--display); }
+.card-kind label:hover span { color: var(--ink); }
+.card-kind input:checked + span { color: var(--ink); border-bottom-color: var(--accent); }
+.card-kind input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: -3px; border-radius: 6px; }
+.apart { width: 100%; border-collapse: collapse; }
+.apart th { font: 400 0.9rem/1.2 var(--body); color: var(--muted); padding: 0 0 0.5rem; }
+.apart td { border-top: 1px solid var(--line); padding: 0.7rem 0; vertical-align: middle; }
+.apart th + th, .apart td + td { width: 5.5rem; padding-left: 0.75rem; text-align: right; }
+.apart td + td { font: 500 1rem var(--mono); }
+.apart-answer { display: flex; gap: 0.6rem; align-items: center; }
+.apart-more summary { cursor: pointer; color: var(--accent); font: 600 0.95rem var(--display); padding: 0.6rem 0; }
+.apart-more summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+@media (max-width: 480px) {
+  .apart th { font-size: 0.8rem; }
+  .apart th + th, .apart td + td { width: 3.9rem; padding-left: 0.4rem; }
+  .apart td + td { font-size: 0.9rem; }
+}
+.card-figure { display: grid; gap: 0.9rem; }
+.card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+.card-note { flex: 1 1 14rem; }
+.card-preview { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 12px; }
 .map-pickers { font-size: 0.9rem; gap: 0.5rem 0.75rem; }
 .map-pickers select { max-width: 100%; min-width: 0; }
 
@@ -303,6 +325,12 @@ a.btn.big { padding: 1rem 1.5rem; font-size: 1.05rem; }
   width: 100%; height: auto; display: block; border-radius: 14px;
   box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 18px 40px -16px rgb(15 30 45 / 0.35);
   transform: rotate(-1deg); max-width: 24rem;
+}
+.hero-example .card-kind { width: 100%; max-width: 24rem; margin: 0 0 0.75rem; }
+/* Beside the text, the card fills its column, and both start at the top so switching cards doesn't move the text. */
+@media (min-width: 960px) {
+  .hero { align-items: start; }
+  .hero-example canvas, .hero-example .card-kind { max-width: none; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-example canvas { transform: none; } }
 .prose a { color: var(--accent); }
@@ -558,6 +586,11 @@ a.btn.big { padding: 1rem 1.5rem; font-size: 1.05rem; }
       </div>
       <figure class="hero-example">
         <span class="eyebrow">Example result</span>
+        <fieldset class="card-kind">
+          <legend class="visually-hidden">Example card</legend>
+          <label><input type="radio" name="example-kind" value="short" checked><span>Short card</span></label>
+          <label><input type="radio" name="example-kind" value="detailed"><span>Detailed card</span></label>
+        </fieldset>
         <canvas id="example-card" width="1080" height="1350" role="img" aria-label="An example result card"></canvas>
       </figure>
     </div>

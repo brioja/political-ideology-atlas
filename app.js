@@ -785,13 +785,6 @@ function shareOnSide(list, q, a) {
   for (const x of list) { const v = x.profile[q]; if (!v) continue; taking++; if (Math.sign(v) === Math.sign(a)) on++; }
   return taking ? on / taking : null;
 }
-// The answers the fewest of `list` share, at most `n`, each shared by under half of them.
-function setsApart(given, list, n = 4) {
-  return given.flatMap((a, q) => {
-    const share = a ? shareOnSide(list, q, a) : null;
-    return share != null && share < 0.5 ? [{ q, a, share }] : [];
-  }).sort((x, y) => x.share - y.share || Math.abs(y.a) - Math.abs(x.a)).slice(0, n);
-}
 
 function showResults(shared = null) {
   const given = shared || lastAnswers;
@@ -871,20 +864,21 @@ function showResults(shared = null) {
       </details></li>`;
   }).join("");
 
-  // What sets you apart (Brandon, 2026-11-14; people added 2026-12-31): your answers the fewest ideologies share,
-  // then the ones the fewest people share.
-  const apartList = (list, noun) => {
-    const items = setsApart(given, list);
-    return items.length ? `
-      <p class="muted small">${shared ? "Their" : "Your"} answers that the fewest ${noun} share.</p>
-      <ul class="iconed">${items.map((d) => `<li>${topicIcon(QUESTIONS[d.q])}<span><span class="who">${You}, ${stance(QUESTIONS[d.q], d.a).tag.toLowerCase()}:</span> ${statementLink(QUESTIONS[d.q], stance(QUESTIONS[d.q], d.a).text, shared ? null : [])}<br>
-        <span class="muted small">Shared by ${pct(d.share)} of ${noun} ${noun === "people" ? "who" : "that"} take a side.</span></span></li>`).join("")}</ul>` : "";
-  };
-  const apartIdeologies = apartList(model.ideologies, "ideologies"), apartPeople = apartList(PEOPLE_LIST, "people");
-  const apartSection = apartIdeologies || apartPeople ? `
+  // What sets you apart (Brandon, 2026-11-14): the same answers and figures as the detailed share card, so each one on
+  // the card can be found and opened here (2026-12-31).
+  // The rest that few of both share are under "Show more".
+  const apart = detailedApart({ given }, Infinity), CARD_ROWS = detailedApart({ given }).length;
+  const apartTable = (rows) => `
+      <table class="apart">
+        <thead><tr><th scope="col"><span class="visually-hidden">Answer</span></th><th scope="col">Ideologies</th><th scope="col">People</th></tr></thead>
+        <tbody>${rows.map((d) => `<tr><td><span class="apart-answer">${topicIcon(QUESTIONS[d.q])}<span>${statementLink(QUESTIONS[d.q], stance(QUESTIONS[d.q], d.a).text, shared ? null : [])}</span></span></td><td>${pct(d.ideologies)}</td><td>${pct(d.people)}</td></tr>`).join("")}</tbody>
+      </table>`;
+  const apartSection = apart.length ? `
     <section>
       <h2>What sets ${shared ? "them" : "you"} apart</h2>
-      ${apartIdeologies && apartPeople ? `<h3>From ideologies</h3>${apartIdeologies}<h3>From people</h3>${apartPeople}` : apartIdeologies || apartPeople}
+      <p class="muted small">How many ideologies and people share each of ${shared ? "their" : "your"} least common answers, out of those that take a side.</p>
+      ${apartTable(apart.slice(0, CARD_ROWS))}
+      ${apart.length > CARD_ROWS ? `<details class="apart-more"><summary>Show ${apart.length - CARD_ROWS} more</summary>${apartTable(apart.slice(CARD_ROWS))}</details>` : ""}
     </section>` : "";
 
   // Opposites (Brandon, 2026-11-14): the ideology and the person furthest away on the dividing lines, each with
@@ -1008,19 +1002,19 @@ function showResults(shared = null) {
         <button class="primary" id="copy-link">Copy link</button>
         <button id="native-share" hidden>Share…</button>
       </div>
-      <fieldset class="row card-kind">
+      <span class="muted" id="share-status" role="status"></span>
+      <fieldset class="card-kind">
         <legend class="visually-hidden">Image</legend>
-        <label><input type="radio" name="card-kind" value="short" checked> Short card</label>
-        <label><input type="radio" name="card-kind" value="detailed"> Detailed card</label>
+        <label><input type="radio" name="card-kind" value="short" checked><span>Short card</span></label>
+        <label><input type="radio" name="card-kind" value="detailed"><span>Detailed card</span></label>
       </fieldset>
-      <div class="row">
-        <button id="save-image">Save image</button>
-        <button id="share-image" hidden>Share image…</button>
-        <span class="muted" id="share-status" role="status"></span>
-      </div>
-      <figure>
+      <figure class="card-figure">
         <canvas id="card" class="card-preview" width="1080" height="1350" aria-label="Shareable image of ${your} result"></canvas>
-        <figcaption id="card-note"></figcaption>
+        <figcaption class="card-actions">
+          <span class="card-note"><span id="card-note"></span> <span id="card-status" role="status"></span></span>
+          <button id="save-image">Save image</button>
+          <button id="share-image" hidden>Share image…</button>
+        </figcaption>
       </figure>
       <p class="support-line">Enjoyed it? The test is free, ad-free and doesn't track you. <a href="https://ko-fi.com/sibshops" target="_blank" rel="noopener">Support it on Ko-fi ♥</a></p>
     </section>
@@ -1197,7 +1191,7 @@ function setUpSharing(given, ranked, you, shared, answered) {
     ready = m; shareBtn.disabled = false;
     shareBtn.hidden = !(navigator.canShare && navigator.canShare({ files: m.files }));
   };
-  document.querySelectorAll('input[name="card-kind"]').forEach((r) => r.addEventListener("change", () => { status.textContent = ""; show(r.value); }));
+  document.querySelectorAll('input[name="card-kind"]').forEach((r) => r.addEventListener("change", () => { $("card-status").textContent = ""; show(r.value); }));
   show("short");
   // The phone's share sheet with the image and a line of text the app pre-fills (the site, not the answers).
   const text = `${shared ? "" : "I got "}${ranked[0].name} on ${location.origin}`; // the scheme makes chat apps link it
@@ -1208,7 +1202,7 @@ function setUpSharing(given, ranked, you, shared, answered) {
     a.download = KINDS[k].file;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    status.textContent = "Image saved.";
+    $("card-status").textContent = "Image saved.";
   });
 }
 
@@ -1731,14 +1725,14 @@ function detailedCardAlt(result) {
     `Below that, your place on ${REAL_LINES} dividing lines${n ? `, and ${n} answers that set you apart` : ""}.`;
 }
 
-// The answers under half of both ideologies and people share, at most six, lowest total of the two shares first
+// The answers under half of both ideologies and people share, at most `n`, lowest total of the two shares first
 // (Brandon, 2026-12-31), so every row has both figures.
-function detailedApart({ given }) {
+function detailedApart({ given }, n = 6) {
   return given.flatMap((a, q) => {
     if (!a) return [];
     const ideologies = shareOnSide(model.ideologies, q, a), people = shareOnSide(PEOPLE_LIST, q, a);
     return ideologies != null && people != null && Math.max(ideologies, people) < 0.5 ? [{ q, a, ideologies, people }] : [];
-  }).sort((x, y) => (x.ideologies + x.people) - (y.ideologies + y.people)).slice(0, 6);
+  }).sort((x, y) => (x.ideologies + x.people) - (y.ideologies + y.people)).slice(0, n);
 }
 
 // The detailed share image (1500 wide, as tall as it needs), for places where people open the image: the closest
@@ -1755,9 +1749,9 @@ async function drawDetailedCard(canvas, result, site = `${location.host}${locati
   const font = (weight, size, family) => { ctx.font = `${weight} ${size}px ${CARD_FONTS[family]}`; };
 
   // Measured first, since the card's height depends on them.
-  const apart = detailedApart(result), PCT_W = 150, APART_LH = 34;
+  const apart = detailedApart(result), PCT_W = 150, APART_LH = 34, EMOJI_W = 48;
   font(400, 27, "body");
-  const apartLines = apart.map((d) => wrapLines(ctx, stance(QUESTIONS[d.q], d.a).text, W - PAD * 2 - IN * 2 - PCT_W * 2 - 20, 2));
+  const apartLines = apart.map((d) => wrapLines(ctx, stance(QUESTIONS[d.q], d.a).text, W - PAD * 2 - IN * 2 - PCT_W * 2 - EMOJI_W - 20, 2));
   const LINE_H = 47, perCol = Math.ceil(REAL_LINES / 2);
   const topH = people.length ? 640 : 300, linesH = 122 + perCol * LINE_H;
   const apartH = apart.length ? 100 + apartLines.reduce((t, l) => t + l.length * APART_LH + 24, 0) : 0;
@@ -1808,6 +1802,12 @@ async function drawDetailedCard(canvas, result, site = `${location.host}${locati
   }
   ctx.fillStyle = "#ffffff"; font(500, 27, "mono");
   ctx.fillText(`Your closest ideology · based on ${result.answered} answers`.toUpperCase(), PAD, 78);
+  if (result.example) { // marked as on the short card, so a screenshot isn't taken for someone's result
+    font(600, 26, "mono");
+    const w = ctx.measureText("EXAMPLE").width + 36;
+    ctx.beginPath(); ctx.roundRect(W - PAD - w, 46, w, 46, 23); ctx.fill();
+    ctx.fillStyle = color; ctx.fillText("EXAMPLE", W - PAD - w + 18, 78); ctx.fillStyle = "#ffffff";
+  }
   font(700, 88, "display");
   const matchW = ctx.measureText(pct(top.similarity)).width;
   right(pct(top.similarity), W - PAD, 222);
@@ -1895,7 +1895,8 @@ async function drawDetailedCard(canvas, result, site = `${location.host}${locati
       const h = apartLines[i].length * APART_LH + 24, mid = ty + h / 2;
       ctx.fillStyle = CARD.line; ctx.fillRect(PAD + IN, ty, W - PAD * 2 - IN * 2, 1.5);
       ctx.fillStyle = CARD.ink; font(400, 27, "body");
-      apartLines[i].forEach((l, n) => ctx.fillText(l, PAD + IN, ty + 40 + n * APART_LH));
+      ctx.fillText(QUESTIONS[d.q].icon || "•", PAD + IN, mid + 10); // the emoji the results page shows beside it
+      apartLines[i].forEach((l, n) => ctx.fillText(l, PAD + IN + EMOJI_W, ty + 40 + n * APART_LH));
       font(500, 28, "mono"); right(pct(d.ideologies), end - PCT_W, mid + 10); right(pct(d.people), end, mid + 10);
       ty += h;
     });
@@ -2141,7 +2142,26 @@ function drawExampleNow() {
   const [code, answered] = EXAMPLES[Math.floor(Math.random() * EXAMPLES.length)];
   const sample = decodeAnswers(code);
   const { you, ranked } = match(model, sample);
-  drawShareCard($("example-card"), { you, ranked, people: cardPeople(sample, (p) => !p.living), answered, example: true });
+  const past = PEOPLE_LIST.filter((p) => !p.living);
+  const result = { you, ranked, people: cardPeople(sample, (p) => !p.living), answered, example: true };
+  // The same two cards as the results page, on tabs. The detailed one is drawn when first asked for, on its own canvas.
+  const canvas = $("example-card"), made = {};
+  const make = { short: async (c) => { await drawShareCard(c, result); return shareCardAlt(result); },
+    detailed: async (c) => {
+      const detailed = { ...result, given: sample, spread: lineSpread(model, sample), oppositePerson: past.length ? matchPeople(model, sample, past).at(-1) : null };
+      await drawDetailedCard(c, detailed); return detailedCardAlt(detailed);
+    } };
+  const chosen = () => document.querySelector('input[name="example-kind"]:checked').value;
+  const show = async () => {
+    const kind = chosen();
+    const { c, alt } = await (made[kind] = made[kind] || (async () => { const c = document.createElement("canvas"); return { alt: await make[kind](c), c }; })());
+    if (chosen() !== kind) return;
+    canvas.width = c.width; canvas.height = c.height;
+    canvas.getContext("2d").drawImage(c, 0, 0);
+    canvas.setAttribute("aria-label", alt);
+  };
+  document.querySelectorAll('input[name="example-kind"]').forEach((r) => r.addEventListener("change", show));
+  show();
 }
 
 // ---------- Explore ----------
