@@ -268,7 +268,7 @@
     "customary-chiefs-lawmaking": {"value":null,"sources":[],"rationale":""},
     "cut-consumption-tax": {"value":null,"sources":[],"rationale":""},
     "death-penalty": {"value":-2,"rationale":"As Foreign Secretary he told the Commons \"The UK opposes the death penalty in all respects\" and that \"Our position is long standing, it is principled and it will not change\"; this is government policy he stated himself, so the death penalty is opposed.","sources":["s19"]},
-    "decent-living-guarantee": {"value":-2,"rationale":"He calls welfare spending excessive, rejects dependency as a way of life and advocates getting recipients into work.","sources":["s3"],"auditor":"claude-opus-5-5"},
+    "decent-living-guarantee": {"value":-1,"sources":["s2","s3"],"rationale":"He says government should help those who need it and that welfare was meant to be a safety net, while calling for smaller welfare spending; this is disagreement, not strong disagreement."},
     "decide-locally": {"value":1,"rationale":"He names local empowerment and local consent as foundations for environmental policymaking.","sources":["s14"]},
     "defeat-communism": {"value":null,"sources":[],"rationale":""},
     "defeat-own-government-war": {"value":null,"sources":[],"rationale":""},
@@ -303,7 +303,7 @@
     "drastic-climate-action": {"value":1,"rationale":"As Foreign Secretary he said the need for climate action has never been more urgent and that the government had committed £11.6 billion to climate finance and net zero by 2050.","sources":["s13"]},
     "duties-before-rights": {"value":null,"sources":[],"rationale":""},
     "dynastic-succession": {"value":null,"sources":[],"rationale":""},
-    "economic-freedom": {"value":1,"rationale":"Backs \"Support for free trade and free markets, respect for individual choice\" as the basis of conservative policy (s14), and in s2 favours \"harnessing the power of the private sector instead of fleeing from it\". He backs economic choice, but does not tie it to political freedom, so +1.","sources":["s14","s2"]},
+    "economic-freedom": {"value":null,"sources":[],"rationale":""},
     "economic-self-sufficiency": {"value":null,"sources":[],"rationale":""},
     "economy-in-majority-hands": {"value":null,"sources":[],"rationale":""},
     "educated-out-of-touch": {"value":null,"sources":[],"rationale":""},
@@ -383,7 +383,7 @@
     "homeland-cultural-centre": {"value":null,"sources":[],"rationale":""},
     "homeland-spiritual-bond": {"value":null,"sources":[],"rationale":""},
     "homestead-ownership": {"value":null,"sources":[],"rationale":""},
-    "human-caused-global-warming": {"value":2,"rationale":"He says the UK \"pledged to reach net zero by 2050\" (SIDS speech), and in the Mansion House China speech says \"whether or not China cuts its carbon emissions will probably make the difference between our planet avoiding the worst ravages of climate change\". Net-zero pledges and the emphasis on cutting emissions presuppose that human emissions drive current warming; the source does not state it in those words.","sources":["s13","s10"]},
+    "human-caused-global-warming": {"value":1,"sources":["s10"],"rationale":"The speech says whether China cuts its carbon emissions will probably decide if the planet avoids the worst of climate change. It ties climate change to emissions but does not compare human and natural causes, so agreement is only mild."},
     "human-decline-since-golden-age": {"value":null,"sources":[],"rationale":""},
     "human-enhancement": {"value":null,"sources":[],"rationale":""},
     "humans-entitled-to-use-animals": {"value":null,"sources":[],"rationale":""},
@@ -408,7 +408,7 @@
     "interest-free-mutual-credit": {"value":null,"sources":[],"rationale":""},
     "interfaith-marriage-restriction": {"value":null,"sources":[],"rationale":""},
     "internal-colonialism": {"value":null,"sources":[],"rationale":""},
-    "international-criminal-courts": {"value":1,"rationale":"Written answer on Tigray: \"the UK worked with partners to refer the situation to the International Criminal Court (ICC)\". He backs ICC accountability for atrocities, but the answer concerns referring a situation, not trial of named political leaders.","sources":["s6"]},
+    "international-criminal-courts": {"value":1,"sources":["s6"],"rationale":"His written answer on Ukraine says the UK worked with partners to refer the situation to the International Criminal Court and supports the ICC. The answer does not concern trial of named political leaders, and it does not mention Tigray."},
     "internet-shutdowns": {"value":null,"sources":[],"rationale":""},
     "intersecting-oppressions": {"value":null,"sources":[],"rationale":""},
     "intervene-in-bloc": {"value":null,"sources":[],"rationale":""},
@@ -720,7 +720,7 @@
     "technology-design-reflects-political-interests": {"value":null,"sources":[],"rationale":""},
     "term-limits": {"value":null,"sources":[],"rationale":""},
     "territorial-expansion": {"value":-2,"rationale":"He rejects powerful countries invading weaker neighbors and defends sovereign territorial integrity.","sources":["s10"]},
-    "torture-always-illegal": {"value":2,"rationale":"Mansion House China speech: he says \"we have core interests too, and one of them is to promote the kind of world that we want to live in, where people everywhere have a universal human right to be treated with dignity, free from torture\". The statement is about a domestic blanket ban; his stated view is that freedom from torture is a universal right, which UK law reflects.","sources":["s10"]},
+    "torture-always-illegal": {"value":2,"sources":["s10"],"rationale":"He states that people everywhere have a universal human right to be free from torture, and that torture is wrong whoever it is inflicted upon. The speech does not address domestic law."},
     "total-state": {"value":-2,"rationale":"He calls for opposing Labour's state creep and says the size of the state must be reduced, which excludes the state directing every area of life.","sources":["s2","s3"]},
     "totalitarianisms-equivalent": {"value":null,"sources":[],"rationale":""},
     "trade-labor-env-standards": {"value":null,"sources":[],"rationale":""},
@@ -787,5 +787,15 @@
     }
   ],
   "rules": 8,
-  "summary": "British Conservative MP who served as Foreign Secretary (2022-23) and Home Secretary (2023-24). His saved statements favour free markets, lower taxes, deregulation and a reduced state, tighter immigration control, security powers and a retained nuclear deterrent, and he has opposed lowering the voting age to 16 and voted against the assisted-dying bill at Third Reading. His record on social and cultural questions is thinner in the saved sources, and most of the statements in this audit are not settled by them."
+  "summary": "British Conservative MP who served as Foreign Secretary (2022-23) and Home Secretary (2023-24). His saved statements favour free markets, lower taxes, deregulation and a reduced state, tighter immigration control, security powers and a retained nuclear deterrent, and he has opposed lowering the voting age to 16 and voted against the assisted-dying bill at Third Reading. His record on social and cultural questions is thinner in the saved sources, and most of the statements in this audit are not settled by them.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-31",
+      "kept": 56,
+      "changed": 4,
+      "nulled": 1
+    }
+  ]
 }
