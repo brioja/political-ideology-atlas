@@ -300,7 +300,7 @@
     "labour-priority-over-capital": {"value":null,"sources":[],"rationale":""},
     "labour-theory-of-value": {"value":null,"sources":[],"rationale":""},
     "land-redistribution": {"value":null,"sources":[],"rationale":""},
-    "land-use-tenure": {"value":1,"rationale":"In the Wealth passage of the Bible section, ownership of farm land \"is relative, provisional; it is more an occupancy than a possessing\".","sources":["s1"]},
+    "land-use-tenure": {"value":null,"sources":[],"rationale":""},
     "land-value-tax": {"value":null,"sources":[],"rationale":""},
     "language-defines-nation": {"value":null,"sources":[],"rationale":""},
     "laws-from-scripture": {"value":null,"sources":[],"rationale":""},
@@ -416,7 +416,7 @@
     "political-borders-follow-ecosystems": {"value":null,"sources":[],"rationale":""},
     "political-decisions-consensus": {"value":null,"sources":[],"rationale":""},
     "political-elite-corrupt": {"value":null,"sources":[],"rationale":""},
-    "political-violence-legitimate": {"value":-1,"rationale":"The New Testament passage in the Bible section warns that \"all those who take the sword will perish by the sword\"; the sources do not state a general position on political violence.","sources":["s1"]},
+    "political-violence-legitimate": {"value":-1,"sources":["s1"],"rationale":"The Bible section says the New Testament warns that all who take the sword will perish by the sword, and that the Bible champions peace without end; this leans against violence as a means, not on every use of force."},
     "politics-spiritual-struggle": {"value":null,"sources":[],"rationale":""},
     "pollution-taxes": {"value":null,"sources":[],"rationale":""},
     "pollution-tort-liability": {"value":null,"sources":[],"rationale":""},
@@ -600,7 +600,7 @@
     "term-limits": {"value":null,"sources":[],"rationale":""},
     "territorial-expansion": {"value":null,"sources":[],"rationale":""},
     "torture-always-illegal": {"value":null,"sources":[],"rationale":""},
-    "total-state": {"value":-1,"rationale":"The Medieval section says the state is \"natural and autonomous\" with its \"sovereignty was limited by natural law\"; the sources do not address a state directing every area of life.","sources":["s1"]},
+    "total-state": {"value":-1,"sources":["s1"],"rationale":"St Thomas held that the state's sovereignty is limited by natural law and, in religious matters, by ecclesiastical authority, so it does not extend to directing every area of life."},
     "totalitarianisms-equivalent": {"value":null,"sources":[],"rationale":""},
     "trade-labor-env-standards": {"value":null,"sources":[],"rationale":""},
     "trade-surplus": {"value":null,"sources":[],"rationale":""},
@@ -736,6 +736,14 @@
       "kept": 3,
       "changed": 1,
       "nulled": 0
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-31",
+      "kept": 49,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
