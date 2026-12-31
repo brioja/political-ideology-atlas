@@ -291,7 +291,7 @@
     "elective-rulers": {"value":null,"sources":[],"rationale":""},
     "elite-replacement": {"value":null,"sources":[],"rationale":""},
     "emergency-suspend-protections": {"value":2,"rationale":"Musharraf, as army chief and president, suspended the constitution and declared an emergency on 3 November 2007, and the record shows the emergency was used to suppress opponents and the judiciary.","sources":["s5","s6"]},
-    "empower-international-orgs": {"value":1,"rationale":"He says the UN \"must be strengthened\" (s11) and that \"Resolutions of the United Nations, especially the Security Council's decisions, must be implemented\" (s12); he does not explicitly call for UN enforcement powers over states.","sources":["s11","s12"]},
+    "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
     "end-colonial-rule": {"value":2,"rationale":"In his 2002 UN address he defends the just struggle of a people for self-determination and liberation from colonial or foreign occupation.","sources":["s2"]},
     "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
@@ -439,7 +439,7 @@
     "men-more-spouses": {"value":null,"sources":[],"rationale":""},
     "military-force-beyond-defence": {"value":null,"sources":[],"rationale":""},
     "military-force-for-human-rights": {"value":null,"sources":[],"rationale":""},
-    "military-guardian-role": {"value":1,"rationale":"The 2002 LFO created a National Security Council with a role in governance, which Human Rights Watch and the Crisis Group describe as institutionalising the army's role; he held the army chief post alongside the presidency.","sources":["s3","s4"]},
+    "military-guardian-role": {"value":-1,"sources":["s5","s3"],"rationale":"Human Rights Watch reports that the army chief suspended the constitution in November 2007, a direct act against the constitutional order; the 2002 amendments only formalised the army's role in governance, which is not guardianship of the constitution, so the record points against the statement."},
     "military-organisation-revolutionary-party": {"value":null,"sources":[],"rationale":""},
     "military-superiority": {"value":null,"sources":[],"rationale":""},
     "minority-conspiracy": {"value":null,"sources":[],"rationale":""},
@@ -604,7 +604,7 @@
     "rent-control": {"value":null,"sources":[],"rationale":""},
     "replace-appointed-officials": {"value":null,"sources":[],"rationale":""},
     "representatives-worker-pay": {"value":null,"sources":[],"rationale":""},
-    "reserved-seats-excluded-groups": {"value":2,"rationale":"The 2001 local government system, set up under Musharraf, reserved one third of seats for women and quotas for peasants and workers, as Dawn reports, and the 2002 order reintroduced reserved seats for women in the National Assembly, as HRW reports.","sources":["s3","s10"]},
+    "reserved-seats-excluded-groups": {"value":2,"sources":["s10","s3"],"rationale":"Dawn reports women's representation under the 2001 local government system was 33 per cent, and Human Rights Watch reports that reserved seats for women were reintroduced in the National Assembly in 2002; the source does not say the 2001 system reserved quotas for peasants and workers."},
     "residents-only-property": {"value":null,"sources":[],"rationale":""},
     "resist-lawless-ruler": {"value":null,"sources":[],"rationale":""},
     "resist-oppression-despite-death": {"value":null,"sources":[],"rationale":""},
@@ -799,5 +799,15 @@
       "auditedAt": "2026-12-22"
     }
   ],
-  "summary": "Pakistani army general who took power in a 1999 coup and ruled as chief executive, then president, until his resignation in 2008. His record combines economic liberalisation and an 'enlightened moderation' stance toward Islam with the 2002 referendum and presidential powers that restored the dissolution power, and the November 2007 emergency that removed judges. His UN General Assembly speeches stress Kashmir, Palestine, aid, debt relief and nuclear deterrence."
+  "summary": "Pakistani army general who took power in a 1999 coup and ruled as chief executive, then president, until his resignation in 2008. His record combines economic liberalisation and an 'enlightened moderation' stance toward Islam with the 2002 referendum and presidential powers that restored the dissolution power, and the November 2007 emergency that removed judges. His UN General Assembly speeches stress Kashmir, Palestine, aid, debt relief and nuclear deterrence.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-31",
+      "kept": 47,
+      "changed": 2,
+      "nulled": 1
+    }
+  ]
 }
