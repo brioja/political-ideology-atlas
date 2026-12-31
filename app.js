@@ -778,11 +778,12 @@ function sideShare(q, a) {
 }
 
 // How many of `list` (ideologies or people) are on the same side of statement q as answer a, as a share of those that
-// take a side on it (so a statement few answer doesn't look rare). Null when under a quarter of them do.
+// take a side on it. Null when none do. No minimum of them (Brandon, 2026-12-31): few answers rest on a handful, and a
+// quarter of the list, tried first, hid about two thirds of the least shared ones.
 function shareOnSide(list, q, a) {
   let on = 0, taking = 0;
   for (const x of list) { const v = x.profile[q]; if (!v) continue; taking++; if (Math.sign(v) === Math.sign(a)) on++; }
-  return taking && taking >= list.length / 4 ? on / taking : null;
+  return taking ? on / taking : null;
 }
 // The answers the fewest of `list` share, at most `n`, each shared by under half of them.
 function setsApart(given, list, n = 4) {
