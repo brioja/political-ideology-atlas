@@ -9,14 +9,6 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Equity_feminism",
   "sources": [
     {
-      "id": "s4",
-      "kind": "scholarly",
-      "title": "Can Feminism Be Rescued?",
-      "author": "Charlotte Allen, Law & Liberty, 2014",
-      "url": "https://lawliberty.org/can-feminism-be-rescued/",
-      "usedFor": "Commentary on Sommers's Freedom Feminism, with her account of equity feminism, quotas and differences in temperament and desires."
-    },
-    {
       "id": "s5",
       "kind": "reference",
       "title": "Liberal Feminism",
@@ -82,7 +74,7 @@
     "central-bank-independence": {"value":null,"rationale":"","sources":[]},
     "central-planning": {"value":null,"rationale":"","sources":[]},
     "change-traditions-that-no-longer-suit": {"value":null,"rationale":"","sources":[]},
-    "character-from-environment": {"value":-1,"rationale":"Sommers faults gender feminism for denying innate differences in temperament and desires (s4); equity feminists accept both nature and nurture.","sources":["s4"]},
+    "character-from-environment": {"value":null,"sources":[],"rationale":""},
     "charity-over-state-aid": {"value":null,"rationale":"","sources":[]},
     "church-by-bishops": {"value":null,"rationale":"","sources":[]},
     "citizens-assembly": {"value":null,"rationale":"","sources":[]},
@@ -163,7 +155,7 @@
     "dominated-front": {"value":null,"rationale":"","sources":[]},
     "domination-women-nature": {"value":null,"rationale":"","sources":[]},
     "drastic-climate-action": {"value":null,"rationale":"","sources":[]},
-    "duties-before-rights": {"value":-2,"rationale":"The SEP says the state's exclusive role is to protect rights against coercive interference, so duties to the community do not come before individual rights.","sources":["s5"]},
+    "duties-before-rights": {"value":-2,"sources":["s5"],"rationale":"The SEP says socially conservative equity feminists hold that individuals' political rights derive from their status as self-owners, while political conservatives derive them from membership in communities, so community membership does not come before individual rights."},
     "dynastic-succession": {"value":null,"rationale":"","sources":[]},
     "economic-freedom": {"value":null,"rationale":"","sources":[]},
     "economic-self-sufficiency": {"value":null,"rationale":"","sources":[]},
@@ -234,7 +226,7 @@
     "government-production-fills-gaps": {"value":-1,"sources":["s5"],"rationale":"The SEP says the state's role is exclusively to protect citizens' rights and that classical-liberal feminists oppose welfare state programs. It does not discuss government production itself, so the answer is -1."},
     "gradual-change": {"value":null,"rationale":"","sources":[]},
     "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
-    "harm-principle": {"value":1,"rationale":"The SEP says the state's role is exclusively to protect citizens from coercive interference; that is narrower than preventing any harm to others.","sources":["s5"]},
+    "harm-principle": {"value":2,"sources":["s5"],"rationale":"The SEP says the state's role is exclusively to protect citizens from coercive interference by protecting their rights, which limits state restriction to preventing harm to others."},
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
     "hereditarian-race": {"value":null,"rationale":"","sources":[]},
@@ -413,7 +405,7 @@
     "power-shapes-accepted-knowledge": {"value":null,"rationale":"","sources":[]},
     "power-sharing-divided-societies": {"value":null,"rationale":"","sources":[]},
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
-    "premarital-sex": {"value":2,"rationale":"The SEP lists the right to engage in sexual activity of one's choosing, including sexual autonomy for women, among classical-liberal feminist rights.","sources":["s5"]},
+    "premarital-sex": {"value":1,"sources":["s5"],"rationale":"The SEP lists sexual activity of one's choosing among women's rights against state interference, but socially conservative equity feminists say society should discourage disfavored ways of life, so the support is only moderate."},
     "preserve-contested-monuments": {"value":null,"rationale":"","sources":[]},
     "preserve-national-culture": {"value":null,"rationale":"","sources":[]},
     "press-owned-by-wealth": {"value":null,"rationale":"","sources":[]},
@@ -428,7 +420,7 @@
     "promote-democracy-abroad": {"value":null,"rationale":"","sources":[]},
     "promote-ethnic-return-migration": {"value":null,"rationale":"","sources":[]},
     "promulgated-standing-laws": {"value":null,"rationale":"","sources":[]},
-    "pronatalist-incentives": {"value":-1,"rationale":"The SEP says the law should not create incentives for adherence to traditional values, and equity feminists hold the state should not do so for family forms.","sources":["s5"]},
+    "pronatalist-incentives": {"value":-1,"sources":["s5"],"rationale":"The SEP says classical-liberal feminists oppose welfare state programs and that criminal or civil law should not create incentives for adherence to traditional values; it does not address childbearing incentives directly."},
     "property-franchise": {"value":null,"rationale":"","sources":[]},
     "property-fundamental": {"value":2,"rationale":"The SEP lists freedom to acquire, control and transfer property among the rights of the freedom from coercive interference that the state must protect.","sources":["s5"]},
     "property-sabotage-justified": {"value":null,"rationale":"","sources":[]},
@@ -473,7 +465,7 @@
     "reinterpret-religion": {"value":null,"rationale":"","sources":[]},
     "religion-from-peoples-character": {"value":null,"rationale":"","sources":[]},
     "religion-illusion": {"value":null,"rationale":"","sources":[]},
-    "religion-oppresses-women": {"value":-1,"rationale":"The SEP says equity feminists locate the oppression of women in the state rather than the culture, so religion oppresses women only where the law enforces it.","sources":["s5"]},
+    "religion-oppresses-women": {"value":-2,"sources":["s5"],"rationale":"The SEP says that in societies like the United States the only morally significant source of oppression of women is the state, and that a religious tradition subordinates women in law only when the state enforces it."},
     "religions-one-truth": {"value":null,"rationale":"","sources":[]},
     "religious-dress-in-state": {"value":null,"rationale":"","sources":[]},
     "religious-equal-recognition": {"value":null,"rationale":"","sources":[]},
@@ -686,6 +678,14 @@
       "kept": 2,
       "changed": 2,
       "nulled": 2
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-31",
+      "kept": 43,
+      "changed": 5,
+      "nulled": 1
     }
   ],
   "passes": [
