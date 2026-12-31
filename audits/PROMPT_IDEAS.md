@@ -25,9 +25,10 @@ Wikipedia article and check. Skip the
 full audit if the entry is:
 - something that has ideas but isn't a set of ideas: a person (`PERSON`), a political party (`PARTY`),
   an organization (`ORGANIZATION`), a state or a group of states such as a bloc or a category of countries (`STATES`), a government body such as "the Government of
-  France" (`GOVERNMENT_BODY`; a form of government such as totalitarianism is a set of ideas), or an event
+  France" (`GOVERNMENT_BODY`; a form of government such as totalitarianism is a set of ideas), an event
   such as a war, revolution, election, battle or protest, or a history of events such as the history of a people,
-  a movement or a country (`EVENT`); or
+  a movement or a country (`EVENT`), or a claim that a hidden group or network secretly holds power or carries out
+  a plot (`HIDDEN_POWER_CLAIM`; the policies its believers or authors want are their own, not part of the claim); or
 - something with no political ideas of what society should be (`DOES_NOT_INCLUDE_IDEAS`). Decide this by trying:
   go through the statements and look for answers in its defining sources and in its critics, since each view a
   critic argues against is a view it holds. Two answerable statements make a set of
@@ -39,7 +40,7 @@ Then write only this to `audits/profiles/{{id}}.json` and stop (the validator ac
 {
   "id": "{{id}}",
   "name": "{{name}}",
-  "notIdeasOfWhatSocietyShouldBe": { "reason": "PERSON | PARTY | ORGANIZATION | STATES | GOVERNMENT_BODY | EVENT | DOES_NOT_INCLUDE_IDEAS", "explanation": "One or two sentences on why." },
+  "notIdeasOfWhatSocietyShouldBe": { "reason": "PERSON | PARTY | ORGANIZATION | STATES | GOVERNMENT_BODY | EVENT | HIDDEN_POWER_CLAIM | DOES_NOT_INCLUDE_IDEAS", "explanation": "One or two sentences on why." },
   "sources": [{ "id": "s1", "kind": "reference", "title": "…", "url": "https://… (a page you opened)" }]
 }
 ```

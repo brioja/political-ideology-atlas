@@ -53,8 +53,9 @@ audit order.
 The audit (`audits/PROMPT_IDEAS.md`) records `notIdeasOfWhatSocietyShouldBe` instead of answers if the entry is:
 
 - **something that has ideas but isn't a set of ideas:** a person, party, organization, state or group of states,
-  government body (not a form of government) or event (`notIdeasOfWhatSocietyShouldBe.reason` PERSON, PARTY,
-  ORGANIZATION, STATES, GOVERNMENT_BODY, EVENT). An entry on one person's views ("Political positions of …",
+  government body (not a form of government), event, or claim that a hidden group or network secretly holds power or
+  carries out a plot (`notIdeasOfWhatSocietyShouldBe.reason` PERSON, PARTY, ORGANIZATION, STATES, GOVERNMENT_BODY,
+  EVENT, HIDDEN_POWER_CLAIM). The policies the believers or authors of such a claim want are their own, not part of it. An entry on one person's views ("Political positions of …",
   "Political views of …", "Political philosophy of …", "Religious views of …") is PERSON by its title, checked
   in code (`scripts/lib.js` notIdeasByTitle) without an audit, and a "History of …" or "Economic history of …" entry
   is EVENT the same way: the people side audits that person. An ideology named
