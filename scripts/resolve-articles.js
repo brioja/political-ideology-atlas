@@ -26,13 +26,15 @@ const lib = require("./lib");
 const OUT = path.join(lib.ROOT, "audits", "wikipedia-articles.json");
 // A sidebar or navbox in the lead (a series box: "Part of a series on Nazism") lists other topics, their names tagged
 // with a language too: none is the article's own name (nazi-eugenics, 2026-12-05: Sturmabteilung, Kristallnacht and
-// Mein Kampf were given as its German names). Each such table or div is cut, nested ones with it.
+// Mein Kampf were given as its German names). Each such table or div is cut, nested ones with it. So is a picture with
+// its caption (italian-fascism-and-racism, 2026-12-30: the newspaper on the picture, "Corriere della Sera", was given
+// as a name, so any source naming the paper would have been tied).
 function leadWithoutSidebars(lead) {
-  const open = /<(table|div)\b[^>]*\bclass="[^"]*\b(?:sidebar|navbox|vertical-navbox)\b[^"]*"[^>]*>/gi;
+  const open = /<(?:(figure)\b[^>]*>|(table|div)\b[^>]*\bclass="[^"]*\b(?:sidebar|navbox|vertical-navbox|infobox-caption|thumbcaption)\b[^"]*"[^>]*>)/gi;
   let out = "", at = 0, m;
   while ((m = open.exec(lead))) {
     if (m.index < at) continue;
-    const tag = m[1].toLowerCase(), re = new RegExp(`<(/?)${tag}\\b[^>]*>`, "gi");
+    const tag = (m[1] || m[2]).toLowerCase(), re = new RegExp(`<(/?)${tag}\\b[^>]*>`, "gi");
     re.lastIndex = m.index; let depth = 0, end = lead.length, t;
     while ((t = re.exec(lead))) { depth += t[1] ? -1 : 1; if (!depth) { end = re.lastIndex; break; } }
     out += lead.slice(at, m.index); at = end; open.lastIndex = end;

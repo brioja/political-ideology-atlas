@@ -53,9 +53,12 @@ function checker(id, draft, corpusFile) {
       return whys.some((w) => !w) ? null : ids.map((x, k) => `${x}: ${whys[k]}`).join("; ");
     }
     const why = savedCheck(sid, quote);
-    if (!why || !corpusText || /^not a source|^quote missing/.test(why)) return why;
-    if (quoteIn(corpusText, quoteNorm(quote))) { fromCorpus.add(quote); return null; }
-    return `${why} (nor in the corpus records you looked up)`;
+    if (!why || !corpusFile || /^not a source|^quote missing/.test(why)) return why;
+    if (corpusText && quoteIn(corpusText, quoteNorm(quote))) { fromCorpus.add(quote); return null; }
+    // A dataset's page never holds the speech: say what does (anthony-albanese, silvio-berlusconi, 2026-12-30).
+    const url = /^https?:\/\//.test(sid) ? sid : ((draft.sources || []).find((s) => s.id === sid) || {}).url || "";
+    const dataset = /dataverse|10\.7910\/DVN|10\.5281\/zenodo|zenodo\.org\/records?\/\d+\/?$/i.test(url);
+    return `${why}${corpusText ? " (nor in the corpus records you looked up)" : ""}${dataset ? "; this source is a dataset, saved only as its landing page: look the speech up with the corpus tool (speaker, a word of the quote, its date), then check the quote again" : ""}`;
   };
   check.fromCorpus = fromCorpus;
   const savedCheck = (sid, quote) => {
