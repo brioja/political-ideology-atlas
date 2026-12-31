@@ -961,7 +961,7 @@ function showResults(shared = null) {
       <h2>Why ${you_} matched</h2>
       <div class="diffs">
         <div class="stack"><h3>${You} agree on ${statements(agreeAll.length)}</h3><ul class="iconed">${agree.map((d) => `<li>${topicIcon(QUESTIONS[d.q])}<span>${statementLink(QUESTIONS[d.q], stance(QUESTIONS[d.q], d.a).text, linkKey(top))}</span></li>`).join("") || "<li class='muted'>No exact matches on strong views.</li>"}</ul></div>
-        <div class="stack"><h3>${You} part ways on ${statements(disagreeAll.length)}</h3><ul class="iconed">${disagree.map((d) => versus(QUESTIONS[d.q], d.a, d.t, You, top.name, linkKey(top))).join("") || "<li class='muted'>No major disagreements.</li>"}</ul></div>
+        <div class="stack"><h3>${You} part ways on ${statements(disagreeAll.length)}</h3><ul class="iconed">${disagree.map((d) => versus(QUESTIONS[d.q], d.a, d.t, You, top.name, linkKey(top))).join("") || (disagreeAll.length ? "<li class='muted'>No major disagreements.</li>" : "")}</ul></div>
       </div>
       ${shared ? "" : `<div class="row"><a class="btn" href="${compareHref("me", `i:${top.id}`)}">Full comparison with ${esc(top.name)}</a><a class="btn" href="#/compare">Compare with anyone</a></div>`}
     </section>
@@ -1011,7 +1011,7 @@ function showResults(shared = null) {
 
     <section id="share">
       <h2>${shared ? "Share this result" : "Share your result"}</h2>
-      <p>The link opens this results page for anyone. It contains ${your} answers to each statement and nothing else, so anyone with it can see how ${you_} answered.</p>
+      <p>Anyone with the link can open this result and see every answer. The link contains only ${your} answers.</p>
       <div class="share-link">
         <input id="share-url" readonly aria-label="Link to ${your} result">
         <button class="primary" id="copy-link">Copy link</button>
@@ -1035,7 +1035,7 @@ function showResults(shared = null) {
       <p class="support-line">Enjoyed it? The test is free, ad-free and doesn't track you. <a href="https://ko-fi.com/sibshops" target="_blank" rel="noopener">Support it on Ko-fi ♥</a></p>
     </section>
 
-    <p class="muted small">Curious how the matching and the dividing lines work? <a href="#/about">Read about the method and sources</a>.</p>
+    <p class="muted small"><a href="#/about">Read about the method and sources</a></p>
 
     <div class="row">${canContinue ? `<a class="btn primary" href="#/test">Answer more questions</a>` : ""}<button class="${shared || canContinue ? "" : "primary"}" id="retake">${shared ? "Take the test yourself" : "Take it again"}</button>${canResume ? `<button id="continue-shared">Continue from these answers</button>` : ""}</div>
   `;
@@ -1055,7 +1055,7 @@ function showResults(shared = null) {
         ${drawnOn(model.ideologies, i).map((d) => `<path d="${shapePath(styleOf(d).shape, pos(d.scores[i]), 17, 4)}" fill="${colorOf(d)}" opacity="0.45"><title>${esc(d.name)}</title></path>`).join("")}
         ${rangeBand(pos, you[i], youSpread[i])}
       </svg>
-      <details><summary>${L.unnamed ? "What divides its two ends?" : `What divides ${esc(L.low)} and ${esc(L.high)}?`}</summary>
+      <details><summary>What divides the two sides?${L.unnamed ? "" : `<span class="visually-hidden"> ${esc(L.low)} and ${esc(L.high)}</span>`}</summary>
         ${lineSides(L, ax.cluster, !shared)}
       </details>
     </div>`;
@@ -1170,14 +1170,14 @@ function setUpSharing(given, ranked, you, shared, answered) {
   });
 
   // Two images: the short card, readable in a feed and without any answers, and the detailed one, which shows the few
-  // answers that set the taker apart, so its note says so before it is saved (Brandon, 2026-12-31).
+  // answers that set the taker apart. Only the short one has a note: the other's answers are plain to see (Brandon, 2026-12-31).
   const canvas = $("card"), shareBtn = $("share-image"), saveBtn = $("save-image"), open = $("card-open"), cardStatus = $("card-status");
   const cardResult = { ranked, you, people: cardPeople(given), answered, early: placementProgress(model, given) < 1 };
   const slug = ranked[0].name.toLowerCase().replace(/[^a-z]+/g, "-");
   const KINDS = {
     short: { file: `political-ideology-${slug}.png`, note: `Contains none of ${shared ? "their" : "your"} answers.`,
       draw: (c) => drawShareCard(c, cardResult), alt: () => shareCardAlt(cardResult) },
-    detailed: { file: `political-ideology-${slug}-detailed.png`, note: `Shows a few of ${shared ? "their" : "your"} answers: the ones that set ${shared ? "them" : "you"} apart.`,
+    detailed: { file: `political-ideology-${slug}-detailed.png`,
       draw: (c) => drawDetailedCard(c, detailedResult()), alt: () => detailedCardAlt(detailedResult()) },
   };
   let details = null;
@@ -1202,7 +1202,8 @@ function setUpSharing(given, ranked, you, shared, answered) {
   const show = async (k) => {
     kind = k; ready = null; shareBtn.disabled = saveBtn.disabled = true;
     open.style.visibility = "hidden"; // the other card never shows under this one's tab and note
-    $("card-note").textContent = KINDS[k].note;
+    $("card-note").textContent = KINDS[k].note || "";
+    $("card-note").hidden = !KINDS[k].note;
     open.removeAttribute("href");
     const m = await make(k);
     if (kind !== k || !canvas.isConnected) return; // another tab, or the page now shows another result
@@ -2411,7 +2412,7 @@ function lineStrips(scores, { selfId = null, other = null, spread = null, otherS
         ${other ? otherBand : ""}
         ${band}
       </svg>
-      <details><summary>${L.unnamed ? "What divides its two ends?" : `What divides ${esc(L.low)} and ${esc(L.high)}?`}</summary>${lineSides(L, describeAxis(model, i, QUESTIONS).cluster)}</details>
+      <details><summary>What divides the two sides?${L.unnamed ? "" : `<span class="visually-hidden"> ${esc(L.low)} and ${esc(L.high)}</span>`}</summary>${lineSides(L, describeAxis(model, i, QUESTIONS).cluster)}</details>
     </div>`;
   };
   return Array.from({ length: SHOWN_LINES }, (_, i) => strip(i)).join("") + (more ? moreLines(strip) : "");
