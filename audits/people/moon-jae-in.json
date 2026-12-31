@@ -71,14 +71,6 @@
       "usedFor": "Record: rent increases capped at 5% under the 2020 lease laws"
     },
     {
-      "id": "s11",
-      "kind": "reference",
-      "evidence": "action",
-      "title": "Truth and Reconciliation Commission to Launch 2nd Term Next Month (Asia Business Daily, 13 November 2020)",
-      "url": "https://www.asiae.co.kr/en/article/2020111316111407262",
-      "usedFor": "Record: re-establishment of the Truth and Reconciliation Commission on past state violence"
-    },
-    {
       "id": "s12",
       "kind": "primary",
       "evidence": "words",
@@ -133,7 +125,7 @@
     "abolish-rental-housing": {"value":null,"sources":[],"rationale":""},
     "abolish-wage-labour": {"value":null,"sources":[],"rationale":""},
     "abortion-legal": {"value":null,"sources":[],"rationale":""},
-    "accelerate-technology": {"value":1,"rationale":"Moon's 2018 remarks pledge to \"expand investments in the core technologies of the Fourth Industrial Revolution\" and to reform \"regulations on new industries,\" which backs faster technological change, though the speeches do not address disruption of existing institutions.","sources":["s2"]},
+    "accelerate-technology": {"value":null,"sources":[],"rationale":""},
     "ageing-research-funding": {"value":null,"sources":[],"rationale":""},
     "algorithmic-government": {"value":null,"sources":[],"rationale":""},
     "alienated-labor": {"value":null,"sources":[],"rationale":""},
@@ -466,7 +458,7 @@
     "no-fixed-category-of-women": {"value":null,"sources":[],"rationale":""},
     "no-foreign-bases": {"value":null,"sources":[],"rationale":""},
     "no-land-for-peace": {"value":null,"sources":[],"rationale":""},
-    "no-nuclear-weapons-on-territory": {"value":-1,"rationale":"Moon's stated aim is \"A peaceful Korean Peninsula is a peninsula free from the threat of nuclear weapons and war\", so nuclear weapons should not be based on Korean territory.","sources":["s2"]},
+    "no-nuclear-weapons-on-territory": {"value":1,"sources":["s2"],"rationale":"Moon's stated aim is a peaceful peninsula free from the threat of nuclear weapons, which agrees that nuclear weapons should not be based on Korean territory; the draft's -1 had the wrong sign."},
     "no-religion-state-schools": {"value":null,"sources":[],"rationale":""},
     "no-transition-to-communism": {"value":null,"sources":[],"rationale":""},
     "noblesse-oblige": {"value":null,"sources":[],"rationale":""},
@@ -543,7 +535,7 @@
     "public-money-creation": {"value":null,"sources":[],"rationale":""},
     "public-natural-resources": {"value":null,"sources":[],"rationale":""},
     "public-ownership": {"value":null,"sources":[],"rationale":""},
-    "public-service-media": {"value":1,"rationale":"Moon called for \"efforts to ensure the independence, as well as freedom, of state-owned and state-run broadcasters\", backing public broadcasters free of government control (no funding statement found).","sources":["s15"]},
+    "public-service-media": {"value":null,"sources":[],"rationale":""},
     "publish-international-agreements": {"value":null,"sources":[],"rationale":""},
     "punish-blasphemy": {"value":null,"sources":[],"rationale":""},
     "purge-loanwords": {"value":null,"sources":[],"rationale":""},
@@ -558,7 +550,7 @@
     "racial-segregation-law": {"value":null,"sources":[],"rationale":""},
     "racial-superiority": {"value":null,"sources":[],"rationale":""},
     "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
-    "raise-minimum-wage": {"value":1,"rationale":"Moon said he would \"raise the statutory minimum wage by 16.4 percent this year\", a large rise, though his speeches do not state that the wage should cover living costs.","sources":["s2"]},
+    "raise-minimum-wage": {"value":1,"sources":["s2"],"rationale":"Moon said the minimum wage increase will serve as the bedrock of income-driven growth by guaranteeing the quality of life of low-wage workers, which is the cited speech's claim that the wage should secure a decent living. The 16.4 percent rise alone does not state the living-cost standard."},
     "reason-over-faith": {"value":null,"sources":[],"rationale":""},
     "recall-officials": {"value":null,"sources":[],"rationale":""},
     "recallable-delegates": {"value":null,"sources":[],"rationale":""},
@@ -631,7 +623,7 @@
     "scripture-inerrant": {"value":null,"sources":[],"rationale":""},
     "scripture-judged-by-women": {"value":null,"sources":[],"rationale":""},
     "second-chamber": {"value":null,"sources":[],"rationale":""},
-    "security-forces-accountable": {"value":1,"rationale":"Moon's government re-established the Truth and Reconciliation Commission on past state violence, though the commission investigates and records rather than prosecutes.","sources":["s11"]},
+    "security-forces-accountable": {"value":null,"sources":[],"rationale":""},
     "self-help-before-state": {"value":null,"sources":[],"rationale":""},
     "self-interest-moral": {"value":null,"sources":[],"rationale":""},
     "self-ownership": {"value":null,"sources":[],"rationale":""},
@@ -751,5 +743,15 @@
     "youth-equal-civil-rights": {"value":null,"sources":[],"rationale":""}
   },
   "role": "South Korean president (2017–2022)",
-  "summary": "Moon Jae-in is a South Korean labour and human rights lawyer and Democratic Party politician who served as president from 2017 to 2022. His speeches and record include chaebol reform, minimum-wage increases, a 52-hour maximum work week, a nuclear phase-out, and engagement with North Korea (the 2018 inter-Korean summits). His 2019 UN speech proposes a 'peace economy' and calls for multilateral cooperation."
+  "summary": "Moon Jae-in is a South Korean labour and human rights lawyer and Democratic Party politician who served as president from 2017 to 2022. His speeches and record include chaebol reform, minimum-wage increases, a 52-hour maximum work week, a nuclear phase-out, and engagement with North Korea (the 2018 inter-Korean summits). His 2019 UN speech proposes a 'peace economy' and calls for multilateral cooperation.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-31",
+      "kept": 41,
+      "changed": 2,
+      "nulled": 3
+    }
+  ]
 }
