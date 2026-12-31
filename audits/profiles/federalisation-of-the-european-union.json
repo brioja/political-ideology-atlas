@@ -142,7 +142,7 @@
     "corporatist-bargaining": {"value":null,"sources":[],"rationale":""},
     "correct-racial-injustice": {"value":null,"sources":[],"rationale":""},
     "country-wealth-only-from-land": {"value":null,"sources":[],"rationale":""},
-    "courts-bound-by-majority": {"value":-1,"rationale":"The Manifesto calls for \"independence of the courts\" that safeguard \"impartial application of legislation\", which limits majority decisions.","sources":["s1"]},
+    "courts-bound-by-majority": {"value":null,"sources":[],"rationale":""},
     "creationism-in-schools": {"value":null,"sources":[],"rationale":""},
     "criminalize-genocide-denial": {"value":null,"sources":[],"rationale":""},
     "criminalize-homosexuality": {"value":null,"sources":[],"rationale":""},
@@ -193,7 +193,7 @@
     "elective-rulers": {"value":1,"rationale":"Mackay's draft provides that \"The President of the Federation is elected by the Parliament\", so the federal head is elected, though not by popular vote.","sources":["s4"]},
     "elite-replacement": {"value":null,"sources":[],"rationale":""},
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
-    "empower-international-orgs": {"value":1,"rationale":"The Manifesto says the League \"claimed to guarantee international law without a military force capable of imposing its decisions\" and treats that as a failure; it concerns the League, not the UN.","sources":["s1"]},
+    "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
     "end-colonial-rule": {"value":1,"rationale":"Mackay's draft constitution says the Federation \"shall aim at providing for the colonial populations as soon as is reasonable, self-government on democratic lines\".","sources":["s4"]},
     "end-foreign-alliances": {"value":-1,"rationale":"Mackay says it is \"the difiiculty of reconciling sovereignty and neutrality\" with effective co-operation for preventing aggression, and proposes a federal defence power; the Ventotene Manifesto says declarations of neutrality \"come to nought\".","sources":["s4","s1"]},
@@ -236,7 +236,7 @@
     "free-economic-experiment": {"value":null,"sources":[],"rationale":""},
     "free-public-college": {"value":null,"sources":[],"rationale":""},
     "free-trade": {"value":1,"rationale":"Mackay says \"A uniform customs tariff for Europe means a free trade market for all Europeans\" and that \"trade barriers, which have to be removed, if prosperity is to return\"; the statement is general, so this is a moderate reading.","sources":["s4"]},
-    "free-trade-promotes-peace": {"value":1,"rationale":"Mackay says \"additional barriers prevent the free exchange of goods and services\" and \"It increases the economic difficulties between nations.\"","sources":["s4"]},
+    "free-trade-promotes-peace": {"value":1,"sources":["s4"],"rationale":"Mackay describes a federal Europe in which it would be recognised that there can be no lasting peace unless there is a full and constant flow of trade between the nations concerned, and says additional barriers prevent the free exchange of goods."},
     "freedom-as-non-domination": {"value":1,"rationale":"The Manifesto says that from being \"the guardian of citizens' freedom, the State has been turned into a master of vassals bound into servitude\".","sources":["s1"]},
     "freedom-is-self-government-of-desire": {"value":null,"sources":[],"rationale":""},
     "freedom-of-the-seas": {"value":null,"sources":[],"rationale":""},
@@ -258,7 +258,7 @@
     "harm-principle": {"value":null,"sources":[],"rationale":""},
     "head-commands-forces": {"value":null,"sources":[],"rationale":""},
     "head-of-state-dissolves-parliament": {"value":null,"sources":[],"rationale":""},
-    "hereditarian-race": {"value":-1,"rationale":"The Manifesto treats the chosen-race claim as a myth: \"merely because imperialism needs this myth\".","sources":["s1"]},
+    "hereditarian-race": {"value":null,"sources":[],"rationale":""},
     "heritable-defect-limits": {"value":null,"sources":[],"rationale":""},
     "historical-land-claim": {"value":null,"sources":[],"rationale":""},
     "history-own-civilization": {"value":null,"sources":[],"rationale":""},
@@ -360,7 +360,7 @@
     "nation-first": {"value":-2,"rationale":"The Ventotene Manifesto says \"the nation has become a divine entity\" and that the absolute sovereignty of national states leads each to dominate others, and it calls first for the \"definitive abolition of the division of Europe into national, sovereign States\".","sources":["s1"]},
     "national-church-status": {"value":-2,"rationale":"The Manifesto says \"All religious faiths are to be equally respected, but the State must no longer have earmark funds for religion.\"","sources":["s1"]},
     "national-cultural-autonomy": {"value":1,"rationale":"Mackay's draft says minorities \"shall have an equal right to establish, manage and control\" their own schools and social institutions, with \"the right to use their own language and to exercise\" their religion freely.","sources":["s4"]},
-    "national-law-over-international": {"value":-1,"rationale":"The Manifesto says \"The principle of non intervention turned out to be absurd\"; the UEF says \"European Federalism seeks to overcome the absolute sovereignty of nation-states\".","sources":["s1","s2"]},
+    "national-law-over-international": {"value":-1,"sources":["s1"],"rationale":"The Manifesto calls the principle of non-intervention absurd because the constitution of each state is a matter of vital interest for all other European nations, so a national constitution is not treated as beyond outside concern."},
     "national-mission": {"value":null,"sources":[],"rationale":""},
     "national-rebirth": {"value":null,"sources":[],"rationale":""},
     "national-resource-control": {"value":null,"sources":[],"rationale":""},
@@ -528,7 +528,7 @@
     "rich-countries-aid-poor": {"value":null,"sources":[],"rationale":""},
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
-    "right-to-secede": {"value":-1,"rationale":"Mackay says that once a federation is established \"the reason for retaining the right to withdraw disappears\", and that withdrawal would need constitutional alteration.","sources":["s4"]},
+    "right-to-secede": {"value":-1,"sources":["s4"],"rationale":"Mackay says that once the powers transferred to the Federation are considered, the reason for retaining the right to withdraw disappears, since matters could not be dealt with for all if one or more States withdrew."},
     "rights-where-you-live": {"value":null,"sources":[],"rationale":""},
     "rule-by-example": {"value":null,"sources":[],"rationale":""},
     "ruling-class-consent": {"value":null,"sources":[],"rationale":""},
@@ -867,6 +867,16 @@
           "where": "Vaccari, Cambridge article, line 180"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-31",
+      "kept": 58,
+      "changed": 3,
+      "nulled": 3
     }
   ]
 }
