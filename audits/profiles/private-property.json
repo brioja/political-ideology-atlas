@@ -63,7 +63,7 @@
     "ban-cartels": {"value":null,"sources":[],"rationale":""},
     "ban-cattle-slaughter": {"value":null,"sources":[],"rationale":""},
     "ban-extremist-parties": {"value":null,"sources":[],"rationale":""},
-    "ban-interest": {"value":-2,"rationale":"Hoppe: \"there would be no interest or time preference rate, or rather, the interest rate would be infinitely high, which outside of the Garden of Eden, would be tantamount to eking out a primitive subsistence living\".","sources":["s2"]},
+    "ban-interest": {"value":null,"sources":[],"rationale":""},
     "ban-patents-on-life": {"value":null,"sources":[],"rationale":""},
     "ban-spanking": {"value":null,"sources":[],"rationale":""},
     "basic-income": {"value":null,"sources":[],"rationale":""},
@@ -91,7 +91,7 @@
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
     "civilizing-tutelage": {"value":null,"sources":[],"rationale":""},
     "class-collaboration": {"value":null,"sources":[],"rationale":""},
-    "class-struggle-history": {"value":1,"rationale":"Hoppe adopts a class theory of history shared with Marxists: \"the center of all history indeed becomes the struggle between exploiters and the exploited. History, then, correctly told, is essentially the history of the victories and defeats of the rulers.\" He does not state that class conflict outranks every other force, so +1 rather than +2.","sources":["s2"]},
+    "class-struggle-history": {"value":2,"sources":["s2"],"rationale":"Hoppe says class struggle between exploiters and exploited is the centre of all history, and that history correctly told is essentially the history of rulers' victories and defeats: a statement of the claim at full strength."},
     "class-struggle-under-socialism": {"value":null,"sources":[],"rationale":""},
     "clerical-rule": {"value":null,"sources":[],"rationale":""},
     "close-ties-china": {"value":null,"sources":[],"rationale":""},
@@ -113,7 +113,7 @@
     "constitution-recognises-indigenous-nations": {"value":null,"sources":[],"rationale":""},
     "constitutional-jury-trial": {"value":null,"sources":[],"rationale":""},
     "consumerism-harmful": {"value":null,"sources":[],"rationale":""},
-    "cooperative-communities": {"value":-1,"rationale":"Hoppe on property held in common: \"such ownership presupposes individual private ownership.\"","sources":["s2"]},
+    "cooperative-communities": {"value":null,"sources":[],"rationale":""},
     "corporate-influence": {"value":null,"sources":[],"rationale":""},
     "corporatist-bargaining": {"value":null,"sources":[],"rationale":""},
     "correct-racial-injustice": {"value":null,"sources":[],"rationale":""},
@@ -448,7 +448,7 @@
     "racial-superiority": {"value":null,"sources":[],"rationale":""},
     "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
     "raise-minimum-wage": {"value":-1,"rationale":"Hoppe: \"a minimum wage higher than the marginal productivity of labor, can effectively prohibit an exchange\".","sources":["s2"]},
-    "reason-over-faith": {"value":1,"rationale":"Hoppe praises the natural-law tradition for its \"thorough rationalism,\" with principles \"ultimately independent of any theological beliefs,\" and criticises rival foundations as \"nothing but an arbitrary act of faith.\" He does not address religious faith in general, so +1 rather than +2.","sources":["s2"]},
+    "reason-over-faith": {"value":1,"sources":["s2"],"rationale":"Hoppe praises the natural-law tradition's rationalism, whose principles are to be discovered by reason alone and are 'ultimately independent of any theological beliefs'. He does not address religious faith in general, so +1 rather than +2."},
     "recall-officials": {"value":null,"sources":[],"rationale":""},
     "recallable-delegates": {"value":null,"sources":[],"rationale":""},
     "recognise-genocide": {"value":null,"sources":[],"rationale":""},
@@ -625,7 +625,7 @@
     "work-centre-of-life": {"value":null,"sources":[],"rationale":""},
     "work-for-welfare": {"value":null,"sources":[],"rationale":""},
     "worker-farmer-alliance": {"value":null,"sources":[],"rationale":""},
-    "worker-ownership": {"value":-1,"rationale":"Hoppe on collective ownership: \"such ownership presupposes individual private ownership.\"","sources":["s2"]},
+    "worker-ownership": {"value":-1,"sources":["s2"],"rationale":"Hoppe rejects a 'democracy of production' in which everyone has a say over things they did not acquire, which bears on workers collectively controlling the firms they work in; the earlier cited passage on intermediate communities concerns community ownership, not workers' firms."},
     "workers-anti-imperialist-capitalist-alliance": {"value":null,"sources":[],"rationale":""},
     "workers-councils": {"value":null,"sources":[],"rationale":""},
     "workers-nation": {"value":null,"sources":[],"rationale":""},
@@ -654,6 +654,16 @@
       "title": "The Economics and Ethics of Private Property",
       "url": "https://archive.org/details/EconomicsAndEthicsOfPrivateProperty",
       "note": "Hans-Hermann Hoppe's 2006 defence of private property as an absolute right, a primary text."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-31",
+      "kept": 44,
+      "changed": 3,
+      "nulled": 2
     }
   ]
 }
