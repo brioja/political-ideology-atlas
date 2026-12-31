@@ -195,7 +195,7 @@
     "central-planning": {"value":null,"sources":[],"rationale":""},
     "change-traditions-that-no-longer-suit": {"value":null,"sources":[],"rationale":""},
     "character-from-environment": {"value":null,"sources":[],"rationale":""},
-    "charity-over-state-aid": {"value":-1,"rationale":"Lassalle's answer to the poor is State help, not self-help or individual effort. Kirkup: \"the only real point of difference between them was, that one believed in State help, and the other in\" self-help (s12, ch. V, the dispute with Schulze). The Working Man's Programme: \"nor shall we ever advance one step more by acting on the principle of\" each one for himself (s2, lines 1766-1768). The sources do not discuss charity itself, so the value is -1.","sources":["s12","s2"]},
+    "charity-over-state-aid": {"value":null,"sources":[],"rationale":""},
     "church-by-bishops": {"value":null,"sources":[],"rationale":""},
     "citizens-assembly": {"value":null,"sources":[],"rationale":""},
     "citizenship-by-descent": {"value":null,"sources":[],"rationale":""},
@@ -286,7 +286,7 @@
     "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
     "end-colonial-rule": {"value":null,"sources":[],"rationale":""},
-    "end-foreign-alliances": {"value":-1,"rationale":"Kirkup on the 1859 pamphlet: Lassalle argued that Prussia \"should form an alliance with France in order to drive out Austria and make herself supreme in Germany\" (s12, ch. V). He backs alliance-making, not standing aloof. The statement concerns permanent alliances, which the source does not address, so the value is -1.","sources":["s12"]},
+    "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
     "end-racial-preferences": {"value":null,"sources":[],"rationale":""},
     "entrenched-bill-of-rights": {"value":null,"sources":[],"rationale":""},
     "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
@@ -484,7 +484,7 @@
     "open-borders": {"value":null,"sources":[],"rationale":""},
     "open-government-data": {"value":null,"sources":[],"rationale":""},
     "open-lgbt-military-service": {"value":null,"sources":[],"rationale":""},
-    "opposition-only-legal-channels": {"value":2,"rationale":"Lassalle urges \"peaceful and lawful agitation with all lawful means\" while describing the Prussian government as a disguised absolutism.","sources":["s1","s3"]},
+    "opposition-only-legal-channels": {"value":2,"sources":["s3","s1"],"rationale":"The Open Letter and the scholarly excerpt both set the workers' political programme as peaceful and lawful agitation by all lawful means, the rationale's quotation being trimmed from s3's wording; the value stays +2."},
     "organic-representation": {"value":null,"sources":[],"rationale":""},
     "paid-care-work": {"value":null,"sources":[],"rationale":""},
     "parents-choose-intersex-surgery": {"value":null,"sources":[],"rationale":""},
@@ -522,7 +522,7 @@
     "premarital-sex": {"value":null,"sources":[],"rationale":""},
     "preserve-contested-monuments": {"value":null,"sources":[],"rationale":""},
     "preserve-national-culture": {"value":null,"sources":[],"rationale":""},
-    "press-owned-by-wealth": {"value":2,"rationale":"He shows caution money and stamp duty making the press a preserve of capital, and attacks papers that put the publishers' capital above the truth.","sources":["s2","s11"]},
+    "press-owned-by-wealth": {"value":1,"sources":["s2","s11"],"rationale":"Lassalle says the press has become a privilege of the possessors of capital and calls the press of his day the enemy of the people, but he calls for its transformation rather than saying press freedom has no value."},
     "price-controls-essentials": {"value":null,"sources":[],"rationale":""},
     "price-controls-fight-inflation": {"value":null,"sources":[],"rationale":""},
     "price-stability-first": {"value":null,"sources":[],"rationale":""},
@@ -643,7 +643,7 @@
     "shared-state-rival-peoples": {"value":null,"sources":[],"rationale":""},
     "shut-down-tax-havens": {"value":null,"sources":[],"rationale":""},
     "simple-living": {"value":-2,"rationale":"He tells workers frugality in needs is a misfortune and the virtue of the age is to have as many needs as possible and meet them honestly.","sources":["s10"]},
-    "single-common-good": {"value":1,"rationale":"Lassalle grounds the State's purpose in a shared solidarity, not in competing interests: the working-class view is that individual freedom must be joined by \"solidarity of interests, community and reciprocity in development\" (s2, Working Man's Programme, lines 1723-1734). Gale: \"The working class embodied the spirit of the people, whose higher will was manifest in the state\" (s16, Encyclopedia of Modern Europe). The sources do not discuss bargaining between groups as such, so the value is +1.","sources":["s2","s16"]},
+    "single-common-good": {"value":1,"sources":["s4","s7"],"rationale":"Lassalle presents the working-class cause as the cause of humanity as a whole and refuses compromise on the constitutional question, so the sources lean toward a common cause over bargaining."},
     "single-official-language": {"value":null,"sources":[],"rationale":""},
     "single-unit-for-people": {"value":null,"sources":[],"rationale":""},
     "slavery-not-civil-war-cause": {"value":null,"sources":[],"rationale":""},
@@ -809,6 +809,16 @@
           "quote": "This, roughly speaking, is the informing idea of the Open Reply Letter, and, at the same time, of the whole Lassallean agitation. For though, of course, this does not represent the whole of Lassalle’s aims, nevertheless, to the very end Lassalle held fast to limiting the movement to this one point"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2026-12-31",
+      "kept": 55,
+      "changed": 3,
+      "nulled": 2
     }
   ]
 }
