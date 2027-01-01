@@ -20,15 +20,6 @@
       "evidence": "action"
     },
     {
-      "id": "s4",
-      "kind": "reference",
-      "title": "The Siege of Durham, The Battle of Carham, Gospatric’s Writ",
-      "author": "From Dot to Domesday",
-      "url": "https://www.dot-domesday.me.uk/durham.htm",
-      "usedFor": "Quoted Durham narrative and scholarship disputing campaign chronology",
-      "evidence": "action"
-    },
-    {
       "id": "s5",
       "kind": "primary",
       "evidence": "action",
@@ -368,7 +359,7 @@
     "nature-as-capital": {"value":null,"rationale":"","sources":[]},
     "nature-intrinsic-value": {"value":null,"rationale":"","sources":[]},
     "negative-income-tax": {"value":null,"rationale":"","sources":[]},
-    "never-kill-self-defence": {"value":-2,"rationale":"Later Durham narratives describe him leading lethal defense against invading Scots; their chronology and details are disputed.","sources":["s2","s4"]},
+    "never-kill-self-defence": {"value":-1,"sources":["s2"],"rationale":"The DNB states that in 1006 Uhtred relieved Durham, defeated the invading Scots and slew a great number of them. That is one episode in a reference work, so the answer is -1 rather than -2; the later Durham narratives cited before are disputed and add nothing settled."},
     "night-watchman-state": {"value":null,"rationale":"","sources":[]},
     "no-bailouts": {"value":null,"rationale":"","sources":[]},
     "no-business-privileges": {"value":null,"rationale":"","sources":[]},
@@ -693,6 +684,16 @@
           "how": "Found the author's preview and checked for the complete chapter."
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 1,
+      "nulled": 0
     }
   ]
 }
