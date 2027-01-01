@@ -45,7 +45,7 @@
     "arbitrator-settles-disputes": {"value":null,"sources":[],"rationale":""},
     "arm-foreign-insurgents": {"value":1,"rationale":"Navazeni reports that Revolutionary Guards were dispatched to Lebanon \"to help local Shi`i militants engage in armed conflict with the Israeli forces\". It does not say the state armed them, so this is a practice of armed support, not a stated norm about arming, and the value is 1.","sources":["s3"]},
     "armed-group-creates-revolution": {"value":null,"sources":[],"rationale":""},
-    "armed-resistance-to-occupation": {"value":1,"rationale":"Navazeni describes the Revolutionary Guards' 1982 dispatch to Lebanon as helping militants \"engage in armed conflict with the Israeli forces\" that had invaded Lebanon, and calls it \"One successful revolutionary incursion\". This shows support for armed resistance to an occupying force but no stated general justification, so the value is 1.","sources":["s3"]},
+    "armed-resistance-to-occupation": {"value":2,"sources":["s3"],"rationale":"Navazeni says Khomeini deemed it impossible to make the aggressor evacuate occupied territories without force, and records Revolutionary Guards sent to Lebanon to help militants fight the Israeli forces that had invaded."},
     "arms-reduction": {"value":null,"sources":[],"rationale":""},
     "assimilate-immigrants": {"value":null,"sources":[],"rationale":""},
     "assisted-dying": {"value":null,"sources":[],"rationale":""},
@@ -250,7 +250,7 @@
     "immigration-favours-shared-culture": {"value":null,"sources":[],"rationale":""},
     "in-work-tax-credits": {"value":null,"sources":[],"rationale":""},
     "income-for-work-not-ownership": {"value":null,"sources":[],"rationale":""},
-    "independence-needs-economic-change": {"value":-1,"rationale":"Navazeni quotes Khomeini saying \"The main difficulty of your country is not the issue of ownership, economics, or freedom\". Economic change is not treated as the key to independence, so the value is -1.","sources":["s3"]},
+    "independence-needs-economic-change": {"value":null,"sources":[],"rationale":""},
     "independent-nuclear-deterrent": {"value":null,"sources":[],"rationale":""},
     "independent-unions": {"value":null,"sources":[],"rationale":""},
     "indigenous-assimilation": {"value":null,"sources":[],"rationale":""},
@@ -263,7 +263,7 @@
     "industrial-civilization-disaster": {"value":null,"sources":[],"rationale":""},
     "industrial-unions": {"value":null,"sources":[],"rationale":""},
     "informal-organisation": {"value":null,"sources":[],"rationale":""},
-    "initiating-nondefensive-force-unjustified": {"value":1,"rationale":"Navazeni records that \"In Imam Khomeini’s view the use of force was permissible only in self-defense\", the same principle as the statement, though the source adds that \"this was actually used for exporting the revolution\", so the value is 1.","sources":["s3"]},
+    "initiating-nondefensive-force-unjustified": {"value":0,"sources":["s3"],"rationale":"Navazeni reports that Khomeini permitted force only in self-defence, but also that he never ruled out physical force to build a divine government, so the two passages lean opposite ways on initiating force."},
     "institutions-fit-civilization": {"value":null,"sources":[],"rationale":""},
     "interest-free-mutual-credit": {"value":null,"sources":[],"rationale":""},
     "interfaith-marriage-restriction": {"value":null,"sources":[],"rationale":""},
@@ -611,7 +611,7 @@
     "unjust-law-not-binding": {"value":null,"sources":[],"rationale":""},
     "unlimited-reelection": {"value":null,"sources":[],"rationale":""},
     "unpaid-domestic-work-exploitation": {"value":null,"sources":[],"rationale":""},
-    "unreligious-rulers-fought": {"value":1,"rationale":"Navazeni reports the aim to \"collapse the tyrannical and puppet governments first\" in order to \"initiate the just Islamic government\". The condition is non-Islamic or puppet rule rather than failure to govern under religious law, so the value is 1.","sources":["s3"]},
+    "unreligious-rulers-fought": {"value":2,"sources":["s3"],"rationale":"Navazeni quotes Khomeini's call that clergy fight governments that do not agree to behave in accordance with Islamic tenets, and that tyrannical governments must be collapsed first."},
     "vanguard-party": {"value":null,"sources":[],"rationale":""},
     "voluntary-union-payments-at-work": {"value":null,"sources":[],"rationale":""},
     "vote-at-sixteen": {"value":null,"sources":[],"rationale":""},
@@ -666,5 +666,15 @@
       "note": "The text whose preamble and Article 154 state the revolution's continuation abroad and non-interference."
     }
   ],
-  "notes": "Thin entry: one defining source. Navazeni (s3) is the only saved source that names the subject by its title ('Exporting the Islamic Revolution'). Tabatabai (RAND, 2019), the 1980 MERIP reprint of Khomeini's Nowruz speech, and the ICJ-hosted 1989 Constitution were saved and read, but none names the subject or an allowed alias (they use 'export of the revolution', which is another catalog entry's name), and the constitution and speech are not tied as key works, so they were removed from sources. Redirects checked with wikipedia --redirects: 'Islamic Republic of Iraq' (a redirect to this article, which is not this policy's name; left out of aliases, as the task directs for listed names) and 'The policy of exporting the Islamic Revolution' (listed in the task as an alias already). Persian and Urdu names are in the task as aliases already. Key figure: Khomeini is reserved for khomeinism (namesakes.json); no keyFigureClaims made because the claim needs three quotes from two defining sources and only one defining source is available. Checks run: check_quotes on Navazeni quotes (all found); set_answers quote checks (all found after one fix); tie_source on s1, s2, s4 (not tied); core.ac.uk download (a 2014 Claremont thesis, not about the subject); sanad.iau.ir Persian article (blocked, no copy)."
+  "notes": "Thin entry: one defining source. Navazeni (s3) is the only saved source that names the subject by its title ('Exporting the Islamic Revolution'). Tabatabai (RAND, 2019), the 1980 MERIP reprint of Khomeini's Nowruz speech, and the ICJ-hosted 1989 Constitution were saved and read, but none names the subject or an allowed alias (they use 'export of the revolution', which is another catalog entry's name), and the constitution and speech are not tied as key works, so they were removed from sources. Redirects checked with wikipedia --redirects: 'Islamic Republic of Iraq' (a redirect to this article, which is not this policy's name; left out of aliases, as the task directs for listed names) and 'The policy of exporting the Islamic Revolution' (listed in the task as an alias already). Persian and Urdu names are in the task as aliases already. Key figure: Khomeini is reserved for khomeinism (namesakes.json); no keyFigureClaims made because the claim needs three quotes from two defining sources and only one defining source is available. Checks run: check_quotes on Navazeni quotes (all found); set_answers quote checks (all found after one fix); tie_source on s1, s2, s4 (not tied); core.ac.uk download (a 2014 Claremont thesis, not about the subject); sanad.iau.ir Persian article (blocked, no copy).",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 32,
+      "changed": 3,
+      "nulled": 1
+    }
+  ]
 }
