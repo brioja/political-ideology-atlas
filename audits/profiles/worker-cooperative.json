@@ -58,7 +58,7 @@
     "abolish-money-wages": {"value":-2,"rationale":"Reuten keeps money as the unit of account: \"For their inputs and outputs cooperatives operate on markets, the measure of value being monetary.\"","sources":["s4"]},
     "abolish-police-prisons": {"value":null,"sources":[],"rationale":""},
     "abolish-rental-housing": {"value":null,"sources":[],"rationale":""},
-    "abolish-wage-labour": {"value":1,"rationale":"Sources split. Reuten's design rules out hiring workers: \"'hiring a worker' is not allowed\". Wright expects wage labour to remain in a minor role: \"wage-labor, which will probably never be completely abolished everywhere in the world\".","sources":["s4","s5"]},
+    "abolish-wage-labour": {"value":0,"sources":["s4","s5"],"rationale":"Reuten's design bans hiring workers, while Wright expects wage-labor to persist in a minor role and probably never to be completely abolished; the two passages lean opposite ways, so the answer is a split."},
     "abortion-legal": {"value":null,"sources":[],"rationale":""},
     "accelerate-technology": {"value":null,"sources":[],"rationale":""},
     "ageing-research-funding": {"value":null,"sources":[],"rationale":""},
@@ -196,7 +196,7 @@
     "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
     "end-colonial-rule": {"value":null,"sources":[],"rationale":""},
-    "end-foreign-alliances": {"value":-2,"rationale":"Among options for defence after a transition, Reuten lists: \"The seeking of alliances with countries that adopt a similar or nearby economic organisation\".","sources":["s4"]},
+    "end-foreign-alliances": {"value":-1,"sources":["s4"],"rationale":"Reuten says he has no sound answer on responding to military aggression and lists seeking alliances with peaceful or similarly organised nations as one of several non-exclusive options, so the lean is against staying out of alliances but weakly, not as a strong disagreement."},
     "end-racial-preferences": {"value":null,"sources":[],"rationale":""},
     "entrenched-bill-of-rights": {"value":null,"sources":[],"rationale":""},
     "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
@@ -596,8 +596,8 @@
     "tariffs-protect-industry": {"value":null,"sources":[],"rationale":""},
     "tax-holding-cash": {"value":null,"sources":[],"rationale":""},
     "tax-inheritance": {"value":2,"rationale":"Reuten: \"The inheritance tax (with, as in the Design, a top bracket of 100% above twice the minimum wage)\".","sources":["s4"]},
-    "tax-the-wealthy": {"value":2,"rationale":"Reuten's income tax rises steeply: \"tax rate of 50% on the equivalent of between one and two times the annual minimum wage, and 100% above it\".","sources":["s4"]},
-    "taxation-theft": {"value":-2,"rationale":"Reuten treats taxation as a central instrument: \"the main legislative means to reach this are the Design’s taxation and competition legislations\". (This row is reconfirmed for the record.)","sources":["s4"]},
+    "tax-the-wealthy": {"value":2,"sources":["s4"],"rationale":"Reuten takes progressive income tax rates as a fairness principle, on the view that the strongest bodies should shoulder the heaviest burden; the 50% and 100% rates quoted before were inheritance tax brackets, not income tax."},
+    "taxation-theft": {"value":null,"sources":[],"rationale":""},
     "tech-solves-problems": {"value":null,"sources":[],"rationale":""},
     "tech-with-ancestral-values": {"value":null,"sources":[],"rationale":""},
     "technology-design-reflects-political-interests": {"value":null,"sources":[],"rationale":""},
@@ -677,6 +677,16 @@
       "title": "Gregory Dow, \"Labor-Managed Firms\" (author's page on his books and articles)",
       "url": "https://sfu.ca/~gdow/labor_firms.html",
       "note": "A scholar's guide to the theory of worker-controlled firms, with links to his books and a review of the field."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 36,
+      "changed": 3,
+      "nulled": 1
     }
   ]
 }
