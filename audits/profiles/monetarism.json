@@ -82,7 +82,7 @@
     "assisted-dying": {"value":null,"sources":[],"rationale":""},
     "automate-paid-work": {"value":null,"sources":[],"rationale":""},
     "automation-leaves-most-without-work": {"value":null,"sources":[],"rationale":""},
-    "avoid-deficit-stimulus": {"value":1,"rationale":"Britannica: \"One monetarist policy conclusion is the rejection of fiscal policy in favour of a monetary rule.\" Laidler adds that \"the higher is the budget deficit, the more upward pressure will government borrowing put upon interest rates,\" so deficits are not treated as a neutral stimulus.","sources":["s1","s3"]},
+    "avoid-deficit-stimulus": {"value":0,"sources":["s1","s3"],"rationale":"Britannica describes a monetarist conclusion of rejecting fiscal policy in favour of a monetary rule. Laidler's testimony says a monetary rule need not abandon fiscal policy, which can have a role in smoothing fluctuations, while also arguing that higher budget deficits push interest rates up; the two leanings are opposite, so 0."},
     "ban-alcohol-sales": {"value":null,"sources":[],"rationale":""},
     "ban-cartels": {"value":null,"sources":[],"rationale":""},
     "ban-cattle-slaughter": {"value":null,"sources":[],"rationale":""},
@@ -436,8 +436,8 @@
     "preserve-national-culture": {"value":null,"sources":[],"rationale":""},
     "press-owned-by-wealth": {"value":null,"sources":[],"rationale":""},
     "price-controls-essentials": {"value":null,"sources":[],"rationale":""},
-    "price-controls-fight-inflation": {"value":-1,"rationale":"McCallum: \"All monetarists emphasized the undesirability of combating inflation by nonmonetary means, such as wage and price controls or guidelines, because these would create market distortions.\" Laidler in the hearing, on the policy he would pursue: \"any kind of wage and price controls scheme or anything else that might come under the heading of incomes policy.\" Another passage in the record recommends \"a tax-based incomes policy\" as an auxiliary to disinflation (file line 600), so the position is -1 rather than -2.","sources":["s2","s3"]},
-    "price-stability-first": {"value":2,"rationale":"Laidler's testimony paper opens its price-stability section: \"The first step in designing policy to produce a non-inflationary economy is to set a reasonable and attainable goal,\" with money-growth rules as the means to that stable price level.","sources":["s3"]},
+    "price-controls-fight-inflation": {"value":-2,"sources":["s2","s3"],"rationale":"The reference work says all monetarists emphasized the undesirability of fighting inflation with wage and price controls because they distort markets. Laidler's testimony says he is very sceptical of any wage and price controls scheme and of incomes policy, with no passage favouring controls among the monetarist sources."},
+    "price-stability-first": {"value":1,"sources":["s3"],"rationale":"Laidler states that the first step in designing a non-inflationary policy is to set a reasonable, attainable price goal, and says his first priority is mildly restrictive monetary policy against inflation. That supports agreement, but the passages concern anti-inflation policy, not price stability as the first priority of economic policy overall, so 1 rather than 2."},
     "priority-to-poor": {"value":null,"sources":[],"rationale":""},
     "private-courts-defense": {"value":null,"sources":[],"rationale":""},
     "production-for-use": {"value":null,"sources":[],"rationale":""},
@@ -836,5 +836,15 @@
       ]
     }
   ],
-  "notes": "Friedman is claimed (keyFigureClaims, heldBy chicago-school-of-economics) because s1, s2 and s4 present him as monetarism's leading exponent; keyFigures is left empty. A Monetary History of the United States is the key work. The hearing (s3) is cited by its archive.org copy; its saved copy is named after the archive.org id. Central-bank independence and fiscal-rule statements are left null: the hearing passages on them are mixed or do not match the statement. Only s5's abstract was readable (the full Palgrave entry is paywalled). Statements outside monetary economics (taxes, welfare, property, ownership, social and foreign policy) were not searched one by one; keyword searches of the saved sources found no monetarist position on them, except Laidler's neutrality on the market-versus-intervention debate."
+  "notes": "Friedman is claimed (keyFigureClaims, heldBy chicago-school-of-economics) because s1, s2 and s4 present him as monetarism's leading exponent; keyFigures is left empty. A Monetary History of the United States is the key work. The hearing (s3) is cited by its archive.org copy; its saved copy is named after the archive.org id. Central-bank independence and fiscal-rule statements are left null: the hearing passages on them are mixed or do not match the statement. Only s5's abstract was readable (the full Palgrave entry is paywalled). Statements outside monetary economics (taxes, welfare, property, ownership, social and foreign policy) were not searched one by one; keyword searches of the saved sources found no monetarist position on them, except Laidler's neutrality on the market-versus-intervention debate.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 1,
+      "changed": 3,
+      "nulled": 0
+    }
+  ]
 }
