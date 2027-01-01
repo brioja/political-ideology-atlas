@@ -245,7 +245,7 @@
     "decent-living-guarantee": {"value":null,"rationale":"","sources":[]},
     "decide-locally": {"value":null,"rationale":"","sources":[]},
     "defeat-communism": {"value":null,"rationale":"","sources":[]},
-    "defeat-own-government-war": {"value":-2,"rationale":"The movement was patriotic and campaigned for its own country's entry into the war, so it rejects working for one's own government's defeat.","sources":["s7","s3"]},
+    "defeat-own-government-war": {"value":null,"sources":[],"rationale":""},
     "defend-planned-state": {"value":null,"rationale":"","sources":[]},
     "defensive-jihad-duty": {"value":null,"rationale":"","sources":[]},
     "deference-to-leading-power": {"value":null,"rationale":"","sources":[]},
@@ -375,7 +375,7 @@
     "industrial-civilization-disaster": {"value":-2,"rationale":"The manifesto sings of factories, railway stations, shipyards and locomotives, and the painters hail the 'millions of machines' roaring in Italy.","sources":["s7","s8"]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
-    "initiating-nondefensive-force-unjustified": {"value":-2,"rationale":"The manifesto glorifies war and militarism as ends, and the movement campaigned for Italy to join a war it could have stayed out of.","sources":["s7","s3"]},
+    "initiating-nondefensive-force-unjustified": {"value":-2,"sources":["s12","s7"],"rationale":"Marinetti lent his high profile to organizing in favour of military intervention in Libya, and the manifesto glorifies war and militarism, so the sources favour initiating force beyond defence."},
     "institutions-fit-civilization": {"value":null,"rationale":"","sources":[]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":null,"rationale":"","sources":[]},
@@ -657,7 +657,7 @@
     "socialism-one-country": {"value":null,"rationale":"","sources":[]},
     "socialized-care": {"value":null,"rationale":"","sources":[]},
     "socialized-markets": {"value":null,"rationale":"","sources":[]},
-    "soldiers-refuse-war": {"value":-2,"rationale":"The manifesto glorifies war and 'beautiful ideas worth dying for'; Futurists urged intervention and many enlisted.","sources":["s7","s3"]},
+    "soldiers-refuse-war": {"value":-2,"sources":["s7","s4"],"rationale":"The manifesto praises war and 'beautiful ideas worth dying for', and with Italy's entry into World War I a number of futurists lined up for voluntary service, so the sources favour fighting over refusing it."},
     "sovereign-above-law": {"value":null,"rationale":"","sources":[]},
     "sovereign-debt-cancellation": {"value":null,"rationale":"","sources":[]},
     "soviet-state-capitalist": {"value":null,"rationale":"","sources":[]},
@@ -836,6 +836,16 @@
         }
       ],
       "addedAs": "war-builds-character"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 28,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
