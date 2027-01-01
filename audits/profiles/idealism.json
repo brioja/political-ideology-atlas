@@ -210,7 +210,7 @@
     "competition-drives-progress": {"value":null,"rationale":"","sources":[]},
     "confederal-coordination": {"value":null,"rationale":"","sources":[]},
     "conscription": {"value":null,"rationale":"","sources":[]},
-    "consent-of-governed": {"value":1,"rationale":"Green's principle is that political authority rests on will rather than force: \"Will, not force, is the basis of the state\"","sources":["s6"]},
+    "consent-of-governed": {"value":-1,"sources":["s6"],"rationale":"Green holds that political obligation cannot be explained by the theory of consent, and that authority derives from the end government serves rather than from consent, which he calls the sounder view."},
     "constituent-assembly": {"value":null,"rationale":"","sources":[]},
     "constitution-recognises-indigenous-nations": {"value":null,"rationale":"","sources":[]},
     "constitutional-jury-trial": {"value":null,"rationale":"","sources":[]},
@@ -316,7 +316,7 @@
     "free-trade": {"value":null,"rationale":"","sources":[]},
     "free-trade-promotes-peace": {"value":null,"rationale":"","sources":[]},
     "freedom-as-non-domination": {"value":null,"rationale":"","sources":[]},
-    "freedom-is-self-government-of-desire": {"value":1,"rationale":"Green defines freedom as self-determined action from motive: \"all action from motive is essentially free or self-determined action\"","sources":["s4"]},
+    "freedom-is-self-government-of-desire": {"value":null,"sources":[],"rationale":""},
     "freedom-to-discriminate": {"value":null,"rationale":"","sources":[]},
     "future-generations": {"value":null,"rationale":"","sources":[]},
     "gender-equality-agencies": {"value":null,"rationale":"","sources":[]},
@@ -447,7 +447,7 @@
     "nature-intrinsic-value": {"value":null,"rationale":"","sources":[]},
     "negative-income-tax": {"value":null,"rationale":"","sources":[]},
     "never-kill-self-defence": {"value":null,"rationale":"","sources":[]},
-    "night-watchman-state": {"value":-2,"rationale":"Hegel's state is not limited to protection; the SEP says the economy was \"contained within an over-arching institutional framework of the state, and its social effects offset by welfarist intervention\". Green likewise defines the state as \"a society in which the rights of men already associated in families and tribes are defined and harmonised\" (s6)","sources":["s2","s6"]},
+    "night-watchman-state": {"value":-2,"sources":["s6","s2"],"rationale":"Green calls the view that the state's only business is to prevent interference with liberty a one-sided view of the function of laws, and defends state action that promotes conditions favourable to moral life; Hegel's economy was to be contained within the state, with its social effects offset by welfarist intervention."},
     "no-bailouts": {"value":null,"rationale":"","sources":[]},
     "no-business-privileges": {"value":null,"rationale":"","sources":[]},
     "no-central-bank": {"value":null,"rationale":"","sources":[]},
@@ -478,7 +478,7 @@
     "parents-choose-intersex-surgery": {"value":null,"rationale":"","sources":[]},
     "parliament-supreme": {"value":null,"rationale":"","sources":[]},
     "parliamentary-road-socialism": {"value":null,"rationale":"","sources":[]},
-    "participatory-democracy": {"value":1,"rationale":"Green holds that citizens must take part in public affairs: \"he must take a personal part in the work of the state\", and that the common interest is kept alive only \"unless the people participates directly in legislation\"","sources":["s6"]},
+    "participatory-democracy": {"value":0,"sources":["s6"],"rationale":"Green says whether the civil sense can survive without active participation in legislation is a question of circumstances with no unqualified answer; he holds that modern size makes representative government necessary, and that the intelligent patriot must take a personal part in the state's work."},
     "party-commands-army": {"value":null,"rationale":"","sources":[]},
     "party-controls-media": {"value":null,"rationale":"","sources":[]},
     "party-discipline-binding": {"value":null,"rationale":"","sources":[]},
@@ -599,7 +599,7 @@
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
     "reunify-divided-nation": {"value":null,"rationale":"","sources":[]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
-    "revolution-legitimate": {"value":1,"rationale":"Green accepts revolution in some cases: he \"justifies revolution when it is the act of the whole community\"","sources":["s6"]},
+    "revolution-legitimate": {"value":1,"sources":["s6"],"rationale":"Green holds that a government which no longer serves its function may rightly be resisted, though hard for the individual to judge, and that in extreme cases there may be a duty of resistance in the public interest."},
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
@@ -705,7 +705,7 @@
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
     "voter-id": {"value":null,"rationale":"","sources":[]},
     "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
-    "war-builds-character": {"value":-1,"rationale":"Green concedes that \"virtue may be called out by war\", but holds that war remains a wrong: \"it remains a wrong all the same\"","sources":["s6"]},
+    "war-builds-character": {"value":0,"sources":["s6"],"rationale":"Green grants that war may call out virtue and be a factor in human progress, yet holds that the destruction of life in war is always a wrong and that the good war brings does not remove that wrong."},
     "war-by-public-vote": {"value":null,"rationale":"","sources":[]},
     "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
     "welfare-for-citizens": {"value":null,"rationale":"","sources":[]},
@@ -755,6 +755,16 @@
       "title": "Idealism (Britannica)",
       "url": "https://www.britannica.com/topic/idealism",
       "note": "Short encyclopedia entry on metaphysical and epistemological idealism and its basic doctrines."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 18,
+      "changed": 5,
+      "nulled": 1
     }
   ]
 }
