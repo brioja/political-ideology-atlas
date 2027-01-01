@@ -150,7 +150,7 @@
     "democratic-peace": {"value":null,"sources":[],"rationale":""},
     "dense-cities": {"value":null,"sources":[],"rationale":""},
     "destroy-worshipped-objects": {"value":null,"sources":[],"rationale":""},
-    "diaspora-return-right": {"value":0,"rationale":"Split. Most denominations \"integrated Zionism into their worldview\", and Modern Orthodoxy sees Zionism \"as part of their religious worldview\". Early Orthodox Jews \"emphasized that Jews must wait for the Messiah to lead them back to the land of Israel\", and \"most ultra-Orthodox Jews today continue to oppose Zionist ideology\". Documented split, so 0.","sources":["s1"]},
+    "diaspora-return-right": {"value":null,"sources":[],"rationale":""},
     "dictatorship-of-proletariat": {"value":null,"sources":[],"rationale":""},
     "direct-action": {"value":null,"sources":[],"rationale":""},
     "direct-election-head-of-state": {"value":null,"sources":[],"rationale":""},
@@ -472,7 +472,7 @@
     "regulate-corporations": {"value":null,"sources":[],"rationale":""},
     "rehabilitation": {"value":null,"sources":[],"rationale":""},
     "reification": {"value":null,"sources":[],"rationale":""},
-    "reinterpret-religion": {"value":0,"rationale":"Split. Reform holds that the Bible and oral Torah \"are divinely inspired, but humanly constructed, meaning they should be adapted based on contemporary moral ideals\". Orthodoxy \"insists that both the written and oral Torah have divine origins. Contrary views in pre-modern sources are often censored.\" Documented split, so 0.","sources":["s1"]},
+    "reinterpret-religion": {"value":0,"sources":["s1"],"rationale":"Reform holds that the Torah is humanly constructed and should be adapted to contemporary moral ideals; the Haredim tend toward the strictest interpretation of Jewish law even where traditional understanding was more lenient. The Orthodoxy line on divine origins does not itself speak to reinterpretation, so it is dropped as the opposing side."},
     "religion-from-peoples-character": {"value":null,"sources":[],"rationale":""},
     "religion-illusion": {"value":null,"sources":[],"rationale":""},
     "religion-oppresses-women": {"value":null,"sources":[],"rationale":""},
@@ -625,7 +625,7 @@
     "withdraw-from-politics": {"value":null,"sources":[],"rationale":""},
     "women-distinct-values": {"value":null,"sources":[],"rationale":""},
     "women-equality-needs-economic-change": {"value":null,"sources":[],"rationale":""},
-    "women-in-religious-leadership": {"value":0,"rationale":"Split. Reform and Conservative Judaism hold \"equal religious roles for men and women\" (s1), and Open Orthodox \"generally support expanded roles for women in spiritual leadership\" (s2), while the Haredim are \"particularly committed to gender segregation\" (s1). Documented split, so 0.","sources":["s1","s2"]},
+    "women-in-religious-leadership": {"value":1,"sources":["s1","s2"],"rationale":"Conservative Judaism shares Reform's 'equal religious roles for men and women' (s1), Open Orthodox adherents generally support expanded roles for women in spiritual leadership (s2), and Jewish Renewal has a gender-egalitarian ethos (s2). The Haredi gender-segregation passage (s1) concerns separation of the sexes, not eligibility for offices, so it doesn't speak to the statement and doesn't make a documented split."},
     "women-must-cover": {"value":null,"sources":[],"rationale":""},
     "women-organise-apart-from-men": {"value":null,"sources":[],"rationale":""},
     "women-property-inheritance": {"value":null,"sources":[],"rationale":""},
@@ -663,6 +663,16 @@
       "title": "Same-Sex Marriage",
       "url": "https://www.myjewishlearning.com/article/same-sex-marriage/",
       "note": "How the Reform, Reconstructionist, Conservative and Orthodox movements have answered the question of same-sex marriage."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 2,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
