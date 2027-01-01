@@ -72,7 +72,7 @@
     "abolish-income-tax": {"value":null,"sources":[],"rationale":""},
     "abolish-ip": {"value":null,"sources":[],"rationale":""},
     "abolish-legal-marriage": {"value":null,"sources":[],"rationale":""},
-    "abolish-money-wages": {"value":-1,"rationale":"He calls money an illusion to be changed, yet says that in 100 or 200 years \"without money there will be no happiness\", so he expects money to remain.","sources":["s4"]},
+    "abolish-money-wages": {"value":-1,"sources":["s4"],"rationale":"He says that in 100 or 200 more years, without money there will be no happiness, so he expects money to remain rather than be abolished."},
     "abolish-police-prisons": {"value":null,"sources":[],"rationale":""},
     "abolish-rental-housing": {"value":null,"sources":[],"rationale":""},
     "abolish-wage-labour": {"value":null,"sources":[],"rationale":""},
@@ -334,7 +334,7 @@
     "legalize-sex-work": {"value":null,"sources":[],"rationale":""},
     "limit-campaign-donations": {"value":null,"sources":[],"rationale":""},
     "limit-growth": {"value":null,"sources":[],"rationale":""},
-    "limit-guns": {"value":1,"rationale":"In an interview he says \"Anyone can have an arm now. Any person. It's dangerous.\" This is a general concern about weapons, not a stated gun-law position.","sources":["s5"]},
+    "limit-guns": {"value":null,"sources":[],"rationale":""},
     "limit-population": {"value":null,"sources":[],"rationale":""},
     "local-essentials-public": {"value":null,"sources":[],"rationale":""},
     "local-production": {"value":null,"sources":[],"rationale":""},
@@ -489,7 +489,7 @@
     "racial-superiority": {"value":null,"sources":[],"rationale":""},
     "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
     "raise-minimum-wage": {"value":null,"sources":[],"rationale":""},
-    "reason-over-faith": {"value":-1,"rationale":"He says \"we are thinking with old Greek, Aristotelian logic that's not good anymore today\" and \"The unconscious is not scientific.\"","sources":["s5","s6"]},
+    "reason-over-faith": {"value":0,"sources":["s5","s6"],"rationale":"He calls religion terrible because fanatics go to war, which leans toward reason, but also says Aristotelian logic is no longer good and that the unconscious is not scientific, which leans the other way: a split, so 0."},
     "recall-officials": {"value":null,"sources":[],"rationale":""},
     "recallable-delegates": {"value":null,"sources":[],"rationale":""},
     "recognise-genocide": {"value":null,"sources":[],"rationale":""},
@@ -651,7 +651,7 @@
     "war-builds-character": {"value":null,"sources":[],"rationale":""},
     "war-by-public-vote": {"value":null,"sources":[],"rationale":""},
     "war-morally-wrong": {"value":null,"sources":[],"rationale":""},
-    "wealth-concentration-endangers-liberty": {"value":1,"rationale":"He says that two percent of people have almost everything while 98 percent have very little, and that \"in this society no one is free\" because people are slaves of the economy; he links concentrated wealth with a lack of freedom, though not in the statement's own terms.","sources":["s4","s1"]},
+    "wealth-concentration-endangers-liberty": {"value":null,"sources":[],"rationale":""},
     "welfare-for-citizens": {"value":null,"sources":[],"rationale":""},
     "widespread-small-property": {"value":null,"sources":[],"rationale":""},
     "wife-divorce-without-consent": {"value":null,"sources":[],"rationale":""},
@@ -678,5 +678,15 @@
   },
   "living": true,
   "role": "Chilean-French filmmaker, comic-book writer and founder of psychomagic (born 1929)",
-  "summary": "Chilean-born, French-resident filmmaker, comic-book writer and originator of the therapeutic practice psychomagic. In the interviews the audit found he says he was always apolitical, hated politics and preferred a poetic to a political revolution, and he calls money, industry and the economy corrupting and calls for spiritual and personal change. He describes himself as a mystic rather than a member of any religion and sets his views against organised religion. He states few positions on the specific policy statements, so most answers are null."
+  "summary": "Chilean-born, French-resident filmmaker, comic-book writer and originator of the therapeutic practice psychomagic. In the interviews the audit found he says he was always apolitical, hated politics and preferred a poetic to a political revolution, and he calls money, industry and the economy corrupting and calls for spiritual and personal change. He describes himself as a mystic rather than a member of any religion and sets his views against organised religion. He states few positions on the specific policy statements, so most answers are null.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 17,
+      "changed": 2,
+      "nulled": 2
+    }
+  ]
 }
