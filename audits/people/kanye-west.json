@@ -179,7 +179,7 @@
     "constituent-assembly": {"value":null,"sources":[],"rationale":""},
     "constitution-recognises-indigenous-nations": {"value":null,"sources":[],"rationale":""},
     "constitutional-jury-trial": {"value":null,"sources":[],"rationale":""},
-    "consumerism-harmful": {"value":1,"rationale":"In the Lex Fridman interview (#332) Ye calls Black Americans orphans of capitalism made into consumers and says a community is needed rather than consumers (paraphrase of s3); in 2018 he said the culture has people spending all their money on luxury (\"spend all our money on foreigns, on luxury\", s6).","sources":["s3","s6"]},
+    "consumerism-harmful": {"value":1,"sources":["s3","s6"],"rationale":"Ye says capitalism has made people consumers and that 'we need to be a community not just consumers', in a passage about not focusing on race where 'us' means people generally, not Black Americans. In 2018 he said 'we wanna spend all our money on foreigns, on luxury' rather than buying land."},
     "cooperative-communities": {"value":null,"sources":[],"rationale":""},
     "corporate-influence": {"value":null,"sources":[],"rationale":""},
     "corporatist-bargaining": {"value":null,"sources":[],"rationale":""},
@@ -245,7 +245,7 @@
     "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
-    "equal-moral-worth": {"value":1,"rationale":"The 2020 campaign platform, as reported by TMZ, promised policies to \"treat all Americans the same, regardless of race, color, or ethnicity\", close to equal rights before the law.","sources":["s9"]},
+    "equal-moral-worth": {"value":null,"sources":[],"rationale":""},
     "equal-outcomes": {"value":null,"sources":[],"rationale":""},
     "equal-parenting": {"value":null,"sources":[],"rationale":""},
     "ethnic-nation": {"value":null,"sources":[],"rationale":""},
@@ -378,7 +378,7 @@
     "material-over-identity": {"value":null,"sources":[],"rationale":""},
     "maximum-personal-income": {"value":null,"sources":[],"rationale":""},
     "means-match-ends": {"value":null,"sources":[],"rationale":""},
-    "media-academia-power": {"value":1,"rationale":"In the Lex Fridman interview (#332) Ye says he and other public figures are more influential than the presidents; paraphrased, not quoted.","sources":["s3"]},
+    "media-academia-power": {"value":null,"sources":[],"rationale":""},
     "member-state-blocks-federal-overreach": {"value":null,"sources":[],"rationale":""},
     "military-force-beyond-defence": {"value":null,"sources":[],"rationale":""},
     "military-force-for-human-rights": {"value":null,"sources":[],"rationale":""},
@@ -630,7 +630,7 @@
     "state-supports-good-ways-of-life": {"value":null,"sources":[],"rationale":""},
     "stay-neutral-between-blocs": {"value":null,"sources":[],"rationale":""},
     "strong-leader": {"value":null,"sources":[],"rationale":""},
-    "student-debt-relief": {"value":1,"rationale":"The 2020 campaign platform, as reported by TMZ, promised to reduce household debt and student loan debt; this is a campaign promise, read as partial support for cancelling student loan debt.","sources":["s9"]},
+    "student-debt-relief": {"value":null,"sources":[],"rationale":""},
     "students-direct-own-learning": {"value":null,"sources":[],"rationale":""},
     "subordinate-church-to-state": {"value":null,"sources":[],"rationale":""},
     "suppress-opposition": {"value":null,"sources":[],"rationale":""},
@@ -712,5 +712,15 @@
       "auditedAt": "2026-12-09"
     }
   ],
-  "summary": "American rapper, producer and businessman who now records as Ye. His public statements since 2018 have been erratic and openly political: in 2020 he ran a short-lived presidential campaign and praised Donald Trump, and in interviews he has described himself as pro-life and critical of abortion. The positions below rest on his own interview words and need checking against the record."
+  "summary": "American rapper, producer and businessman who now records as Ye. His public statements since 2018 have been erratic and openly political: in 2020 he ran a short-lived presidential campaign and praised Donald Trump, and in interviews he has described himself as pro-life and critical of abortion. The positions below rest on his own interview words and need checking against the record.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 13,
+      "changed": 1,
+      "nulled": 3
+    }
+  ]
 }
