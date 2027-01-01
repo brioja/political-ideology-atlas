@@ -91,7 +91,7 @@
     "arm-foreign-insurgents": {"value":null,"sources":[],"rationale":""},
     "armed-group-creates-revolution": {"value":null,"sources":[],"rationale":""},
     "armed-resistance-to-occupation": {"value":null,"sources":[],"rationale":""},
-    "arms-reduction": {"value":-1,"rationale":"He writes that the Versailles disarmament was a violation by the enemy powers, who \"had not disarmed\", and he campaigns for German rearmament rather than minimal armaments.","sources":["s5"]},
+    "arms-reduction": {"value":-1,"sources":["s5"],"rationale":"He writes that Germany's disarmament left it in absolute defencelessness and that the enemy powers 'had not disarmed', so he opposes limiting German armaments to a minimum; the 'campaigns for rearmament' wording went beyond the text."},
     "assimilate-immigrants": {"value":null,"sources":[],"rationale":""},
     "assisted-dying": {"value":null,"sources":[],"rationale":""},
     "automate-paid-work": {"value":null,"sources":[],"rationale":""},
@@ -128,7 +128,7 @@
     "civilians-legitimate-targets": {"value":null,"sources":[],"rationale":""},
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
     "civilizing-tutelage": {"value":null,"sources":[],"rationale":""},
-    "class-collaboration": {"value":1,"rationale":"As a wartime proclamation he quotes, he stresses that thoughts of self must be suppressed and states \"Unity at home makes us strong\" (wartime appeal for national unity over class interest).","sources":["s1"]},
+    "class-collaboration": {"value":1,"sources":["s1"],"rationale":"He says his command regarded itself as leader of the whole nation, not of one section, and he recommended a wartime instruction text saying 'Unity at home makes us strong' and that thoughts of self must be suppressed."},
     "class-struggle-history": {"value":null,"sources":[],"rationale":""},
     "class-struggle-under-socialism": {"value":null,"sources":[],"rationale":""},
     "clerical-rule": {"value":null,"sources":[],"rationale":""},
@@ -174,7 +174,7 @@
     "deference-to-leading-power": {"value":null,"sources":[],"rationale":""},
     "delink-world-market": {"value":null,"sources":[],"rationale":""},
     "democracy-becomes-oligarchy": {"value":null,"sources":[],"rationale":""},
-    "democracy-best": {"value":-1,"rationale":"Britannica reports that Ludendorff took part in the Kapp coup of 1920 and the Hitler coup of 1923 against the elected Republic, while also serving as a Reichstag member from 1924 to 1928.","sources":["s6"]},
+    "democracy-best": {"value":null,"sources":[],"rationale":""},
     "democracy-is-procedure": {"value":null,"sources":[],"rationale":""},
     "democracy-needs-political-clash": {"value":null,"sources":[],"rationale":""},
     "democratic-peace": {"value":null,"sources":[],"rationale":""},
@@ -207,7 +207,7 @@
     "elective-rulers": {"value":null,"sources":[],"rationale":""},
     "elite-replacement": {"value":null,"sources":[],"rationale":""},
     "emergency-suspend-protections": {"value":1,"rationale":"He writes that \"The laws dealing with a state of siege and with war services gave the necessary powers\" and blames the Government for lacking the determination to apply them.","sources":["s3"]},
-    "empower-international-orgs": {"value":-1,"rationale":"On the League of Nations he writes that \"it was doomed, moreover, from the start\", treating international bodies as failed rather than as enforcing powers.","sources":["s5"]},
+    "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
     "end-colonial-rule": {"value":null,"sources":[],"rationale":""},
     "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
@@ -414,7 +414,7 @@
     "organic-representation": {"value":1,"rationale":"In My War Memories he hoped the franchise question might be solved by a professional qualification, and disparaged the idea of anchoring workmen's councils in the constitution as a vague catchword, which points to representation by professions.","sources":["s1"]},
     "paid-care-work": {"value":null,"sources":[],"rationale":""},
     "parents-choose-intersex-surgery": {"value":null,"sources":[],"rationale":""},
-    "parliament-supreme": {"value":-2,"rationale":"Britannica reports that Hindenburg and Ludendorff exercised a sort of military semidictatorship and brought about the dismissal of Chancellor Theobald von Bethmann Hollweg, whom the Reichstag had backed.","sources":["s6"]},
+    "parliament-supreme": {"value":-2,"sources":["s6"],"rationale":"Britannica reports that Hindenburg and Ludendorff exercised a military semidictatorship and brought about the dismissal of Chancellor Bethmann Hollweg; it does not say the Reichstag had backed him."},
     "parliamentary-road-socialism": {"value":null,"sources":[],"rationale":""},
     "participatory-democracy": {"value":null,"sources":[],"rationale":""},
     "party-commands-army": {"value":null,"sources":[],"rationale":""},
@@ -535,7 +535,7 @@
     "results-over-ideology": {"value":null,"sources":[],"rationale":""},
     "return-lost-territory": {"value":1,"rationale":"In The Coming War he writes that \"The effect of the separation of East Prussia from the Reich by the Polish Corridor is daily becoming more disastrous\" and that \"Millions of Germans refuse to acquiesce in such a state of things\".","sources":["s5"]},
     "return-to-foraging": {"value":null,"sources":[],"rationale":""},
-    "return-to-pre-conversion-religion": {"value":1,"rationale":"In Destruction of Freemasonry he blames Christianity and its Oriental state and law conceptions for making Germans forget their own blood and their own ancient culture.","sources":["s4"]},
+    "return-to-pre-conversion-religion": {"value":null,"sources":[],"rationale":""},
     "reunify-divided-nation": {"value":null,"sources":[],"rationale":""},
     "revive-national-language": {"value":null,"sources":[],"rationale":""},
     "revolution-legitimate": {"value":null,"sources":[],"rationale":""},
@@ -674,5 +674,15 @@
     "youth-equal-civil-rights": {"value":null,"sources":[],"rationale":""}
   },
   "summary": "German general and nationalist politician (1865–1937), Quartermaster-General in the First World War, later a völkisch Reichstag deputy and participant in the 1920 Kapp Putsch and 1923 Beer Hall Putsch. His writings advocate total national mobilisation for war, see peace as an interval between wars, and attack Marxists, Freemasons, Jews and the Christian churches.",
-  "role": "German general and völkisch politician (1865–1937)"
+  "role": "German general and völkisch politician (1865–1937)",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 22,
+      "changed": 3,
+      "nulled": 3
+    }
+  ]
 }
