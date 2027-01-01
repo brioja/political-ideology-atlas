@@ -117,7 +117,7 @@
     "civil-marriage": {"value":null,"sources":[],"rationale":""},
     "civilians-legitimate-targets": {"value":null,"sources":[],"rationale":""},
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
-    "civilizing-tutelage": {"value":1,"rationale":"The Canadian Arab Institute's resource guide describes the colonial argument that \"If Europeans are civilized and advanced, and Arabs are uncivilized and backwards, then the Europeans are automatically justified in their invasion, colonization, and forced governance of the Arab world\", which it says Orientalism supplied; it presents this as the colonial powers' justification rather than a stated tenet of the racism itself, so a weak agree.","sources":["s4"]},
+    "civilizing-tutelage": {"value":1,"sources":["s4"],"rationale":"The resource guide lists as a common belief of anti-Arab racism that Arab men must be disciplined by the West and Arab women rescued or liberated by the West, a belief in Western tutelage to improve them. It states no time limit, so +1 only. The colonial-justification passage describes the European empires' argument and is not attributed to the subject."},
     "class-collaboration": {"value":null,"sources":[],"rationale":""},
     "class-struggle-history": {"value":null,"sources":[],"rationale":""},
     "class-struggle-under-socialism": {"value":null,"sources":[],"rationale":""},
@@ -200,7 +200,7 @@
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
     "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
-    "end-colonial-rule": {"value":-1,"rationale":"The resource guide describes the colonial argument: \"If Europeans are civilized and advanced, and Arabs are uncivilized and backwards, then the Europeans are automatically justified in their invasion, colonization, and forced governance of the Arab world.\" The subject's justification of colonial governance runs against Arab self-government, but the source presents this as the colonial argument, so -1 only.","sources":["s4"]},
+    "end-colonial-rule": {"value":null,"sources":[],"rationale":""},
     "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
     "end-racial-preferences": {"value":null,"sources":[],"rationale":""},
     "entrenched-bill-of-rights": {"value":null,"sources":[],"rationale":""},
@@ -599,7 +599,7 @@
     "students-direct-own-learning": {"value":null,"sources":[],"rationale":""},
     "subordinate-church-to-state": {"value":null,"sources":[],"rationale":""},
     "suppress-opposition": {"value":null,"sources":[],"rationale":""},
-    "surveillance-ok": {"value":1,"rationale":"The Pluto Press description of Salaita's book says: \"Salaita argues that, under the guise of patriotism, Anti-Arab racism fuels support for policies such as the Patriot Act.\" This ties the subject to support for counter-terror surveillance, though the source also treats surveillance of Arab communities as a harm, so only +1.","sources":["s6"]},
+    "surveillance-ok": {"value":1,"sources":["s6"],"rationale":"The Pluto Press description of Salaita's book says that, in the author's argument, anti-Arab racism fuels support for counter-terror policies such as the Patriot Act. It describes this as an effect of the subject, not a stated general view on surveillance, so +1 only. The rationale's claim that the source treats surveillance of Arab communities as a harm is not in this source."},
     "targeted-social-spending": {"value":null,"sources":[],"rationale":""},
     "tariffs-protect-industry": {"value":null,"sources":[],"rationale":""},
     "tax-holding-cash": {"value":null,"sources":[],"rationale":""},
@@ -741,6 +741,16 @@
           "source": "s4"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 3,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
