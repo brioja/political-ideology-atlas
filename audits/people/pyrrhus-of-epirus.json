@@ -104,7 +104,7 @@
     "citizenship-by-descent": {"value":null,"sources":[],"rationale":""},
     "civil-disobedience-accept-penalty": {"value":null,"sources":[],"rationale":""},
     "civil-marriage": {"value":null,"sources":[],"rationale":""},
-    "civilians-legitimate-targets": {"value":1,"rationale":"Plutarch records Pyrrhus invading Macedonia with the aim of plundering and wasting the country, which hit civilians and their property.","sources":["s1"]},
+    "civilians-legitimate-targets": {"value":null,"sources":[],"rationale":""},
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
     "civilizing-tutelage": {"value":null,"sources":[],"rationale":""},
     "class-collaboration": {"value":null,"sources":[],"rationale":""},
@@ -353,7 +353,7 @@
     "money-backed-by-precious-metals": {"value":null,"sources":[],"rationale":""},
     "moral-incentives": {"value":null,"sources":[],"rationale":""},
     "morality-needs-religion": {"value":null,"sources":[],"rationale":""},
-    "more-religion-public": {"value":1,"rationale":"Plutarch records Pyrrhus vowing sacrifices before battle, heeding a prophet's warning against swearing a treaty oath, and treating a dream as an omen for a siege, so religion shaped his public decisions.","sources":["s1"]},
+    "more-religion-public": {"value":0,"sources":["s1"],"rationale":"Plutarch records Pyrrhus refusing to ratify a peace after a prophet read a sacrificial omen against the oath, but dismissing an omen-based reading of a dream before a second assault at Sparta as idle talk fit only to amuse the vulgar; the record points both ways on religion's role in his decisions."},
     "multinational-federation": {"value":null,"sources":[],"rationale":""},
     "multipolar-world": {"value":null,"sources":[],"rationale":""},
     "municipal-businesses-mixed-economy": {"value":null,"sources":[],"rationale":""},
@@ -416,7 +416,7 @@
     "patriotism-virtue": {"value":null,"sources":[],"rationale":""},
     "pay-for-effort": {"value":null,"sources":[],"rationale":""},
     "pay-off-national-debt": {"value":null,"sources":[],"rationale":""},
-    "people-in-arms": {"value":-1,"rationale":"Plutarch records Pyrrhus fielding a paid army, including Gauls, and needing new wars to pay it, and the 1911 Britannica calls him never more than a captain of mercenaries, not a citizen militia.","sources":["s1","s4"]},
+    "people-in-arms": {"value":0,"sources":["s1","s4"],"rationale":"Plutarch records Pyrrhus conscripting townsmen into the war at Tarentum and also relying on paid troops, whom he needed new wars to maintain; the 1911 Britannica calls him never more than a captain of mercenaries. The record points both ways on a professional army versus an armed citizenry."},
     "person-over-state": {"value":null,"sources":[],"rationale":""},
     "personal-loyalty-rule": {"value":null,"sources":[],"rationale":""},
     "personal-possessions-private": {"value":null,"sources":[],"rationale":""},
@@ -619,7 +619,7 @@
     "trade-surplus": {"value":null,"sources":[],"rationale":""},
     "traditional-family": {"value":null,"sources":[],"rationale":""},
     "treaties-binding": {"value":null,"sources":[],"rationale":""},
-    "troops-home-from-abroad": {"value":-1,"rationale":"Plutarch and the 1911 Britannica record Pyrrhus keeping garrisons in Tarentum and in Sicilian cities while campaigning abroad, the opposite of bringing troops home.","sources":["s1","s4"]},
+    "troops-home-from-abroad": {"value":-1,"sources":["s1","s4"],"rationale":"Plutarch records Pyrrhus placing a garrison in Tarentum and securing the Macedonian districts he took with garrisons, and the 1911 Britannica says he left a garrison in Tarentum when he returned to Epirus; no passage places garrisons in Sicilian cities."},
     "turn-back-illegal-migrants": {"value":null,"sources":[],"rationale":""},
     "unbreakable-encryption": {"value":null,"sources":[],"rationale":""},
     "unbroken-national-continuity": {"value":null,"sources":[],"rationale":""},
@@ -641,7 +641,7 @@
     "voter-id": {"value":null,"sources":[],"rationale":""},
     "wages-fall-to-bare-minimum": {"value":null,"sources":[],"rationale":""},
     "war-builds-character": {"value":null,"sources":[],"rationale":""},
-    "war-by-public-vote": {"value":-2,"rationale":"Plutarch records Pyrrhus deciding his expeditions to Italy and Sicily himself, after talks with his adviser Cineas, with no public decision mentioned.","sources":["s1"]},
+    "war-by-public-vote": {"value":0,"sources":["s1"],"rationale":"Plutarch records the Tarentine assembly passing a public decree to engage Pyrrhus in war against Rome, which he accepted and led, while his turn to the Sicilian expedition was his own decision with no vote mentioned; the record points both ways."},
     "war-morally-wrong": {"value":-2,"rationale":"Plutarch records Pyrrhus waging war repeatedly, including new wars to pay his army, which is the opposite of the statement.","sources":["s1"]},
     "wealth-concentration-endangers-liberty": {"value":null,"sources":[],"rationale":""},
     "welfare-for-citizens": {"value":null,"sources":[],"rationale":""},
@@ -686,5 +686,15 @@
       ]
     }
   ],
-  "notes": "Ancient figure (c. 319-272 BC) with no surviving writings. Answers rest on ancient accounts (Plutarch, Pausanias) and the 1911 Britannica's report of his career (tiers 3-4): record answers where the acts speak to a statement, otherwise null. Statements on modern politics, economy, ecology and technology have no evidence and stay null."
+  "notes": "Ancient figure (c. 319-272 BC) with no surviving writings. Answers rest on ancient accounts (Plutarch, Pausanias) and the 1911 Britannica's report of his career (tiers 3-4): record answers where the acts speak to a statement, otherwise null. Statements on modern politics, economy, ecology and technology have no evidence and stay null.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 16,
+      "changed": 4,
+      "nulled": 1
+    }
+  ]
 }
