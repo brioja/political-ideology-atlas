@@ -347,7 +347,7 @@
     "keep-colonial-borders": {"value":null,"sources":[],"rationale":""},
     "keep-nuclear-weapons": {"value":null,"sources":[],"rationale":""},
     "keep-public-institutions-small": {"value":null,"sources":[],"rationale":""},
-    "kin-peoples-union": {"value":-2,"rationale":"Hussein rejected Egypt's joining an Arab political union on the basis of shared language, and held Egyptians descend from the ancient Egyptians rather than Arabs.","sources":["s1"]},
+    "kin-peoples-union": {"value":-2,"sources":["s1"],"rationale":"Hussein holds that most Egyptians are not of Arab blood but descend from the ancient Egyptians, that a language does not make a nation, and that Egyptians cannot conceive of taking part in an Arabic empire. The source rejects shared descent and language as grounds for political union with Arab peoples, so the answer stays at -2."},
     "labor-aristocracy": {"value":null,"sources":[],"rationale":""},
     "labour-priority-over-capital": {"value":null,"sources":[],"rationale":""},
     "labour-theory-of-value": {"value":null,"sources":[],"rationale":""},
@@ -578,7 +578,7 @@
     "rule-by-example": {"value":null,"sources":[],"rationale":""},
     "ruling-class-consent": {"value":null,"sources":[],"rationale":""},
     "rural-life-healthier": {"value":null,"sources":[],"rationale":""},
-    "sacred-nation": {"value":1,"rationale":"Colla quotes Haykal, the leading Pharaonist, on the nation as an \"eternal whole\": \"this abiding spiritual tie will remain forever, this tie that makes Egypt an eternal whole\", and on generations that \"bequeath to their grandsons\" what the land bestows. This presents the nation as outlasting its members, but not as sacred, so +1.","sources":["s5"]},
+    "sacred-nation": {"value":null,"sources":[],"rationale":""},
     "sacred-ruler": {"value":null,"sources":[],"rationale":""},
     "sacrifice-heritage": {"value":-2,"rationale":"Colla quotes Haykal (1926) that the ancient Egyptian tradition joins \"bright civilizations that might be to us today a lantern for creating a civilization whose brightness and glory will not be less than those\", and describes Haykal's literary Pharaonism as conceiving ancient Egypt \"as a vital source for self-expression\". Heritage is treated as a source of new creation, the opposite of the statement.","sources":["s5"]},
     "same-sex-marriage": {"value":null,"sources":[],"rationale":""},
@@ -658,7 +658,7 @@
     "troops-home-from-abroad": {"value":null,"sources":[],"rationale":""},
     "turn-back-illegal-migrants": {"value":null,"sources":[],"rationale":""},
     "unbreakable-encryption": {"value":null,"sources":[],"rationale":""},
-    "unbroken-national-continuity": {"value":2,"rationale":"Haykal writes of an abiding spiritual tie between modern and ancient Egypt, and Hussein held that most Egyptians descend directly from the ancient Egyptians; this is Pharaonism's defining claim.","sources":["s3","s1"]},
+    "unbroken-national-continuity": {"value":2,"sources":["s1","s3","s5"],"rationale":"Hussein says most Egyptians are direct descendants of the ancient Egyptians. Lietzelman's account of al-Sayyid says ancient Egypt is alive in every native Egyptian. Haykal holds that an abiding tie joins modern and ancient Egypt and rejects the view that later developments cut it."},
     "uniform-civil-code": {"value":null,"sources":[],"rationale":""},
     "uniformed-youth": {"value":null,"sources":[],"rationale":""},
     "unions-good": {"value":null,"sources":[],"rationale":""},
@@ -820,6 +820,16 @@
           "where": "RUDN 2018, Russian full text, section on Pan-orientalism and common Eastern self-identification (Salama Musa)"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 12,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
