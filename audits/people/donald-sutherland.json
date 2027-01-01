@@ -285,7 +285,7 @@
     "homeland-cultural-centre": {"value":null,"sources":[],"rationale":""},
     "homeland-spiritual-bond": {"value":null,"sources":[],"rationale":""},
     "homestead-ownership": {"value":null,"sources":[],"rationale":""},
-    "human-caused-global-warming": {"value":1,"rationale":"Said at the 2019 Venice Film Festival that \"We have contributed to the ruination of it, but they are ensuring it.\" (Hollywood Reporter report). Acknowledges human contribution to the damage; he does not compare human causes with natural ones, so not +2.","sources":["s10"]},
+    "human-caused-global-warming": {"value":null,"sources":[],"rationale":""},
     "human-decline-since-golden-age": {"value":null,"sources":[],"rationale":""},
     "human-enhancement": {"value":null,"sources":[],"rationale":""},
     "humans-entitled-to-use-animals": {"value":null,"sources":[],"rationale":""},
@@ -492,7 +492,7 @@
     "racial-pride": {"value":null,"sources":[],"rationale":""},
     "racial-segregation-law": {"value":null,"sources":[],"rationale":""},
     "racial-superiority": {"value":null,"sources":[],"rationale":""},
-    "racism-not-main-obstacle": {"value":-1,"rationale":"Asked about Barack Obama's difficulties in office, Sutherland said: \"It's not been easy for him to govern, because this is a very racist society.\" (Guardian interview, 2013). He does not rank racism against other barriers, so only -1.","sources":["s13"]},
+    "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
     "raise-minimum-wage": {"value":null,"sources":[],"rationale":""},
     "reason-over-faith": {"value":null,"sources":[],"rationale":""},
     "recall-officials": {"value":null,"sources":[],"rationale":""},
@@ -687,6 +687,14 @@
       "reviewer": "scripts/inference-to-null.js",
       "reviewedAt": "2026-10-30",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 9,
+      "changed": 0,
+      "nulled": 2
     }
   ],
   "passes": [
