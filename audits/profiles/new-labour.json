@@ -43,7 +43,7 @@
     "abolish-armed-forces": {"value":null,"sources":[],"rationale":""},
     "abolish-central-banks": {"value":null,"sources":[],"rationale":""},
     "abolish-division-of-labor": {"value":null,"sources":[],"rationale":""},
-    "abolish-hereditary-privilege": {"value":1,"rationale":"The manifesto: \"End the hereditary principle in the House of Lords\" and \"the right of hereditary peers to sit and vote in the House of Lords will be ended by statute\". This ends hereditary seats, not hereditary rank, so only +1.","sources":["s4"]},
+    "abolish-hereditary-privilege": {"value":null,"sources":[],"rationale":""},
     "abolish-income-tax": {"value":null,"sources":[],"rationale":""},
     "abolish-ip": {"value":null,"sources":[],"rationale":""},
     "abolish-legal-marriage": {"value":null,"sources":[],"rationale":""},
@@ -305,7 +305,7 @@
     "leader-cult": {"value":null,"sources":[],"rationale":""},
     "left-right-obsolete": {"value":null,"sources":[],"rationale":""},
     "legal-duty-to-work": {"value":null,"sources":[],"rationale":""},
-    "legalize-drugs": {"value":-1,"rationale":"The manifesto: \"The vicious circle of drugs and crime wrecks lives and threatens communities. Labour will appoint an anti-drugs supremo\". It sets an anti-drugs campaign but does not state a legal position, so only -1.","sources":["s4"]},
+    "legalize-drugs": {"value":null,"sources":[],"rationale":""},
     "legalize-sex-work": {"value":null,"sources":[],"rationale":""},
     "limit-campaign-donations": {"value":null,"sources":[],"rationale":""},
     "limit-growth": {"value":null,"sources":[],"rationale":""},
@@ -320,7 +320,7 @@
     "mandatory-environmental-reporting": {"value":null,"sources":[],"rationale":""},
     "mandatory-sentences": {"value":null,"sources":[],"rationale":""},
     "market-under-party-rule": {"value":null,"sources":[],"rationale":""},
-    "markets-allocate-better": {"value":1,"rationale":"The manifesto: \"We see healthy profits as an essential motor of a dynamic market economy\". The book says Blair, Schröder and Jospin \"support a market economy, but reject a market society\". Neither says markets allocate better than governments, so only +1.","sources":["s4","s1"]},
+    "markets-allocate-better": {"value":0,"sources":["s4"],"rationale":"The manifesto leans both ways: it calls effective competition good for consumers, but it rejects both state control of industry and leaving all to the market, and it ends the NHS internal market because the market system distorted clinical priorities. Two passages lean opposite ways, so 0."},
     "martyrs-honoured": {"value":null,"sources":[],"rationale":""},
     "mass-culture-pacifies": {"value":null,"sources":[],"rationale":""},
     "material-conditions-drive-history": {"value":null,"sources":[],"rationale":""},
@@ -507,7 +507,7 @@
     "restrict-hate-speech": {"value":1,"rationale":"The manifesto: \"We will create a new offence of racial harassment and a new crime of racially motivated violence to protect ethnic minorities\". Harassment is narrower than hate speech, so only +1.","sources":["s4"]},
     "restrict-indigenous-settlement": {"value":null,"sources":[],"rationale":""},
     "restrict-private-adult-pornography-access": {"value":null,"sources":[],"rationale":""},
-    "restrict-strikes-picketing": {"value":2,"rationale":"The manifesto: \"there will be no return to flying pickets, secondary action, strikes with no ballots or the trade union law of the 1970s\", and \"The key elements of the trade union legislation of the 1980s will stay – on ballots, picketing and industrial action.\"","sources":["s4"]},
+    "restrict-strikes-picketing": {"value":1,"sources":["s4"],"rationale":"The manifesto keeps the 1980s law on strike ballots, picketing and industrial action, which restricts strikes, but frames it as a balance with workers' rights, not a forceful endorsement of restricting strikes. Measure-level retention, so +1."},
     "restrict-technology-exports-to-rivals": {"value":null,"sources":[],"rationale":""},
     "restructure-world-economy": {"value":null,"sources":[],"rationale":""},
     "results-over-ideology": {"value":2,"rationale":"The manifesto: \"What counts is what works.\" and \"New Labour is a party of ideas and ideals but not of outdated ideology.\"","sources":["s4"]},
@@ -763,6 +763,16 @@
           "where": "1997 manifesto, introduction (line 163)"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 30,
+      "changed": 2,
+      "nulled": 2
     }
   ]
 }
