@@ -161,8 +161,8 @@
     "diaspora-return-right": {"value":null,"sources":[],"rationale":""},
     "dictatorship-of-proletariat": {"value":null,"sources":[],"rationale":""},
     "direct-action": {"value":null,"sources":[],"rationale":""},
-    "direct-election-head-of-state": {"value":-2,"rationale":"Simms reports that the 1930 edition of Mein Kampf dropped references to the election of the Führer, and that leaders were to be appointed from the top down rather than chosen by election.","sources":["s2"]},
-    "direct-votes": {"value":-2,"rationale":"Simms: in Hitler's system \"there would be no vote on individual questions\" and \"the decision was made by one man alone\".","sources":["s2"]},
+    "direct-election-head-of-state": {"value":0,"sources":["s2"],"rationale":"Simms records that the 1930 Mein Kampf dropped the election of the Führer, but also that a popular plebiscite in August 1934 approved Hitler's absorption of the presidency, so the record is mixed."},
+    "direct-votes": {"value":-1,"sources":["s2"],"rationale":"Simms records that Hitler's system had no vote on individual questions, but also that Hitler went on holding referenda until the late 1930s, so the record leans against direct votes without being one-sided."},
     "discourage-race-mixing": {"value":null,"sources":[],"rationale":""},
     "disparate-impact-discrimination": {"value":null,"sources":[],"rationale":""},
     "disputed-territory-plebiscite": {"value":null,"sources":[],"rationale":""},
@@ -394,7 +394,7 @@
     "parents-choose-intersex-surgery": {"value":null,"sources":[],"rationale":""},
     "parliament-supreme": {"value":-2,"rationale":"Simms: Hitler accepted that parliaments were necessary only as a body that \"could counsel\" heads raised for special tasks; \"Thereafter, parliament could counsel, but it could not control.\" Earlier the NSDAP \"rejects any form of parliamentarism\".","sources":["s2"]},
     "parliamentary-road-socialism": {"value":null,"sources":[],"rationale":""},
-    "participatory-democracy": {"value":-2,"rationale":"Simms: in Hitler's system \"the decision was made by one man alone\" and \"there would be no vote on individual questions\"; ordinary participation in decisions is rejected.","sources":["s2"]},
+    "participatory-democracy": {"value":-1,"sources":["s2"],"rationale":"Simms records that decisions were made by one man alone, but also that Hitler consulted Germans through referenda until the late 1930s, so the record leans against ordinary participation without being one-sided."},
     "party-commands-army": {"value":null,"sources":[],"rationale":""},
     "party-controls-media": {"value":null,"sources":[],"rationale":""},
     "party-discipline-binding": {"value":null,"sources":[],"rationale":""},
@@ -637,7 +637,7 @@
     "women-must-cover": {"value":null,"sources":[],"rationale":""},
     "women-organise-apart-from-men": {"value":null,"sources":[],"rationale":""},
     "women-property-inheritance": {"value":null,"sources":[],"rationale":""},
-    "women-suffrage": {"value":1,"rationale":"Simms: Hitler \"laid down the principle of one man, one woman, one vote\", giving women the same single vote as men; the sources record no wider political rights.","sources":["s2"]},
+    "women-suffrage": {"value":0,"sources":["s2"],"rationale":"Simms records an equal single vote for men and women, but also that Hitler had a particular horror of women in politics, so the record is mixed on women's political rights."},
     "work-centre-of-life": {"value":null,"sources":[],"rationale":""},
     "work-for-welfare": {"value":null,"sources":[],"rationale":""},
     "worker-farmer-alliance": {"value":null,"sources":[],"rationale":""},
@@ -696,5 +696,15 @@
       ]
     }
   ],
-  "notes": "Arendt (s3) says the 'leader principle' is 'in itself not totalitarian', so the total-state answer rests on Simms's 'total state' quotation alone. No key figure is listed: Hitler is already the key figure of another ideology (supremacism), and the sources give no third naming passage for a key-figure claim. No Mein Kampf text was available with two naming passages, so keyWorks is empty. Statements on the economy, religion, race and foreign policy were searched only in part and left null where the sources do not tie them to the leadership principle."
+  "notes": "Arendt (s3) says the 'leader principle' is 'in itself not totalitarian', so the total-state answer rests on Simms's 'total state' quotation alone. No key figure is listed: Hitler is already the key figure of another ideology (supremacism), and the sources give no third naming passage for a key-figure claim. No Mein Kampf text was available with two naming passages, so keyWorks is empty. Statements on the economy, religion, race and foreign policy were searched only in part and left null where the sources do not tie them to the leadership principle.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 26,
+      "changed": 4,
+      "nulled": 0
+    }
+  ]
 }
