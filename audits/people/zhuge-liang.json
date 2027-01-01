@@ -402,7 +402,7 @@
     "political-borders-follow-ecosystems": {"value":null,"sources":[],"rationale":""},
     "political-decisions-consensus": {"value":null,"sources":[],"rationale":""},
     "political-elite-corrupt": {"value":null,"sources":[],"rationale":""},
-    "political-violence-legitimate": {"value":2,"rationale":"Zhuge made armed campaigns his central policy for political ends, such as the southern campaign (\"亮率眾南征\") and the offensive at Qishan (\"亮身率諸軍攻祁山\").","sources":["s2"]},
+    "political-violence-legitimate": {"value":null,"sources":[],"rationale":""},
     "politics-spiritual-struggle": {"value":null,"sources":[],"rationale":""},
     "pollution-taxes": {"value":null,"sources":[],"rationale":""},
     "pollution-tort-liability": {"value":null,"sources":[],"rationale":""},
@@ -490,7 +490,7 @@
     "resist-lawless-ruler": {"value":null,"sources":[],"rationale":""},
     "resist-oppression-despite-death": {"value":null,"sources":[],"rationale":""},
     "resources-common-ownership": {"value":null,"sources":[],"rationale":""},
-    "restore-past-order": {"value":2,"rationale":"His first memorial made restoration of the Han dynasty and its former capital his defining political mission.","sources":["s1"]},
+    "restore-past-order": {"value":1,"sources":["s1"],"rationale":"The first memorial makes restoring the Han dynasty and its old capital his central mission, stated explicitly. It does not compare this with pursuing progress, so the strongest reading is agreement, not strong agreement."},
     "restrict-conversion": {"value":null,"sources":[],"rationale":""},
     "restrict-foreign-funding": {"value":null,"sources":[],"rationale":""},
     "restrict-freedoms-for-growth": {"value":null,"sources":[],"rationale":""},
@@ -584,7 +584,7 @@
     "tech-with-ancestral-values": {"value":null,"sources":[],"rationale":""},
     "technology-design-reflects-political-interests": {"value":null,"sources":[],"rationale":""},
     "term-limits": {"value":null,"sources":[],"rationale":""},
-    "territorial-expansion": {"value":1,"rationale":"The record shows campaigns to take ground: the southern campaign (\"亮率眾南征\") and the Qishan offensive, when three commanderies rebelled against Wei to join him (\"南安、天水、安定三郡叛魏應亮\").","sources":["s2"]},
+    "territorial-expansion": {"value":1,"sources":["s2"],"rationale":"Chen Shou records Zhuge's settled aim to encompass the four seas and cross the frontiers, and Zhuge's offensive at Qishan against Wei. The southern campaign was a pacification of revolt, not an expansion of territory."},
     "torture-always-illegal": {"value":null,"sources":[],"rationale":""},
     "total-state": {"value":null,"sources":[],"rationale":""},
     "totalitarianisms-equivalent": {"value":null,"sources":[],"rationale":""},
@@ -652,6 +652,14 @@
       "kind": "nulling",
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-11",
+      "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 17,
+      "changed": 2,
       "nulled": 1
     }
   ],
