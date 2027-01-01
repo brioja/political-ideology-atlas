@@ -66,7 +66,7 @@ function decode(body) {
 }
 
 // Challenge and block pages: a copy that is one of these is not the document.
-const BOT_CHECK = /captcha|cf-challenge|challenge-platform|just a moment\.\.\.|attention required! \| cloudflare|checking your browser|are you a (robot|human)|verify you are (a )?human|datadome|px-captcha|incapsula incident|request unsuccessful|access denied|enable javascript and cookies to continue|<title>\s*(403|forbidden|429|too many requests)/i;
+const BOT_CHECK = /captcha|cf-challenge|challenge-platform|just a moment\.\.\.|attention required! \| cloudflare|checking your browser|are you a (robot|human)|verify you are (a )?human|verify that you(['’]| a)re not a robot|datadome|px-captcha|incapsula incident|request unsuccessful|access denied|enable javascript and cookies to continue|<title>\s*(403|forbidden|429|too many requests)/i;
 
 // The text of a scanned PDF, by OCR (kristi-noem, andy-beshear, sarah-palin, 2026-12: signed veto letters and orders were
 // saved as empty copies, so no quote from them could be checked). Tesseract has English only here: other Latin-script

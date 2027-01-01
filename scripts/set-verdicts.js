@@ -99,6 +99,12 @@ if (require.main === module) {
           const cited = (draft.sources || []).filter(at).sort((x, y) => (a?.sources || []).includes(y.id) - (a?.sources || []).includes(x.id))[0];
           if (cited) q.source = cited.id;
         }
+        // One text under two ids (kanhaiya-kumar, 2027-01-01: s1 and speech): the id the answer cites.
+        if (q && a && !(a.sources || []).includes(String(q.source || "").trim())) {
+          const all = draft.sources || [], s = all.find((x) => x.id === String(q.source || "").trim());
+          const twin = s && s.url && all.find((x) => x !== s && x.url && (a.sources || []).includes(x.id) && lib.sameUrl(x.url, s.url) && x.library === s.library);
+          if (twin) q.source = twin.id;
+        }
         const sid = String((q && q.source) || "").trim();
         if (r.verdict === "keep" && a && !(a.sources || []).includes(sid)) { bad.push(`${sid || "a quote with no source"}: a kept answer rests on the sources it cites (${(a.sources || []).join(", ")}); a quote from another source is a "change"`); continue; }
         if (!ids.has(sid)) { bad.push(`${sid || "a quote with no source"}: not one of the audit's sources (${[...ids].join(", ")})`); continue; }
