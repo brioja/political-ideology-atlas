@@ -227,7 +227,7 @@
     "free-basic-services-for-all": {"value":null,"sources":[],"rationale":""},
     "free-economic-experiment": {"value":null,"sources":[],"rationale":""},
     "free-public-college": {"value":null,"sources":[],"rationale":""},
-    "free-trade": {"value":1,"rationale":"Rothschild reports that Smith \"argues strongly against restrictionson imports\" (in the chapter on international trade); the free-trade benefit claim itself is not stated.","sources":["s4"]},
+    "free-trade": {"value":null,"sources":[],"rationale":""},
     "free-trade-promotes-peace": {"value":null,"sources":[],"rationale":""},
     "freedom-as-non-domination": {"value":null,"sources":[],"rationale":""},
     "freedom-is-self-government-of-desire": {"value":null,"sources":[],"rationale":""},
@@ -440,7 +440,7 @@
     "promulgated-standing-laws": {"value":null,"sources":[],"rationale":""},
     "pronatalist-incentives": {"value":null,"sources":[],"rationale":""},
     "property-franchise": {"value":null,"sources":[],"rationale":""},
-    "property-fundamental": {"value":1,"rationale":"Wight: \"Smith supposed that property rights, competitive markets, and individual liberty created conditions advantageous for commutative justice\"; the strength of the protection (very hard to override) is not stated.","sources":["s5"]},
+    "property-fundamental": {"value":0,"sources":["s3"],"rationale":"Mittermaier presents the libertarian strand of the dogmatic view as holding respect for property rights to be the fundamental and only moral obligation, and records dogmatists of another hue who rank freedom above property and hold absolute property rights immoral, so the sources split."},
     "property-sabotage-justified": {"value":null,"sources":[],"rationale":""},
     "property-serves-common-good": {"value":null,"sources":[],"rationale":""},
     "proportional-representation": {"value":null,"sources":[],"rationale":""},
@@ -448,7 +448,7 @@
     "public-access-to-information": {"value":null,"sources":[],"rationale":""},
     "public-money-creation": {"value":null,"sources":[],"rationale":""},
     "public-natural-resources": {"value":null,"sources":[],"rationale":""},
-    "public-ownership": {"value":-1,"rationale":"LeRoy: \"competitive markets that are relatively, but generally not completely, free of government guidance do a better job allocating resources than occurs when governments play a dominant role\"; public ownership is not named.","sources":["s1"]},
+    "public-ownership": {"value":null,"sources":[],"rationale":""},
     "public-service-media": {"value":null,"sources":[],"rationale":""},
     "publish-international-agreements": {"value":null,"sources":[],"rationale":""},
     "punish-blasphemy": {"value":null,"sources":[],"rationale":""},
@@ -477,7 +477,7 @@
     "regional-powers-revocable": {"value":null,"sources":[],"rationale":""},
     "regional-resource-ownership": {"value":null,"sources":[],"rationale":""},
     "regional-revenue-retention": {"value":null,"sources":[],"rationale":""},
-    "regulate-corporations": {"value":-1,"rationale":"Mittermaier's dogmatic prescription: \"Keep the government out of economic affairs and all else will fall into place of its own accord\"; strict regulation is not named.","sources":["s3"]},
+    "regulate-corporations": {"value":-2,"sources":["s3"],"rationale":"Mittermaier sets out the dogmatic view's prescription as keeping government out of economic affairs altogether, which covers corporations, so the sources oppose strict government regulation of them."},
     "rehabilitation": {"value":null,"sources":[],"rationale":""},
     "reification": {"value":null,"sources":[],"rationale":""},
     "reinterpret-religion": {"value":null,"sources":[],"rationale":""},
@@ -726,5 +726,15 @@
       ]
     }
   ],
-  "notes": "Searched the saved sources (s1-s5) and the Mittermaier book by theme: economy (trade, tariffs, monopoly, cartels, tax, welfare, unions, minimum wage, planning, price controls, money, ownership, division of labour), liberty (coercion, rights, drugs), society (religion, gradual change), world (war), ecology (nature, environment), technology. Most statements are not addressed by the defining sources and were left null. Colour is a guess (no source gives one). The key figure Adam Smith is not listed: he is the key figure of capitalism, and the sources present the doctrine as a later distortion of his meaning (s5), so it is an influence, not his thought."
+  "notes": "Searched the saved sources (s1-s5) and the Mittermaier book by theme: economy (trade, tariffs, monopoly, cartels, tax, welfare, unions, minimum wage, planning, price controls, money, ownership, division of labour), liberty (coercion, rights, drugs), society (religion, gradual change), world (war), ecology (nature, environment), technology. Most statements are not addressed by the defining sources and were left null. Colour is a guess (no source gives one). The key figure Adam Smith is not listed: he is the key figure of capitalism, and the sources present the doctrine as a later distortion of his meaning (s5), so it is an influence, not his thought.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 6,
+      "changed": 2,
+      "nulled": 2
+    }
+  ]
 }
