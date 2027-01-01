@@ -275,7 +275,7 @@
     "indigenous-land-authority": {"value":null,"sources":[],"rationale":""},
     "indigenous-political-leadership": {"value":null,"sources":[],"rationale":""},
     "indirect-election": {"value":null,"sources":[],"rationale":""},
-    "individual-pension-accounts": {"value":-1,"rationale":"Iversen and Rehm say private insurance \"is ill-equipped to solve this intergenerational transfer problem\" (old-age risk needs contributions from the young and healthy), and that \"welfare state provision typically undermines social solidarity\" when privatised. Pensions aren't named, but the intergenerational point bears on state pensions, so -1.","sources":["s4"]},
+    "individual-pension-accounts": {"value":-1,"sources":["s4"],"rationale":"Iversen and Rehm describe funded individual retirement plans as much less redistributive than public PAYG pensions, and treat privatisation of risk as a threat to solidarity; the health-insurance passage cited before is about health cover for the elderly, not pensions."},
     "individual-rights-only": {"value":null,"sources":[],"rationale":""},
     "industrial-civilization-disaster": {"value":null,"sources":[],"rationale":""},
     "industrial-unions": {"value":null,"sources":[],"rationale":""},
@@ -521,7 +521,7 @@
     "reunify-divided-nation": {"value":null,"sources":[],"rationale":""},
     "revive-national-language": {"value":null,"sources":[],"rationale":""},
     "revolution-legitimate": {"value":null,"sources":[],"rationale":""},
-    "rich-countries-aid-poor": {"value":1,"rationale":"SEP on Populorum Progressio: Paul VI's encyclical is \"on global development and the inequality between rich and poor nations\", and he \"invokes the unmistakably Solidarist notion that interdependence creates social obligations\". The sources don't specify aid amounts or name the rich countries' duty, so +1.","sources":["s1"]},
+    "rich-countries-aid-poor": {"value":1,"sources":["s1","s3"],"rationale":"The SEP says Populorum Progressio invokes the solidarist notion that interdependence creates social obligations, and Sangiovanni says the encyclical often speaks of the need of rich nations to aid the poor. Neither gives an aid amount, so +1."},
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
     "right-to-secede": {"value":null,"sources":[],"rationale":""},
@@ -534,7 +534,7 @@
     "sacrifice-heritage": {"value":null,"sources":[],"rationale":""},
     "same-sex-marriage": {"value":null,"sources":[],"rationale":""},
     "say-in-proportion-to-effect": {"value":null,"sources":[],"rationale":""},
-    "school-vouchers": {"value":-1,"rationale":"SEP on Bourgeois's moral solidarity: citizens must be prepared \"to support a public system of education\". The sources name public education as a solidarity duty, not vouchers for private schools, so -1 rather than -2.","sources":["s1"]},
+    "school-vouchers": {"value":null,"sources":[],"rationale":""},
     "scripture-inerrant": {"value":null,"sources":[],"rationale":""},
     "scripture-judged-by-women": {"value":null,"sources":[],"rationale":""},
     "second-chamber": {"value":null,"sources":[],"rationale":""},
@@ -708,6 +708,16 @@
       "title": "Solidarity: Nature, grounds, and value: Andrea Sangiovanni in Dialogue",
       "url": "https://library.oapen.org/bitstream/handle/20.500.12657/87335/1/9781526172693.pdf",
       "note": "Open-access book distinguishing solidarity from charity and tracing the French solidarist strand."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 11,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
