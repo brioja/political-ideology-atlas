@@ -142,7 +142,7 @@
     "armed-group-creates-revolution": {"value":null,"rationale":"","sources":[]},
     "armed-resistance-to-occupation": {"value":null,"rationale":"","sources":[]},
     "arms-reduction": {"value":null,"rationale":"","sources":[]},
-    "assimilate-immigrants": {"value":-1,"rationale":"The Plan de Santa Barbara is described as the sharpest rejection of assimilationist ideology, and the movement's poetry critiques racism that demands assimilation and denial of one's roots; the sources speak of Mexican-origin people, immigrants included.","sources":["s6","s5"]},
+    "assimilate-immigrants": {"value":null,"sources":[],"rationale":""},
     "assisted-dying": {"value":null,"rationale":"","sources":[]},
     "automate-paid-work": {"value":null,"rationale":"","sources":[]},
     "automation-leaves-most-without-work": {"value":null,"rationale":"","sources":[]},
@@ -326,7 +326,7 @@
     "holocaust-denial": {"value":null,"rationale":"","sources":[]},
     "homeland-cultural-centre": {"value":null,"rationale":"","sources":[]},
     "homeland-spiritual-bond": {"value":2,"rationale":"The students \"embraced the concept of Aztlán as a spiritual homeland\" and drafted El Plan Espiritual De Aztlán on that basis (HISTORY). Land \"held important economic and spiritual significance among Chicanos\" (HISTORY).","sources":["s4"]},
-    "homestead-ownership": {"value":1,"rationale":"The Plan says \"Aztlán belongs to those who plant the seeds, water the fields, and gather the crops and not to the foreign Europeans\"; this is use-based ownership, though not the \"first\" use the statement names.","sources":["s3"]},
+    "homestead-ownership": {"value":null,"sources":[],"rationale":""},
     "human-caused-global-warming": {"value":null,"rationale":"","sources":[]},
     "human-decline-since-golden-age": {"value":null,"rationale":"","sources":[]},
     "human-enhancement": {"value":null,"rationale":"","sources":[]},
@@ -339,7 +339,7 @@
     "independent-nuclear-deterrent": {"value":null,"rationale":"","sources":[]},
     "independent-unions": {"value":null,"rationale":"","sources":[]},
     "indigenous-internal-justice": {"value":null,"rationale":"","sources":[]},
-    "indigenous-land-authority": {"value":1,"rationale":"The Plan presents Chicanos as the Indigenous inhabitants of Aztlán reclaiming 'the land of their birth', and HISTORY reports the movement embracing Aztlán and Indigenous ancestry and the push to reclaim land.","sources":["s3","s4"]},
+    "indigenous-land-authority": {"value":null,"sources":[],"rationale":""},
     "indigenous-political-leadership": {"value":null,"rationale":"","sources":[]},
     "indirect-election": {"value":null,"rationale":"","sources":[]},
     "individual-pension-accounts": {"value":null,"rationale":"","sources":[]},
@@ -404,7 +404,7 @@
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
     "military-superiority": {"value":null,"rationale":"","sources":[]},
     "minority-conspiracy": {"value":null,"rationale":"","sources":[]},
-    "minority-language-support": {"value":1,"rationale":"The Plan calls for education in the community's own history and culture including bilingual education, and HISTORY lists bilingual programs among the movement's reforms.","sources":["s3","s4"]},
+    "minority-language-support": {"value":null,"sources":[],"rationale":""},
     "minority-territorial-autonomy": {"value":null,"rationale":"","sources":[]},
     "minority-veto": {"value":null,"rationale":"","sources":[]},
     "mixed-constitution": {"value":null,"rationale":"","sources":[]},
@@ -635,7 +635,7 @@
     "soviet-state-capitalist": {"value":null,"rationale":"","sources":[]},
     "space-expansion": {"value":null,"rationale":"","sources":[]},
     "spiritual-nature": {"value":null,"rationale":"","sources":[]},
-    "state-arms-monopoly": {"value":-1,"rationale":"The Plan says \"SELF-DEFENSE of the community must rely on the combined strength of the people,\" so arms outside state forces are not barred.","sources":["s3"]},
+    "state-arms-monopoly": {"value":-1,"sources":["s3"],"rationale":"The Plan says community self-defence must rely on the combined strength of the people, with front-line defence from the barrios and campos; it does not mention weapons by name."},
     "state-as-business": {"value":null,"rationale":"","sources":[]},
     "state-class-instrument": {"value":null,"rationale":"","sources":[]},
     "state-directs-investment": {"value":null,"rationale":"","sources":[]},
@@ -711,7 +711,7 @@
     "workers-anti-imperialist-capitalist-alliance": {"value":null,"rationale":"","sources":[]},
     "workers-councils": {"value":null,"rationale":"","sources":[]},
     "workers-nation": {"value":null,"rationale":"","sources":[]},
-    "workers-own-party": {"value":1,"rationale":"The Plan calls for the \"Creation of an independent local, regional, and national political party,\" for a Chicano constituency, not specifically workers.","sources":["s3"]},
+    "workers-own-party": {"value":null,"sources":[],"rationale":""},
     "workers-parties-campaign-reforms": {"value":null,"rationale":"","sources":[]},
     "workplace-democracy": {"value":null,"rationale":"","sources":[]},
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
@@ -772,6 +772,16 @@
           "where": "El Plan Espiritual de Aztlán, Organizational Goals, item 7"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 28,
+      "changed": 1,
+      "nulled": 5
     }
   ]
 }
