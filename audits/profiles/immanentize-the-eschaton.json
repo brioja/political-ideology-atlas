@@ -320,7 +320,7 @@
     "money-backed-by-precious-metals": {"value":null,"sources":[],"rationale":""},
     "moral-incentives": {"value":null,"sources":[],"rationale":""},
     "morality-needs-religion": {"value":null,"sources":[],"rationale":""},
-    "more-religion-public": {"value":-1,"rationale":"The sources say the ideologist's aim is to end the transcendent order as a guide: \"Beyond is no longer experienced as an effective ordering force.\" The ideologist then builds a system to replace it (PSR, pp. 358–359). The sources do not address public religion directly, so the value is -1.","sources":["s3"]},
+    "more-religion-public": {"value":null,"sources":[],"rationale":""},
     "multipolar-world": {"value":null,"sources":[],"rationale":""},
     "municipal-businesses-mixed-economy": {"value":null,"sources":[],"rationale":""},
     "municipal-property": {"value":null,"sources":[],"rationale":""},
@@ -476,7 +476,7 @@
     "resist-lawless-ruler": {"value":null,"sources":[],"rationale":""},
     "resist-oppression-despite-death": {"value":null,"sources":[],"rationale":""},
     "resources-common-ownership": {"value":null,"sources":[],"rationale":""},
-    "restore-past-order": {"value":-1,"rationale":"The sources say \"the main emphasis of the system lies on the forward movement toward the goal of perfection in this world\" (PSR, pp. 354–355). The ideology is future-directed rather than restorative, but the sources describe only one of the three types of immanentization this way, so the value is -1.","sources":["s3"]},
+    "restore-past-order": {"value":-1,"sources":["s3"],"rationale":"All the ideological movements are described as aiming at a final state of perfection to be produced within history, so they are future-directed rather than restorative; the forward-movement wording is given for the teleological type only (PSR, pp. 354-355)."},
     "restrict-conversion": {"value":null,"sources":[],"rationale":""},
     "restrict-foreign-funding": {"value":null,"sources":[],"rationale":""},
     "restrict-freedoms-for-growth": {"value":null,"sources":[],"rationale":""},
@@ -529,7 +529,7 @@
     "single-unit-for-people": {"value":null,"sources":[],"rationale":""},
     "slavery-not-civil-war-cause": {"value":null,"sources":[],"rationale":""},
     "slavery-reparations": {"value":null,"sources":[],"rationale":""},
-    "small-step-social-reform": {"value":-1,"rationale":"The sources say the resister becomes a revolutionary who \"seeks to overturn the very structure of reality itself\" (PSR, pp. 358–359). That is against respecting established institutions, but the sources name no institutions, so the value is -1 only.","sources":["s3"]},
+    "small-step-social-reform": {"value":-1,"sources":["s3"],"rationale":"Voegelin says the final symbol Joachim bequeathed to the modern world is a community without the mediation of institutions, a notion that reappears as the Marxian and anarchist withering away of the state (PSR, pp. 356-357)."},
     "smash-state-machine": {"value":null,"sources":[],"rationale":""},
     "social-market-economy": {"value":null,"sources":[],"rationale":""},
     "socialism-needs-revolutionary-war": {"value":null,"sources":[],"rationale":""},
@@ -662,6 +662,16 @@
           "how": "fetch_page returned HTTP 403"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 3,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
