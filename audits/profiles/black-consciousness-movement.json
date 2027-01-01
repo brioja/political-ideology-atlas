@@ -163,7 +163,7 @@
     "criminalize-genocide-denial": {"value":null,"sources":[],"rationale":""},
     "criminalize-homosexuality": {"value":null,"sources":[],"rationale":""},
     "culture-before-state": {"value":null,"sources":[],"rationale":""},
-    "cultures-equal-different": {"value":1,"rationale":"The definition says \"it will always be a lie to accept white values as necessarily the best\" (no culture is stated to be superior; this is a rejection of white cultural superiority).","sources":["s5"]},
+    "cultures-equal-different": {"value":0,"sources":["s5"],"rationale":"The paper rejects accepting white values as necessarily the best, but also asserts that its own values are the truth, so its passages lean in opposite directions on whether one culture is superior; no passage states that no culture is superior."},
     "customary-chiefs-lawmaking": {"value":null,"sources":[],"rationale":""},
     "cut-consumption-tax": {"value":null,"sources":[],"rationale":""},
     "death-penalty": {"value":null,"sources":[],"rationale":""},
@@ -348,7 +348,7 @@
     "martyrs-honoured": {"value":null,"sources":[],"rationale":""},
     "mass-culture-pacifies": {"value":null,"sources":[],"rationale":""},
     "material-conditions-drive-history": {"value":-1,"rationale":"The definition does not discuss historical change in general. It says analysis in terms of colour \"takes care of the greatest single determinant for political action\" and treats race, not economic organisation, as the one major force.","sources":["s5"]},
-    "material-over-identity": {"value":-1,"rationale":"The I Write What I Like page says: \"black South Africans could not achieve genuine liberation without first reclaiming their psychological freedom and cultural identity.\" Identity is placed first.","sources":["s7"]},
+    "material-over-identity": {"value":-1,"sources":["s5"],"rationale":"Biko's 1971 definition names colour, not class, as the greatest single determinant of political action in South Africa and rejects cross-class rapport between black and white workers; it does not address the political left as such."},
     "maximum-personal-income": {"value":null,"sources":[],"rationale":""},
     "means-match-ends": {"value":null,"sources":[],"rationale":""},
     "media-academia-power": {"value":null,"sources":[],"rationale":""},
@@ -412,7 +412,7 @@
     "open-borders": {"value":null,"sources":[],"rationale":""},
     "open-government-data": {"value":null,"sources":[],"rationale":""},
     "open-lgbt-military-service": {"value":null,"sources":[],"rationale":""},
-    "opposition-only-legal-channels": {"value":1,"rationale":"Bernstein says the movement took \"the role of 'overground', trying to operate within the laws, and preferring to work through community projects.\" This describes the movement's chosen method, not a general principle.","sources":["s6"]},
+    "opposition-only-legal-channels": {"value":null,"sources":[],"rationale":""},
     "organic-representation": {"value":null,"sources":[],"rationale":""},
     "paid-care-work": {"value":null,"sources":[],"rationale":""},
     "parents-choose-intersex-surgery": {"value":null,"sources":[],"rationale":""},
@@ -737,6 +737,16 @@
       "title": "The Definition of Black Consciousness (Steve Biko, 1971)",
       "url": "https://chimurengachronic.co.za/?p=8974",
       "note": "Biko's own short definition of the idea, written for a SASO leadership course in December 1971."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 14,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
