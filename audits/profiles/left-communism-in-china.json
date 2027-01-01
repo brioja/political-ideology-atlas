@@ -9,22 +9,6 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Left_communism_in_China",
   "sources": [
     {
-      "id": "s2",
-      "kind": "reference",
-      "title": "Left communism in China",
-      "author": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Left_communism_in_China",
-      "usedFor": "Finding aid only: the article's scope note (the self-defined GPCR ultra-left) and its reading list. Not used as an answer source."
-    },
-    {
-      "id": "s3",
-      "kind": "reference",
-      "title": "Shengwulian",
-      "author": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Shengwulian",
-      "usedFor": "Finding aid only: the Shengwulian's organisation and its place in the ultra-left. Not used as an answer source."
-    },
-    {
       "id": "s5",
       "kind": "scholarly",
       "title": "'New Trends of Thought' on China's Cultural Revolution (copy on libcom.org)",
@@ -160,8 +144,8 @@
     "dense-cities": {"value":null,"rationale":"","sources":[]},
     "destroy-worshipped-objects": {"value":null,"rationale":"","sources":[]},
     "diaspora-return-right": {"value":null,"rationale":"","sources":[]},
-    "dictatorship-of-proletariat": {"value":2,"rationale":"Wang reports that Yang Xiguang saw the Paris Commune as a model of \"mass dictatorship\" and that the old state machinery \"must be completely smashed\" (s5).","sources":["s5"]},
-    "direct-action": {"value":1,"rationale":"Wang reports that Yang's aim was the seizure of power and that the old state machinery \"must be completely smashed\", while general elections were almost never mentioned (s5). The method is not described in these words, so this is weaker evidence than the other +2 values.","sources":["s5"]},
+    "dictatorship-of-proletariat": {"value":2,"sources":["s6","s5"],"rationale":"Yang Xiguang held that the mass dictatorship won by the proletariat should not be turned back into bureaucratic rule, and that the old state machinery must be completely smashed. The passage names the working class as holder of the mass dictatorship, which the earlier rationale did not."},
+    "direct-action": {"value":0,"sources":["s5"],"rationale":"The radical NT theorists wanted no general elections for their commune and promoted a factional dictatorship, while a liberal NT group argued that without a general election there would be no democracy. The passages lean opposite ways, so the answer is a split (0); the earlier +1 rested on elections being rarely mentioned, which is silence."},
     "direct-election-head-of-state": {"value":null,"rationale":"","sources":[]},
     "direct-votes": {"value":null,"rationale":"","sources":[]},
     "discourage-race-mixing": {"value":null,"rationale":"","sources":[]},
@@ -274,7 +258,7 @@
     "individual-rights-only": {"value":null,"rationale":"","sources":[]},
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
-    "informal-organisation": {"value":1,"rationale":"Yang proposed 'a loose network of small groups of Mao Zedong-ism' (s6), not permanent organisations.","sources":["s6"]},
+    "informal-organisation": {"value":null,"sources":[],"rationale":""},
     "initiating-nondefensive-force-unjustified": {"value":null,"rationale":"","sources":[]},
     "institutions-fit-civilization": {"value":null,"rationale":"","sources":[]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
@@ -391,7 +375,7 @@
     "parents-choose-intersex-surgery": {"value":null,"rationale":"","sources":[]},
     "parliament-supreme": {"value":null,"rationale":"","sources":[]},
     "parliamentary-road-socialism": {"value":null,"rationale":"","sources":[]},
-    "participatory-democracy": {"value":1,"rationale":"Wu says they used \"a genuine popular democracy\" as the criterion for assessing the Cultural Revolution (s6). Wang reports that most radical NT theorists \"rarely used the term 'democracy,' if at all\" and that Yang saw the commune as \"mass dictatorship\" rather than extensive democracy (s5), so +1.","sources":["s5","s6"]},
+    "participatory-democracy": {"value":0,"sources":["s6","s5"],"rationale":"One source says the Shengwulian critics used a genuine popular democracy as their criterion for assessing the Cultural Revolution. Another says the radical NT commune model was mass dictatorship rather than extensive democracy, and that its theorists saw no reason to give the vote to the commune's opponents. The passages lean opposite ways, so the answer is a split (0)."},
     "party-commands-army": {"value":null,"rationale":"","sources":[]},
     "party-controls-media": {"value":null,"rationale":"","sources":[]},
     "party-discipline-binding": {"value":null,"rationale":"","sources":[]},
@@ -666,6 +650,14 @@
       "kind": "nulling",
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
+      "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 3,
       "nulled": 1
     }
   ],
