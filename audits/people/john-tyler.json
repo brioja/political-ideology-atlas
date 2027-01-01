@@ -333,7 +333,7 @@
     "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
     "end-racial-preferences": {"value":null,"sources":[],"rationale":""},
     "entrenched-bill-of-rights": {"value":null,"sources":[],"rationale":""},
-    "enumerated-powers-only": {"value":1,"rationale":"In vetoing a harbour and river appropriations bill he argued that Congress had no power over state waterways, and that an implied power must be \"clearly and plainly incidental to some granted power\"; he also held that Congress could not create a national bank per se, so his vetoes applied strict construction of granted powers, though he accepted incidental powers.","sources":["s19","s10"]},
+    "enumerated-powers-only": {"value":0,"sources":["s19"],"rationale":"Tyler's 1844 veto stresses that the Constitution reserves unlisted powers to the States, but accepts inferential powers that are clearly and plainly incidental to a granted power; the two passages lean opposite ways."},
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
     "equal-moral-worth": {"value":-2,"rationale":"He was a slave owner and as a congressman voted against prohibiting slavery in Missouri, a record contrary to equal legal rights for all people.","sources":["s9","s7"]},
@@ -508,7 +508,7 @@
     "night-watchman-state": {"value":null,"sources":[],"rationale":""},
     "no-bailouts": {"value":null,"sources":[],"rationale":""},
     "no-business-privileges": {"value":null,"sources":[],"rationale":""},
-    "no-central-bank": {"value":1,"rationale":"He vetoed the Bank of the United States twice and as senator voted against rechartering it and against overriding Jackson's veto, a consistent record against a national bank.","sources":["s2","s7","s9"]},
+    "no-central-bank": {"value":1,"sources":["s2","s10","s7"],"rationale":"Tyler vetoed two bank bills in 1841 (the Fiscal Bank and the Fiscal Corporation) and as senator voted against rechartering the Bank of the United States over Jackson's veto. The earlier rationale cited sources that do not show the second veto; s10 is now cited for it."},
     "no-denominational-politics": {"value":null,"sources":[],"rationale":""},
     "no-duty-to-obey": {"value":null,"sources":[],"rationale":""},
     "no-fault-divorce": {"value":null,"sources":[],"rationale":""},
@@ -546,7 +546,7 @@
     "patriotism-serves-workers": {"value":null,"sources":[],"rationale":""},
     "pay-for-effort": {"value":null,"sources":[],"rationale":""},
     "pay-off-national-debt": {"value":1,"rationale":"In his March 1842 finance message Tyler praised a people \"rendered illustrious among nations by having paid off its whole public debt\" and aimed to \"liquidate the public debt\", though he proposed borrowing to do it.","sources":["s12"]},
-    "people-in-arms": {"value":-1,"rationale":"He held that a regular staff and enough men to garrison fortifications must be kept in peacetime while the militia is the main reliance, so he did not want the professional army replaced.","sources":["s3"]},
+    "people-in-arms": {"value":0,"sources":["s3"],"rationale":"Tyler named the militia his chief reliance, and also called for keeping a regularly organized staff and a garrison force in peacetime; the two passages point in opposite directions."},
     "person-over-state": {"value":null,"sources":[],"rationale":""},
     "personal-loyalty-rule": {"value":null,"sources":[],"rationale":""},
     "personal-possessions-private": {"value":null,"sources":[],"rationale":""},
@@ -658,11 +658,11 @@
     "return-to-pre-conversion-religion": {"value":null,"sources":[],"rationale":""},
     "reunify-divided-nation": {"value":null,"sources":[],"rationale":""},
     "revive-national-language": {"value":null,"sources":[],"rationale":""},
-    "revolution-legitimate": {"value":-1,"rationale":"In his April 1844 Rhode Island message Tyler called the change of government \"under the influence of opinion and not of force\" the proper course and warned that extra-legal action risked \"revolution, civil commotion, and bloodshed\".","sources":["s18"]},
+    "revolution-legitimate": {"value":-1,"sources":["s18"],"rationale":"Tyler condemned the armed Dorr movement as plans of 'revolution' and praised change 'under the influence of opinion and not of force'. The value stands; the rationale's 'warned that extra-legal action risked revolution' misreads the passage."},
     "rich-countries-aid-poor": {"value":null,"sources":[],"rationale":""},
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
-    "right-to-secede": {"value":1,"rationale":"After the 1861 peace efforts failed he became a leading proponent of southern secession and was elected to the Confederate House.","sources":["s8"]},
+    "right-to-secede": {"value":1,"sources":["s8"],"rationale":"The Peace Convention was in 1860, not 1861; after it failed Tyler became a leading proponent of southern secession and was elected to the Confederate House in late 1861."},
     "rights-where-you-live": {"value":null,"sources":[],"rationale":""},
     "rule-by-example": {"value":null,"sources":[],"rationale":""},
     "ruling-class-consent": {"value":null,"sources":[],"rationale":""},
@@ -803,5 +803,15 @@
       "auditedAt": "2026-12-11"
     }
   ],
-  "summary": "John Tyler was the 10th president of the United States (1841–1845), who took office on William Henry Harrison's death. As president he vetoed national bank bills and clashed with the Whig majority, which led his cabinet to resign; he backed Texas annexation, which was completed by joint resolution in 1845; and he directed the end of the Florida war and the removal of the remaining Seminoles. Later he became a leading proponent of southern secession and was elected to the Confederate House of Representatives in 1861."
+  "summary": "John Tyler was the 10th president of the United States (1841–1845), who took office on William Henry Harrison's death. As president he vetoed national bank bills and clashed with the Whig majority, which led his cabinet to resign; he backed Texas annexation, which was completed by joint resolution in 1845; and he directed the end of the Florida war and the removal of the remaining Seminoles. Later he became a leading proponent of southern secession and was elected to the Confederate House of Representatives in 1861.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 15,
+      "changed": 5,
+      "nulled": 0
+    }
+  ]
 }
