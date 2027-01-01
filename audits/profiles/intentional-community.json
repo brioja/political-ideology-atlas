@@ -47,7 +47,7 @@
     "abolish-income-tax": {"value":null,"sources":[],"rationale":""},
     "abolish-ip": {"value":null,"sources":[],"rationale":""},
     "abolish-legal-marriage": {"value":null,"sources":[],"rationale":""},
-    "abolish-money-wages": {"value":1,"rationale":"Butcher says \"Labor-quota systems replace the monetary system in community-owned businesses\" and asks \"Why not also a trend toward gifting and sharing economies over possessive, exchange economies?\"; the abolition is described for communities, not stated for society as a whole, so +1.","sources":["s4"]},
+    "abolish-money-wages": {"value":0,"sources":["s4"],"rationale":"Butcher describes time-based systems replacing money in community-owned businesses, but for the wider society he says the non-monetary economy only exists in science fiction and expects a monetary economy to remain alongside gifting societies, so the passages lean both ways."},
     "abolish-police-prisons": {"value":null,"sources":[],"rationale":""},
     "abolish-rental-housing": {"value":null,"sources":[],"rationale":""},
     "abolish-wage-labour": {"value":null,"sources":[],"rationale":""},
@@ -128,7 +128,7 @@
     "constitution-recognises-indigenous-nations": {"value":null,"sources":[],"rationale":""},
     "constitutional-jury-trial": {"value":null,"sources":[],"rationale":""},
     "consumerism-harmful": {"value":1,"rationale":"FIC says that capitalism and urbanization have been \"replacing the village with consumerism, and communal care with services to be bought\"; this criticises consumer culture without a stated view on how many possessions are acceptable, so +1.","sources":["s1"]},
-    "cooperative-communities": {"value":1,"rationale":"FIC calls intentional communities \"models for reimagining society\" and \"laboratories of how human settlements and relationships could look like on a larger scale\"; Butcher names \"egalitarian communalism\" for systems that share \"commonly-owned property\". Support for society-wide reorganisation is partial, so +1.","sources":["s1","s4"]},
+    "cooperative-communities": {"value":0,"sources":["s1","s4"],"rationale":"The FIC calls intentional communities models for reimagining society and laboratories for larger-scale settlements, while Butcher's preferred model is a combination of common and private ownership, so the passages lean both ways on holding property in common."},
     "corporate-influence": {"value":null,"sources":[],"rationale":""},
     "corporatist-bargaining": {"value":null,"sources":[],"rationale":""},
     "correct-racial-injustice": {"value":null,"sources":[],"rationale":""},
@@ -224,7 +224,7 @@
     "former-empire-equal-treatment": {"value":null,"sources":[],"rationale":""},
     "four-day-week": {"value":null,"sources":[],"rationale":""},
     "free-basic-services-for-all": {"value":null,"sources":[],"rationale":""},
-    "free-economic-experiment": {"value":1,"rationale":"Butcher's synthesis is titled \"Economic Diversity in the Egalitarian Commonwealth\", i.e. a plurality of economic systems; the source does not state that communities should have no fixed blueprint, so +1.","sources":["s4"]},
+    "free-economic-experiment": {"value":null,"sources":[],"rationale":""},
     "free-public-college": {"value":null,"sources":[],"rationale":""},
     "free-trade": {"value":null,"sources":[],"rationale":""},
     "free-trade-promotes-peace": {"value":null,"sources":[],"rationale":""},
@@ -344,7 +344,7 @@
     "more-religion-public": {"value":null,"sources":[],"rationale":""},
     "multipolar-world": {"value":null,"sources":[],"rationale":""},
     "municipal-businesses-mixed-economy": {"value":null,"sources":[],"rationale":""},
-    "municipal-property": {"value":1,"rationale":"Butcher says \"Labor-quota systems replace the monetary system in community-owned businesses\"; ownership by the community is stated, but the statement's contrast with private owners and the national state is not made in the source, so +1.","sources":["s4"]},
+    "municipal-property": {"value":0,"sources":["s4"],"rationale":"Butcher describes businesses run as community-owned under labor-quota systems, but his preferred future is a balance or mixture of common and private ownership, which does not exclude private owners, so the passages lean both ways."},
     "mutual-intelligibility-defines-language": {"value":null,"sources":[],"rationale":""},
     "nation-first": {"value":null,"sources":[],"rationale":""},
     "national-church-status": {"value":null,"sources":[],"rationale":""},
@@ -635,7 +635,7 @@
     "work-centre-of-life": {"value":null,"sources":[],"rationale":""},
     "work-for-welfare": {"value":null,"sources":[],"rationale":""},
     "worker-farmer-alliance": {"value":null,"sources":[],"rationale":""},
-    "worker-ownership": {"value":1,"rationale":"Butcher says \"Labor-quota systems replace the monetary system in community-owned businesses\"; the businesses are community-owned rather than explicitly owned by the workers, so +1.","sources":["s4"]},
+    "worker-ownership": {"value":1,"sources":["s4"],"rationale":"Butcher names worker-owned businesses, with consumer co-operatives and employee ownership, as representing important aspects of valuing the individual and of distributing economic wealth more widely, though he says they do not by themselves find a balance of economic systems."},
     "workers-anti-imperialist-capitalist-alliance": {"value":null,"sources":[],"rationale":""},
     "workers-councils": {"value":null,"sources":[],"rationale":""},
     "workers-nation": {"value":null,"sources":[],"rationale":""},
@@ -730,6 +730,16 @@
           "how": "no such entry; results were Brook Farm, Oneida and an American Utopias feature, none an entry on intentional communities"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 6,
+      "changed": 4,
+      "nulled": 1
     }
   ]
 }
