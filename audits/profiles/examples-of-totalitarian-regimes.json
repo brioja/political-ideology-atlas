@@ -401,7 +401,7 @@
     "parliamentary-road-socialism": {"value":null,"sources":[],"rationale":""},
     "participatory-democracy": {"value":null,"sources":[],"rationale":""},
     "party-commands-army": {"value":null,"sources":[],"rationale":""},
-    "party-controls-media": {"value":2,"rationale":"EBSCO lists among key features \"monopolies on communication and violence,\" which means the state controls the channels of communication.","sources":["s3"]},
+    "party-controls-media": {"value":1,"sources":["s3"],"rationale":"EBSCO lists a monopoly on the means of communication among the standard features of totalitarianism, and says technology allows governments to maintain control over societal beliefs. It does not speak to news media specifically, so the answer is agreement of moderate strength."},
     "party-discipline-binding": {"value":null,"sources":[],"rationale":""},
     "party-own-road": {"value":null,"sources":[],"rationale":""},
     "patriarchy-structural": {"value":null,"sources":[],"rationale":""},
@@ -572,15 +572,15 @@
     "socialized-care": {"value":null,"sources":[],"rationale":""},
     "socialized-markets": {"value":null,"sources":[],"rationale":""},
     "soldiers-refuse-war": {"value":null,"sources":[],"rationale":""},
-    "sovereign-above-law": {"value":1,"rationale":"Arendt quotes a Nazi-era document: \"the real authority in the State was outside of and above the law.\" It describes the party's authority, not the ruler personally.","sources":["s1"]},
+    "sovereign-above-law": {"value":1,"sources":["s2"],"rationale":"Britannica states that under Hitler an enabling act let him amend the constitution at will, in effect nullifying it, and that the role of lawmaker became vested in one person. These passages concern the ruler; the Jackson quotation in Arendt concerns the party's Leadership Corps, not the ruler."},
     "sovereign-debt-cancellation": {"value":null,"sources":[],"rationale":""},
     "soviet-state-capitalist": {"value":null,"sources":[],"rationale":""},
     "space-expansion": {"value":null,"sources":[],"rationale":""},
     "spiritual-nature": {"value":null,"sources":[],"rationale":""},
-    "state-arms-monopoly": {"value":2,"rationale":"EBSCO lists among key features \"monopolies on communication and violence\"; a monopoly on violence leaves weapons only with state forces.","sources":["s3"]},
+    "state-arms-monopoly": {"value":1,"sources":["s3"],"rationale":"EBSCO lists a monopoly on violence among six standard features of totalitarianism. It does not address private possession of weapons, so the answer is agreement of moderate strength."},
     "state-as-business": {"value":null,"sources":[],"rationale":""},
     "state-class-instrument": {"value":null,"sources":[],"rationale":""},
-    "state-directs-investment": {"value":1,"rationale":"EBSCO lists \"extensive state control over economic activities\" among the features of totalitarian regimes. It does not name investment specifically, so the answer is weak.","sources":["s3"]},
+    "state-directs-investment": {"value":1,"sources":["s2"],"rationale":"Britannica states that the totalitarian state pursues a special goal such as industrialization or conquest and directs all resources toward it regardless of cost. The source does not name investment, so the answer rests on resource direction toward that goal."},
     "state-finances-worker-businesses": {"value":null,"sources":[],"rationale":""},
     "state-harmful": {"value":null,"sources":[],"rationale":""},
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
@@ -723,6 +723,16 @@
           "how": "result seen in search listing but not opened; no saved copy"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 5,
+      "changed": 4,
+      "nulled": 0
     }
   ]
 }
