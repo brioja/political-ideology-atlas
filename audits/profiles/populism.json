@@ -218,7 +218,7 @@
     "evolved-behavioural-sex-differences": {"value":null,"sources":[],"rationale":""},
     "exclude-trans-women-women-only-spaces": {"value":null,"sources":[],"rationale":""},
     "existential-risk-priority": {"value":null,"sources":[],"rationale":""},
-    "exit-over-voice": {"value":-2,"rationale":"Populism makes the people's voice in politics the central principle and holds that all the people should determine politics, so the right to vote cannot rank below the freedom to leave (VSI chapters 1 and 5).","sources":["s5"]},
+    "exit-over-voice": {"value":null,"sources":[],"rationale":""},
     "expand-fossil-fuels": {"value":null,"sources":[],"rationale":""},
     "expand-nuclear": {"value":null,"sources":[],"rationale":""},
     "experts-over-public": {"value":-2,"rationale":"Populism holds that all the people and only the people should determine politics, and it opposes the elitist view that politics is for an elite; Mudde adds that populists answer rule by politically independent expert bodies by insisting that everything is politics (VSI chapters 1 and 5; Schapiro lecture).","sources":["s5","s6"]},
@@ -563,7 +563,7 @@
     "shared-state-rival-peoples": {"value":null,"sources":[],"rationale":""},
     "shut-down-tax-havens": {"value":null,"sources":[],"rationale":""},
     "simple-living": {"value":null,"sources":[],"rationale":""},
-    "single-common-good": {"value":1,"rationale":"The VSI says \"Populism’s monist and moral distinction between the pure people and the corrupt elite reinforces the idea that a general will exists\", a single common will rather than bargaining among groups; Mudde (Spanish text) says \"No hay razón para la deliberación o el compromiso\".","sources":["s5","s6"]},
+    "single-common-good": {"value":0,"sources":["s5","s6"],"rationale":"The sources reject bargaining and compromise in favour of a single general will, but describe that general will as common sense rather than a reasoned, rational process, so they lean both ways on the statement."},
     "single-official-language": {"value":null,"sources":[],"rationale":""},
     "single-unit-for-people": {"value":null,"sources":[],"rationale":""},
     "slavery-not-civil-war-cause": {"value":null,"sources":[],"rationale":""},
@@ -587,7 +587,7 @@
     "state-class-instrument": {"value":null,"sources":[],"rationale":""},
     "state-directs-investment": {"value":null,"sources":[],"rationale":""},
     "state-finances-worker-businesses": {"value":null,"sources":[],"rationale":""},
-    "state-harmful": {"value":-2,"rationale":"The VSI describes the populist struggle as one 'to give government back to the people' and politics as the expression of the people's general will, which is incompatible with abolishing the state (chapter 1).","sources":["s5"]},
+    "state-harmful": {"value":null,"sources":[],"rationale":""},
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
     "state-promotes-atheism": {"value":null,"sources":[],"rationale":""},
     "state-strengthens-encirclement": {"value":null,"sources":[],"rationale":""},
@@ -696,6 +696,14 @@
       "reviewer": "claude-sonnet-5-5",
       "reviewedAt": "2026-11-13",
       "nulled": 124
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 25,
+      "changed": 1,
+      "nulled": 2
     }
   ],
   "rules": 8,
