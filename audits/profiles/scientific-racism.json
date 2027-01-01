@@ -101,7 +101,7 @@
     "civil-marriage": {"value":null,"sources":[],"rationale":""},
     "civilians-legitimate-targets": {"value":null,"sources":[],"rationale":""},
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
-    "civilizing-tutelage": {"value":2,"rationale":"The sources say the ideology was built to justify rule over others: \"some scientists used falsified or pseudoscientific hypotheses to justify European colonial dominance\" and \"This discriminatory ideology was historically used to justify slavery and colonialism\" (Britannica). Right of advanced peoples to rule others is endorsed.","sources":["s9"]},
+    "civilizing-tutelage": {"value":null,"sources":[],"rationale":""},
     "class-collaboration": {"value":null,"sources":[],"rationale":""},
     "class-struggle-history": {"value":null,"rationale":"","sources":[]},
     "class-struggle-under-socialism": {"value":null,"sources":[],"rationale":""},
@@ -190,7 +190,7 @@
     "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
-    "equal-moral-worth": {"value":-2,"rationale":"The sources say the ideology holds that \"natural categories of the human species exist and are of different overall worth\", and that \"Social change and mobility, as well as social equality, were contrary to nature.\" (Encyclopedia.com). Equal rights for all is therefore rejected.","sources":["s8"]},
+    "equal-moral-worth": {"value":-2,"sources":["s10","s8"],"rationale":"One passage states that scientific racism could describe some groups as less than human and so not entitled to the natural rights of the white European population; another states that natural categories of the human species are of different overall worth. Together they reject equal rights for all people."},
     "equal-outcomes": {"value":-2,"rationale":"The defining source says \"Social change and mobility, as well as social equality, were contrary to nature\" (Encyclopedia.com history, paragraph on Gobineau).","sources":["s8"]},
     "equal-parenting": {"value":null,"sources":[],"rationale":""},
     "ethnic-nation": {"value":null,"rationale":"","sources":[]},
@@ -660,6 +660,14 @@
       "reviewer": "claude-sonnet-5-5",
       "reviewedAt": "2026-11-13",
       "nulled": 40
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 10,
+      "changed": 1,
+      "nulled": 1
     }
   ],
   "rules": 8,
