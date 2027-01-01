@@ -192,7 +192,7 @@
     "capital-controls": {"value":null,"rationale":"","sources":[]},
     "capitalism-adapts": {"value":-2,"rationale":"Britannica defines accelerationism as calling for capitalist growth \"to hasten an inevitable collapse of the status quo\", so the collapse is not avoidable in its view.","sources":["s2"]},
     "capitalism-causes-war": {"value":null,"rationale":"","sources":[]},
-    "capitalism-progressive": {"value":2,"rationale":"The manifesto calls capitalism 'the most advanced economic system to date' whose 'gains were not to be reversed, but accelerated', and its infrastructure 'a springboard to launch towards post-capitalism'.","sources":["s1"]},
+    "capitalism-progressive": {"value":1,"sources":["s1"],"rationale":"The manifesto calls capitalism the most advanced economic system to date whose gains are to be accelerated, but also says it holds back progress and cannot be the agent of true acceleration, so the support is mixed rather than strong agreement."},
     "censor-art-for-virtue": {"value":null,"rationale":"","sources":[]},
     "central-bank-independence": {"value":null,"rationale":"","sources":[]},
     "central-planning": {"value":null,"rationale":"","sources":[]},
@@ -245,7 +245,7 @@
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
     "decent-living-guarantee": {"value":null,"rationale":"","sources":[]},
-    "decide-locally": {"value":-1,"rationale":"The manifesto rejects a 'folk politics of localism' as unable to face 'intrinsically non-local' foes and calls for a politics at ease with globality; it says nothing on locality as a general rule of decision-making.","sources":["s1"]},
+    "decide-locally": {"value":-1,"sources":["s1"],"rationale":"The manifesto rejects the localism of a folk politics and calls for a collectively controlled vertical authority alongside horizontal forms, so it disagrees with deciding as locally as possible; it does not state a general rule on decision-making levels."},
     "defeat-communism": {"value":null,"rationale":"","sources":[]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
     "defend-planned-state": {"value":null,"rationale":"","sources":[]},
@@ -303,8 +303,8 @@
     "every-country-ready-for-democracy": {"value":null,"rationale":"","sources":[]},
     "evolved-behavioural-sex-differences": {"value":null,"rationale":"","sources":[]},
     "exclude-trans-women-women-only-spaces": {"value":null,"rationale":"","sources":[]},
-    "existential-risk-priority": {"value":-2,"rationale":"Žižek, describing accelerationism: \"accelerationism celebrates and seeks to hasten humanity’s extinction at the hands of its own technological tools\", the opposite of making extinction-risk reduction a top priority.","sources":["s4"]},
-    "exit-over-voice": {"value":1,"rationale":"Shullenberger on Land's neoreactionary period: \"In this context, the only remaining possibility was “exit.” This was a term he and other neoreactionaries adapted from the political scientist Albert O. Hirschman\" (s12). Exit is presented as the replacement for voice, which is a stated preference for exit over voice for the right strand; +1 since the left strand is silent.","sources":["s12"]},
+    "existential-risk-priority": {"value":0,"sources":["s4","s1"],"rationale":"Žižek says accelerationism seeks to hasten human extinction, while the manifesto calls the climate breakdown that threatens the continued existence of humanity the most critical threat; the subject's sources lean opposite ways, so 0."},
+    "exit-over-voice": {"value":null,"sources":[],"rationale":""},
     "expand-fossil-fuels": {"value":null,"rationale":"","sources":[]},
     "expand-nuclear": {"value":null,"rationale":"","sources":[]},
     "experts-over-public": {"value":null,"rationale":"","sources":[]},
@@ -391,7 +391,7 @@
     "job-guarantee": {"value":null,"rationale":"","sources":[]},
     "keep-colonial-borders": {"value":null,"rationale":"","sources":[]},
     "keep-nuclear-weapons": {"value":null,"rationale":"","sources":[]},
-    "keep-public-institutions-small": {"value":-1,"rationale":"Williams, Escape Velocities, on the Left: \"The Euro-American Left’s current obsessions with localism, direct action, and deliberative democracy are ill-matched when confronted with the acephalous monstrosity that is global capital today\" (s10). The Left must instead be \"comfortable with globality, complexity, mediation, quantification, and technology\" (s10). Institutions kept to small units are the localism rejected here, so -1.","sources":["s10"]},
+    "keep-public-institutions-small": {"value":null,"sources":[],"rationale":""},
     "kin-peoples-union": {"value":null,"rationale":"","sources":[]},
     "labor-aristocracy": {"value":null,"rationale":"","sources":[]},
     "labour-priority-over-capital": {"value":null,"rationale":"","sources":[]},
@@ -411,7 +411,7 @@
     "limit-guns": {"value":null,"rationale":"","sources":[]},
     "limit-population": {"value":null,"rationale":"","sources":[]},
     "local-essentials-public": {"value":null,"rationale":"","sources":[]},
-    "local-production": {"value":-1,"rationale":"The manifesto prefers \"a modernity of abstraction, complexity, globality, and technology\" and global material platforms, not production organised close to consumption.","sources":["s1"]},
+    "local-production": {"value":null,"sources":[],"rationale":""},
     "local-veto-new-housing": {"value":null,"rationale":"","sources":[]},
     "long-naturalization-wait": {"value":null,"rationale":"","sources":[]},
     "majority-settlement": {"value":null,"rationale":"","sources":[]},
@@ -575,7 +575,7 @@
     "regional-powers-revocable": {"value":null,"rationale":"","sources":[]},
     "regional-resource-ownership": {"value":null,"rationale":"","sources":[]},
     "regional-revenue-retention": {"value":null,"rationale":"","sources":[]},
-    "regulate-corporations": {"value":-1,"rationale":"Dean describes the right strand: \"Land’s right accelerationism advocates that capitalism be encouraged to run wild\" (s5), and Britannica notes its \"pro-capitalist visions of unbridled technological development\" (s2); neither strand endorses strict regulation.","sources":["s2","s5"]},
+    "regulate-corporations": {"value":-1,"sources":["s5","s2"],"rationale":"Dean and Britannica describe the right strand as advocating capitalism running wild and unbridled; the sources do not address regulation of corporations for the left strand."},
     "rehabilitation": {"value":null,"rationale":"","sources":[]},
     "reification": {"value":null,"rationale":"","sources":[]},
     "reinterpret-religion": {"value":null,"rationale":"","sources":[]},
@@ -780,6 +780,16 @@
       "title": "The Corpse of Accelerationism (Benjamin Noys, e-flux)",
       "url": "https://www.e-flux.com/notes/6783419/the-corpse-of-accelerationism",
       "note": "Critical account of the term and of effective accelerationism."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 20,
+      "changed": 4,
+      "nulled": 3
     }
   ]
 }
