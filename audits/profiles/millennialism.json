@@ -268,7 +268,7 @@
     "historical-land-claim": {"value":null,"sources":[],"rationale":""},
     "history-own-civilization": {"value":null,"sources":[],"rationale":""},
     "holocaust-denial": {"value":null,"sources":[],"rationale":""},
-    "homeland-cultural-centre": {"value":-1,"rationale":"DTIC says the emigration of Jews to Israel, the Ingathering, is \"an essential precursor to Armageddon\" in dispensational pre-millennialism, so gathering the people ranks above diaspora culture in that view.","sources":["s4"]},
+    "homeland-cultural-centre": {"value":null,"sources":[],"rationale":""},
     "homeland-spiritual-bond": {"value":null,"sources":[],"rationale":""},
     "homestead-ownership": {"value":null,"sources":[],"rationale":""},
     "human-caused-global-warming": {"value":null,"sources":[],"rationale":""},
@@ -357,7 +357,7 @@
     "money-backed-by-precious-metals": {"value":null,"sources":[],"rationale":""},
     "moral-incentives": {"value":null,"sources":[],"rationale":""},
     "morality-needs-religion": {"value":null,"sources":[],"rationale":""},
-    "more-religion-public": {"value":1,"rationale":"The DTIC monograph (s4) on postmillennialism says: \"Religiously motivated public policy was common\" and that postmillennialism is \"most powerful as part of an undefined Christian ideal, especially in discussion of moral or social issues within the realm of domestic policy.\" This is a historical and descriptive account; it is not a direct normative statement.","sources":["s4"]},
+    "more-religion-public": {"value":0,"sources":["s8"],"rationale":"The encyclopedia entry says postmillennialist believers are religiously obligated to strive for social reform, while many premillennialists have eschewed social activism; the two versions lean opposite ways on religion's role in public life, so the answer is a documented middle."},
     "multipolar-world": {"value":null,"sources":[],"rationale":""},
     "municipal-businesses-mixed-economy": {"value":null,"sources":[],"rationale":""},
     "municipal-property": {"value":null,"sources":[],"rationale":""},
@@ -565,7 +565,7 @@
     "single-unit-for-people": {"value":null,"sources":[],"rationale":""},
     "slavery-not-civil-war-cause": {"value":null,"sources":[],"rationale":""},
     "slavery-reparations": {"value":null,"sources":[],"rationale":""},
-    "small-step-social-reform": {"value":-1,"rationale":"Britannica (s6, Landes article) says: \"This radical transformation promises an end to existing institutions of power\" and \"Apocalyptic millennialism can cause believers to revolt against the socio-political order\". While the end seems distant the article describes patience and political quiescence, so the answer rests on the imminent form.","sources":["s6"]},
+    "small-step-social-reform": {"value":-1,"sources":["s6"],"rationale":"The Britannica article says the millennial vision promises an end to existing institutions of power; that vision is stated unconditionally, while timing changes only how believers act (patience when the end seems distant, revolt when it seems imminent)."},
     "smash-state-machine": {"value":1,"rationale":"Britannica says the millennial \"radical transformation\" \"promises an end to existing institutions of power and, therefore, infuses millennial beliefs with a revolutionary quality\".","sources":["s6"]},
     "social-market-economy": {"value":null,"sources":[],"rationale":""},
     "socialism-needs-revolutionary-war": {"value":null,"sources":[],"rationale":""},
@@ -718,6 +718,16 @@
           "where": "Flanagan, 'The Politics of the Millennium', p. 169 (file lines 10143-10144)"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 19,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
