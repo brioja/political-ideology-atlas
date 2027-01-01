@@ -357,7 +357,7 @@
     "no-nuclear-weapons-on-territory": {"value":null,"sources":[],"rationale":""},
     "no-religion-state-schools": {"value":null,"sources":[],"rationale":""},
     "no-transition-to-communism": {"value":null,"sources":[],"rationale":""},
-    "noblesse-oblige": {"value":-1,"rationale":"The IEP's statement that \"individuals have no obligation to promote the welfare of society\" applies to individuals in general; it does not address the wealthy specifically, so the value is only leaning against (s1, IEP, ethics section, line 161).","sources":["s1"]},
+    "noblesse-oblige": {"value":-2,"sources":["s1"],"rationale":"The IEP states that individuals, the wealthy included, have no obligation to promote the welfare of society, which denies the duty to help the less fortunate that the statement asserts."},
     "nonpartisan-head-of-state": {"value":null,"sources":[],"rationale":""},
     "occupational-licensing": {"value":null,"sources":[],"rationale":""},
     "office-by-exam": {"value":null,"sources":[],"rationale":""},
@@ -707,6 +707,16 @@
           "how": "Opened the item page with fetch_page: catalogue metadata only, no full text available to read."
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 13,
+      "changed": 1,
+      "nulled": 0
     }
   ]
 }
