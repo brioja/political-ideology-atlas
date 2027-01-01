@@ -232,7 +232,7 @@
     "force-without-un": {"value":null,"sources":[],"rationale":""},
     "foreign-land-ownership": {"value":null,"sources":[],"rationale":""},
     "foreign-partition-plot": {"value":null,"sources":[],"rationale":""},
-    "foreign-policy-non-interference": {"value":1,"rationale":"In his first national address (27 Nov 2021) he said, \"We assure all the countries that we will not interfere in their internal affairs and we want to have good economic relations with them\" (RFE/RL via GlobalSecurity; AFP via Dawn). A single speech; it backs non-interference as stated policy.","sources":["s4","s6"]},
+    "foreign-policy-non-interference": {"value":1,"sources":["s6","s4"],"rationale":"In his first national address (27 Nov 2021), as reported by RFE/RL and Pajhwok, he said the government would not interfere in other countries' internal affairs. The statement is one speech, so the value stays at agree."},
     "foreign-residents-local-vote": {"value":null,"sources":[],"rationale":""},
     "foreign-takeover-block": {"value":null,"sources":[],"rationale":""},
     "former-empire-equal-treatment": {"value":null,"sources":[],"rationale":""},
@@ -533,7 +533,7 @@
     "reunify-divided-nation": {"value":null,"sources":[],"rationale":""},
     "revive-national-language": {"value":null,"sources":[],"rationale":""},
     "revolution-legitimate": {"value":null,"sources":[],"rationale":""},
-    "rich-countries-aid-poor": {"value":1,"rationale":"He urged international charities \"to not withhold their aid\" and asked that the problems of the people be solved with it (RFE/RL, Nov 2021), and called on the United States to release central bank reserves (RFE/RL). This is a request for outside aid rather than a stated general duty of wealthy states, so the fit is weak.","sources":["s4","s6"]},
+    "rich-countries-aid-poor": {"value":null,"sources":[],"rationale":""},
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
     "right-to-secede": {"value":null,"sources":[],"rationale":""},
@@ -668,5 +668,15 @@
     "youth-equal-civil-rights": {"value":null,"sources":[],"rationale":""}
   },
   "role": "Taliban leader; Prime Minister of Afghanistan (Islamic Emirate) since 2021; Taliban foreign minister and first deputy prime minister, 1996-2001",
-  "summary": "Mohammad Hasan Akhund is a founding member and senior religious figure of the Taliban, who served as first deputy prime minister and foreign minister in the 1996-2001 Taliban government and as head of the Taliban's cabinet since 2021. Scholarly accounts describe him as a conservative religious scholar whose edicts in the 1990s banned girls' education and enforced gender segregation, and who was part of the council that ordered the destruction of the Bamiyan Buddhas. The record on most statements is thin, so most are left unanswered."
+  "summary": "Mohammad Hasan Akhund is a founding member and senior religious figure of the Taliban, who served as first deputy prime minister and foreign minister in the 1996-2001 Taliban government and as head of the Taliban's cabinet since 2021. Scholarly accounts describe him as a conservative religious scholar whose edicts in the 1990s banned girls' education and enforced gender segregation, and who was part of the council that ordered the destruction of the Bamiyan Buddhas. The record on most statements is thin, so most are left unanswered.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 11,
+      "changed": 1,
+      "nulled": 1
+    }
+  ]
 }
