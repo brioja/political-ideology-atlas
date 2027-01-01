@@ -304,7 +304,7 @@
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":null,"rationale":"","sources":[]},
     "internal-colonialism": {"value":null,"rationale":"","sources":[]},
-    "international-criminal-courts": {"value":-1,"rationale":"Ruggie says the US sought a \"permanent exemption from the ICC\" (s10, ch. 11, pp. 7–8). That is opposed to trial of leaders before international courts, though it concerns US exemption rather than a general rule.","sources":["s10"]},
+    "international-criminal-courts": {"value":null,"sources":[],"rationale":""},
     "internet-shutdowns": {"value":null,"rationale":"","sources":[]},
     "intersecting-oppressions": {"value":null,"rationale":"","sources":[]},
     "intervene-in-bloc": {"value":null,"rationale":"","sources":[]},
@@ -370,7 +370,7 @@
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
     "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
-    "nation-first": {"value":1,"rationale":"Ruggie says the US sought a \"permanent exemption from the ICC\" (s10, ch. 11, pp. 7–8). That puts US freedom of action ahead of a global rule.","sources":["s10"]},
+    "nation-first": {"value":0,"sources":["s10"],"rationale":"Ruggie describes two forms of American exceptionalism: one pursues an international order built on rules and institutions, while the other has the US insulate itself from that order, seeking a permanent exemption from the ICC. The two passages lean opposite ways on putting national interests ahead of global cooperation, so the answer is a split."},
     "national-church-status": {"value":-1,"rationale":"Tocqueville says \"Religion in America takes no direct part in the government of society\" (s6, Democracy in America vol. 1). That argues against a national church given special legal status, though no source names an established church.","sources":["s6"]},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
     "national-law-over-international": {"value":2,"rationale":"Ruggie says American exceptionalism has justified safeguarding the special features and protections of the U.S. Constitution from external interference, and quotes the view that sovereignty must be safeguarded so the Constitution is secure.","sources":["s10"]},
@@ -605,7 +605,7 @@
     "suppress-opposition": {"value":null,"rationale":"","sources":[]},
     "surveillance-ok": {"value":null,"rationale":"","sources":[]},
     "targeted-social-spending": {"value":null,"rationale":"","sources":[]},
-    "tariffs-protect-industry": {"value":-1,"rationale":"Britannica lists \"advocacy of a free market\" among the core tenets of American exceptionalism (s5). Protective tariffs run against that, though no source names tariffs.","sources":["s5"]},
+    "tariffs-protect-industry": {"value":null,"sources":[],"rationale":""},
     "tax-holding-cash": {"value":null,"rationale":"","sources":[]},
     "tax-inheritance": {"value":null,"rationale":"","sources":[]},
     "tax-the-wealthy": {"value":null,"rationale":"","sources":[]},
@@ -687,6 +687,14 @@
       "reviewer": "claude-sonnet-5-5",
       "reviewedAt": "2026-11-15",
       "nulled": 141
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 23,
+      "changed": 1,
+      "nulled": 2
     }
   ],
   "rules": 8,
