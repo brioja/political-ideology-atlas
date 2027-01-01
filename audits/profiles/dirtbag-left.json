@@ -95,7 +95,7 @@
     "capital-controls": {"value":null,"rationale":"","sources":[]},
     "capitalism-adapts": {"value":null,"rationale":"","sources":[]},
     "capitalism-causes-war": {"value":null,"rationale":"","sources":[]},
-    "capitalism-progressive": {"value":-2,"rationale":"Dissent quotes the Chapo authors on capitalism \"not working for anyone under thirty\"; Jacobin says the podcast treats American capitalism \"as a civilizational pathology\", not a policy failure.","sources":["s3","s4"]},
+    "capitalism-progressive": {"value":-1,"sources":["s4","s3"],"rationale":"The Jacobin piece says the dirtbag left treats American capitalism as a civilizational pathology, and Dissent quotes the Chapo book saying capitalism is not working for anyone under thirty. Both state a negative view of the present system and do not address its historical role, so the value is -1, not strongly disagree."},
     "censor-art-for-virtue": {"value":null,"rationale":"","sources":[]},
     "central-bank-independence": {"value":null,"rationale":"","sources":[]},
     "central-planning": {"value":null,"rationale":"","sources":[]},
@@ -164,7 +164,7 @@
     "destroy-worshipped-objects": {"value":null,"rationale":"","sources":[]},
     "diaspora-return-right": {"value":null,"rationale":"","sources":[]},
     "dictatorship-of-proletariat": {"value":null,"rationale":"","sources":[]},
-    "direct-action": {"value":-1,"rationale":"The Chapo circle backs electoral campaigns (Sanders, Corbyn, Ocasio-Cortez-type candidates) per Dissent and Jacobin; this sits against replacing electoral politics, though direct action itself is not discussed.","sources":["s3","s4"]},
+    "direct-action": {"value":null,"sources":[],"rationale":""},
     "direct-election-head-of-state": {"value":null,"rationale":"","sources":[]},
     "direct-votes": {"value":null,"rationale":"","sources":[]},
     "discourage-race-mixing": {"value":null,"rationale":"","sources":[]},
@@ -320,7 +320,7 @@
     "mandatory-environmental-reporting": {"value":null,"rationale":"","sources":[]},
     "mandatory-sentences": {"value":null,"rationale":"","sources":[]},
     "market-under-party-rule": {"value":null,"rationale":"","sources":[]},
-    "markets-allocate-better": {"value":-1,"rationale":"Chapo co-host Will Menaker, quoted in the New Republic, demands a social democratic message \"not with fucking means testing or market-based solutions\", rejecting market mechanisms as the answer to the left's problems.","sources":["s2"]},
+    "markets-allocate-better": {"value":null,"sources":[],"rationale":""},
     "martyrs-honoured": {"value":null,"rationale":"","sources":[]},
     "mass-culture-pacifies": {"value":null,"rationale":"","sources":[]},
     "material-conditions-drive-history": {"value":null,"rationale":"","sources":[]},
@@ -393,7 +393,7 @@
     "paid-care-work": {"value":null,"rationale":"","sources":[]},
     "parents-choose-intersex-surgery": {"value":null,"rationale":"","sources":[]},
     "parliament-supreme": {"value":null,"rationale":"","sources":[]},
-    "parliamentary-road-socialism": {"value":1,"rationale":"Dissent says the hosts \"unequivocally took the side of Senator Bernie Sanders\"; Jacobin says the Chapos support \"social democratic campaigns such as those of Bernie Sanders and Jeremy Corbyn\".","sources":["s3","s4"]},
+    "parliamentary-road-socialism": {"value":null,"sources":[],"rationale":""},
     "participatory-democracy": {"value":null,"rationale":"","sources":[]},
     "party-commands-army": {"value":null,"rationale":"","sources":[]},
     "party-controls-media": {"value":null,"rationale":"","sources":[]},
@@ -553,7 +553,7 @@
     "slavery-reparations": {"value":null,"rationale":"","sources":[]},
     "small-step-social-reform": {"value":null,"rationale":"","sources":[]},
     "smash-state-machine": {"value":null,"rationale":"","sources":[]},
-    "social-market-economy": {"value":-2,"rationale":"Heer quotes Chapo rejecting \"market-based solutions\" in favour of a social democratic message; Dissent says the Chapo book has \"an explicit anticapitalist position\".","sources":["s2","s3"]},
+    "social-market-economy": {"value":-2,"sources":["s3"],"rationale":"Dissent says the Chapo authors' new book states an explicit anticapitalist position, quoting them that capitalism is not working for anyone under thirty; this rejects a market economy. The political-strategy remark quoted in the New Republic piece is about defeating Republicans, not the economic system, so it is dropped."},
     "socialism-needs-revolutionary-war": {"value":null,"rationale":"","sources":[]},
     "socialism-needs-workers-power": {"value":null,"rationale":"","sources":[]},
     "socialism-one-country": {"value":null,"rationale":"","sources":[]},
@@ -679,6 +679,16 @@
       "title": "Chapo's Comic Book Is a Riveting Political Horror Show (Jacobin, April 2026, teaser)",
       "url": "https://jacobin.com/2026/04/chapo-comic-book-horror-sci-fi",
       "note": "Describes the dirtbag left as more aesthetic than programmatic; the rest of the article is paywalled."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 1,
+      "changed": 2,
+      "nulled": 3
     }
   ]
 }
