@@ -311,7 +311,7 @@
     "leader-cult": {"value":null,"rationale":"","sources":[]},
     "left-right-obsolete": {"value":null,"rationale":"","sources":[]},
     "legal-duty-to-work": {"value":null,"rationale":"","sources":[]},
-    "legalize-drugs": {"value":-1,"rationale":"The movement's prohibitionist wing (the United Kingdom Alliance, the Anti-Saloon League) sought to outlaw the sale of alcohol, the main recreational drug, so it rejects legal recreational drugs for adults; the Washingtonians instead declined to legislate and relied on persuasion, so the position is mild.","sources":["s1","s2","s3"]},
+    "legalize-drugs": {"value":-1,"sources":["s2","s1"],"rationale":"The UK Alliance demanded prohibition (s2), and coercive reform became the dominant theme by the late 1800s, with the Anti-Saloon League pressing for a dry society (s1). Early Washingtonian wage earners opposed legal coercion such as the Maine Law (s1), so the value is mild."},
     "legalize-sex-work": {"value":null,"rationale":"","sources":[]},
     "limit-campaign-donations": {"value":null,"rationale":"","sources":[]},
     "limit-growth": {"value":null,"rationale":"","sources":[]},
@@ -580,7 +580,7 @@
     "state-laws-apply-online": {"value":null,"rationale":"","sources":[]},
     "state-promotes-atheism": {"value":null,"rationale":"","sources":[]},
     "state-strengthens-encirclement": {"value":null,"rationale":"","sources":[]},
-    "state-supports-good-ways-of-life": {"value":2,"rationale":"The defining sources say the movement moved from persuasion to \"coercive strategies, even laws, to bring about the control of all drinking\" (s1), and that temperance and abstinence \"became the objects of education and legislation in many regions\" (s4): the state is to promote the abstinent way of life.","sources":["s1","s4"]},
+    "state-supports-good-ways-of-life": {"value":1,"sources":["s1","s4"],"rationale":"The movement turned to laws to control all drinking and to promote abstinence (s1, s4), but early Washingtonian wage earners opposed legal coercion (s1). The sources describe these strategies without stating the general principle, so the value is mild agreement."},
     "stay-neutral-between-blocs": {"value":null,"rationale":"","sources":[]},
     "strong-leader": {"value":null,"rationale":"","sources":[]},
     "student-debt-relief": {"value":null,"rationale":"","sources":[]},
@@ -748,5 +748,15 @@
       "addedAs": "ban-alcohol-sales"
     }
   ],
-  "notes": "Searched every statement in the bank against the saved sources s1-s6 (Gale entries, Oxford Companion, Willard 1893, Britannica, Sage, Lincoln 1842). Four answers are positions the sources state: state-supports-good-ways-of-life (+2), harm-principle (-2), women-suffrage (+1, the WCTU's stance as reported by s1), more-religion-public (+1, the Protestant 'Christian nation' aim as reported by s1). The bank has no statement on alcohol or prohibition; the missing-statement candidate covers it. Everything else is null: the sources do not address it. Key figure and key works are left empty: Willard is the WCTU's leader, not the thinker the movement is presented as the legacy of, and no work is presented as the movement's own canon by two quotes. Alias 'Temperance-reform movement' was tried and dropped: the quote does not name the movement and the alias as separate phrases."
+  "notes": "Searched every statement in the bank against the saved sources s1-s6 (Gale entries, Oxford Companion, Willard 1893, Britannica, Sage, Lincoln 1842). Four answers are positions the sources state: state-supports-good-ways-of-life (+2), harm-principle (-2), women-suffrage (+1, the WCTU's stance as reported by s1), more-religion-public (+1, the Protestant 'Christian nation' aim as reported by s1). The bank has no statement on alcohol or prohibition; the missing-statement candidate covers it. Everything else is null: the sources do not address it. Key figure and key works are left empty: Willard is the WCTU's leader, not the thinker the movement is presented as the legacy of, and no work is presented as the movement's own canon by two quotes. Alias 'Temperance-reform movement' was tried and dropped: the quote does not name the movement and the alias as separate phrases.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 3,
+      "changed": 2,
+      "nulled": 0
+    }
+  ]
 }
