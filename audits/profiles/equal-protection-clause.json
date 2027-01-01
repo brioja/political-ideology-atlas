@@ -196,7 +196,7 @@
     "direct-election-head-of-state": {"value":null,"sources":[],"rationale":""},
     "direct-votes": {"value":null,"sources":[],"rationale":""},
     "discourage-race-mixing": {"value":null,"sources":[],"rationale":""},
-    "disparate-impact-discrimination": {"value":-1,"rationale":"The Cornell CONAN page states the doctrine: \"In Washington v. Davis, the Court held that someone claiming harm from the disparate or disproportionate racial impact of a race-neutral law or policy must prove the government's intent to discriminate.\" Racially unequal effects alone are therefore not enough under this doctrine. The answer is -1 because it reports a court rule rather than a stated ideological position, and the same page notes the Court's later intent-based approaches.","sources":["s8"]},
+    "disparate-impact-discrimination": {"value":-1,"sources":["s8"],"rationale":"The CONAN page states that under Washington v. Davis a claim based on disparate racial impact must prove government intent to discriminate; it also quotes Davis saying that the uneven effect of a law can be part of the evidence of intent."},
     "disputed-territory-plebiscite": {"value":null,"sources":[],"rationale":""},
     "distinct-gender-roles": {"value":null,"sources":[],"rationale":""},
     "distribute-by-need": {"value":null,"sources":[],"rationale":""},
@@ -226,7 +226,7 @@
     "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
-    "equal-moral-worth": {"value":2,"rationale":"Wex says individuals in similar situations should be treated alike under the law, and the clause bars any state from denying any person equal protection of the laws (s1, s2). Bingham's 1866 speech says all should be \"protected alike in life, liberty, and property\" (s5), Taylor's preface calls equality \"in right, in protection and in burden\" the thought running through the nation's constitutional enactments (s6, Preface pp. xv–xvi), and the North Carolina report quotes an 1879 court statement that the law knows no distinction among citizens' civil and political rights (s7).","sources":["s1","s2","s5","s6","s7"]},
+    "equal-moral-worth": {"value":2,"sources":["s1","s2","s5","s6","s7"],"rationale":"Wex and the Fourteenth Amendment's text say like cases are treated alike and no state may deny any person equal protection; Bingham's 1866 speech says all shall be protected alike; Taylor's preface quotes Justice Brewer's words that equality in right, protection and burden has run through the nation's life and constitutional enactments, and states in his own words the aim to reduce all men to legal equality before the same system of law; the North Carolina report quotes an 1879 court statement that the law knows no distinction among the people's civil and political rights."},
     "equal-outcomes": {"value":null,"sources":[],"rationale":""},
     "equal-parenting": {"value":null,"sources":[],"rationale":""},
     "ethnic-nation": {"value":null,"sources":[],"rationale":""},
@@ -744,6 +744,16 @@
           "where": "s3 (Amdt14.S1.5.1.2), the rational-basis passage"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 5,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
