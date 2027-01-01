@@ -326,7 +326,7 @@
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
     "military-organisation-revolutionary-party": {"value":null,"sources":[],"rationale":""},
     "military-superiority": {"value":null,"sources":[],"rationale":""},
-    "minority-assimilation": {"value":2,"rationale":"s5: \"expects non-Turkish Sunni Muslim minorities, such as Kurds, to assimilate into Turkish culture\"; s3: \"capable of bringing other communities into its own structure and assimilating them\"; s2: \"to melt and be assimilated\".","sources":["s5","s3","s2"]},
+    "minority-assimilation": {"value":0,"sources":["s5","s3"],"rationale":"Nefes reads Gökalp as expecting non-Turkish Sunni Muslim minorities to assimilate into Turkish culture, while Gökalp's own text says the Turk should regard minorities' national identities as worthy of respect. The two passages lean opposite ways, so 0."},
     "minority-conspiracy": {"value":null,"sources":[],"rationale":""},
     "minority-language-support": {"value":null,"sources":[],"rationale":""},
     "minority-territorial-autonomy": {"value":null,"sources":[],"rationale":""},
@@ -393,7 +393,7 @@
     "party-discipline-binding": {"value":null,"sources":[],"rationale":""},
     "party-own-road": {"value":null,"sources":[],"rationale":""},
     "patriarchy-structural": {"value":null,"sources":[],"rationale":""},
-    "patriotic-education": {"value":1,"rationale":"Gökalp writes that \"It was therefore necessary to instil 'patriotism'\" in the new citizen-soldiers and that the populace had to be taught what their duty entailed, during \"the widespread and generalised implementation of national education and instruction\". The passage concerns soldiers and the populace more than pupils specifically, so +1.","sources":["s3"]},
+    "patriotic-education": {"value":1,"sources":["s3"],"rationale":"Gökalp's account of a school's curriculum says it teaches the national language, literature and history, and names Turkish identity as an aim of education. He also says national education is needed to instil patriotism in the populace, which is the soldiers and people rather than pupils alone, so +1."},
     "patriotism-serves-workers": {"value":null,"sources":[],"rationale":""},
     "pay-for-effort": {"value":null,"sources":[],"rationale":""},
     "pay-off-national-debt": {"value":null,"sources":[],"rationale":""},
@@ -418,7 +418,7 @@
     "precautionary-principle": {"value":null,"sources":[],"rationale":""},
     "premarital-sex": {"value":null,"sources":[],"rationale":""},
     "preserve-contested-monuments": {"value":null,"sources":[],"rationale":""},
-    "preserve-national-culture": {"value":1,"rationale":"Gökalp writes that \"Nations, too, strive to preserve the purity of their national languages by avoiding the introduction of foreign words\". The adaptation's footnote describes the journal Türk Yurdu as founded to spread Turkish nationalism and \"preserving Turkish cultural values\". Stated as a general aim, not a strong endorsement of cultural heritage as such, so +1.","sources":["s3"]},
+    "preserve-national-culture": {"value":1,"sources":["s3"],"rationale":"Gökalp states that the nation must strive to remain rooted in its history and traditions, alongside developing applied sciences. It is a directive to keep national tradition, so +1 rather than a stronger endorsement."},
     "press-owned-by-wealth": {"value":null,"sources":[],"rationale":""},
     "price-controls-essentials": {"value":null,"sources":[],"rationale":""},
     "price-controls-fight-inflation": {"value":null,"sources":[],"rationale":""},
@@ -693,6 +693,16 @@
       ],
       "group": "minorities-assimilate",
       "addedAs": "minority-assimilation"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 6,
+      "changed": 3,
+      "nulled": 0
     }
   ]
 }
