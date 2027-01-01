@@ -256,12 +256,12 @@
     "history-own-civilization": {"value":null,"sources":[],"rationale":""},
     "holocaust-denial": {"value":null,"sources":[],"rationale":""},
     "homeland-cultural-centre": {"value":null,"sources":[],"rationale":""},
-    "homeland-spiritual-bond": {"value":1,"rationale":"Thomsen, on Greenlandic nation-building from the mid-19th century: \"They were based on romantic notions of deep relations between the land, the people, the language, and the territory.\" Describes the movement's nation-building; +1 only.","sources":["s1"]},
+    "homeland-spiritual-bond": {"value":0,"sources":["s1"],"rationale":"Thomsen says 19th-century Greenlandic nation-building rested on romantic notions of deep land-people-language ties, while newer emancipationists regard the romantic culture-nature myth as a mental straitjacket. The sources split, so 0."},
     "homestead-ownership": {"value":null,"sources":[],"rationale":""},
     "human-caused-global-warming": {"value":null,"sources":[],"rationale":""},
     "human-decline-since-golden-age": {"value":null,"sources":[],"rationale":""},
     "human-enhancement": {"value":null,"sources":[],"rationale":""},
-    "humans-entitled-to-use-animals": {"value":1,"rationale":"Gad: \"A series of practices involving the killing and consumption of wild animals must therefore be protected\" as part of Greenlandic identity. Covers hunting only, so +1.","sources":["s2"]},
+    "humans-entitled-to-use-animals": {"value":null,"sources":[],"rationale":""},
     "immigrants-learn-language": {"value":null,"sources":[],"rationale":""},
     "immigration-favours-shared-culture": {"value":null,"sources":[],"rationale":""},
     "in-work-tax-credits": {"value":null,"sources":[],"rationale":""},
@@ -271,7 +271,7 @@
     "independent-unions": {"value":null,"sources":[],"rationale":""},
     "indigenous-internal-justice": {"value":null,"sources":[],"rationale":""},
     "indigenous-land-authority": {"value":null,"sources":[],"rationale":""},
-    "indigenous-political-leadership": {"value":1,"rationale":"Thomsen 2023 describes the 1960s-70s movement as seeking \"Kalaallit post-colonial self-determination\"; the statement's Indigenous-leadership claim is implied rather than stated, hence +1.","sources":["s1"]},
+    "indigenous-political-leadership": {"value":0,"sources":["s1"],"rationale":"Thomsen sets out two opposing positions in the movement: Kalaallit claiming a place in a country for Inuit, and others rejecting Indigeneity as a gatekeeper to national belonging. That split makes it a 0, not +1."},
     "indirect-election": {"value":null,"sources":[],"rationale":""},
     "individual-pension-accounts": {"value":null,"sources":[],"rationale":""},
     "individual-rights-only": {"value":null,"sources":[],"rationale":""},
@@ -447,7 +447,7 @@
     "protect-kin-minorities": {"value":null,"sources":[],"rationale":""},
     "public-access-to-information": {"value":null,"sources":[],"rationale":""},
     "public-money-creation": {"value":null,"sources":[],"rationale":""},
-    "public-natural-resources": {"value":1,"rationale":"Snævarr: a commission task is to make sure \"natural resources both on land and in the ocean will remain in the ownership of the Greenlandic people.\" Ownership by the Greenlandic people is taken as close to public ownership; +1.","sources":["s3"]},
+    "public-natural-resources": {"value":null,"sources":[],"rationale":""},
     "public-ownership": {"value":null,"sources":[],"rationale":""},
     "public-service-media": {"value":null,"sources":[],"rationale":""},
     "publish-international-agreements": {"value":null,"sources":[],"rationale":""},
@@ -549,7 +549,7 @@
     "shut-down-tax-havens": {"value":null,"sources":[],"rationale":""},
     "simple-living": {"value":null,"sources":[],"rationale":""},
     "single-common-good": {"value":null,"sources":[],"rationale":""},
-    "single-official-language": {"value":1,"rationale":"Thomsen 2023 notes that Kalaallisut \"has gained status as the sole official language\", and that Siumut's Nuuk chapter proposed that public employers give priority to \"Kalaallisut-speaking applicants\" (\"with knowledge of our culture and society\"); the sole-language requirement is not stated as a principle, hence +1.","sources":["s1"]},
+    "single-official-language": {"value":null,"sources":[],"rationale":""},
     "single-unit-for-people": {"value":null,"sources":[],"rationale":""},
     "slavery-not-civil-war-cause": {"value":null,"sources":[],"rationale":""},
     "slavery-reparations": {"value":null,"sources":[],"rationale":""},
@@ -700,6 +700,16 @@
         }
       ],
       "addedAs": "national-self-determination"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 11,
+      "changed": 2,
+      "nulled": 3
     }
   ]
 }
