@@ -287,7 +287,7 @@
     "indigenous-political-leadership": {"value":null,"rationale":"","sources":[]},
     "indirect-election": {"value":null,"rationale":"","sources":[]},
     "individual-pension-accounts": {"value":null,"rationale":"","sources":[]},
-    "individual-rights-only": {"value":-1,"rationale":"The movement presents the Circassian people as the bearer of collective claims: recognition of the genocide of the Circassian people, repatriation, and one republic for all Adyghes (Cherkessk article; Bubenok), which contradicts the claim that groups have no rights of their own.","sources":["s3","s7"]},
+    "individual-rights-only": {"value":-1,"sources":["s7"],"rationale":"Bubenok says the Adyghe people 'have been fighting for their rights for the last 150 years', ascribing rights to the people as a group. The shared aims the same source lists are demands made for the whole people."},
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
@@ -438,7 +438,7 @@
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
     "preserve-contested-monuments": {"value":null,"rationale":"","sources":[]},
-    "preserve-national-culture": {"value":2,"rationale":"Bubenok says the Congress of Circassians was set up to preserve the language and culture of the Adyghes, and Kelbaugh's culturalist strand is focused on preserving culture.","sources":["s7","s8"]},
+    "preserve-national-culture": {"value":1,"sources":["s7","s8"],"rationale":"Bubenok says the Congress was set up to preserve the Adyghe language and culture, and Kelbaugh lists a culturalist strand focused on preservation among five strands. The aims Bubenok lists as shared by all Adyghe organisations do not include culture, so the support is partial rather than central."},
     "press-owned-by-wealth": {"value":null,"rationale":"","sources":[]},
     "price-controls-essentials": {"value":null,"rationale":"","sources":[]},
     "price-controls-fight-inflation": {"value":null,"rationale":"","sources":[]},
@@ -449,7 +449,7 @@
     "profit-exploitation": {"value":null,"rationale":"","sources":[]},
     "prohibit-child-medical-transition": {"value":null,"rationale":"","sources":[]},
     "promote-democracy-abroad": {"value":null,"rationale":"","sources":[]},
-    "promote-ethnic-return-migration": {"value":1,"rationale":"The movement asks Russia to assist repatriation of Circassians from the diaspora to the historic homeland (Cherkessk article; Bubenok). The sources say nothing about other peoples or about diaspora citizens of other states, so the statement is only partly settled.","sources":["s3","s7"]},
+    "promote-ethnic-return-migration": {"value":1,"sources":["s8","s3"],"rationale":"Kelbaugh says a 1992 Kabardino-Balkaria parliamentary resolution proposed dual citizenship for diaspora Circassians and mandated repatriation programs; the Cherkessk article says the movement asks Russia for assistance to repatriation. These concern Circassians only, so the statement is only partly settled."},
     "promulgated-standing-laws": {"value":null,"rationale":"","sources":[]},
     "pronatalist-incentives": {"value":null,"rationale":"","sources":[]},
     "property-franchise": {"value":null,"rationale":"","sources":[]},
@@ -478,7 +478,7 @@
     "reason-over-faith": {"value":null,"rationale":"","sources":[]},
     "recall-officials": {"value":null,"rationale":"","sources":[]},
     "recallable-delegates": {"value":null,"rationale":"","sources":[]},
-    "recognise-genocide": {"value":2,"rationale":"The Cherkessk article lists recognition of the 19th-century events as genocide as the first demand of the Circassian national movement; Bubenok says the Congress asked the State Duma to recognise it; Kelbaugh calls the genocide term a strategic goal of the movement.","sources":["s3","s7","s8"]},
+    "recognise-genocide": {"value":2,"sources":["s8","s3","s7"],"rationale":"The Cherkessk article calls genocide recognition one of the main demands of the Circassian organisations. Bubenok says the Congress repeatedly asked the State Duma to recognise it, and Kelbaugh says Circassian activists continue to seek recognition of the atrocities as genocide."},
     "recognize-territorial-claims-from-conquest": {"value":null,"rationale":"","sources":[]},
     "reduce-immigration": {"value":null,"rationale":"","sources":[]},
     "refugee-return": {"value":1,"rationale":"The movement demands repatriation of the descendants of 19th-century emigres to their historic homeland (Cherkessk article; Bubenok). The statement covers refugees in general, which the sources do not address.","sources":["s3","s7"]},
@@ -701,6 +701,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 7,
+      "changed": 4,
+      "nulled": 0
     }
   ],
   "passes": [
