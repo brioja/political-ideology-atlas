@@ -64,7 +64,7 @@
     "armed-resistance-to-occupation": {"value":null,"sources":[],"rationale":""},
     "arms-reduction": {"value":null,"sources":[],"rationale":""},
     "assimilate-immigrants": {"value":null,"sources":[],"rationale":""},
-    "assisted-dying": {"value":-1,"rationale":"The guide says \"no right to die, whether at the hands of a third person or with the assistance of a public authority, can be derived from Article 2 of the Convention\" and that \"the consistent emphasis in all the cases before it has been the obligation of the State to protect life\" (s1, ¶ 72); Pius XII says that the direct destruction of so-called useless lives \"can in no wise be justified\" (s3). This is a legal finding about a right, not a view on legalising assisted dying, so the answer is mild.","sources":["s1","s3"]},
+    "assisted-dying": {"value":-2,"sources":["s3","s1"],"rationale":"Pius XII says no medical indication gives a valid title for direct deliberate killing of an innocent human life, and that the direct destruction of so-called useless lives, already born or still in the womb, can in no wise be justified. The guide says no right to die with a public authority's assistance can be derived from Article 2."},
     "automate-paid-work": {"value":null,"sources":[],"rationale":""},
     "automation-leaves-most-without-work": {"value":null,"sources":[],"rationale":""},
     "avoid-deficit-stimulus": {"value":null,"sources":[],"rationale":""},
@@ -367,7 +367,7 @@
     "nature-as-capital": {"value":null,"sources":[],"rationale":""},
     "nature-intrinsic-value": {"value":null,"sources":[],"rationale":""},
     "negative-income-tax": {"value":null,"sources":[],"rationale":""},
-    "never-kill-self-defence": {"value":-2,"rationale":"Article 2(2) of the Convention, as the guide quotes it, excludes from a violation killing that results from force used \"in defence of any person from unlawful violence\" when no more than absolutely necessary (s1), so the text rejects the statement that killing is wrong even in self-defence.","sources":["s1"]},
+    "never-kill-self-defence": {"value":-1,"sources":["s1"],"rationale":"Article 2(2)(a) says deprivation of life from force no more than absolutely necessary in defence of any person from unlawful violence does not contravene the article. The text makes this an explicit but limited exception, not a forceful rejection of all killing in self-defence, so the answer is mild disagreement."},
     "night-watchman-state": {"value":-1,"rationale":"The guide sets state duties beyond violence: in dangerous industrial activities the state must make those concerned \"take practical measures to ensure the effective protection of citizens whose lives might be endangered by the inherent risks\" (s1, ¶ 38), so the state's role is not solely protection from physical violence.","sources":["s1"]},
     "no-bailouts": {"value":null,"sources":[],"rationale":""},
     "no-business-privileges": {"value":null,"sources":[],"rationale":""},
@@ -546,7 +546,7 @@
     "security-forces-accountable": {"value":null,"sources":[],"rationale":""},
     "self-help-before-state": {"value":null,"sources":[],"rationale":""},
     "self-interest-moral": {"value":null,"sources":[],"rationale":""},
-    "self-ownership": {"value":-1,"rationale":"The guide says that \"no right to die, whether at the hands of a third person or with the assistance of a public authority, can be derived from Article 2 of the Convention\" (s1, ¶ 72), so the right to life does not give a person full disposal of their own life, which the statement's full ownership of one's body would include.","sources":["s1"]},
+    "self-ownership": {"value":-1,"sources":["s1"],"rationale":"The guide says Article 2 obliges authorities to prevent a person from taking their own life if the decision is not taken freely, and that no right to die can be derived from Article 2. Both limit a person's disposal of their own life, which a statement of full bodily ownership would include."},
     "self-reliance-over-aid": {"value":null,"sources":[],"rationale":""},
     "separate-church-state": {"value":null,"sources":[],"rationale":""},
     "separated-powers": {"value":null,"sources":[],"rationale":""},
@@ -709,5 +709,15 @@
       ]
     }
   ],
-  "notes": "Went through all open statements by theme and searched the saved sources by keyword for those touching killing, life, war, civilians, force and the state's duty to protect life; the other statements (economy, ecology, technology, most society and government items) were read against the sources' scope and left null, since none of the four defining sources addresses them. Caveats: the ECHR guide is neutral on when life begins (paras 68–71), so the abortion answer rests on the pro-life sources only; the Wikipedia article covers animals, which no defining source here states, so animal statements are null. Protocol 13 quote failed check_quotes on OCR, so the Article 2 abolition quote was used instead. Kamali and Plowman are excluded as narrower or other uses (see scope). Security-forces accountability and emergency suspension of protections are left null: the guide covers killings and investigation duties, not all abuses, and says Article 2 admits no derogation in peacetime, which does not settle the broader statement. No keyFigure set (no defining source presents the subject as one person's thought); keyWorks left unset."
+  "notes": "Went through all open statements by theme and searched the saved sources by keyword for those touching killing, life, war, civilians, force and the state's duty to protect life; the other statements (economy, ecology, technology, most society and government items) were read against the sources' scope and left null, since none of the four defining sources addresses them. Caveats: the ECHR guide is neutral on when life begins (paras 68–71), so the abortion answer rests on the pro-life sources only; the Wikipedia article covers animals, which no defining source here states, so animal statements are null. Protocol 13 quote failed check_quotes on OCR, so the Article 2 abolition quote was used instead. Kamali and Plowman are excluded as narrower or other uses (see scope). Security-forces accountability and emergency suspension of protections are left null: the guide covers killings and investigation duties, not all abuses, and says Article 2 admits no derogation in peacetime, which does not settle the broader statement. No keyFigure set (no defining source presents the subject as one person's thought); keyWorks left unset.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 7,
+      "changed": 3,
+      "nulled": 0
+    }
+  ]
 }
