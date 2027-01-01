@@ -11,15 +11,6 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Margaret_of_Valois",
   "sources": [
     {
-      "id": "s2",
-      "kind": "primary",
-      "title": "Memoirs of Marguerite de Valois, complete",
-      "author": "Marguerite de Valois; English translation",
-      "url": "https://www.gutenberg.org/cache/epub/3841/pg3841.txt",
-      "usedFor": "Her account of her Flanders mission and efforts to rejoin her husband, from the full English translation.",
-      "evidence": "action"
-    },
-    {
       "id": "s3",
       "kind": "primary",
       "title": "Discours sur l’excellence des femmes, 1614",
@@ -27,15 +18,6 @@
       "url": "https://www.elianeviennot.fr/Marguerite/MgV-Discours.html",
       "usedFor": "Downloaded full discourse: natural differences, theology, female excellence and qualities of good government.",
       "evidence": "words"
-    },
-    {
-      "id": "s4",
-      "kind": "scholarly",
-      "title": "Marguerite de Valois: life chronology",
-      "author": "Éliane Viennot",
-      "url": "https://www.elianeviennot.fr/Marguerite-vie.html",
-      "usedFor": "Chronology of peace negotiations, rebellion, return, royal bequest and support for Marie de Médicis.",
-      "evidence": "action"
     },
     {
       "id": "s7",
@@ -358,7 +340,7 @@
     "initiating-nondefensive-force-unjustified": {"value":null,"rationale":"","sources":[]},
     "institutions-fit-civilization": {"value":null,"rationale":"","sources":[]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
-    "interfaith-marriage-restriction": {"value":-1,"rationale":"She refused to have her marriage to Henry of Navarre dissolved after the Saint Bartholomew’s Day massacre. When Henry returned to Protestantism and her brother refused to let her rejoin him, she pressed to be allowed to go.","sources":["s4","s2"]},
+    "interfaith-marriage-restriction": {"value":null,"sources":[],"rationale":""},
     "internal-colonialism": {"value":null,"rationale":"","sources":[]},
     "international-criminal-courts": {"value":null,"rationale":"","sources":[]},
     "internet-shutdowns": {"value":null,"rationale":"","sources":[]},
@@ -540,7 +522,7 @@
     "racial-superiority": {"value":null,"rationale":"","sources":[]},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
-    "reason-over-faith": {"value":-1,"rationale":"Used divine creation and biblical examples as grounds for claims about human nature and governing capacities.","sources":["s3"]},
+    "reason-over-faith": {"value":null,"sources":[],"rationale":""},
     "recall-officials": {"value":null,"rationale":"","sources":[]},
     "recallable-delegates": {"value":null,"rationale":"","sources":[]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
@@ -731,6 +713,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-11",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 23,
+      "changed": 0,
+      "nulled": 2
     }
   ],
   "passes": [
