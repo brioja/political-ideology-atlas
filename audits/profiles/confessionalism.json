@@ -94,7 +94,7 @@
     "citizens-assembly": {"value":null,"sources":[],"rationale":""},
     "citizenship-by-descent": {"value":null,"sources":[],"rationale":""},
     "civil-disobedience-accept-penalty": {"value":null,"sources":[],"rationale":""},
-    "civil-marriage": {"value":-1,"rationale":"The sources describe personal status as run by each confession's own courts: \"each confession manages personal status in its own courts\" (s3). Civil marriage is not addressed directly, so the answer is -1 only as a reflection of the system's exclusive religious courts.","sources":["s3"]},
+    "civil-marriage": {"value":-1,"sources":["s3"],"rationale":"The sources say personal status litigation cannot be taken to a civil court, so a couple cannot opt for a civil marriage; the answer stands at disagree, but on that stated bar rather than on the rationale's reflection."},
     "civilians-legitimate-targets": {"value":null,"sources":[],"rationale":""},
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
     "civilizing-tutelage": {"value":null,"sources":[],"rationale":""},
@@ -237,7 +237,7 @@
     "government-encourage-intercultural-contact": {"value":null,"sources":[],"rationale":""},
     "government-nudges": {"value":null,"sources":[],"rationale":""},
     "government-production-fills-gaps": {"value":null,"sources":[],"rationale":""},
-    "gradual-change": {"value":1,"rationale":"Bishara reports defender Antoine Messarra's position: \"Messarra rejects the idea of setting a nominal time period for abolishing the sectarian system\" and \"He sees the idea of doing away with sectarianism in Lebanon as an ideological gamble that would most likely lead to increased sectarianism\". Opposes fast, deadline-driven change, so +1 (not a full statement of small steps).","sources":["s3"]},
+    "gradual-change": {"value":null,"sources":[],"rationale":""},
     "harassment-claims-court-access": {"value":null,"sources":[],"rationale":""},
     "harm-principle": {"value":null,"sources":[],"rationale":""},
     "head-commands-forces": {"value":null,"sources":[],"rationale":""},
@@ -343,7 +343,7 @@
     "mutual-intelligibility-defines-language": {"value":null,"sources":[],"rationale":""},
     "nation-first": {"value":null,"sources":[],"rationale":""},
     "national-church-status": {"value":null,"sources":[],"rationale":""},
-    "national-cultural-autonomy": {"value":1,"rationale":"Communal autonomy is one of the system's core elements. Harb: \"Communal autonomy whereby each community is free to determine its own affairs such as personal status laws\". Defender Messarra, as Bishara reports him: the constitution is \"federalist, but on a personal and not regional basis\". Religious communities, not national minorities by name, so +1.","sources":["s2","s3"]},
+    "national-cultural-autonomy": {"value":null,"sources":[],"rationale":""},
     "national-law-over-international": {"value":null,"sources":[],"rationale":""},
     "national-mission": {"value":null,"sources":[],"rationale":""},
     "national-rebirth": {"value":null,"sources":[],"rationale":""},
@@ -688,6 +688,16 @@
           "how": "Searched 'Dawahare 1998 Lebanon confessionalism book'; no 1998 Dawahare book on Lebanese confessionalism found. Only a different Dawahare title (Civil Society and Lebanon) surfaced"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 12,
+      "changed": 1,
+      "nulled": 2
     }
   ]
 }
