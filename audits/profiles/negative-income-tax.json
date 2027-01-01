@@ -7,14 +7,6 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Negative_income_tax",
   "sources": [
     {
-      "id": "s1",
-      "kind": "scholarly",
-      "title": "The Negative Income Tax and the Evolution of U.S. Welfare Policy",
-      "author": "Robert A. Moffitt, Journal of Economic Perspectives 17(3)",
-      "url": "https://www.aeaweb.org/articles?id=10.1257/089533003769204380",
-      "usedFor": "Defines the NIT as Friedman's proposal and places it in US welfare policy."
-    },
-    {
       "id": "s2",
       "kind": "primary",
       "title": "Capitalism and Freedom",
@@ -282,7 +274,7 @@
     "husband-greater-divorce-right": {"value":null,"sources":[],"rationale":""},
     "immigrants-learn-language": {"value":null,"sources":[],"rationale":""},
     "immigration-favours-shared-culture": {"value":null,"sources":[],"rationale":""},
-    "in-work-tax-credits": {"value":2,"rationale":"The NIT pays a credit to low-income families that falls as earnings rise, so it tops up low earnings. s5: \"It is a negative tax in the sense that low-income families receive a tax credit from the government rather than paying taxes to the government.\" s5: \"while encouraging work with a lower marginal tax rate than under other means-tested programs.\" s3 footnote: \"a payment called an earned income credit, which is similar to a negative income tax.\"","sources":["s5","s3"]},
+    "in-work-tax-credits": {"value":1,"sources":["s5","s3"],"rationale":"The NIT is described as an income guarantee for families without other income, intended to hold regardless of earnings, while the earnings-only tax credit is a separate (EITC) variant. Friedman's example shows a working family's total income rising as its earnings rise, with the subsidy falling, so the NIT does top up earned income, but that is one feature rather than its stated aim."},
     "income-for-work-not-ownership": {"value":null,"sources":[],"rationale":""},
     "independence-needs-economic-change": {"value":null,"sources":[],"rationale":""},
     "independent-nuclear-deterrent": {"value":null,"sources":[],"rationale":""},
@@ -710,6 +702,16 @@
           "quote": "Friedman originally proposed the negative income tax in his 1962 book Capitalism and Freedom"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 6,
+      "changed": 1,
+      "nulled": 0
     }
   ]
 }
