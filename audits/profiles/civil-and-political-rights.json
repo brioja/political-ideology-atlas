@@ -437,7 +437,7 @@
     "prohibit-child-medical-transition": {"value":null,"sources":[],"rationale":""},
     "promote-democracy-abroad": {"value":null,"sources":[],"rationale":""},
     "promote-ethnic-return-migration": {"value":null,"rationale":"","sources":[]},
-    "promulgated-standing-laws": {"value":1,"rationale":"Emerson and Haber's introduction: \"the cardinal principle that individuals should be restricted by government action only in accordance with general principles of law\". The judges part of the statement is not stated.","sources":["s3"]},
+    "promulgated-standing-laws": {"value":1,"sources":["s3"],"rationale":"Emerson and Haber state that individuals are restricted by government action only in accordance with general principles of law, and describe courts, functioning under broad constitutional provisions, as final arbitrators of individual and minority rights."},
     "pronatalist-incentives": {"value":null,"sources":[],"rationale":""},
     "property-franchise": {"value":-2,"rationale":"Article 25: \"Every citizen shall have the right and the opportunity, without any of the distinctions mentioned in article 2 and without unreasonable restrictions\" to vote. Article 2(1) lists \"property\" among the distinctions that may not be made.","sources":["s2"]},
     "property-fundamental": {"value":null,"sources":[],"rationale":""},
@@ -461,7 +461,7 @@
     "racial-oppression-before-sexism": {"value":null,"sources":[],"rationale":""},
     "racial-pride": {"value":null,"sources":[],"rationale":""},
     "racial-segregation-law": {"value":-2,"rationale":"Article 26: \"All persons are equal before the law and are entitled without any discrimination to the equal protection of the law. In this respect, the law shall prohibit any discrimination\"","sources":["s2"]},
-    "racial-superiority": {"value":-2,"rationale":"Article 26: \"All persons are equal before the law and are entitled without any discrimination to the equal protection of the law.\"","sources":["s2"]},
+    "racial-superiority": {"value":-2,"sources":["s2"],"rationale":"The Covenant's preamble recognises the inherent dignity and the equal and inalienable rights of all members of the human family, which the draft's Article 26 rationale (equality before the law) does not address."},
     "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
     "raise-minimum-wage": {"value":null,"sources":[],"rationale":""},
     "reason-over-faith": {"value":null,"sources":[],"rationale":""},
@@ -724,6 +724,16 @@
           "where": "s2 line 479, Article 12(4)"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 37,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
