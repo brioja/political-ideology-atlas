@@ -105,7 +105,7 @@
     "central-planning": {"value":null,"sources":[],"rationale":""},
     "change-traditions-that-no-longer-suit": {"value":null,"sources":[],"rationale":""},
     "character-from-environment": {"value":null,"sources":[],"rationale":""},
-    "charity-over-state-aid": {"value":-1,"rationale":"Medema reports Mill's view that \"public charity is likely to be insufficient if left to private means\". That leans against private charity serving the poor better than government programmes, so -1.","sources":["s1"]},
+    "charity-over-state-aid": {"value":0,"sources":["s1"],"rationale":"Mill's view on charity is that public charity is likely to be insufficient if left to private means, but he also holds that the incentives make private efforts superior to governmental ones in carrying out many tasks. Two passages in the same source lean opposite ways, so 0."},
     "church-by-bishops": {"value":null,"sources":[],"rationale":""},
     "citizens-assembly": {"value":null,"sources":[],"rationale":""},
     "citizenship-by-descent": {"value":null,"sources":[],"rationale":""},
@@ -760,6 +760,16 @@
           "where": "Econlib reading list, Bhagwati excerpt"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 18,
+      "changed": 1,
+      "nulled": 0
     }
   ]
 }
