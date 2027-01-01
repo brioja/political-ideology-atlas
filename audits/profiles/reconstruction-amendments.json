@@ -628,7 +628,7 @@
     "unions-run-economy": {"value":null,"sources":[],"rationale":""},
     "universal-healthcare": {"value":null,"sources":[],"rationale":""},
     "universal-morality": {"value":null,"sources":[],"rationale":""},
-    "universal-suffrage": {"value":1,"rationale":"Brennan Center says the Fifteenth Amendment \"opened the path toward equal voting rights for all.\" This states a direction toward all citizens voting, but it does not address age or sex, so the value is 1 rather than 2.","sources":["s6"]},
+    "universal-suffrage": {"value":1,"sources":["s6"],"rationale":"The source calls states' power to exclude African Americans, women, Indigenous people, immigrants and others from equal participation in democracy a historical problem. It says the Fifteenth Amendment opened the path toward equal voting rights for all."},
     "unjust-law-not-binding": {"value":null,"sources":[],"rationale":""},
     "unlimited-reelection": {"value":null,"sources":[],"rationale":""},
     "unpaid-domestic-work-exploitation": {"value":null,"sources":[],"rationale":""},
@@ -637,7 +637,7 @@
     "voluntary-union-payments-at-work": {"value":null,"sources":[],"rationale":""},
     "vote-at-sixteen": {"value":null,"sources":[],"rationale":""},
     "vote-delegation": {"value":null,"sources":[],"rationale":""},
-    "voter-id": {"value":-2,"rationale":"Brennan Center describes \"vote- suppression measures in the states—from voter ID laws to the suspicious purges of voter rolls\" as the recent proliferation that the amendments' voting promise is set against.","sources":["s6"]},
+    "voter-id": {"value":-1,"sources":["s6"],"rationale":"The source lists voter ID laws, in one clause, among recent vote-suppression measures that suggest the amendments' voting promise is unmet. It makes no further remark on voter ID, so the value is -1 rather than -2."},
     "wages-fall-to-bare-minimum": {"value":null,"sources":[],"rationale":""},
     "war-builds-character": {"value":null,"sources":[],"rationale":""},
     "war-by-public-vote": {"value":null,"sources":[],"rationale":""},
@@ -752,6 +752,16 @@
           "where": "15th Amendment transcript, Section 2"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 5,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
