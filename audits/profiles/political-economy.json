@@ -42,7 +42,7 @@
   "answers": {
     "abolish-armed-forces": {"value":-2,"rationale":"Smith names the first duty of the sovereign as \"protecting the society from the violence and invasion of other independent societies\", and makes defence the reason for the Act of Navigation.","sources":["s3"]},
     "abolish-central-banks": {"value":null,"sources":[],"rationale":""},
-    "abolish-division-of-labor": {"value":-2,"rationale":"Smith makes the division of labour the first subject of his book and credits it with the great increase in output, and List calls its discovery the strongest of Smith's titles to fame.","sources":["s3","s4"]},
+    "abolish-division-of-labor": {"value":-2,"sources":["s3","s4"],"rationale":"Smith's first chapter treats the division of labour as the source of a great increase in the quantity of work. List reports that Smith himself regarded his discovery of it as the strongest of his titles to public favour, and says a nation's efforts are in vain without a division of labour."},
     "abolish-hereditary-privilege": {"value":null,"sources":[],"rationale":""},
     "abolish-income-tax": {"value":null,"sources":[],"rationale":""},
     "abolish-ip": {"value":-2,"rationale":"List writes that \"Patents for inventions are like premiums offered to genius\", and praises England's patent laws as a reason for her industrial development.","sources":["s4"]},
@@ -83,7 +83,7 @@
     "ban-patents-on-life": {"value":null,"sources":[],"rationale":""},
     "ban-spanking": {"value":null,"sources":[],"rationale":""},
     "basic-income": {"value":null,"sources":[],"rationale":""},
-    "bound-labor": {"value":-1,"rationale":"List argues that the Polish nobles should \"emancipate their serfs\", and says the improvement of agriculture depends on it; he does not address legal restriction on farmers leaving estates in general.","sources":["s4"]},
+    "bound-labor": {"value":-1,"sources":["s4"],"rationale":"In a counterfactual passage, List says that had Poland adopted a manufacturing system its nobles would have consented to emancipate their serfs, and calls that outcome among the beautiful fruits such a system would have borne. The passage is about serfdom, not about farmers being legally barred from leaving estates."},
     "boycott-minority-shops": {"value":null,"sources":[],"rationale":""},
     "budget-needs-parliament": {"value":null,"sources":[],"rationale":""},
     "build-apartments-freely": {"value":null,"sources":[],"rationale":""},
@@ -599,7 +599,7 @@
     "total-state": {"value":null,"sources":[],"rationale":""},
     "totalitarianisms-equivalent": {"value":null,"sources":[],"rationale":""},
     "trade-labor-env-standards": {"value":null,"sources":[],"rationale":""},
-    "trade-surplus": {"value":-2,"rationale":"Smith calls the balance-of-trade doctrine among \"the absurd speculations that have been propagated concerning the balance of trade\"; List says \"We would not revive the doctrine of the balance of trade, as understood in what was called the mercantile system\".","sources":["s3","s4"]},
+    "trade-surplus": {"value":0,"sources":["s3","s4"],"rationale":"Smith calls balance-of-trade speculations absurd. List rejects reviving the mercantile doctrine, yet says a great independent nation cannot every year import more than it exports and prosper, so the two sources and List's own passages lean opposite ways."},
     "traditional-family": {"value":null,"sources":[],"rationale":""},
     "treaties-binding": {"value":null,"sources":[],"rationale":""},
     "troops-home-from-abroad": {"value":null,"sources":[],"rationale":""},
@@ -699,6 +699,16 @@
       "title": "An Inquiry into the Nature and Causes of the Wealth of Nations (Project Gutenberg)",
       "url": "https://www.gutenberg.org/ebooks/3300",
       "note": "The full text of the founding system, including Book IV on the systems of political economy."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 16,
+      "changed": 3,
+      "nulled": 0
     }
   ]
 }
