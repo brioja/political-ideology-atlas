@@ -117,7 +117,7 @@
     "corporatist-bargaining": {"value":null,"sources":[],"rationale":""},
     "correct-racial-injustice": {"value":null,"sources":[],"rationale":""},
     "country-wealth-only-from-land": {"value":null,"sources":[],"rationale":""},
-    "courts-bound-by-majority": {"value":-2,"rationale":"Krzywoszyński says the liberum veto was \"the first system that tried to strike a balance between individualism and majority domination\", so the system deliberately constrains majority decisions.","sources":["s2"]},
+    "courts-bound-by-majority": {"value":-1,"sources":["s2"],"rationale":"Krzywoszyński says the liberum veto was the first system that tried to strike a balance between individualism and majority domination: a limit on majority decisions presented as a balance, not as a general rejection of majority rule."},
     "creationism-in-schools": {"value":null,"sources":[],"rationale":""},
     "criminalize-genocide-denial": {"value":null,"sources":[],"rationale":""},
     "criminalize-homosexuality": {"value":null,"sources":[],"rationale":""},
@@ -391,7 +391,7 @@
     "personal-possessions-private": {"value":null,"sources":[],"rationale":""},
     "physical-labour-duty": {"value":null,"sources":[],"rationale":""},
     "political-borders-follow-ecosystems": {"value":null,"sources":[],"rationale":""},
-    "political-decisions-consensus": {"value":2,"rationale":"Under the liberum veto \"every noble could protest and block a dangerous legal act\"; Krzywoszyński says the veto \"in theory, exemplified the protection of individual freedom\".","sources":["s2"]},
+    "political-decisions-consensus": {"value":1,"sources":["s2"],"rationale":"Krzywoszyński says the liberum veto, in theory, exemplified the protection of individual freedom, but also that its abuses completely paralyzed the political system from 1652 on."},
     "political-elite-corrupt": {"value":null,"sources":[],"rationale":""},
     "political-violence-legitimate": {"value":null,"sources":[],"rationale":""},
     "politics-spiritual-struggle": {"value":null,"sources":[],"rationale":""},
@@ -533,7 +533,7 @@
     "single-unit-for-people": {"value":null,"sources":[],"rationale":""},
     "slavery-not-civil-war-cause": {"value":null,"sources":[],"rationale":""},
     "slavery-reparations": {"value":null,"sources":[],"rationale":""},
-    "small-step-social-reform": {"value":1,"rationale":"Krzywoszyński describes the nobles' slogan as \"against any attempt at reform, especially when the king tried to improve the system of governance\", so the defence of existing institutions is stated.","sources":["s2"]},
+    "small-step-social-reform": {"value":null,"sources":[],"rationale":""},
     "smash-state-machine": {"value":null,"sources":[],"rationale":""},
     "social-market-economy": {"value":null,"sources":[],"rationale":""},
     "socialism-needs-revolutionary-war": {"value":null,"sources":[],"rationale":""},
@@ -665,6 +665,16 @@
           "where": "s2 line 461"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 15,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
