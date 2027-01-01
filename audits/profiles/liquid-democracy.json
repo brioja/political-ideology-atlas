@@ -168,7 +168,7 @@
     "defensive-jihad-duty": {"value":null,"rationale":"","sources":[]},
     "deference-to-leading-power": {"value":null,"rationale":"","sources":[]},
     "delink-world-market": {"value":null,"rationale":"","sources":[]},
-    "democracy-becomes-oligarchy": {"value":-1,"rationale":"The source calls anti-elitism central to LD, and the founders say LD thrusts issues rather than leaders into the centre, opposing rule by a small leading group.","sources":["s2","s3"]},
+    "democracy-becomes-oligarchy": {"value":-1,"sources":["s5"],"rationale":"The source says LD has great potential for breaking the iron law of oligarchy, which rejects the claim that a small group of leaders inevitably holds power in a democracy. It gives no blanket position on all democracies."},
     "democracy-best": {"value":null,"rationale":"","sources":[]},
     "democracy-is-procedure": {"value":null,"rationale":"","sources":[]},
     "democracy-needs-political-clash": {"value":null,"rationale":"","sources":[]},
@@ -285,7 +285,7 @@
     "indigenous-internal-justice": {"value":null,"rationale":"","sources":[]},
     "indigenous-land-authority": {"value":null,"rationale":"","sources":[]},
     "indigenous-political-leadership": {"value":null,"rationale":"","sources":[]},
-    "indirect-election": {"value":-1,"rationale":"Its core idea is that each voter votes directly or delegates revocably, rather than higher offices being filled through fixed layers of delegates.","sources":["s3"]},
+    "indirect-election": {"value":null,"sources":[],"rationale":""},
     "individual-pension-accounts": {"value":null,"rationale":"","sources":[]},
     "individual-rights-only": {"value":null,"rationale":"","sources":[]},
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
@@ -456,7 +456,7 @@
     "property-fundamental": {"value":null,"rationale":"","sources":[]},
     "property-sabotage-justified": {"value":null,"rationale":"","sources":[]},
     "property-serves-common-good": {"value":null,"rationale":"","sources":[]},
-    "proportional-representation": {"value":1,"rationale":"Valsangiacomo says LD is by nature a proportional-representation system; the source does not discuss legislative seat allocation directly.","sources":["s2"]},
+    "proportional-representation": {"value":1,"sources":["s2"],"rationale":"The source states that LD is by nature a proportional-representation system, which enables strong proportionality through proxy voting. It does not address allocation of seats to parties directly."},
     "protect-kin-minorities": {"value":null,"rationale":"","sources":[]},
     "public-access-to-information": {"value":null,"rationale":"","sources":[]},
     "public-money-creation": {"value":null,"rationale":"","sources":[]},
@@ -589,7 +589,7 @@
     "state-strengthens-encirclement": {"value":null,"rationale":"","sources":[]},
     "state-supports-good-ways-of-life": {"value":null,"rationale":"","sources":[]},
     "stay-neutral-between-blocs": {"value":null,"rationale":"","sources":[]},
-    "strong-leader": {"value":-1,"rationale":"The model puts issues rather than leaders at the centre and spreads power through revocable delegations, which is opposed to a leader bypassing gridlock.","sources":["s2","s3"]},
+    "strong-leader": {"value":null,"sources":[],"rationale":""},
     "student-debt-relief": {"value":null,"rationale":"","sources":[]},
     "students-direct-own-learning": {"value":null,"rationale":"","sources":[]},
     "subordinate-church-to-state": {"value":null,"rationale":"","sources":[]},
@@ -695,6 +695,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 14,
+      "changed": 2,
+      "nulled": 2
     }
   ],
   "passes": [
