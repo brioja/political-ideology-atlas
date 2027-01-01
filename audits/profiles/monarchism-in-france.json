@@ -60,7 +60,7 @@
     "abolish-armed-forces": {"value":null,"rationale":"","sources":[]},
     "abolish-central-banks": {"value":null,"rationale":"","sources":[]},
     "abolish-division-of-labor": {"value":null,"rationale":"","sources":[]},
-    "abolish-hereditary-privilege": {"value":-1,"rationale":"\"Like de Maistre, today's royalists defend a hierarchy they consider natural.\"","sources":["s9"]},
+    "abolish-hereditary-privilege": {"value":-1,"sources":["s11"],"rationale":"Maistre says taking away a parlement president's hereditary rank, which he calls that president's property, is not the same as dismissing a temporary judge without rank."},
     "abolish-income-tax": {"value":null,"rationale":"","sources":[]},
     "abolish-ip": {"value":null,"rationale":"","sources":[]},
     "abolish-legal-marriage": {"value":null,"rationale":"","sources":[]},
@@ -452,7 +452,7 @@
     "promulgated-standing-laws": {"value":null,"rationale":"","sources":[]},
     "pronatalist-incentives": {"value":null,"rationale":"","sources":[]},
     "property-franchise": {"value":null,"rationale":"","sources":[]},
-    "property-fundamental": {"value":1,"rationale":"Maistre counts \"all those who opposed the laws of property with metaphysical sophisms\" among those who willed the Revolution and were justly its victims (ch. 2).","sources":["s11"]},
+    "property-fundamental": {"value":1,"sources":["s11"],"rationale":"Maistre says the Revolution confiscated legitimate property, and he warns that a future government would torment the possessors of the confiscated estates with new sales, price demands or extraordinary taxes."},
     "property-sabotage-justified": {"value":null,"rationale":"","sources":[]},
     "property-serves-common-good": {"value":null,"rationale":"","sources":[]},
     "proportional-representation": {"value":null,"rationale":"","sources":[]},
@@ -526,7 +526,7 @@
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
     "reunify-divided-nation": {"value":null,"rationale":"","sources":[]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
-    "revolution-legitimate": {"value":-1,"rationale":"Maistre and Bonald held that after the Revolution \"the new system was illegitimate\" (s9); Maistre calls it \"a completely criminal revolution\" (s11, ch. 1).","sources":["s9","s11"]},
+    "revolution-legitimate": {"value":-1,"sources":["s11"],"rationale":"Maistre calls the 1789 Revolution a completely criminal revolution and says the restoration of the monarchy will be the contrary of revolution, not a contrary revolution."},
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
@@ -695,6 +695,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 32,
+      "changed": 3,
+      "nulled": 0
     }
   ],
   "passes": [
