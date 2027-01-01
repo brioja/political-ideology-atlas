@@ -144,7 +144,7 @@
     "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
     "culture-before-state": {"value":null,"rationale":"","sources":[]},
-    "cultures-equal-different": {"value":-1,"rationale":"Berman rejects relativism: \"Cultural and ethical relativism undermine the ability to form moral judgments.\" The statement that no culture is superior to another is a relativist claim.","sources":["s5"]},
+    "cultures-equal-different": {"value":-1,"sources":["s5"],"rationale":"Berman writes that Western norms have become the standard by which everyone else is measured, and that cultural relativism undermines moral judgment, so he does not hold that all cultures stand equal."},
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
@@ -540,7 +540,7 @@
     "self-interest-moral": {"value":null,"rationale":"","sources":[]},
     "self-ownership": {"value":null,"rationale":"","sources":[]},
     "self-reliance-over-aid": {"value":null,"rationale":"","sources":[]},
-    "separate-church-state": {"value":1,"rationale":"Huntington lists 'the separation of church and state' among the Western ideas that distinguish the West, and Britannica says the Cold War West prized 'a pluralistic secularism'; neither calls the separation strict.","sources":["s4","s1"]},
+    "separate-church-state": {"value":0,"sources":["s4","s1","s5"],"rationale":"Huntington lists the separation of church and state among Western ideas, and Britannica says the Cold War West prized pluralistic secularism; Berman backs policies that strengthen religion's role in education and social services. The sources lean opposite ways, so the answer is a split (0)."},
     "separated-powers": {"value":null,"rationale":"","sources":[]},
     "settler-state-colonial": {"value":null,"rationale":"","sources":[]},
     "sex-ed-in-schools": {"value":null,"rationale":"","sources":[]},
@@ -576,7 +576,7 @@
     "state-finances-worker-businesses": {"value":null,"rationale":"","sources":[]},
     "state-harmful": {"value":null,"rationale":"","sources":[]},
     "state-laws-apply-online": {"value":null,"rationale":"","sources":[]},
-    "state-promotes-atheism": {"value":-1,"rationale":"Britannica says that descriptions of the West \"continued to prize a pluralistic secularism against the dogmatic atheism of the communists,\" which opposes state promotion of atheism.","sources":["s1"]},
+    "state-promotes-atheism": {"value":null,"sources":[],"rationale":""},
     "state-strengthens-encirclement": {"value":null,"rationale":"","sources":[]},
     "state-supports-good-ways-of-life": {"value":null,"rationale":"","sources":[]},
     "stay-neutral-between-blocs": {"value":null,"rationale":"","sources":[]},
@@ -721,6 +721,16 @@
           "where": "hoover-org-research-west-and-battle-ideas.txt, line 181"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 14,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
