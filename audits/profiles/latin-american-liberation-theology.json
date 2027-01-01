@@ -436,7 +436,7 @@
     "price-controls-essentials": {"value":null,"sources":[],"rationale":""},
     "price-controls-fight-inflation": {"value":null,"sources":[],"rationale":""},
     "price-stability-first": {"value":null,"sources":[],"rationale":""},
-    "priority-to-poor": {"value":1,"rationale":"Tombs states the movement's central thesis as \"an initial political option for the poor\", a political priority for the poor. The sources frame this as the church's own option rather than a list of public policies, so the value is 1, not 2.","sources":["s1"]},
+    "priority-to-poor": {"value":1,"sources":["s1"],"rationale":"Tombs says the option for the poor was 'advocated by the church and to be taken by the civil authorities', and that Leo XIII's teaching holds the poor need special care from civil authorities. The value stays 1 because the text frames this as a principle of preferential treatment rather than a specific policy priority."},
     "private-courts-defense": {"value":null,"sources":[],"rationale":""},
     "production-for-use": {"value":null,"sources":[],"rationale":""},
     "profit-exploitation": {"value":null,"sources":[],"rationale":""},
@@ -693,5 +693,15 @@
   ],
   "aliases": [],
   "keyFigures": [],
-  "keyWorks": []
+  "keyWorks": [],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 14,
+      "changed": 1,
+      "nulled": 0
+    }
+  ]
 }
