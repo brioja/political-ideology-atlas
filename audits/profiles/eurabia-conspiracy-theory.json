@@ -204,7 +204,7 @@
     "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
-    "equal-moral-worth": {"value":1,"rationale":"The Preface criticises \"violations of basic human rights for all nonMuslims and women under the shari’a (Islamic Law)\", which implies that equal rights before the law are expected; this is implied rather than stated, so +1.","sources":["s1"]},
+    "equal-moral-worth": {"value":null,"sources":[],"rationale":""},
     "equal-outcomes": {"value":null,"sources":[],"rationale":""},
     "equal-parenting": {"value":null,"sources":[],"rationale":""},
     "ethnic-nation": {"value":null,"sources":[],"rationale":""},
@@ -311,7 +311,7 @@
     "land-use-tenure": {"value":null,"sources":[],"rationale":""},
     "land-value-tax": {"value":null,"sources":[],"rationale":""},
     "language-defines-nation": {"value":null,"sources":[],"rationale":""},
-    "laws-from-scripture": {"value":-1,"rationale":"The MEF reprint objects to \"subverting democratic laws by Sharia\" in Europe, but the statement is general and the sources do not address scripture-based law elsewhere, so -1.","sources":["s5"]},
+    "laws-from-scripture": {"value":-1,"sources":["s1","s5"],"rationale":"The Preface objects to the record of rights violations under the shari'a 'throughout the past, and in contemporary Muslim societies', not only in Europe, and s5 objects to Sharia subverting democratic laws; the earlier rationale's claim that the sources do not address scripture-based law elsewhere is wrong, and the value stays -1."},
     "leader-cult": {"value":null,"sources":[],"rationale":""},
     "left-right-obsolete": {"value":null,"sources":[],"rationale":""},
     "legal-duty-to-work": {"value":null,"sources":[],"rationale":""},
@@ -797,6 +797,16 @@
           "how": "found only the Springer listing and secondary citations"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 8,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
