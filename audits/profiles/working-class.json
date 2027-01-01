@@ -292,7 +292,7 @@
     "keep-public-institutions-small": {"value":null,"sources":[],"rationale":""},
     "kin-peoples-union": {"value":null,"sources":[],"rationale":""},
     "labor-aristocracy": {"value":null,"sources":[],"rationale":""},
-    "labour-priority-over-capital": {"value":1,"rationale":"Zweig, as quoted by Marsh, says \"nothing is more important than increasing the power and authority of working people\", which involves taking power away from capital; this is stated about power, not as a priority in those words, so the answer is mild.","sources":["s3"]},
+    "labour-priority-over-capital": {"value":2,"sources":["s3"],"rationale":"Marsh quotes Zweig that nothing is more important than increasing the power and authority of working people, which involves taking power away from capital: a priority claim stated forcefully."},
     "labour-theory-of-value": {"value":null,"sources":[],"rationale":""},
     "land-redistribution": {"value":null,"sources":[],"rationale":""},
     "land-use-tenure": {"value":null,"sources":[],"rationale":""},
@@ -321,7 +321,7 @@
     "martyrs-honoured": {"value":null,"sources":[],"rationale":""},
     "mass-culture-pacifies": {"value":null,"sources":[],"rationale":""},
     "material-conditions-drive-history": {"value":null,"sources":[],"rationale":""},
-    "material-over-identity": {"value":1,"rationale":"Marsh: Zweig is critical of activists who \"recast politics solely in terms of race and gender\", and argues that working-class identity must come first. Lean toward class and material interests over identity politics; Zweig does not address \"the left\" directly.","sources":["s3"]},
+    "material-over-identity": {"value":0,"sources":["s3"],"rationale":"Marsh's review has Zweig criticising left activists who recast politics solely in race and gender terms, yet also putting working-class identity first, so the sources lean both ways on identity against material interests."},
     "maximum-personal-income": {"value":null,"sources":[],"rationale":""},
     "means-match-ends": {"value":null,"sources":[],"rationale":""},
     "media-academia-power": {"value":null,"sources":[],"rationale":""},
@@ -638,7 +638,7 @@
     "worker-ownership": {"value":null,"sources":[],"rationale":""},
     "workers-anti-imperialist-capitalist-alliance": {"value":null,"sources":[],"rationale":""},
     "workers-councils": {"value":null,"sources":[],"rationale":""},
-    "workers-nation": {"value":-1,"rationale":"Zweig's programme includes \"enforcing International Labor Organization and environmental standards in international trade\" and aims against a cross-border race to the bottom in wages. Lean toward international labour standards rather than national priority over class solidarity.","sources":["s3"]},
+    "workers-nation": {"value":null,"sources":[],"rationale":""},
     "workers-own-party": {"value":1,"rationale":"Zweig, as quoted by Marsh, says union influence on government can come \"either through the Democratic Party or, even better, a Labor Party\", preferring a separate labour party to working through the established Democratic Party.","sources":["s3"]},
     "workers-parties-campaign-reforms": {"value":2,"rationale":"Marsh's account of Zweig's programme: working people's pressure through unions to influence government \"either through the Democratic Party or, even better, a Labor Party\", which will \"legislate regulations and oversights\" to make destructive competition \"off limits to corporations\", producing \"a socially responsible capitalism\". Reform within capitalism is the central aim.","sources":["s3"]},
     "workplace-democracy": {"value":null,"sources":[],"rationale":""},
@@ -716,5 +716,15 @@
       ]
     }
   ],
-  "notes": "Thin audit. Sources s1-s4 were searched against the statement list by theme (tax, wages, strikes, identity, nation, class struggle, health, education, ownership, party; then the prescriptive wording in s1 and s2). Only Zweig's programme, as Marsh (s3) and the Hofstra excerpt (s4) state it, gives positions; eight statements are answered from it: workers-parties-campaign-reforms 2, social-market-economy 1, no-business-privileges 1, wealth-concentration-endangers-liberty 1, corporate-influence 1, class-collaboration -1, workers-nation -1, material-over-identity 1. Leaning answers are marked as such in their rationales. Null on purpose: worker-ownership and workplace-democracy (Zweig calls worker co-ops small with little market power, not a 'should'); universal-healthcare and the minimum-wage items (the 'social wage' is not defined); mass-culture-pacifies and consumerism-harmful (Zweig says media and consumerism obscure class identity, not that they discourage challenge or do more harm than good); power-shapes-accepted-knowledge (Zweig names power over culture, not interests). Marsh's critique (s3 lines 150-213) is not used as a source of positions. The working-class books in the local folder are mostly unrelated (cookery books, lectures to working men, housing reports), so they are not used. Engels's 1845 account, Trotsky's essays, Dimitrov's anti-fascist text and the 1950 WFTU conference report are not used as defining sources: each is socialist, communist or trade-union doctrine, which belongs to another ideology (coatrack check). Full text of Zweig's book was not available (archive.org item holds only the catalogue record). A reference-library search for Zweig was run; its output was noisy and returned no Zweig text. The library listing read was truncated before the Z entries, so this check is incomplete."
+  "notes": "Thin audit. Sources s1-s4 were searched against the statement list by theme (tax, wages, strikes, identity, nation, class struggle, health, education, ownership, party; then the prescriptive wording in s1 and s2). Only Zweig's programme, as Marsh (s3) and the Hofstra excerpt (s4) state it, gives positions; eight statements are answered from it: workers-parties-campaign-reforms 2, social-market-economy 1, no-business-privileges 1, wealth-concentration-endangers-liberty 1, corporate-influence 1, class-collaboration -1, workers-nation -1, material-over-identity 1. Leaning answers are marked as such in their rationales. Null on purpose: worker-ownership and workplace-democracy (Zweig calls worker co-ops small with little market power, not a 'should'); universal-healthcare and the minimum-wage items (the 'social wage' is not defined); mass-culture-pacifies and consumerism-harmful (Zweig says media and consumerism obscure class identity, not that they discourage challenge or do more harm than good); power-shapes-accepted-knowledge (Zweig names power over culture, not interests). Marsh's critique (s3 lines 150-213) is not used as a source of positions. The working-class books in the local folder are mostly unrelated (cookery books, lectures to working men, housing reports), so they are not used. Engels's 1845 account, Trotsky's essays, Dimitrov's anti-fascist text and the 1950 WFTU conference report are not used as defining sources: each is socialist, communist or trade-union doctrine, which belongs to another ideology (coatrack check). Full text of Zweig's book was not available (archive.org item holds only the catalogue record). A reference-library search for Zweig was run; its output was noisy and returned no Zweig text. The library listing read was truncated before the Z entries, so this check is incomplete.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 10,
+      "changed": 2,
+      "nulled": 1
+    }
+  ]
 }
