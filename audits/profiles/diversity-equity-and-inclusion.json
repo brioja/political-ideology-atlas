@@ -161,7 +161,7 @@
     "cooperative-communities": {"value":null,"rationale":"","sources":[]},
     "corporate-influence": {"value":null,"rationale":"","sources":[]},
     "corporatist-bargaining": {"value":null,"rationale":"","sources":[]},
-    "correct-racial-injustice": {"value":2,"rationale":"Britannica describes DEI programmes as meant to address historical and systemic disparities, including by race, and PBS's account of the programmes gives their aim as to right America's past and present wrongs on racism.","sources":["s1","s5"]},
+    "correct-racial-injustice": {"value":2,"sources":["s1","s5"],"rationale":"Britannica describes DEI programmes as meant to address historical and systemic disparities based on race. The PBS piece carries this as the words of an interviewee, Shaun Harper of USC's Race and Equity Center, who says the intended goal of DEI efforts was to right America's past and present wrongs on racism; it is not PBS's own account."},
     "country-wealth-only-from-land": {"value":null,"rationale":"","sources":[]},
     "courts-bound-by-majority": {"value":null,"rationale":"","sources":[]},
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
@@ -193,7 +193,7 @@
     "direct-election-head-of-state": {"value":null,"rationale":"","sources":[]},
     "direct-votes": {"value":null,"rationale":"","sources":[]},
     "discourage-race-mixing": {"value":null,"rationale":"","sources":[]},
-    "disparate-impact-discrimination": {"value":1,"rationale":"The gender book defines indirect discrimination (the US \"disparate impact\") as occurring \"even if the employer is neither motivated by the belief\" in group membership, where a rule \"imposes disproportionate disadvantages\" on a socially salient group and \"cannot be justified by appeal to business necessity\" (s9, \"Direct and indirect discrimination\" chapter). It treats the effect as discrimination without requiring intent, but it does not say racially unequal effects alone suffice.","sources":["s9"]},
+    "disparate-impact-discrimination": {"value":1,"sources":["s9"],"rationale":"The chapter defines indirect discrimination (disparate impact) as a rule imposing disproportionate disadvantage on a socially salient group, with its Griggs v. Duke Power example on race, which can occur without intent and is wrongful unless justified by business necessity."},
     "disputed-territory-plebiscite": {"value":null,"rationale":"","sources":[]},
     "distinct-gender-roles": {"value":null,"rationale":"","sources":[]},
     "distribute-by-need": {"value":null,"rationale":"","sources":[]},
@@ -480,7 +480,7 @@
     "punish-blasphemy": {"value":null,"rationale":"","sources":[]},
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
     "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
-    "race-social-construct": {"value":1,"rationale":"The ERIC student-data framework's glossary says \"race is a social construct rather than a biological one\" (s11, glossary of race, ethnicity and ancestry terms). It does not address scientific basis directly.","sources":["s11"]},
+    "race-social-construct": {"value":1,"sources":["s11"],"rationale":"The ERIC framework's glossary says race is a social construct used to categorise people, and that there is no scientifically supported biological basis for the marked differentiation between discrete racial groups."},
     "racial-community-economic-control": {"value":null,"rationale":"","sources":[]},
     "racial-franchise": {"value":null,"rationale":"","sources":[]},
     "racial-group-interests": {"value":null,"rationale":"","sources":[]},
@@ -727,6 +727,16 @@
           "where": "Carter et al. article, section 'What is diversity, equity and inclusion?' (lines 101-102)"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 9,
+      "changed": 3,
+      "nulled": 0
     }
   ]
 }
