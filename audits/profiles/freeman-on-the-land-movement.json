@@ -405,7 +405,7 @@
     "pay-for-effort": {"value":null,"sources":[],"rationale":""},
     "pay-off-national-debt": {"value":null,"sources":[],"rationale":""},
     "people-in-arms": {"value":null,"sources":[],"rationale":""},
-    "person-over-state": {"value":1,"rationale":"Menard: \"They have lost sight of the fact they're supposed to be serving us.\" (s7); the state's duty to serve, not the full statement, so +1.","sources":["s7"]},
+    "person-over-state": {"value":null,"sources":[],"rationale":""},
     "personal-loyalty-rule": {"value":null,"sources":[],"rationale":""},
     "personal-possessions-private": {"value":null,"sources":[],"rationale":""},
     "physical-labour-duty": {"value":null,"sources":[],"rationale":""},
@@ -469,7 +469,7 @@
     "recallable-delegates": {"value":null,"sources":[],"rationale":""},
     "recognise-genocide": {"value":null,"sources":[],"rationale":""},
     "recognize-territorial-claims-from-conquest": {"value":null,"sources":[],"rationale":""},
-    "reduce-immigration": {"value":-1,"rationale":"Menard: \"I personally have no problem with refugees\" (s7); a personal view on one group, so -1.","sources":["s7"]},
+    "reduce-immigration": {"value":-2,"sources":["s7"],"rationale":"Menard says he has no problem with refugees and calls the idea of refugees, and of needing permission to live in nation states, ludicrous."},
     "refugee-return": {"value":null,"sources":[],"rationale":""},
     "refuse-lender-austerity": {"value":null,"sources":[],"rationale":""},
     "refuse-to-join-illegitimate-government": {"value":null,"sources":[],"rationale":""},
@@ -516,7 +516,7 @@
     "return-to-pre-conversion-religion": {"value":null,"sources":[],"rationale":""},
     "reunify-divided-nation": {"value":null,"sources":[],"rationale":""},
     "revive-national-language": {"value":null,"sources":[],"rationale":""},
-    "revolution-legitimate": {"value":1,"rationale":"Menard: \"I could see our revolution, if it happened, to be far more peaceful and would likely be using courts and using the laws to and reclaiming our rights and the rights our forefathers had.\" (s7); the movement's leader expects a revolution, but a peaceful, legal one, so +1.","sources":["s7"]},
+    "revolution-legitimate": {"value":1,"sources":["s7"],"rationale":"Menard says that a revolution, if it happened, would be peaceful and would use courts and laws to reclaim rights, and that he hopes it does not happen."},
     "rich-countries-aid-poor": {"value":null,"sources":[],"rationale":""},
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
@@ -671,5 +671,15 @@
       "note": "The court decision that set out the movement's arguments and rejected them, coining the term OPCA."
     }
   ],
-  "keyWorks": []
+  "keyWorks": [],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 9,
+      "changed": 2,
+      "nulled": 1
+    }
+  ]
 }
