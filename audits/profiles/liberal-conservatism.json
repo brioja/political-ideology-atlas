@@ -328,7 +328,7 @@
     "member-state-blocks-federal-overreach": {"value":null,"sources":[],"rationale":""},
     "men-more-spouses": {"value":null,"sources":[],"rationale":""},
     "military-force-beyond-defence": {"value":null,"sources":[],"rationale":""},
-    "military-force-for-human-rights": {"value":-1,"rationale":"Cameron said \"bombs and missiles are bad ambassadors\", that British strategy \"needs to go far beyond military action\", and \"hinted at a less interventionist Tory policy\" (Guardian report of his 11 September 2006 speech).","sources":["s5"]},
+    "military-force-for-human-rights": {"value":0,"sources":["s5"],"rationale":"The Guardian's report of Cameron's 2006 speech says it reasserted support for the Iraq and Afghanistan wars, and quotes him that bombs and missiles are bad ambassadors. The passages lean opposite ways on military force abroad, so the answer is 0."},
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
     "military-organisation-revolutionary-party": {"value":null,"sources":[],"rationale":""},
     "military-superiority": {"value":null,"sources":[],"rationale":""},
@@ -361,7 +361,7 @@
     "nature-intrinsic-value": {"value":null,"sources":[],"rationale":""},
     "negative-income-tax": {"value":null,"sources":[],"rationale":""},
     "never-kill-self-defence": {"value":null,"sources":[],"rationale":""},
-    "night-watchman-state": {"value":-2,"rationale":"Shorthouse says people can lift themselves out of poverty \"from family, school and, yes, sometimes government\", which goes beyond a state limited to protecting people from violence.","sources":["s7"]},
+    "night-watchman-state": {"value":-1,"sources":["s7"],"rationale":"Shorthouse says people can lift themselves out of poverty 'from family, school and, yes, sometimes government', so government has roles beyond protecting people from violence. The passage disagrees with a state limited to that, but it is a passing remark, not an explicit and forceful statement, so -1 rather than -2."},
     "no-bailouts": {"value":null,"sources":[],"rationale":""},
     "no-business-privileges": {"value":null,"sources":[],"rationale":""},
     "no-central-bank": {"value":null,"sources":[],"rationale":""},
@@ -692,6 +692,14 @@
       "reviewer": "claude-sonnet-5-5",
       "reviewedAt": "2026-11-17",
       "nulled": 201
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 15,
+      "changed": 2,
+      "nulled": 0
     }
   ],
   "rules": 8,
