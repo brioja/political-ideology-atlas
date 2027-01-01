@@ -361,7 +361,7 @@
     "national-mission": {"value":null,"sources":[],"rationale":""},
     "national-rebirth": {"value":null,"sources":[],"rationale":""},
     "national-resource-control": {"value":2,"rationale":"The White Paper says that in any association each party keeps its \"fundamental freedom to adopt its own laws, use its own resources as it pleases and remain in charge of its home\".","sources":["s5"]},
-    "national-self-determination": {"value":2,"rationale":"Lévesque's 1980 statement says \"Québec constitutes a distinct national community which can by itself, without outside interference, choose its constitutional status\", and the 1979 White Paper says Quebec's development requires an association in which Quebec \"would have all the powers of a sovereign country\".","sources":["s4","s5"]},
+    "national-self-determination": {"value":1,"sources":["s4","s5"],"rationale":"The sources state that Québec, as a distinct national community, may choose its constitutional status without outside interference, and that peoples have assumed national sovereignty. They do not state a right of every nation to a state of its own, and the choice they describe includes remaining in federalism, so agreement is moderate."},
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
     "natural-rulers": {"value":null,"sources":[],"rationale":""},
     "nature-as-capital": {"value":null,"sources":[],"rationale":""},
@@ -480,7 +480,7 @@
     "region-keeps-system": {"value":null,"sources":[],"rationale":""},
     "regional-powers-revocable": {"value":null,"sources":[],"rationale":""},
     "regional-resource-ownership": {"value":2,"rationale":"The White Paper says that \"British Columbia's wood, Saskatchewan's potash, Alberta's oil, Quebec's asbestos and electricity belong to the citizens of those provinces\".","sources":["s5"]},
-    "regional-revenue-retention": {"value":2,"rationale":"The White Paper says the only taxes levied in a sovereign Quebec \"will be those decreed by Quebec law\", \"thereby enabling Quebec to control the totality of its fiscal resources\".","sources":["s5"]},
+    "regional-revenue-retention": {"value":2,"sources":["s5"],"rationale":"The White Paper states that the only taxes levied in a sovereign Quebec will be those decreed by Quebec law, enabling Quebec to control the totality of its fiscal resources, and that Quebecers would pay taxes only to Quebec."},
     "regulate-corporations": {"value":null,"sources":[],"rationale":""},
     "rehabilitation": {"value":null,"sources":[],"rationale":""},
     "reification": {"value":null,"sources":[],"rationale":""},
@@ -755,6 +755,16 @@
           "where": "english-republiquelibre-org-Qu-bec-Canada-A-New-Deal.txt, line 214"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 17,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
