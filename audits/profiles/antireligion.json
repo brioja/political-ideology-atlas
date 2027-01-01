@@ -86,7 +86,7 @@
     "citizens-assembly": {"value":null,"sources":[],"rationale":""},
     "citizenship-by-descent": {"value":null,"sources":[],"rationale":""},
     "civil-disobedience-accept-penalty": {"value":null,"sources":[],"rationale":""},
-    "civil-marriage": {"value":1,"rationale":"MacEóin reports church leaders' complaint that wherever the Communists took control \"civil marriage was made obligatory\" (pp. 52-54, Yugoslavia). This is a documented state action, reported by opponents, not a stated position.","sources":["s2"]},
+    "civil-marriage": {"value":null,"sources":[],"rationale":""},
     "civilians-legitimate-targets": {"value":null,"sources":[],"rationale":""},
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
     "civilizing-tutelage": {"value":null,"sources":[],"rationale":""},
@@ -452,7 +452,7 @@
     "racial-superiority": {"value":null,"sources":[],"rationale":""},
     "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
     "raise-minimum-wage": {"value":null,"sources":[],"rationale":""},
-    "reason-over-faith": {"value":2,"rationale":"Kline describes Plekhanov as one who \"considered religion an intellectual error\" and contrasts this with Lenin's view of religion as a social and moral outrage (ch. 5, pp. 139-140); the anti-religious position treats faith as error to be replaced by scientific materialism.","sources":["s1"]},
+    "reason-over-faith": {"value":1,"sources":["s1"],"rationale":"Kline describes Plekhanov's view that religious doctrines are intellectual errors due to ignorance, and calls it an intellectualist view of religion as innocent superstition, not a forceful claim; the sources state no more than agreement, so the value is 1."},
     "recall-officials": {"value":null,"sources":[],"rationale":""},
     "recallable-delegates": {"value":null,"sources":[],"rationale":""},
     "recognise-genocide": {"value":null,"sources":[],"rationale":""},
@@ -519,7 +519,7 @@
     "same-sex-marriage": {"value":null,"sources":[],"rationale":""},
     "say-in-proportion-to-effect": {"value":null,"sources":[],"rationale":""},
     "school-vouchers": {"value":null,"sources":[],"rationale":""},
-    "scripture-inerrant": {"value":-1,"rationale":"MacEóin describes an atheistic treatise distributed to 80,000 copies in East Germany (1950), which gave \"a description of the Scriptures as a collection of legends and myths\" and drew church protests (pp. 52-54). This rejects scripture as God's error-free word; it is one atheist text, not a stated doctrine of the whole ideology, so the value is -1.","sources":["s2"]},
+    "scripture-inerrant": {"value":-2,"sources":["s1","s2"],"rationale":"Kline reports that the Marxist and anarchist strands rejected religion of every kind, which includes scripture as God's word, and MacEóin reports an East German atheist treatise describing the Scriptures as legends and myths."},
     "scripture-judged-by-women": {"value":null,"sources":[],"rationale":""},
     "second-chamber": {"value":null,"sources":[],"rationale":""},
     "security-forces-accountable": {"value":null,"sources":[],"rationale":""},
@@ -562,7 +562,7 @@
     "state-finances-worker-businesses": {"value":null,"sources":[],"rationale":""},
     "state-harmful": {"value":null,"sources":[],"rationale":""},
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
-    "state-promotes-atheism": {"value":2,"rationale":"Kline reports the Marxist anti-religionists' position that revolutionaries should \"neither stand aside, letting religion automatically 'wither away,' nor limit themselves to anti-religious propaganda\" (ch. 5, pp. 141-142); MacEóin reports that \"antireligious and atheistic propaganda was introduced into all school programs\" in Soviet schools (ch. on education, pp. 52-54).","sources":["s1","s2"]},
+    "state-promotes-atheism": {"value":2,"sources":["s2","s1"],"rationale":"MacEóin lists state-published textbooks in all schools and universities that contain antireligious and atheistic propaganda, and reports that such propaganda was introduced into all school programs; Kline reports the 1918 law's Soviet aim of establishing an atheistic society, not only a secular one."},
     "state-strengthens-encirclement": {"value":null,"sources":[],"rationale":""},
     "state-supports-good-ways-of-life": {"value":null,"sources":[],"rationale":""},
     "stay-neutral-between-blocs": {"value":null,"sources":[],"rationale":""},
@@ -594,7 +594,7 @@
     "turn-back-illegal-migrants": {"value":null,"sources":[],"rationale":""},
     "unbreakable-encryption": {"value":null,"sources":[],"rationale":""},
     "unbroken-national-continuity": {"value":null,"sources":[],"rationale":""},
-    "uniform-civil-code": {"value":1,"rationale":"MacEóin reports that a 1950 Soviet legal journal said the Sharyat, the \"traditional Moslem code of laws dealing with marriage, divorce, inheritance, and criminality,\" had been \"liquidated\" (pp. 18-19). This is a documented state action replacing religious personal law with a common civil law; it is not a stated principle.","sources":["s2"]},
+    "uniform-civil-code": {"value":0,"sources":["s2"],"rationale":"MacEóin reports a 1950 Soviet legal journal saying the Sharyat, the Moslem code on marriage, divorce, inheritance and criminality, had been liquidated, a violation of Stalin's 1920 pledge; the 1920 address called the Sharyat authoritative customary law for the Moslem faithful, which leans toward religious personal law, so the passages lean opposite ways."},
     "uniformed-youth": {"value":null,"sources":[],"rationale":""},
     "unions-good": {"value":null,"sources":[],"rationale":""},
     "unions-run-economy": {"value":null,"sources":[],"rationale":""},
@@ -722,6 +722,16 @@
           "where": "pp. 33-34"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 7,
+      "changed": 4,
+      "nulled": 1
     }
   ]
 }
