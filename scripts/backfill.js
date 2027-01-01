@@ -37,7 +37,7 @@ const SYSTEM = path.join(OUT, "system-prompt.md");
 fs.writeFileSync(SYSTEM, fs.readFileSync(path.join(__dirname, "lane-system-prompt.md"), "utf8").replace(/Your working directory is the repository root\. Hooks may refuse a tool call; the refusal says what to use instead\. /, ""));
 
 function locked(fn, lock) {
-  // No owner file: lane.js takes an owner that isn't a lane driver for a dead one and breaks the lock.
+  // No owner file: lane.js then counts the lock as left behind only after 30 minutes.
   for (;;) { try { fs.mkdirSync(lock); break; } catch (e) { if (e.code !== "EEXIST") throw e; spawnSync("sleep", ["2"]); } }
   try { return fn(); } finally { try { fs.rmdirSync(lock); } catch {} }
 }

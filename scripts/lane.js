@@ -764,10 +764,18 @@ function exceptGap(id) {
 // `mkdir`) still counts as left behind after 30 minutes. Breaking goes through a second lock (<lock>.break) and
 // re-checks inside it, so two waiters can't both judge the same dead lock and one remove the other's new one.
 const ownerOf = (lock) => { try { return +fs.readFileSync(path.join(lock, "owner"), "utf8").trim() || 0; } catch { return null; } };
-const driverAlive = (pid) => { try { return /(^|\/)scripts\/lane\.js$/.test(fs.readFileSync(`/proc/${pid}/cmdline`, "utf8").split("\0")[1] || ""); } catch { return false; } };
+// Any program may own a lock, not only a lane: a build run by hand lost its lock to a lane that didn't know its name. A
+// pid used again by a later process doesn't count: the owner started before it wrote the file.
+const ownerAlive = (lock, pid) => {
+  try {
+    const stat = fs.readFileSync(`/proc/${pid}/stat`, "utf8"), f = stat.slice(stat.lastIndexOf(")") + 2).split(" ");
+    const boot = +/^btime (\d+)/m.exec(fs.readFileSync("/proc/stat", "utf8"))[1];
+    return f[0] !== "Z" && (boot + f[19] / 100) * 1000 <= fs.statSync(path.join(lock, "owner")).mtimeMs + 2000;
+  } catch { return false; }
+};
 function leftBehind(lock) {
   const owner = ownerOf(lock);
-  if (owner) return !driverAlive(owner);
+  if (owner) return !ownerAlive(lock, owner);
   try { return Date.now() - fs.statSync(lock).mtimeMs > 30 * 60000; } catch { return false; }
 }
 function breakIfLeft(lock) {
