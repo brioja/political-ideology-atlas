@@ -140,7 +140,7 @@
     "civil-marriage": {"value":null,"sources":[],"rationale":""},
     "civilians-legitimate-targets": {"value":null,"sources":[],"rationale":""},
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
-    "civilizing-tutelage": {"value":1,"rationale":"In the 1941 lecture Strauss says that, in a wartime argument, \"it is the English, and not the Germans, who deserve to be, and to remain, an imperial nation,\" because \"one must have learned for a very long time to spare the vanquished and to crush the arrogant.\" The text supports a qualified right to rule by a civilised people, but does not say the rule is to improve the subject peoples, and the sentence is a handwritten insertion that the editors note was crossed out in the typescript. So the value is +1.","sources":["s8"]},
+    "civilizing-tutelage": {"value":null,"sources":[],"rationale":""},
     "class-collaboration": {"value":null,"sources":[],"rationale":""},
     "class-struggle-history": {"value":-1,"rationale":"Strauss reports Marx's claim that the relations of production and class struggle move history, calls its absolute position \"in the decisive respect it is of course dogmatic,\" and objects to \"the reduction of the whole higher life of man\" to economic causes.","sources":["s6"]},
     "class-struggle-under-socialism": {"value":null,"sources":[],"rationale":""},
@@ -326,7 +326,7 @@
     "jewish-state-israel": {"value":1,"rationale":"His published letter challenges conservative opposition to Israel and defends the state against that criticism.","sources":["s9"]},
     "job-guarantee": {"value":null,"sources":[],"rationale":""},
     "keep-colonial-borders": {"value":null,"sources":[],"rationale":""},
-    "keep-nuclear-weapons": {"value":1,"rationale":"His mature essay treats the prospect of reciprocal destruction as the restraint on the hostile Soviet power, accepting deterrence as protection.","sources":["s3"]},
+    "keep-nuclear-weapons": {"value":1,"sources":["s3"],"rationale":"Strauss says the foreign enemy is kept in check only by the justified fear that what would bury us would bury him too, treating mutual deterrence as the restraint; the essay does not name the Soviet Union."},
     "keep-public-institutions-small": {"value":null,"sources":[],"rationale":""},
     "kin-peoples-union": {"value":null,"sources":[],"rationale":""},
     "labor-aristocracy": {"value":null,"sources":[],"rationale":""},
@@ -475,7 +475,7 @@
     "promulgated-standing-laws": {"value":null,"sources":[],"rationale":""},
     "pronatalist-incentives": {"value":null,"sources":[],"rationale":""},
     "property-franchise": {"value":null,"sources":[],"rationale":""},
-    "property-fundamental": {"value":-1,"rationale":"Presenting Aristotle, Strauss says the polis is able \"to establish limits beyond which no one may own property\" and calls it \"one of the greatest changes in the history of natural right\" that \"the natural right of property came to mean the natural right of acquisition.\"","sources":["s6"]},
+    "property-fundamental": {"value":0,"sources":["s6"],"rationale":"In his course on natural right, Strauss presents Aristotle's view that private property is natural to man and that the family estate must not be interfered with, alongside the view that the polis can set limits beyond which no one may own property; the passages lean opposite ways."},
     "property-sabotage-justified": {"value":null,"sources":[],"rationale":""},
     "property-serves-common-good": {"value":null,"sources":[],"rationale":""},
     "proportional-representation": {"value":null,"sources":[],"rationale":""},
@@ -547,7 +547,7 @@
     "restructure-world-economy": {"value":null,"sources":[],"rationale":""},
     "results-over-ideology": {"value":null,"sources":[],"rationale":""},
     "return-lost-territory": {"value":null,"sources":[],"rationale":""},
-    "return-to-foraging": {"value":-2,"rationale":"Strauss rejects a return to preliterate life: \"It is then self-contradictory to wish to return to illiteracy,\" and \"We are compelled to live with books.\"","sources":["s4"]},
+    "return-to-foraging": {"value":-1,"sources":["s4"],"rationale":"Strauss calls a wish to return to illiterate, preliterate tribal life self-contradictory; he does not address foraging as such, so the value is -1 rather than -2."},
     "return-to-pre-conversion-religion": {"value":null,"sources":[],"rationale":""},
     "reunify-divided-nation": {"value":null,"sources":[],"rationale":""},
     "revive-national-language": {"value":null,"sources":[],"rationale":""},
@@ -562,7 +562,7 @@
     "rural-life-healthier": {"value":null,"sources":[],"rationale":""},
     "sacred-nation": {"value":null,"sources":[],"rationale":""},
     "sacred-ruler": {"value":null,"sources":[],"rationale":""},
-    "sacrifice-heritage": {"value":-1,"rationale":"He presents sustained engagement with inherited great books as essential to education rather than an obstacle to intellectual discovery.","sources":["s4"]},
+    "sacrifice-heritage": {"value":-1,"sources":["s4"],"rationale":"Strauss holds that liberal education depends on the written inheritance of the great books and calls a wish to return to illiteracy self-contradictory; he does not address whether cultural heritage holds back creation."},
     "same-sex-marriage": {"value":null,"sources":[],"rationale":""},
     "say-in-proportion-to-effect": {"value":null,"sources":[],"rationale":""},
     "school-vouchers": {"value":null,"sources":[],"rationale":""},
@@ -629,7 +629,7 @@
     "tech-with-ancestral-values": {"value":null,"sources":[],"rationale":""},
     "technology-design-reflects-political-interests": {"value":null,"sources":[],"rationale":""},
     "term-limits": {"value":null,"sources":[],"rationale":""},
-    "territorial-expansion": {"value":1,"rationale":"In 1941 he explicitly supports Britain’s continued imperial role, conditioned on restrained treatment of conquered peoples, while rejecting Nazi conquest.","sources":["s8"]},
+    "territorial-expansion": {"value":null,"sources":[],"rationale":""},
     "torture-always-illegal": {"value":null,"sources":[],"rationale":""},
     "total-state": {"value":null,"sources":[],"rationale":""},
     "totalitarianisms-equivalent": {"value":null,"sources":[],"rationale":""},
@@ -697,5 +697,15 @@
     }
   ],
   "rules": 8,
-  "summary": "Leo Strauss (1899-1973) was a German-American political philosopher who argued for a return to classical political philosophy and natural right against historicism and relativism. His own writings, drawn on here, address liberal democracy and constitutional moderation, liberal education, technology, Jewish identity and Zionism, German nihilism and Nazism, and the Cold War."
+  "summary": "Leo Strauss (1899-1973) was a German-American political philosopher who argued for a return to classical political philosophy and natural right against historicism and relativism. His own writings, drawn on here, address liberal democracy and constitutional moderation, liberal education, technology, Jewish identity and Zionism, German nihilism and Nazism, and the Cold War.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 25,
+      "changed": 4,
+      "nulled": 2
+    }
+  ]
 }
