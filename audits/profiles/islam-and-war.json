@@ -145,7 +145,7 @@
     "defeat-communism": {"value":null,"sources":[],"rationale":""},
     "defeat-own-government-war": {"value":null,"sources":[],"rationale":""},
     "defend-planned-state": {"value":null,"sources":[],"rationale":""},
-    "defensive-jihad-duty": {"value":1,"rationale":"Agrees, but narrower than \"every Muslim\": \"If the enemy attacks Muslim territory, jih ā d becomes an individual duty for all able-bodied inhabitants of the region under attack.\" (s4). The sources frame armed defence as the one legitimate form of war: \"All war in Islam is defensive, a struggle for liberation to defend one's freedom of conscience, home, property or homeland from aggression.\" (s1). Scored +1 because the duty is limited to those in the region under attack.","sources":["s4","s1"]},
+    "defensive-jihad-duty": {"value":2,"sources":["s4"],"rationale":"The Encyclopedia.com 'Jihad' entry states that Muslims had an individual obligation to defend dar al-islam when aggression from dar al-harb threatens it, and that the duty is individual for the inhabitants of a region under attack."},
     "deference-to-leading-power": {"value":null,"sources":[],"rationale":""},
     "delink-world-market": {"value":null,"sources":[],"rationale":""},
     "democracy-becomes-oligarchy": {"value":null,"sources":[],"rationale":""},
@@ -506,7 +506,7 @@
     "reserved-seats-excluded-groups": {"value":null,"sources":[],"rationale":""},
     "residents-only-property": {"value":null,"sources":[],"rationale":""},
     "resist-lawless-ruler": {"value":null,"sources":[],"rationale":""},
-    "resist-oppression-despite-death": {"value":1,"rationale":"Agrees in part. Hayward names fighting against oppression as a morally just cause: \"fighting on behalf of the weak against oppression\" (s2). The Gale entry on the Qur'an says permission of self-defence becomes an obligation \"with the argument that \"oppression is worse than killing.\"\" (s4). The sources do not say the duty holds at the cost of one's own life, so +1.","sources":["s2","s4"]},
+    "resist-oppression-despite-death": {"value":1,"sources":["s2","s4"],"rationale":"Hayward names fighting on behalf of the weak against oppression as a morally just cause. The Encyclopedia.com 'Jihad' entry (its Qur'an section, not a separate Qur'an entry) says the permission of self-defence became an obligation, with the argument that 'oppression is worse than killing'."},
     "resources-common-ownership": {"value":null,"sources":[],"rationale":""},
     "restore-past-order": {"value":null,"sources":[],"rationale":""},
     "restrict-conversion": {"value":null,"sources":[],"rationale":""},
@@ -606,7 +606,7 @@
     "technology-design-reflects-political-interests": {"value":null,"sources":[],"rationale":""},
     "term-limits": {"value":null,"sources":[],"rationale":""},
     "territorial-expansion": {"value":null,"sources":[],"rationale":""},
-    "torture-always-illegal": {"value":1,"rationale":"Partly agrees, in the rules of war only. The classical rules \"categorically prohibited by the Prophet, such as killing by mutilation or torture\" (s4). The source does not address a general legal ban on torture outside war, so the score is +1.","sources":["s4"]},
+    "torture-always-illegal": {"value":null,"sources":[],"rationale":""},
     "total-state": {"value":null,"sources":[],"rationale":""},
     "totalitarianisms-equivalent": {"value":null,"sources":[],"rationale":""},
     "trade-labor-env-standards": {"value":null,"sources":[],"rationale":""},
@@ -805,5 +805,15 @@
       ]
     }
   ],
-  "notes": "Sources: four defining sources were used: the ITS 2013 introduction by Mohammad Hashim Kamali (s1), Hayward's 2020 RISSC monograph (s2), the Encyclopedia.com jihad entries (s4), and the archive.org catalogue record of Kelsay's Islam and War (s5). s5 is named as the subject, but its full text was blocked, so it supports scope only and answers nothing. The RISSC summary page is not a source in the draft (it does not name the subject or an alias); it and Wikipedia are used only for further reading and the wikipedia field. The classical doctrine is reported as the Encyclopedia.com entries and Kamali describe it. The subject's sources disagree about the collective duty to expand and about war beyond defence, so those answers are 0. The rebellion statement (unreligious-rulers-fought) is left null: no defining source states the position, and rebellion law is a broader topic (coatrack). Torture is answered only for the war-conduct rule (+1), not the general law. Statements about political violence and revolution were not answered (coatrack risk). Searches done: statements list read in full for war-related themes (means, government, world, culture); saved sources read; web searches listed in notFound; the draft's checks run with check_quotes."
+  "notes": "Sources: four defining sources were used: the ITS 2013 introduction by Mohammad Hashim Kamali (s1), Hayward's 2020 RISSC monograph (s2), the Encyclopedia.com jihad entries (s4), and the archive.org catalogue record of Kelsay's Islam and War (s5). s5 is named as the subject, but its full text was blocked, so it supports scope only and answers nothing. The RISSC summary page is not a source in the draft (it does not name the subject or an alias); it and Wikipedia are used only for further reading and the wikipedia field. The classical doctrine is reported as the Encyclopedia.com entries and Kamali describe it. The subject's sources disagree about the collective duty to expand and about war beyond defence, so those answers are 0. The rebellion statement (unreligious-rulers-fought) is left null: no defining source states the position, and rebellion law is a broader topic (coatrack). Torture is answered only for the war-conduct rule (+1), not the general law. Statements about political violence and revolution were not answered (coatrack risk). Searches done: statements list read in full for war-related themes (means, government, world, culture); saved sources read; web searches listed in notFound; the draft's checks run with check_quotes.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 8,
+      "changed": 2,
+      "nulled": 1
+    }
+  ]
 }
