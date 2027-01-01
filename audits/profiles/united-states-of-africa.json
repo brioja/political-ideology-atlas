@@ -188,7 +188,7 @@
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
     "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
-    "end-colonial-rule": {"value":2,"rationale":"The book's central aim is liberation from colonial rule: \"the total liberation of Africa from colonial rule and imperialist exploitation\". It also rejects self-government granted from outside: \"I know of no case where self-government has been handed to a colonial and oppressed people on a silver platter.\"","sources":["s2"]},
+    "end-colonial-rule": {"value":null,"sources":[],"rationale":""},
     "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
     "end-racial-preferences": {"value":null,"sources":[],"rationale":""},
     "entrenched-bill-of-rights": {"value":null,"sources":[],"rationale":""},
@@ -292,7 +292,7 @@
     "islam-incompatible": {"value":null,"sources":[],"rationale":""},
     "jewish-state-israel": {"value":null,"sources":[],"rationale":""},
     "job-guarantee": {"value":null,"sources":[],"rationale":""},
-    "keep-colonial-borders": {"value":-1,"rationale":"Nkrumah calls the colonial frontiers arbitrary and says the problems they caused \"can only be settled by continental union\": \"The territorial boundaries dividing us were fixed long ago, often quite arbitrarily, by the colonial powers.\" Basiru et al. describe the union-government project as \"supplanting inherited colonial state structures with a supranational center\". Not a position on borders as such, so -1 rather than -2.","sources":["s2","s3"]},
+    "keep-colonial-borders": {"value":-1,"sources":["s2"],"rationale":"Nkrumah calls the colonial boundaries arbitrary and says the problems they left 'can only be settled by continental union'. He says that in a united Africa the boundaries 'which are the relics of colonialism will become obsolete and superfluous'."},
     "keep-nuclear-weapons": {"value":null,"sources":[],"rationale":""},
     "keep-public-institutions-small": {"value":null,"sources":[],"rationale":""},
     "kin-peoples-union": {"value":null,"sources":[],"rationale":""},
@@ -714,5 +714,15 @@
       ]
     }
   ],
-  "notes": "Namesakes: Nkrumah is reserved for nkrumaism and Garvey for garveyism (audits/namesakes.json), so neither is a keyFigure here; Gaddafi is described as the most enthusiastic proponent (s1), not the thinker of the idea, so no keyFigure. Africa Must Unite and the Garvey poem fail the two-quote evidence rule for key works (see notFound). Nkrumah's book (s2) answers only passages on the union itself; its general economic and foreign-policy remarks are not answered unless tied to the union. No alias was added: 'union government' and 'African Union Government' appear in s3 for the same debate but are not shown to name the subject. Wikipedia is used only for the link and the origin claim, not as a source. Statements not answered from the sources opened are left null."
+  "notes": "Namesakes: Nkrumah is reserved for nkrumaism and Garvey for garveyism (audits/namesakes.json), so neither is a keyFigure here; Gaddafi is described as the most enthusiastic proponent (s1), not the thinker of the idea, so no keyFigure. Africa Must Unite and the Garvey poem fail the two-quote evidence rule for key works (see notFound). Nkrumah's book (s2) answers only passages on the union itself; its general economic and foreign-policy remarks are not answered unless tied to the union. No alias was added: 'union government' and 'African Union Government' appear in s3 for the same debate but are not shown to name the subject. Wikipedia is used only for the link and the origin claim, not as a source. Statements not answered from the sources opened are left null.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 5,
+      "changed": 1,
+      "nulled": 1
+    }
+  ]
 }
