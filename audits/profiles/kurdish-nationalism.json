@@ -152,7 +152,7 @@
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
     "decent-living-guarantee": {"value":null,"rationale":"","sources":[]},
-    "decide-locally": {"value":1,"rationale":"Fair Observer on Ghassemlou's programme: \"autonomy through decentralization rather than rule from the center\" for Kurdish regions. Decentralisation for the Kurdish case, not a general rule about all decisions.","sources":["s11"]},
+    "decide-locally": {"value":null,"sources":[],"rationale":""},
     "defeat-communism": {"value":null,"rationale":"","sources":[]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
     "defend-planned-state": {"value":null,"rationale":"","sources":[]},
@@ -306,7 +306,7 @@
     "land-redistribution": {"value":null,"rationale":"","sources":[]},
     "land-use-tenure": {"value":null,"rationale":"","sources":[]},
     "land-value-tax": {"value":null,"rationale":"","sources":[]},
-    "language-defines-nation": {"value":1,"rationale":"Hassanpour describes Kurdistan as forcibly divided among states and the early nationalists as stressing the Kurdish language as the mark of the nation.","sources":["s4"]},
+    "language-defines-nation": {"value":null,"sources":[],"rationale":""},
     "laws-from-scripture": {"value":null,"rationale":"","sources":[]},
     "leader-cult": {"value":null,"rationale":"","sources":[]},
     "left-right-obsolete": {"value":null,"rationale":"","sources":[]},
@@ -332,7 +332,7 @@
     "material-conditions-drive-history": {"value":null,"rationale":"","sources":[]},
     "material-over-identity": {"value":null,"rationale":"","sources":[]},
     "maximum-personal-income": {"value":null,"rationale":"","sources":[]},
-    "means-match-ends": {"value":1,"rationale":"Fair Observer, on Ghassemlou (KDPI): his \"sacred goals must have sacred means\" captured his belief that the methods used must reflect the values those objectives represent.","sources":["s11"]},
+    "means-match-ends": {"value":0,"sources":["s11"],"rationale":"The article quotes Ghassemlou's 'sacred goals must have sacred means' (methods reflect the values of the goals), but in the same piece it says he was 'a proponent of the idea that the ends must justify the means', so the source leans both ways."},
     "media-academia-power": {"value":null,"rationale":"","sources":[]},
     "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
     "military-force-beyond-defence": {"value":null,"rationale":"","sources":[]},
@@ -519,7 +519,7 @@
     "return-lost-territory": {"value":null,"rationale":"","sources":[]},
     "return-to-foraging": {"value":null,"rationale":"","sources":[]},
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
-    "reunify-divided-nation": {"value":2,"rationale":"Hassanpour describes Kurdistan as a homeland that \"has been forcibly divided\" between Turkey, Iraq and Iran, and sets the road to emancipation as \"The road to emancipation is the formation of an independent and unified Kurdish state.\"","sources":["s4"]},
+    "reunify-divided-nation": {"value":0,"sources":["s4"],"rationale":"Hassanpour says Kurdistan has been forcibly divided and that the road to emancipation is a unified Kurdish state, but also that each party aimed at autonomy for its own part of Kurdistan, so the source leans both ways on reunification as one state."},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
     "revolution-legitimate": {"value":null,"rationale":"","sources":[]},
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
@@ -674,6 +674,16 @@
       "title": "Kurd",
       "url": "https://www.britannica.com/topic/Kurd",
       "note": "Britannica's encyclopedia entry on the Kurds, covering Kurdish nationalism, the Treaty of Sèvres and the Mahabad republic."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 7,
+      "changed": 2,
+      "nulled": 2
     }
   ]
 }
