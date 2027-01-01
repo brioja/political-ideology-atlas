@@ -274,13 +274,13 @@
     "independence-needs-economic-change": {"value":null,"rationale":"","sources":[]},
     "independent-nuclear-deterrent": {"value":null,"rationale":"","sources":[]},
     "independent-unions": {"value":null,"rationale":"","sources":[]},
-    "indigenous-assimilation": {"value":-1,"rationale":"s6: \"Pan-Indianism is a movement of Aboriginal resistance to domination and assimilation\"; s8: \"Indigenous resistance to assimilation\".","sources":["s6","s8"]},
+    "indigenous-assimilation": {"value":-1,"sources":["s6"],"rationale":"The source defines pan-Indianism as a movement of Aboriginal resistance to domination and assimilation, which opposes the aim of assimilating Indigenous peoples into the majority culture."},
     "indigenous-internal-justice": {"value":null,"rationale":"","sources":[]},
-    "indigenous-land-authority": {"value":1,"rationale":"s7 (EBSCO): pan-Indian organizing focused on sovereignty and 'land back' campaigns, which seek authority over land.","sources":["s7"]},
+    "indigenous-land-authority": {"value":1,"sources":["s7"],"rationale":"s7 quotes Tecumseh's 1810 proclamation, the movement's founding call, that the red men should unite in claiming a common and equal right in the land, which belonged to all. The 'land back' campaigns of the mid-2020s are a current focus, not a stated tenet, so they are dropped."},
     "indigenous-political-leadership": {"value":null,"rationale":"","sources":[]},
     "indirect-election": {"value":null,"rationale":"","sources":[]},
     "individual-pension-accounts": {"value":null,"rationale":"","sources":[]},
-    "individual-rights-only": {"value":-1,"rationale":"s7: the movement defends collective rights of nations (sovereignty, treaty rights) and a shared group identity.","sources":["s7"]},
+    "individual-rights-only": {"value":-1,"sources":["s7"],"rationale":"s7 quotes Tecumseh's 1810 proclamation claiming a common and equal right in the land for the red men as a people, so the movement's founding claim attributes a right to a group. The treaty-rights campaigns are a current focus, not a tenet, so they are dropped."},
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
@@ -494,7 +494,7 @@
     "religious-exemptions": {"value":null,"rationale":"","sources":[]},
     "religious-nation": {"value":null,"rationale":"","sources":[]},
     "religious-offensive-war": {"value":null,"rationale":"","sources":[]},
-    "remove-indigenous-peoples": {"value":-1,"rationale":"s7: organizing focused on 'land back' campaigns; s6: resistance to domination. Removal from land is the opposite.","sources":["s7","s6"]},
+    "remove-indigenous-peoples": {"value":-1,"sources":["s7"],"rationale":"s7 reports Tecumseh's 1810 call to oppose the encroachment of the US government and quotes his claim that the red men should hold a common right in the land, which belonged to all. That position is against removing Indigenous peoples from their land. The 'land back' campaigns are a current focus, not a tenet, so they are dropped."},
     "remove-other-ethnic-groups-from-country": {"value":null,"rationale":"","sources":[]},
     "rent-control": {"value":null,"rationale":"","sources":[]},
     "replace-appointed-officials": {"value":null,"rationale":"","sources":[]},
@@ -682,6 +682,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 2,
+      "changed": 4,
+      "nulled": 0
     }
   ],
   "passes": [
