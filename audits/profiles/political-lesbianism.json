@@ -102,7 +102,7 @@
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
     "civilizing-tutelage": {"value":null,"sources":[],"rationale":""},
     "class-collaboration": {"value":null,"sources":[],"rationale":""},
-    "class-struggle-history": {"value":-2,"rationale":"The Leeds paper calls men's oppression of women \"the fundamental oppression\" and says sexual control holds women down, so it ranks sex-class power above economic class conflict.","sources":["s3"]},
+    "class-struggle-history": {"value":-2,"sources":["s2","s3"],"rationale":"Rust quotes Brown and Bunch, Furies writers, rejecting the view that class is the most basic oppression, and Bunch traces later class domination to a first division of labour based on sex. The Leeds paper calls men's oppression of women the fundamental oppression."},
     "class-struggle-under-socialism": {"value":null,"sources":[],"rationale":""},
     "classless-society": {"value":null,"sources":[],"rationale":""},
     "clerical-rule": {"value":null,"sources":[],"rationale":""},
@@ -465,7 +465,7 @@
     "racial-community-economic-control": {"value":null,"sources":[],"rationale":""},
     "racial-franchise": {"value":null,"sources":[],"rationale":""},
     "racial-group-interests": {"value":null,"sources":[],"rationale":""},
-    "racial-oppression-before-sexism": {"value":-2,"rationale":"The Leeds paper says \"it is specifically through sexuality that the fundamental oppression, that of men over women, is maintained,\" so it ranks male supremacy above other oppressions.","sources":["s3"]},
+    "racial-oppression-before-sexism": {"value":-2,"sources":["s2"],"rationale":"Rust reports Brown and Bunch, Furies writers, holding that sexism is the most basic oppression and that racism and classism developed atop it, so the struggle against sexism attacks their roots. The Leeds paper does not discuss racial oppression."},
     "racial-pride": {"value":null,"sources":[],"rationale":""},
     "racial-segregation-law": {"value":null,"sources":[],"rationale":""},
     "racial-superiority": {"value":null,"sources":[],"rationale":""},
@@ -646,7 +646,7 @@
     "women-equality-needs-economic-change": {"value":null,"sources":[],"rationale":""},
     "women-in-religious-leadership": {"value":null,"sources":[],"rationale":""},
     "women-must-cover": {"value":null,"sources":[],"rationale":""},
-    "women-organise-apart-from-men": {"value":1,"rationale":"Thompson says lesbian desire \"establishes connections between women unhampered by male demands,\" but the Leeds group says living \"as separately as possible from men is by itself sufficient to overthrow patriarchy\" is not enough, so the support is qualified.","sources":["s1","s3"]},
+    "women-organise-apart-from-men": {"value":1,"sources":["s1","s3"],"rationale":"Thompson states the political lesbian claim as promising a community among women independent of male demands. The Leeds group says living as separately as possible from men is not by itself sufficient to overthrow patriarchy, so the support is qualified."},
     "women-property-inheritance": {"value":null,"sources":[],"rationale":""},
     "women-suffrage": {"value":null,"sources":[],"rationale":""},
     "work-centre-of-life": {"value":null,"sources":[],"rationale":""},
@@ -768,6 +768,16 @@
           "where": "Thompson 1991, quoting Myron and Bunch 1975:18, lines 2633-2634"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 3,
+      "changed": 3,
+      "nulled": 0
     }
   ]
 }
