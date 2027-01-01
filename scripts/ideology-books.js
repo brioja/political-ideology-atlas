@@ -104,10 +104,13 @@ async function fromAudit(file) {
 
 // ---- archive.org ----
 const FIELDS = ["identifier", "title", "creator", "date", "downloads", "access-restricted-item", "collection", "language"];
+// Requests archive.org refused or dropped (not its 404s). A lookup with one isn't finished: the book isn't listed as
+// missing, and the next run looks again (2027-01-01: a refused search counted as "not on archive.org" for good).
+let unanswered = 0;
 async function iaSearch(q, rows = 25) {
   const u = "https://archive.org/advancedsearch.php?" + new URLSearchParams({ q, rows: String(rows), output: "json", "sort[]": "downloads desc" })
     + "&" + FIELDS.map((f) => `fl[]=${f}`).join("&");
-  try { return (await cachedJson(u)).response.docs || []; } catch (e) { console.error(`archive.org search failed: ${e.message}`); return []; }
+  try { return (await cachedJson(u)).response.docs || []; } catch (e) { unanswered++; console.error(`archive.org search failed: ${e.message}`); return []; }
 }
 const PERIODICAL = /\b(vol|volume|no|issue|bulletin|newsletter|journal|magazine|review|standard|pamph?|pamphlet)\b\.?\s*#?\d|#\s*\d|\b(18|19|20)\d\d\s+\d{2,4}\b/i;
 const isPeriodical = (d) => PERIODICAL.test(d.title || "") || [].concat(d.collection || []).some((c) => /periodical|serial|magazine|newspaper|pulp/i.test(c));
@@ -137,13 +140,13 @@ async function titleHits(name) {
 }
 // The OCR text of an open item: its largest _djvu.txt file, or null.
 async function fullText(identifier) {
-  const meta = await cachedJson(`https://archive.org/metadata/${identifier}`).catch(() => null);
+  const meta = await cachedJson(`https://archive.org/metadata/${identifier}`).catch((e) => { if (!/^HTTP 40[34]/.test(e.message)) unanswered++; return null; });
   if (!meta || meta.is_dark || meta.metadata?.["access-restricted-item"] === "true") return null;
   const texts = (meta.files || []).filter((x) => /_djvu\.txt$/.test(x.name)).sort((a, b) => (+b.size || 0) - (+a.size || 0)), f = texts[0];
   if (!f) return null;
   const url = `https://archive.org/download/${identifier}/${encodeURIComponent(f.name).replace(/%2F/g, "/")}`;
   const r = await politeFetch(url);
-  if (!r.ok) return null;
+  if (!r.ok) { if (r.status >= 500 || r.status === 429) unanswered++; return null; }
   return { url, text: await r.text(), part: texts.length > 1 ? path.basename(f.name).replace(/_djvu\.txt$/, "") : null };
 }
 
@@ -160,7 +163,7 @@ async function run(id, { refresh = false } = {}) {
   if (!entry) throw new Error(`${id}: not in the ideology catalog`);
   const byHand = prior && !prior.retrieved ? (prior.books || []).filter((b) => fs.existsSync(path.join(out, b.file))) : [];
   const index = { id, retrieved: null, books: byHand, lending: [], missing: [], looked: [] };
-  const seen = new Set(index.looked), added = { books: 0, lending: 0, missing: 0 };
+  const failedBefore = unanswered, seen = new Set(index.looked), added = { books: 0, lending: 0, missing: 0 };
   const key = (title) => words(title).slice(0, 5).join(" ");
   fs.mkdirSync(out, { recursive: true });
   // Saved after every book, with no "retrieved" date until the lookup ends: lane.js stops it after 30 minutes, and an
@@ -215,10 +218,10 @@ async function run(id, { refresh = false } = {}) {
     const k = key(book.title);
     if (!k || seen.has(k)) continue;
     seen.add(k);
-    const docs = await lookUp(book);
+    const before = unanswered, docs = await lookUp(book);
     let got = false;
     for (const d of docs.filter((d) => !d["access-restricted-item"]).slice(0, 3)) if ((got = await take(d, book))) break;
-    if (got) continue;
+    if (got || unanswered > before) continue;
     const lend = docs.find((d) => d["access-restricted-item"]);
     (lend ? index.lending : index.missing).push({ ...book, ...(lend ? { url: `https://archive.org/details/${lend.identifier}` } : {}) });
     added[lend ? "lending" : "missing"]++;
@@ -237,7 +240,7 @@ async function run(id, { refresh = false } = {}) {
     }
   }
   index.looked = [...seen];
-  index.retrieved = new Date().toISOString().slice(0, 10);
+  if (unanswered === failedBefore) index.retrieved = new Date().toISOString().slice(0, 10);
   save();
   return { ...index, added };
 }
