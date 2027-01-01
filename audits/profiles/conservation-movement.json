@@ -170,7 +170,7 @@
     "constitutional-jury-trial": {"value":null,"sources":[],"rationale":""},
     "consumerism-harmful": {"value":null,"sources":[],"rationale":""},
     "cooperative-communities": {"value":null,"sources":[],"rationale":""},
-    "corporate-influence": {"value":2,"rationale":"Pinchot (ch. VIII and XII) calls the influence of corporations in law-making bodies usually excessive and the alliance of business and politics the most dangerous thing in political life.","sources":["s3"]},
+    "corporate-influence": {"value":2,"sources":["s3"],"rationale":"Pinchot states that corporate influence in law-making bodies is usually excessive (chapter V) and that the alliance between business and politics is the most dangerous thing in political life (chapter XII); the draft's chapter reference VIII is wrong."},
     "corporatist-bargaining": {"value":null,"sources":[],"rationale":""},
     "correct-racial-injustice": {"value":null,"sources":[],"rationale":""},
     "country-wealth-only-from-land": {"value":null,"sources":[],"rationale":""},
@@ -403,7 +403,7 @@
     "never-kill-self-defence": {"value":null,"sources":[],"rationale":""},
     "night-watchman-state": {"value":null,"sources":[],"rationale":""},
     "no-bailouts": {"value":null,"sources":[],"rationale":""},
-    "no-business-privileges": {"value":2,"rationale":"Pinchot, in the primary text, opposes government giving away public resources to private interests: he says he will \"denounce monopoly and special privilege\" and calls a cost \"a toll levied on the cost of living through special privilege.\"","sources":["s3"]},
+    "no-business-privileges": {"value":2,"sources":["s3"],"rationale":"Pinchot's conservation argument condemns special privilege: seizing and monopolizing public resources is 'a toll levied on the cost of living through special privilege', and water-power rights given to special interests without compensation are objected to. The earlier quote from the Roosevelt-policies endorsement is a political statement, not a description of the conservation cause, so it is dropped."},
     "no-central-bank": {"value":null,"sources":[],"rationale":""},
     "no-denominational-politics": {"value":null,"sources":[],"rationale":""},
     "no-duty-to-obey": {"value":null,"sources":[],"rationale":""},
@@ -586,7 +586,7 @@
     "shared-state-rival-peoples": {"value":null,"sources":[],"rationale":""},
     "shut-down-tax-havens": {"value":null,"sources":[],"rationale":""},
     "simple-living": {"value":null,"sources":[],"rationale":""},
-    "single-common-good": {"value":1,"rationale":"Pinchot (ch. IV, VII) presents conservation as common sense applied to common problems for the common good, against the special interests, though he does not address bargaining among groups as such.","sources":["s3"]},
+    "single-common-good": {"value":null,"sources":[],"rationale":""},
     "single-official-language": {"value":null,"sources":[],"rationale":""},
     "single-unit-for-people": {"value":null,"sources":[],"rationale":""},
     "slavery-not-civil-war-cause": {"value":null,"sources":[],"rationale":""},
@@ -664,7 +664,7 @@
     "war-by-public-vote": {"value":null,"sources":[],"rationale":""},
     "wealth-concentration-endangers-liberty": {"value":1,"rationale":"Pinchot calls for \"the protection of the citizen against the great concentrations of capital\" and warns that \"the rights of the people will fade into the privileges of concentrated wealth.\" The argument is made about public resources and trusts, so +1.","sources":["s3"]},
     "welfare-for-citizens": {"value":null,"sources":[],"rationale":""},
-    "widespread-small-property": {"value":1,"rationale":"Pinchot's stated priority for public land is settlement by small holders: \"Of all forms of conservation there is none more important than that of holding the public lands for the actual home-maker.\" He also warns against replacing \"the American homestead system of small free-holders\". The claim is about public land, not property in general, so +1.","sources":["s3"]},
+    "widespread-small-property": {"value":null,"sources":[],"rationale":""},
     "wife-divorce-without-consent": {"value":null,"sources":[],"rationale":""},
     "withdraw-from-politics": {"value":null,"sources":[],"rationale":""},
     "women-distinct-values": {"value":null,"sources":[],"rationale":""},
@@ -769,5 +769,15 @@
       "addedAs": "public-natural-resources"
     }
   ],
-  "notes": "Pass 1 of the conservation-movement audit. Key figure: Muir only, since one is allowed; Pinchot's ideas are carried by the primary text s3, which names the movement ('the great Conservation movement', line 360). keyWorks is empty: no defining source names Pinchot's book, and the book's text never gives its title alongside the movement. Aliases: none found in the defining sources. Whittaker (1966) and Goodman (1914) were in the corpus but were not saved or cited. Statements answered: four (no-business-privileges +2, widespread-small-property +1, wealth-concentration-endangers-liberty +1, regulate-corporations +1). The statements swept by theme (economy, property, markets, population, growth, precaution, climate, local control, experts, public ownership, patriotism, rural life, watersheds, own-sake nature, part 2 government) found no other direct position. The 600 statements were not each searched one by one; the rest are left null."
+  "notes": "Pass 1 of the conservation-movement audit. Key figure: Muir only, since one is allowed; Pinchot's ideas are carried by the primary text s3, which names the movement ('the great Conservation movement', line 360). keyWorks is empty: no defining source names Pinchot's book, and the book's text never gives its title alongside the movement. Aliases: none found in the defining sources. Whittaker (1966) and Goodman (1914) were in the corpus but were not saved or cited. Statements answered: four (no-business-privileges +2, widespread-small-property +1, wealth-concentration-endangers-liberty +1, regulate-corporations +1). The statements swept by theme (economy, property, markets, population, growth, precaution, climate, local control, experts, public ownership, patriotism, rural life, watersheds, own-sake nature, part 2 government) found no other direct position. The 600 statements were not each searched one by one; the rest are left null.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 6,
+      "changed": 2,
+      "nulled": 2
+    }
+  ]
 }
