@@ -154,7 +154,7 @@
     "constitutional-jury-trial": {"value":null,"sources":[],"rationale":""},
     "consumerism-harmful": {"value":null,"sources":[],"rationale":""},
     "cooperative-communities": {"value":null,"sources":[],"rationale":""},
-    "corporate-influence": {"value":1,"rationale":"Todd (1919) lists railroad abuses as the case for national ownership, including \"the unlawful diversion of corporate funds to political organizations\" and \"extensive use of a paid lobby\".","sources":["s5"]},
+    "corporate-influence": {"value":1,"sources":["s5"],"rationale":"Todd (1919) quotes an investigation's list of New Haven railroad abuses, including the unlawful diversion of corporate funds to political organizations and extensive use of a paid lobby."},
     "corporatist-bargaining": {"value":null,"sources":[],"rationale":""},
     "correct-racial-injustice": {"value":null,"sources":[],"rationale":""},
     "country-wealth-only-from-land": {"value":null,"sources":[],"rationale":""},
@@ -268,7 +268,7 @@
     "god-not-male": {"value":null,"sources":[],"rationale":""},
     "government-encourage-intercultural-contact": {"value":null,"sources":[],"rationale":""},
     "government-nudges": {"value":null,"sources":[],"rationale":""},
-    "government-production-fills-gaps": {"value":-1,"rationale":"Sources want public ownership of whole monopolies, not only what private firms leave. Todd (1918): public ownership is \"the natural system in all cases of necessary monopolies.\" Roper (1914): \"I think such an engine should be exclusively under the control of the Government.\"","sources":["s4","s10"]},
+    "government-production-fills-gaps": {"value":-1,"sources":["s4","s10"],"rationale":"James, quoted in Todd (1918), says public ownership is the natural system for all necessary monopolies, not only what private firms leave unmet. The Post Office (1914) quotes Henry Clay that the telegraph should be exclusively under government control, and calls relinquishing government ownership a political folly."},
     "gradual-change": {"value":null,"sources":[],"rationale":""},
     "harassment-claims-court-access": {"value":null,"sources":[],"rationale":""},
     "harm-principle": {"value":null,"sources":[],"rationale":""},
@@ -371,7 +371,7 @@
     "more-religion-public": {"value":null,"sources":[],"rationale":""},
     "multipolar-world": {"value":null,"sources":[],"rationale":""},
     "municipal-businesses-mixed-economy": {"value":null,"sources":[],"rationale":""},
-    "municipal-property": {"value":-1,"rationale":"The statement excludes national state ownership. Todd (1919) argues for \"actual national ownership as well as governmental operation\" of the railways, so the sources reject that exclusion while the municipal side is only partly endorsed.","sources":["s5"]},
+    "municipal-property": {"value":0,"sources":["s4","s5"],"rationale":"Todd (1918) argues for municipal ownership and operation of utilities, while Todd (1919) holds that actual national ownership is the only way to settle the railway problem, so the two sources lean opposite ways on local against national ownership."},
     "mutual-intelligibility-defines-language": {"value":null,"sources":[],"rationale":""},
     "nation-first": {"value":null,"sources":[],"rationale":""},
     "national-church-status": {"value":null,"sources":[],"rationale":""},
@@ -470,9 +470,9 @@
     "proportional-representation": {"value":null,"sources":[],"rationale":""},
     "protect-kin-minorities": {"value":null,"sources":[],"rationale":""},
     "public-access-to-information": {"value":null,"sources":[],"rationale":""},
-    "public-money-creation": {"value":2,"rationale":"Horner (1898) proposes a government banking department to issue money: \"It is the exclusive function of the general Government to coin money, and regulate its value.\" He also says \"the Government Banking Department would be the money power, and all the people its stockholders.\" Bank issues meant to circulate as money are to be suppressed.","sources":["s6"]},
+    "public-money-creation": {"value":2,"sources":["s6"],"rationale":"Horner's book prints a National Party platform plank that coinage is the exclusive function of the general Government, and his own bill would set up a Government Banking Department to make, circulate and redeem money as the money power."},
     "public-natural-resources": {"value":null,"sources":[],"rationale":""},
-    "public-ownership": {"value":2,"rationale":"Advocates argue that railways, telegraphs and utilities should be publicly owned. Todd (1918): \"Public ownership is, therefore, the natural system in all cases of necessary monopolies.\" Todd (1919): \"Real public ownership is the essence of democracy.\" Horner (1898): \"private ownership of all long important railroads must cease by peaceful means or blood.\" North Dakota (1920): \"public ownership of terminal elevators, mills, and packing houses is the only effective remedy.\"","sources":["s4","s5","s6","s8","s10"]},
+    "public-ownership": {"value":2,"sources":["s4","s5","s6","s8","s10"],"rationale":"These advocates favour public ownership of major industries. James, quoted in Todd (1918), calls public ownership the natural system for necessary monopolies; Horner (1898), the North Dakota report (1920) and the Post Office (1914) call for or defend public ownership of railroads, elevators and the telegraph, and Todd (1919) quotes Frank Parsons on public ownership as the essence of democracy."},
     "public-service-media": {"value":null,"sources":[],"rationale":""},
     "publish-international-agreements": {"value":null,"sources":[],"rationale":""},
     "punish-blasphemy": {"value":null,"sources":[],"rationale":""},
@@ -727,6 +727,16 @@
           "how": "searched and fetched the Vol. I and Part II records; they saved metadata pages only (about 1,000 words) with no full text"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 5,
+      "changed": 5,
+      "nulled": 0
     }
   ]
 }
