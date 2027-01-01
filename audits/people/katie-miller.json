@@ -5,26 +5,7 @@
   "auditor": "claude-haiku-5-5",
   "rules": 8,
   "wikipedia": "https://en.wikipedia.org/wiki/Katie_Miller",
-  "sources": [
-    {
-      "id": "s1",
-      "kind": "primary",
-      "evidence": "words",
-      "title": "The Katie Miller Podcast, 'Dr. Oz & Lisa Oz on Minnesota Fraud, Health Trends, & Transgender Surgeries' (KMP Ep. 27)",
-      "author": "Katie Miller",
-      "url": "https://www.youtube.com/watch?v=1Bw4LN9s--c",
-      "usedFor": "Her remarks as host on child gender surgery (captions, unlabelled speakers read in context)"
-    },
-    {
-      "id": "s4",
-      "kind": "primary",
-      "evidence": "words",
-      "title": "The Katie Miller Podcast, 'The Life as a Mom of Four' (KMP Ep. 47, solo episode)",
-      "author": "Katie Miller",
-      "url": "https://www.youtube.com/watch?v=tRN_lWF67Wk",
-      "usedFor": "Her own solo remarks on marriage, family, motherhood and women staying home (captions, speaker is the host alone)"
-    }
-  ],
+  "sources": [],
   "answers": {
     "abolish-armed-forces": {"value":null,"sources":[],"rationale":""},
     "abolish-caste": {"value":null,"sources":[],"rationale":""},
@@ -434,7 +415,7 @@
     "private-courts-defense": {"value":null,"sources":[],"rationale":""},
     "production-for-use": {"value":null,"sources":[],"rationale":""},
     "profit-exploitation": {"value":null,"sources":[],"rationale":""},
-    "prohibit-child-medical-transition": {"value":1,"rationale":"As host of her podcast she said of hospitals ending gender surgery for children, \"Yeah, go Dr. Oz,\" and that she approved of the move; this is support for ending such surgeries on minors, not an explicit call for a legal ban on all child transition.","sources":["s1"]},
+    "prohibit-child-medical-transition": {"value":null,"sources":[],"rationale":""},
     "promote-democracy-abroad": {"value":null,"sources":[],"rationale":""},
     "promote-ethnic-return-migration": {"value":null,"sources":[],"rationale":""},
     "promulgated-standing-laws": {"value":null,"sources":[],"rationale":""},
@@ -605,7 +586,7 @@
     "totalitarianisms-equivalent": {"value":null,"sources":[],"rationale":""},
     "trade-labor-env-standards": {"value":null,"sources":[],"rationale":""},
     "trade-surplus": {"value":null,"sources":[],"rationale":""},
-    "traditional-family": {"value":1,"rationale":"In her solo episode she says \"I've long said that marriage and family makes your lives better, richer, stronger, fuller. And I solidly believe that,\" and that more women should be home with their children; this is support for family structures but not an explicit claim that they are the foundation of society.","sources":["s4"]},
+    "traditional-family": {"value":null,"sources":[],"rationale":""},
     "treaties-binding": {"value":null,"sources":[],"rationale":""},
     "troops-home-from-abroad": {"value":null,"sources":[],"rationale":""},
     "turn-back-illegal-migrants": {"value":null,"sources":[],"rationale":""},
@@ -659,5 +640,15 @@
   "summary": "Katie Miller is an American Republican political adviser and podcaster, the wife of White House adviser Stephen Miller, who served as press secretary and communications director to Vice President Mike Pence and as a communications director for the Department of Government Efficiency.",
   "role": "Former communications director to Vice President Mike Pence (2019–2021); podcaster (The Katie Miller Podcast, from 2025)",
   "living": true,
-  "notes": "Thin record: the answers rest on her own words in her podcast (captions with no speaker labels, so only turns clearly hers were used). Secondhand reports of her X posts and Fox remarks (Rome and women, Taylor Swift post, Epstein, Greenland, Iran, Kirk) were not opened in original form and are not used. Podcast guests' statements, and questions asked by the host, are not counted as her positions. Most statements are left null for lack of her own stated position."
+  "notes": "Thin record: the answers rest on her own words in her podcast (captions with no speaker labels, so only turns clearly hers were used). Secondhand reports of her X posts and Fox remarks (Rome and women, Taylor Swift post, Epstein, Greenland, Iran, Kirk) were not opened in original form and are not used. Podcast guests' statements, and questions asked by the host, are not counted as her positions. Most statements are left null for lack of her own stated position.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 0,
+      "changed": 0,
+      "nulled": 2
+    }
+  ]
 }
