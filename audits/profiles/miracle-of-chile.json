@@ -89,7 +89,7 @@
     "capitalism-progressive": {"value":null,"sources":[],"rationale":""},
     "censor-art-for-virtue": {"value":null,"sources":[],"rationale":""},
     "central-bank-independence": {"value":1,"rationale":"Archbridge describes the reforms as \"granting independence to the central bank\", the programme's stated institutional change.","sources":["s4"]},
-    "central-planning": {"value":-1,"rationale":"Friedman: \"what destroyed it more than anything else was central control\". Central control is treated as the threat to freedom and the Chicago reforms are set against the Allende government's direction of the economy; no direct efficiency comparison is stated.","sources":["s1"]},
+    "central-planning": {"value":-1,"sources":["s4","s1"],"rationale":"The brief reports that Chile's economy under centralized planning before 1982 underperformed its synthetic counterpart, a direct output comparison. Friedman says central control destroyed freedom, with no efficiency comparison of his own."},
     "change-traditions-that-no-longer-suit": {"value":null,"sources":[],"rationale":""},
     "character-from-environment": {"value":null,"sources":[],"rationale":""},
     "charity-over-state-aid": {"value":null,"sources":[],"rationale":""},
@@ -274,7 +274,7 @@
     "indigenous-land-authority": {"value":null,"sources":[],"rationale":""},
     "indigenous-political-leadership": {"value":null,"sources":[],"rationale":""},
     "indirect-election": {"value":null,"sources":[],"rationale":""},
-    "individual-pension-accounts": {"value":-1,"rationale":"González Martín, on Chile's privatised pension system (AFPs): \"el modelo no es capaz de proporcionar pensiones adecuadas\". The scholarly source judges the private-account model as failing to give adequate pensions. Stiglitz (s1) adds that \"Chile was lucky\" to fund the transition from copper revenues, which most countries cannot do. Both point against the model as a general replacement for state pensions.","sources":["s3","s1"]},
+    "individual-pension-accounts": {"value":-1,"sources":["s3","s1"],"rationale":"The scholarly source reports that different groups criticise the private pension model for not giving adequate pensions, and says privatising pensions can hinder political responsiveness. It does not itself judge the model failing. Stiglitz says most countries lack the copper revenue Chile used to fund the transition."},
     "individual-rights-only": {"value":null,"sources":[],"rationale":""},
     "industrial-civilization-disaster": {"value":null,"sources":[],"rationale":""},
     "industrial-unions": {"value":null,"sources":[],"rationale":""},
@@ -454,7 +454,7 @@
     "public-access-to-information": {"value":null,"sources":[],"rationale":""},
     "public-money-creation": {"value":null,"sources":[],"rationale":""},
     "public-natural-resources": {"value":null,"sources":[],"rationale":""},
-    "public-ownership": {"value":-1,"rationale":"González Martín describes the state expansion under Allende: \"El Estado llegó a ser propietario de más de las cuatro quintas partes del sector financiero\". Archbridge describes the Chicago Boys' programme as \"privatizing state-owned enterprises (including in manufacturing, banking, and copper)\". The sources oppose state ownership of this kind but do not state a general principle.","sources":["s3","s4"]},
+    "public-ownership": {"value":-1,"sources":["s4"],"rationale":"The programme privatised state-owned enterprises in manufacturing, banking and copper, which is the only passage stating what it did with public ownership. The passage on state ownership under the earlier government describes Allende's programme, which the scope excludes, so it does not state the subject's position."},
     "public-service-media": {"value":null,"sources":[],"rationale":""},
     "publish-international-agreements": {"value":null,"sources":[],"rationale":""},
     "punish-blasphemy": {"value":null,"sources":[],"rationale":""},
@@ -708,6 +708,16 @@
           "how": "found a listing of the essay, but no opened text, so it is not cited"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 13,
+      "changed": 3,
+      "nulled": 0
     }
   ]
 }
