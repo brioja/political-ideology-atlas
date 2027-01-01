@@ -80,7 +80,7 @@
     "basic-income": {"value":null,"sources":[],"rationale":""},
     "bound-labor": {"value":null,"sources":[],"rationale":""},
     "boycott-minority-shops": {"value":null,"sources":[],"rationale":""},
-    "budget-needs-parliament": {"value":1,"rationale":"Krzywoszyński: \"the Polish king was obliged to consult crucial decisions\" concerning war and taxes with regional councils and, after 1493, the Sejm. The sources do not address spending in general.","sources":["s2"]},
+    "budget-needs-parliament": {"value":null,"sources":[],"rationale":""},
     "build-apartments-freely": {"value":null,"sources":[],"rationale":""},
     "bypass-parties-groups": {"value":null,"sources":[],"rationale":""},
     "capital-controls": {"value":null,"sources":[],"rationale":""},
@@ -120,7 +120,7 @@
     "competition-drives-progress": {"value":null,"sources":[],"rationale":""},
     "confederal-coordination": {"value":null,"sources":[],"rationale":""},
     "conscription": {"value":null,"sources":[],"rationale":""},
-    "consent-of-governed": {"value":2,"rationale":"Krzywoszyński: the system was \"an original example of the social contract\", under which a monarch seeking to secure the succession \"had to negotiate with the nobles\".","sources":["s2"]},
+    "consent-of-governed": {"value":1,"sources":["s2"],"rationale":"The sources describe a social contract between the monarch and the nobles, who alone held political rights (8% of inhabitants), so the consent they record is that of the nobility, not of all the governed."},
     "constituent-assembly": {"value":null,"sources":[],"rationale":""},
     "constitution-recognises-indigenous-nations": {"value":null,"sources":[],"rationale":""},
     "constitutional-jury-trial": {"value":null,"sources":[],"rationale":""},
@@ -192,7 +192,7 @@
     "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
-    "equal-moral-worth": {"value":-1,"rationale":"Naworski: \"Formalne potwierdzenie równości całego stanu szlacheckiego nastąpiło bardzo późno\", with landless nobles in \"gorszą pozycję w prawie procesowym\" (a worse position in procedural law). Filonik: \"The enfranchised class enjoyed various privileges, including, among others, personal inviolability\".","sources":["s1","s3"]},
+    "equal-moral-worth": {"value":-2,"sources":["s2","s3"],"rationale":"The sources say equality was reserved to a narrow group, civil rights applied only to the nobility, and landless nobles had a worse position in procedural law, so they reject equal rights before the law for all people."},
     "equal-outcomes": {"value":null,"sources":[],"rationale":""},
     "equal-parenting": {"value":null,"sources":[],"rationale":""},
     "ethnic-nation": {"value":null,"sources":[],"rationale":""},
@@ -362,7 +362,7 @@
     "national-resource-control": {"value":null,"sources":[],"rationale":""},
     "national-self-determination": {"value":null,"sources":[],"rationale":""},
     "national-transport-funding": {"value":null,"sources":[],"rationale":""},
-    "native-born-offices": {"value":1,"rationale":"Naworski: \"Od czasów królów elekcyjnych pojawiły się też przepisy ograniczające możliwość piastowania urzędów przez cudzoziemców\" (from the time of elective kings, rules limiting foreigners' holding of offices appeared). Recorded as part of the system, with no stated objection.","sources":["s3"]},
+    "native-born-offices": {"value":1,"sources":["s3"],"rationale":"The source records rules, from the time of elective kings, limiting foreigners' holding of offices, and says naturalised foreign nobles got dignitary office only in the third generation."},
     "natural-rulers": {"value":null,"sources":[],"rationale":""},
     "nature-as-capital": {"value":null,"sources":[],"rationale":""},
     "nature-intrinsic-value": {"value":null,"sources":[],"rationale":""},
@@ -446,7 +446,7 @@
     "promulgated-standing-laws": {"value":2,"rationale":"Krzywoszyński: \"the rule of law was one of the most important principles of the noble state\", with an elected judiciary.","sources":["s2"]},
     "pronatalist-incentives": {"value":null,"sources":[],"rationale":""},
     "property-franchise": {"value":null,"sources":[],"rationale":""},
-    "property-fundamental": {"value":1,"rationale":"Filonik: among the privileges of the enfranchised class, which \"were part of the pacta conventa (1573–1764)\", was \"the inviolability of property without a juridical sentence\". The sources list this as a privilege of the nobility, not a general right.","sources":["s1"]},
+    "property-fundamental": {"value":1,"sources":["s1","s2","s3"],"rationale":"The sources record inviolability of property without a judicial sentence among the enfranchised class's privileges, and expropriation for public purposes as exceptional, limited to defensive works, public buildings, roads and bridges."},
     "property-sabotage-justified": {"value":null,"sources":[],"rationale":""},
     "property-serves-common-good": {"value":null,"sources":[],"rationale":""},
     "proportional-representation": {"value":null,"sources":[],"rationale":""},
@@ -689,6 +689,16 @@
       "title": "Zbigniew Naworski, 'Wolności szlacheckie w Rzeczypospolitej Obojga Narodów' (Polish; University of Wrocław repository)",
       "url": "https://repozytorium.uni.wroc.pl/Content/137184/PDF/02_Z_Naworski_Wolnosci_szlacheckie_w_Rzeczypospolitej_Obojga_Narodow.pdf",
       "note": "Polish-language study of the noble liberties of the złota wolność, with the liberum veto and noble privileges."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 18,
+      "changed": 4,
+      "nulled": 1
     }
   ]
 }
