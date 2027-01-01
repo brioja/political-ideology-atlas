@@ -132,7 +132,7 @@
     "competition-drives-progress": {"value":null,"sources":[],"rationale":""},
     "confederal-coordination": {"value":null,"sources":[],"rationale":""},
     "conscription": {"value":null,"sources":[],"rationale":""},
-    "consent-of-governed": {"value":1,"rationale":"The sources use consent as an argument for Irish self-government, not as a general doctrine. Childers quotes Grattan: \"Government without the consent of the governed is the very definition of slavery.\" McDonnell: \"it is only by government with the consent of the governed that she can maintain her colonies,\" contrasting Ireland's treatment.","sources":["s1","s5"]},
+    "consent-of-governed": {"value":1,"sources":["s1","s5"],"rationale":"The pamphlet quotes Grattan that government without the consent of the governed is slavery, and McDonnell states that England can keep its colonies only by government with their consent; both state the principle in general terms, which the advocates apply to Ireland."},
     "constituent-assembly": {"value":null,"sources":[],"rationale":""},
     "constitution-recognises-indigenous-nations": {"value":null,"sources":[],"rationale":""},
     "constitutional-jury-trial": {"value":null,"sources":[],"rationale":""},
@@ -195,7 +195,7 @@
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
     "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
-    "end-colonial-rule": {"value":1,"rationale":"Home rule asks self-government for Ireland within the empire, not separation. Childers: \"Home Rule means that the Irish people should govern themselves through an Executive responsible to a Parliament, in all purely Irish affairs.\" Redmond: \"we say we are willing, as Parnell was willing, to accept a subordinate Parliament created by a Statute of this Imperial Legislature.\"","sources":["s1","s3"]},
+    "end-colonial-rule": {"value":null,"sources":[],"rationale":""},
     "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
     "end-racial-preferences": {"value":null,"sources":[],"rationale":""},
     "entrenched-bill-of-rights": {"value":null,"sources":[],"rationale":""},
@@ -290,7 +290,7 @@
     "institutions-fit-civilization": {"value":null,"sources":[],"rationale":""},
     "interest-free-mutual-credit": {"value":null,"sources":[],"rationale":""},
     "interfaith-marriage-restriction": {"value":null,"sources":[],"rationale":""},
-    "internal-colonialism": {"value":1,"rationale":"The home rule case is that Britain drains Ireland's resources. Childers: \"The drain on her resources has been so deadly that in spite of greatly increased taxation her Imperial contribution is\" lower than before, and \"England is hurting Ireland without helping herself.\" This is a claim about a poorer region drained by a richer one, so +1, not +2.","sources":["s1"]},
+    "internal-colonialism": {"value":-1,"sources":["s1"],"rationale":"Childers says the drain on Ireland harms Ireland and that the Empire and England gain nothing from it, so the sources deny that the richer country's wealth rests on exploiting the poorer."},
     "international-criminal-courts": {"value":null,"sources":[],"rationale":""},
     "internet-shutdowns": {"value":null,"sources":[],"rationale":""},
     "intersecting-oppressions": {"value":null,"sources":[],"rationale":""},
@@ -396,7 +396,7 @@
     "open-borders": {"value":null,"sources":[],"rationale":""},
     "open-government-data": {"value":null,"sources":[],"rationale":""},
     "open-lgbt-military-service": {"value":null,"sources":[],"rationale":""},
-    "opposition-only-legal-channels": {"value":1,"rationale":"The home rule movement was founded on constitutional agitation. Childers: Butt's aspiration \"to Constitutional agitation.\" MacDonagh says Parnell did not lose \"faith in constitutional agitation,\" but this states the movement's method, not a rule for repressive governments, so the value is +1.","sources":["s1","s4"]},
+    "opposition-only-legal-channels": {"value":null,"sources":[],"rationale":""},
     "organic-representation": {"value":null,"sources":[],"rationale":""},
     "paid-care-work": {"value":null,"sources":[],"rationale":""},
     "parents-choose-intersex-surgery": {"value":null,"sources":[],"rationale":""},
@@ -484,7 +484,7 @@
     "region-keeps-system": {"value":null,"sources":[],"rationale":""},
     "regional-powers-revocable": {"value":2,"rationale":"Home rule keeps the Imperial Parliament supreme over the subordinate Irish Parliament. Childers: \"the supremacy of the Imperial Parliament over the Irish Parliament would be undisputed and indisputable.\" Redmond: \"The Inalienable Supremacy of the Imperial Parliament,\" which has power to repeal bills of the self-governing colonies.","sources":["s1","s3"]},
     "regional-resource-ownership": {"value":null,"sources":[],"rationale":""},
-    "regional-revenue-retention": {"value":1,"rationale":"Redmond's Bill keeps Irish revenue for Irish services: \"They must be fully defrayed out of Irish revenue.\" and \"Irish taxation for Irish purposes.\" The Bill also keeps a fixed Imperial contribution, so the sources do not say \"most,\" and the value is +1.","sources":["s3"]},
+    "regional-revenue-retention": {"value":1,"sources":["s3"],"rationale":"Redmond says every penny of Irish taxation is to be spent on the government of Ireland, and the Bill's Irish services must be paid out of Irish revenue. No fixed Irish contribution to Imperial costs appears in the 1912 Bill, so the sources support keeping the revenue Ireland raises, though the statement's general form keeps the value at +1."},
     "regulate-corporations": {"value":null,"sources":[],"rationale":""},
     "rehabilitation": {"value":null,"sources":[],"rationale":""},
     "reification": {"value":null,"sources":[],"rationale":""},
@@ -725,6 +725,16 @@
           "where": "Redmond, The Home Rule Bill, around line 2104 of the saved copy"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 5,
+      "changed": 3,
+      "nulled": 2
     }
   ]
 }
