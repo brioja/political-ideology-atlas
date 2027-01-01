@@ -397,7 +397,7 @@
     "never-kill-self-defence": {"value":null,"sources":[],"rationale":""},
     "night-watchman-state": {"value":null,"sources":[],"rationale":""},
     "no-bailouts": {"value":null,"sources":[],"rationale":""},
-    "no-business-privileges": {"value":1,"rationale":"Competition authorities are described as \"striking down economic privileges granted to or by the state\" (s9, OECD peer review of El Salvador). A Canadian volume lists protectionist measures, among them \"occupational licensure, marketing boards and various interprovincial barriers to trade which facilitate anticompetitive practices\" (s8). The statement's qualifier \"well-connected\" appears in neither source, so the value is +1 rather than +2.","sources":["s8","s9"]},
+    "no-business-privileges": {"value":1,"sources":["s9"],"rationale":"The OECD peer review of Chile's competition law states that the law prohibited the state from granting monopolies to private parties, and that such grants could ordinarily be made only through legislation or an executive decree after a positive report by the Antitrust Commission."},
     "no-central-bank": {"value":null,"sources":[],"rationale":""},
     "no-denominational-politics": {"value":null,"sources":[],"rationale":""},
     "no-duty-to-obey": {"value":null,"sources":[],"rationale":""},
@@ -807,5 +807,15 @@
       ]
     }
   ],
-  "notes": "Searched: the EU, Sherman Act, OECD (2003), El Salvador peer review, and seven scholarly and historical books (Gilbert; Digital Platforms; Due Process; Canadian centenary; Notz; Harvey as a source of the 1890 Senate debate, its speaker unconfirmed and not registered as a source). Every statement in the bank was read by name across all ten themes; those without a settled source position are left null (e.g. occupational-licensing, public-ownership, no-bailouts, abolish-ip, wealth-concentration-endangers-liberty, free-trade, competition-drives-progress). Sports and game 'competition rules' books were excluded as coatrack. Wikipedia 'Competition law' was read through the wikipedia tool and is not cited as a source. The Wikipedia article for the Sherman Act (Sherman_Antitrust_Act) was checked only by the wikipedia --info tool for title and infobox, not for content."
+  "notes": "Searched: the EU, Sherman Act, OECD (2003), El Salvador peer review, and seven scholarly and historical books (Gilbert; Digital Platforms; Due Process; Canadian centenary; Notz; Harvey as a source of the 1890 Senate debate, its speaker unconfirmed and not registered as a source). Every statement in the bank was read by name across all ten themes; those without a settled source position are left null (e.g. occupational-licensing, public-ownership, no-bailouts, abolish-ip, wealth-concentration-endangers-liberty, free-trade, competition-drives-progress). Sports and game 'competition rules' books were excluded as coatrack. Wikipedia 'Competition law' was read through the wikipedia tool and is not cited as a source. The Wikipedia article for the Sherman Act (Sherman_Antitrust_Act) was checked only by the wikipedia --info tool for title and infobox, not for content.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 5,
+      "changed": 1,
+      "nulled": 0
+    }
+  ]
 }
