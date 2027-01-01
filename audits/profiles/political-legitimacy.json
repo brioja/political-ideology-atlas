@@ -99,7 +99,7 @@
     "competition-drives-progress": {"value":null,"sources":[],"rationale":""},
     "confederal-coordination": {"value":null,"sources":[],"rationale":""},
     "conscription": {"value":null,"sources":[],"rationale":""},
-    "consent-of-governed": {"value":1,"rationale":"SEP section 3.1 says consent \"came to be seen as the main source of political legitimacy\" in the 17th century, and that Locke's version of social contract theory elevated it to that role; the SEP also records Hume's and Pateman's objections, so the answer is a moderate agreement.","sources":["s1"]},
+    "consent-of-governed": {"value":0,"sources":["s1"],"rationale":"The SEP says consent came to be seen as the main source of political legitimacy, but also states that the attempt to legitimize authority via consent is, at best, wishful thinking, so its passages lean opposite ways on consent as the basis of legitimacy."},
     "constituent-assembly": {"value":null,"sources":[],"rationale":""},
     "constitution-recognises-indigenous-nations": {"value":null,"sources":[],"rationale":""},
     "constitutional-jury-trial": {"value":null,"sources":[],"rationale":""},
@@ -447,7 +447,7 @@
     "recall-officials": {"value":null,"sources":[],"rationale":""},
     "recallable-delegates": {"value":null,"sources":[],"rationale":""},
     "recognise-genocide": {"value":null,"sources":[],"rationale":""},
-    "recognize-territorial-claims-from-conquest": {"value":-1,"rationale":"Reporting Buchanan's moralized account of international legitimacy, the SEP says a political entity is to be recognized as legitimate only if it \"requires that a political entity has not come about through usurpation\" (the non-usurpation requirement). Hobbes's remark that sovereignty by acquisition is legitimate concerns domestic sovereign authority, not international recognition, so it is not counted.","sources":["s1"]},
+    "recognize-territorial-claims-from-conquest": {"value":null,"sources":[],"rationale":""},
     "reduce-immigration": {"value":null,"sources":[],"rationale":""},
     "refugee-return": {"value":null,"sources":[],"rationale":""},
     "refuse-lender-austerity": {"value":null,"sources":[],"rationale":""},
@@ -541,7 +541,7 @@
     "socialized-care": {"value":null,"sources":[],"rationale":""},
     "socialized-markets": {"value":null,"sources":[],"rationale":""},
     "soldiers-refuse-war": {"value":null,"sources":[],"rationale":""},
-    "sovereign-above-law": {"value":-1,"rationale":"The SEP says that \"For Locke—unlike for Hobbes—political authority can thus not be absolute\", and that Kant holds \"the head of state is bound by the commands of public reason\"; it presents no account on which the ruler stands above the law.","sources":["s1"]},
+    "sovereign-above-law": {"value":0,"sources":["s1"],"rationale":"The SEP describes Hobbes's sovereign as absolute, with no further questions about its legitimacy once it protects citizens, while it reports Locke's authority as not absolute and Kant's head of state as bound by public reason; the passages lean opposite ways on whether rulers stand above the law."},
     "sovereign-debt-cancellation": {"value":null,"sources":[],"rationale":""},
     "soviet-state-capitalist": {"value":null,"sources":[],"rationale":""},
     "space-expansion": {"value":null,"sources":[],"rationale":""},
@@ -717,6 +717,16 @@
           "where": "SEP public reason section, line 871"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 18,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
