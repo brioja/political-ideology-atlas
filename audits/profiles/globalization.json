@@ -47,22 +47,6 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Globalization",
   "sources": [
     {
-      "id": "s1",
-      "kind": "scholarly",
-      "title": "Globalization (Stanford Encyclopedia of Philosophy)",
-      "author": "Scheuerman, W.",
-      "url": "https://plato.stanford.edu/entries/globalization/",
-      "usedFor": "Definition, contested uses, cosmopolitan and nationalist positions, Held, Stiglitz"
-    },
-    {
-      "id": "s2",
-      "kind": "reference",
-      "title": "Globalization (Britannica)",
-      "author": "Encyclopaedia Britannica",
-      "url": "https://www.britannica.com/topic/globalization",
-      "usedFor": "Definition, claimed benefits, criticism"
-    },
-    {
       "id": "s3",
       "kind": "secondary",
       "title": "Globalization: Threat or Opportunity? An IMF Issues Brief",
@@ -167,7 +151,7 @@
     "budget-needs-parliament": {"value":null,"rationale":"","sources":[]},
     "build-apartments-freely": {"value":null,"rationale":"","sources":[]},
     "bypass-parties-groups": {"value":null,"rationale":"","sources":[]},
-    "capital-controls": {"value":0,"rationale":"Words against words: the IMF brief lists pervasive capital controls among the closed-economy obstacles that globalization overcame, while Stiglitz, a key figure, argues that loosening capital controls in poor countries invites harmful hot money.","sources":["s3","s7"]},
+    "capital-controls": {"value":0,"sources":["s3","s12"],"rationale":"One passage says governments should not restrict capital flows to protect groups, and that policies should encourage integration instead; another says capital controls of a restricted sort, in certain cases, have a role. The two lean opposite ways, so the answer is a split at 0."},
     "capitalism-adapts": {"value":null,"rationale":"","sources":[]},
     "capitalism-causes-war": {"value":-1,"rationale":"The review reports that Wolf \"notes that all advanced market economies share the basic values of liberal democracy, and rarely go to war with each other\".","sources":["s9"]},
     "capitalism-progressive": {"value":1,"rationale":"The review reports Wolf's case that \"there is almost no part of the globe where standards of living are not significantly higher than they were two centuries ago\" and that \"Liberal markets are a powerful, and moral, force for raising standards of living\".","sources":["s9"]},
@@ -306,8 +290,8 @@
     "free-basic-services-for-all": {"value":null,"rationale":"","sources":[]},
     "free-economic-experiment": {"value":null,"rationale":"","sources":[]},
     "free-public-college": {"value":null,"rationale":"","sources":[]},
-    "free-trade": {"value":2,"rationale":"The IMF brief holds that outward-oriented policies brought dynamism and prosperity while inward-oriented ones saw economies stagnate; Wolf and Bhagwati, as reviewed, hold that trade enhances growth and growth reduces poverty and that societies as a whole are better off.","sources":["s3","s7"]},
-    "free-trade-promotes-peace": {"value":1,"rationale":"Britannica lists among globalization's credited benefits that economic interdependence among countries discourages war between them.","sources":["s2"]},
+    "free-trade": {"value":1,"sources":["s7","s3"],"rationale":"The sources say societies as a whole are better off from open trade and integration, but that its benefits are not necessarily shared by all and some industries lose; they support agreement, not that it benefits everyone."},
+    "free-trade-promotes-peace": {"value":1,"sources":["s12"],"rationale":"Bhagwati cites with approval a passage stating that liberal trade encourages peace among nations. The Britannica entry is a neutral definition and is not used for answers."},
     "freedom-as-non-domination": {"value":null,"rationale":"","sources":[]},
     "freedom-is-self-government-of-desire": {"value":null,"rationale":"","sources":[]},
     "freedom-to-discriminate": {"value":null,"rationale":"","sources":[]},
@@ -493,7 +477,7 @@
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
-    "pool-sovereignty": {"value":1,"rationale":"The cosmopolitan strand (Held, Habermas) holds that globalization requires transnational democratic institutions; Habermas defends the EU as a stepping stone to supranational democracy. Other strands are silent.","sources":["s1"]},
+    "pool-sovereignty": {"value":null,"sources":[],"rationale":""},
     "population-causes-poverty": {"value":null,"rationale":"","sources":[]},
     "population-transfer": {"value":null,"rationale":"","sources":[]},
     "positive-liberty": {"value":null,"rationale":"","sources":[]},
@@ -639,7 +623,7 @@
     "socialized-markets": {"value":null,"rationale":"","sources":[]},
     "soldiers-refuse-war": {"value":null,"rationale":"","sources":[]},
     "sovereign-above-law": {"value":null,"rationale":"","sources":[]},
-    "sovereign-debt-cancellation": {"value":1,"rationale":"The IMF brief supports debt relief for poor countries: \"debt relief if necessary\", and the IMF is \"contributing to debt relief through the initiative for the heavily indebted poor countries\".","sources":["s3"]},
+    "sovereign-debt-cancellation": {"value":0,"sources":["s3","s7"],"rationale":"One passage supports debt relief for poor countries as part of a package, if necessary, and the IMF contributes to debt relief; another says that forgiving developing-country debts has problems. The two lean opposite ways, so the answer is a split at 0."},
     "soviet-state-capitalist": {"value":null,"rationale":"","sources":[]},
     "space-expansion": {"value":null,"rationale":"","sources":[]},
     "spiritual-nature": {"value":null,"rationale":"","sources":[]},
@@ -759,6 +743,16 @@
       "title": "A Compelling Case for Globalization (Knowledge at Wharton)",
       "url": "https://knowledge.wharton.upenn.edu/article/a-compelling-case-for-globalization/",
       "note": "A business-school summary of Bhagwati's defence of globalization and its critics."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 21,
+      "changed": 4,
+      "nulled": 1
     }
   ]
 }
