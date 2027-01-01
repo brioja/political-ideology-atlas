@@ -371,7 +371,7 @@
     "national-resource-control": {"value":null,"rationale":"","sources":[]},
     "national-self-determination": {"value":null,"rationale":"","sources":[]},
     "native-born-offices": {"value":null,"rationale":"","sources":[]},
-    "natural-rulers": {"value":-2,"rationale":"Jarman reports Wainwright's premise of \"the assumption of the creative potential and value of every human being\", and Cox reports her arguments for grounding organisation in popular knowledge, which rules out rule restricted to people born with an aptitude to govern.","sources":["s3","s4"]},
+    "natural-rulers": {"value":-2,"sources":["s1","s3","s4"],"rationale":"McConnachie describes popular democracy as one in which the people as a whole are the government, which leaves no room for rule restricted to people born with an aptitude to govern. Jarman and Cox report Wainwright's grounding of organisation in popular knowledge and the creative potential of every human being."},
     "nature-as-capital": {"value":null,"rationale":"","sources":[]},
     "nature-intrinsic-value": {"value":null,"rationale":"","sources":[]},
     "negative-income-tax": {"value":null,"rationale":"","sources":[]},
@@ -573,7 +573,7 @@
     "socialized-care": {"value":null,"rationale":"","sources":[]},
     "socialized-markets": {"value":null,"rationale":"","sources":[]},
     "soldiers-refuse-war": {"value":null,"rationale":"","sources":[]},
-    "sovereign-above-law": {"value":-1,"rationale":"McConnachie says that in popular democracy the government is the servant of the people, not their master, which sits poorly with a ruler above the law; the sources do not address law as such.","sources":["s1"]},
+    "sovereign-above-law": {"value":-1,"sources":["s1"],"rationale":"McConnachie's section 5 holds that judgements should follow written law rather than arbitrary decisions and that each citizen should be equal before the law; section 2 says government is the servant of the people, not their master. These speak to law generally rather than to rulers, so the answer is held to -1."},
     "sovereign-debt-cancellation": {"value":null,"rationale":"","sources":[]},
     "soviet-state-capitalist": {"value":null,"rationale":"","sources":[]},
     "space-expansion": {"value":null,"rationale":"","sources":[]},
@@ -627,7 +627,7 @@
     "unlimited-reelection": {"value":null,"rationale":"","sources":[]},
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
     "unreligious-rulers-fought": {"value":null,"rationale":"","sources":[]},
-    "vanguard-party": {"value":-2,"rationale":"Cox calls Wainwright's demolition of \"the top-down approach of Stalinism and Social Democracy\" powerful and praises her grounding of organisation in popular knowledge; a disciplined party of revolutionaries leading workers from above is that top-down approach.","sources":["s4"]},
+    "vanguard-party": {"value":null,"sources":[],"rationale":""},
     "voluntary-union-payments-at-work": {"value":null,"rationale":"","sources":[]},
     "vote-at-sixteen": {"value":null,"rationale":"","sources":[]},
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
@@ -694,6 +694,14 @@
       "kind": "nulling",
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
+      "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 20,
+      "changed": 2,
       "nulled": 1
     }
   ],
