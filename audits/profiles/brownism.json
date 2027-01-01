@@ -559,7 +559,7 @@
     "tariffs-protect-industry": {"value":null,"rationale":"","sources":[]},
     "tax-holding-cash": {"value":null,"rationale":"","sources":[]},
     "tax-inheritance": {"value":null,"rationale":"","sources":[]},
-    "tax-the-wealthy": {"value":-1,"rationale":"Hassan records Brown's 1997 position: 'Neither desirable or feasible to raise the higher rate of tax from Nigel Lawson's 40 per cent'.","sources":["s7"]},
+    "tax-the-wealthy": {"value":0,"sources":["s7"],"rationale":"Hassan quotes Brown's 1983 essay calling redistribution of income and wealth from rich to poor the first prerequisite for eradicating poverty, and Brown's 1997 position that raising the higher rate of tax was neither desirable nor feasible. The two passages lean opposite ways on the question, so the answer is a documented middle."},
     "taxation-theft": {"value":null,"rationale":"","sources":[]},
     "tech-solves-problems": {"value":null,"rationale":"","sources":[]},
     "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
@@ -667,6 +667,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 1,
+      "nulled": 0
     }
   ],
   "keyFigures": [],
