@@ -74,7 +74,7 @@
     "central-planning": {"value":null,"rationale":"","sources":[]},
     "change-traditions-that-no-longer-suit": {"value":null,"rationale":"","sources":[]},
     "character-from-environment": {"value":null,"rationale":"","sources":[]},
-    "charity-over-state-aid": {"value":-1,"rationale":"Garrison reports that Wallis now concedes a faith-based program is hollow without consistent domestic tax and spending policies that reduce poverty, so charity alone is not enough.","sources":["s4"]},
+    "charity-over-state-aid": {"value":null,"sources":[],"rationale":""},
     "church-by-bishops": {"value":null,"rationale":"","sources":[]},
     "citizens-assembly": {"value":null,"rationale":"","sources":[]},
     "citizenship-by-descent": {"value":null,"rationale":"","sources":[]},
@@ -326,7 +326,7 @@
     "national-church-status": {"value":null,"rationale":"","sources":[]},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
     "national-law-over-international": {"value":null,"rationale":"","sources":[]},
-    "national-mission": {"value":-2,"rationale":"Wallis objects to the faith of Jesus being made pro-war and pro-American, rejecting national missions.","sources":["s4"]},
+    "national-mission": {"value":null,"sources":[],"rationale":""},
     "national-rebirth": {"value":null,"rationale":"","sources":[]},
     "national-resource-control": {"value":null,"rationale":"","sources":[]},
     "national-self-determination": {"value":null,"rationale":"","sources":[]},
@@ -428,11 +428,11 @@
     "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
     "race-social-construct": {"value":null,"rationale":"","sources":[]},
     "racial-community-economic-control": {"value":null,"rationale":"","sources":[]},
-    "racial-franchise": {"value":-2,"rationale":"Wallis credits faith-driven civil rights and suffrage struggles.","sources":["s4"]},
+    "racial-franchise": {"value":null,"sources":[],"rationale":""},
     "racial-group-interests": {"value":null,"rationale":"","sources":[]},
     "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
     "racial-pride": {"value":null,"rationale":"","sources":[]},
-    "racial-segregation-law": {"value":-2,"rationale":"Wallis credits faith communities with driving the civil rights movement, whose aim was ending legal segregation.","sources":["s4"]},
+    "racial-segregation-law": {"value":null,"sources":[],"rationale":""},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
     "reason-over-faith": {"value":null,"rationale":"","sources":[]},
@@ -649,6 +649,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 2,
+      "changed": 0,
+      "nulled": 4
     }
   ],
   "passes": [
