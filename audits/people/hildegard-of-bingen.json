@@ -38,7 +38,7 @@
     "abolish-armed-forces": {"value":null,"sources":[],"rationale":""},
     "abolish-central-banks": {"value":null,"sources":[],"rationale":""},
     "abolish-division-of-labor": {"value":null,"sources":[],"rationale":""},
-    "abolish-hereditary-privilege": {"value":-1,"rationale":"In her reply to Tengswich (Letter 52r, s1), Hildegard writes \"God establishes ranks on earth\" and that \"differentiation must be maintained,\" and her community admitted only noble women. This opposes abolishing hereditary rank, though she does not address titles or privilege as such.","sources":["s1"]},
+    "abolish-hereditary-privilege": {"value":null,"sources":[],"rationale":""},
     "abolish-income-tax": {"value":null,"sources":[],"rationale":""},
     "abolish-ip": {"value":null,"sources":[],"rationale":""},
     "abolish-legal-marriage": {"value":null,"sources":[],"rationale":""},
@@ -190,7 +190,7 @@
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
     "equal-moral-worth": {"value":null,"sources":[],"rationale":""},
-    "equal-outcomes": {"value":-1,"rationale":"In Letter 52r (s1), Hildegard writes \"God establishes ranks on earth\" and that \"differentiation must be maintained\" because people \"are not equal in rank.\" This opposes levelling social standing; the statement concerns outcomes, so the match is close rather than exact.","sources":["s1"]},
+    "equal-outcomes": {"value":null,"sources":[],"rationale":""},
     "equal-parenting": {"value":null,"sources":[],"rationale":""},
     "ethnic-nation": {"value":null,"sources":[],"rationale":""},
     "ethnicity-statistics": {"value":null,"sources":[],"rationale":""},
@@ -576,7 +576,7 @@
     "strong-leader": {"value":null,"sources":[],"rationale":""},
     "student-debt-relief": {"value":null,"sources":[],"rationale":""},
     "students-direct-own-learning": {"value":null,"sources":[],"rationale":""},
-    "subordinate-church-to-state": {"value":-1,"rationale":"In the editors' introduction, \"Hildegard took him to task in no uncertain terms, calling\" Emperor Frederick a \"madman\" and an \"infant\" for trying to impose his choice of pope on the Church, and she condemned a \"priesthood that owed its allegiance not to the mitre\" but to the emperor. She also accepted his charter of protection in 1163, so the answer is mild.","sources":["s1"]},
+    "subordinate-church-to-state": {"value":-1,"sources":["s1"],"rationale":"The editors report that when Frederick tried to impose his choice of pope on the Church, Hildegard took him to task, calling him a 'madman'; they also describe her opposition to a priesthood that owed allegiance not to the mitre, and she accepted his charter of protection in 1163, which makes the answer mild."},
     "suppress-opposition": {"value":null,"sources":[],"rationale":""},
     "surveillance-ok": {"value":null,"sources":[],"rationale":""},
     "targeted-social-spending": {"value":null,"sources":[],"rationale":""},
@@ -630,7 +630,7 @@
     "women-equality-needs-economic-change": {"value":null,"sources":[],"rationale":""},
     "women-in-religious-leadership": {"value":null,"sources":[],"rationale":""},
     "women-must-cover": {"value":null,"sources":[],"rationale":""},
-    "women-organise-apart-from-men": {"value":1,"rationale":"The Columbia biography reports that in 1148 Hildegard, despite the abbot's resistance, moved her nuns from the men's monastery at Disibodenberg and \"established a new house at Rupertsberg.\" This is a record of an act, not a stated view.","sources":["s3"]},
+    "women-organise-apart-from-men": {"value":0,"sources":["s3"],"rationale":"The Columbia biography reports that in 1148 she moved her nuns despite the abbot's resistance and established a new house at Rupertsberg, but also that she secured her convent's right to a provost from the Disibodenberg monastery who would also serve as her secretary: one act points to separate organisation, another keeps the convent tied to that house, so the record is mixed."},
     "women-property-inheritance": {"value":null,"sources":[],"rationale":""},
     "women-suffrage": {"value":null,"sources":[],"rationale":""},
     "work-centre-of-life": {"value":null,"sources":[],"rationale":""},
@@ -674,6 +674,16 @@
           "how": "passages search of saved sources finds only short quotations of Scivias in the Baird and Ehrman introduction"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 6,
+      "changed": 2,
+      "nulled": 2
     }
   ]
 }
