@@ -99,10 +99,12 @@ if (require.main === module) {
           const cited = (draft.sources || []).filter(at).sort((x, y) => (a?.sources || []).includes(y.id) - (a?.sources || []).includes(x.id))[0];
           if (cited) q.source = cited.id;
         }
-        // One text under two ids (kanhaiya-kumar, 2027-01-01: s1 and speech): the id the answer cites.
-        if (q && a && !(a.sources || []).includes(String(q.source || "").trim())) {
+        // One text under two ids (kanhaiya-kumar, 2027-01-01: s1 and speech): a kept answer's quote goes under the id it
+        // cites. Only ids of one kind: a source holding both actions and words is listed once per kind (ion-antonescu,
+        // 2027-01-01: a words quote was moved to the actions id).
+        if (r.verdict === "keep" && q && a && !(a.sources || []).includes(String(q.source || "").trim())) {
           const all = draft.sources || [], s = all.find((x) => x.id === String(q.source || "").trim());
-          const twin = s && s.url && all.find((x) => x !== s && x.url && (a.sources || []).includes(x.id) && lib.sameUrl(x.url, s.url) && x.library === s.library);
+          const twin = s && s.url && all.find((x) => x !== s && x.url && (a.sources || []).includes(x.id) && lib.sameUrl(x.url, s.url) && x.library === s.library && x.evidence === s.evidence && x.kind === s.kind);
           if (twin) q.source = twin.id;
         }
         const sid = String((q && q.source) || "").trim();
