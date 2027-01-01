@@ -106,7 +106,7 @@
     "civilians-legitimate-targets": {"value":null,"sources":[],"rationale":""},
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
     "civilizing-tutelage": {"value":null,"sources":[],"rationale":""},
-    "class-collaboration": {"value":-2,"rationale":"Amador quotes the underground paper Agit 883 on \"starting the class struggle, the reorganization of the proletariat without taking up arms\" (s1), a stance that puts class struggle first rather than partnership between classes.","sources":["s1"]},
+    "class-collaboration": {"value":-1,"sources":["s1"],"rationale":"Amador quotes one underground paper's rhetorical line that treats class struggle as the task and mocks a version without arms. It says nothing on partnership between classes and is a single line, so -1 rather than -2."},
     "class-struggle-history": {"value":null,"sources":[],"rationale":""},
     "class-struggle-under-socialism": {"value":null,"sources":[],"rationale":""},
     "clerical-rule": {"value":null,"sources":[],"rationale":""},
@@ -152,7 +152,7 @@
     "deference-to-leading-power": {"value":null,"sources":[],"rationale":""},
     "delink-world-market": {"value":null,"sources":[],"rationale":""},
     "democracy-becomes-oligarchy": {"value":null,"sources":[],"rationale":""},
-    "democracy-best": {"value":-1,"rationale":"Kalinowski, summarising Howe, describes a leftist terrorist as \"contemptuous of democracy, seeing it as a \"sham\"\" (s2); this is one terrorist's view as Howe reports it, so the answer is weak.","sources":["s2"]},
+    "democracy-best": {"value":null,"sources":[],"rationale":""},
     "democracy-is-procedure": {"value":null,"sources":[],"rationale":""},
     "democracy-needs-political-clash": {"value":null,"sources":[],"rationale":""},
     "democratic-peace": {"value":null,"sources":[],"rationale":""},
@@ -572,7 +572,7 @@
     "state-class-instrument": {"value":null,"sources":[],"rationale":""},
     "state-directs-investment": {"value":null,"sources":[],"rationale":""},
     "state-finances-worker-businesses": {"value":null,"sources":[],"rationale":""},
-    "state-harmful": {"value":1,"rationale":"s2 gives Parry's account of the Marxist end-state as \"the wonderful stateless communist society\", and Clutterbuck on anarchist aims; s4 gives the category's goal as the establishment of a \"communist or anarchist society\". Stated as the goal, not a demand for immediate abolition, so +1.","sources":["s2","s4"]},
+    "state-harmful": {"value":1,"sources":["s4"],"rationale":"The CESifo paper gives the category's ultimate goal as the establishment of a communist or anarchist society; stated as the goal, so +1."},
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
     "state-promotes-atheism": {"value":null,"sources":[],"rationale":""},
     "state-strengthens-encirclement": {"value":null,"sources":[],"rationale":""},
@@ -644,9 +644,9 @@
     "worker-ownership": {"value":null,"sources":[],"rationale":""},
     "workers-anti-imperialist-capitalist-alliance": {"value":null,"sources":[],"rationale":""},
     "workers-councils": {"value":null,"sources":[],"rationale":""},
-    "workers-nation": {"value":-1,"rationale":"s4 says revolutionary groups \"stressed their solidarity with non-European liberation movements (e.g., PLO, Tupamaros) and framed their armed activity as part of a global struggle between 'capitalist imperialism' and the 'Third World'\": international solidarity is put ahead of national framing.","sources":["s4"]},
+    "workers-nation": {"value":null,"sources":[],"rationale":""},
     "workers-own-party": {"value":null,"sources":[],"rationale":""},
-    "workers-parties-campaign-reforms": {"value":-1,"rationale":"s1: \"After the arrests, it appeared that it was pointless to try to win over the working class in developed capitalistic countries.\" s2 (Clutterbuck): the group \"became frustrated by the inability of the other Marxists' movements to bring it about by political or industrial action.\" Reform-within-capitalism is rejected, but no statement addresses working-class parties directly, so -1.","sources":["s1","s2"]},
+    "workers-parties-campaign-reforms": {"value":null,"sources":[],"rationale":""},
     "workplace-democracy": {"value":null,"sources":[],"rationale":""},
     "world-economy-extracts-surplus": {"value":null,"rationale":"","sources":[]},
     "youth-equal-civil-rights": {"value":null,"sources":[],"rationale":""}
@@ -674,6 +674,16 @@
       "title": "Leftist Terrorist Motivation (AFIT thesis, 1979)",
       "url": "https://archive.org/details/DTIC_ADA091309",
       "note": "1979 US Air Force thesis reviewing the ideology, motivation and definitions of leftist terrorism."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 19,
+      "changed": 2,
+      "nulled": 3
     }
   ]
 }
