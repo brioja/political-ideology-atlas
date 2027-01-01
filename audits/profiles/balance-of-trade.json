@@ -118,7 +118,7 @@
     "colonial-reparations": {"value":null,"sources":[],"rationale":""},
     "colonial-socialism-democratic-stage": {"value":null,"sources":[],"rationale":""},
     "colonial-treaties-void": {"value":null,"sources":[],"rationale":""},
-    "colonies-serve-metropole": {"value":1,"rationale":"Child argues colonial trade should serve England: \"The reftraining of the Trades of our own Plantations wholly to England\" (s3, chapter on plantations and trade), which he says would increase England's stock in trade. The statement is that colonies are governed for the ruling country's economic benefit; Child's position is in that direction.","sources":["s3"]},
+    "colonies-serve-metropole": {"value":1,"sources":["s3"],"rationale":"Child's chapter IX, Concerning the Balance of Trade, lists as a measure to increase England's stock in trade the restraining of the trades of the plantations wholly to England. The chapter is not the plantations chapter (X)."},
     "common-currency": {"value":null,"sources":[],"rationale":""},
     "communal-electorates": {"value":null,"sources":[],"rationale":""},
     "competition-drives-progress": {"value":null,"sources":[],"rationale":""},
@@ -180,7 +180,7 @@
     "duties-before-rights": {"value":null,"sources":[],"rationale":""},
     "dynastic-succession": {"value":null,"sources":[],"rationale":""},
     "economic-freedom": {"value":null,"sources":[],"rationale":""},
-    "economic-self-sufficiency": {"value":1,"rationale":"Child's plantation chapter wants colonial trade closed to outside traders: \"The reftraining of the Trades of our own Plantations wholly to England\" (s3). It states the closed-to-outside-trade part of the statement; it does not state self-sufficiency, which is not in these sources.","sources":["s3"]},
+    "economic-self-sufficiency": {"value":null,"sources":[],"rationale":""},
     "economy-in-majority-hands": {"value":null,"sources":[],"rationale":""},
     "educated-out-of-touch": {"value":null,"sources":[],"rationale":""},
     "elective-rulers": {"value":null,"sources":[],"rationale":""},
@@ -344,7 +344,7 @@
     "mixed-constitution": {"value":null,"sources":[],"rationale":""},
     "mixed-public-service-providers": {"value":null,"sources":[],"rationale":""},
     "monarchy-legitimate": {"value":null,"sources":[],"rationale":""},
-    "money-backed-by-precious-metals": {"value":1,"rationale":"Suviranta describes the bullionist view that money's value rests on metal: \"the intrinsic, the metallic value of the coins\" (s1, the seventeenth-century debate on coin value). The doctrine's position is that treasure in gold and silver is the nation's wealth.","sources":["s1"]},
+    "money-backed-by-precious-metals": {"value":1,"sources":["s1"],"rationale":"Suviranta, describing the mercantile age, says that only the precious metals were considered to be money, and that hoarding them was seen as worth striving for. The earlier quote is from the critics of bullionist principles, who held that the metallic value of coins gave money its value, so it does not describe the doctrine's position."},
     "moral-incentives": {"value":null,"sources":[],"rationale":""},
     "morality-needs-religion": {"value":null,"sources":[],"rationale":""},
     "more-religion-public": {"value":null,"sources":[],"rationale":""},
@@ -368,7 +368,7 @@
     "never-kill-self-defence": {"value":null,"sources":[],"rationale":""},
     "night-watchman-state": {"value":null,"sources":[],"rationale":""},
     "no-bailouts": {"value":null,"sources":[],"rationale":""},
-    "no-business-privileges": {"value":-1,"rationale":"Child endorses trade privileges tied to corporations: \"No man ought to live and trade in a corporation, that is not a free-man of the place\" (s3, A New Discourse of Trade). Suviranta describes the mercantile economists as \"pleading on behalf of the commercial practices of the East India Company\" (s1), a chartered trading monopoly.","sources":["s3","s1"]},
+    "no-business-privileges": {"value":1,"sources":["s3"],"rationale":"Child's chapter VII, Concerning Naturalization, lists the privileges of incorporated cities and towns, and the charter privileges of artificers' societies, among things that must be prevented, or they would defeat the admission of strangers. His list of common errors includes 'No man ought to live and trade in a corporation', so he opposes corporate trade privileges rather than endorsing them."},
     "no-central-bank": {"value":null,"sources":[],"rationale":""},
     "no-denominational-politics": {"value":null,"sources":[],"rationale":""},
     "no-duty-to-obey": {"value":null,"sources":[],"rationale":""},
@@ -690,6 +690,16 @@
           "quote": "to watch over the balance of trade, as the only cause which could occasion any augmentation or diminution of those metals. From one fruitless care, it was turned away to another care much more intricate, much more embarrassing, and just equally fruitless. The title of Mun’s book, England’s Treasure in Foreign Trade, became a fundamental maxim in the political economy"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 7,
+      "changed": 3,
+      "nulled": 1
     }
   ]
 }
