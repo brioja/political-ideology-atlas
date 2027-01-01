@@ -47,13 +47,6 @@
       "usedFor": "Lying by leaders in international politics"
     },
     {
-      "id": "s5",
-      "kind": "scholarly",
-      "title": "Foreign Policy Research Institute, 'Ukraine and the Misunderstood Budapest Memorandum' (2014), describing Mearsheimer's 1993 argument",
-      "url": "https://www.fpri.org/article/2014/03/ukraine-and-the-misunderstood-budapest-memorandum/",
-      "evidence": "words"
-    },
-    {
       "id": "s6",
       "kind": "scholarly",
       "title": "John J. Mearsheimer, 'Why the Ukraine Crisis Is the West's Fault', Foreign Affairs (2014), PDF copy",
@@ -322,7 +315,7 @@
     "jewish-state-israel": {"value":2,"rationale":"Mearsheimer and Walt reject those who would end the Jewish state, writing \"we believe the history of the Jewish people and the norm of national self-determination provide ample justification for a Jewish state.\" Explicit endorsement of a Jewish state.","sources":["s2"]},
     "job-guarantee": {"value":null,"sources":[],"rationale":""},
     "keep-colonial-borders": {"value":null,"sources":[],"rationale":""},
-    "keep-nuclear-weapons": {"value":1,"rationale":"Describing Mearsheimer's 1993 argument, FPRI says \"it was unwise for Ukraine to transfer nuclear weapons to Russia and to join the NNPT as a non-nuclear state.\" This is a secondhand account of a single case (Ukraine facing a nuclear-armed Russia), so +1 rather than +2.","sources":["s5"]},
+    "keep-nuclear-weapons": {"value":null,"sources":[],"rationale":""},
     "keep-public-institutions-small": {"value":null,"sources":[],"rationale":""},
     "kin-peoples-union": {"value":null,"sources":[],"rationale":""},
     "labor-aristocracy": {"value":null,"sources":[],"rationale":""},
@@ -354,14 +347,14 @@
     "markets-allocate-better": {"value":null,"sources":[],"rationale":""},
     "martyrs-honoured": {"value":null,"sources":[],"rationale":""},
     "mass-culture-pacifies": {"value":null,"sources":[],"rationale":""},
-    "material-conditions-drive-history": {"value":-1,"rationale":"The Great Delusion says \"the contemporary nation-state system is largely the product of the interplay between nationalism and balance-of-power politics,\" and that liberalism's influence is \"secondary at best.\" It does not name economic organisation as the main driver, and this does not directly address the statement, so the value is -1.","sources":["s1"]},
+    "material-conditions-drive-history": {"value":-1,"sources":["s1"],"rationale":"The book says the main reason societies seek to expand is survival, and that the modern nation-state system is largely the product of nationalism and balance-of-power politics rather than of how economies are organised."},
     "material-over-identity": {"value":null,"sources":[],"rationale":""},
     "maximum-personal-income": {"value":null,"sources":[],"rationale":""},
     "means-match-ends": {"value":null,"sources":[],"rationale":""},
     "media-academia-power": {"value":null,"sources":[],"rationale":""},
     "member-state-blocks-federal-overreach": {"value":null,"sources":[],"rationale":""},
     "men-more-spouses": {"value":null,"sources":[],"rationale":""},
-    "military-force-beyond-defence": {"value":-1,"rationale":"The book says great powers should avoid \"to invade and occupy them unless it is absolutely necessary,\" and Why Leaders Lie argues that \"the only way its leaders can justify ambitious global crusades is to convince the American people that relatively minor problems are in fact dire and growing dangers.\" Opposes using force for aims beyond defence, but short of a blanket rejection, so -1.","sources":["s1","s4"]},
+    "military-force-beyond-defence": {"value":-1,"sources":["s1","s4"],"rationale":"The book says liberal wars are hard to sell because they are not about fighting off threats to a country but about protecting foreigners' rights or spreading liberal democracy, and it says leaders can justify global crusades only by presenting minor problems as dire dangers."},
     "military-force-for-human-rights": {"value":-2,"rationale":"The book treats liberal human-rights motives for force as a source of folly: liberalism \"pushes liberal states to favor using force to turn autocracies into liberal democracies,\" and the author argues the US should not \"invade and occupy\" other states unless absolutely necessary.","sources":["s1"]},
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
     "military-organisation-revolutionary-party": {"value":null,"sources":[],"rationale":""},
@@ -624,7 +617,7 @@
     "students-direct-own-learning": {"value":null,"sources":[],"rationale":""},
     "subordinate-church-to-state": {"value":null,"sources":[],"rationale":""},
     "suppress-opposition": {"value":null,"sources":[],"rationale":""},
-    "surveillance-ok": {"value":-1,"rationale":"The Great Delusion calls the Bush and Obama surveillance of American citizens \"illegal or at least questionable\" and says wartime fear \"invariably leads to restricting individual rights and monitoring citizens in illiberal ways.\" It criticises that surveillance, but it does not address counter-terror surveillance in general, so the value is -1.","sources":["s1"]},
+    "surveillance-ok": {"value":-1,"sources":["s1"],"rationale":"The book calls the Bush and Obama surveillance of American citizens, including warrantless surveillance after 9/11, illegal or at least questionable, and says wartime fear invariably leads to monitoring citizens in illiberal ways. It criticises counter-terror surveillance of citizens, so the answer stays disagree, but it is not silent on the counter-terror case."},
     "targeted-social-spending": {"value":null,"sources":[],"rationale":""},
     "tariffs-protect-industry": {"value":-1,"rationale":"In a passage on interest groups, The Israel Lobby says: \"A tariff that shields a particular industry from foreign competition will benefit certain companies but not the many consumers who have to pay more for that industry's goods.\" The example is illustrative and the book does not discuss tariff policy in general, so the value is -1.","sources":["s2"]},
     "tax-holding-cash": {"value":null,"sources":[],"rationale":""},
@@ -693,5 +686,15 @@
     "youth-equal-civil-rights": {"value":null,"sources":[],"rationale":""}
   },
   "role": "American political scientist; realist international relations theorist (University of Chicago)",
-  "summary": "John Mearsheimer is a University of Chicago political scientist and a leading proponent of offensive realism in international relations. His books and essays argue that great powers compete for security and power, that US liberal-hegemonic foreign policy (spreading democracy, open economies and international institutions) is doomed to fail, and that NATO expansion and Western policy helped provoke the Ukraine crisis. With Stephen Walt he has argued that the Israel lobby shapes US Middle East policy. He writes little on domestic economics or social questions."
+  "summary": "John Mearsheimer is a University of Chicago political scientist and a leading proponent of offensive realism in international relations. His books and essays argue that great powers compete for security and power, that US liberal-hegemonic foreign policy (spreading democracy, open economies and international institutions) is doomed to fail, and that NATO expansion and Western policy helped provoke the Ukraine crisis. With Stephen Walt he has argued that the Israel lobby shapes US Middle East policy. He writes little on domestic economics or social questions.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 37,
+      "changed": 3,
+      "nulled": 1
+    }
+  ]
 }
