@@ -44,14 +44,6 @@
   ],
   "sources": [
     {
-      "id": "s1",
-      "kind": "scholarly",
-      "title": "Ethnicity and Inequality in Malaysia: A Retrospect and a Rethinking (CRISE Working Paper 9)",
-      "author": "Maznah Mohamad",
-      "url": "https://assets.publishing.service.gov.uk/media/57a08c9640f0b652dd001410/wp9.pdf",
-      "usedFor": "Scholarly account of bumiputera preferences"
-    },
-    {
       "id": "s2",
       "kind": "scholarly",
       "title": "Malaysia's New Economic Policy: Fifty Years of Polarization and Impasse (Southeast Asian Studies 11(2))",
@@ -424,7 +416,7 @@
     "never-kill-self-defence": {"value":null,"sources":[],"rationale":""},
     "night-watchman-state": {"value":null,"sources":[],"rationale":""},
     "no-bailouts": {"value":null,"sources":[],"rationale":""},
-    "no-business-privileges": {"value":-1,"rationale":"The special position includes legal privileges for business. Its aspects include \"economic privileges\" (s8), and Article 153 authorises reservation where \"any permit or license for the operation of any trade or business is required by federal law\" (s8). The ideology favours such privileges for the bumiputera group rather than opposing them, though the statement's focus on well-connected businesses is narrower.","sources":["s8"]},
+    "no-business-privileges": {"value":null,"sources":[],"rationale":""},
     "no-central-bank": {"value":null,"sources":[],"rationale":""},
     "no-denominational-politics": {"value":null,"sources":[],"rationale":""},
     "no-duty-to-obey": {"value":null,"sources":[],"rationale":""},
@@ -489,7 +481,7 @@
     "price-controls-essentials": {"value":null,"sources":[],"rationale":""},
     "price-controls-fight-inflation": {"value":null,"sources":[],"rationale":""},
     "price-stability-first": {"value":null,"sources":[],"rationale":""},
-    "priority-to-poor": {"value":1,"rationale":"The NEP's first prong is poverty reduction, placed ahead of restructuring: \"The first prong set out to reduce and eventually eradicate poverty irrespective of race\" (s3), and the NEP's objectives were \"two-pronged objectives of poverty reduction irrespective of race, and social restructuring\" (s5). Poverty comes first, but the sources frame it as one of two equal prongs, so the answer is only mildly positive.","sources":["s3","s5"]},
+    "priority-to-poor": {"value":0,"sources":["s3","s2"],"rationale":"The sources present poverty reduction and social restructuring as two co-equal, mutually reinforcing objectives operating in tandem, so they lean neither way on giving the poor first priority."},
     "private-courts-defense": {"value":null,"sources":[],"rationale":""},
     "production-for-use": {"value":null,"sources":[],"rationale":""},
     "profit-exploitation": {"value":null,"sources":[],"rationale":""},
@@ -596,7 +588,7 @@
     "self-interest-moral": {"value":null,"sources":[],"rationale":""},
     "self-ownership": {"value":null,"sources":[],"rationale":""},
     "self-reliance-over-aid": {"value":null,"sources":[],"rationale":""},
-    "separate-church-state": {"value":-1,"rationale":"The defining scholarship accepts Islam's constitutional role and presents its principles as part of the policy framework: \"The above principles come together with the position of Islam as the religion of the Federation\" (s8). The sources do not argue for strict separation, so this answer leans against it without a direct statement on the question.","sources":["s8"]},
+    "separate-church-state": {"value":null,"sources":[],"rationale":""},
     "separated-powers": {"value":null,"sources":[],"rationale":""},
     "settler-state-colonial": {"value":null,"sources":[],"rationale":""},
     "sex-ed-in-schools": {"value":null,"sources":[],"rationale":""},
@@ -628,7 +620,7 @@
     "state-arms-monopoly": {"value":null,"sources":[],"rationale":""},
     "state-as-business": {"value":null,"sources":[],"rationale":""},
     "state-class-instrument": {"value":null,"sources":[],"rationale":""},
-    "state-directs-investment": {"value":1,"rationale":"The NEP used state investment as its main instrument of restructuring: \"Government investment in non-financial public enterprises which served as one vehicle for ethnic restructuring reached its peak\" (s1), and the DNU's approach \"pressed for redistribution, through robust state intervention, to redress racial imbalances proactively and directly\" (s2). The sources do not name strategic industries, so this is a mild answer.","sources":["s1","s2"]},
+    "state-directs-investment": {"value":null,"sources":[],"rationale":""},
     "state-finances-worker-businesses": {"value":null,"sources":[],"rationale":""},
     "state-harmful": {"value":null,"sources":[],"rationale":""},
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
@@ -800,6 +792,16 @@
           "where": "p.1-2 (line 51)"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 5,
+      "changed": 1,
+      "nulled": 3
     }
   ]
 }
