@@ -38,7 +38,7 @@
     "abolish-hereditary-privilege": {"value":2,"rationale":"Republic, Book III (file lines 2312-2319): \"some of them God framed to rule\" and \"there must be a change of rank; the son of the rich must descend, and the child of the artisan rise, in the social scale\": rank follows nature, not birth.","sources":["s1"]},
     "abolish-income-tax": {"value":null,"sources":[],"rationale":""},
     "abolish-ip": {"value":null,"sources":[],"rationale":""},
-    "abolish-legal-marriage": {"value":1,"rationale":"Republic, Book V (file lines 21613-21615): \"the wives of our guardians are to be common\": the guardians' marriages are not private family bonds. A partial match, since the text does not address legal recognition for all citizens.","sources":["s1"]},
+    "abolish-legal-marriage": {"value":null,"sources":[],"rationale":""},
     "abolish-money-wages": {"value":null,"sources":[],"rationale":""},
     "abolish-police-prisons": {"value":null,"sources":[],"rationale":""},
     "abolish-rental-housing": {"value":null,"sources":[],"rationale":""},
@@ -429,7 +429,7 @@
     "prohibit-child-medical-transition": {"value":null,"sources":[],"rationale":""},
     "promote-democracy-abroad": {"value":null,"sources":[],"rationale":""},
     "promote-ethnic-return-migration": {"value":null,"sources":[],"rationale":""},
-    "promulgated-standing-laws": {"value":-2,"rationale":"Schofield 2020, chapter on the Statesman (file lines 1929-1931): \"The rigidities of universal, unchangeable laws are a desperate second-best expedient, to be resorted to only if an expert is unavailable\": the ideal ruler governs by expertise and is not bound to fixed public laws.","sources":["s3"]},
+    "promulgated-standing-laws": {"value":0,"sources":["s3"],"rationale":"Schofield calls rigid universal laws a second-best expedient for the expert ruler (against the statement), but says the Laws, the second-best city, is governed by the rule of law (for it). The passages lean opposite ways, so the answer is a documented middle."},
     "pronatalist-incentives": {"value":null,"sources":[],"rationale":""},
     "property-franchise": {"value":null,"sources":[],"rationale":""},
     "property-fundamental": {"value":null,"sources":[],"rationale":""},
@@ -551,10 +551,10 @@
     "socialism-needs-revolutionary-war": {"value":null,"sources":[],"rationale":""},
     "socialism-needs-workers-power": {"value":null,"sources":[],"rationale":""},
     "socialism-one-country": {"value":null,"sources":[],"rationale":""},
-    "socialized-care": {"value":2,"rationale":"Republic, Book V (file lines 21613-21615): \"the wives of our guardians are to be common, and their children are to be common, and no parent is to know his own child\"; file lines 21882-21884: \"The proper officers will take the offspring of the good parents to the pen or fold, and there they will deposit them with certain nurses who dwell in a separate quarter.\"","sources":["s1"]},
+    "socialized-care": {"value":1,"sources":["s1"],"rationale":"The Republic has the guardians live in common houses and eat common meals, and has their children raised by state nurses. This applies to the guardian class only, so it leans toward agreement but not fully."},
     "socialized-markets": {"value":null,"sources":[],"rationale":""},
     "soldiers-refuse-war": {"value":null,"sources":[],"rationale":""},
-    "sovereign-above-law": {"value":1,"rationale":"Schofield 2020, chapter on the Statesman (file lines 1927-1930): forbidding the expert ruler to change his rules \"would be the death of his expertise\". The expert ruler is not held to fixed rules, but the text does not state that the ruler stands above the law.","sources":["s3"]},
+    "sovereign-above-law": {"value":0,"sources":["s3"],"rationale":"Schofield reads the Statesman's expert ruler as free to change the rules he has issued, but says the Laws, the second-best city, has the rule of law as its governing principle. The two passages lean opposite ways and neither states the ruler stands above the law, so the answer is a documented middle."},
     "sovereign-debt-cancellation": {"value":null,"sources":[],"rationale":""},
     "soviet-state-capitalist": {"value":null,"sources":[],"rationale":""},
     "space-expansion": {"value":null,"sources":[],"rationale":""},
@@ -604,7 +604,7 @@
     "unions-run-economy": {"value":null,"sources":[],"rationale":""},
     "universal-healthcare": {"value":-2,"rationale":"Republic, Book III (file lines 2184-2185 and 2197-2199): Asclepius used the \"kill or cure\" method, and \"They were acting in the interest of the public, and did not wish to preserve useless lives\". Medical care is not guaranteed to all, and the sick who cannot return to their work are not treated.","sources":["s1"]},
     "universal-morality": {"value":null,"sources":[],"rationale":""},
-    "universal-suffrage": {"value":-1,"rationale":"Republic, Book VIII (file lines 5784-5785): the equal distribution of power in democracy is faulted; rulers are chosen by tests (file line 2283), not by the vote. The text does not discuss voting directly.","sources":["s1"]},
+    "universal-suffrage": {"value":null,"sources":[],"rationale":""},
     "unjust-law-not-binding": {"value":null,"sources":[],"rationale":""},
     "unlimited-reelection": {"value":null,"sources":[],"rationale":""},
     "unpaid-domestic-work-exploitation": {"value":null,"sources":[],"rationale":""},
@@ -706,6 +706,16 @@
           "how": "found a review (BMCR, 2013) but no open full text to save"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 30,
+      "changed": 3,
+      "nulled": 2
     }
   ]
 }
