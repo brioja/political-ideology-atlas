@@ -150,7 +150,7 @@
     "discourage-race-mixing": {"value":null,"sources":[],"rationale":""},
     "disparate-impact-discrimination": {"value":null,"sources":[],"rationale":""},
     "disputed-territory-plebiscite": {"value":null,"sources":[],"rationale":""},
-    "distinct-gender-roles": {"value":-1,"rationale":"Eren writes that under the 1926 code women \"assumed equal rights\", which opposes a legal allocation of different roles to each sex.","sources":["s1"]},
+    "distinct-gender-roles": {"value":-1,"sources":["s1"],"rationale":"Eren quotes a newspaper writer faulting a proposal to employ women only in educational work as a mentality that limits women's role in society, and records that the 1926 Civil Code gave women equal rights; neither speaks to a law allocating different public roles by sex in terms beyond that."},
     "distribute-by-need": {"value":null,"sources":[],"rationale":""},
     "distribution-by-process": {"value":null,"sources":[],"rationale":""},
     "diversity-weakens-cohesion": {"value":null,"sources":[],"rationale":""},
@@ -263,7 +263,7 @@
     "industrial-unions": {"value":null,"sources":[],"rationale":""},
     "informal-organisation": {"value":null,"sources":[],"rationale":""},
     "initiating-nondefensive-force-unjustified": {"value":null,"sources":[],"rationale":""},
-    "institutions-fit-civilization": {"value":-2,"rationale":"Eren describes the Ataturkist group as holding that \"Turkey's salvation lies in total acceptance of Western ways\", which rejects the claim that Western institutions do not suit a non-Western society.","sources":["s1"]},
+    "institutions-fit-civilization": {"value":null,"sources":[],"rationale":""},
     "interest-free-mutual-credit": {"value":null,"sources":[],"rationale":""},
     "interfaith-marriage-restriction": {"value":null,"sources":[],"rationale":""},
     "internal-colonialism": {"value":null,"sources":[],"rationale":""},
@@ -358,7 +358,7 @@
     "no-foreign-bases": {"value":null,"sources":[],"rationale":""},
     "no-land-for-peace": {"value":null,"sources":[],"rationale":""},
     "no-nuclear-weapons-on-territory": {"value":null,"sources":[],"rationale":""},
-    "no-religion-state-schools": {"value":2,"rationale":"Eren writes that \"in 1928 courses on religion were completely abolished\" in the state schools.","sources":["s1"]},
+    "no-religion-state-schools": {"value":1,"sources":["s1"],"rationale":"Eren calls the 1960 convention's proposal to restore religious instruction in primary and secondary schools a retrogression from the absolute secularism of the Ataturkist period, hedged with 'appears'; the 1928 abolition of religion courses is history, not his stated position, so +1 rather than +2."},
     "no-transition-to-communism": {"value":null,"sources":[],"rationale":""},
     "noblesse-oblige": {"value":null,"sources":[],"rationale":""},
     "nonpartisan-head-of-state": {"value":null,"sources":[],"rationale":""},
@@ -511,7 +511,7 @@
     "rural-life-healthier": {"value":null,"sources":[],"rationale":""},
     "sacred-nation": {"value":null,"sources":[],"rationale":""},
     "sacred-ruler": {"value":null,"sources":[],"rationale":""},
-    "sacrifice-heritage": {"value":1,"rationale":"Zarrow reports that the cultural radical Qian Xuantong declared \"the destruction of Confucian learning and Daoist religion is the fundamental solution\", while Hu Shih led a movement to \"reorganize the national heritage\"; one strand calls for destruction, the other for reorganization, so the answer is +1.","sources":["s3"]},
+    "sacrifice-heritage": {"value":0,"sources":["s3"],"rationale":"Zarrow reports Qian Xuantong calling the destruction of Confucian learning and Daoist religion the fundamental solution, while Hu Shih led a movement to reorganize the national heritage instead; the two lean opposite ways on destroying heritage, so the answer is a split (0)."},
     "same-sex-marriage": {"value":null,"sources":[],"rationale":""},
     "say-in-proportion-to-effect": {"value":null,"sources":[],"rationale":""},
     "school-vouchers": {"value":null,"sources":[],"rationale":""},
@@ -537,7 +537,7 @@
     "single-unit-for-people": {"value":null,"sources":[],"rationale":""},
     "slavery-not-civil-war-cause": {"value":null,"sources":[],"rationale":""},
     "slavery-reparations": {"value":null,"sources":[],"rationale":""},
-    "small-step-social-reform": {"value":0,"rationale":"Eren describes the Kemalist revolution as one that \"rejected compromise between the Old and the New\", but Zarrow says Hu Shih had \"faith in long-term, slow-but-steady cultural change\", so the sources split.","sources":["s1","s3"]},
+    "small-step-social-reform": {"value":0,"sources":["s1","s3"],"rationale":"Ataturk's stated aim to tear up the foundations of the old legal system leans against keeping established institutions, while Zarrow's Hu Shih asks whether inherited institutions keep value and seeks a civilization continuous with the past; the sources split (0)."},
     "smash-state-machine": {"value":null,"sources":[],"rationale":""},
     "social-market-economy": {"value":null,"sources":[],"rationale":""},
     "socialism-needs-revolutionary-war": {"value":null,"sources":[],"rationale":""},
@@ -620,7 +620,7 @@
     "women-in-religious-leadership": {"value":null,"sources":[],"rationale":""},
     "women-must-cover": {"value":null,"sources":[],"rationale":""},
     "women-organise-apart-from-men": {"value":null,"sources":[],"rationale":""},
-    "women-property-inheritance": {"value":1,"rationale":"Eren writes that the 1926 Civil Code \"equalized women's rights with men in marriage, divorce, inheritance\", but he does not mention land specifically.","sources":["s1"]},
+    "women-property-inheritance": {"value":1,"sources":["s1"],"rationale":"Eren writes that a woman's rights of property, inheritance and divorce equal man's; he does not name land, so the answer rests on property rights generally."},
     "women-suffrage": {"value":2,"rationale":"Eren writes that on December 4, 1934 women gained \"the right to elect and be elected to the national parliament\", which he presents as their final step to political equality with men.","sources":["s1"]},
     "work-centre-of-life": {"value":null,"sources":[],"rationale":""},
     "work-for-welfare": {"value":null,"sources":[],"rationale":""},
@@ -655,6 +655,16 @@
       "title": "China in War and Revolution, 1895-1949 (Peter Zarrow)",
       "url": "https://www.routledge.com/China-in-War-and-Revolution-1895-1949/Zarrow/p/book/9780415364485",
       "note": "A history of late Qing and Republican China that sets out the Chinese debates over Westernization, including Hu Shih's call for 'complete Westernization'."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 22,
+      "changed": 5,
+      "nulled": 1
     }
   ]
 }
