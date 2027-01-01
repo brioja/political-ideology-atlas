@@ -209,7 +209,7 @@
     "co-ethnic-territorial-claim": {"value":null,"rationale":"","sources":[]},
     "collective-bargaining": {"value":null,"rationale":"","sources":[]},
     "collective-defense": {"value":null,"rationale":"","sources":[]},
-    "collective-farming": {"value":1,"rationale":"The kibbutz is the collective settlement, wealth held in common, set up in place of individual holdings as the movement's model for settling the land.","sources":["s1","s2"]},
+    "collective-farming": {"value":1,"sources":["s2"],"rationale":"The kibbutz is a voluntary, mainly agricultural collective with no private wealth, and the movement presented it as a model for the socialist society of the future."},
     "colonial-reparations": {"value":null,"rationale":"","sources":[]},
     "colonial-socialism-democratic-stage": {"value":null,"rationale":"","sources":[]},
     "colonial-treaties-void": {"value":null,"rationale":"","sources":[]},
@@ -223,8 +223,8 @@
     "constituent-assembly": {"value":null,"rationale":"","sources":[]},
     "constitution-recognises-indigenous-nations": {"value":null,"rationale":"","sources":[]},
     "constitutional-jury-trial": {"value":null,"rationale":"","sources":[]},
-    "consumerism-harmful": {"value":1,"rationale":"My Jewish Learning says Gordon's idea that industry should serve rather than damage nature “mandates the curbing of consumerist excess”; this is a reading of Gordon's stance, not a direct statement that more possessions do more harm.","sources":["s8"]},
-    "cooperative-communities": {"value":2,"rationale":"The kibbutz is a voluntary collective community holding wealth in common and deciding policy in weekly general meetings; the Artzi federation called it the archetype of the socialist society.","sources":["s1","s2"]},
+    "consumerism-harmful": {"value":null,"sources":[],"rationale":""},
+    "cooperative-communities": {"value":1,"sources":["s2"],"rationale":"One federation calls the kibbutz the archetype of the socialist society, but another's principle was a large settlement with no set limit on membership, so the small-community element is split and the answer is weaker than strong agreement."},
     "corporate-influence": {"value":null,"rationale":"","sources":[]},
     "corporatist-bargaining": {"value":null,"rationale":"","sources":[]},
     "correct-racial-injustice": {"value":null,"rationale":"","sources":[]},
@@ -290,7 +290,7 @@
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
     "equal-moral-worth": {"value":null,"rationale":"","sources":[]},
-    "equal-outcomes": {"value":1,"rationale":"The kibbutz strove to implement egalitarian principles, with equal personal budgets for members, but this describes its own community rather than a rule for society.","sources":["s3"]},
+    "equal-outcomes": {"value":null,"sources":[],"rationale":""},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
     "ethnic-nation": {"value":null,"rationale":"","sources":[]},
     "ethnicity-statistics": {"value":null,"rationale":"","sources":[]},
@@ -320,7 +320,7 @@
     "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[]},
     "four-day-week": {"value":null,"rationale":"","sources":[]},
     "free-basic-services-for-all": {"value":null,"rationale":"","sources":[]},
-    "free-economic-experiment": {"value":1,"rationale":"Buber's epilogue calls the kibbutz communities an experiment, and he criticises utopias that “undertake to deliver a blueprint of the perfect social structure, turn into systems”.","sources":["s9"]},
+    "free-economic-experiment": {"value":1,"sources":["s9"],"rationale":"Buber criticises utopias that undertake to deliver a blueprint of the perfect social structure, and treats the kibbutz as a bold undertaking he calls a signal non-failure, not a blueprint."},
     "free-public-college": {"value":null,"rationale":"","sources":[]},
     "free-trade": {"value":null,"rationale":"","sources":[]},
     "free-trade-promotes-peace": {"value":null,"rationale":"","sources":[]},
@@ -495,7 +495,7 @@
     "patriarchy-structural": {"value":null,"rationale":"","sources":[]},
     "patriotic-education": {"value":null,"rationale":"","sources":[]},
     "patriotism-serves-workers": {"value":null,"rationale":"","sources":[]},
-    "pay-for-effort": {"value":-2,"rationale":"The kibbutz applied 'from each according to his ability, to each according to his needs', separating members' needs from their contribution at work, and differential pay is described as ending its egalitarian ideology.","sources":["s3","s2"]},
+    "pay-for-effort": {"value":0,"sources":["s3","s2"],"rationale":"The classic kibbutz ideology set equal budgets against pay by work, but most kibbutzim later adopted differential wages by job value, hours and education; the sources record both, so the answer is a split at 0."},
     "pay-off-national-debt": {"value":null,"rationale":"","sources":[]},
     "people-in-arms": {"value":null,"rationale":"","sources":[]},
     "person-over-state": {"value":null,"rationale":"","sources":[]},
@@ -651,7 +651,7 @@
     "socialism-needs-revolutionary-war": {"value":null,"rationale":"","sources":[]},
     "socialism-needs-workers-power": {"value":null,"rationale":"","sources":[]},
     "socialism-one-country": {"value":null,"rationale":"","sources":[]},
-    "socialized-care": {"value":1,"rationale":"The kibbutz collectivized meals, kitchen, laundry and child care, partly to free women from domestic work.","sources":["s3"]},
+    "socialized-care": {"value":1,"sources":["s3","s2"],"rationale":"The kibbutz set up collective meals, kitchen and laundry services in place of household work by families, and freeing women from household chores was one of the movement's prime aims."},
     "socialized-markets": {"value":null,"rationale":"","sources":[]},
     "soldiers-refuse-war": {"value":null,"rationale":"","sources":[]},
     "sovereign-above-law": {"value":null,"rationale":"","sources":[]},
@@ -819,6 +819,16 @@
         }
       ],
       "addedAs": "equal-outcomes"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 21,
+      "changed": 5,
+      "nulled": 2
     }
   ]
 }
