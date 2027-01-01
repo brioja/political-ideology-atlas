@@ -68,7 +68,7 @@
     "arm-foreign-insurgents": {"value":null,"sources":[],"rationale":""},
     "armed-group-creates-revolution": {"value":null,"sources":[],"rationale":""},
     "armed-resistance-to-occupation": {"value":null,"sources":[],"rationale":""},
-    "arms-reduction": {"value":1,"rationale":"The NWTRCC handbook frames the practice as resisting military spending: \"For reasons of conscience, many people believe that they should resist military spending by refusing to pay federal income taxes.\" (s2) This opposes military spending but does not set a limit on armaments, so +1 only.","sources":["s2"]},
+    "arms-reduction": {"value":1,"sources":["s3","s2"],"rationale":"The War Resisters League says war tax resistance says NO to nuclear weapons, weapons testing and arms sales, and the NWTRCC handbook says many resisters refuse military spending on grounds of conscience. Both lean toward limiting armaments but set no level for national safety, so +1 only."},
     "assimilate-immigrants": {"value":null,"sources":[],"rationale":""},
     "assisted-dying": {"value":null,"sources":[],"rationale":""},
     "automate-paid-work": {"value":null,"sources":[],"rationale":""},
@@ -341,7 +341,7 @@
     "military-force-for-human-rights": {"value":null,"sources":[],"rationale":""},
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
     "military-organisation-revolutionary-party": {"value":null,"sources":[],"rationale":""},
-    "military-superiority": {"value":-1,"rationale":"The War Resisters League describes war tax resistance as a protest against militarism: \"War tax resistance is one direct way to protest militaristic policies.\" (s3) It refuses taxes that fund war but does not address the strength of the armed forces directly, so -1.","sources":["s3"]},
+    "military-superiority": {"value":-1,"sources":["s3"],"rationale":"The War Resisters League says war tax resistance is a way to say NO to nuclear weapons, weapons testing, arms sales and the militarization of the federal budget. It opposes building up military programmes, though it names no strength target against rivals, so -1."},
     "minority-assimilation": {"value":null,"sources":[],"rationale":""},
     "minority-conspiracy": {"value":null,"sources":[],"rationale":""},
     "minority-language-support": {"value":null,"sources":[],"rationale":""},
@@ -379,7 +379,7 @@
     "no-business-privileges": {"value":null,"sources":[],"rationale":""},
     "no-central-bank": {"value":null,"sources":[],"rationale":""},
     "no-denominational-politics": {"value":null,"sources":[],"rationale":""},
-    "no-duty-to-obey": {"value":1,"rationale":"Thoreau's essay ties obligation to what one judges right rather than to the law's status: \"The only obligation which I have a right to assume, is to do at any time what I think right.\" (s6) It does not state the legal-status claim in these words, so the answer is +1.","sources":["s6"]},
+    "no-duty-to-obey": {"value":2,"sources":["s6"],"rationale":"The essay says the only obligation its author has a right to assume is to do what he thinks right, that law never made men more just, and that men should be men first and subjects afterward. It states that obligation comes from conscience rather than from a law's status, stated forcefully and central to the essay."},
     "no-fault-divorce": {"value":null,"sources":[],"rationale":""},
     "no-fixed-category-of-women": {"value":null,"sources":[],"rationale":""},
     "no-foreign-bases": {"value":null,"sources":[],"rationale":""},
@@ -424,7 +424,7 @@
     "political-borders-follow-ecosystems": {"value":null,"sources":[],"rationale":""},
     "political-decisions-consensus": {"value":null,"sources":[],"rationale":""},
     "political-elite-corrupt": {"value":null,"sources":[],"rationale":""},
-    "political-violence-legitimate": {"value":-1,"rationale":"The subject's practice is described as nonviolent: \"Tax resistance is one of the oldest nonviolent tactics\" (s9). This does not reject violence in general, so -1.","sources":["s9"]},
+    "political-violence-legitimate": {"value":null,"sources":[],"rationale":""},
     "politics-spiritual-struggle": {"value":null,"sources":[],"rationale":""},
     "pollution-taxes": {"value":null,"sources":[],"rationale":""},
     "pollution-tort-liability": {"value":null,"sources":[],"rationale":""},
@@ -577,7 +577,7 @@
     "socialism-one-country": {"value":null,"sources":[],"rationale":""},
     "socialized-care": {"value":null,"sources":[],"rationale":""},
     "socialized-markets": {"value":null,"sources":[],"rationale":""},
-    "soldiers-refuse-war": {"value":1,"rationale":"Thoreau's essay applauds the individual soldier who refuses an unjust war: \"The soldier is applauded who refuses to serve in an unjust war by those who do not refuse to sustain the unjust government which makes the war\" (s6). The statement covers all wars between states, and the source speaks only of unjust war, so the answer is +1.","sources":["s6"]},
+    "soldiers-refuse-war": {"value":null,"sources":[],"rationale":""},
     "sovereign-above-law": {"value":null,"sources":[],"rationale":""},
     "sovereign-debt-cancellation": {"value":null,"sources":[],"rationale":""},
     "soviet-state-capitalist": {"value":null,"sources":[],"rationale":""},
@@ -588,7 +588,7 @@
     "state-class-instrument": {"value":null,"sources":[],"rationale":""},
     "state-directs-investment": {"value":null,"sources":[],"rationale":""},
     "state-finances-worker-businesses": {"value":null,"sources":[],"rationale":""},
-    "state-harmful": {"value":1,"rationale":"Thoreau's essay names a government that \"governs not at all\" as the ideal, not an immediately abolished state: \"That government is best which governs not at all;\" (s6) Weak support, so +1 only.","sources":["s6"]},
+    "state-harmful": {"value":0,"sources":["s6"],"rationale":"The essay calls the best government one that governs not at all, but only when men are prepared for it. It explicitly rejects no-government men's demand for no government at once, asking instead for a better government now, so the passages lean opposite ways."},
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
     "state-promotes-atheism": {"value":null,"sources":[],"rationale":""},
     "state-strengthens-encirclement": {"value":null,"sources":[],"rationale":""},
@@ -707,5 +707,15 @@
       "url": "https://history.uconn.edu/wp-content/uploads/sites/36/2014/11/Gross_quiet_war.pdf"
     }
   ],
-  "summary": "Tax resistance is the refusal to pay some or all taxes as an open act of opposition to a government, its policies, or the use of tax money. Its best-documented form is war tax resistance, which refuses federal taxes that pay for war or military spending and is usually practised as civil disobedience with the consequences openly accepted. It draws on Thoreau's refusal to pay his poll tax and has pacifist and anarchist strands."
+  "summary": "Tax resistance is the refusal to pay some or all taxes as an open act of opposition to a government, its policies, or the use of tax money. Its best-documented form is war tax resistance, which refuses federal taxes that pay for war or military spending and is usually practised as civil disobedience with the consequences openly accepted. It draws on Thoreau's refusal to pay his poll tax and has pacifist and anarchist strands.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 5,
+      "changed": 4,
+      "nulled": 2
+    }
+  ]
 }
