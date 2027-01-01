@@ -66,14 +66,6 @@
       "usedFor": "Report that Andropov, as KGB chief and Politburo member, pushed for crushing the Czechoslovak reform movement and tipped the balance toward the invasion"
     },
     {
-      "id": "s10",
-      "kind": "reference",
-      "evidence": "action",
-      "title": "KGB Influence on Foreign Policy, Library of Congress Country Study: Soviet Union, ch. 19 (via FAS, irp.fas.org)",
-      "url": "https://irp.fas.org/world/russia/kgb/su0524.htm",
-      "usedFor": "Secondhand report that the KGB favoured the 1968 invasion and that Andropov presumably influenced it; reports he reportedly did not favour the 1979 Afghanistan invasion"
-    },
-    {
       "id": "s11",
       "kind": "scholarly",
       "evidence": "action",
@@ -334,7 +326,7 @@
     "in-work-tax-credits": {"value":null,"sources":[],"rationale":""},
     "income-for-work-not-ownership": {"value":2,"rationale":"Andropov says every citizen \"has the right only to such material boons that correspond to the quantity and quality of his socially useful work, and only to these.\"","sources":["s2"]},
     "independence-needs-economic-change": {"value":null,"sources":[],"rationale":""},
-    "independent-nuclear-deterrent": {"value":1,"rationale":"In his Der Spiegel interview Andropov argues for the USSR's right to \"have our own deterrent force exactly equal in size\" to the British and French forces, a partial fit to a nation holding its own nuclear weapons.","sources":["s14"]},
+    "independent-nuclear-deterrent": {"value":0,"sources":["s14","s3"],"rationale":"The Der Spiegel interview argues the USSR should have its own deterrent force equal in size to the British and French forces, while the April 1983 letter proposes discontinuing production of nuclear weapons and abolishing all stockpiles, so the passages lean opposite ways."},
     "independent-unions": {"value":null,"sources":[],"rationale":""},
     "indigenous-assimilation": {"value":null,"sources":[],"rationale":""},
     "indigenous-internal-justice": {"value":null,"sources":[],"rationale":""},
@@ -354,7 +346,7 @@
     "international-criminal-courts": {"value":null,"sources":[],"rationale":""},
     "internet-shutdowns": {"value":null,"sources":[],"rationale":""},
     "intersecting-oppressions": {"value":null,"sources":[],"rationale":""},
-    "intervene-in-bloc": {"value":1,"rationale":"The 1968 invasion of Czechoslovakia is reported to have come from Andropov pushing \"in favour of crushing the Czechoslovakian reform movement\" (s9), while a KGB profile says the KGB \"probably favored the invasion\" and that he did not always favour military intervention (s10); the reported personal role is mixed.","sources":["s9","s10"]},
+    "intervene-in-bloc": {"value":1,"sources":["s9","s11"],"rationale":"A UK government history blog reports that Andropov pushed the Politburo to crush the 1968 Czechoslovak reform movement by force, and a National Security Archive briefing says his December 1979 memo set off the decision to invade Afghanistan that the Politburo had earlier declined."},
     "islam-incompatible": {"value":null,"sources":[],"rationale":""},
     "jewish-state-israel": {"value":null,"sources":[],"rationale":""},
     "job-guarantee": {"value":null,"sources":[],"rationale":""},
@@ -453,7 +445,7 @@
     "occupational-licensing": {"value":null,"sources":[],"rationale":""},
     "office-by-exam": {"value":null,"sources":[],"rationale":""},
     "offices-by-lottery": {"value":null,"sources":[],"rationale":""},
-    "one-party-rule": {"value":2,"rationale":"In his June 1983 plenum speech Andropov calls for \"a further enhancement of the Party's leading role\" and describes no competing party; no contrary record was found in the sources.","sources":["s2"]},
+    "one-party-rule": {"value":2,"sources":["s2"],"rationale":"Andropov says the tasks facing the country will require a further enhancement of the Party's leading role, in a speech that describes no party other than the CPSU."},
     "one-spouse-at-a-time": {"value":null,"sources":[],"rationale":""},
     "online-anonymity": {"value":null,"sources":[],"rationale":""},
     "online-participation": {"value":null,"sources":[],"rationale":""},
@@ -730,5 +722,15 @@
     "youth-equal-civil-rights": {"value":null,"sources":[],"rationale":""}
   },
   "role": "Soviet General Secretary of the Communist Party of the Soviet Union (1982–1984); KGB chairman (1967–1982); ambassador to Hungary (1954–1957)",
-  "summary": "Soviet Communist leader whose record includes the KGB's campaign against dissidents and Soviet military interventions in Hungary, Czechoslovakia and Afghanistan, which he backed or helped carry out. As General Secretary his published speeches defend the one-party Communist state, the state-owned planned economy and pay by useful work, and he pressed a labour-discipline campaign."
+  "summary": "Soviet Communist leader whose record includes the KGB's campaign against dissidents and Soviet military interventions in Hungary, Czechoslovakia and Afghanistan, which he backed or helped carry out. As General Secretary his published speeches defend the one-party Communist state, the state-owned planned economy and pay by useful work, and he pressed a labour-discipline campaign.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 14,
+      "changed": 3,
+      "nulled": 0
+    }
+  ]
 }
