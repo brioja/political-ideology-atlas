@@ -77,7 +77,7 @@
     "automation-leaves-most-without-work": {"value":null,"sources":[],"rationale":""},
     "avoid-deficit-stimulus": {"value":null,"sources":[],"rationale":""},
     "ban-alcohol-sales": {"value":null,"sources":[],"rationale":""},
-    "ban-cartels": {"value":-1,"rationale":"He expressly defended the African Company’s exclusive trading rights and opposed interlopers (p.324).","sources":["s2"]},
+    "ban-cartels": {"value":null,"sources":[],"rationale":""},
     "ban-cattle-slaughter": {"value":null,"sources":[],"rationale":""},
     "ban-extremist-parties": {"value":null,"sources":[],"rationale":""},
     "ban-interest": {"value":null,"sources":[],"rationale":""},
@@ -195,7 +195,7 @@
     "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
-    "equal-moral-worth": {"value":-2,"rationale":"His will transferred enslaved Africans as property; his official letters supported their recapture (appendix II; p.328).","sources":["s2"]},
+    "equal-moral-worth": {"value":-2,"sources":["s2"],"rationale":"The will leaves ten able working negroes, as property, to Morgan Byndloss when he reaches 21, alongside two mules or horses."},
     "equal-outcomes": {"value":null,"sources":[],"rationale":""},
     "equal-parenting": {"value":null,"sources":[],"rationale":""},
     "ethnic-nation": {"value":null,"sources":[],"rationale":""},
@@ -657,6 +657,14 @@
       "kind": "nulling",
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-11",
+      "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 2,
+      "changed": 1,
       "nulled": 1
     }
   ],
