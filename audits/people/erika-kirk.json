@@ -45,15 +45,6 @@
       "author": "CBS News / Bari Weiss (moderator)",
       "url": "https://www.youtube.com/watch?v=DrxaGpaKMuc",
       "usedFor": "Her answers on political violence, her husband's speech, careers versus motherhood, and forgiveness"
-    },
-    {
-      "id": "s7",
-      "kind": "reference",
-      "evidence": "words",
-      "title": "Where Turning Point USA's Erika Kirk stands on gender roles, marriage and motherhood, The 19th, September 2025",
-      "author": "The 19th (quoting her eulogy, her Young Women's Leadership Summit speech of June 2025 and her New York Times interview)",
-      "url": "https://19thnews.org/2025/09/turning-point-usa-erika-kirk-views-gender-roles-marriage-motherhood/",
-      "usedFor": "Her quoted words on Ephesians 5 marriage, biblical womanhood, wives as helpers and motherhood."
     }
   ],
   "answers": {
@@ -183,7 +174,7 @@
     "discourage-race-mixing": {"value":null,"sources":[],"rationale":""},
     "disparate-impact-discrimination": {"value":null,"sources":[],"rationale":""},
     "disputed-territory-plebiscite": {"value":null,"sources":[],"rationale":""},
-    "distinct-gender-roles": {"value":2,"rationale":"At the June 2025 Young Women's Leadership Summit she called for the 'revival of Biblical womanhood' with separate, complementary roles, described her 'Ephesians 5' marriage ('I knew my expectations and role, and he knew his'), and in her eulogy told wives they are their husbands' helpers and mothers that motherhood is their most important ministry.","sources":["s7"]},
+    "distinct-gender-roles": {"value":null,"sources":[],"rationale":""},
     "distribute-by-need": {"value":null,"sources":[],"rationale":""},
     "distribution-by-process": {"value":null,"sources":[],"rationale":""},
     "diversity-weakens-cohesion": {"value":null,"sources":[],"rationale":""},
@@ -457,7 +448,7 @@
     "promulgated-standing-laws": {"value":null,"sources":[],"rationale":""},
     "pronatalist-incentives": {"value":null,"sources":[],"rationale":""},
     "property-franchise": {"value":null,"sources":[],"rationale":""},
-    "property-fundamental": {"value":1,"rationale":"In her Hillsdale commencement address she listed \"the right to property\" among the freedoms that make the country worth loving and defending, without saying how hard it should be to override.","sources":["s3"]},
+    "property-fundamental": {"value":null,"sources":[],"rationale":""},
     "property-sabotage-justified": {"value":null,"sources":[],"rationale":""},
     "property-serves-common-good": {"value":null,"sources":[],"rationale":""},
     "proportional-representation": {"value":null,"sources":[],"rationale":""},
@@ -617,7 +608,7 @@
     "totalitarianisms-equivalent": {"value":null,"sources":[],"rationale":""},
     "trade-labor-env-standards": {"value":null,"sources":[],"rationale":""},
     "trade-surplus": {"value":null,"sources":[],"rationale":""},
-    "traditional-family": {"value":2,"rationale":"In her memorial speech she called reviving the American family the greatest cause of her husband's life, praised \"God's design for marriage\" and urged young people to live it out; she adopted his mission as her own.","sources":["s1"]},
+    "traditional-family": {"value":2,"sources":["s1"],"rationale":"In her memorial speech she calls reviving the American family the greatest cause of Charlie's life and describes his telling young people about God's vision for marriage; she says his mission is now hers."},
     "treaties-binding": {"value":null,"sources":[],"rationale":""},
     "troops-home-from-abroad": {"value":null,"sources":[],"rationale":""},
     "turn-back-illegal-migrants": {"value":null,"sources":[],"rationale":""},
@@ -674,6 +665,14 @@
       "reviewer": "scripts/inference-to-null.js",
       "reviewedAt": "2026-10-30",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 5,
+      "changed": 1,
+      "nulled": 2
     }
   ],
   "rules": 8,
