@@ -19,15 +19,6 @@
       "url": "https://www.thelist.com/1712382/dick-van-dyke-morbidly-funny-take-donald-trump-election-win",
       "usedFor": "His 2016 CNN remarks on Trump and war and 2020 video on democracy, quoted",
       "evidence": "words"
-    },
-    {
-      "id": "s5",
-      "kind": "reference",
-      "evidence": "words",
-      "title": "Dick Van Dyke, reading Rod Serling's words, endorses Kamala Harris (Forward)",
-      "author": "The Forward",
-      "url": "https://forward.com/fast-forward/671347/",
-      "usedFor": "Report of his November 2024 TikTok endorsing Harris, reading Rod Serling's words from a speech he delivered on 31 May 1964, including the passage on prejudice and suspicion."
     }
   ],
   "answers": {
@@ -452,7 +443,7 @@
     "racial-oppression-before-sexism": {"value":null,"sources":[],"rationale":""},
     "racial-pride": {"value":null,"sources":[],"rationale":""},
     "racial-segregation-law": {"value":null,"sources":[],"rationale":""},
-    "racial-superiority": {"value":-2,"rationale":"In a 1964 civil rights speech that he delivered and later recited in a 2024 video, he says: \"To those who tell us the inequality of the human animal is a necessary evil, we must respond by simply saying that first, it is evil, but not necessary.\"","sources":["s3","s5"]},
+    "racial-superiority": {"value":-1,"sources":["s3"],"rationale":"In a 1964 civil rights speech he delivered and later recited in a 2024 video, Van Dyke calls the inequality of the human animal evil and not necessary. The passage does not name races, so it disagrees with the statement without addressing racial superiority directly, which supports -1 rather than -2."},
     "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
     "raise-minimum-wage": {"value":null,"sources":[],"rationale":""},
     "reason-over-faith": {"value":null,"sources":[],"rationale":""},
@@ -652,5 +643,15 @@
       "auditedAt": "2026-12-09"
     }
   ],
-  "summary": "Actor, comedian and dancer best known for The Dick Van Dyke Show and Mary Poppins. He has no political office or voting record in the sources reviewed. His public political statements are endorsements of Democratic candidates (Bernie Sanders in 2016 and 2020, Kamala Harris in 2024) and criticism of Donald Trump, plus a 1964 civil rights speech he has since recited."
+  "summary": "Actor, comedian and dancer best known for The Dick Van Dyke Show and Mary Poppins. He has no political office or voting record in the sources reviewed. His public political statements are endorsements of Democratic candidates (Bernie Sanders in 2016 and 2020, Kamala Harris in 2024) and criticism of Donald Trump, plus a 1964 civil rights speech he has since recited.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 0,
+      "changed": 1,
+      "nulled": 0
+    }
+  ]
 }
