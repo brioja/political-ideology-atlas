@@ -334,7 +334,7 @@
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
     "military-organisation-revolutionary-party": {"value":null,"sources":[],"rationale":""},
     "military-superiority": {"value":null,"sources":[],"rationale":""},
-    "minority-assimilation": {"value":-2,"rationale":"s1: \"Pachuco transmits a set of values which runs counter to the accepted social order and tends to isolate the users from the type of social contacts which would assist their assimilation into American life.\"; s3: \"the creation of an oppositional, rather than assimilationist, Chicano cultural identity.\".","sources":["s1","s3"]},
+    "minority-assimilation": {"value":-1,"sources":["s1"],"rationale":"Barker describes the argot's users as rejecting some conventional Mexican and American values, and its values as running counter to the accepted social order and tending to isolate users from assimilation into American life. He states no view on what society should aim for, so the lean is a mild disagreement, not the strong one the draft gave."},
     "minority-conspiracy": {"value":null,"sources":[],"rationale":""},
     "minority-language-support": {"value":null,"sources":[],"rationale":""},
     "minority-territorial-autonomy": {"value":null,"sources":[],"rationale":""},
@@ -766,6 +766,16 @@
       ],
       "group": "minorities-assimilate",
       "addedAs": "minority-assimilation"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 1,
+      "changed": 1,
+      "nulled": 0
     }
   ]
 }
