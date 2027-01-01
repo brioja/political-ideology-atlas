@@ -100,7 +100,7 @@
     "church-by-bishops": {"value":null,"sources":[],"rationale":""},
     "citizens-assembly": {"value":null,"sources":[],"rationale":""},
     "citizenship-by-descent": {"value":null,"sources":[],"rationale":""},
-    "civil-disobedience-accept-penalty": {"value":1,"rationale":"Chandhoke, in her account of civil disobedience drawn from Gandhi: \"we have the right to protest against a specific law that we are convinced is unjust\" and \"Therefore, we must readily accept punishment with good grace\" (s4). The position is stated in the source's own voice, but it appears in a chapter on revolutionary violence, so it is the only defining-source statement on this point and rests on one source.","sources":["s4"]},
+    "civil-disobedience-accept-penalty": {"value":null,"sources":[],"rationale":""},
     "civil-marriage": {"value":null,"sources":[],"rationale":""},
     "civilians-legitimate-targets": {"value":null,"sources":[],"rationale":""},
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
@@ -123,7 +123,7 @@
     "competition-drives-progress": {"value":null,"sources":[],"rationale":""},
     "confederal-coordination": {"value":null,"sources":[],"rationale":""},
     "conscription": {"value":null,"sources":[],"rationale":""},
-    "consent-of-governed": {"value":1,"rationale":"The IEP's democratic tradition is \"inherently critical of any political order that is not built on the principles of consent and trust\" (s1), so +1 that authority needs consent.","sources":["s1"]},
+    "consent-of-governed": {"value":0,"sources":["s1","s3"],"rationale":"The democratic tradition is critical of any political order not built on consent and trust (s1), but Arendt says the theory of popular consent as a prerequisite of lawful government could no longer be adequate in revolutionary conditions (s3), so the sources split."},
     "constituent-assembly": {"value":null,"sources":[],"rationale":""},
     "constitution-recognises-indigenous-nations": {"value":null,"sources":[],"rationale":""},
     "constitutional-jury-trial": {"value":null,"sources":[],"rationale":""},
@@ -550,7 +550,7 @@
     "slavery-not-civil-war-cause": {"value":null,"sources":[],"rationale":""},
     "slavery-reparations": {"value":null,"sources":[],"rationale":""},
     "small-step-social-reform": {"value":null,"sources":[],"rationale":""},
-    "smash-state-machine": {"value":0,"rationale":"The IEP's anarchist tradition says \"it is above all the institution of the state that has to be destroyed\" (s1). The democratic tradition, following Kant, uses existing state institutions as the lever of \"complete revolution\" and does not abolish them (s1). The sources point both ways, so 0.","sources":["s1"]},
+    "smash-state-machine": {"value":0,"sources":["s1"],"rationale":"The anarchist tradition holds that the state's institutions must be destroyed (s1). Condorcet understands the new order as a reconfiguration of parts of the old, and Engels holds that radical revolutionary breaks are inconceivable (s1), so the sources split."},
     "social-market-economy": {"value":null,"sources":[],"rationale":""},
     "socialism-needs-revolutionary-war": {"value":null,"sources":[],"rationale":""},
     "socialism-needs-workers-power": {"value":null,"sources":[],"rationale":""},
@@ -658,6 +658,16 @@
       "title": "On Revolution (Hannah Arendt)",
       "url": "https://archive.org/details/OnRevolution",
       "note": "Arendt's comparative account of the American and French revolutions and of the council system, read as the scholarly core of the concept."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 6,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
