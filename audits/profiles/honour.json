@@ -309,7 +309,7 @@
     "legalize-sex-work": {"value":null,"sources":[],"rationale":""},
     "limit-campaign-donations": {"value":null,"sources":[],"rationale":""},
     "limit-growth": {"value":null,"sources":[],"rationale":""},
-    "limit-guns": {"value":-1,"rationale":"s2 (Nisbett et al. 1996) reports Cohen (1996) arguing that culture-of-honor norms are embodied in laws, \"as reflected in looser gun control laws\". This is a description of southern laws the source links to honour norms, not a direct statement of the subject's programme, so the answer is a weak -1.","sources":["s2"]},
+    "limit-guns": {"value":null,"sources":[],"rationale":""},
     "limit-population": {"value":null,"sources":[],"rationale":""},
     "local-essentials-public": {"value":null,"sources":[],"rationale":""},
     "local-production": {"value":null,"sources":[],"rationale":""},
@@ -362,7 +362,7 @@
     "nature-as-capital": {"value":null,"sources":[],"rationale":""},
     "nature-intrinsic-value": {"value":null,"sources":[],"rationale":""},
     "negative-income-tax": {"value":null,"sources":[],"rationale":""},
-    "never-kill-self-defence": {"value":-2,"rationale":"s2 (Nisbett et al. 1996) reports that approval of violence in the South was limited to self-protection and affront, and that \"A man has the right to kill to defend his house\" was endorsed more by southern white males, a finding the authors tie to culture-of-honor norms. The item is about defending one's home, but it is a stated endorsement of killing in defence, which the statement denies.","sources":["s2"]},
+    "never-kill-self-defence": {"value":-1,"sources":["s2"],"rationale":"s2 reports that southern white males were more willing than others to endorse killing to defend one's house, and ties that approval to culture-of-honor norms. The finding is comparative and about one item, so it supports only a moderate disagreement, not a strong one."},
     "night-watchman-state": {"value":null,"sources":[],"rationale":""},
     "no-bailouts": {"value":null,"sources":[],"rationale":""},
     "no-business-privileges": {"value":null,"sources":[],"rationale":""},
@@ -775,5 +775,15 @@
       ]
     }
   ],
-  "notes": "Statement answers come from s1, s2, s3 and s6 only. Every statement in the file was checked against the honour sources. Most (economy, technology, government and so on) have no honour-specific content in the sources and are left unanswered: silence, not 0. Statements the sources touch only indirectly (distinct gender roles in law, equal conscription, duties before rights, filial duty, restoring past order, women's dress, equal rights before the law, criminalising homosexuality, war and self-defence, gun laws beyond s2's description) are left unanswered: the sources state no position on the law or the question asked. Only patriarchy-structural, premarital-sex, initiating-nondefensive-force-unjustified, never-kill-self-defence and limit-guns are answered; limit-guns is weak (-1) because s2 describes the laws rather than stating a position. The local Honour books in ideology-books/honour are not relevant: all are WWI rolls of honour or a festschrift. s2's Pitt-Rivers quote (1968) is cited through s2, not as an independent source. The Wayback copy of the 1996 article (s2) is used because the direct GVSU URL returned 404. The ojp.gov and ncjrs.gov pages (saved) contain navigation text only and are not cited. A WebSearch snippet on honour culture (not opened) and Dafoe & Caughey (2016) on honour and war (search results only) are not used. keyFigures and keyWorks are empty: no person or work is presented by the defining sources as honour's thought, and Pitt-Rivers's 1997 lecture is not made canonical by s2, s3 or s6."
+  "notes": "Statement answers come from s1, s2, s3 and s6 only. Every statement in the file was checked against the honour sources. Most (economy, technology, government and so on) have no honour-specific content in the sources and are left unanswered: silence, not 0. Statements the sources touch only indirectly (distinct gender roles in law, equal conscription, duties before rights, filial duty, restoring past order, women's dress, equal rights before the law, criminalising homosexuality, war and self-defence, gun laws beyond s2's description) are left unanswered: the sources state no position on the law or the question asked. Only patriarchy-structural, premarital-sex, initiating-nondefensive-force-unjustified, never-kill-self-defence and limit-guns are answered; limit-guns is weak (-1) because s2 describes the laws rather than stating a position. The local Honour books in ideology-books/honour are not relevant: all are WWI rolls of honour or a festschrift. s2's Pitt-Rivers quote (1968) is cited through s2, not as an independent source. The Wayback copy of the 1996 article (s2) is used because the direct GVSU URL returned 404. The ojp.gov and ncjrs.gov pages (saved) contain navigation text only and are not cited. A WebSearch snippet on honour culture (not opened) and Dafoe & Caughey (2016) on honour and war (search results only) are not used. keyFigures and keyWorks are empty: no person or work is presented by the defining sources as honour's thought, and Pitt-Rivers's 1997 lecture is not made canonical by s2, s3 or s6.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 3,
+      "changed": 1,
+      "nulled": 1
+    }
+  ]
 }
