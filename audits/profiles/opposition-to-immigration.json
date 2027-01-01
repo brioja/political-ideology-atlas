@@ -317,7 +317,7 @@
     "limit-campaign-donations": {"value":null,"sources":[],"rationale":""},
     "limit-growth": {"value":null,"sources":[],"rationale":""},
     "limit-guns": {"value":null,"sources":[],"rationale":""},
-    "limit-population": {"value":1,"rationale":"Senator Byrd says the bill \"will Increase the problems of the expanding American population,\" and that admissions add \"to the population\" in cities where immigrants settle. His concern is population growth from immigration, not population growth in general, so the value is 1.","sources":["s9"]},
+    "limit-population": {"value":1,"sources":["s9"],"rationale":"A 1965 Senate speech opposing the bill calls how to check the population explosion one of the crying issues of the day; Byrd's concern is population added by immigration."},
     "local-essentials-public": {"value":null,"sources":[],"rationale":""},
     "local-production": {"value":null,"sources":[],"rationale":""},
     "local-veto-new-housing": {"value":null,"sources":[],"rationale":""},
@@ -443,7 +443,7 @@
     "profit-exploitation": {"value":null,"sources":[],"rationale":""},
     "prohibit-child-medical-transition": {"value":null,"sources":[],"rationale":""},
     "promote-democracy-abroad": {"value":null,"sources":[],"rationale":""},
-    "promote-ethnic-return-migration": {"value":1,"rationale":"Mudde says the populist radical right's goal is an ethnocracy, achieved by \"closing the borders to immigrants and giving non-natives a choice between assimilation and repatriation.\" Repatriation is offered as an option for non-natives, not as a state-run programme for citizens, so the value is 1.","sources":["s8"]},
+    "promote-ethnic-return-migration": {"value":1,"sources":["s8"],"rationale":"Mudde says non-natives unwilling to assimilate must be expelled to the country they or their ancestors came from; the passage does not say whether citizens are included."},
     "promulgated-standing-laws": {"value":null,"sources":[],"rationale":""},
     "pronatalist-incentives": {"value":null,"sources":[],"rationale":""},
     "property-franchise": {"value":null,"sources":[],"rationale":""},
@@ -703,6 +703,14 @@
       "reviewer": "claude-sonnet-5-5",
       "reviewedAt": "2026-11-24",
       "nulled": 213
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 7,
+      "changed": 2,
+      "nulled": 0
     }
   ],
   "passes": [
