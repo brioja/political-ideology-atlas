@@ -146,7 +146,7 @@
     "discourage-race-mixing": {"value":null,"sources":[],"rationale":""},
     "disparate-impact-discrimination": {"value":null,"sources":[],"rationale":""},
     "disputed-territory-plebiscite": {"value":null,"sources":[],"rationale":""},
-    "distinct-gender-roles": {"value":1,"rationale":"The SEP describes a Neo-Confucian order with gendered roles, where \"women as passive, men as active\", and says Neo-Confucianism regulated \"family hierarchy and gender roles\". The roles described are ritual and family roles rather than public roles, so the score is +1, not higher.","sources":["s1"]},
+    "distinct-gender-roles": {"value":1,"sources":["s1"],"rationale":"The SEP says Neo-Confucian rites 'became legal mandates' in the Chosŏn code, and that the capping rite symbolised a man's active role in governance while women were placed in obedience and domesticity, so the law reflected different roles for each sex; +1 as the roles are stated as norms, not forcefully."},
     "distribute-by-need": {"value":null,"sources":[],"rationale":""},
     "distribution-by-process": {"value":null,"sources":[],"rationale":""},
     "diversity-weakens-cohesion": {"value":null,"sources":[],"rationale":""},
@@ -409,7 +409,7 @@
     "precautionary-principle": {"value":null,"sources":[],"rationale":""},
     "premarital-sex": {"value":null,"sources":[],"rationale":""},
     "preserve-contested-monuments": {"value":null,"sources":[],"rationale":""},
-    "preserve-national-culture": {"value":1,"rationale":"Chung presents Confucianism as \"a living tradition in South Korea\" and links Confucian values to Korean identity throughout. The book describes and defends the tradition's continuing role rather than stating a policy, so +1.","sources":["s2"]},
+    "preserve-national-culture": {"value":null,"sources":[],"rationale":""},
     "press-owned-by-wealth": {"value":null,"sources":[],"rationale":""},
     "price-controls-essentials": {"value":null,"sources":[],"rationale":""},
     "price-controls-fight-inflation": {"value":null,"sources":[],"rationale":""},
@@ -506,7 +506,7 @@
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
     "right-to-secede": {"value":null,"sources":[],"rationale":""},
     "rights-where-you-live": {"value":null,"sources":[],"rationale":""},
-    "rule-by-example": {"value":1,"rationale":"Chung says Confucian ethics prefers benevolent sage-rule to despotic rule, and that Korean attitudes link politics and morality to the state's \"exemplary leadership\". The SEP calls the king \"a paragon of Confucian morality and humanity\". The SEP also says rites were codified into law, so the score is only +1.","sources":["s1","s2"]},
+    "rule-by-example": {"value":0,"sources":["s1","s2"],"rationale":"The SEP says Chosŏn rites 'became legal mandates' enforced with penalties, so the state relied on law, while the SEP and Chung present the king's and ruler's moral example as central. Passages lean opposite ways on the question, so 0."},
     "ruling-class-consent": {"value":null,"sources":[],"rationale":""},
     "rural-life-healthier": {"value":null,"sources":[],"rationale":""},
     "sacred-nation": {"value":null,"sources":[],"rationale":""},
@@ -528,7 +528,7 @@
     "sex-ed-in-schools": {"value":null,"sources":[],"rationale":""},
     "sex-socially-constructed": {"value":null,"sources":[],"rationale":""},
     "shared-human-nature": {"value":null,"sources":[],"rationale":""},
-    "shared-marital-authority": {"value":1,"rationale":"Chung reports that \"the wife has much more decision-making power in relation to all family matters\" and that women's status has improved substantially. This is his description of recent change, which he presents favourably, so +1.","sources":["s2"]},
+    "shared-marital-authority": {"value":0,"sources":["s1","s2"],"rationale":"The SEP describes the Neo-Confucian ritual and family order as placing women in a passive, subordinate position, against equal marital authority; Chung reports that wives now have much more decision-making power and that women's status has improved, which leans the other way. Two passages lean opposite ways, so 0."},
     "shared-state-rival-peoples": {"value":null,"sources":[],"rationale":""},
     "shut-down-tax-havens": {"value":null,"sources":[],"rationale":""},
     "simple-living": {"value":null,"sources":[],"rationale":""},
@@ -664,6 +664,16 @@
           "quote": "Yi Yulgok and his Contributions to Korean Confucianism"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 17,
+      "changed": 3,
+      "nulled": 1
     }
   ]
 }
