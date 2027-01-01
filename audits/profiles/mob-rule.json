@@ -134,7 +134,7 @@
     "corporatist-bargaining": {"value":null,"sources":[],"rationale":""},
     "correct-racial-injustice": {"value":null,"sources":[],"rationale":""},
     "country-wealth-only-from-land": {"value":null,"sources":[],"rationale":""},
-    "courts-bound-by-majority": {"value":1,"rationale":"Hasanović calls ochlocracy democracy \"spoiled by demagoguery, tyranny of the majority, and the rule of passion over reason\" (section \"Ochlocracy as civil society\").","sources":["s1"]},
+    "courts-bound-by-majority": {"value":-1,"sources":["s1"],"rationale":"The source lists tyranny of the majority among the ways democracy is spoiled and calls ochlocracy a type of tyranny, so it disagrees with leaving majority decisions unconstrained. It does not discuss courts or other institutions."},
     "creationism-in-schools": {"value":null,"sources":[],"rationale":""},
     "criminalize-genocide-denial": {"value":null,"sources":[],"rationale":""},
     "criminalize-homosexuality": {"value":null,"sources":[],"rationale":""},
@@ -207,7 +207,7 @@
     "exit-over-voice": {"value":null,"sources":[],"rationale":""},
     "expand-fossil-fuels": {"value":null,"sources":[],"rationale":""},
     "expand-nuclear": {"value":null,"sources":[],"rationale":""},
-    "experts-over-public": {"value":-1,"rationale":"Hasanović defines ochlocracy as \"to express contempt for the rule of vulgus\" and calls the vulgus \"an illiterate political mass liable to demagogues\" (section \"Ochlocracy as civil society\"); Padilla Gálvez says ochlocratic parties aim at the votes of \"politically less educated citizens\".","sources":["s1","s2"]},
+    "experts-over-public": {"value":null,"sources":[],"rationale":""},
     "extrajudicial-killing": {"value":null,"sources":[],"rationale":""},
     "family-wage": {"value":null,"sources":[],"rationale":""},
     "farm-price-support": {"value":null,"sources":[],"rationale":""},
@@ -416,7 +416,7 @@
     "political-borders-follow-ecosystems": {"value":null,"sources":[],"rationale":""},
     "political-decisions-consensus": {"value":null,"sources":[],"rationale":""},
     "political-elite-corrupt": {"value":null,"sources":[],"rationale":""},
-    "political-violence-legitimate": {"value":-2,"rationale":"Polybius says democracy becomes mob-rule \"by its violence and contempt of law\" (Histories, Book VI), and Steelman calls mob violence \"a national and not a sectional crime\" (Introduction, p. 2 ff.), so the sources treat mob violence as a fault, not a legitimate means.","sources":["s3","s4"]},
+    "political-violence-legitimate": {"value":-1,"sources":["s4","s3"],"rationale":"The sources call mob violence a crime and a sign of degenerate democracy. They do not address political violence in general, so the position is a mild disagreement, not a strong one."},
     "politics-spiritual-struggle": {"value":null,"sources":[],"rationale":""},
     "pollution-taxes": {"value":null,"sources":[],"rationale":""},
     "pollution-tort-liability": {"value":null,"sources":[],"rationale":""},
@@ -543,7 +543,7 @@
     "self-ownership": {"value":null,"sources":[],"rationale":""},
     "self-reliance-over-aid": {"value":null,"sources":[],"rationale":""},
     "separate-church-state": {"value":null,"sources":[],"rationale":""},
-    "separated-powers": {"value":-1,"rationale":"Polybius says that in the mob-governed constitutions he names \"a mob manages everything on its own unfettered impulse\" (Histories, Book VI).","sources":["s4"]},
+    "separated-powers": {"value":1,"sources":["s4"],"rationale":"Polybius states that a constitution resting on one power is unstable and that each power should be checked by the others so that no one part outweighs the rest (Histories, Book VI)."},
     "settler-state-colonial": {"value":null,"sources":[],"rationale":""},
     "sex-ed-in-schools": {"value":null,"sources":[],"rationale":""},
     "sex-socially-constructed": {"value":null,"sources":[],"rationale":""},
@@ -697,6 +697,16 @@
           "how": "grep for ochlocra and mob rule: passing mentions in Arendt and others, no encyclopedia entry"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 3,
+      "nulled": 1
     }
   ]
 }
