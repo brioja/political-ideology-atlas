@@ -9,14 +9,6 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Defensive_democracy",
   "sources": [
     {
-      "id": "s1",
-      "kind": "reference",
-      "title": "Defensive democracy",
-      "author": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Defensive_democracy",
-      "usedFor": "Name, redirects and the article's own account of the concept (not used for answers)."
-    },
-    {
       "id": "s2",
       "kind": "primary",
       "title": "Militant Democracy and Fundamental Rights, I",
@@ -178,7 +170,7 @@
     "delink-world-market": {"value":null,"rationale":"","sources":[]},
     "democracy-becomes-oligarchy": {"value":null,"rationale":"","sources":[]},
     "democracy-best": {"value":null,"rationale":"","sources":[]},
-    "democracy-is-procedure": {"value":-1,"rationale":"Loewenstein rejects the formalism of the rule of law that under formal equality fails to exclude parties that deny its rules (s2 p.430). Fair elections alone are not enough on his account, but he does not discuss elections directly, so -1.","sources":["s2"]},
+    "democracy-is-procedure": {"value":null,"sources":[],"rationale":""},
     "democracy-needs-political-clash": {"value":null,"rationale":"","sources":[]},
     "democratic-peace": {"value":null,"rationale":"","sources":[]},
     "dense-cities": {"value":null,"rationale":"","sources":[]},
@@ -416,7 +408,7 @@
     "parliament-supreme": {"value":null,"rationale":"","sources":[]},
     "parliamentary-road-socialism": {"value":null,"rationale":"","sources":[]},
     "participatory-democracy": {"value":null,"rationale":"","sources":[]},
-    "party-commands-army": {"value":-1,"rationale":"Capoccia says the military structures are protected from extremist influence (s5 p.435), and Loewenstein prohibits party militias and party armies (s4 p.649-650). Neither source says in words that a ruling party must not command the army, so -1 rather than -2.","sources":["s5","s4"]},
+    "party-commands-army": {"value":null,"sources":[],"rationale":""},
     "party-controls-media": {"value":null,"rationale":"","sources":[]},
     "party-discipline-binding": {"value":null,"rationale":"","sources":[]},
     "party-own-road": {"value":null,"rationale":"","sources":[]},
@@ -685,6 +677,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 5,
+      "changed": 0,
+      "nulled": 2
     }
   ],
   "passes": [
