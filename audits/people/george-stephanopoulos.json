@@ -5,17 +5,7 @@
   "auditor": "claude-haiku-5-5",
   "rules": 8,
   "wikipedia": "https://en.wikipedia.org/wiki/George_Stephanopoulos",
-  "sources": [
-    {
-      "id": "s1",
-      "kind": "primary",
-      "evidence": "words",
-      "title": "Interview with George Stephanopoulos, FRONTLINE, The Clinton Years (part 1: 1993)",
-      "author": "George Stephanopoulos",
-      "url": "https://www.pbs.org/wgbh/pages/frontline/shows/clinton/interviews/stephanopoulos3.html",
-      "usedFor": "his account of the 1993 deficit-reduction debate and health care effort"
-    }
-  ],
+  "sources": [],
   "answers": {
     "abolish-armed-forces": {"value":null,"sources":[],"rationale":""},
     "abolish-central-banks": {"value":null,"sources":[],"rationale":""},
@@ -107,7 +97,7 @@
     "constitutional-jury-trial": {"value":null,"sources":[],"rationale":""},
     "consumerism-harmful": {"value":null,"sources":[],"rationale":""},
     "cooperative-communities": {"value":null,"sources":[],"rationale":""},
-    "corporate-influence": {"value":1,"rationale":"In the same interview he lists \"Taking on the lobbyists\" among the Clinton agenda items and says \"There are some good ideas in there\", though he says too much time on the wider agenda got in the way.","sources":["s1"]},
+    "corporate-influence": {"value":null,"sources":[],"rationale":""},
     "corporatist-bargaining": {"value":null,"sources":[],"rationale":""},
     "correct-racial-injustice": {"value":null,"sources":[],"rationale":""},
     "country-wealth-only-from-land": {"value":null,"sources":[],"rationale":""},
@@ -288,7 +278,7 @@
     "legalize-sex-work": {"value":null,"sources":[],"rationale":""},
     "limit-campaign-donations": {"value":null,"sources":[],"rationale":""},
     "limit-growth": {"value":null,"sources":[],"rationale":""},
-    "limit-guns": {"value":1,"rationale":"In his FRONTLINE interview he calls the assault weapons ban one of the \"hard fights\" Clinton took on and says the White House's opponents were \"using his good fights against him\"; he does not address gun ownership in general.","sources":["s1"]},
+    "limit-guns": {"value":null,"sources":[],"rationale":""},
     "limit-population": {"value":null,"sources":[],"rationale":""},
     "local-essentials-public": {"value":null,"sources":[],"rationale":""},
     "local-production": {"value":null,"sources":[],"rationale":""},
@@ -648,6 +638,16 @@
           "how": "grep of reference/text for the author's name found no copy; the BookBrowse excerpt shows only the introduction (no positions)"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 0,
+      "changed": 0,
+      "nulled": 2
     }
   ]
 }
