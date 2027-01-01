@@ -183,7 +183,7 @@
     "democracy-becomes-oligarchy": {"value":null,"sources":[],"rationale":""},
     "democracy-best": {"value":null,"sources":[],"rationale":""},
     "democracy-is-procedure": {"value":null,"sources":[],"rationale":""},
-    "democracy-needs-political-clash": {"value":0,"rationale":"The sources lean in opposite directions. Carbone says the movement was devised to avoid \"the kind of exclusionary politics fostered by multiparty competition in ethnically divided societies\", and that \"political parties and the ethnic and religious antagonisms they promote had been the reason for Uganda’s political violence and chronic instability\"; Katalikawe says parties \"were sectarian and as such were inimical to national unity and political stability\". Riegner and Stacey, by contrast, say that \"In order to encourage effective opposition politics, the constitution could foresee some special rights for these opposition members\", so a non-partisan system still needs an organised opposition.","sources":["s1","s2","s5"]},
+    "democracy-needs-political-clash": {"value":0,"sources":["s2","s5","s1"],"rationale":"Carbone says the Movement was devised to avoid the exclusionary politics of multiparty competition, and Katalikawe reports parties as sectarian and inimical to national unity; Riegner and Stacey say the constitution could give special rights to opposition members to encourage effective opposition politics. The rationale's claim that a non-partisan system 'still needs an organised opposition' is not in the source, which says opposition is hard to identify in such a system."},
     "democratic-peace": {"value":null,"sources":[],"rationale":""},
     "dense-cities": {"value":null,"sources":[],"rationale":""},
     "destroy-worshipped-objects": {"value":null,"sources":[],"rationale":""},
@@ -421,7 +421,7 @@
     "open-government-data": {"value":null,"sources":[],"rationale":""},
     "open-lgbt-military-service": {"value":null,"sources":[],"rationale":""},
     "opposition-only-legal-channels": {"value":null,"sources":[],"rationale":""},
-    "organic-representation": {"value":-1,"rationale":"Non-partisan democracy holds elections strictly between individuals, not organised groups, so representation by organised social groups in place of parties contradicts its individual-merit basis (Riegner and Stacey).","sources":["s1"]},
+    "organic-representation": {"value":-1,"sources":["s2","s5"],"rationale":"Carbone and Katalikawe describe the Movement's elections as contests of individuals on individual merit, not of political organisations or sectarian (group) bases. Riegner and Stacey say nothing on the basis of representation, so they are no longer cited for it."},
     "paid-care-work": {"value":null,"sources":[],"rationale":""},
     "parents-choose-intersex-surgery": {"value":null,"sources":[],"rationale":""},
     "parliament-supreme": {"value":null,"sources":[],"rationale":""},
@@ -734,6 +734,16 @@
           "where": "Katalikawe, section on the Movement system (file line 161)"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 5,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
