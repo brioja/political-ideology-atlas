@@ -321,7 +321,7 @@
     "military-organisation-revolutionary-party": {"value":null,"sources":[],"rationale":""},
     "military-superiority": {"value":null,"sources":[],"rationale":""},
     "minority-assimilation": {"value":null,"sources":[],"rationale":""},
-    "minority-conspiracy": {"value":1,"rationale":"Besoky (2017) says the right-wing Peronist press grouped \"comunistas, judíos, sionistas, masones y liberales\" as enemies to be combated as \"sinarcas\" acting together (line 622), and quotes its own call to fight the \"conjura masónica liberal-marxista\" (line 509). The conspiracy is a central theme, but the sources describe an alliance of enemies, not a single minority, so +1.","sources":["s4"]},
+    "minority-conspiracy": {"value":2,"sources":["s4"],"rationale":"Besoky reports that the right-wing Peronist press (El Caudillo, Retorno) framed the enemy as sinarquía: clandestine powers, including Jews, Zionists and Masons, whose joint action was to be fought. That is an explicit, central secret-conspiracy claim naming a minority, so the answer is +2; the previous +1 rested on the wrong reason that the enemies were several groups rather than a minority, which the statement does not require."},
     "minority-language-support": {"value":null,"sources":[],"rationale":""},
     "minority-territorial-autonomy": {"value":null,"sources":[],"rationale":""},
     "minority-veto": {"value":null,"sources":[],"rationale":""},
@@ -691,5 +691,15 @@
       ]
     }
   ],
-  "notes": "Only one defining source passes the coatrack check here: s4 (Besoky 2017), whose English title names right-wing Peronism. Besoky's 2012 conference paper, his 2018 dialnet article and his 2018 Trabajos article, and Denaday's 2017 Pasado Abierto paper (which proposes 'restaurador' as the label) were fetched and read, but set_fields refuses them: their Spanish text never names Orthodox Peronism or an accepted alias in English, and the alias check needs an English subject name in each alias quote. The Spanish names 'nacional justicialismo', 'peronismo ortodoxo' and 'peronismo restaurador' therefore could not be listed as aliases. Answers are limited to what s4 states; the other statements are left open."
+  "notes": "Only one defining source passes the coatrack check here: s4 (Besoky 2017), whose English title names right-wing Peronism. Besoky's 2012 conference paper, his 2018 dialnet article and his 2018 Trabajos article, and Denaday's 2017 Pasado Abierto paper (which proposes 'restaurador' as the label) were fetched and read, but set_fields refuses them: their Spanish text never names Orthodox Peronism or an accepted alias in English, and the alias check needs an English subject name in each alias quote. The Spanish names 'nacional justicialismo', 'peronismo ortodoxo' and 'peronismo restaurador' therefore could not be listed as aliases. Answers are limited to what s4 states; the other statements are left open.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 2,
+      "changed": 1,
+      "nulled": 0
+    }
+  ]
 }
