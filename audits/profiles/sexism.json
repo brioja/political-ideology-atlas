@@ -163,7 +163,7 @@
     "discourage-race-mixing": {"value":null,"rationale":"","sources":[]},
     "disparate-impact-discrimination": {"value":null,"rationale":"","sources":[]},
     "disputed-territory-plebiscite": {"value":null,"rationale":"","sources":[]},
-    "distinct-gender-roles": {"value":1,"rationale":"The sexist view holds that \"women and men are opposite, with widely different and complementary roles\" (Britannica, Sexism). Manne's account of sexism treats women \"as particularly well-suited to playing feminine social roles, involving giving sympathy, care, nurture and reproduction\" (Cornell Chronicle report). The sources state different roles for each sex but say nothing specific about legislation.","sources":["s4","s7"]},
+    "distinct-gender-roles": {"value":null,"sources":[],"rationale":""},
     "distribute-by-need": {"value":null,"rationale":"","sources":[]},
     "distribution-by-process": {"value":null,"rationale":"","sources":[]},
     "diversity-weakens-cohesion": {"value":null,"rationale":"","sources":[]},
@@ -233,7 +233,7 @@
     "gender-equality-agencies": {"value":null,"rationale":"","sources":[]},
     "gender-identity-recognition": {"value":null,"rationale":"","sources":[]},
     "gender-parity-bodies": {"value":null,"rationale":"","sources":[]},
-    "gender-social-construct": {"value":-1,"rationale":"The sexist view attributes gender roles to nature: \"Although women are seen as naturally fit for domestic work and are superb at being caretakers\" (Britannica, Sexism). Manne's account treats women as \"particularly well-suited to playing feminine social roles\" (Cornell Chronicle report). This runs against gender as primarily a social construct.","sources":["s4","s7"]},
+    "gender-social-construct": {"value":-1,"sources":["s4"],"rationale":"Britannica says the sexist view grounds gender roles in nature: women are seen as naturally fit for domestic work, and sexist stereotypes of roles are based on biological sex."},
     "gendered-self-government": {"value":null,"rationale":"","sources":[]},
     "generational-constitutional-review": {"value":null,"rationale":"","sources":[]},
     "gm-crops": {"value":null,"rationale":"","sources":[]},
@@ -745,6 +745,16 @@
           "where": "Grubbs, Ambivalent Sexism, PDF pp. 2-3"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 2,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
