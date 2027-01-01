@@ -166,7 +166,7 @@
     "corporatist-bargaining": {"value":-1,"rationale":"Lijphart gives interest-group pluralism, free-for-all competition, as the majoritarian feature, opposed to corporatist concertation of government, unions and employers.","sources":["s5"]},
     "correct-racial-injustice": {"value":null,"sources":[],"rationale":""},
     "country-wealth-only-from-land": {"value":null,"sources":[],"rationale":""},
-    "courts-bound-by-majority": {"value":2,"rationale":"Waldron's core case is that in a democracy with working legislature and courts, disagreements about rights should be settled by elected majorities rather than judges, and Lijphart's majoritarian model gives the legislature the final word on constitutionality.","sources":["s3","s5"]},
+    "courts-bound-by-majority": {"value":2,"sources":["s7","s3"],"rationale":"The ECPS glossary states that advocates of majoritarianism hold any restriction on majority decision making to be intrinsically undemocratic, which matches the statement's wording directly. Waldron's text states that on rights disagreements the legislative side wins and that this is the core of the case against judicial review."},
     "creationism-in-schools": {"value":null,"sources":[],"rationale":""},
     "criminalize-genocide-denial": {"value":null,"sources":[],"rationale":""},
     "criminalize-homosexuality": {"value":null,"sources":[],"rationale":""},
@@ -184,7 +184,7 @@
     "deference-to-leading-power": {"value":null,"sources":[],"rationale":""},
     "delink-world-market": {"value":null,"sources":[],"rationale":""},
     "democracy-becomes-oligarchy": {"value":null,"sources":[],"rationale":""},
-    "democracy-best": {"value":1,"rationale":"Waldron holds that majority decision will sometimes reach the wrong decision, which everyone must accept as a fact of life, and that majority decision is the principle to use when participants disagree; this supports accepting majority choice even when voters err, though Waldron does not state a view on democracy as the best form of government.","sources":["s3"]},
+    "democracy-best": {"value":null,"sources":[],"rationale":""},
     "democracy-is-procedure": {"value":null,"sources":[],"rationale":""},
     "democracy-needs-political-clash": {"value":null,"sources":[],"rationale":""},
     "democratic-peace": {"value":null,"sources":[],"rationale":""},
@@ -419,7 +419,7 @@
     "open-government-data": {"value":null,"sources":[],"rationale":""},
     "open-lgbt-military-service": {"value":null,"sources":[],"rationale":""},
     "opposition-only-legal-channels": {"value":null,"sources":[],"rationale":""},
-    "organic-representation": {"value":-1,"rationale":"The majoritarian model rests on elections between parties in single-member plurality districts and a two-party system, not representation by families, communities and trade bodies.","sources":["s5"]},
+    "organic-representation": {"value":null,"sources":[],"rationale":""},
     "paid-care-work": {"value":null,"sources":[],"rationale":""},
     "parents-choose-intersex-surgery": {"value":null,"sources":[],"rationale":""},
     "parliament-supreme": {"value":2,"rationale":"Waldron argues that on rights disagreements the legislature's resolution should stand, since \"the legislative side wins on either formulation of the question\"; Lijphart describes the sovereign UK parliament, with no judicial review, as a majoritarian feature; the ECPS glossary says a majority winner rules \"without interference from institutions like the judiciary\".","sources":["s3","s5","s7"]},
@@ -611,7 +611,7 @@
     "student-debt-relief": {"value":null,"sources":[],"rationale":""},
     "students-direct-own-learning": {"value":null,"sources":[],"rationale":""},
     "subordinate-church-to-state": {"value":null,"sources":[],"rationale":""},
-    "suppress-opposition": {"value":-2,"rationale":"The ECPS glossary says that under a democratic majoritarian structure \"the majority would not exclude any minority from future participation in the democratic process\".","sources":["s7"]},
+    "suppress-opposition": {"value":-1,"sources":["s7"],"rationale":"The ECPS glossary states that under a democratic majoritarian structure the majority would not exclude any minority from future participation in the democratic process. That is a general statement about minorities' participation, not a forceful statement on suppressing political opposition, so it supports -1 rather than -2."},
     "surveillance-ok": {"value":null,"sources":[],"rationale":""},
     "targeted-social-spending": {"value":null,"sources":[],"rationale":""},
     "tariffs-protect-industry": {"value":null,"sources":[],"rationale":""},
@@ -762,5 +762,15 @@
       ]
     }
   ],
-  "notes": "Contested points: the majoritarian model is defined by Lijphart as a set of institutional features (ten characteristics); answers take the model's stated features where the sources treat them as the model's own, and leave null what the sources only describe or criticise. Critics (Hailsham's 'elective dictatorship' as a description, Hochschild's critique in s8) do not answer. Themes searched in this pass: judicial review and courts (s3, s5 absence of judicial review), referendums and direct votes (s3, s5: none stated for majoritarianism), adversarial politics (s3, s5), executive dominance and strong leadership (s4, s5, s8), democratic legitimacy and majority decision (s3), minority protections and ethnic majorities (s6, s7), federal and unitary government (s4, s5, earlier pass), central banks and interest groups (s5 earlier pass). Excluded: the Javed Gaya book on majoritarianism in India and the Ayodhya book on Hindu majoritarianism (specific movements and their critics, outside the scope set in the draft); the ERIC copy of Hochschild (same text as s8, not cited separately). Web search was not used in this pass: the defining sources in the draft cover the principle, and the Britannica entry could not be opened (see notFound)."
+  "notes": "Contested points: the majoritarian model is defined by Lijphart as a set of institutional features (ten characteristics); answers take the model's stated features where the sources treat them as the model's own, and leave null what the sources only describe or criticise. Critics (Hailsham's 'elective dictatorship' as a description, Hochschild's critique in s8) do not answer. Themes searched in this pass: judicial review and courts (s3, s5 absence of judicial review), referendums and direct votes (s3, s5: none stated for majoritarianism), adversarial politics (s3, s5), executive dominance and strong leadership (s4, s5, s8), democratic legitimacy and majority decision (s3), minority protections and ethnic majorities (s6, s7), federal and unitary government (s4, s5, earlier pass), central banks and interest groups (s5 earlier pass). Excluded: the Javed Gaya book on majoritarianism in India and the Ayodhya book on Hindu majoritarianism (specific movements and their critics, outside the scope set in the draft); the ERIC copy of Hochschild (same text as s8, not cited separately). Web search was not used in this pass: the defining sources in the draft cover the principle, and the Britannica entry could not be opened (see notFound).",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 14,
+      "changed": 2,
+      "nulled": 2
+    }
+  ]
 }
