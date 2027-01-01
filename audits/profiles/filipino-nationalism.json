@@ -9,30 +9,6 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Filipino_nationalism",
   "sources": [
     {
-      "id": "s1",
-      "kind": "reference",
-      "title": "Filipino nationalism",
-      "author": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Filipino_nationalism",
-      "usedFor": "Strands, key figures, economic, religious, cultural and foreign-policy positions of Filipino nationalism"
-    },
-    {
-      "id": "s3",
-      "kind": "reference",
-      "title": "Malolos Constitution",
-      "author": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Malolos_Constitution",
-      "usedFor": "Popular sovereignty, separation of powers, church-state separation and rights in the First Republic's constitution"
-    },
-    {
-      "id": "s5",
-      "kind": "reference",
-      "title": "Claro M. Recto",
-      "author": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Claro_M._Recto",
-      "usedFor": "Nationalist opposition to US bases, parity rights and the Mutual Defense Treaty, and support for industrialization"
-    },
-    {
       "id": "s6",
       "kind": "scholarly",
       "title": "Hegemonic Tool? Nationalism in Philippine History Textbooks, 1900–2000 (Philippine Studies 65(4), 2017, copy from Archīum Ateneo)",
@@ -213,7 +189,7 @@
     "dynastic-succession": {"value":null,"sources":[],"rationale":""},
     "economic-freedom": {"value":null,"sources":[],"rationale":""},
     "economic-self-sufficiency": {"value":null,"rationale":"","sources":[]},
-    "economy-in-majority-hands": {"value":2,"rationale":"Recto defines economic nationalism as control of a country's resources by its own people, and the 'Filipino First' policy aims at the economy passing into Filipino hands.","sources":["s8"]},
+    "economy-in-majority-hands": {"value":2,"sources":["s8"],"rationale":"Recto says the nation's economy should pass into Filipino hands so that future generations come into the full fruition of their heritage. The passage is from a 1949 speech and does not name the Filipino First policy."},
     "educated-out-of-touch": {"value":null,"sources":[],"rationale":""},
     "elective-rulers": {"value":null,"sources":[],"rationale":""},
     "elite-replacement": {"value":null,"sources":[],"rationale":""},
@@ -425,7 +401,7 @@
     "parliamentary-road-socialism": {"value":null,"sources":[],"rationale":""},
     "participatory-democracy": {"value":null,"sources":[],"rationale":""},
     "party-commands-army": {"value":null,"rationale":"","sources":[]},
-    "party-controls-media": {"value":-2,"rationale":"Recto calls freedom of speech one of the most cherished rights in a democracy and criticises pressure on the press, which conflicts with the government controlling the news media.","sources":["s8"]},
+    "party-controls-media": {"value":-1,"sources":["s8"],"rationale":"Recto calls freedom of speech one of the most cherished rights in a democracy and says its purpose is to let the people choose their leaders and press grievances. He does not address government control of the news media as such, so the passages support disagreement rather than strong disagreement."},
     "party-discipline-binding": {"value":null,"sources":[],"rationale":""},
     "party-own-road": {"value":null,"sources":[],"rationale":""},
     "patriarchy-structural": {"value":null,"sources":[],"rationale":""},
@@ -711,6 +687,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 8,
+      "changed": 2,
+      "nulled": 0
     }
   ],
   "passes": [
