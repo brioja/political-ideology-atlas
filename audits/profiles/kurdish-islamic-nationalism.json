@@ -341,7 +341,7 @@
     "military-superiority": {"value":null,"rationale":"","sources":[]},
     "minority-conspiracy": {"value":null,"rationale":"","sources":[]},
     "minority-language-support": {"value":null,"rationale":"","sources":[]},
-    "minority-territorial-autonomy": {"value":1,"rationale":"Kurdish nationalists want self-rule in Kurdish-majority regions, at least as a step short of independence.","sources":["s2"]},
+    "minority-territorial-autonomy": {"value":null,"sources":[],"rationale":""},
     "minority-veto": {"value":null,"rationale":"","sources":[]},
     "mixed-constitution": {"value":null,"rationale":"","sources":[]},
     "mixed-public-service-providers": {"value":null,"rationale":"","sources":[]},
@@ -455,7 +455,7 @@
     "public-ownership": {"value":null,"rationale":"","sources":[]},
     "public-service-media": {"value":null,"rationale":"","sources":[]},
     "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
-    "punish-blasphemy": {"value":1,"rationale":"The Washington Institute says the Islamists pushed local authorities to ban literature under the pretext that it insults the divine; this is a campaign against insult to God, not a stated principle, so the value is weak.","sources":["s7"]},
+    "punish-blasphemy": {"value":null,"sources":[],"rationale":""},
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
     "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
     "race-social-construct": {"value":null,"rationale":"","sources":[]},
@@ -541,7 +541,7 @@
     "self-interest-moral": {"value":null,"rationale":"","sources":[]},
     "self-ownership": {"value":null,"rationale":"","sources":[]},
     "self-reliance-over-aid": {"value":null,"rationale":"","sources":[]},
-    "separate-church-state": {"value":-2,"rationale":"The Washington Institute says the KIG 'does not hesitate to express its hostility toward any secular features of the political system'.","sources":["s7"]},
+    "separate-church-state": {"value":-1,"sources":["s7"],"rationale":"The Washington Institute describes one of the three parties, the KIG, as hostile to any secular features of the political system; it says nothing of this kind about the KIU or KIM, so the opposition is stated for one party, not the subject as a whole, and -1 rather than -2."},
     "separated-powers": {"value":null,"rationale":"","sources":[]},
     "settler-state-colonial": {"value":null,"rationale":"","sources":[]},
     "sex-ed-in-schools": {"value":null,"rationale":"","sources":[]},
@@ -681,6 +681,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 1,
+      "nulled": 2
     }
   ],
   "passes": [
