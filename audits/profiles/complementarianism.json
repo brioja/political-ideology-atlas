@@ -190,7 +190,7 @@
     "abolish-police-prisons": {"value":null,"sources":[],"rationale":""},
     "abolish-rental-housing": {"value":null,"sources":[],"rationale":""},
     "abolish-wage-labour": {"value":null,"sources":[],"rationale":""},
-    "abortion-legal": {"value":-2,"rationale":"Ayers' chapter in the 1991 volume calls abortion the baldest form of coercion and a deadly legacy of feminism, and another chapter lists fighting against abortion as a ministry for women.","sources":["s2"]},
+    "abortion-legal": {"value":-2,"sources":["s8","s2"],"rationale":"Grudem says Christians should persuade governments to make laws that prohibit abortion. The 1991 volume calls abortion 'the baldest form of coercion of all' and ties its legalisation to feminism."},
     "accelerate-technology": {"value":null,"sources":[],"rationale":""},
     "ageing-research-funding": {"value":null,"sources":[],"rationale":""},
     "algorithmic-government": {"value":null,"sources":[],"rationale":""},
@@ -446,7 +446,7 @@
     "leader-cult": {"value":null,"sources":[],"rationale":""},
     "left-right-obsolete": {"value":null,"sources":[],"rationale":""},
     "legal-duty-to-work": {"value":null,"sources":[],"rationale":""},
-    "legalize-drugs": {"value":-1,"rationale":"Grudem says government should prohibit drug abuse (s8 line 55471). This does not address recreational use as such, so the support is partial and the value is -1.","sources":["s8"]},
+    "legalize-drugs": {"value":null,"sources":[],"rationale":""},
     "legalize-sex-work": {"value":null,"sources":[],"rationale":""},
     "limit-campaign-donations": {"value":null,"sources":[],"rationale":""},
     "limit-growth": {"value":null,"sources":[],"rationale":""},
@@ -524,7 +524,7 @@
     "office-by-exam": {"value":null,"sources":[],"rationale":""},
     "offices-by-lottery": {"value":null,"sources":[],"rationale":""},
     "one-party-rule": {"value":null,"sources":[],"rationale":""},
-    "one-spouse-at-a-time": {"value":1,"rationale":"Grudem agrees that \"polygamy was a departure from God’s ideal of monogamous marriage\" (s9 line 8494), and that marriage is \"intended by God to be only between one man and one woman\" (s9 line 10333). These are moral and scriptural statements; no text addresses the law on spouses directly.","sources":["s9"]},
+    "one-spouse-at-a-time": {"value":1,"sources":["s16","s9"],"rationale":"Grudem's booklet, citing historian Alvin Schmidt, lists banning polygamy among the legal reforms that Christian influence brought about. In Evangelical Feminism and Biblical Truth he says polygamy was a departure from God's ideal of monogamous marriage."},
     "online-anonymity": {"value":null,"sources":[],"rationale":""},
     "online-participation": {"value":null,"sources":[],"rationale":""},
     "open-borders": {"value":null,"sources":[],"rationale":""},
@@ -623,7 +623,7 @@
     "regulate-corporations": {"value":null,"sources":[],"rationale":""},
     "rehabilitation": {"value":null,"sources":[],"rationale":""},
     "reification": {"value":null,"sources":[],"rationale":""},
-    "reinterpret-religion": {"value":-2,"rationale":"Grudem warns that abandoning the \"myth\" of distinct, God-ordained sexual natures, roles, and responsibilities \"whether outright or by radical reinterpretation\" would lead to modifying \"the doctrine of God\" (s9 line 34942). Religious doctrine is not to be reinterpreted for modern conditions.","sources":["s9"]},
+    "reinterpret-religion": {"value":-2,"sources":["s9"],"rationale":"Grudem warns that accepting a new reading of the church's charter documents on sex roles under secular egalitarian pressure, and abandoning the 'myth' of distinct God-ordained sexual natures and roles 'whether outright or by radical reinterpretation', would in time modify the doctrine of God. The warning concerns sex-role teaching, not religious doctrine in general."},
     "religion-from-peoples-character": {"value":null,"sources":[],"rationale":""},
     "religion-illusion": {"value":null,"sources":[],"rationale":""},
     "religion-oppresses-women": {"value":null,"sources":[],"rationale":""},
@@ -681,7 +681,7 @@
     "self-interest-moral": {"value":null,"sources":[],"rationale":""},
     "self-ownership": {"value":null,"sources":[],"rationale":""},
     "self-reliance-over-aid": {"value":null,"sources":[],"rationale":""},
-    "separate-church-state": {"value":1,"rationale":"Grudem: \"the civil government should not enforce laws requiring or prohibiting kinds of church doctrine\" (s8 line 55436). This supports keeping state power separate from religious enforcement, but Grudem also wants governments to make laws reflecting biblical morality (s8 line 55469), so the support is partial and the value is +1.","sources":["s8"]},
+    "separate-church-state": {"value":0,"sources":["s8"],"rationale":"Grudem says civil government should not enforce laws on church doctrine, but that Christians may bring moral influence to bear on government to make laws consistent with biblical morality. The two passages lean in opposite directions on strict separation, so the value is 0."},
     "separated-powers": {"value":null,"sources":[],"rationale":""},
     "settler-state-colonial": {"value":null,"sources":[],"rationale":""},
     "sex-ed-in-schools": {"value":null,"sources":[],"rationale":""},
@@ -889,6 +889,14 @@
       "kept": 6,
       "changed": 0,
       "nulled": 0
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 30,
+      "changed": 4,
+      "nulled": 1
     }
   ]
 }
