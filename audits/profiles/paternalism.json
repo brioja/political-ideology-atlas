@@ -168,7 +168,7 @@
     "dominated-front": {"value":null,"sources":[],"rationale":""},
     "domination-women-nature": {"value":null,"sources":[],"rationale":""},
     "drastic-climate-action": {"value":null,"sources":[],"rationale":""},
-    "duties-before-rights": {"value":1,"rationale":"Whitman: \"the new paternalistic schools are animated more by obligation than freedom, more by enforcement than entitlement.\" Stated about schools, so +1 only.","sources":["s3"]},
+    "duties-before-rights": {"value":null,"sources":[],"rationale":""},
     "dynastic-succession": {"value":null,"sources":[],"rationale":""},
     "economic-freedom": {"value":null,"sources":[],"rationale":""},
     "economic-self-sufficiency": {"value":null,"sources":[],"rationale":""},
@@ -235,7 +235,7 @@
     "gm-crops": {"value":null,"sources":[],"rationale":""},
     "god-not-male": {"value":null,"sources":[],"rationale":""},
     "government-encourage-intercultural-contact": {"value":null,"sources":[],"rationale":""},
-    "government-nudges": {"value":2,"rationale":"SEP: the Nudgers, Sunstein and Thaler, \"argued that since people were such bad decision makers we should nudge them in the direction of their own desired goals\". SEP adds: \"Their view is Paternalistic because it seeks to promote the good of the agent being nudged.\"","sources":["s1"]},
+    "government-nudges": {"value":1,"sources":["s1"],"rationale":"The passage reports the nudgers' argument for nudging people toward their own goals and says many nudges are not manipulative, but it also raises objections to some nudges and does not endorse governmental nudging outright, so +1 rather than +2."},
     "government-production-fills-gaps": {"value":null,"sources":[],"rationale":""},
     "gradual-change": {"value":null,"sources":[],"rationale":""},
     "harassment-claims-court-access": {"value":null,"sources":[],"rationale":""},
@@ -297,7 +297,7 @@
     "leader-cult": {"value":null,"sources":[],"rationale":""},
     "left-right-obsolete": {"value":null,"sources":[],"rationale":""},
     "legal-duty-to-work": {"value":null,"sources":[],"rationale":""},
-    "legalize-drugs": {"value":-1,"rationale":"SEP, on the autonomy justification: \"one might prevent people from taking mind-destroying drugs on the grounds that allowing them to do so destroys their autonomy\". Hedged and limited to mind-destroying drugs, so -1.","sources":["s1"]},
+    "legalize-drugs": {"value":null,"sources":[],"rationale":""},
     "legalize-sex-work": {"value":-1,"rationale":"SEP gives moral paternalism as an example: \"it may be argued that prostitutes are better off being prevented from plying their trade even if they make a decent living.\" Hedged (\"may be argued\"), so -1.","sources":["s1"]},
     "limit-campaign-donations": {"value":null,"sources":[],"rationale":""},
     "limit-growth": {"value":null,"sources":[],"rationale":""},
@@ -687,6 +687,16 @@
         }
       ],
       "addedAs": "harm-principle"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 6,
+      "changed": 1,
+      "nulled": 2
     }
   ]
 }
