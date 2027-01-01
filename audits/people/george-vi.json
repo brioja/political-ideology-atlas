@@ -36,15 +36,6 @@
       "url": "https://www.constitutionofindia.net/debates/15-aug-1947/",
       "evidence": "words",
       "usedFor": "Welcome of India's independence as transfer of power by consent and fulfilment of a democratic ideal"
-    },
-    {
-      "id": "s4",
-      "kind": "primary",
-      "title": "A speech by King George VI on VJ Day, 15 August 1945 (royal.uk)",
-      "author": "George VI",
-      "url": "https://www.royal.uk/speech-king-george-vi-vj-day",
-      "evidence": "words",
-      "usedFor": "War as a curse to be lifted; peace founded on moral authority; thanks to Commonwealth and Empire forces"
     }
   ],
   "answers": {
@@ -121,7 +112,7 @@
     "close-ties-china": {"value":null,"sources":[],"rationale":""},
     "co-ethnic-territorial-claim": {"value":null,"sources":[],"rationale":""},
     "collective-bargaining": {"value":null,"sources":[],"rationale":""},
-    "collective-defense": {"value":1,"rationale":"In 1939 he says Britain is \"called, with our allies, to meet the challenge\" of force against other states, so the allies answer an attack on one of them together.","sources":["s1"]},
+    "collective-defense": {"value":null,"sources":[],"rationale":""},
     "collective-farming": {"value":null,"sources":[],"rationale":""},
     "colonial-reparations": {"value":null,"sources":[],"rationale":""},
     "colonial-socialism-democratic-stage": {"value":null,"sources":[],"rationale":""},
@@ -195,8 +186,8 @@
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
     "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
-    "end-colonial-rule": {"value":2,"rationale":"In his message read to India's Constituent Assembly on 15 August 1947 he calls the day India takes its place as a free Dominion \"by consent\" a \"fulfillment of a great democratic ideal\", achieved \"by means of peaceful change\".","sources":["s3"]},
-    "end-foreign-alliances": {"value":-1,"rationale":"In the VE Day broadcast he says \"we kept faith and unity with our great allies\", valuing alliance rather than standing apart from it.","sources":["s2"]},
+    "end-colonial-rule": {"value":1,"sources":["s3"],"rationale":"The King's 1947 message welcomes India's becoming a free and independent Dominion as the fulfilment of a democratic ideal, achieved by peaceful change. It concerns India's case; it does not state the principle for colonised peoples in general."},
+    "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
     "end-racial-preferences": {"value":null,"sources":[],"rationale":""},
     "entrenched-bill-of-rights": {"value":null,"sources":[],"rationale":""},
     "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
@@ -357,7 +348,7 @@
     "municipal-businesses-mixed-economy": {"value":null,"sources":[],"rationale":""},
     "municipal-property": {"value":null,"sources":[],"rationale":""},
     "mutual-intelligibility-defines-language": {"value":null,"sources":[],"rationale":""},
-    "nation-first": {"value":-1,"rationale":"In the VE Day broadcast he says the cause was \"not of this nation only, not of this Empire and Commonwealth only, but of every land where freedom is cherished\", and in 1939 he frames the war as a defence of world order and peace; this speaks against putting national interest first, though he does not address global cooperation directly.","sources":["s2"]},
+    "nation-first": {"value":-1,"sources":["s2","s1"],"rationale":"In 1945 the King says the war's cause was not of the nation only but of every land where freedom is cherished; in 1939 he says Britain acts for the world order and peace. Neither speaks to national interest against global cooperation directly."},
     "national-church-status": {"value":null,"sources":[],"rationale":""},
     "national-cultural-autonomy": {"value":null,"sources":[],"rationale":""},
     "national-law-over-international": {"value":null,"sources":[],"rationale":""},
@@ -631,7 +622,7 @@
     "vote-delegation": {"value":null,"sources":[],"rationale":""},
     "voter-id": {"value":null,"sources":[],"rationale":""},
     "wages-fall-to-bare-minimum": {"value":null,"sources":[],"rationale":""},
-    "war-builds-character": {"value":-1,"rationale":"In his VJ Day broadcast he hopes \"the curse of war may be lifted from the world\" and calls for peace founded on \"moral authority\", though he praises the courage shown in the war itself; he does not present war as strengthening the nation.","sources":["s4"]},
+    "war-builds-character": {"value":null,"sources":[],"rationale":""},
     "war-by-public-vote": {"value":null,"sources":[],"rationale":""},
     "war-morally-wrong": {"value":-2,"rationale":"In his 3 September 1939 declaration of war he says Britain was \"forced into a conflict\" and that it is \"unthinkable that we should refuse to meet the challenge\", treating the defensive war as right.","sources":["s1"]},
     "wealth-concentration-endangers-liberty": {"value":null,"sources":[],"rationale":""},
@@ -671,6 +662,14 @@
       "reviewer": "claude-sonnet-5-5",
       "reviewedAt": "2026-11-13",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 8,
+      "changed": 2,
+      "nulled": 3
     }
   ],
   "rules": 8,
