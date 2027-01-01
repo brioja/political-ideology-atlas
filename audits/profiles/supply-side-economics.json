@@ -260,7 +260,7 @@
     "god-not-male": {"value":null,"sources":[],"rationale":""},
     "government-encourage-intercultural-contact": {"value":null,"sources":[],"rationale":""},
     "government-nudges": {"value":null,"sources":[],"rationale":""},
-    "government-production-fills-gaps": {"value":1,"rationale":"Lamping's critique of interventionism calls for a retreat to a lower level: \"Rückzug auf ein niedrigeres Niveau\". The gap-only limit is not stated, so +1.","sources":["s4"]},
+    "government-production-fills-gaps": {"value":1,"sources":["s4"],"rationale":"The German account's classical-liberal section, which it ties to supply-side policy, limits direct state activity to goods and services that individuals cannot produce economically, i.e. where no private economic interest exists."},
     "gradual-change": {"value":null,"sources":[],"rationale":""},
     "harassment-claims-court-access": {"value":null,"sources":[],"rationale":""},
     "harm-principle": {"value":null,"sources":[],"rationale":""},
@@ -289,7 +289,7 @@
     "indigenous-land-authority": {"value":null,"sources":[],"rationale":""},
     "indigenous-political-leadership": {"value":null,"sources":[],"rationale":""},
     "indirect-election": {"value":null,"sources":[],"rationale":""},
-    "individual-pension-accounts": {"value":1,"rationale":"Lamping names as a principle of supply-side policy the \"Individualisierung sozialer Risiken\" (individualising social risks), which is the direction of the statement. Pensions are not named in the passage, so the answer is +1.","sources":["s4"]},
+    "individual-pension-accounts": {"value":1,"sources":["s4"],"rationale":"The German account reports the argument that state guarantees for pensions reduce individuals' incentive to save. That supports replacing state pensions with private savings, though it is an argument rather than a stated demand."},
     "individual-rights-only": {"value":null,"sources":[],"rationale":""},
     "industrial-civilization-disaster": {"value":null,"sources":[],"rationale":""},
     "industrial-unions": {"value":null,"sources":[],"rationale":""},
@@ -624,7 +624,7 @@
     "unbroken-national-continuity": {"value":null,"sources":[],"rationale":""},
     "uniform-civil-code": {"value":null,"sources":[],"rationale":""},
     "uniformed-youth": {"value":null,"sources":[],"rationale":""},
-    "unions-good": {"value":-1,"rationale":"Lamping reports the supply-side critique of demand management: it led to an \"Überbelastung der privaten Wirtschaft durch\" the state and unions (\"Staat und Gewerkschaften geführt\", lines 698-708), and to cost-driven profit losses. The source does not say unions benefit workers, so -1 is a cautious reading of an overburden claim, not a direct rejection.","sources":["s4"]},
+    "unions-good": {"value":null,"sources":[],"rationale":""},
     "unions-run-economy": {"value":null,"sources":[],"rationale":""},
     "universal-healthcare": {"value":null,"sources":[],"rationale":""},
     "universal-morality": {"value":null,"sources":[],"rationale":""},
@@ -655,7 +655,7 @@
     "women-property-inheritance": {"value":null,"sources":[],"rationale":""},
     "women-suffrage": {"value":null,"sources":[],"rationale":""},
     "work-centre-of-life": {"value":null,"sources":[],"rationale":""},
-    "work-for-welfare": {"value":1,"rationale":"Lamping sets out the supply-side critique of welfare: \"für die Leistungsempfänger kein Anreiz besteht\" (recipients have no incentive to leave welfare dependence). The mandatory work requirement is not named, so +1 for the incentive argument only.","sources":["s4"]},
+    "work-for-welfare": {"value":2,"sources":["s4"],"rationale":"The German account lists as a programmatic demand of the Reagan social policy that aid recipients must perform work services in return, under the slogan 'workfare not welfare'. That states the work requirement the statement describes."},
     "worker-farmer-alliance": {"value":null,"sources":[],"rationale":""},
     "worker-ownership": {"value":null,"sources":[],"rationale":""},
     "workers-anti-imperialist-capitalist-alliance": {"value":null,"sources":[],"rationale":""},
@@ -770,6 +770,16 @@
           "how": "no capture of the full text"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 24,
+      "changed": 3,
+      "nulled": 1
     }
   ]
 }
