@@ -287,7 +287,7 @@
     "deference-to-leading-power": {"value":null,"sources":[],"rationale":""},
     "delink-world-market": {"value":null,"sources":[],"rationale":""},
     "democracy-becomes-oligarchy": {"value":null,"sources":[],"rationale":""},
-    "democracy-best": {"value":1,"rationale":"The 1986 proclamation of the International Federation of Secular Humanistic Jews says it values \"a secular humanistic democracy for Israel and for all the nations of the world\"; it does not address democracy when voters choose badly.","sources":["s1"]},
+    "democracy-best": {"value":null,"sources":[],"rationale":""},
     "democracy-is-procedure": {"value":null,"sources":[],"rationale":""},
     "democracy-needs-political-clash": {"value":null,"sources":[],"rationale":""},
     "democratic-peace": {"value":null,"sources":[],"rationale":""},
@@ -425,7 +425,7 @@
     "intersecting-oppressions": {"value":null,"sources":[],"rationale":""},
     "intervene-in-bloc": {"value":null,"sources":[],"rationale":""},
     "islam-incompatible": {"value":null,"sources":[],"rationale":""},
-    "jewish-state-israel": {"value":1,"rationale":"The 1986 proclamation of the International Federation of Secular Humanistic Jews says the civilization of the Jewish people embraces \"especially the emergence of the state of Israel in modern times\", and its institute names Zionism among the forebears of the movement; neither states a right to a state.","sources":["s1","s2"]},
+    "jewish-state-israel": {"value":1,"sources":["s5","s1","s2"],"rationale":"The General Statement on Israel calls the creation of the State of Israel one of the most significant modern accomplishments of the Jewish people; the 1986 proclamation counts the emergence of Israel within Jewish civilization, and the institute lists Zionism among the movement's forebears."},
     "job-guarantee": {"value":null,"sources":[],"rationale":""},
     "keep-colonial-borders": {"value":null,"sources":[],"rationale":""},
     "keep-nuclear-weapons": {"value":null,"sources":[],"rationale":""},
@@ -482,7 +482,7 @@
     "money-backed-by-precious-metals": {"value":null,"sources":[],"rationale":""},
     "moral-incentives": {"value":null,"sources":[],"rationale":""},
     "morality-needs-religion": {"value":-2,"rationale":"The JPS study guide states: \"Humanistic Judaism declares that one can be good without a god.\" It adds that \"justice and ethical action must come from human minds and hands.\" The IISHJ humanism page says \"Inspiration, ethics, and living a good life are lessons learned from the human experience.\"","sources":["s7","s8"]},
-    "more-religion-public": {"value":-1,"rationale":"The 2021 mission page envisions \"a future more embracing of human power for positive change and less reliant on religious dogma.\" The 1986 proclamation says \"Religion and state must be separate.\" The sources state a preference for less religious influence but do not address religion's role in public life as such, so this is a partial reading.","sources":["s13","s1"]},
+    "more-religion-public": {"value":-1,"sources":["s13","s1"],"rationale":"The 2021 mission page envisions a future 'less reliant on religious dogma', and the 1986 proclamation says religion and state must be separate; both lean against religion's major role in society, without addressing public life in general."},
     "multipolar-world": {"value":null,"sources":[],"rationale":""},
     "municipal-businesses-mixed-economy": {"value":null,"sources":[],"rationale":""},
     "municipal-property": {"value":null,"sources":[],"rationale":""},
@@ -683,7 +683,7 @@
     "sex-ed-in-schools": {"value":null,"sources":[],"rationale":""},
     "sex-socially-constructed": {"value":null,"sources":[],"rationale":""},
     "shared-human-nature": {"value":null,"sources":[],"rationale":""},
-    "shared-marital-authority": {"value":1,"rationale":"The 1986 proclamation of the International Federation of Secular Humanistic Jews says equal rights must be granted to all regardless of sex.","sources":["s1"]},
+    "shared-marital-authority": {"value":1,"sources":["s10","s1"],"rationale":"The 2004 resolution says the Society's philosophy is supportive of equal rights and responsibilities for all in marriage and divorce; the 1986 proclamation grants equal rights regardless of sex."},
     "shared-state-rival-peoples": {"value":null,"sources":[],"rationale":""},
     "shut-down-tax-havens": {"value":null,"sources":[],"rationale":""},
     "simple-living": {"value":null,"sources":[],"rationale":""},
@@ -713,7 +713,7 @@
     "state-finances-worker-businesses": {"value":null,"sources":[],"rationale":""},
     "state-harmful": {"value":null,"sources":[],"rationale":""},
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
-    "state-promotes-atheism": {"value":-2,"rationale":"The 1986 proclamation of the International Federation of Secular Humanistic Jews says religion and state must be separate; the movement also describes itself as humanistic rather than atheistic (\"We are not Atheistic Judaism\").","sources":["s1","s3"]},
+    "state-promotes-atheism": {"value":-1,"sources":["s1","s11","s3"],"rationale":"The proclamation requires religion and state to be separate, and the 2006 statement objects to government action that favours religion over non-religion; the movement calls itself humanistic rather than atheistic."},
     "state-strengthens-encirclement": {"value":null,"sources":[],"rationale":""},
     "state-supports-good-ways-of-life": {"value":null,"sources":[],"rationale":""},
     "stay-neutral-between-blocs": {"value":null,"sources":[],"rationale":""},
@@ -822,6 +822,16 @@
       "title": "Secular Humanistic Judaism (International Institute for Secular Humanistic Judaism)",
       "url": "https://iishj.org/secular-humanistic-judaism/",
       "note": "The Institute's own account of the philosophy, in its words."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 37,
+      "changed": 4,
+      "nulled": 1
     }
   ]
 }
