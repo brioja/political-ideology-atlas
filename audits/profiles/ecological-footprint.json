@@ -109,7 +109,7 @@
     "ban-patents-on-life": {"value":null,"sources":[],"rationale":""},
     "ban-spanking": {"value":null,"sources":[],"rationale":""},
     "ban-weight-discrimination": {"value":null,"sources":[],"rationale":""},
-    "basic-income": {"value":1,"rationale":"Rees writes: \"Recognition that a negative income tax (e.g. guaranteed basic income) may be\" needed in his transition programme. Value 1, since the text calls it a possibility rather than a firm requirement.","sources":["s4"]},
+    "basic-income": {"value":null,"sources":[],"rationale":""},
     "bound-labor": {"value":null,"sources":[],"rationale":""},
     "boycott-minority-shops": {"value":null,"sources":[],"rationale":""},
     "budget-needs-parliament": {"value":null,"sources":[],"rationale":""},
@@ -289,7 +289,7 @@
     "homeland-cultural-centre": {"value":null,"sources":[],"rationale":""},
     "homeland-spiritual-bond": {"value":null,"sources":[],"rationale":""},
     "homestead-ownership": {"value":null,"sources":[],"rationale":""},
-    "human-caused-global-warming": {"value":2,"rationale":"Rees, the key figure's text, refers to \"strong evidence about the dangers of human-made climate change\" and to \"The accumulation of anthropogenic greenhouse gases, particularly carbon dioxide\".","sources":["s4"]},
+    "human-caused-global-warming": {"value":1,"sources":["s4"],"rationale":"Rees quotes the World Bank that humans are the cause of global warming and refers to strong evidence of human-made climate change; he does not compare human causes with natural factors, so agreement is moderate."},
     "human-decline-since-golden-age": {"value":null,"sources":[],"rationale":""},
     "human-enhancement": {"value":null,"sources":[],"rationale":""},
     "humans-entitled-to-use-animals": {"value":null,"sources":[],"rationale":""},
@@ -398,7 +398,7 @@
     "natural-rulers": {"value":null,"sources":[],"rationale":""},
     "nature-as-capital": {"value":1,"rationale":"The founders say the accounts are \"an important complement to efforts to provide monetary assessments of the value of natural capital\". Rees calls to \"Invest in rebuilding local/regional natural capital stocks\".","sources":["s3","s4"]},
     "nature-intrinsic-value": {"value":null,"sources":[],"rationale":""},
-    "negative-income-tax": {"value":1,"rationale":"Rees writes: \"Recognition that a negative income tax (e.g. guaranteed basic income) may be\" needed to help low-income families through his transition. Value 1, since he treats it as a possible transition measure rather than a replacement for all welfare.","sources":["s4"]},
+    "negative-income-tax": {"value":null,"sources":[],"rationale":""},
     "never-kill-self-defence": {"value":null,"sources":[],"rationale":""},
     "night-watchman-state": {"value":null,"sources":[],"rationale":""},
     "no-bailouts": {"value":null,"sources":[],"rationale":""},
@@ -476,7 +476,7 @@
     "promote-democracy-abroad": {"value":null,"sources":[],"rationale":""},
     "promote-ethnic-return-migration": {"value":null,"sources":[],"rationale":""},
     "promulgated-standing-laws": {"value":null,"sources":[],"rationale":""},
-    "pronatalist-incentives": {"value":-2,"rationale":"Rees's programme includes \"Implementing state-assisted family planning programs everywhere to stabilize/reduce human populations\", and he calls for population to be kept \"within regional carrying capacity\". Value -2, since he seeks lower populations rather than incentives for more children.","sources":["s4"]},
+    "pronatalist-incentives": {"value":-1,"sources":["s4"],"rationale":"Rees calls for state-assisted family planning to stabilise or reduce human populations; the text does not address financial incentives for additional children, so the disagreement is moderate."},
     "property-franchise": {"value":null,"sources":[],"rationale":""},
     "property-fundamental": {"value":-1,"rationale":"Rees says customary property rights may give way: \"This, in turn may require stinting some customary private property rights\", and \"On a planet in overshoot, it is unacceptable for landowners to destroy through “development” the life-support functions required by everyone.\" Both sentences come from one paragraph; the value is -1 because the stance is qualified by the word may.","sources":["s4"]},
     "property-sabotage-justified": {"value":null,"sources":[],"rationale":""},
@@ -774,6 +774,16 @@
           "where": "note 30, p.6-7 (lines 497-498)"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 28,
+      "changed": 2,
+      "nulled": 2
     }
   ]
 }
