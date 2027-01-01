@@ -196,7 +196,7 @@
     "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
     "end-colonial-rule": {"value":null,"sources":[],"rationale":""},
-    "end-foreign-alliances": {"value":-2,"rationale":"Mallet lists \"foreign alliances\" among \"all the expedients of force and fraud\" used by the old system, and says the old policy sought security \"in foreign alliances and artificial combinations of force, the security which we could not hope to derive from legitimate and natural causes\".","sources":["s5"]},
+    "end-foreign-alliances": {"value":1,"sources":["s5"],"rationale":"Mallet lists foreign alliances among the expedients of force and fraud of the protectionist system, and says that system sought security in foreign alliances rather than legitimate and natural causes. This disagrees with relying on alliances; permanence is not addressed, so +1 rather than +2. The answer's sign was reversed."},
     "end-racial-preferences": {"value":null,"sources":[],"rationale":""},
     "entrenched-bill-of-rights": {"value":null,"sources":[],"rationale":""},
     "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
@@ -320,7 +320,7 @@
     "limit-guns": {"value":null,"sources":[],"rationale":""},
     "limit-population": {"value":null,"sources":[],"rationale":""},
     "local-essentials-public": {"value":null,"sources":[],"rationale":""},
-    "local-production": {"value":-2,"rationale":"George: whether a thing is made at home or imported \"depends solely upon which mode of obtaining it will give the largest result to the least labor\". Britannica: the division of labor among countries \"leads to specialization, greater efficiency, and higher aggregate production\". Neither sets a general preference for producing close to the consumer.","sources":["s3","s1"]},
+    "local-production": {"value":-1,"sources":["s3","s1"],"rationale":"George says whether a thing is made at home or imported depends solely on which mode gives the largest result to the least labour, so nearness to the consumer is not the criterion; Britannica describes the division of labour among countries as producing specialization and greater efficiency. Neither states a preference for local production outright, so -1."},
     "local-veto-new-housing": {"value":null,"sources":[],"rationale":""},
     "long-naturalization-wait": {"value":null,"sources":[],"rationale":""},
     "majority-settlement": {"value":null,"sources":[],"rationale":""},
@@ -341,7 +341,7 @@
     "military-force-for-human-rights": {"value":null,"sources":[],"rationale":""},
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
     "military-organisation-revolutionary-party": {"value":null,"sources":[],"rationale":""},
-    "military-superiority": {"value":-1,"rationale":"Mallet rejects armaments beyond need: \"no more army, no more navy, than is necessary for the maintenance of national independence\". Hirst: \"Protection and armaments go hand in hand. Both promote poverty; both rely upon jealousy and hatred.\" The sources do not address rivalry as such, so the answer is -1.","sources":["s5","s7"]},
+    "military-superiority": {"value":-2,"sources":["s5","s7"],"rationale":"Mallet's programme calls for the reduction of military and naval forces by international co-operation and for no more army or navy than independence requires. Hirst says protection and armaments go hand in hand and both promote poverty, which disagrees with a country seeking military superiority over rivals."},
     "minority-conspiracy": {"value":null,"sources":[],"rationale":""},
     "minority-language-support": {"value":null,"sources":[],"rationale":""},
     "minority-territorial-autonomy": {"value":null,"sources":[],"rationale":""},
@@ -357,7 +357,7 @@
     "municipal-businesses-mixed-economy": {"value":null,"sources":[],"rationale":""},
     "municipal-property": {"value":null,"sources":[],"rationale":""},
     "mutual-intelligibility-defines-language": {"value":null,"sources":[],"rationale":""},
-    "nation-first": {"value":-1,"rationale":"George: \"The protective theory, on the other hand, implies the opposition of national interests\". The sources hold that national interests are not antagonistic, so putting one's own interests first is not their view; this is -1 because cooperation is not discussed directly.","sources":["s3"]},
+    "nation-first": {"value":-2,"sources":["s3"],"rationale":"George holds that the highest good of each nation is sought in the good of others, and that protection, which seeks each nation's gain by getting advantage over others, makes nations rivals instead of co-operators. This disagrees with putting a country's own interests ahead of cooperation."},
     "national-church-status": {"value":null,"sources":[],"rationale":""},
     "national-cultural-autonomy": {"value":null,"sources":[],"rationale":""},
     "national-law-over-international": {"value":null,"sources":[],"rationale":""},
@@ -684,6 +684,16 @@
       "title": "Francis W. Hirst, From Adam Smith to Philip Snowden: a history of free trade in Great Britain (1925)",
       "url": "https://archive.org/details/fromadamsmithtop0000hirs",
       "note": "A history of the British free-trade tradition from Smith to the 1920s."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 12,
+      "changed": 4,
+      "nulled": 0
     }
   ]
 }
