@@ -67,7 +67,7 @@
     "abolish-division-of-labor": {"value":null,"sources":[],"rationale":""},
     "abolish-hereditary-privilege": {"value":null,"sources":[],"rationale":""},
     "abolish-income-tax": {"value":null,"sources":[],"rationale":""},
-    "abolish-ip": {"value":1,"rationale":"The Magna Carta says copyright and patent protection \"may no longer be unnecessary\" and that the marketplace may compensate creators \"outside the cumbersome copyright/patent process.\" The Declaration calls laws that \"claim to own speech itself\" \"These increasingly hostile and colonial measures\".","sources":["b4","b1"]},
+    "abolish-ip": {"value":0,"sources":["b4","b1"],"rationale":"The text leans both ways on intellectual property: it says copyright and patent protection for many forms of knowledge 'may no longer be unnecessary' and objects to laws that claim to own speech, but it also calls for clear, enforceable patent and copyright property rights and for reform of those systems rather than their abolition."},
     "abolish-legal-marriage": {"value":null,"sources":[],"rationale":""},
     "abolish-money-wages": {"value":null,"rationale":"","sources":[],"auditor":"claude-sonnet-5-5"},
     "abolish-police-prisons": {"value":null,"sources":[],"rationale":""},
@@ -450,7 +450,7 @@
     "price-controls-fight-inflation": {"value":null,"sources":[],"rationale":""},
     "price-stability-first": {"value":null,"sources":[],"rationale":""},
     "priority-to-poor": {"value":null,"sources":[],"rationale":""},
-    "private-courts-defense": {"value":1,"rationale":"The Declaration says \"Where there are real conflicts, where there are wrongs, we will identify them and address them by our means.\" It does not name private companies as courts.","sources":["b1"]},
+    "private-courts-defense": {"value":null,"sources":[],"rationale":""},
     "production-for-use": {"value":null,"rationale":"","sources":[],"auditor":"claude-sonnet-5-5"},
     "profit-exploitation": {"value":null,"rationale":"","sources":[],"auditor":"claude-sonnet-5-5"},
     "prohibit-child-medical-transition": {"value":null,"sources":[],"rationale":""},
@@ -522,7 +522,7 @@
     "restrict-conversion": {"value":null,"sources":[],"rationale":""},
     "restrict-foreign-funding": {"value":null,"sources":[],"rationale":""},
     "restrict-freedoms-for-growth": {"value":null,"sources":[],"rationale":""},
-    "restrict-hate-speech": {"value":-2,"rationale":"The Declaration says \"We are creating a world where anyone, anywhere may express his or her beliefs, no matter how singular, without fear of being coerced into silence or conformity.\"","sources":["b1"]},
+    "restrict-hate-speech": {"value":null,"sources":[],"rationale":""},
     "restrict-indigenous-settlement": {"value":null,"sources":[],"rationale":""},
     "restrict-private-adult-pornography-access": {"value":null,"rationale":"","sources":[],"auditor":["claude-sonnet-5-5","gpt-6.1-sol"]},
     "restrict-strikes-picketing": {"value":null,"sources":[],"rationale":""},
@@ -601,7 +601,7 @@
     "students-direct-own-learning": {"value":null,"sources":[],"rationale":""},
     "subordinate-church-to-state": {"value":null,"sources":[],"rationale":""},
     "suppress-opposition": {"value":null,"rationale":"","sources":[],"auditor":"claude-sonnet-5-5"},
-    "surveillance-ok": {"value":-1,"rationale":"The Magna Carta says government might \"insist on the right to peer into every computer\" in a Second Wave world, and such infringements \"make no sense at all in the Third Wave.\" It does not address terrorism.","sources":["b4"]},
+    "surveillance-ok": {"value":null,"sources":[],"rationale":""},
     "targeted-social-spending": {"value":null,"sources":[],"rationale":""},
     "tariffs-protect-industry": {"value":null,"sources":[],"rationale":""},
     "tax-holding-cash": {"value":null,"sources":[],"rationale":""},
@@ -626,7 +626,7 @@
     "unbroken-national-continuity": {"value":null,"sources":[],"rationale":""},
     "uniform-civil-code": {"value":null,"sources":[],"rationale":""},
     "uniformed-youth": {"value":null,"sources":[],"rationale":""},
-    "unions-good": {"value":-1,"rationale":"The Magna Carta lists \"Unions and contractors / Associations and volunteers\" as opposed poles and places unions with the Second Wave side it rejects. It does not discuss what unions do for workers.","sources":["b4"]},
+    "unions-good": {"value":null,"sources":[],"rationale":""},
     "unions-run-economy": {"value":null,"sources":[],"rationale":""},
     "universal-healthcare": {"value":null,"sources":[],"rationale":""},
     "universal-morality": {"value":2,"rationale":"The Declaration says \"The only law that all our constituent cultures would generally recognize is the Golden Rule.\"","sources":["b1"]},
@@ -735,6 +735,16 @@
         "b1"
       ],
       "addedAs": "state-laws-apply-online"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 20,
+      "changed": 1,
+      "nulled": 4
     }
   ]
 }
