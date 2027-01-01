@@ -29,15 +29,6 @@
       "evidence": "words"
     },
     {
-      "id": "s4",
-      "kind": "primary",
-      "evidence": "words",
-      "title": "CNN Showbiz Tonight, 21 May 2008 (transcript CNN-126793, via the MediaSum corpus)",
-      "author": "Harrison Ford (interview)",
-      "url": "http://transcripts.cnn.com/TRANSCRIPTS/0805/21/sbt.02.html",
-      "usedFor": "On rain-forest destruction releasing carbon and changing the climate."
-    },
-    {
       "id": "s5",
       "kind": "primary",
       "evidence": "words",
@@ -201,7 +192,7 @@
     "domestic-violence-symmetry": {"value":null,"sources":[],"rationale":""},
     "dominated-front": {"value":null,"sources":[],"rationale":""},
     "domination-women-nature": {"value":null,"sources":[],"rationale":""},
-    "drastic-climate-action": {"value":2,"rationale":"Called climate change 'the greatest moral crisis of our time', said leaders who deny science are on the wrong side of history, and in 2025 criticised the US government's dismantling of environmental protections.","sources":["s2","s3"]},
+    "drastic-climate-action": {"value":2,"sources":["s2","s3"],"rationale":"At a 2019 Dubai summit Ford called leaders who deny or denigrate science on the wrong side of history, and said the destruction of nature is the greatest moral crisis of our time; the article reports the speech as stressing climate change. In 2025 he condemned the Trump administration's stripping away of measures meant to combat the climate crisis."},
     "duties-before-rights": {"value":null,"sources":[],"rationale":""},
     "dynastic-succession": {"value":null,"sources":[],"rationale":""},
     "economic-freedom": {"value":null,"sources":[],"rationale":""},
@@ -284,7 +275,7 @@
     "homeland-cultural-centre": {"value":null,"sources":[],"rationale":""},
     "homeland-spiritual-bond": {"value":null,"sources":[],"rationale":""},
     "homestead-ownership": {"value":null,"sources":[],"rationale":""},
-    "human-caused-global-warming": {"value":2,"rationale":"In May 2008 he said that when rain forests are slashed and burned it releases tons of carbon into the air, changes our climate, and that every bit of rain forest ripped out hurts us.","sources":["s4"]},
+    "human-caused-global-warming": {"value":null,"sources":[],"rationale":""},
     "human-decline-since-golden-age": {"value":null,"sources":[],"rationale":""},
     "human-enhancement": {"value":null,"sources":[],"rationale":""},
     "humans-entitled-to-use-animals": {"value":null,"sources":[],"rationale":""},
@@ -697,6 +688,14 @@
       "kind": "nulling",
       "reviewer": "claude-sonnet-5-5",
       "reviewedAt": "2026-11-13",
+      "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 1,
       "nulled": 1
     }
   ],
