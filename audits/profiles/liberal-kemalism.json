@@ -354,7 +354,7 @@
     "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
-    "one-party-rule": {"value":-2,"rationale":"Both thinkers held that political democracy must never be given up under any adverse condition (line 8820) and kept democratic understanding despite all negatives (line 4593); an exclusive right of one party to lead the state contradicts this.","sources":["s1"]},
+    "one-party-rule": {"value":-2,"sources":["s1"],"rationale":"The thesis states that Ağaoğlu, in his ideal society, took a positive view of different parties as well as different ideas, and held these necessary for a developed society; it describes a three-party parliament as normal there. That directly rejects a single party holding exclusive right to lead the state."},
     "one-spouse-at-a-time": {"value":null,"rationale":"","sources":[]},
     "online-anonymity": {"value":null,"rationale":"","sources":[]},
     "online-participation": {"value":null,"rationale":"","sources":[]},
@@ -553,7 +553,7 @@
     "student-debt-relief": {"value":null,"rationale":"","sources":[]},
     "students-direct-own-learning": {"value":null,"rationale":"","sources":[]},
     "subordinate-church-to-state": {"value":null,"rationale":"","sources":[]},
-    "suppress-opposition": {"value":-2,"rationale":"Both thinkers held that political democracy must never be given up under any adverse condition (line 8820) and kept democratic understanding despite all negatives (line 4593); suppressing political opposition contradicts this.","sources":["s1"]},
+    "suppress-opposition": {"value":-2,"sources":["s1"],"rationale":"The thesis states that Yalçın held democracy requires free criticism and free will, and that Ağaoğlu and Yalçın both gave weight to differences of opinion. It presents a single voice as dominant in fascist and communist regimes, the opposite of the position that opposition should be suppressed."},
     "surveillance-ok": {"value":null,"rationale":"","sources":[]},
     "targeted-social-spending": {"value":null,"rationale":"","sources":[]},
     "tariffs-protect-industry": {"value":null,"rationale":"","sources":[]},
@@ -567,7 +567,7 @@
     "term-limits": {"value":null,"rationale":"","sources":[]},
     "territorial-expansion": {"value":null,"rationale":"","sources":[]},
     "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
-    "total-state": {"value":-2,"rationale":"Ağaoğlu rejected the \"authoritarian and rigidly statist\" worldview that rejects the individual (line 2399) and Kadro's control of the whole economic field (lines 3931-3932); Yalçın, with him, opposed the \"anti-liberal, deep statist\" system presented as the Revolution's ideology (lines 2843-2860).","sources":["s1"]},
+    "total-state": {"value":-2,"sources":["s1"],"rationale":"The thesis states that Ağaoğlu opposed presenting an authoritarian, rigidly statist worldview that rejects the individual as the Revolution's ideology (line 2413), and that he did not accept Kadro's approach of the state controlling the whole economic field (line 3925). The earlier rationale's line 2399 was the wrong place for the first point."},
     "totalitarianisms-equivalent": {"value":null,"rationale":"","sources":[]},
     "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
@@ -661,6 +661,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 5,
+      "changed": 3,
+      "nulled": 0
     }
   ],
   "passes": [
