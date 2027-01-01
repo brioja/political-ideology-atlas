@@ -9,14 +9,6 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Structural_Marxism",
   "sources": [
     {
-      "id": "s3",
-      "kind": "scholarly",
-      "title": "Louis Althusser",
-      "author": "Stanford Encyclopedia of Philosophy",
-      "url": "https://plato.stanford.edu/entries/althusser/",
-      "usedFor": "Biography and overview of Althusser, the key figure. Does not name the school, so it is cited for no answer or alias."
-    },
-    {
       "id": "s6",
       "kind": "scholarly",
       "title": "The Rise and Fall of Structural Marxism: Althusser and his Influence",
@@ -189,7 +181,7 @@
     "exit-over-voice": {"value":null,"rationale":"","sources":[]},
     "expand-fossil-fuels": {"value":null,"rationale":"","sources":[]},
     "expand-nuclear": {"value":null,"rationale":"","sources":[]},
-    "experts-over-public": {"value":-1,"rationale":"Althusser privileges scientific theory but under party and mass control; an elite of experts against the public is not his position.","sources":["s3"]},
+    "experts-over-public": {"value":-1,"sources":["s6"],"rationale":"Benton reports Althusser faulting parties for excluding the masses from effective participation in politics and demanding that the vertical separation between workers and intellectuals be abolished, against rule by a separate stratum."},
     "extrajudicial-killing": {"value":null,"rationale":"","sources":[]},
     "family-wage": {"value":null,"rationale":"","sources":[]},
     "farm-price-support": {"value":null,"rationale":"","sources":[]},
@@ -374,7 +366,7 @@
     "paid-care-work": {"value":null,"rationale":"","sources":[]},
     "parents-choose-intersex-surgery": {"value":null,"rationale":"","sources":[]},
     "parliament-supreme": {"value":null,"rationale":"","sources":[]},
-    "parliamentary-road-socialism": {"value":0,"rationale":"Documented split: Benton says the PCF's parliamentary road is reformist and Althusser denounces the PCF's conversion into a reformist parliamentary party, yet Benton says Balibar, Poulantzas and Althusser remain committed to extending existing parliamentary means.","sources":["s6"]},
+    "parliamentary-road-socialism": {"value":-1,"sources":["s6"],"rationale":"Benton reports that the Leninist critique of reformism, which Balibar replicates, treats parliamentary democracy as a system that excludes the dominated classes from power, and that Althusser denounces the PCF's conversion into a reformist parliamentary party; his democratic road to socialism is not described as parliamentary."},
     "participatory-democracy": {"value":null,"rationale":"","sources":[]},
     "party-commands-army": {"value":null,"rationale":"","sources":[]},
     "party-controls-media": {"value":null,"rationale":"","sources":[]},
@@ -443,7 +435,7 @@
     "racial-segregation-law": {"value":null,"rationale":"","sources":[]},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
-    "reason-over-faith": {"value":1,"rationale":"Science versus ideology is central, though Althusser stresses theoretical practice more than reason in the Enlightenment sense.","sources":["s3"]},
+    "reason-over-faith": {"value":null,"sources":[],"rationale":""},
     "recall-officials": {"value":null,"rationale":"","sources":[]},
     "recallable-delegates": {"value":null,"rationale":"","sources":[]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
@@ -479,7 +471,7 @@
     "resist-lawless-ruler": {"value":null,"rationale":"","sources":[]},
     "resist-oppression-despite-death": {"value":null,"rationale":"","sources":[]},
     "resources-common-ownership": {"value":null,"rationale":"","sources":[]},
-    "restore-past-order": {"value":-2,"rationale":"History has no direction to restore, and the school opposes reactionary politics.","sources":["s3"]},
+    "restore-past-order": {"value":null,"sources":[],"rationale":""},
     "restrict-conversion": {"value":null,"rationale":"","sources":[]},
     "restrict-foreign-funding": {"value":null,"rationale":"","sources":[]},
     "restrict-freedoms-for-growth": {"value":null,"rationale":"","sources":[]},
@@ -663,6 +655,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 7,
+      "changed": 2,
+      "nulled": 2
     }
   ],
   "passes": [
