@@ -107,7 +107,7 @@
     "civilians-legitimate-targets": {"value":null,"rationale":"","sources":[]},
     "civilizational-union": {"value":null,"rationale":"","sources":[]},
     "civilizing-tutelage": {"value":null,"rationale":"","sources":[]},
-    "class-collaboration": {"value":1,"rationale":"s10 says Barrès's main wartime concern was the Unión Sagrada, unity of the French across parties and classes.","sources":["s10"]},
+    "class-collaboration": {"value":1,"sources":["s10"],"rationale":"The source says Barrès's wartime priority was the Union Sacrée among the French, across political and religious families, socialists included."},
     "class-struggle-history": {"value":null,"rationale":"","sources":[]},
     "class-struggle-under-socialism": {"value":null,"rationale":"","sources":[]},
     "clerical-rule": {"value":null,"rationale":"","sources":[]},
@@ -422,7 +422,7 @@
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
     "preserve-contested-monuments": {"value":null,"rationale":"","sources":[]},
-    "preserve-national-culture": {"value":1,"rationale":"s7 places the defence of national values at the core of nationalism; the sources do not single out heritage as such.","sources":["s7"]},
+    "preserve-national-culture": {"value":1,"sources":["s10"],"rationale":"The source says Barrès wanted a synthesis of all French traditions and regarded Catholicism as an important element of the national tradition."},
     "press-owned-by-wealth": {"value":null,"rationale":"","sources":[]},
     "price-controls-essentials": {"value":null,"rationale":"","sources":[]},
     "price-controls-fight-inflation": {"value":null,"rationale":"","sources":[]},
@@ -655,6 +655,14 @@
       "reviewer": "scripts/inference-to-null.js",
       "reviewedAt": "2026-10-30",
       "nulled": 150
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 14,
+      "changed": 2,
+      "nulled": 0
     }
   ],
   "passes": [
