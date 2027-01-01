@@ -79,7 +79,7 @@
     "arbitrator-settles-disputes": {"value":null,"sources":[],"rationale":""},
     "arm-foreign-insurgents": {"value":null,"rationale":"","sources":[]},
     "armed-group-creates-revolution": {"value":null,"rationale":"","sources":[]},
-    "armed-resistance-to-occupation": {"value":-1,"rationale":"ICNC: armed resistance made \"ineffective, futile\"; ASSA: members \"mobilized to abandon arms and adopt non-violent resistance against British colonial rule\". Rejection is tactical (futility) and the movement's choice, so -1 not -2.","sources":["s3","s8"]},
+    "armed-resistance-to-occupation": {"value":-2,"sources":["s5"],"rationale":"The Khudai Khidmatgar oath binds members to 'the principle of non-violence' without limit, and Shah says Ghaffar Khan disapproved the armed struggle of the Haji Sahib of Turangzai against the Raj. The PTM's own rejection of armed resistance is described as pragmatic, which is a weaker reading, so the answer is -2 for the movement's stated principle."},
     "arms-reduction": {"value":null,"rationale":"","sources":[]},
     "assimilate-immigrants": {"value":null,"sources":[],"rationale":""},
     "assisted-dying": {"value":null,"sources":[],"rationale":""},
@@ -301,7 +301,7 @@
     "keep-colonial-borders": {"value":null,"sources":[],"rationale":""},
     "keep-nuclear-weapons": {"value":null,"sources":[],"rationale":""},
     "keep-public-institutions-small": {"value":null,"sources":[],"rationale":""},
-    "kin-peoples-union": {"value":2,"rationale":"Saikal: Pashtuns \"divided along family, clan and tribal lines, but constitute an ethnic-based nation\", pursuing an \"independent 'Pashtunistan'\". Neo-consciousness: a slogan that \"asserts Pashtun unity across the Durand Line\".","sources":["s6","s4"]},
+    "kin-peoples-union": {"value":1,"sources":["s6"],"rationale":"Saikal describes one Pashtun nation divided along family, clan and tribal lines, whose goal is an independent Pashtunistan. The sources speak to the unity of one divided people, not to several related peoples uniting, so +1 rather than +2."},
     "labor-aristocracy": {"value":null,"sources":[],"rationale":""},
     "labour-priority-over-capital": {"value":null,"sources":[],"rationale":""},
     "labour-theory-of-value": {"value":null,"sources":[],"rationale":""},
@@ -527,8 +527,8 @@
     "rich-countries-aid-poor": {"value":null,"sources":[],"rationale":""},
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
-    "right-to-secede": {"value":2,"rationale":"Shah footnote 45: Ghaffar Khan's conditions for joining Pakistan included \"the right for the province to secede from Pakistan if it so desired\". Same book: a referendum \"Let it be on Pakhtunistan or Pakistan\".","sources":["s5"]},
-    "rights-where-you-live": {"value":2,"rationale":"Shah: \"He realised that migration from India alone was not the solution of their problems\" and \"the Hijrat resulted in failure\". Ghaffar Khan returned to organise locally rather than emigrate.","sources":["s5"]},
+    "right-to-secede": {"value":1,"sources":["s5"],"rationale":"Shah records one 1947 condition Ghaffar Khan set for joining Pakistan: the right for the province to secede if it so desired. No broader statement on secession is given, so the answer is +1, not +2."},
+    "rights-where-you-live": {"value":1,"sources":["s5"],"rationale":"Shah says Ghaffar Khan, after the failed Hijrat to Afghanistan, judged that migration alone was not the solution to his people's problems and returned to organise them locally against illiteracy and social evils. The passage speaks to staying and organising rather than emigrating, not to equal rights, so +1."},
     "rule-by-example": {"value":null,"sources":[],"rationale":""},
     "ruling-class-consent": {"value":null,"sources":[],"rationale":""},
     "rural-life-healthier": {"value":null,"sources":[],"rationale":""},
@@ -642,7 +642,7 @@
     "women-must-cover": {"value":null,"rationale":"","sources":[]},
     "women-organise-apart-from-men": {"value":null,"sources":[],"rationale":""},
     "women-property-inheritance": {"value":null,"rationale":"","sources":[]},
-    "women-suffrage": {"value":1,"rationale":"ASSA: the movement advocated \"Pashtun political representation and women's rights\"; ICNC: \"The RSM worked on equal rights for women\". Political rights for women are implied, not stated, so +1.","sources":["s8","s3"]},
+    "women-suffrage": {"value":null,"sources":[],"rationale":""},
     "work-centre-of-life": {"value":null,"sources":[],"rationale":""},
     "work-for-welfare": {"value":null,"sources":[],"rationale":""},
     "worker-farmer-alliance": {"value":null,"sources":[],"rationale":""},
@@ -762,6 +762,16 @@
         }
       ],
       "addedAs": "region-keeps-system"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 15,
+      "changed": 4,
+      "nulled": 1
     }
   ]
 }
