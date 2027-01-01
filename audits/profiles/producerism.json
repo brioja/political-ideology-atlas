@@ -41,14 +41,6 @@
       "author": "Michel Feher",
       "url": "https://www.politis.fr/articles/2024/08/michel-feher-producteurs-parasites-de-quelle-societe-revent-les-electeurs-lepenistes",
       "usedFor": "Modern right (Rassemblement national) antagonism of producers versus parasites, contrasted with Marxist class conflict; the Anglophone literature sometimes calls it producerism; in French."
-    },
-    {
-      "id": "s13",
-      "kind": "secondary",
-      "title": "Aux sources du vote FN/RN (4) : quel est cet imaginaire qui rend l’extrême droite désirable ? (podcast description of Michel Feher, Producteurs et parasites, Contretemps)",
-      "author": "Ugo Palheta with Michel Feher (Contretemps podcast)",
-      "url": "https://www.contretemps.eu/read-offline/43067/vote-fn-rn-feher-imaginaire-producerisme-podcast.pdf",
-      "usedFor": "Feher's concept of 'producérisme': producers versus parasites; in the far right the parasites are racialised as foreigners; the producers are white, the parasites above are financiers, technocrates, intellectuals and below are immigrants, minorities, Muslims; French; page saved via Wayback Machine."
     }
   ],
   "passes": [
@@ -135,7 +127,7 @@
     "civilians-legitimate-targets": {"value":null,"sources":[],"rationale":""},
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
     "civilizing-tutelage": {"value":null,"sources":[],"rationale":""},
-    "class-collaboration": {"value":1,"rationale":"Feher says producerism replaces class conflict with an antagonism between producers and parasites: \"il renvoie à une opposition de nature entre producteurs et parasites\" (s11), and its producers include employers and employees: \"Les premiers, qui comptent dans leurs rangs des chefs d’entreprise, des indépendants et des salariés\" (s11). Ivaldi and Mazzoleni describe \"a coalition of productive and deserving people\" (s6). Lean +1 for cross-class unity over class struggle.","sources":["s11","s6"]},
+    "class-collaboration": {"value":0,"sources":["s6","s11"],"rationale":"The sources split on class alliance. The classic version of producerism is said to oppose manual workers to capitalists, while the right-wing antagonism is said to set producers, who include employers and employees, against parasites rather than against classes."},
     "class-struggle-history": {"value":null,"sources":[],"rationale":""},
     "class-struggle-under-socialism": {"value":null,"sources":[],"rationale":""},
     "clerical-rule": {"value":null,"sources":[],"rationale":""},
@@ -214,7 +206,7 @@
     "elective-rulers": {"value":null,"rationale":"","sources":[],"auditor":"claude-sonnet-5-5"},
     "elite-replacement": {"value":null,"sources":[],"rationale":""},
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
-    "empower-international-orgs": {"value":-1,"rationale":"Ivaldi and Mazzoleni place \"such as international institutions\" among the \"non-productive\" elites that producers are pitted against (s6). Feher's producerism places \"technocrates, intellectuels, etc.)\" among the parasites above (s13). Lean -1: the sources treat international bodies as parasitic, not as bodies to empower.","sources":["s6","s13"]},
+    "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
     "end-colonial-rule": {"value":null,"sources":[],"rationale":""},
     "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
@@ -680,6 +672,14 @@
       "kind": "nulling",
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-11",
+      "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 6,
+      "changed": 1,
       "nulled": 1
     }
   ],
