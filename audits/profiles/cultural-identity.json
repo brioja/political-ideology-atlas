@@ -139,7 +139,7 @@
     "criminalize-genocide-denial": {"value":null,"sources":[],"rationale":""},
     "criminalize-homosexuality": {"value":null,"sources":[],"rationale":""},
     "culture-before-state": {"value":null,"sources":[],"rationale":""},
-    "cultures-equal-different": {"value":2,"rationale":"The introduction asks whether one life-style can be superior to another, answers those questions in the negative, and says \"there are many forms of culture, each valid in its own framework, but no single chosen culture can claim universality.\"","sources":["s2"]},
+    "cultures-equal-different": {"value":2,"sources":["s2"],"rationale":"The introduction says there are many forms of culture, each valid in its own framework, and that no single chosen culture can claim universality. It asks whether one life-style can be superior to another and conditions its argument on the answer being negative."},
     "customary-chiefs-lawmaking": {"value":null,"sources":[],"rationale":""},
     "cut-consumption-tax": {"value":null,"sources":[],"rationale":""},
     "death-penalty": {"value":null,"sources":[],"rationale":""},
@@ -615,7 +615,7 @@
     "unions-good": {"value":null,"sources":[],"rationale":""},
     "unions-run-economy": {"value":null,"sources":[],"rationale":""},
     "universal-healthcare": {"value":null,"sources":[],"rationale":""},
-    "universal-morality": {"value":1,"rationale":"The UNESCO declaration treats human rights as \"universal, indivisible and interdependent\" and says no one may invoke cultural diversity to infringe them; the Interface volume says no single culture can claim universality, which is a narrower point about cultural claims.","sources":["s5","s2"]},
+    "universal-morality": {"value":1,"sources":["s5"],"rationale":"The declaration calls human rights universal, indivisible and interdependent, and says no one may invoke cultural diversity to infringe them, so it holds some standards to apply across cultures."},
     "universal-suffrage": {"value":null,"sources":[],"rationale":""},
     "unjust-law-not-binding": {"value":null,"sources":[],"rationale":""},
     "unlimited-reelection": {"value":null,"sources":[],"rationale":""},
@@ -673,6 +673,16 @@
       "title": "UNESCO Universal Declaration on Cultural Diversity (2001)",
       "url": "https://hrlibrary.umn.edu/instree/culturaldiversity.html",
       "note": "Text of the declaration that refers to plural cultural identities, cultural rights and cultural pluralism."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 6,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
