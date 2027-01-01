@@ -326,7 +326,7 @@
     "monarchy-legitimate": {"value":null,"sources":[],"rationale":""},
     "money-backed-by-precious-metals": {"value":null,"sources":[],"rationale":""},
     "moral-incentives": {"value":null,"sources":[],"rationale":""},
-    "morality-needs-religion": {"value":1,"rationale":"Attas heads a section \"Religion and the foundation of ethics and morality\", treating din as the base of Islamic ethics; he locates the source of moral conduct in religion rather than in secular ethics. Stated as a section heading only, so +1.","sources":["s2"]},
+    "morality-needs-religion": {"value":1,"sources":["s2"],"rationale":"Attas heads a section on religion as the foundation of ethics and morality, and says that the ethical and moral values a secular man reaches by rational speculation lack the certainty of revealed religious knowledge, so +1 stands on more than the heading."},
     "more-religion-public": {"value":null,"sources":[],"rationale":""},
     "multipolar-world": {"value":null,"sources":[],"rationale":""},
     "municipal-businesses-mixed-economy": {"value":null,"sources":[],"rationale":""},
@@ -464,7 +464,7 @@
     "regulate-corporations": {"value":null,"sources":[],"rationale":""},
     "rehabilitation": {"value":null,"sources":[],"rationale":""},
     "reification": {"value":null,"sources":[],"rationale":""},
-    "reinterpret-religion": {"value":-1,"rationale":"Attas says Islam's knowledge rests on authority and that Islam is \"already established in perfecdon from the very beginning\", so no further developmental change is called for. Opposes reinterpreting doctrine for modern conditions, stated once, so -1.","sources":["s2"]},
+    "reinterpret-religion": {"value":-2,"sources":["s2"],"rationale":"Attas says there can be no relativism in the historical interpretation of Islam and that Islam, already established in perfection, requires no further developmental change; this is stated in more than one passage, so it is explicit and forceful, -2 not -1."},
     "religion-from-peoples-character": {"value":null,"sources":[],"rationale":""},
     "religion-illusion": {"value":null,"sources":[],"rationale":""},
     "religion-oppresses-women": {"value":null,"sources":[],"rationale":""},
@@ -522,7 +522,7 @@
     "self-interest-moral": {"value":null,"sources":[],"rationale":""},
     "self-ownership": {"value":null,"sources":[],"rationale":""},
     "self-reliance-over-aid": {"value":null,"sources":[],"rationale":""},
-    "separate-church-state": {"value":-2,"rationale":"Attas, the key work Islam and Secularism, rejects secularism for Islam: \"they do not belong and are alien to it in every respect\" (the concepts secular, secularization, secularism). Kurzman's entry defines Islamic secularism as \"a movement seeking to limit the scope of religious authority\", so the rejection is of the separation the statement asks for. Forceful and central to the book.","sources":["s2","s1"]},
+    "separate-church-state": {"value":0,"sources":["s1","s2"],"rationale":"The subject's defining sources lean opposite ways. Kurzman's entry reports that Ali Abd al-Raziq argued for a separation of religious and political authority and describes Islamic secularism as a movement to limit religious authority; Attas rejects secularism as alien to Islam in every respect. Two passages leaning opposite ways make this a documented middle, 0, not -2."},
     "separated-powers": {"value":null,"sources":[],"rationale":""},
     "settler-state-colonial": {"value":null,"sources":[],"rationale":""},
     "sex-ed-in-schools": {"value":null,"sources":[],"rationale":""},
@@ -675,6 +675,16 @@
           "source": "s2"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 1,
+      "changed": 3,
+      "nulled": 0
     }
   ]
 }
