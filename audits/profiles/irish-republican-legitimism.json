@@ -120,7 +120,7 @@
     "collective-farming": {"value":null,"sources":[],"rationale":""},
     "colonial-reparations": {"value":null,"sources":[],"rationale":""},
     "colonial-socialism-democratic-stage": {"value":null,"sources":[],"rationale":""},
-    "colonial-treaties-void": {"value":1,"rationale":"Anti-Treaty republicans held the Leinster House government illegitimate: \"anti-Treaty Sinn Féin viewed the government in Leinster House as illegitimate\". Walsh: \"Traditionally, republicans have rejected as illegitimate not only the Northern Irish state but also the Southern one\". The sources state no general principle about treaties made without consulting a people.","sources":["s2","s1"]},
+    "colonial-treaties-void": {"value":null,"sources":[],"rationale":""},
     "colonies-serve-metropole": {"value":null,"sources":[],"rationale":""},
     "common-currency": {"value":null,"sources":[],"rationale":""},
     "communal-electorates": {"value":null,"sources":[],"rationale":""},
@@ -128,7 +128,7 @@
     "confederal-coordination": {"value":null,"sources":[],"rationale":""},
     "conscription": {"value":null,"sources":[],"rationale":""},
     "consent-of-governed": {"value":null,"sources":[],"rationale":""},
-    "constituent-assembly": {"value":1,"rationale":"Ó Brádaigh endorses the resolution that proposes \"a 32 county constituent assembly\", calling it \"a re-affirmation of the fundamental principles of our constitution\". The sources do not say whether the assembly would be elected.","sources":["s4"]},
+    "constituent-assembly": {"value":null,"sources":[],"rationale":""},
     "constitution-recognises-indigenous-nations": {"value":null,"sources":[],"rationale":""},
     "constitutional-jury-trial": {"value":null,"sources":[],"rationale":""},
     "consumerism-harmful": {"value":null,"sources":[],"rationale":""},
@@ -291,7 +291,7 @@
     "islam-incompatible": {"value":null,"sources":[],"rationale":""},
     "jewish-state-israel": {"value":null,"sources":[],"rationale":""},
     "job-guarantee": {"value":null,"sources":[],"rationale":""},
-    "keep-colonial-borders": {"value":-2,"rationale":"Legitimists reject both states on the island: \"Traditionally, republicans have rejected as illegitimate not only the Northern Irish state but also the Southern one\". Ó Brádaigh holds that \"the sovereignty and unity of the republic are inalienable and non-renunciable\". The sources do not discuss colonial borders in general.","sources":["s1","s4"]},
+    "keep-colonial-borders": {"value":-1,"sources":["s2","s4"],"rationale":"The legitimists call the Free State Dáil and Stormont illegitimate British-imposed assemblies and hold the unity of the republic non-renounceable, so they reject retaining the partition border. The sources address that one border, not colonial borders as a general principle, so the value is a single-case disagreement rather than strong disagreement."},
     "keep-nuclear-weapons": {"value":null,"sources":[],"rationale":""},
     "keep-public-institutions-small": {"value":null,"sources":[],"rationale":""},
     "kin-peoples-union": {"value":null,"sources":[],"rationale":""},
@@ -389,7 +389,7 @@
     "open-borders": {"value":null,"sources":[],"rationale":""},
     "open-government-data": {"value":null,"sources":[],"rationale":""},
     "open-lgbt-military-service": {"value":null,"sources":[],"rationale":""},
-    "opposition-only-legal-channels": {"value":-1,"rationale":"Ó Brádaigh rejects entering the state's institutions: \"accept the institutions of the state\". The sources do not address unlawful or extra-legal opposition.","sources":["s4"]},
+    "opposition-only-legal-channels": {"value":null,"sources":[],"rationale":""},
     "organic-representation": {"value":null,"sources":[],"rationale":""},
     "paid-care-work": {"value":null,"sources":[],"rationale":""},
     "parents-choose-intersex-surgery": {"value":null,"sources":[],"rationale":""},
@@ -516,7 +516,7 @@
     "return-to-pre-conversion-religion": {"value":null,"sources":[],"rationale":""},
     "reunify-divided-nation": {"value":2,"rationale":"Ó Brádaigh, in his 1986 speech, says \"the sovereignty and unity of the republic are inalienable and non-renunciable\". Walsh says legitimists reject both the Northern Irish state and the Southern one as a \"betrayal of the Irish Republic founded in 1919\".","sources":["s4","s1"]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
-    "revolution-legitimate": {"value":1,"rationale":"The doctrine is framed in revolutionary terms: Ó Brádaigh says \"Sitting in Leinster House is not a revolutionary activity\", and calls for \"revolutionary forces\" to join a constituent assembly. The sources do not defend revolution in general terms.","sources":["s4"]},
+    "revolution-legitimate": {"value":null,"sources":[],"rationale":""},
     "rich-countries-aid-poor": {"value":null,"sources":[],"rationale":""},
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
@@ -744,6 +744,16 @@
           "where": "p.541-542"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 8,
+      "changed": 1,
+      "nulled": 4
     }
   ]
 }
