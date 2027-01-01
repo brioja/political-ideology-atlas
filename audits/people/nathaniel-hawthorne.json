@@ -142,7 +142,7 @@
     "cooperative-communities": {"value":null,"sources":[],"rationale":""},
     "corporate-influence": {"value":null,"sources":[],"rationale":""},
     "corporatist-bargaining": {"value":null,"sources":[],"rationale":""},
-    "correct-racial-injustice": {"value":-1,"rationale":"In his 1852 \"Life of Franklin Pierce\" Hawthorne calls slavery \"one of those evils which divine Providence does not leave to be remedied\" by human effort, and of antislavery agitation he writes \"this work must be done, let others do it\".","sources":["s1"]},
+    "correct-racial-injustice": {"value":-1,"sources":["s1"],"rationale":"The 1852 Pierce biography calls slavery one of the evils Providence will remove without human contrivances, and says of antislavery agitation that if it must be done, others should do it. The evidence is about slavery, the central case of the statement, not other racial injustices."},
     "country-wealth-only-from-land": {"value":null,"sources":[],"rationale":""},
     "courts-bound-by-majority": {"value":null,"sources":[],"rationale":""},
     "creationism-in-schools": {"value":null,"sources":[],"rationale":""},
@@ -201,10 +201,10 @@
     "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
     "end-racial-preferences": {"value":null,"sources":[],"rationale":""},
     "entrenched-bill-of-rights": {"value":null,"sources":[],"rationale":""},
-    "enumerated-powers-only": {"value":1,"rationale":"Pierce biography (Hawthorne's voice, 1852): \"He doubted, indeed, the constitutional power of Congress to undertake, by building roads through the wilderness\" and Hawthorne calls this one of the \"wisest\" views; \"the Constitution was made, not to be subverted, but to be sacredly preserved\" is Hawthorne quoting approvingly. Words only, campaign biography; limited to federal spending on internal improvements, not a general statement.","sources":["s1"]},
+    "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
-    "equal-moral-worth": {"value":1,"rationale":"In his 1852 campaign biography of Pierce, Hawthorne calls the New Hampshire religious test for office \"a provision which even monarchical England has cast off\" and praises Pierce's effort to abolish it, urging it \"on the higher ground of religious freedom\". Words only, in a campaign biography endorsing its subject; the statement is about equal rights before the law generally, so the value is 1.","sources":["s1"]},
+    "equal-moral-worth": {"value":0,"sources":["s1"],"rationale":"The 1852 Pierce biography praises Pierce's push to repeal New Hampshire's Protestant-only office test, and also shows him pressing a candidate to endorse the Compromise of 1850 with all its measures, including the Fugitive Slave Law. The two passages lean opposite ways."},
     "equal-outcomes": {"value":null,"sources":[],"rationale":""},
     "equal-parenting": {"value":null,"sources":[],"rationale":""},
     "ethnic-nation": {"value":null,"sources":[],"rationale":""},
@@ -359,7 +359,7 @@
     "municipal-businesses-mixed-economy": {"value":null,"sources":[],"rationale":""},
     "municipal-property": {"value":null,"sources":[],"rationale":""},
     "mutual-intelligibility-defines-language": {"value":null,"sources":[],"rationale":""},
-    "nation-first": {"value":1,"rationale":"In a letter from Liverpool during an Anglo-American crisis, Hawthorne writes of his country's advantage over Britain: \"We hold the fate of England in our hands, and it is time we crushed her\". Words only; one private letter with a jocular tone, and the statement is about cooperation with global institutions generally, so the value is kept at 1.","sources":["s5"]},
+    "nation-first": {"value":null,"sources":[],"rationale":""},
     "national-church-status": {"value":null,"sources":[],"rationale":""},
     "national-cultural-autonomy": {"value":null,"sources":[],"rationale":""},
     "national-law-over-international": {"value":null,"sources":[],"rationale":""},
@@ -595,7 +595,7 @@
     "suppress-opposition": {"value":null,"sources":[],"rationale":""},
     "surveillance-ok": {"value":null,"sources":[],"rationale":""},
     "targeted-social-spending": {"value":null,"sources":[],"rationale":""},
-    "tariffs-protect-industry": {"value":-1,"rationale":"Pierce biography (Hawthorne's words, 1852) lists among the Whig aims that threatened Democratic gains: \"a high tariff of duties was to be imposed, for purposes of protection and abundant revenue\"; Hawthorne writes of \"a dark period for the Democracy\". He also states his sympathies were \"enlisted on the same side\" as Pierce's. Words only, not a record.","sources":["s1"]},
+    "tariffs-protect-industry": {"value":null,"sources":[],"rationale":""},
     "tax-holding-cash": {"value":null,"sources":[],"rationale":""},
     "tax-inheritance": {"value":null,"sources":[],"rationale":""},
     "tax-the-wealthy": {"value":null,"sources":[],"rationale":""},
@@ -1079,6 +1079,16 @@
           "how": "passages search for execution, gallows and capital punishment in notebooks and essays; descriptive passages only"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 2,
+      "nulled": 3
     }
   ]
 }
