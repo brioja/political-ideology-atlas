@@ -130,7 +130,7 @@
     "confederal-coordination": {"value":null,"rationale":"","sources":[]},
     "conscription": {"value":null,"rationale":"","sources":[]},
     "consent-of-governed": {"value":1,"rationale":"Jinnah insists that no constitution be imposed on Muslims without their approval and consent.","sources":["s2"]},
-    "constituent-assembly": {"value":1,"rationale":"Jinnah says the Constituent Assembly's first function is \"framing the future constitution of Pakistan\", a sovereign body with full powers; the speech does not say the assembly is democratically elected.","sources":["s6"]},
+    "constituent-assembly": {"value":-1,"sources":["s2"],"rationale":"Jinnah's 1940 address calls the idea of a Constituent Assembly elected on adult franchise objectionable, because a head count would not bring the Muslims into real agreement. The address does not say how a constituent assembly should be elected in general."},
     "constitution-recognises-indigenous-nations": {"value":null,"rationale":"","sources":[]},
     "constitutional-jury-trial": {"value":null,"rationale":"","sources":[]},
     "consumerism-harmful": {"value":null,"rationale":"","sources":[]},
@@ -230,7 +230,7 @@
     "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[]},
     "four-day-week": {"value":null,"rationale":"","sources":[]},
     "free-basic-services-for-all": {"value":null,"rationale":"","sources":[]},
-    "free-economic-experiment": {"value":1,"rationale":"Jinnah says \"We wish our people to develop to the fullest our spiritual, cultural, economic, social, and political life, in a way that we think best\", so a community is to choose its own way of life; the source does not state a view on economic systems or a fixed blueprint.","sources":["s2"]},
+    "free-economic-experiment": {"value":null,"sources":[],"rationale":""},
     "free-public-college": {"value":null,"rationale":"","sources":[]},
     "free-trade": {"value":null,"rationale":"","sources":[]},
     "free-trade-promotes-peace": {"value":null,"rationale":"","sources":[]},
@@ -684,6 +684,14 @@
       "kind": "nulling",
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
+      "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 22,
+      "changed": 1,
       "nulled": 1
     }
   ],
