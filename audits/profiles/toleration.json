@@ -192,7 +192,7 @@
     "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
-    "equal-moral-worth": {"value":1,"rationale":"Locke writes that for one of another church or religion \"All the rights and franchises that belong to him as a man, or as a denison, are inviolably to be preserved to him\", and that \"No violence nor injury is to be offered him, whether he be Christian or pagan.\" The Letter still withholds toleration from atheists and Catholics, so the lean is partial and does not reach every person.","sources":["s3"]},
+    "equal-moral-worth": {"value":0,"sources":["s3"],"rationale":"s3 preserves civil rights to each man whatever his religion, but also says atheists are not at all to be tolerated, so the text leans both ways on equal rights for all."},
     "equal-outcomes": {"value":null,"sources":[],"rationale":""},
     "equal-parenting": {"value":null,"sources":[],"rationale":""},
     "ethnic-nation": {"value":null,"sources":[],"rationale":""},
@@ -245,7 +245,7 @@
     "government-production-fills-gaps": {"value":null,"sources":[],"rationale":""},
     "gradual-change": {"value":null,"sources":[],"rationale":""},
     "harassment-claims-court-access": {"value":null,"sources":[],"rationale":""},
-    "harm-principle": {"value":2,"rationale":"The IEP names Mill's On Liberty as \"The most famous argument for toleration in the 19th Century\" and says \"Mill argues here that the only proper limit of liberty is harm\". The defining source therefore ties the harm limit to toleration; it does not state the statement's wording of state restriction in general.","sources":["s2"]},
+    "harm-principle": {"value":2,"sources":["s2"],"rationale":"s2 states that the neutral state ought not interfere with individual lives unless private actions become a menace to the rights and privacy of other individuals, which is the harm limit on state restriction."},
     "head-commands-forces": {"value":null,"sources":[],"rationale":""},
     "head-of-state-dissolves-parliament": {"value":null,"sources":[],"rationale":""},
     "hereditarian-race": {"value":null,"sources":[],"rationale":""},
@@ -548,7 +548,7 @@
     "self-interest-moral": {"value":null,"sources":[],"rationale":""},
     "self-ownership": {"value":null,"sources":[],"rationale":""},
     "self-reliance-over-aid": {"value":null,"sources":[],"rationale":""},
-    "separate-church-state": {"value":1,"rationale":"The SEP says Locke \"distinguishes between state and church in an early liberal perspective of natural individual rights\", and the IEP says political toleration \"is now thought to entail respect for privacy, separation of church and state\". But Locke's theory is not strictly separate: the SEP says Locke \"draws the limits of toleration where a religion does not accept its proper place in civil society\", and also where atheists deny any higher moral authority, so the answer is a modest lean toward separation.","sources":["s1","s2"]},
+    "separate-church-state": {"value":0,"sources":["s2","s1"],"rationale":"s2 says political toleration is now thought to entail separation of church and state; s1 says Locke held that a stable political order required some common religious basis, so the sources lean both ways on strict separation."},
     "separated-powers": {"value":null,"sources":[],"rationale":""},
     "settler-state-colonial": {"value":null,"sources":[],"rationale":""},
     "sex-ed-in-schools": {"value":null,"sources":[],"rationale":""},
@@ -586,7 +586,7 @@
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
     "state-promotes-atheism": {"value":null,"sources":[],"rationale":""},
     "state-strengthens-encirclement": {"value":null,"sources":[],"rationale":""},
-    "state-supports-good-ways-of-life": {"value":-2,"rationale":"The IEP defines toleration as \"a political practice aiming at neutrality, objectivity, or fairness on the part of political agents\", which is the opposite of the state backing the ways of life it judges good.","sources":["s2"]},
+    "state-supports-good-ways-of-life": {"value":-2,"sources":["s2"],"rationale":"s2 says the neutral state ought not interfere or comment on the quality of individual lives, and defines toleration as a political practice aiming at neutrality."},
     "state-withers-away": {"value":null,"sources":[],"rationale":""},
     "stay-neutral-between-blocs": {"value":null,"sources":[],"rationale":""},
     "strong-leader": {"value":null,"sources":[],"rationale":""},
@@ -700,6 +700,16 @@
       "title": "A Letter Concerning Toleration (archive.org scan)",
       "url": "https://archive.org/details/john-locke-two-treatises-of-government-and-a-letter-concerning-toleration",
       "note": "Locke's founding text on toleration, freely readable."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 8,
+      "changed": 4,
+      "nulled": 0
     }
   ]
 }
