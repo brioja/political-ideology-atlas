@@ -129,7 +129,7 @@
     "confederal-coordination": {"value":null,"sources":[],"rationale":""},
     "conscription": {"value":null,"sources":[],"rationale":""},
     "consent-of-governed": {"value":null,"sources":[],"rationale":""},
-    "constituent-assembly": {"value":-1,"rationale":"Chapter 4 (Lafont) lists proposals for assemblies \"replacing or complementing constitutional assemblies of elected representatives with CAs\" (p. 49), and chapter 8 says constitution-making should be \"owned by the people, at least in the form of a representative process\" (p. 108), which the sources do not limit to elected bodies. The sources lean against an elected-only constituent assembly, though they do not state it outright.","sources":["s1"]},
+    "constituent-assembly": {"value":null,"sources":[],"rationale":""},
     "constitution-recognises-indigenous-nations": {"value":null,"sources":[],"rationale":""},
     "constitutional-jury-trial": {"value":null,"sources":[],"rationale":""},
     "consumerism-harmful": {"value":null,"sources":[],"rationale":""},
@@ -158,7 +158,7 @@
     "delink-world-market": {"value":null,"sources":[],"rationale":""},
     "democracy-becomes-oligarchy": {"value":null,"sources":[],"rationale":""},
     "democracy-best": {"value":null,"sources":[],"rationale":""},
-    "democracy-is-procedure": {"value":-1,"rationale":"Chapter 8 (Lacelle-Webster and Warren) says a system counts as democratic only if it meets further functions: \"a system needs to (a) empower inclusions of those affected by collective decisions\", and so on, which elections alone do not supply.","sources":["s1"]},
+    "democracy-is-procedure": {"value":-1,"sources":["s1"],"rationale":"The chapter says a democratic system must empower inclusion, form collective agendas and wills, and convert them into collective decisions, and it frames CAs as supplementing the familiar institutions such as elections. It does not say elections alone fail these functions, so the -1 rests on that framing."},
     "democracy-needs-political-clash": {"value":null,"sources":[],"rationale":""},
     "democratic-peace": {"value":null,"sources":[],"rationale":""},
     "dense-cities": {"value":null,"sources":[],"rationale":""},
@@ -167,7 +167,7 @@
     "dictatorship-of-proletariat": {"value":null,"sources":[],"rationale":""},
     "direct-action": {"value":null,"sources":[],"rationale":""},
     "direct-election-head-of-state": {"value":null,"sources":[],"rationale":""},
-    "direct-votes": {"value":1,"rationale":"The handbook's multi-issue referendum chapter argues that citizens' direct decisions should be made more sophisticated than yes/no referendums: \"More sophisticated practices of citizens’ decision-making would be helpful\" and \"Such a novel and enhanced direct democratic practice was recently developed\" (s1, ch. 5, line 4002). It also says that CAs gain value when connected to direct democracy: \"Especially when connected to mechanisms of direct democracy, such as a referendum, CAs have the ability to improve the deliberative qualities of existing democratic processes\" (s1, ch. 5, line 4657). This leans toward direct votes, but the sources do not say that major laws should be decided by direct vote in general.","sources":["s1"]},
+    "direct-votes": {"value":null,"sources":[],"rationale":""},
     "discourage-race-mixing": {"value":null,"sources":[],"rationale":""},
     "disparate-impact-discrimination": {"value":null,"sources":[],"rationale":""},
     "disputed-territory-plebiscite": {"value":null,"sources":[],"rationale":""},
@@ -393,7 +393,7 @@
     "nonpartisan-head-of-state": {"value":null,"sources":[],"rationale":""},
     "occupational-licensing": {"value":null,"sources":[],"rationale":""},
     "office-by-exam": {"value":null,"sources":[],"rationale":""},
-    "offices-by-lottery": {"value":0,"rationale":"The handbook sets out a division, not a side: \"there is an important division between those who favour supplementing current electoral institutions\" and \"those who advocate for replacing electoral institutions altogether\", the latter citing Van Reybrouck's lottery-based proposals (Lafont, ch. 4, pp. 49-50).","sources":["s1"]},
+    "offices-by-lottery": {"value":null,"sources":[],"rationale":""},
     "one-party-rule": {"value":null,"sources":[],"rationale":""},
     "one-spouse-at-a-time": {"value":null,"sources":[],"rationale":""},
     "online-anonymity": {"value":null,"sources":[],"rationale":""},
@@ -407,7 +407,7 @@
     "parents-choose-intersex-surgery": {"value":null,"sources":[],"rationale":""},
     "parliament-supreme": {"value":null,"sources":[],"rationale":""},
     "parliamentary-road-socialism": {"value":null,"sources":[],"rationale":""},
-    "participatory-democracy": {"value":1,"rationale":"The handbook's introduction presents wider citizen participation as a good: \"Increasing the participation of citizens through democratic innovations and other participatory governance schemes is expected to generate multiple benefits\" (ch. 1, pp. 2-3). Its statement is about daily-life decisions, so the answer stays at +1.","sources":["s1"]},
+    "participatory-democracy": {"value":null,"sources":[],"rationale":""},
     "party-commands-army": {"value":null,"sources":[],"rationale":""},
     "party-controls-media": {"value":null,"sources":[],"rationale":""},
     "party-discipline-binding": {"value":null,"sources":[],"rationale":""},
@@ -725,6 +725,16 @@
           "where": "OECD 2020 report, p.98-99 (line 4380)"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 1,
+      "nulled": 4
     }
   ]
 }
