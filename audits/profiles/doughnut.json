@@ -210,8 +210,8 @@
     "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
-    "equal-moral-worth": {"value":1,"rationale":"Leans yes, on moral claims rather than law. Raworth: \"the fundamental moral claim each person has to life’s essentials\" and each person's claim holds \"no matter how much or how little money or power they have\". No legal equality is discussed, so +1.","sources":["s1"]},
-    "equal-outcomes": {"value":1,"rationale":"Leans yes, but not the same claim. Raworth: \"demands far greater equity in the distribution of incomes and resource use\". Equity in distribution is not equal outcomes, so +1 only.","sources":["s1"]},
+    "equal-moral-worth": {"value":1,"sources":["s1"],"rationale":"The paper quotes the Universal Declaration's 'equal and inalienable rights of all members of the human family' as the foundation of freedom, justice and peace, and says each person's moral claim to life's essentials holds regardless of money or power; it does not discuss equality before the law."},
+    "equal-outcomes": {"value":null,"sources":[],"rationale":""},
     "equal-parenting": {"value":null,"sources":[],"rationale":""},
     "ethnic-nation": {"value":null,"sources":[],"rationale":""},
     "ethnicity-statistics": {"value":null,"sources":[],"rationale":""},
@@ -446,7 +446,7 @@
     "price-controls-essentials": {"value":null,"sources":[],"rationale":""},
     "price-controls-fight-inflation": {"value":null,"sources":[],"rationale":""},
     "price-stability-first": {"value":null,"sources":[],"rationale":""},
-    "priority-to-poor": {"value":1,"rationale":"Leans yes. Raworth: \"The first imperative of sustainable development is poverty eradication\" and \"Central to pursuing sustainable development is the imperative of eradicating poverty.\" The priority is poverty for all people, not specifically the needs of the poor, so +1.","sources":["s1"]},
+    "priority-to-poor": {"value":2,"sources":["s1"],"rationale":"The paper states that the first imperative of sustainable development is poverty eradication and calls eradicating poverty central to pursuing it; this is an explicit, central priority for the poor."},
     "private-courts-defense": {"value":null,"sources":[],"rationale":""},
     "production-for-use": {"value":null,"sources":[],"rationale":""},
     "profit-exploitation": {"value":null,"sources":[],"rationale":""},
@@ -600,7 +600,7 @@
     "subordinate-church-to-state": {"value":null,"sources":[],"rationale":""},
     "suppress-opposition": {"value":null,"sources":[],"rationale":""},
     "surveillance-ok": {"value":null,"sources":[],"rationale":""},
-    "targeted-social-spending": {"value":-1,"rationale":"Leans no. Raworth grounds the social foundation in \"the fundamental moral claim each person has to life’s essentials\" and says it holds \"no matter how much or how little money or power they have\". She does not address means-tested programmes versus universal ones directly, so -1.","sources":["s1"]},
+    "targeted-social-spending": {"value":null,"sources":[],"rationale":""},
     "tariffs-protect-industry": {"value":null,"sources":[],"rationale":""},
     "tax-holding-cash": {"value":null,"sources":[],"rationale":""},
     "tax-inheritance": {"value":null,"sources":[],"rationale":""},
@@ -631,7 +631,7 @@
     "universal-suffrage": {"value":1,"rationale":"Leans yes, on rights. Raworth lists \"freedom of expression, political participation, and personal security\" among the essentials each person has a claim to. Voting is not named, so +1.","sources":["s1"]},
     "unjust-law-not-binding": {"value":null,"sources":[],"rationale":""},
     "unlimited-reelection": {"value":null,"sources":[],"rationale":""},
-    "unpaid-domestic-work-exploitation": {"value":1,"rationale":"Leans yes. Raworth: \"Take, for example, the unpaid caregiving done predominantly by women in the home\" and it \"systematically subsidizes paid work\". The paper does not use the word exploitation, so +1.","sources":["s4"]},
+    "unpaid-domestic-work-exploitation": {"value":null,"sources":[],"rationale":""},
     "unreligious-rulers-fought": {"value":null,"sources":[],"rationale":""},
     "vanguard-party": {"value":null,"sources":[],"rationale":""},
     "voluntary-union-payments-at-work": {"value":null,"sources":[],"rationale":""},
@@ -761,6 +761,16 @@
           "how": "opened doughnuteconomics.org/tools/18: the chapter PDF it lists as an attachment has no address in the saved copy; searched for the file name and found no copy on DEAL's site"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 9,
+      "changed": 2,
+      "nulled": 3
     }
   ]
 }
