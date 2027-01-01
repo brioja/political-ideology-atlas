@@ -107,7 +107,7 @@
     "assisted-dying": {"value":null,"sources":[],"rationale":""},
     "automate-paid-work": {"value":null,"sources":[],"rationale":""},
     "automation-leaves-most-without-work": {"value":null,"sources":[],"rationale":""},
-    "avoid-deficit-stimulus": {"value":-2,"rationale":"Eichengreen calls \"running the economy hot\" the \"key strategy at the outset of Biden’s term\", funded by a \"Biden’s $1.9 trillion pandemic rescue package\" (s3), i.e. deficit-financed stimulus. The source argues this was a deliberate choice, which runs against the statement.","sources":["s3"]},
+    "avoid-deficit-stimulus": {"value":0,"sources":["s3","s1"],"rationale":"Eichengreen describes deficit-financed 'running the economy hot' with a $1.9 trillion rescue package as the administration's key strategy (s3), while Biden criticises Republican tax cuts that add trillions to the deficit (s1). The two passages lean opposite ways, a mixed record, so 0 rather than the earlier -2."},
     "ban-alcohol-sales": {"value":null,"sources":[],"rationale":""},
     "ban-cartels": {"value":1,"rationale":"Antitrust enforcement against anti-competitive conduct: \"The cops are back on the beat enforcing anti-trust laws.\" (s1) and \"vigorous enforcement of competition policy\" (s3). Cartels are not named, so this is partial.","sources":["s1","s3"]},
     "ban-cattle-slaughter": {"value":null,"sources":[],"rationale":""},
@@ -264,7 +264,7 @@
     "four-day-week": {"value":null,"sources":[],"rationale":""},
     "free-basic-services-for-all": {"value":null,"sources":[],"rationale":""},
     "free-economic-experiment": {"value":null,"sources":[],"rationale":""},
-    "free-public-college": {"value":1,"rationale":"Biden calls for \"two years of free community college\" on top of universal pre-K (s6). Only community college, not all public higher education, is named, so this is partial.","sources":["s6"]},
+    "free-public-college": {"value":null,"sources":[],"rationale":""},
     "free-trade": {"value":-1,"rationale":"Eichengreen calls the administration's \"restrictive trade policy\" a central aspect of Bidenomics (s3), and cites adviser Jake Sullivan that \"protection of sensitive industries should replace free trade in America\" (s3). The source does not state Biden's own view on free trade in general, so this is a partial, not a full, opposition.","sources":["s3"]},
     "free-trade-promotes-peace": {"value":null,"sources":[],"rationale":""},
     "freedom-as-non-domination": {"value":null,"sources":[],"rationale":""},
@@ -557,7 +557,7 @@
     "restrict-private-adult-pornography-access": {"value":null,"sources":[],"rationale":""},
     "restrict-strikes-picketing": {"value":null,"sources":[],"rationale":""},
     "restrict-technology-exports-to-rivals": {"value":2,"rationale":"Eichengreen: the administration is \"placing controls on exports to China of semiconductor manufacturing equipment and other high-tech goods\" (s3).","sources":["s3"]},
-    "restructure-world-economy": {"value":1,"rationale":"At the UN, Biden said the US is \"working to build a new economic ecosystem\" where \"every nation gets a fair shot and economic growth is resilient, sustainable, and shared\" (s12). The source does not single out developing countries, so the match is partial.","sources":["s12"]},
+    "restructure-world-economy": {"value":1,"sources":["s12"],"rationale":"At the UN Biden called on major creditors to negotiate debt forgiveness for lower-income countries and said the US is working to update the rules of the road. That favours poorer countries in the international economic rules, though it is not a full restructuring, so 1 is kept."},
     "results-over-ideology": {"value":null,"sources":[],"rationale":""},
     "return-lost-territory": {"value":null,"sources":[],"rationale":""},
     "return-to-foraging": {"value":null,"sources":[],"rationale":""},
@@ -596,7 +596,7 @@
     "shared-human-nature": {"value":null,"sources":[],"rationale":""},
     "shared-marital-authority": {"value":null,"sources":[],"rationale":""},
     "shared-state-rival-peoples": {"value":null,"sources":[],"rationale":""},
-    "shut-down-tax-havens": {"value":1,"rationale":"Biden says \"A lot of companies also evade taxes through tax havens in Switzerland and Bermuda and the Cayman Islands.\" and \"It’s not right.\" (s6), and the administration's answer was a global minimum tax: \"We got more than 130 countries to agree on a global minimum tax rate\" (s7). Tax havens are condemned and curbed rather than shut down, so this is partial.","sources":["s6","s7"]},
+    "shut-down-tax-havens": {"value":null,"sources":[],"rationale":""},
     "simple-living": {"value":null,"sources":[],"rationale":""},
     "single-common-good": {"value":null,"sources":[],"rationale":""},
     "single-official-language": {"value":null,"sources":[],"rationale":""},
@@ -659,9 +659,9 @@
     "unbroken-national-continuity": {"value":null,"sources":[],"rationale":""},
     "uniform-civil-code": {"value":null,"sources":[],"rationale":""},
     "uniformed-youth": {"value":null,"sources":[],"rationale":""},
-    "unions-good": {"value":2,"rationale":"The president ties union support to better outcomes: \"supporting project labor agreements, collective bargaining, prevailing wage laws, that's the reason today Americans' support of unions is higher than it's been in 60 years\" (s1). Eichengreen: the administration pursued \"encouraging unionism\" (s3).","sources":["s1","s3"]},
+    "unions-good": {"value":2,"sources":["s6","s1","s3"],"rationale":"Biden says 'unions built the middle class' and that he promised to be the most pro-union president in history (s6, s1); Eichengreen lists encouraging unionism among the administration's avenues (s3). The earlier rationale read the union-support poll line as a claim about outcomes for workers, which the passage does not make."},
     "unions-run-economy": {"value":null,"sources":[],"rationale":""},
-    "universal-healthcare": {"value":1,"rationale":"\"expanding healthcare coverage for more Americans building on\" the Affordable Care Act, and Medicare drug negotiation (s1). The source describes coverage expansion, not universal coverage, so this is partial.","sources":["s1"]},
+    "universal-healthcare": {"value":null,"sources":[],"rationale":""},
     "universal-morality": {"value":null,"sources":[],"rationale":""},
     "universal-suffrage": {"value":null,"sources":[],"rationale":""},
     "unjust-law-not-binding": {"value":null,"sources":[],"rationale":""},
@@ -770,6 +770,16 @@
       "title": "Elisabeth B. Reynolds, \"U.S. Industrial Transformation and the 'How' of 21st Century Industrial Strategy\" (Journal of Industry, Competition and Trade, 2024)",
       "url": "https://link.springer.com/doi/10.1007/s10842-024-00420-x",
       "note": "Peer-reviewed review of the administration's industrial strategy and its implementation."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 15,
+      "changed": 3,
+      "nulled": 3
     }
   ]
 }
