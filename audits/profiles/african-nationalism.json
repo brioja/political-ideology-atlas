@@ -70,7 +70,7 @@
     "arbitrator-settles-disputes": {"value":null,"rationale":"","sources":[]},
     "arm-foreign-insurgents": {"value":null,"rationale":"","sources":[]},
     "armed-group-creates-revolution": {"value":null,"rationale":"","sources":[]},
-    "armed-resistance-to-occupation": {"value":1,"rationale":"The entry calls guerrilla resistance to foreign domination a natural reaction against the imposition of alien rule.","sources":["s6"]},
+    "armed-resistance-to-occupation": {"value":1,"sources":["s6"],"rationale":"The entry says African resistance movements in general were a natural reaction against the imposition of alien rule. It describes guerrilla-style hit-and-run tactics as used by the secondary resistance movements that followed the failed primary resistance, not as the natural reaction itself."},
     "arms-reduction": {"value":null,"rationale":"","sources":[]},
     "assimilate-immigrants": {"value":null,"rationale":"","sources":[]},
     "assisted-dying": {"value":null,"rationale":"","sources":[]},
@@ -685,6 +685,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 14,
+      "changed": 1,
+      "nulled": 0
     }
   ],
   "passes": [
