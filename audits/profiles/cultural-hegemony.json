@@ -81,7 +81,7 @@
     "build-apartments-freely": {"value":null,"sources":[],"rationale":""},
     "bypass-parties-groups": {"value":null,"sources":[],"rationale":""},
     "capital-controls": {"value":null,"sources":[],"rationale":""},
-    "capitalism-adapts": {"value":1,"rationale":"s1 says Gramsci applied hegemony to capitalist society \"to explain why capitalism had not yet fallen\", the elite worldview becoming common sense. The sources explain why collapse has not happened; they do not say it is avoidable in principle. Value +1 for that stated explanation only.","sources":["s1"]},
+    "capitalism-adapts": {"value":null,"sources":[],"rationale":""},
     "capitalism-causes-war": {"value":null,"sources":[],"rationale":""},
     "capitalism-progressive": {"value":null,"sources":[],"rationale":""},
     "censor-art-for-virtue": {"value":null,"sources":[],"rationale":""},
@@ -315,7 +315,7 @@
     "markets-allocate-better": {"value":null,"sources":[],"rationale":""},
     "martyrs-honoured": {"value":null,"sources":[],"rationale":""},
     "mass-culture-pacifies": {"value":1,"rationale":"s1 names popular culture among the institutions where the elite worldview becomes common sense, and says \"Alternatives to the status quo seem far-fetched, unreasonable, or even dangerous.\" s3 says \"normally most people find it difficult\" to challenge the hegemonic culture. The sources name popular culture generally, not mass entertainment specifically; +1 only.","sources":["s1","s3"]},
-    "material-conditions-drive-history": {"value":-1,"rationale":"s3 says Gramsci's prison notebooks \"reject system and emphasize the relative autonomy\" of cultural, economic and political spheres, and s1 says cultural hegemony \"represents a modification of traditional Marxist theory\". The sources reject economic primacy as the sole explanation; they do not state the statement's strong claim. Value -1 only.","sources":["s1","s3"]},
+    "material-conditions-drive-history": {"value":-1,"sources":["s3"],"rationale":"Lears says Gramsci's Prison Notebooks reject the economic determinism of the Second International and emphasize the relative autonomy of cultural, economic and political spheres, so they disagree that economic change ranks above other explanations. The value stays -1 because Lears also says the economic base shapes which forms of consciousness are possible."},
     "material-over-identity": {"value":null,"sources":[],"rationale":""},
     "maximum-personal-income": {"value":null,"sources":[],"rationale":""},
     "means-match-ends": {"value":null,"sources":[],"rationale":""},
@@ -685,6 +685,16 @@
       "title": "Antonio Gramsci, Prison Notebooks: The Formation of the Intellectuals (Marxists Internet Archive)",
       "url": "https://www.marxists.org/archive/gramsci/prison_notebooks/problems/intellectuals.htm",
       "note": "Gramsci's own text on intellectuals as the dominant group's deputies and the consent of the masses."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 3,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
