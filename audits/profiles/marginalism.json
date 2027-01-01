@@ -56,7 +56,7 @@
     "ban-cartels": {"value":null,"sources":[],"rationale":""},
     "ban-cattle-slaughter": {"value":null,"sources":[],"rationale":""},
     "ban-extremist-parties": {"value":null,"sources":[],"rationale":""},
-    "ban-interest": {"value":-1,"rationale":"Mátyás, Böhm-Bawerk's interest theory (chapter 8 or 9 section on interest, lines 5158–5170): \"For lending present goods, he justly demands more future goods in exchange, that is, a premium, interest.\" and \"If they were not to receive interest, consumers would never save.\" The subject's interest theory defends interest as the reward for waiting, which opposes a legal ban on lending at interest. Rated -1 because the passage gives the theory's view of interest and does not discuss legal prohibition.","sources":["s1"]},
+    "ban-interest": {"value":null,"sources":[],"rationale":""},
     "ban-interracial-marriage": {"value":null,"sources":[],"rationale":""},
     "ban-patents-on-life": {"value":null,"sources":[],"rationale":""},
     "ban-spanking": {"value":null,"sources":[],"rationale":""},
@@ -423,7 +423,7 @@
     "priority-to-poor": {"value":null,"sources":[],"rationale":""},
     "private-courts-defense": {"value":null,"sources":[],"rationale":""},
     "production-for-use": {"value":null,"sources":[],"rationale":""},
-    "profit-exploitation": {"value":-2,"rationale":"Mátyás, Walras's model (chapter 8, lines 3167–3174): \"The fact that they share the surplus value completely disappears from the Walrasian model. Competition ensures that the whole net output is distributed as interest and wages\"; \"entrepreneurs neither gain profits nor sustain losses\". Knight's theory of profit (lines 5549–5560): profit comes \"because of erroneous calculations owing to the uncertainty of the future\", not from exploitation. Böhm-Bawerk's representation (chapter 7, lines 2444–2461): \"the essential difference between classes, i.e. exploitation, will disappear\". The theory denies that profit is taken from workers.","sources":["s1"]},
+    "profit-exploitation": {"value":0,"sources":["s1"],"rationale":"Changed to 0: the competitive models of Walras and Böhm-Bawerk say profit rests on no exploitation, while the monopoly theory of marginal productivity the book reports admits that the monopolist exploits workers among other factors, so two passages lean opposite ways."},
     "prohibit-child-medical-transition": {"value":null,"sources":[],"rationale":""},
     "promote-democracy-abroad": {"value":null,"sources":[],"rationale":""},
     "promote-ethnic-return-migration": {"value":null,"sources":[],"rationale":""},
@@ -664,6 +664,16 @@
       "title": "History of Modern Non-Marxian Economics: From Marginalist Revolution through the Keynesian Revolution (Antal Matyas)",
       "url": "https://archive.org/details/historymodernnonmarxianecon",
       "note": "A history of the marginalist school and its successors from a Marxist viewpoint; the full text is downloadable on archive.org."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 2,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
