@@ -5,14 +5,7 @@
   "auditor": "claude-haiku-5-5",
   "rules": 8,
   "wikipedia": "https://en.wikipedia.org/wiki/Politics_of_Myanmar",
-  "sources": [
-    {
-      "id": "s2",
-      "kind": "scholarly",
-      "title": "Josef Silverstein, 'Burma's Struggle for Democracy: The Army Against the People', ch. 5 (ANU Press), section 'Military Rule: First Phase, 1962-1974'",
-      "url": "https://press.anu.edu.au/downloads/press/p33231/mobile/ch05s04.html"
-    }
-  ],
+  "sources": [],
   "answers": {
     "abolish-armed-forces": {"value":null,"sources":[],"rationale":""},
     "abolish-caste": {"value":null,"sources":[],"rationale":""},
@@ -248,7 +241,7 @@
     "immigration-favours-shared-culture": {"value":null,"sources":[],"rationale":""},
     "in-work-tax-credits": {"value":null,"sources":[],"rationale":""},
     "income-for-work-not-ownership": {"value":null,"sources":[],"rationale":""},
-    "independence-needs-economic-change": {"value":1,"rationale":"Silverstein on the 1962 regime's ideology: \"economic change and the creation of a socialist democracy – on the lines of the Eastern European states – must come before all else.\" This partly matches the statement that political independence means little without economic transformation; the source gives economic change as the first priority but does not discuss independence itself.","sources":["s2"]},
+    "independence-needs-economic-change": {"value":null,"sources":[],"rationale":""},
     "independent-nuclear-deterrent": {"value":null,"sources":[],"rationale":""},
     "independent-unions": {"value":null,"sources":[],"rationale":""},
     "indigenous-assimilation": {"value":null,"sources":[],"rationale":""},
@@ -380,7 +373,7 @@
     "paid-care-work": {"value":null,"sources":[],"rationale":""},
     "parents-choose-intersex-surgery": {"value":null,"sources":[],"rationale":""},
     "parliament-supreme": {"value":null,"sources":[],"rationale":""},
-    "parliamentary-road-socialism": {"value":-1,"rationale":"Silverstein presents the 1962 regime's new ideological analysis, the Burmese Way to Socialism: \"Parliamentary democracy also contributed by failing to produce political stability and lent itself to misuse and personal profit by those in power.\" The same passage puts other priorities first. Partial: the source rejects parliamentary democracy as a means of reaching the goal of socialism, but does not discuss the parliamentary road to socialism as such.","sources":["s2"]},
+    "parliamentary-road-socialism": {"value":null,"sources":[],"rationale":""},
     "participatory-democracy": {"value":null,"sources":[],"rationale":""},
     "party-commands-army": {"value":null,"sources":[],"rationale":""},
     "party-controls-media": {"value":null,"sources":[],"rationale":""},
@@ -659,6 +652,16 @@
     {
       "title": "Aurel Croissant, 'Myanmar: Political Conflict and the Survival of the Praetorian State' (Springer, 2022)",
       "url": "https://link.springer.com/chapter/10.1007/978-3-031-05114-2_7"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 0,
+      "changed": 0,
+      "nulled": 2
     }
   ]
 }
