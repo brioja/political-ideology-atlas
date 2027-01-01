@@ -190,7 +190,7 @@
     "elective-rulers": {"value":null,"sources":[],"rationale":""},
     "elite-replacement": {"value":null,"rationale":"","sources":[],"auditor":"claude-sonnet-5-5"},
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
-    "empower-international-orgs": {"value":-2,"rationale":"Smith: the wing is \"opposed to the intrusion of globalist institutions\" on US sovereignty (s9); the 1972 American Independent Party platform \"demanded that the U.S. withdraw from the U.N.\" (s9).","sources":["s9"]},
+    "empower-international-orgs": {"value":-1,"sources":["s9"],"rationale":"The 1972 American Independent Party platform demanded that the US withdraw from the UN, while the 1968 platform was generally supportive of involvement in international institutions but refused to subordinate the nation to any international organization. The evidence leans against UN enforcement powers without a uniformly forceful position, so -1 not -2."},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
     "end-colonial-rule": {"value":null,"sources":[],"rationale":""},
     "end-foreign-alliances": {"value":1,"rationale":"Smith: the 1972 American Independent Party platform \"explicitly denounced internationalism and 'entangling alliances'\" (s9); one party's platform, so 1 not 2.","sources":["s9"]},
@@ -337,7 +337,7 @@
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
     "military-organisation-revolutionary-party": {"value":null,"sources":[],"rationale":""},
     "military-superiority": {"value":null,"sources":[],"rationale":""},
-    "minority-conspiracy": {"value":0,"rationale":"Scholarship finds the strands split: far-right and Birch-lineage conspiracists name Jews or other groups behind a globalist plot, while mainstream anti-globalists such as Buchanan and Trump name no minority.","sources":["s9"],"auditor":"claude-sonnet-5-5"},
+    "minority-conspiracy": {"value":1,"sources":["s9"],"rationale":"Smith records far-right conspiracists (Carto's Spotlight and Liberty Lobby) holding that a Jewish elite secretly plotted against the United States and controlled its government. The conspiracist books did not agree on who the culprits were, and the wider movement did not depend on naming a minority, so +1 not +2."},
     "minority-language-support": {"value":null,"sources":[],"rationale":""},
     "minority-territorial-autonomy": {"value":null,"sources":[],"rationale":""},
     "minority-veto": {"value":null,"sources":[],"rationale":""},
@@ -701,5 +701,15 @@
       ]
     }
   ],
-  "missingStatements": []
+  "missingStatements": [],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 12,
+      "changed": 2,
+      "nulled": 0
+    }
+  ]
 }
