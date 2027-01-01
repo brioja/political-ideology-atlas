@@ -157,7 +157,7 @@
     "distinct-gender-roles": {"value":null,"sources":[],"rationale":""},
     "distribute-by-need": {"value":null,"sources":[],"rationale":""},
     "distribution-by-process": {"value":null,"sources":[],"rationale":""},
-    "diversity-weakens-cohesion": {"value":1,"rationale":"Beinart says the strand favours \"for nations built on homogeneity and hierarchy rather than diversity and equal citizenship\". This is a stated preference for homogeneity over diversity, not a claim about social cohesion, so the value is +1.","sources":["s3"]},
+    "diversity-weakens-cohesion": {"value":1,"sources":["s3"],"rationale":"Beinart reports that the Europeans most hostile to Jews viewed Muslims, Roma and LGBT people as threatening the ethnic, religious or cultural cohesion of their nations, and that those most anxious about that cohesion tended to admire Israel. The earlier rationale, a preference for homogeneity, is not a claim about cohesion."},
     "divine-source-of-authority": {"value":null,"sources":[],"rationale":""},
     "divinely-chosen-superior-people": {"value":null,"sources":[],"rationale":""},
     "domestic-violence-symmetry": {"value":null,"sources":[],"rationale":""},
@@ -230,7 +230,7 @@
     "generational-constitutional-review": {"value":null,"sources":[],"rationale":""},
     "gm-crops": {"value":null,"sources":[],"rationale":""},
     "god-not-male": {"value":null,"sources":[],"rationale":""},
-    "government-encourage-intercultural-contact": {"value":-1,"rationale":"Beinart quotes Anders Breivik's manifesto: \"Jews that support multiculturalism today are as much of a threat to Israel and Zionism\", i.e. hostility to multicultural contact.","sources":["s3"]},
+    "government-encourage-intercultural-contact": {"value":null,"sources":[],"rationale":""},
     "government-nudges": {"value":null,"sources":[],"rationale":""},
     "government-production-fills-gaps": {"value":null,"sources":[],"rationale":""},
     "gradual-change": {"value":null,"sources":[],"rationale":""},
@@ -424,7 +424,7 @@
     "profit-exploitation": {"value":null,"sources":[],"rationale":""},
     "prohibit-child-medical-transition": {"value":null,"sources":[],"rationale":""},
     "promote-democracy-abroad": {"value":null,"sources":[],"rationale":""},
-    "promote-ethnic-return-migration": {"value":2,"rationale":"Beinart says xenophobes embraced Zionism \"because it offered Jews—who they didn’t want in their own countries—somewhere else to go\", and that Polish leaders were pro-Zionist \"because they wanted Jews to leave Poland\".","sources":["s3"]},
+    "promote-ethnic-return-migration": {"value":1,"sources":["s3"],"rationale":"Beinart reports that Polish leaders and much of the Polish population supported Zionism because they wanted Jews to leave Poland, and that Polish military officers trained Irgun fighters to aid the Jewish struggle for Palestine. The source does not address whether the state should promote return of citizens, so the value is moderate."},
     "promulgated-standing-laws": {"value":null,"sources":[],"rationale":""},
     "pronatalist-incentives": {"value":null,"sources":[],"rationale":""},
     "property-franchise": {"value":null,"sources":[],"rationale":""},
@@ -660,6 +660,16 @@
       "title": "Anti-Zionism and Anti-Semitism",
       "url": "https://www.dissentmagazine.org/article/anti-zionism-and-anti-semitism",
       "note": "Michael Walzer on how the debate over anti-Zionism and antisemitism is conducted; a critical reader's starting point."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 9,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
