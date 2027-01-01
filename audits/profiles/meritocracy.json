@@ -268,7 +268,7 @@
     "encourage-eccentricity": {"value":null,"rationale":"","sources":[]},
     "end-colonial-rule": {"value":null,"rationale":"","sources":[]},
     "end-foreign-alliances": {"value":null,"rationale":"","sources":[]},
-    "end-racial-preferences": {"value":1,"rationale":"Britannica (intro) says positions go on ability and achievement, not irrelevant personal characteristics, and credits Wooldridge's meritocracy with preventing job discrimination on race and sex; race-based preferences conflict with that. The sources do not discuss affirmative action itself.","sources":["s1"]},
+    "end-racial-preferences": {"value":1,"sources":["s2","s1"],"rationale":"Littler reports that Bell's 1972 article questions the value of affirmative action programmes; Britannica credits meritocracy with preventing job discrimination on the basis of irrelevant characteristics such as race and sex."},
     "entrenched-bill-of-rights": {"value":null,"rationale":"","sources":[]},
     "enumerated-powers-only": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
@@ -435,7 +435,7 @@
     "national-resource-control": {"value":null,"rationale":"","sources":[]},
     "national-self-determination": {"value":null,"rationale":"","sources":[]},
     "native-born-offices": {"value":-2,"rationale":"Britannica cites Napoleon's 'career open to talent', regardless of birthplace or roots, as the meritocratic stance; reserving offices by birth contradicts it.","sources":["s1"]},
-    "natural-rulers": {"value":0,"rationale":"Britannica presents two meritocratic examples that split: Plato's three classes \"based on their natural abilities\", and Napoleon's open careers \"regardless of one’s birthplace or roots\" (achievement-based access). The sources do not settle whether governing aptitude is innate.","sources":["s1"]},
+    "natural-rulers": {"value":0,"sources":["s1"],"rationale":"Britannica says Plato's three classes were 'based on their natural abilities', while its definition assigns positions by 'abilities and achievements', so achievement as well as innate aptitude qualifies a person; the two passages lean opposite ways, so 0."},
     "nature-as-capital": {"value":null,"rationale":"","sources":[]},
     "nature-intrinsic-value": {"value":null,"rationale":"","sources":[]},
     "negative-income-tax": {"value":null,"rationale":"","sources":[]},
@@ -833,5 +833,15 @@
       ]
     }
   ],
-  "notes": "Audit of meritocracy: 6 statements answered from sources; the remaining 590 set to null after topic screening of the defining sources."
+  "notes": "Audit of meritocracy: 6 statements answered from sources; the remaining 590 set to null after topic screening of the defining sources.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 13,
+      "changed": 2,
+      "nulled": 0
+    }
+  ]
 }
