@@ -265,7 +265,7 @@
     "freedom-is-self-government-of-desire": {"value":null,"sources":[],"rationale":""},
     "freedom-of-the-seas": {"value":null,"sources":[],"rationale":""},
     "freedom-to-discriminate": {"value":null,"sources":[],"rationale":""},
-    "future-generations": {"value":1,"rationale":"The source frames sustainable development as not harming future generations' ability to meet their needs, citing the WCED 1987 definition. \"without harming future generations' ability to satisfy their needs\" (s3).","sources":["s3"]},
+    "future-generations": {"value":null,"sources":[],"rationale":""},
     "gender-equality-agencies": {"value":null,"sources":[],"rationale":""},
     "gender-identity-recognition": {"value":null,"sources":[],"rationale":""},
     "gender-parity-bodies": {"value":null,"sources":[],"rationale":""},
@@ -349,7 +349,7 @@
     "long-naturalization-wait": {"value":null,"sources":[],"rationale":""},
     "majority-settlement": {"value":null,"sources":[],"rationale":""},
     "male-disadvantage-attention": {"value":null,"sources":[],"rationale":""},
-    "mandatory-environmental-reporting": {"value":1,"rationale":"The Commission plans to \"enhance disclosure of environmental data by companies\" in the review of the non-financial reporting directive, which already requires large companies to report.","sources":["s5"]},
+    "mandatory-environmental-reporting": {"value":1,"sources":["s5"],"rationale":"The Commission will enhance disclosure of environmental data by companies in the upcoming review of the non-financial reporting directive."},
     "mandatory-sentences": {"value":null,"sources":[],"rationale":""},
     "market-under-party-rule": {"value":null,"sources":[],"rationale":""},
     "markets-allocate-better": {"value":null,"sources":[],"rationale":""},
@@ -787,6 +787,16 @@
           "where": "s1, 'The circular economy in detail', line 251"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 2,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
