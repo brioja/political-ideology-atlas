@@ -68,7 +68,7 @@
     "antifascism-founding-value": {"value":null,"rationale":"","sources":[]},
     "apologise-for-past-wrongs": {"value":null,"rationale":"","sources":[]},
     "apostasy-punishable": {"value":null,"rationale":"","sources":[]},
-    "arbitrator-settles-disputes": {"value":-2,"rationale":"Klein records the isolationist tradition's aversion to any form of binding commitments, and that the Senate approved the Atlantic treaty only on terms excluding binding military commitments. Accepting binding arbitration of disputes is a binding commitment of the same kind, so the sources reject it, though they do not discuss arbitration.","sources":["s4"]},
+    "arbitrator-settles-disputes": {"value":null,"sources":[],"rationale":""},
     "arm-foreign-insurgents": {"value":-2,"rationale":"Klein defines isolationism as the pattern of US foreign policy that \"avoided political or military interference, especially in Europe\". Arming insurgents against governments a country considers hostile is the interference the sources describe isolationism as avoiding.","sources":["s4"]},
     "armed-group-creates-revolution": {"value":null,"rationale":"","sources":[]},
     "armed-resistance-to-occupation": {"value":null,"rationale":"","sources":[]},
@@ -187,7 +187,7 @@
     "elective-rulers": {"value":null,"rationale":"","sources":[]},
     "elite-replacement": {"value":null,"rationale":"","sources":[]},
     "emergency-suspend-protections": {"value":null,"rationale":"","sources":[]},
-    "empower-international-orgs": {"value":-1,"rationale":"Kupchan records that isolationists opposed US membership in the League of Nations and its binding strategic commitments, so they would not give an international body more power.","sources":["s3"]},
+    "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
     "encourage-eccentricity": {"value":null,"rationale":"","sources":[]},
     "end-foreign-alliances": {"value":2,"rationale":"Klein reports that isolationist opponents of the North Atlantic treaty opposed any form of alliance, because it would limit the country's freedom of action, and that the US line followed the Farewell Address's tradition of avoiding binding alliances. The CFR summary of Kupchan quotes Washington's 1796 warning \"to steer clear of permanent alliances with any portion of the foreign world\", which it calls the isolationist impulse.","sources":["s4","s7"]},
     "end-racial-preferences": {"value":null,"rationale":"","sources":[]},
@@ -327,7 +327,7 @@
     "means-match-ends": {"value":null,"rationale":"","sources":[]},
     "media-academia-power": {"value":null,"rationale":"","sources":[]},
     "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
-    "military-force-beyond-defence": {"value":-2,"rationale":"Klein defines isolationism as the pattern of US foreign policy that \"avoided political or military interference, especially in Europe\". The sources therefore oppose military force used beyond defence of the country, although they do not state this in those words.","sources":["s4"]},
+    "military-force-beyond-defence": {"value":0,"sources":["s3","s4"],"rationale":"Kupchan says the defence of overseas trade by force followed logically from the US tradition, while Klein describes that tradition as avoiding military interference: the passages lean opposite ways, so the documented answer is 0."},
     "military-force-for-human-rights": {"value":-2,"rationale":"Klein defines isolationism as the pattern of US foreign policy that \"avoided political or military interference, especially in Europe\". Military action abroad for human rights is the kind of interference the sources describe isolationism as avoiding.","sources":["s4"]},
     "military-guardian-role": {"value":null,"rationale":"","sources":[]},
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
@@ -414,7 +414,7 @@
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
-    "pool-sovereignty": {"value":-1,"rationale":"Klein records the isolationist objection to any form of alliance, because it would limit the country's freedom of action. Pooled sovereignty in a supranational union is not an alliance as such, so this is a weaker, indirect opposition, not a stated position on the EU.","sources":["s4"]},
+    "pool-sovereignty": {"value":null,"sources":[],"rationale":""},
     "population-causes-poverty": {"value":null,"rationale":"","sources":[]},
     "population-transfer": {"value":null,"rationale":"","sources":[]},
     "positive-liberty": {"value":null,"rationale":"","sources":[]},
@@ -581,7 +581,7 @@
     "suppress-opposition": {"value":null,"rationale":"","sources":[]},
     "surveillance-ok": {"value":null,"rationale":"","sources":[]},
     "targeted-social-spending": {"value":null,"rationale":"","sources":[]},
-    "tariffs-protect-industry": {"value":1,"rationale":"The CFR summary of Kupchan lists \"Isolationism, unilateralism, protectionism, racism\" as defining features of America's approach to the world into the twentieth century. Klein describes the 1930s \"America first\" strategy as one in which \"the United States proteeted its markets with high tariffs and taxes\". Sources treat protectionism as part of the isolationist approach, not as a stated principle.","sources":["s7","s4"]},
+    "tariffs-protect-industry": {"value":0,"sources":["s7","s4"],"rationale":"The CFR summary lists protectionism among defining features of America's approach, while Klein calls protecting the domestic market with high tariffs 'not a promising economic policy': the passages lean opposite ways, so the documented answer is 0."},
     "tax-holding-cash": {"value":null,"rationale":"","sources":[]},
     "tax-inheritance": {"value":null,"rationale":"","sources":[]},
     "tax-the-wealthy": {"value":null,"rationale":"","sources":[]},
@@ -590,7 +590,7 @@
     "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
     "technology-design-reflects-political-interests": {"value":null,"rationale":"","sources":[]},
     "term-limits": {"value":null,"rationale":"","sources":[]},
-    "territorial-expansion": {"value":1,"rationale":"Kupchan treats westward expansion as serving isolationism's natural-security logic: \"Westward expansion would not only eliminate threats to the nation's security\". This ties expansion to security within North America, not to a general claim that a strong nation should expand.","sources":["s3"]},
+    "territorial-expansion": {"value":null,"sources":[],"rationale":""},
     "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
     "total-state": {"value":null,"rationale":"","sources":[]},
     "totalitarianisms-equivalent": {"value":null,"rationale":"","sources":[]},
@@ -750,6 +750,16 @@
         }
       ],
       "addedAs": "end-foreign-alliances"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 11,
+      "changed": 2,
+      "nulled": 4
     }
   ]
 }
