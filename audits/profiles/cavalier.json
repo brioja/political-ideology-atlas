@@ -229,7 +229,7 @@
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
     "equal-moral-worth": {"value":null,"sources":[],"rationale":""},
-    "equal-outcomes": {"value":-2,"rationale":"Aylmer describes the royalist attitude as \"acceptance of the world of order, hierarchy and inequality broadly as they find it\" [s4]; the Oxford Companion records \"contempt for the lower classes\" among the royalists [s1].","sources":["s4","s1"]},
+    "equal-outcomes": {"value":-1,"sources":["s4"],"rationale":"Aylmer describes the acceptance of hierarchy and inequality 'as they find it' as a view of many people of conservative views, and treats the Cavaliers as a broadly conservative party, though not all of them unthinking conservatives. The passage addresses inequality in general, not equality of outcomes, so the answer is -1 rather than -2."},
     "equal-parenting": {"value":null,"sources":[],"rationale":""},
     "ethnic-nation": {"value":null,"sources":[],"rationale":""},
     "ethnicity-statistics": {"value":null,"sources":[],"rationale":""},
@@ -380,13 +380,13 @@
     "money-backed-by-precious-metals": {"value":null,"sources":[],"rationale":""},
     "moral-incentives": {"value":null,"sources":[],"rationale":""},
     "morality-needs-religion": {"value":null,"sources":[],"rationale":""},
-    "more-religion-public": {"value":2,"rationale":"The royalist political order rested on religion: the king as \"God 's anointed deputy\" and rebellion as \"rebellion against God\" [s1]; Wilcher describes the royalist belief in \"a hierarchical system ordained by God\" [s3].","sources":["s1","s3"]},
+    "more-religion-public": {"value":2,"sources":["s3","s1"],"rationale":"Wilcher's introduction reports historians' point that the Royalists believed they fought God's as well as the king's war, and the Oxford Companion says the royalists asserted that the king was God's anointed deputy. Wilcher's line on a hierarchical system ordained by God describes the belief before the 1640s, not specifically a royalist belief."},
     "multipolar-world": {"value":null,"sources":[],"rationale":""},
     "municipal-businesses-mixed-economy": {"value":null,"sources":[],"rationale":""},
     "municipal-property": {"value":null,"sources":[],"rationale":""},
     "mutual-intelligibility-defines-language": {"value":null,"sources":[],"rationale":""},
     "nation-first": {"value":null,"sources":[],"rationale":""},
-    "national-church-status": {"value":2,"rationale":"Royalists defended \"the established Church of England\" [s2] and \"the institutional integrity of the Church of England\" [s3], a church established by law and placed under the crown.","sources":["s2","s3"]},
+    "national-church-status": {"value":2,"sources":["s2","s3"],"rationale":"The royalists are described as defending the established Church of England and its institutional integrity. The passages do not say the church is placed under the crown."},
     "national-cultural-autonomy": {"value":null,"sources":[],"rationale":""},
     "national-law-over-international": {"value":null,"sources":[],"rationale":""},
     "national-mission": {"value":null,"sources":[],"rationale":""},
@@ -553,7 +553,7 @@
     "return-to-pre-conversion-religion": {"value":null,"sources":[],"rationale":""},
     "reunify-divided-nation": {"value":null,"sources":[],"rationale":""},
     "revive-national-language": {"value":null,"sources":[],"rationale":""},
-    "revolution-legitimate": {"value":-2,"rationale":"The Oxford Companion names a loathing for rebellion, and unconditional loyalty to the king, as what bound the Cavaliers together.","sources":["s1"]},
+    "revolution-legitimate": {"value":-2,"sources":["s1"],"rationale":"The Oxford Companion says the royalists combined contempt for the lower classes with a loathing for rebellion, and that defying the king was rebellion against God. It says that what bound them together was unconditional loyalty to the king's person."},
     "rich-countries-aid-poor": {"value":null,"sources":[],"rationale":""},
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
@@ -650,7 +650,7 @@
     "universal-healthcare": {"value":null,"sources":[],"rationale":""},
     "universal-morality": {"value":null,"sources":[],"rationale":""},
     "universal-suffrage": {"value":null,"sources":[],"rationale":""},
-    "unjust-law-not-binding": {"value":-2,"rationale":"The royalist duty did not depend on agreement: \"unconditional loyalty to the person of the king, whether or not they agreed with his particular words or actions\" [s1]. Royalists were those \"whose obedience was to the person of the king\" [s2], so an unjust law still bound them.","sources":["s1","s2"]},
+    "unjust-law-not-binding": {"value":-2,"sources":["s1"],"rationale":"The Oxford Companion says what bound the royalists together was unconditional loyalty to the king's person, whether or not they agreed with his particular words or actions. Its rationale no longer rests on the scholarly distinction between royalist and loyalist, which the introduction itself calls a convenient division it doesn't accept."},
     "unlimited-reelection": {"value":null,"sources":[],"rationale":""},
     "unpaid-domestic-work-exploitation": {"value":null,"sources":[],"rationale":""},
     "unreligious-rulers-fought": {"value":null,"sources":[],"rationale":""},
@@ -715,6 +715,16 @@
       "title": "The Writing of Royalism 1628-1660 (Robert Wilcher), introduction excerpt",
       "url": "https://assets.cambridge.org/97805216/61836/excerpt/9780521661836_excerpt.pdf",
       "note": "Introduction to royalist ideas of order, hierarchy and the king's authority, drawn from the writings of the period."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 8,
+      "changed": 5,
+      "nulled": 0
     }
   ]
 }
