@@ -130,7 +130,7 @@
     "constituent-assembly": {"value":null,"rationale":"","sources":[]},
     "constitution-recognises-indigenous-nations": {"value":null,"rationale":"","sources":[]},
     "constitutional-jury-trial": {"value":null,"rationale":"","sources":[]},
-    "consumerism-harmful": {"value":2,"rationale":"The manifesto rejects material acquisition as the key to human fulfilment, and Edler reports that neo-Luddism commonly includes critiques of consumer culture.","sources":["s1","s2"]},
+    "consumerism-harmful": {"value":1,"sources":["s1","s2"],"rationale":"The manifesto rejects material acquisition as the key to human fulfilment, and Edler reports that neo-Luddism commonly includes critiques of consumer culture; the sources do not say possessions do more harm than good, so agreement is weaker than strong."},
     "cooperative-communities": {"value":null,"rationale":"","sources":[]},
     "corporate-influence": {"value":null,"rationale":"","sources":[]},
     "corporatist-bargaining": {"value":null,"rationale":"","sources":[]},
@@ -439,7 +439,7 @@
     "pronatalist-incentives": {"value":null,"rationale":"","sources":[]},
     "property-franchise": {"value":null,"rationale":"","sources":[]},
     "property-fundamental": {"value":null,"rationale":"","sources":[]},
-    "property-sabotage-justified": {"value":0,"rationale":"Sale reports that the neo-Luddite spectrum runs from ecotage to philosophical critics, and cites Cobb saying neo-Luddites do not propose smashing machinery, so adherents are split.","sources":["s3"]},
+    "property-sabotage-justified": {"value":0,"sources":["s1","s3"],"rationale":"The manifesto calls protest acts that smash or damage machines and property an echo of the Luddites' commitment, while Cobb, quoted in Sale's account, says neo-Luddites do not propose physically smashing machinery; the two passages lean opposite ways, a documented split."},
     "property-serves-common-good": {"value":null,"rationale":"","sources":[]},
     "proportional-representation": {"value":null,"rationale":"","sources":[]},
     "protect-kin-minorities": {"value":null,"rationale":"","sources":[]},
@@ -460,7 +460,7 @@
     "racial-segregation-law": {"value":null,"rationale":"","sources":[]},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
-    "reason-over-faith": {"value":-2,"rationale":"The manifesto rejects the view that rationality is the key to human potential and asks for a worldview joining creative expression and spiritual experience with rational thought.","sources":["s1"]},
+    "reason-over-faith": {"value":-1,"sources":["s1"],"rationale":"The manifesto rejects rationality as the key to human potential and asks that spiritual experience be integrated with rational thought, a lean against ranking reason above spiritual life rather than a forceful rejection."},
     "recall-officials": {"value":null,"rationale":"","sources":[]},
     "recallable-delegates": {"value":null,"rationale":"","sources":[]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
@@ -761,6 +761,16 @@
           "where": "encyclopedia-luddism.txt, neo-Luddism paragraph (line 43)"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 16,
+      "changed": 3,
+      "nulled": 0
     }
   ]
 }
