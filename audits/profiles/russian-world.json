@@ -227,7 +227,7 @@
     "force-without-un": {"value":null,"sources":[],"rationale":""},
     "foreign-land-ownership": {"value":null,"sources":[],"rationale":""},
     "foreign-partition-plot": {"value":null,"sources":[],"rationale":""},
-    "foreign-policy-non-interference": {"value":-1,"rationale":"Laruelle: \"it serves as a justification for what Russia considers to be its right to oversee the evolution of its neighbors\". Pieper notes that non-interference is a principle Russia's Foreign Policy Concept underlines, but says the compatriot-protection discourse lies in tension with it: \"unlawful interference in the domestic affairs of other sovereign states\". Set at -1 because the state's stated principle and the concept's oversight claim pull in opposite directions.","sources":["s2","s1"]},
+    "foreign-policy-non-interference": {"value":-1,"sources":["s1","s2"],"rationale":"Pieper says the use of the Russian World discourse for compatriot protection breaches the principle of non-interference; Laruelle says the concept justifies Russia's claimed right to oversee its neighbours' evolution. Both pull against the statement, so -1."},
     "foreign-residents-local-vote": {"value":null,"sources":[],"rationale":""},
     "foreign-takeover-block": {"value":null,"sources":[],"rationale":""},
     "former-empire-equal-treatment": {"value":null,"sources":[],"rationale":""},
@@ -263,7 +263,7 @@
     "historical-land-claim": {"value":null,"sources":[],"rationale":""},
     "history-own-civilization": {"value":null,"sources":[],"rationale":""},
     "holocaust-denial": {"value":null,"sources":[],"rationale":""},
-    "homeland-cultural-centre": {"value":2,"rationale":"Kirill: \"Our call to consolidate the diaspora does not mean that we call them to come back to Russia.\" Also: \"It is important for our compatriots to preserve their national and cultural identity by continued efforts to establish Russian language centers.\"","sources":["s4"]},
+    "homeland-cultural-centre": {"value":1,"sources":["s4"],"rationale":"The address says the call to consolidate the diaspora is not a call to return, and urges language centres for compatriots' national and cultural identity; it does not rank these aims against one another, so +1 rather than strong agreement."},
     "homeland-spiritual-bond": {"value":null,"sources":[],"rationale":""},
     "homestead-ownership": {"value":null,"sources":[],"rationale":""},
     "human-caused-global-warming": {"value":null,"sources":[],"rationale":""},
@@ -452,7 +452,7 @@
     "property-sabotage-justified": {"value":null,"sources":[],"rationale":""},
     "property-serves-common-good": {"value":null,"sources":[],"rationale":""},
     "proportional-representation": {"value":null,"sources":[],"rationale":""},
-    "protect-kin-minorities": {"value":2,"rationale":"Zevelev (CSIS, 2016): \"Within Russia, there is a consensus that Moscow has some responsibility to those people who identify themselves as Russians or Russian speakers and who live in the successor states of the former Soviet Union.\" Pieper: Kozyrev declared Russia's ‘special responsibility’ for protecting Russian language speakers.","sources":["s6","s1"]},
+    "protect-kin-minorities": {"value":2,"sources":["s1"],"rationale":"Pieper reports that Russia's foreign minister declared a 'special responsibility' for protecting Russian speakers, including in Transnistria and the Baltic states, in 1993, the basis of the later compatriot-protection argument."},
     "public-access-to-information": {"value":null,"sources":[],"rationale":""},
     "public-money-creation": {"value":null,"sources":[],"rationale":""},
     "public-natural-resources": {"value":null,"sources":[],"rationale":""},
@@ -490,13 +490,13 @@
     "reification": {"value":null,"sources":[],"rationale":""},
     "reinterpret-religion": {"value":null,"sources":[],"rationale":""},
     "religion-from-peoples-character": {"value":null,"sources":[],"rationale":""},
-    "religion-illusion": {"value":-2,"rationale":"Kirill describes faith's role: \"what a great importance faith has in their life\". Bremer: \"Es geht also darum, dass Religion in Gesellschaften ein wichtiger und dominierender Faktor sein soll\". Religion is presented as a real, dominant factor, not an illusion.","sources":["s3","s4"]},
+    "religion-illusion": {"value":null,"sources":[],"rationale":""},
     "religion-oppresses-women": {"value":null,"sources":[],"rationale":""},
     "religions-one-truth": {"value":null,"sources":[],"rationale":""},
     "religious-dress-in-state": {"value":null,"sources":[],"rationale":""},
     "religious-equal-recognition": {"value":null,"sources":[],"rationale":""},
     "religious-exemptions": {"value":null,"sources":[],"rationale":""},
-    "religious-nation": {"value":-1,"rationale":"Bremer: \"Doch ist der religiöse Aspekt des Konzepts nicht exklusiv.\" The concept is tied to Rus, not to a single religion, and includes Islam. -1.","sources":["s3"]},
+    "religious-nation": {"value":0,"sources":["s3"],"rationale":"Bremer says Orthodoxy is seen as the religious basis of Russian civilisation, and also that the concept's religious aspect is not exclusive, with Islam given special weight; the two lean opposite ways, so 0."},
     "religious-offensive-war": {"value":null,"sources":[],"rationale":""},
     "remove-indigenous-peoples": {"value":null,"sources":[],"rationale":""},
     "remove-other-ethnic-groups-from-country": {"value":null,"sources":[],"rationale":""},
@@ -619,7 +619,7 @@
     "unions-good": {"value":null,"sources":[],"rationale":""},
     "unions-run-economy": {"value":null,"sources":[],"rationale":""},
     "universal-healthcare": {"value":null,"sources":[],"rationale":""},
-    "universal-morality": {"value":1,"rationale":"Bremer: the Church's principles are described as \"Sie sind grundsätzlich überreligiös\" (fundamentally beyond any single religion), a set of values shared across religions within the civilisation. Limited to that civilisation, so +1.","sources":["s3"]},
+    "universal-morality": {"value":null,"sources":[],"rationale":""},
     "universal-suffrage": {"value":null,"sources":[],"rationale":""},
     "unjust-law-not-binding": {"value":null,"sources":[],"rationale":""},
     "unlimited-reelection": {"value":null,"sources":[],"rationale":""},
@@ -733,6 +733,16 @@
           "how": "found a journal abstract confirming the event and a secondary summary, not the speech text"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 9,
+      "changed": 4,
+      "nulled": 2
     }
   ]
 }
