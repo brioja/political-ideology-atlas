@@ -15,14 +15,6 @@
       "usedFor": "Main account of the cult: its scope, Stalin's objections to it (1930, 1933, 1938), his public praise of heroes, the cult as an instrument of party rule, and the parallel with tsarist and Orthodox traditions."
     },
     {
-      "id": "s2",
-      "kind": "scholarly",
-      "title": "The Stalin Cult as Political Religion (Religions 12(12): 1112)",
-      "author": "Graeme J. Gill",
-      "url": "https://www.mdpi.com/2077-1444/12/12/1112",
-      "usedFor": "Tests whether the cult was a political religion: its ritual and liturgy, collective oaths, the community of believers, and where the religious analogy fails."
-    },
-    {
       "id": "s3",
       "kind": "scholarly",
       "title": "The Personality Cult of Stalin in Soviet Posters, 1929–1953: Archetypes, Inventions and Fabrications",
@@ -402,7 +394,7 @@
     "pay-off-national-debt": {"value":null,"sources":[],"rationale":""},
     "people-in-arms": {"value":null,"sources":[],"rationale":""},
     "person-over-state": {"value":null,"sources":[],"rationale":""},
-    "personal-loyalty-rule": {"value":0,"rationale":"Documented middle: Gill notes that \"Collective oaths to Stalin were often given at such meetings,\" while Van Ree says Stalin rejected the \"'principle' of dedication to individuals\" in a 1930 letter.","sources":["s1","s2"]},
+    "personal-loyalty-rule": {"value":-1,"sources":["s1"],"rationale":"Van Ree reports that in 1930 Stalin rejected the 'principle' of dedication to individuals, saying one should serve only the working class, the party and the state. In 1933 he wrote that the point was the collective leader rather than 'the leader'."},
     "personal-possessions-private": {"value":null,"sources":[],"rationale":""},
     "physical-labour-duty": {"value":null,"sources":[],"rationale":""},
     "political-borders-follow-ecosystems": {"value":null,"sources":[],"rationale":""},
@@ -522,7 +514,7 @@
     "ruling-class-consent": {"value":null,"sources":[],"rationale":""},
     "rural-life-healthier": {"value":null,"sources":[],"rationale":""},
     "sacred-nation": {"value":null,"sources":[],"rationale":""},
-    "sacred-ruler": {"value":0,"rationale":"Documented middle: Pisch says the figure of Stalin embodied \"the sacred and archetypal qualities of the wise Teacher, the Father of the nation,\" while Gill says \"most ritualistic aspects of religion find no direct counterpart in the cult.\"","sources":["s2","s3"]},
+    "sacred-ruler": {"value":1,"sources":["s3"],"rationale":"Pisch describes Soviet posters that presented Stalin as embodying sacred and archetypal qualities, which the Bolsheviks used to legitimate their hold on power. No passage in the cited sources says the leader should be regarded as sacred, so the value is +1 rather than +2."},
     "sacrifice-heritage": {"value":null,"sources":[],"rationale":""},
     "same-sex-marriage": {"value":null,"sources":[],"rationale":""},
     "say-in-proportion-to-effect": {"value":null,"sources":[],"rationale":""},
@@ -574,7 +566,7 @@
     "state-strengthens-encirclement": {"value":null,"sources":[],"rationale":""},
     "state-supports-good-ways-of-life": {"value":null,"sources":[],"rationale":""},
     "stay-neutral-between-blocs": {"value":null,"sources":[],"rationale":""},
-    "strong-leader": {"value":0,"rationale":"Documented middle: Van Ree quotes Stalin's entourage and the cult's use of the \"tsar\" image: \"the people need a tsar, i.e. someone whom they can revere and in the name of whom they can live and work.\" Against it, Stalin called the wish for one individual in charge a \"fetishism of the popular psychology,\" and said \"Of course, this man should carry out the will of the collective.\" The gridlock argument itself is not addressed.","sources":["s1"]},
+    "strong-leader": {"value":0,"sources":["s1"],"rationale":"Stalin's own remarks on the tsarist tradition: the people need one leader to revere, but the leader should carry out the collective's will, and he disdained the wish for a single individual in charge. The passages do not address whether bypassing political gridlock would benefit the country."},
     "student-debt-relief": {"value":null,"sources":[],"rationale":""},
     "students-direct-own-learning": {"value":null,"sources":[],"rationale":""},
     "subordinate-church-to-state": {"value":null,"sources":[],"rationale":""},
@@ -672,6 +664,16 @@
       "title": "Anita Pisch, The Personality Cult of Stalin in Soviet Posters, 1929–1953 (2016)",
       "url": "https://archive.org/details/oapen-20.500.12657-31868",
       "note": "Study of how Stalin's image was built in Soviet propaganda posters."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 3,
+      "nulled": 0
     }
   ]
 }
