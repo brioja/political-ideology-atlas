@@ -295,7 +295,7 @@
     "land-use-tenure": {"value":null,"sources":[],"rationale":""},
     "land-value-tax": {"value":null,"sources":[],"rationale":""},
     "language-defines-nation": {"value":null,"sources":[],"rationale":""},
-    "laws-from-scripture": {"value":-1,"rationale":"Vigil writes that \"In some Islamic countries, certain inhuman forms of punishment were justified through appeal to the Qur'an\" (ch. 12, on how doctrines have legitimated harms, lines 6258–6261). He presents scriptural appeal as a means of justifying inhuman punishment, which is a mild objection to scripture-based law; the passage does not address legal codes in general, so the score is -1.","sources":["s4"]},
+    "laws-from-scripture": {"value":null,"sources":[],"rationale":""},
     "leader-cult": {"value":null,"sources":[],"rationale":""},
     "left-right-obsolete": {"value":null,"sources":[],"rationale":""},
     "legal-duty-to-work": {"value":null,"sources":[],"rationale":""},
@@ -527,7 +527,7 @@
     "same-sex-marriage": {"value":null,"sources":[],"rationale":""},
     "say-in-proportion-to-effect": {"value":null,"sources":[],"rationale":""},
     "school-vouchers": {"value":null,"sources":[],"rationale":""},
-    "scripture-inerrant": {"value":-1,"rationale":"Vigil lists \"literal biblicism\", with its claim of \"inerrancy (the impossibility of containing any error)\", among the problematic elements of Christian history, and says a reader holding it can apply the text \"with completely uncritical naivete\" (lines 3402–3408). This is an explicit rejection of inerrancy, but it sits in a list of problems rather than as the book's central thesis, so it is scored -1.","sources":["s4"]},
+    "scripture-inerrant": {"value":-2,"sources":["s4"],"rationale":"Vigil states that saying simply that the Bible is the word of God does not square with the truth, the Bible being only indirectly God's word, and he lists inerrancy among the features of literal biblicism he rejects. That is an explicit, direct rejection of the statement."},
     "scripture-judged-by-women": {"value":null,"sources":[],"rationale":""},
     "second-chamber": {"value":null,"sources":[],"rationale":""},
     "security-forces-accountable": {"value":null,"sources":[],"rationale":""},
@@ -607,7 +607,7 @@
     "unions-good": {"value":null,"sources":[],"rationale":""},
     "unions-run-economy": {"value":null,"sources":[],"rationale":""},
     "universal-healthcare": {"value":null,"sources":[],"rationale":""},
-    "universal-morality": {"value":1,"rationale":"The IEP's account of Hick says he \"points to what he sees as a broad consensus regarding basic moral claims among religious traditions,\" and that \"their overall moral themes generally agree\" (Hick section). The claim is about moral themes across religious traditions, not about all cultures, so the score is +1.","sources":["s1"]},
+    "universal-morality": {"value":null,"sources":[],"rationale":""},
     "universal-suffrage": {"value":null,"sources":[],"rationale":""},
     "unjust-law-not-binding": {"value":null,"sources":[],"rationale":""},
     "unlimited-reelection": {"value":null,"sources":[],"rationale":""},
@@ -757,6 +757,16 @@
         "s2"
       ],
       "rationale": "The IEP's account of the pluralist hypothesis says 'no one tradition has grounds for claiming an exclusive or privileged status' (s1, Hick section), and the SEP defines religious pluralists as those who 'deny the primacy of any one religion' (s2). This is the core of the subject, and it is not the same as religions-one-truth (which asks whether authentic religions share one truth)."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 1,
+      "nulled": 2
     }
   ]
 }
