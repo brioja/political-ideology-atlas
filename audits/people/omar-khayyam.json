@@ -454,7 +454,7 @@
     "racial-superiority": {"value":null,"sources":[],"rationale":""},
     "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
     "raise-minimum-wage": {"value":null,"sources":[],"rationale":""},
-    "reason-over-faith": {"value":1,"rationale":"The Stanford Encyclopedia describes Khayyam's philosophy as defending rationalism against the rise of orthodoxy, and the quatrains attributed to him doubt religious certainties; his treatises keep a theistic frame, so the answer is moderate.","sources":["s4","s5"]},
+    "reason-over-faith": {"value":0,"sources":["s5","s4"],"rationale":"The sources lean both ways. The treatises defend rationalism against orthodox jurists and the quatrains cast doubt on religious belief, but the treatises affirm afterlife doctrine in line with Islamic tradition and propose the mystical path as the most suitable approach to the divine, so the record is a split: 0."},
     "recall-officials": {"value":null,"sources":[],"rationale":""},
     "recallable-delegates": {"value":null,"sources":[],"rationale":""},
     "recognise-genocide": {"value":null,"sources":[],"rationale":""},
@@ -652,5 +652,15 @@
     }
   ],
   "rules": 8,
-  "summary": "Persian mathematician, astronomer, philosopher and poet (1048–1131). His philosophical treatises work within a Peripatetic and Neoplatonist framework and, according to the Stanford Encyclopedia of Philosophy, defend rationalism against orthodoxy; the quatrains attributed to him, of disputed authenticity, doubt religious certainties and protest an unjust world. He served Seljuk rulers as an astronomer, but no programme or public stance on government, economy or society is recorded, so most statements are left unanswered."
+  "summary": "Persian mathematician, astronomer, philosopher and poet (1048–1131). His philosophical treatises work within a Peripatetic and Neoplatonist framework and, according to the Stanford Encyclopedia of Philosophy, defend rationalism against orthodoxy; the quatrains attributed to him, of disputed authenticity, doubt religious certainties and protest an unjust world. He served Seljuk rulers as an astronomer, but no programme or public stance on government, economy or society is recorded, so most statements are left unanswered.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 0,
+      "changed": 1,
+      "nulled": 0
+    }
+  ]
 }
