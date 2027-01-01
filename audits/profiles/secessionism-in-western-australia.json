@@ -461,7 +461,7 @@
     "refuse-lender-austerity": {"value":null,"rationale":"","sources":[]},
     "refuse-to-join-illegitimate-government": {"value":null,"rationale":"","sources":[]},
     "region-keeps-system": {"value":null,"rationale":"","sources":[]},
-    "regional-powers-revocable": {"value":-1,"rationale":"The 1933 case treated federation as a compact whose guarantees Canberra had violated, so adherents reject self-government that the centre can withdraw.","sources":["s4"]},
+    "regional-powers-revocable": {"value":null,"sources":[],"rationale":""},
     "regional-resource-ownership": {"value":null,"rationale":"","sources":[]},
     "regional-revenue-retention": {"value":null,"rationale":"","sources":[]},
     "regulate-corporations": {"value":null,"rationale":"","sources":[]},
@@ -682,6 +682,14 @@
       "kind": "nulling",
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
+      "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 2,
+      "changed": 0,
       "nulled": 1
     }
   ],
