@@ -118,7 +118,7 @@
     "abolish-police-prisons": {"value":null,"rationale":"","sources":[]},
     "abolish-rental-housing": {"value":null,"rationale":"","sources":[]},
     "abolish-wage-labour": {"value":null,"rationale":"","sources":[]},
-    "abortion-legal": {"value":1,"rationale":"Source says matriarchal motherhood is founded on women's freedom to decide for themselves whether or not to have biological children; it does not address abortion law directly.","sources":["s1"]},
+    "abortion-legal": {"value":null,"sources":[],"rationale":""},
     "accelerate-technology": {"value":null,"rationale":"","sources":[]},
     "ageing-research-funding": {"value":null,"rationale":"","sources":[]},
     "algorithmic-government": {"value":null,"rationale":"","sources":[]},
@@ -234,7 +234,7 @@
     "disparate-impact-discrimination": {"value":null,"rationale":"","sources":[]},
     "disputed-territory-plebiscite": {"value":null,"rationale":"","sources":[]},
     "distinct-gender-roles": {"value":null,"rationale":"","sources":[]},
-    "distribute-by-need": {"value":1,"rationale":"Need-orientation is named as one of the maternal values and the clan mother is responsible for the sustenance of all clan members, though the sources speak of equal shares more than of need.","sources":["s1"]},
+    "distribute-by-need": {"value":1,"sources":["s8","s1"],"rationale":"s8 says the clan mother guides distribution of the common wealth so that it is shared out equally and according to the needs of each; s1 lists need-orientation among the maternal values but also says goods are distributed equally among children and grandchildren. Both principles are stated, so +1 rather than +2."},
     "distribution-by-process": {"value":null,"rationale":"","sources":[]},
     "diversity-weakens-cohesion": {"value":null,"rationale":"","sources":[]},
     "divine-source-of-authority": {"value":null,"rationale":"","sources":[]},
@@ -483,7 +483,7 @@
     "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
     "political-decisions-consensus": {"value":2,"rationale":"Goettner-Abendroth defines the political level of matriarchy by the principle of consensus, meaning unanimity on each decision.","sources":["s1","s5"]},
     "political-elite-corrupt": {"value":null,"rationale":"","sources":[]},
-    "political-violence-legitimate": {"value":-2,"rationale":"Source defines maternal values as resolving conflicts by negotiation and without violence, and peace-building by negotiation (s1 section 2; s2 definition).","sources":["s1","s2"]},
+    "political-violence-legitimate": {"value":-1,"sources":["s1","s8"],"rationale":"s1 lists resolving conflicts by negotiation and without violence among the maternal values, so the lean is against violence as a political means; s8 says women could also take part in war to defend their land and children, an exception that keeps the answer from being -2."},
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
@@ -553,7 +553,7 @@
     "reification": {"value":null,"rationale":"","sources":[]},
     "reinterpret-religion": {"value":null,"rationale":"","sources":[]},
     "religion-from-peoples-character": {"value":null,"rationale":"","sources":[]},
-    "religion-illusion": {"value":-2,"rationale":"Source says matriarchal culture is sacred, the whole world is divine, and there is no separation between sacred and secular.","sources":["s1"]},
+    "religion-illusion": {"value":-1,"sources":["s1"],"rationale":"s1 presents the sacred worldview as the foundation that the society could not function without, and the whole world as divine; it never addresses religion as illusion or as comfort for material suffering, so the lean is against the statement at -1, not -2."},
     "religion-oppresses-women": {"value":null,"rationale":"","sources":[]},
     "religions-one-truth": {"value":null,"rationale":"","sources":[]},
     "religious-dress-in-state": {"value":null,"rationale":"","sources":[]},
@@ -743,6 +743,14 @@
       "kept": 4,
       "changed": 0,
       "nulled": 0
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 37,
+      "changed": 3,
+      "nulled": 1
     }
   ],
   "passes": [
