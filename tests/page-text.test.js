@@ -12,4 +12,6 @@ assert.ok(decode(Buffer.from("<html><body>extensión</body></html>", "latin1")).
 assert.ok(decode(page("utf-8", Buffer.from("extensión", "latin1"))).includes("extensión"));
 // One bad byte in a page otherwise in UTF-8 leaves its letters as they are.
 assert.ok(decode(page("utf-8", Buffer.concat([Buffer.from("é à ñ "), Buffer.from([0xe1])]))).includes("é à ñ"));
-console.log("page text: 6 cases passed");
+// A number that is no character is left out, not an error (sirikit, 2026-12-31).
+assert.strictEqual(require("../scripts/lib").decodeEntities("a&#2013266080;b&#233;&#xFFFFFFF;c"), "abéc");
+console.log("page text: 7 cases passed");

@@ -303,7 +303,13 @@ const CORPUS_TOOLS = ["aushansard", "congresstweets", "crec", "euspeech", "hansa
   .filter((t) => fs.existsSync(path.join(CORPORA, "tools", `${t}.js`)));
 
 // One read_text read: a line range of a file, a source's saved copy (by id), or a directory's listing.
-async function readOne({ path: p, from, to }) {
+// A long range read through passages stops partway: what to read next is said in read_text's own terms (wage-slavery,
+// gore-vidal, erik-prince, 2026-12-31: "next: --lines 96-100" isn't an argument it takes).
+async function readOne(input) {
+  const r = await readRange(input);
+  return r && r.text ? { ...r, text: r.text.replace(/\[stopped at line (\d+); next: --lines (\d+)-(\d+)\]/g, "[stopped at line $1, as one read holds about this much; next: from $2 to $3]") } : r;
+}
+async function readRange({ path: p, from, to }) {
   // Line numbers sent as text ("1050, ", pinochetism 2026-12-04: the range came out as the whole file) are read as
   // numbers; one that isn't a number is refused.
   const num = (v) => (v === undefined || v === null || v === "" ? undefined : /^\s*\d+\s*(?:,\s*\d*\s*)?$/.test(String(v)) ? parseInt(v, 10) : NaN); // "1, 1" is its first number
@@ -325,11 +331,13 @@ async function readOne({ path: p, from, to }) {
   // A file several sources share, by the label passages prints for it ("s1/b4"; mahatma-gandhi, 2026-12-17).
   if (/^[a-z]\d+(?:\/[a-z]\d+)*$/.test(p || "")) { const a = Math.max(1, from || 1); return node("passages.js", [ID, "--lines", `${a}-${to || a + 299}`, "--in", p]); }
   let looked = null;
+  // A source's id comes before a file of that name: an older pass's leu.txt was another page (jurgen-habermas, 2027-01-01).
+  const isSource = (x) => { try { return (JSON.parse(fs.readFileSync(DRAFT, "utf8")).sources || []).some((s) => s.id === x); } catch { return false; } };
   // A source whose id is a word ("land", "cong2", "us"), alone or after the subject's name ("federal-europe/s6",
   // "sources/third-way/s6.txt", "scratchpad/sources/henry-ford/mf"), is read as passages reads it (vladimir-lenin,
   // adolf-hitler, winston-churchill and others, 2026-12-11..15).
   { const m = /^(?:(?:\.\/)?(?:scratchpad\/)?(?:sources\/)?([a-z0-9-]+)\/)?([\w-]+)(?:\.txt)?$/.exec(p || "");
-    if (m && (!m[1] || m[1] === ID) && !fs.existsSync(resolve(p)) && !ownFile(p)) { const a = Math.max(1, from || 1), r = await node("passages.js", [ID, "--lines", `${a}-${to || a + 299}`, "--in", m[2]]); if (!r.code) return r; looked = r; } }
+    if (m && (!m[1] || m[1] === ID) && !fs.existsSync(resolve(p)) && (isSource(m[2]) || !ownFile(p))) { const a = Math.max(1, from || 1), r = await node("passages.js", [ID, "--lines", `${a}-${to || a + 299}`, "--in", m[2]]); if (!r.code) return r; looked = r; } }
   // Word ids joined by "/", as passages labels a file they share ("country-life/country-life-record", 2026-12-26).
   if (/^[\w-]+(?:\/[\w-]+)+$/.test(p) && !fs.existsSync(resolve(p))) { const a = Math.max(1, from || 1), r = await node("passages.js", [ID, "--lines", `${a}-${to || a + 299}`, "--in", p]); if (!r.code) return r; }
   // A bare file name or book id is looked up among the subject's saved sources and downloaded books, as --in does.
@@ -393,6 +401,7 @@ async function readOne({ path: p, from, to }) {
   // characters seen twice).
   if (abs === path.join(ROOT, "audits", "PROMPT_LANE.md")) body = body.replace(/(## Tools\n\n)((?:[-\s] .*\n|  .*\n)+)/, "$1Each tool's description gives its usage.\n");
   const lines = /\.txt(\.gz)?$/i.test(abs) ? require("./lib").textLines(body) : body.split("\n"), a = Math.max(1, from || 1), b = Math.min(lines.length, to || a + 299);
+  if (a > lines.length) return { text: `${path.basename(abs)} has only ${lines.length} line${lines.length === 1 ? "" : "s"}, so there is no line ${a}` };
   // Its real name, when the one given was only near it, so a wrong guess shows.
   const name = path.basename(abs) === path.basename(p) || p.length < 6 ? p : `${p} (read as ${path.basename(abs)})`;
   return { text: `${name}, lines ${a}-${b} of ${lines.length}\n` + lines.slice(a - 1, b).map((l, i) => `${a + i}\t${l}`).join("\n") };

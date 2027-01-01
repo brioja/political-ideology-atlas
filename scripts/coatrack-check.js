@@ -185,11 +185,13 @@ const quoteNorm = (quote) => norm(String(quote || "").replace(FOOTNOTE_MARK, "")
 // A transcript split by timestamps (gadebate.un.org: a line "00:12" between every few words) reads as one speech
 // (emmanuel-macron, 2026-12-09: quotes of more than a few words failed).
 const TIMESTAMP = /^[ \t]*\d{1,2}:\d{2}(?::\d{2})?[ \t]*$/gm;
+// "Communism  's  only": a space the scan put before the 's (jesuism, 2026-12-31: a right quote failed).
+const SPLIT_S = /(\p{L})[ \t]+(['’][sS])(?!\p{L})/gu;
 const quoteText = memoized("quote", (id, url) => {
   const t = rawSourceText(id, url);
   if (t == null) return null;
   const table = /^\s*\|.*\|.*\|\s*$/m.test(t) ? deTable(t) : "";
-  const joined = (deColumn(t) + (table && `\n${table}`)).replace(SPACED_LETTERS, (m) => m.replace(/ /g, "")).replace(TAG, "").replace(FOOTNOTE_MARK, "").replace(TIMESTAMP, "").replace(PAGE_HEAD, "\n").replace(NUMBER_LINE, "")
+  const joined = (deColumn(t) + (table && `\n${table}`)).replace(SPACED_LETTERS, (m) => m.replace(/ /g, "")).replace(TAG, "").replace(FOOTNOTE_MARK, "").replace(SPLIT_S, "$1$2").replace(TIMESTAMP, "").replace(PAGE_HEAD, "\n").replace(NUMBER_LINE, "")
     .replace(HYPHEN_BREAK, "$1$2").replace(PAGE_BREAK, "$1$2").replace(MIDLINE_HYPHEN, "$1$2");
   return joined === t ? norm(t) : norm(t) + norm(joined);
 });

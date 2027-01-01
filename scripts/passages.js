@@ -124,8 +124,15 @@ let draftSources = [], savedIndex = [];
     const item = archiveItem(s.url), all = index.filter((it) => it && it.file && (sameUrl(it.url, s.url) || (item && archiveItem(it.url) === item)));
     // A source with a "library" book is that book, not the catalog page or the other books cited by it (save-sources.js).
     const book = s.library ? all.filter((it) => it.library === s.library && fs.existsSync(path.join(LIB, it.file))) : [], copies = book.length ? book : all;
-    const full = item ? copies.filter((it) => !/\/details\//i.test(it.url)) : [];
-    const fl = (full.length ? full : copies).map((it) => path.join(LIB, it.file))
+    // Unless the /details/ copy is the longer one: it holds the book, and the file a part of it (peter-navarro, 2026-12-31:
+    // 75 KB of 570 KB was searched, and the quote check found what passages didn't).
+    const size = (it) => { try { return fs.statSync(path.join(LIB, it.file.replace(/\.(html?|pdf)(\.gz)?$/i, "") + (/\.(html?|pdf)(\.gz)?$/i.test(it.file) ? ".txt" : ""))).size; } catch { return 0; } };
+    const files = item ? copies.filter((it) => !/\/details\//i.test(it.url)) : [], most = Math.max(0, ...files.map(size));
+    const longer = files.length ? copies.filter((it) => /\/details\//i.test(it.url) && size(it) > most) : [], full = longer.length ? longer : files;
+    // The copy of the very URL cited comes first: --lines reads that one (arnold-schwarzenegger, 2026-12-31: a Wayback
+    // capture was cited, and the live page's "Server Error" was read).
+    const exact = (it) => (it.url === s.url ? 0 : 1);
+    const fl = [...(full.length ? full : copies)].sort((x, y) => exact(x) - exact(y)).map((it) => path.join(LIB, it.file))
       .flatMap((f) => {
         // A copy saved as a folder (UN General Debate speeches, "ungdc/", mahathir-mohamad 2026-12-11): its text files.
         if (fs.existsSync(f) && fs.statSync(f).isDirectory()) return fs.readdirSync(f).sort().filter((n) => /\.(txt|md)$/i.test(n)).map((n) => path.join(f, n));
@@ -268,6 +275,7 @@ const show = (f) => sidOf.has(f) ? sidOf.get(f).join("/") : [LIB, BOOKS].include
   : f.startsWith(ROOT) ? path.relative(ROOT, f) : f.replace(os.homedir(), "~");
 // Lines joined, a word split by a line-end hyphen rejoined.
 // OCR texts mark the break with "¬" (totalitarianism 2026-12-08: "abol¬ ish"), the line ends sometimes already joined.
+const VOTE = /^\d{4}-\d\d-\d\d (?:House|Senate) \d+th #\d/; // the first line of a Voteview record
 const flat = (t) => t.replace(/(\p{L})¬\s*(\p{L})/gu, "$1$2").replace(/(\p{L})-[ \t]*\n\s*(\p{Ll})/gu, "$1$2").replace(/(\p{L})-[ \t]*\n\s*(?=\p{Lu})/gu, "$1-").replace(/[ \t]*\n\s*/g, " ").trim();
 
 // The printed page numbers of a book's text, as [line, number] in order: a running head with the number, or a number
@@ -320,7 +328,7 @@ if (LINES) {
     while (i < b && !lines[i].trim()) i++;
     if (i >= b) break;
     let j = i;
-    while (j + 1 < b && lines[j + 1].trim()) j++;
+    while (j + 1 < b && lines[j + 1].trim() && !VOTE.test(lines[j + 1])) j++;
     const para = `[${i + 1}${pageAt(marks, i)}] ${flat(lines.slice(i, j + 1).join("\n"))}`;
     if (size && size + para.length > PAGE_BYTES) { out.push(`[stopped at line ${i}; next: --lines ${i + 1}-${b}]`); break; }
     out.push(para); size += para.length; i = j + 1;
@@ -385,7 +393,9 @@ function units(f) {
 // A line matches, or a match starts on it and runs on to the next line (a phrase the text breaks, a word split by a
 // line-end hyphen).
 const joinNext = (a, b) => /[-¬]\s*$/.test(a) ? a.replace(/[-¬]\s*$/, "") + b.trimStart() : a + " " + b.trimStart();
-const lineHit = (lines, i, re) => re.test(lines[i]) || (i + 1 < lines.length && lines[i].trim() !== "" && lines[i + 1].trim() !== "" && !re.test(lines[i + 1]) && re.test(joinNext(lines[i], lines[i + 1])));
+// A Voteview record (header, "Q:" line, description) is shown whole and alone, its header in front: records follow each
+// other without a blank line, and a description read as the next vote's (anthony-weiner, gary-condit and 4 more, 2026-12-31).
+const lineHit = (lines, i, re) => re.test(lines[i]) || (i + 1 < lines.length && !VOTE.test(lines[i + 1]) && lines[i].trim() !== "" && lines[i + 1].trim() !== "" && !re.test(lines[i + 1]) && re.test(joinNext(lines[i], lines[i + 1])));
 const cutStart = (text, re, chars) => Math.max(0, Math.min(Math.max(0, text.search(re)) - chars / 2, text.length - chars));
 const cut = (text, re) => {
   if (text.length <= CHARS) return text;
@@ -444,7 +454,8 @@ for (const f of files) {
   const marks = u.records ? null : pageMarks(u.lines);
   searches.forEach(({ re }, k) => {
     const { list, seen } = found[k];
-    const add = (where, text) => { if (seen.has(norm(text))) return false; seen.add(norm(text)); list.push(`${where}\n${text}`); return true; };
+    // Votes differ by their numbers alone, which norm leaves out: their lines are the key.
+    const add = (where, text) => { const key = VOTE.test(text) || / \[\d{4}-\d\d-\d\d \w+ \d+th #/.test(where) ? `${where}\n${text}` : norm(text); if (seen.has(key)) return false; seen.add(key); list.push(`${where}\n${text}`); return true; };
     const hits = [];
     if (u.records) {
       for (const r of u.records) if (r.line >= FROM && r.line <= TO && re.test(r.text)) hits.push([`${show(f)}:${r.line}${r.head ? ` (${r.head})` : ""}`, r.text]);
@@ -454,9 +465,14 @@ for (const f of files) {
       for (let i = FROM - 1; i < Math.min(lines.length, TO); i++) {
         if (i <= shownTo || !lineHit(lines, i, re)) continue;
         const ctx = BRIEF ? 1 : CONTEXT;
-        let a = i, b = i;
-        while (a > 0 && lines[a - 1].trim() && i - a < ctx) a--;
-        while (b < lines.length - 1 && lines[b + 1].trim() && b - i < ctx) b++;
+        let a = i, b = i, vote = i;
+        while (vote > 0 && i - vote < 2 && !VOTE.test(lines[vote]) && lines[vote - 1].trim()) vote--;
+        const isVote = VOTE.test(lines[vote]);
+        if (isVote) { a = vote; while (b < lines.length - 1 && lines[b + 1].trim() && b - a < 2 && !VOTE.test(lines[b + 1])) b++; }
+        else {
+          while (a > 0 && lines[a - 1].trim() && i - a < ctx) a--;
+          while (b < lines.length - 1 && lines[b + 1].trim() && b - i < ctx && !VOTE.test(lines[b + 1])) b++;
+        }
         const text = flat(lines.slice(a, b + 1).join("\n")), chars = BRIEF ? 250 : CHARS;
         // Later matches are skipped only as far as the cut text reaches (hillary-clinton, 2026-12-27: a long paragraph's
         // further matches were neither shown nor counted).
@@ -465,7 +481,7 @@ for (const f of files) {
           const end = cutStart(text, re, chars) + chars;
           for (shownTo = i; shownTo < b && flat(lines.slice(a, shownTo + 2).join("\n")).length <= end;) shownTo++;
         }
-        hits.push([`${show(f)}:${i + 1}${pageAt(marks, i)}`, text]);
+        hits.push([`${show(f)}:${i + 1}${pageAt(marks, i)}${isVote && text.length > chars ? ` [${lines[a].trim()}]` : ""}`, text]);
       }
     }
     if (!BRIEF) { hits.forEach(([w, t]) => add(w, cut(t, re))); return; }

@@ -30,10 +30,18 @@ const CORPUS_DIRS = ["reference/text", "marxists/text", "gutenberg/raw/books"].m
 const NEAR = 400, MAX_PER_PLACE = 8;
 
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+// Names come without accents and apostrophes, and the text has them: each letter matches its accented forms, and an
+// apostrophe may part two words (union-of-the-far-right, 2026-12-31: "Union de l’extrême droite" was "never named").
+const ACCENTED = new Map();
+for (const [from, to] of [[0xC0, 0x24F], [0x400, 0x4FF], [0x1E00, 0x1EFF]]) for (let c = from; c <= to; c++) {
+  const ch = String.fromCodePoint(c).toLowerCase(), base = ch.normalize("NFD")[0];
+  if (base !== ch) ACCENTED.set(base, new Set([...(ACCENTED.get(base) || []), ch]));
+}
+const letters = (w) => [...w].map((c) => (ACCENTED.has(c) ? `[${c}${[...ACCENTED.get(c)].join("")}]` : esc(c))).join("");
 // A name as a pattern on raw text: whole words, any spacing or hyphen between its words, in its word forms.
 const pattern = (names) => {
   const alts = [...new Set(names.flatMap((n) => ct.forms(n).map((f) => f.trim())))].filter(Boolean)
-    .sort((x, y) => y.length - x.length).map((f) => f.split(/\s+/).map(esc).join("[\\s\\-‐-―]+"));
+    .sort((x, y) => y.length - x.length).map((f) => f.split(/\s+/).map(letters).join("[\\s\\-‐-―'’]+"));
   return alts.length ? new RegExp(`(?<![\\p{L}\\p{N}])(?:${alts.join("|")})(?![\\p{L}\\p{N}])`, "giu") : null;
 };
 const snippet = (t, i, j) => t.slice(Math.max(0, i - 160), Math.min(t.length, j + 160)).replace(/\s+/g, " ").trim();
