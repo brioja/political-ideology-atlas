@@ -202,7 +202,7 @@
     "direct-action": {"value":null,"sources":[],"rationale":""},
     "direct-election-head-of-state": {"value":null,"sources":[],"rationale":""},
     "direct-votes": {"value":null,"sources":[],"rationale":""},
-    "discourage-race-mixing": {"value":2,"rationale":"The Transvaal republic banned interracial marriage outright and South Africa criminalised extramarital interracial sex in 1927; Fredrickson calls the ban an extreme application of the Herrenvolk principle.","sources":["s1","s5"]},
+    "discourage-race-mixing": {"value":2,"sources":["s5"],"rationale":"Fredrickson says the Transvaal republic banned interracial marriage by making no provision for the marriage of non-white citizens, and calls this an extreme application of a Herrenvolk principle of citizenship. The earlier rationale's 1927 extramarital-sex claim is not in the cited source."},
     "disparate-impact-discrimination": {"value":null,"sources":[],"rationale":""},
     "disputed-territory-plebiscite": {"value":null,"sources":[],"rationale":""},
     "distinct-gender-roles": {"value":null,"sources":[],"rationale":""},
@@ -500,7 +500,7 @@
     "race-social-construct": {"value":-2,"rationale":"The ideology rests on biological racial difference ('heavy stress on biological differences', polygenesis), so it rejects the view that racial categories lack a scientific basis.","sources":["s4","s2"]},
     "racial-community-economic-control": {"value":null,"sources":[],"rationale":""},
     "racial-franchise": {"value":2,"rationale":"Defining feature: suffrage and office restricted, de facto and often de jure, to the dominant group; the Boer republics gave every white male the vote and denied nonwhites all citizenship.","sources":["s1","s5"]},
-    "racial-group-interests": {"value":1,"rationale":"Fredrickson: \"most whites could be mobilized in defense of their racial or caste privileges\" and white supremacy was the \"centripetal force\" binding whites, with \"white unity\" taking precedence over a nonracial citizenship. The ideology organised the dominant racial group as a bloc; it does not extend the principle to every group, so +1.","sources":["s4"]},
+    "racial-group-interests": {"value":null,"sources":[],"rationale":""},
     "racial-oppression-before-sexism": {"value":null,"sources":[],"rationale":""},
     "racial-pride": {"value":null,"sources":[],"rationale":""},
     "racial-segregation-law": {"value":2,"rationale":"In both the US South and South Africa, the white-democracy movements drove segregation statutes (Jim Crow, pass laws, the 1913 and 1936 land acts), which Fredrickson says enshrined the Herrenvolk principle.","sources":["s1","s5"]},
@@ -759,6 +759,16 @@
           "where": "Woodward 1971, quoting Alexander H. Stephens"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 13,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
