@@ -94,7 +94,7 @@
     "capitalism-progressive": {"value":null,"sources":[],"rationale":""},
     "censor-art-for-virtue": {"value":null,"sources":[],"rationale":""},
     "central-bank-independence": {"value":null,"sources":[],"rationale":""},
-    "central-planning": {"value":-1,"rationale":"Boucher reports Lévy's argument that \"Centralized planning and totalitarian forms of government failed, Levy argues, because they are incapable of collective intelligence\"; it is a secondhand gloss on planning, not a comparison of economic output.","sources":["s1"]},
+    "central-planning": {"value":null,"sources":[],"rationale":""},
     "change-traditions-that-no-longer-suit": {"value":null,"sources":[],"rationale":""},
     "character-from-environment": {"value":null,"sources":[],"rationale":""},
     "charity-over-state-aid": {"value":null,"sources":[],"rationale":""},
@@ -361,7 +361,7 @@
     "national-resource-control": {"value":null,"sources":[],"rationale":""},
     "national-self-determination": {"value":null,"sources":[],"rationale":""},
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
-    "natural-rulers": {"value":-1,"rationale":"Boucher: \"In a true democracy, citizens are the only legitimate authorities because their problems create the framework in which all expertise can function.\" The text rejects rule by a select few and says nothing about birth or aptitude, so only -1.","sources":["s1"]},
+    "natural-rulers": {"value":-2,"sources":["s1"],"rationale":"Boucher's presentation of Dewey rejects any aristocratic rule and holds that government by 'the wise' will fail, whatever their intentions. Citizens are the legitimate authorities, so the claim that only those born with aptitude may govern is rejected strongly."},
     "nature-as-capital": {"value":null,"sources":[],"rationale":""},
     "nature-intrinsic-value": {"value":null,"sources":[],"rationale":""},
     "negative-income-tax": {"value":null,"sources":[],"rationale":""},
@@ -386,7 +386,7 @@
     "offices-by-lottery": {"value":null,"sources":[],"rationale":""},
     "one-party-rule": {"value":null,"sources":[],"rationale":""},
     "one-spouse-at-a-time": {"value":null,"sources":[],"rationale":""},
-    "online-anonymity": {"value":1,"rationale":"Mitch Ratcliffe's chapter, headed \"End-users must be able to keep secrets\": \"When one recognizes that all of us have secrets we use to negotiate with others, the value of giving users control of personal data becomes plain.\" Backs users' control over personal information, which is close to but not the same as participating without disclosing legal identity, so +1.","sources":["s2"]},
+    "online-anonymity": {"value":null,"sources":[],"rationale":""},
     "online-participation": {"value":1,"rationale":"Noubel's scenario of \"electronic voting with no intermediaries\" for decisions; a wider scope than elections, so scored +1.","sources":["s4"]},
     "open-borders": {"value":null,"sources":[],"rationale":""},
     "open-government-data": {"value":1,"rationale":"Bermejo describes an alliance of open governments \"fighting for transparency and participation as the key elements of democratic reform.\" Only general support for publishing government information.","sources":["s3"]},
@@ -594,7 +594,7 @@
     "tax-inheritance": {"value":null,"sources":[],"rationale":""},
     "tax-the-wealthy": {"value":null,"sources":[],"rationale":""},
     "taxation-theft": {"value":null,"sources":[],"rationale":""},
-    "tech-solves-problems": {"value":-1,"rationale":"Heylighen, \"The Emergence of a Global Brain\": \"Of course, technology alone will not solve all the problems that threaten our planet: in the end, people will have to agree about concrete policies.\" Rejects technology as a full solution, though not the claim that it solves most problems. So -1.","sources":["s2"]},
+    "tech-solves-problems": {"value":-1,"sources":["s2"],"rationale":"Benkler's remixed Wealth of Networks passage says hunger, disease and stratification will not be solved by a decentralised, nonproprietary information production system, and that the internet-based society will have little effect on poverty. It disagrees with the claim that technology will solve the greater part of humanity's problems, so -1."},
     "tech-with-ancestral-values": {"value":null,"sources":[],"rationale":""},
     "technology-design-reflects-political-interests": {"value":null,"sources":[],"rationale":""},
     "term-limits": {"value":null,"sources":[],"rationale":""},
@@ -723,6 +723,16 @@
           "how": "WebSearch for full text returned catalogue records and reviews only; no readable copy"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 23,
+      "changed": 2,
+      "nulled": 2
     }
   ]
 }
