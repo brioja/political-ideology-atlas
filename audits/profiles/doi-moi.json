@@ -224,10 +224,10 @@
     "foreign-takeover-block": {"value":null,"sources":[],"rationale":""},
     "former-empire-equal-treatment": {"value":null,"sources":[],"rationale":""},
     "four-day-week": {"value":null,"sources":[],"rationale":""},
-    "free-basic-services-for-all": {"value":-1,"rationale":"Health services were not fully free: Arkadie & Mallon note that \"partial cost recovery in hospitals has contributed to the financial viability of health centre operations\".","sources":["s1"]},
+    "free-basic-services-for-all": {"value":0,"sources":["s1"],"rationale":"The book credits partial cost recovery in hospitals with helping the viability of health centres, while elsewhere it says user charges may skew access toward the better off and that school fees reduce access by the poor; the passages lean both ways, so 0."},
     "free-economic-experiment": {"value":null,"sources":[],"rationale":""},
     "free-public-college": {"value":null,"sources":[],"rationale":""},
-    "free-trade": {"value":1,"rationale":"The reform opened the economy: the OECD paper lists \"the opening up of the economy to international trade and foreign investment\" as a core step, supporting open trade; the statement's claim that it benefits everyone is not stated.","sources":["s5"]},
+    "free-trade": {"value":0,"sources":["s5"],"rationale":"The paper lists the opening to international trade and foreign investment as a core reform step, and also states that trade liberalisation affected some producers negatively; the passages lean both ways on the claim that it benefits everyone, so 0."},
     "free-trade-promotes-peace": {"value":null,"sources":[],"rationale":""},
     "freedom-as-non-domination": {"value":null,"sources":[],"rationale":""},
     "freedom-is-self-government-of-desire": {"value":null,"sources":[],"rationale":""},
@@ -428,7 +428,7 @@
     "preserve-national-culture": {"value":null,"sources":[],"rationale":""},
     "press-owned-by-wealth": {"value":null,"sources":[],"rationale":""},
     "price-controls-essentials": {"value":null,"sources":[],"rationale":""},
-    "price-controls-fight-inflation": {"value":-1,"rationale":"The reform ended administered prices: the OECD paper credits \"the sharp decrease of inflation and end to price controls that offered new incentives to grow\", so controls are not presented as the cure.","sources":["s5"]},
+    "price-controls-fight-inflation": {"value":-1,"sources":["s1","s6"],"rationale":"Inflation ran above 700 per cent a year despite state price controls, and the state price increases and price-salary-money reforms of the 1980s are recorded as failing to cut inflation."},
     "price-stability-first": {"value":null,"rationale":"","sources":[]},
     "priority-to-poor": {"value":1,"rationale":"The ERIA chapter says government \"should not only prioritise hunger elimination and poverty reduction and support the most vulnerable groups\", which is a stated priority for the poor, though not \"first priority\" in every policy.","sources":["s6"]},
     "private-courts-defense": {"value":null,"sources":[],"rationale":""},
@@ -448,7 +448,7 @@
     "public-access-to-information": {"value":null,"sources":[],"rationale":""},
     "public-money-creation": {"value":null,"sources":[],"rationale":""},
     "public-natural-resources": {"value":null,"sources":[],"rationale":""},
-    "public-ownership": {"value":1,"rationale":"The Party line kept the state sector central: Arkadie & Mallon report the Eighth Congress line that \"the state economy plays the leading role\", though some state enterprises were later equitised.","sources":["s1"]},
+    "public-ownership": {"value":0,"sources":["s1","s5"],"rationale":"The Eighth Congress kept the state economy in a leading role, while another passage rejects a guiding role for the state economy as a criterion of socialism and says the state sector cannot mobilise resources or provide jobs efficiently: the sources lean both ways, so 0."},
     "public-service-media": {"value":null,"sources":[],"rationale":""},
     "publish-international-agreements": {"value":null,"sources":[],"rationale":""},
     "punish-blasphemy": {"value":null,"sources":[],"rationale":""},
@@ -701,6 +701,16 @@
           "quote": "the VCP leadership was forced to turn to southern reformers, led by Nguyen Van Linh, to fix the economy. Their Doi Moi reforms recognized reality in the countryside and cities"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 14,
+      "changed": 4,
+      "nulled": 0
     }
   ]
 }
