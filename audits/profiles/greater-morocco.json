@@ -111,7 +111,7 @@
     "collective-farming": {"value":null,"sources":[],"rationale":""},
     "colonial-reparations": {"value":null,"sources":[],"rationale":""},
     "colonial-socialism-democratic-stage": {"value":null,"sources":[],"rationale":""},
-    "colonial-treaties-void": {"value":1,"rationale":"The doctrine's founding argument is that colonial-era borders split a community that belonged under the sultan: \"His approach argued that the borders inherited from France and Spain had fragmented a political community\". The source does not address treaties' binding force directly, so the answer is held at +1.","sources":["s5"]},
+    "colonial-treaties-void": {"value":null,"sources":[],"rationale":""},
     "colonies-serve-metropole": {"value":null,"sources":[],"rationale":""},
     "common-currency": {"value":null,"sources":[],"rationale":""},
     "communal-electorates": {"value":null,"sources":[],"rationale":""},
@@ -348,7 +348,7 @@
     "national-mission": {"value":null,"sources":[],"rationale":""},
     "national-rebirth": {"value":null,"sources":[],"rationale":""},
     "national-resource-control": {"value":null,"sources":[],"rationale":""},
-    "national-self-determination": {"value":-1,"rationale":"Fanack states that the claim conflicts with self-determination: \"This brings Moroccan nationalism into conflict with ideas of self-determination.\" Kept at -1 because the source describes a conflict rather than an explicit rejection of the principle.","sources":["s4"]},
+    "national-self-determination": {"value":0,"sources":["s4"],"rationale":"The source says the Moroccan nationalist narrative conflicts with ideas of self-determination, and elsewhere that King Hassan II's stated attachment to self-determination involved no contradiction with the nationalist movement's principles. The two passages lean opposite ways, so the answer is a documented middle (0)."},
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
     "natural-rulers": {"value":null,"sources":[],"rationale":""},
     "nature-as-capital": {"value":null,"sources":[],"rationale":""},
@@ -712,5 +712,15 @@
       ]
     }
   ],
-  "keyWorks": []
+  "keyWorks": [],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 5,
+      "changed": 1,
+      "nulled": 1
+    }
+  ]
 }
