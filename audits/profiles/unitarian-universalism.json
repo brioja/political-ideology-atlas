@@ -46,30 +46,6 @@
       "usedFor": "The UUA's own statement of its seven Principles"
     },
     {
-      "id": "s5",
-      "kind": "secondary",
-      "title": "Justice & Inclusion",
-      "author": "Unitarian Universalist Association",
-      "url": "https://www.uua.org/justice",
-      "usedFor": "The UUA's account of its justice work and democracy"
-    },
-    {
-      "id": "s8",
-      "kind": "secondary",
-      "title": "Decriminalization (UUA)",
-      "author": "Unitarian Universalist Association",
-      "url": "https://www.uua.org/decriminalization",
-      "usedFor": "The UUA's stated belief on redemption against retribution"
-    },
-    {
-      "id": "s9",
-      "kind": "secondary",
-      "title": "Reproductive Justice (UUA)",
-      "author": "Unitarian Universalist Association",
-      "url": "https://www.uua.org/reproductive",
-      "usedFor": "The UUA's affirmation of bodily and reproductive autonomy"
-    },
-    {
       "id": "s12",
       "kind": "scholarly",
       "title": "Unitarianism, Universalism, and Unitarian Universalism (Religion Compass 7, no. 1, 2013)",
@@ -90,7 +66,7 @@
     "abolish-police-prisons": {"value":null,"sources":[],"rationale":""},
     "abolish-rental-housing": {"value":null,"sources":[],"rationale":""},
     "abolish-wage-labour": {"value":null,"sources":[],"rationale":""},
-    "abortion-legal": {"value":2,"rationale":"The UUA affirms every person's sacred right to decide about their own body, health and family and campaigns for laws that expand access to reproductive health care and abortion access.","sources":["s9"]},
+    "abortion-legal": {"value":2,"sources":["s12"],"rationale":"McKanan, a scholarly overview of the denomination, states that Unitarian Universalism repeatedly advocated for abortion rights. The UUA campaign pages previously cited fall outside the subject's scope."},
     "accelerate-technology": {"value":null,"sources":[],"rationale":""},
     "ageing-research-funding": {"value":null,"sources":[],"rationale":""},
     "algorithmic-government": {"value":null,"sources":[],"rationale":""},
@@ -488,14 +464,14 @@
     "publish-international-agreements": {"value":null,"sources":[],"rationale":""},
     "punish-blasphemy": {"value":null,"sources":[],"rationale":""},
     "purge-loanwords": {"value":null,"sources":[],"rationale":""},
-    "race-based-immigration-restrictions": {"value":-2,"rationale":"The UUA says it works to end racial discrimination and to stop racist policies, which excludes restricting immigration by race.","sources":["s5"]},
+    "race-based-immigration-restrictions": {"value":null,"sources":[],"rationale":""},
     "race-social-construct": {"value":null,"sources":[],"rationale":""},
     "racial-community-economic-control": {"value":null,"sources":[],"rationale":""},
-    "racial-franchise": {"value":-2,"rationale":"The UUA presents democracy as a sacred practice and organizes to build a genuine multiracial democracy and defend voting rights, which excludes confining the vote to one ethnic group.","sources":["s5"]},
+    "racial-franchise": {"value":null,"sources":[],"rationale":""},
     "racial-group-interests": {"value":null,"sources":[],"rationale":""},
     "racial-oppression-before-sexism": {"value":null,"sources":[],"rationale":""},
     "racial-pride": {"value":null,"sources":[],"rationale":""},
-    "racial-segregation-law": {"value":-2,"rationale":"The UUA says it works to end racial discrimination and injustice and that racism's suffering must be ended, which rules out law that enforces segregation.","sources":["s5"]},
+    "racial-segregation-law": {"value":-2,"sources":["s2","s12"],"rationale":"The defining sources state that Unitarian Universalists joined civil rights marches and the Montgomery bus boycott against segregation. The UUA justice page previously cited is outside the subject's scope."},
     "racial-superiority": {"value":null,"sources":[],"rationale":""},
     "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
     "raise-minimum-wage": {"value":null,"sources":[],"rationale":""},
@@ -504,7 +480,7 @@
     "recallable-delegates": {"value":null,"sources":[],"rationale":""},
     "recognise-genocide": {"value":null,"sources":[],"rationale":""},
     "recognize-territorial-claims-from-conquest": {"value":null,"sources":[],"rationale":""},
-    "reduce-immigration": {"value":-1,"rationale":"McKanan describes the same \"Standing on the Side of Love\" campaign as focused on immigration rights, with delegates protesting Arizona's S.B. 1070 law. The sources do not address immigration levels as such.","sources":["s12"]},
+    "reduce-immigration": {"value":null,"sources":[],"rationale":""},
     "refugee-return": {"value":null,"sources":[],"rationale":""},
     "refuse-lender-austerity": {"value":null,"sources":[],"rationale":""},
     "refuse-to-join-illegitimate-government": {"value":null,"sources":[],"rationale":""},
@@ -513,7 +489,7 @@
     "regional-resource-ownership": {"value":null,"sources":[],"rationale":""},
     "regional-revenue-retention": {"value":null,"sources":[],"rationale":""},
     "regulate-corporations": {"value":null,"sources":[],"rationale":""},
-    "rehabilitation": {"value":2,"rationale":"The UUA states 'We believe in redemption, not retribution', putting restoration ahead of punishment.","sources":["s8"]},
+    "rehabilitation": {"value":null,"sources":[],"rationale":""},
     "reification": {"value":null,"sources":[],"rationale":""},
     "reinterpret-religion": {"value":null,"sources":[],"rationale":""},
     "religion-from-peoples-character": {"value":null,"sources":[],"rationale":""},
@@ -717,6 +693,16 @@
       "title": "Unitarianism, Universalism, and Unitarian Universalism (Daniel McKanan, Religion Compass, 2013)",
       "url": "https://dash.harvard.edu/server/api/core/bitstreams/7312037d-432c-6bd4-e053-0100007fdf3b/content",
       "note": "Scholarly overview of the two predecessor traditions, the 1961 consolidation, and the denomination's stances on feminism, abortion rights and gay liberation."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 3,
+      "changed": 2,
+      "nulled": 4
     }
   ]
 }
