@@ -29,15 +29,6 @@
       "evidence": "words"
     },
     {
-      "id": "wex",
-      "kind": "primary",
-      "evidence": "words",
-      "title": "Too much cooking, gardening and drama on TV, says Sir David Attenborough, Wexford Echo (PA report of his talk with Andrew Marr at the Royal Television Society, October 2016)",
-      "author": "David Attenborough (as reported by PA)",
-      "url": "https://www.wexfordecho.ie/2016/10/26/too-much-cooking-gardening-and-drama-on-tv-says-sir-david-attenborough/",
-      "usedFor": "The BBC licence fee as the 'biggest possible bargain in Britain' and the BBC's duty to tackle what others do not."
-    },
-    {
       "id": "pm",
       "kind": "primary",
       "evidence": "words",
@@ -45,15 +36,6 @@
       "author": "David Attenborough",
       "url": "https://populationmatters.org/our-patrons",
       "usedFor": "'The human population can no longer be allowed to grow in the same old uncontrolled way.'"
-    },
-    {
-      "id": "hot",
-      "kind": "primary",
-      "evidence": "words",
-      "title": "Sir David Attenborough: 'The excesses that the capitalist system has brought us have got to be curbed somehow', Hot Air (quoting the BBC interview of 8 October 2020)",
-      "author": "David Attenborough (as quoted by John Sexton)",
-      "url": "https://hotair.com/john-s-2/2020/10/08/sir-david-attenborough-excesses-capitalist-system-brought-us-got-curbed-somehow-n350008",
-      "usedFor": "His BBC interview remarks that capitalism's excesses must be curbed and that an economic system based on the profit principle ends in disaster."
     },
     {
       "id": "s3",
@@ -156,7 +138,7 @@
     "alienated-labor": {"value":null,"sources":[],"rationale":""},
     "all-land-state-owned": {"value":null,"sources":[],"rationale":""},
     "allow-dual-citizenship": {"value":null,"sources":[],"rationale":""},
-    "animal-suffering-matters": {"value":1,"rationale":"In a statement with Jane Goodall he said that apes, and to an extent other primates, \"can suffer so much, as we can\", and that this recognition should change our attitude; the statement concerns primates only.","sources":["s5"]},
+    "animal-suffering-matters": {"value":null,"sources":[],"rationale":""},
     "animal-use-humane": {"value":null,"sources":[],"rationale":""},
     "annexed-territory-occupation": {"value":null,"sources":[],"rationale":""},
     "anonymous-payments": {"value":null,"sources":[],"rationale":""},
@@ -447,7 +429,7 @@
     "municipal-businesses-mixed-economy": {"value":null,"sources":[],"rationale":""},
     "municipal-property": {"value":null,"sources":[],"rationale":""},
     "mutual-intelligibility-defines-language": {"value":null,"sources":[],"rationale":""},
-    "nation-first": {"value":-2,"rationale":"In his 2021 UN Security Council message he said \"we are no longer separate nations, each best served by looking after its own needs and security\", arguing that security must come from acting together (Global Citizen transcript of the speech).","sources":["s10"]},
+    "nation-first": {"value":-2,"sources":["s10"],"rationale":"In a 24 Feb 2021 UN Security Council message he said the nations are no longer separate, each best served by looking after its own needs and security, and that security must come from acting together. The source is an article quoting key points of the speech, not a full transcript."},
     "national-church-status": {"value":null,"sources":[],"rationale":""},
     "national-cultural-autonomy": {"value":null,"sources":[],"rationale":""},
     "national-law-over-international": {"value":null,"sources":[],"rationale":""},
@@ -547,7 +529,7 @@
     "public-money-creation": {"value":null,"sources":[],"rationale":""},
     "public-natural-resources": {"value":null,"sources":[],"rationale":""},
     "public-ownership": {"value":null,"sources":[],"rationale":""},
-    "public-service-media": {"value":2,"rationale":"In 2016 he told Andrew Marr that the BBC 'has to be there and has to do things that others don't tackle' and called the licence fee 'the biggest possible bargain in Britain'.","sources":["wex"]},
+    "public-service-media": {"value":null,"sources":[],"rationale":""},
     "publish-international-agreements": {"value":null,"sources":[],"rationale":""},
     "punish-blasphemy": {"value":null,"sources":[],"rationale":""},
     "purge-loanwords": {"value":null,"sources":[],"rationale":""},
@@ -575,7 +557,7 @@
     "regional-powers-revocable": {"value":null,"sources":[],"rationale":""},
     "regional-resource-ownership": {"value":null,"sources":[],"rationale":""},
     "regional-revenue-retention": {"value":null,"sources":[],"rationale":""},
-    "regulate-corporations": {"value":1,"rationale":"In a BBC interview of October 2020 he said 'the excesses that the capitalist system has brought us have got to be curbed somehow' and that an economic system based on the profit principle 'ends in disaster', without proposing specific regulation.","sources":["hot"]},
+    "regulate-corporations": {"value":null,"sources":[],"rationale":""},
     "rehabilitation": {"value":null,"sources":[],"rationale":""},
     "reification": {"value":null,"sources":[],"rationale":""},
     "reinterpret-religion": {"value":null,"sources":[],"rationale":""},
@@ -615,7 +597,7 @@
     "reunify-divided-nation": {"value":null,"sources":[],"rationale":""},
     "revive-national-language": {"value":null,"sources":[],"rationale":""},
     "revolution-legitimate": {"value":null,"sources":[],"rationale":""},
-    "rich-countries-aid-poor": {"value":1,"rationale":"In 2014 he said \"richer countries should assist the less rich countries\" to bring birth rates down, and in 2013 that people in developed countries should help others get female literacy and political power; this is aid for family planning rather than a general duty of substantial aid.","sources":["s4","s3"]},
+    "rich-countries-aid-poor": {"value":null,"sources":[],"rationale":""},
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
     "right-to-secede": {"value":null,"sources":[],"rationale":""},
@@ -761,6 +743,14 @@
       "reviewer": "claude-sonnet-5-5",
       "reviewedAt": "2026-11-13",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 14,
+      "changed": 1,
+      "nulled": 4
     }
   ],
   "rules": 8,
