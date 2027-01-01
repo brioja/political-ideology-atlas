@@ -272,7 +272,7 @@
     "informal-organisation": {"value":null,"sources":[],"rationale":""},
     "initiating-nondefensive-force-unjustified": {"value":null,"sources":[],"rationale":""},
     "institutions-fit-civilization": {"value":null,"sources":[],"rationale":""},
-    "interest-free-mutual-credit": {"value":1,"rationale":"The Bank of Exchange Proudhon backed was \"a bank which was to make no profits, since it was to have no stockholders\", but the passage is a biographical account and does not address user ownership or lending at cost.","sources":["s2"]},
+    "interest-free-mutual-credit": {"value":1,"sources":["s2"],"rationale":"Proudhon's statutes for the Bank of Exchange describe a bank with no stockholders and no profits that discounts commercial paper without interest, charging only a commission to cover running costs, and Proudhon wrote to explain its mechanism and necessity. The passage does not say such banks should replace profit-making banks, and it does not describe user ownership."},
     "interfaith-marriage-restriction": {"value":null,"sources":[],"rationale":""},
     "internal-colonialism": {"value":null,"sources":[],"rationale":""},
     "international-criminal-courts": {"value":null,"sources":[],"rationale":""},
@@ -423,9 +423,9 @@
     "price-controls-fight-inflation": {"value":null,"sources":[],"rationale":""},
     "price-stability-first": {"value":null,"sources":[],"rationale":""},
     "priority-to-poor": {"value":null,"sources":[],"rationale":""},
-    "private-courts-defense": {"value":1,"rationale":"Carson describes a land regime that \"in a polycentric legal regime in which all enforcement is financed endogenously\" depends on enforcement by the beneficiaries. He does not name private companies replacing state courts, so this is a partial reading.","sources":["s3"]},
+    "private-courts-defense": {"value":null,"sources":[],"rationale":""},
     "production-for-use": {"value":null,"sources":[],"rationale":""},
-    "profit-exploitation": {"value":1,"rationale":"Proudhon says the proprietor who receives products \"in exchange for nothing, is either a parasite or a thief\", and Carson says \"Artificial property rights enable their holders to extract rent from other people's labor\". Both concern proprietors and rent rather than profit from owning businesses, so the answer is weak.","sources":["s1","s2"]},
+    "profit-exploitation": {"value":2,"sources":["s2"],"rationale":"Proudhon says the proprietor who has others produce in his place, 'producing by his capital' and 'by his tools', receives products in exchange for nothing and is a parasite or a thief. That states that the owner's gain from the means of production comes from others' labour."},
     "prohibit-child-medical-transition": {"value":null,"sources":[],"rationale":""},
     "promote-democracy-abroad": {"value":null,"sources":[],"rationale":""},
     "promote-ethnic-return-migration": {"value":null,"sources":[],"rationale":""},
@@ -528,7 +528,7 @@
     "second-chamber": {"value":null,"sources":[],"rationale":""},
     "security-forces-accountable": {"value":null,"sources":[],"rationale":""},
     "self-interest-moral": {"value":null,"sources":[],"rationale":""},
-    "self-ownership": {"value":-1,"rationale":"Proudhon writes that \"man is not proprietor even of his own faculties\" and that he \"does not own them, but has only the use of them\". The passage concerns faculties and powers, not the body, so the answer is weak.","sources":["s2"]},
+    "self-ownership": {"value":-2,"sources":["s2"],"rationale":"Proudhon says man is not proprietor even of his own faculties, and that he has only their use and does not own them. He rejects the claim that the self is exclusive proprietor of its body, organs and powers as a confusion."},
     "self-reliance-over-aid": {"value":null,"sources":[],"rationale":""},
     "separate-church-state": {"value":null,"sources":[],"rationale":""},
     "separated-powers": {"value":null,"sources":[],"rationale":""},
@@ -618,7 +618,7 @@
     "war-builds-character": {"value":null,"sources":[],"rationale":""},
     "war-by-public-vote": {"value":null,"sources":[],"rationale":""},
     "war-morally-wrong": {"value":null,"sources":[],"rationale":""},
-    "wealth-concentration-endangers-liberty": {"value":1,"rationale":"Proudhon argues \"Property is impossible, because it is the Mother of Tyranny.\" The passage concerns property in general, not concentrations of wealth specifically.","sources":["s2"]},
+    "wealth-concentration-endangers-liberty": {"value":2,"sources":["s2"],"rationale":"Proudhon's demonstration of the sixth proposition argues that where sovereignty is proportional to property, the larger holders gain power over the smaller ones, so great concentrations of property put the small holders at their mercy."},
     "welfare-for-citizens": {"value":null,"sources":[],"rationale":""},
     "widespread-small-property": {"value":1,"rationale":"Carson would \"return the vast majority of land in the Third World to the peasant cultivators\" and describes a mutualist land regime as \"a community of small owners whose primary concern is to minimize the evil of large-scale absentee ownership\". The passages concern land, not property in general.","sources":["s1"]},
     "wife-divorce-without-consent": {"value":null,"sources":[],"rationale":""},
@@ -657,6 +657,16 @@
       "title": "What is Property? (Pierre-Joseph Proudhon, Tucker translation)",
       "url": "https://www.gutenberg.org/ebooks/360",
       "note": "Proudhon's own argument that the occupant holds only a usufruct from society, not property"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 16,
+      "changed": 4,
+      "nulled": 1
     }
   ]
 }
