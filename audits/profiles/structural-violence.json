@@ -193,7 +193,7 @@
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
     "equal-moral-worth": {"value":null,"sources":[],"rationale":""},
-    "equal-outcomes": {"value":1,"rationale":"Galtung writes that \"If we accept that the general formula behind structural violence is inequality, above all in the distribution of power,\" and that where life expectancy is twice as high in the upper as in the lower classes \"violence is exercised even if there are no concrete actors\"; Gupta summarises Galtung's view as \"Whenever outcomes are unequal, violence is present.\" This treats avoidable unequal outcomes as the harm to remove, not a call to equalise them outright.","sources":["s1","s4"]},
+    "equal-outcomes": {"value":0,"sources":["s1","s4"],"rationale":"Galtung's article says equality is not enough and that equalising distribution without changing the power structure is not the remedy, and doubts that making everybody equal is achievable. Gupta's summary of Galtung says any system short of full equality displays violence, so the passages lean opposite ways and the answer is a documented middle."},
     "equal-parenting": {"value":null,"sources":[],"rationale":""},
     "ethnic-nation": {"value":null,"sources":[],"rationale":""},
     "ethnicity-statistics": {"value":null,"sources":[],"rationale":""},
@@ -222,7 +222,7 @@
     "foreign-takeover-block": {"value":null,"sources":[],"rationale":""},
     "former-empire-equal-treatment": {"value":null,"sources":[],"rationale":""},
     "four-day-week": {"value":null,"sources":[],"rationale":""},
-    "free-basic-services-for-all": {"value":1,"rationale":"Gupta writes that corruption turns goods \"that should be available free from the state\" into a price, and that this \"becomes a form of structural violence\"; Farmer et al. say diagnosis and treatment should be \"made available free of charge to patients living in poverty,\" and that \"as long as medical services are sold as commodities, they will remain available only to those who can purchase them.\" Both support free provision of basic services, though the sources name the poor rather than everyone.","sources":["s2","s4"]},
+    "free-basic-services-for-all": {"value":null,"sources":[],"rationale":""},
     "free-economic-experiment": {"value":null,"sources":[],"rationale":""},
     "free-public-college": {"value":null,"sources":[],"rationale":""},
     "free-trade": {"value":null,"sources":[],"rationale":""},
@@ -451,7 +451,7 @@
     "property-serves-common-good": {"value":null,"sources":[],"rationale":""},
     "proportional-representation": {"value":null,"sources":[],"rationale":""},
     "protect-kin-minorities": {"value":null,"sources":[],"rationale":""},
-    "public-access-to-information": {"value":1,"rationale":"Gupta writes that \"It is critical that pressure be brought from below to make state institutions more responsive and transparent,\" and says that \"the right to information from government offices might have effects which become visible only in the long run.\" He does not address a legal right as such.","sources":["s4"]},
+    "public-access-to-information": {"value":1,"sources":["s4"],"rationale":"Gupta discusses the Freedom of Information Bill and the right to information from government offices as legislative changes, says the right to information has shown its power, and calls for pressure from below to make state institutions more transparent. The rationale's claim that he does not address a legal right is wrong; the lean is toward agreement, though the impact is called unclear."},
     "public-money-creation": {"value":null,"sources":[],"rationale":""},
     "public-natural-resources": {"value":null,"sources":[],"rationale":""},
     "public-ownership": {"value":null,"sources":[],"rationale":""},
@@ -729,6 +729,16 @@
           "where": "p.64, Conclusion (lines 4943-4946)"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 3,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
