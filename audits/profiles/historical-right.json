@@ -213,7 +213,7 @@
     "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
-    "equal-moral-worth": {"value":1,"rationale":"s4 says of Cavour, the Destra's leader, that the law abolishing ecclesiastical jurisdiction (\"foro ecclesiastico lo trova fautore convinto\") found him a firm supporter. Ending a separate legal jurisdiction for the clergy supports one law for all, though the source does not use those words.","sources":["s4"]},
+    "equal-moral-worth": {"value":null,"sources":[],"rationale":""},
     "equal-outcomes": {"value":null,"sources":[],"rationale":""},
     "equal-parenting": {"value":null,"sources":[],"rationale":""},
     "ethnic-nation": {"value":null,"sources":[],"rationale":""},
@@ -246,7 +246,7 @@
     "free-basic-services-for-all": {"value":null,"sources":[],"rationale":""},
     "free-economic-experiment": {"value":null,"sources":[],"rationale":""},
     "free-public-college": {"value":null,"sources":[],"rationale":""},
-    "free-trade": {"value":1,"rationale":"s1 says that after unification \"fu quindi decisa una politica commerciale ampiamente liberista\", a broadly free-trade policy. It does not say free trade benefits everyone.","sources":["s1"]},
+    "free-trade": {"value":null,"sources":[],"rationale":""},
     "free-trade-promotes-peace": {"value":null,"sources":[],"rationale":""},
     "freedom-as-non-domination": {"value":null,"sources":[],"rationale":""},
     "freedom-is-self-government-of-desire": {"value":null,"sources":[],"rationale":""},
@@ -342,7 +342,7 @@
     "mandatory-environmental-reporting": {"value":null,"sources":[],"rationale":""},
     "mandatory-sentences": {"value":null,"sources":[],"rationale":""},
     "market-under-party-rule": {"value":null,"sources":[],"rationale":""},
-    "markets-allocate-better": {"value":1,"rationale":"s4 describes Cavour's economic principles as \"libertà economica propugnata da Adamo Smith\" and says he opposed price caps. This is a preference for market freedom; it does not say markets allocate better than governments.","sources":["s4"]},
+    "markets-allocate-better": {"value":0,"sources":["s4","s7"],"rationale":"s4 says Cavour followed Adam Smith's economic freedom and opposed price controls, while s7 says Sella did not rely on spontaneous growth and held that the state should build the infrastructure through fiscal policy: the sources lean both ways, so 0."},
     "martyrs-honoured": {"value":null,"sources":[],"rationale":""},
     "mass-culture-pacifies": {"value":null,"sources":[],"rationale":""},
     "material-conditions-drive-history": {"value":null,"sources":[],"rationale":""},
@@ -529,7 +529,7 @@
     "resist-lawless-ruler": {"value":null,"sources":[],"rationale":""},
     "resist-oppression-despite-death": {"value":null,"sources":[],"rationale":""},
     "resources-common-ownership": {"value":null,"sources":[],"rationale":""},
-    "restore-past-order": {"value":-1,"rationale":"s1 says the Destra was \"proteso altresì alla rapida modernizzazione delle strutture economiche e civili del Paese\", pursuing rapid modernisation and putting progress ahead of restoring the old order.","sources":["s1"]},
+    "restore-past-order": {"value":0,"sources":["s1","s2"],"rationale":"s1 says the Destra pursued rapid modernisation of economic and civil structures, while s2 describes the Right as the tendency to keep past institutions, so the sources lean opposite ways: 0."},
     "restrict-conversion": {"value":null,"sources":[],"rationale":""},
     "restrict-foreign-funding": {"value":null,"sources":[],"rationale":""},
     "restrict-freedoms-for-growth": {"value":null,"sources":[],"rationale":""},
@@ -620,7 +620,7 @@
     "tariffs-protect-industry": {"value":0,"rationale":"s1 describes a \"politica commerciale ampiamente liberista\" with no protectionist closures, and s4 says Cavour, the Destra's leader, \"combatte vigorosamente per la libertà degli scambi\". s3 says Minghetti's 1869 inquiries led in the following decade to \"la cosiddetta «svolta protezionistica» della politica economica italiana\", and s5 says an interventionist line prevailed \"dapprima con la Destra (Sella, Minghetti)\". The sources lean in opposite directions.","sources":["s1","s3","s4","s5"]},
     "tax-holding-cash": {"value":null,"sources":[],"rationale":""},
     "tax-inheritance": {"value":null,"sources":[],"rationale":""},
-    "tax-the-wealthy": {"value":-1,"rationale":"s1 says the Destra's fiscal policy, \"gravando soprattutto sui ceti più deboli\", fell mainly on the weaker classes, and s6 describes Sella's grain tax (\"una tassa sulla lavorazione dei cereali («tassa sul macinato»)\") as a heavy burden on popular consumption. The policy taxed the poor, not the rich.","sources":["s1","s6"]},
+    "tax-the-wealthy": {"value":-1,"sources":["s7","s1"],"rationale":"s7 says the Destra's taxes (including the income-wealth tax) had no substantial progressivity and bore heavily, and s1 says the fiscal policy fell mainly on the weaker classes; s7 also records enforcement against wealthy evaders, so -1 rather than -2."},
     "taxation-theft": {"value":null,"sources":[],"rationale":""},
     "tech-solves-problems": {"value":null,"sources":[],"rationale":""},
     "tech-with-ancestral-values": {"value":null,"sources":[],"rationale":""},
@@ -716,6 +716,16 @@
           "quote": "confluenza della parte più liberale della destra moderata e dell’ala moderata della sinistra democratica in una nuova maggioranza parlamentare che aveva permesso a Cavour di assumere la guida del governo"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 14,
+      "changed": 3,
+      "nulled": 2
     }
   ]
 }
