@@ -60,7 +60,7 @@
     "automation-leaves-most-without-work": {"value":null,"sources":[],"rationale":""},
     "avoid-deficit-stimulus": {"value":null,"sources":[],"rationale":""},
     "ban-alcohol-sales": {"value":null,"sources":[],"rationale":""},
-    "ban-cartels": {"value":1,"rationale":"Roepke wants \"the collapse of the cartels in the heavy industries\" (pp. 177–178), reached through ending tariff protection rather than a stated prohibition; +1.","sources":["s1"]},
+    "ban-cartels": {"value":null,"sources":[],"rationale":""},
     "ban-cattle-slaughter": {"value":null,"sources":[],"rationale":""},
     "ban-extremist-parties": {"value":null,"rationale":"","sources":[]},
     "ban-interest": {"value":null,"sources":[],"rationale":""},
@@ -286,7 +286,7 @@
     "land-value-tax": {"value":null,"sources":[],"rationale":""},
     "language-defines-nation": {"value":null,"sources":[],"rationale":""},
     "laws-from-scripture": {"value":null,"sources":[],"rationale":""},
-    "leader-cult": {"value":-2,"rationale":"Roepke wants \"of no new demagogues and mystical leaders\" kept out of the local and regional rebuilding (pp. 187–189). Rejects honouring a leader as the embodiment of the nation. -2.","sources":["s1"]},
+    "leader-cult": {"value":-2,"sources":["s1"],"rationale":"Röpke calls the admiration of Bismarck, the national leader, a 'cult' and a 'pernicious seduction' whose worst product was Hitler. His rejection of honouring a leader is explicit, not only about local administration."},
     "left-right-obsolete": {"value":null,"sources":[],"rationale":""},
     "legal-duty-to-work": {"value":null,"sources":[],"rationale":""},
     "legalize-drugs": {"value":null,"sources":[],"rationale":""},
@@ -396,7 +396,7 @@
     "political-borders-follow-ecosystems": {"value":null,"sources":[],"rationale":""},
     "political-decisions-consensus": {"value":null,"sources":[],"rationale":""},
     "political-elite-corrupt": {"value":null,"sources":[],"rationale":""},
-    "political-violence-legitimate": {"value":-1,"rationale":"Roepke says Bismarck's unification \"was a solution by force that pushed Germany\" (pp. 152–153) and warns against \"the cult of force\" (pp. 82–83). He does not address political violence in general; -1.","sources":["s1"]},
+    "political-violence-legitimate": {"value":0,"sources":["s1"],"rationale":"Röpke says the peasants of 1525 had every right to rid themselves by violence of oppression, yet he calls Bismarck's unification by force a wrong solution. The two passages lean opposite ways, so the answer is 0."},
     "politics-spiritual-struggle": {"value":null,"sources":[],"rationale":""},
     "pollution-taxes": {"value":null,"sources":[],"rationale":""},
     "pollution-tort-liability": {"value":null,"sources":[],"rationale":""},
@@ -562,11 +562,11 @@
     "state-strengthens-encirclement": {"value":null,"sources":[],"rationale":""},
     "state-supports-good-ways-of-life": {"value":null,"sources":[],"rationale":""},
     "stay-neutral-between-blocs": {"value":null,"sources":[],"rationale":""},
-    "strong-leader": {"value":-2,"rationale":"Roepke wants local administration by known, capable men and \"of no new demagogues and mystical leaders\" interfering with it (pp. 187–189). Rejects a strong leader bypassing institutions. -2.","sources":["s1"]},
+    "strong-leader": {"value":-1,"sources":["s1"],"rationale":"Röpke rejects demagogues and mystical leaders interfering with the rebuilding of local and regional administration. He does not address a leader bypassing institutions in general, so the answer is -1, not -2."},
     "student-debt-relief": {"value":null,"sources":[],"rationale":""},
     "students-direct-own-learning": {"value":null,"sources":[],"rationale":""},
     "subordinate-church-to-state": {"value":null,"sources":[],"rationale":""},
-    "suppress-opposition": {"value":-2,"rationale":"Roepke says the Nazi regime \"would have ruthlessly suppressed all expression of opinion\" (pp. 59–61), treating that as the wrong to be opposed. Rejects suppression of opposition. -2.","sources":["s1"]},
+    "suppress-opposition": {"value":0,"sources":["s1"],"rationale":"Röpke condemns the Nazi tyranny for permitting no groups, activities or opinions, yet says the post-war policy does not exclude ruthless suppression of any new stirring of German nationalism. The two passages lean opposite ways, so the answer is 0."},
     "surveillance-ok": {"value":null,"sources":[],"rationale":""},
     "targeted-social-spending": {"value":null,"sources":[],"rationale":""},
     "tariffs-protect-industry": {"value":-2,"rationale":"Roepke's remedy for heavy-industry power is abolishing tariffs: \"the Customs duties on iron and steel\" should go (pp. 177–178), and he calls for \"the enforcement of complete free trade, external and internal\" among the German states (Hayek introduction, pp. 13–14). Rejects protection.","sources":["s1"]},
@@ -665,6 +665,16 @@
       "title": "Wilhelm Röpke, The German Question (1946), full text",
       "url": "https://archive.org/details/WilhelmRoepkeTheGermanQuestion",
       "note": "The programme the subject's keyWork sets out, with an introduction by F. A. Hayek; read it for the source of the position recorded here."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 29,
+      "changed": 4,
+      "nulled": 1
     }
   ]
 }
