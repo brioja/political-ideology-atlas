@@ -224,7 +224,7 @@
     "domination-women-nature": {"value":null,"sources":[],"rationale":""},
     "drastic-climate-action": {"value":null,"sources":[],"rationale":""},
     "duties-before-rights": {"value":null,"sources":[],"rationale":""},
-    "dynastic-succession": {"value":1,"rationale":"More served Henry VII's and Henry VIII's governments to the end of his life as a royal councillor and Chancellor; his epigrams distinguish good kings from tyrants and leave the choice between hereditary monarchy and a senate open. (Moved from monarchy-legitimate, 2026-11-11, when that statement became about ceremonial heads of state.)","sources":["s6","s7"],"auditor":"claude-opus-5-5"},
+    "dynastic-succession": {"value":0,"sources":["s6"],"rationale":"The Stanford entry says Epigram 198 sets a hereditary monarchy against a senate and ends the debate, leaving the reader to ponder the issue."},
     "economic-freedom": {"value":null,"sources":[],"rationale":""},
     "economic-self-sufficiency": {"value":null,"sources":[],"rationale":""},
     "economy-in-majority-hands": {"value":null,"sources":[],"rationale":""},
@@ -415,7 +415,7 @@
     "no-business-privileges": {"value":null,"sources":[],"rationale":""},
     "no-central-bank": {"value":null,"sources":[],"rationale":""},
     "no-denominational-politics": {"value":null,"sources":[],"rationale":""},
-    "no-duty-to-obey": {"value":-1,"rationale":"At his trial More said an Act of Parliament binds the subject in ordinary matters, so he would offend by denying an Act making Rich king, while holding that conscience and God's law set a limit.","sources":["s5"]},
+    "no-duty-to-obey": {"value":0,"sources":["s5"],"rationale":"At his trial More said a subject would offend by denying an Act making Rich king, because he was bound by the Act, but that a subject cannot be bound by Parliament's Act in the case of Supremacy."},
     "no-fault-divorce": {"value":null,"rationale":"","sources":[]},
     "no-fixed-category-of-women": {"value":null,"sources":[],"rationale":""},
     "no-foreign-bases": {"value":null,"sources":[],"rationale":""},
@@ -529,7 +529,7 @@
     "reification": {"value":null,"sources":[],"rationale":""},
     "reinterpret-religion": {"value":null,"rationale":"","sources":[]},
     "religion-from-peoples-character": {"value":null,"sources":[],"rationale":""},
-    "religion-illusion": {"value":-2,"rationale":"More treated the Christian faith as revealed truth, calling heresy the gravest offence against God, which is incompatible with calling religion a consoling illusion.","sources":["s1","s3"]},
+    "religion-illusion": {"value":-2,"sources":["s3"],"rationale":"The Dialogue of Comfort treats the comfort a man finds in God's favour in tribulation as true comfort, and presents faith as its foundation."},
     "religion-oppresses-women": {"value":null,"sources":[],"rationale":""},
     "religions-one-truth": {"value":-2,"rationale":"He held that only the Catholic faith is true, calling other Christian teachers heretics worse than Turks and describing Muhammad as a bringer of pleasing opinions.","sources":["s1"]},
     "religious-dress-in-state": {"value":null,"sources":[],"rationale":""},
@@ -563,7 +563,7 @@
     "return-to-pre-conversion-religion": {"value":null,"sources":[],"rationale":""},
     "reunify-divided-nation": {"value":null,"sources":[],"rationale":""},
     "revive-national-language": {"value":null,"sources":[],"rationale":""},
-    "revolution-legitimate": {"value":-1,"rationale":"In the Debellation, More calls heretics' insurrections and sedition harmful to the realm, and he defends the statutes against them; no passage in the source calls revolution a legitimate means of change.","sources":["s2"]},
+    "revolution-legitimate": {"value":-2,"sources":["s2"],"rationale":"The Debellation calls a heretic's insurrection a traitorous act and says insurrection by rebellious heretics brings trouble to the realm, and it defends the statutes against them."},
     "rich-countries-aid-poor": {"value":null,"sources":[],"rationale":""},
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
@@ -710,6 +710,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-11",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 18,
+      "changed": 4,
+      "nulled": 0
     }
   ],
   "passes": [
