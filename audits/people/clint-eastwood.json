@@ -11,33 +11,6 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Clint_Eastwood",
   "sources": [
     {
-      "id": "s1",
-      "kind": "primary",
-      "title": "Eastwood leans libertarian, DiCaprio 'kind of liberal' (quotes from his 2011 GQ interview)",
-      "author": "TheBlaze",
-      "url": "https://www.theblaze.com/news/2011/09/20/eastwood-leans-libertarian-dicaprio-kind-of-liberal",
-      "usedFor": "His own GQ quotes: Eisenhower Republican, 'leaving everybody alone', indifference to who marries.",
-      "evidence": "words"
-    },
-    {
-      "id": "s3",
-      "kind": "primary",
-      "title": "Clint Eastwood delivers rambling RNC speech (rush transcript)",
-      "author": "Democracy Now!",
-      "url": "https://democracynow.org/2012/8/31/clint_eastwood_delivers_rambling_rnc_speech",
-      "usedFor": "2012 RNC speech content; no statement matched a test statement.",
-      "evidence": "words"
-    },
-    {
-      "id": "dal",
-      "kind": "reference",
-      "evidence": "words",
-      "title": "Clint Eastwood praises Trump's anti-PC war but says candidates have 'said a lot of dumb things', Dallas News (Esquire interview, August 2016)",
-      "author": "Jamie Lovegrove",
-      "url": "https://dallasnews.com/news/politics/2016/08/04/clint-eastwood-praises-trump-s-anti-pc-war-but-says-candidates-have-said-a-lot-of-dumb-things",
-      "usedFor": "His Esquire remarks on political correctness, racism charges, Trump, Obama and Congress."
-    },
-    {
       "id": "s5",
       "kind": "reference",
       "evidence": "action",
@@ -273,7 +246,7 @@
     "government-production-fills-gaps": {"value":null,"sources":[],"rationale":""},
     "gradual-change": {"value":null,"sources":[],"rationale":""},
     "harassment-claims-court-access": {"value":null,"sources":[],"rationale":""},
-    "harm-principle": {"value":1,"rationale":"Quoted in GQ's 2011 interview as saying \"let's spend a little more time leaving everybody alone\" when describing his libertarian leanings (secondhand via Blaze; GQ original not found).","sources":["s1"]},
+    "harm-principle": {"value":null,"sources":[],"rationale":""},
     "head-commands-forces": {"value":null,"sources":[],"rationale":""},
     "head-of-state-dissolves-parliament": {"value":null,"sources":[],"rationale":""},
     "hereditarian-race": {"value":null,"sources":[],"rationale":""},
@@ -530,7 +503,7 @@
     "restrict-conversion": {"value":null,"sources":[],"rationale":""},
     "restrict-foreign-funding": {"value":null,"sources":[],"rationale":""},
     "restrict-freedoms-for-growth": {"value":null,"sources":[],"rationale":""},
-    "restrict-hate-speech": {"value":-1,"rationale":"In a 2016 Esquire interview he said 'everybody's walking on eggshells', that charges of racism are overused and that critics of Trump's remarks should 'just get over it'; he did not address legal limits directly.","sources":["dal"]},
+    "restrict-hate-speech": {"value":null,"sources":[],"rationale":""},
     "restrict-indigenous-settlement": {"value":null,"sources":[],"rationale":""},
     "restrict-private-adult-pornography-access": {"value":null,"sources":[],"rationale":""},
     "restrict-strikes-picketing": {"value":null,"sources":[],"rationale":""},
@@ -554,7 +527,7 @@
     "sacred-nation": {"value":null,"sources":[],"rationale":""},
     "sacred-ruler": {"value":null,"sources":[],"rationale":""},
     "sacrifice-heritage": {"value":null,"sources":[],"rationale":""},
-    "same-sex-marriage": {"value":2,"rationale":"Eastwood joined about 130 Republicans who signed a Supreme Court brief against California's Proposition 8 ban on same-sex marriage (NBC News, 2013).","sources":["s5"]},
+    "same-sex-marriage": {"value":1,"sources":["s5"],"rationale":"Eastwood joined about 130 Republicans signing a Supreme Court brief against California's Proposition 8 ban on same-sex marriage. That signature is his only recorded act on the question, and a single signed brief is agreement rather than a forceful statement, so the value is 1."},
     "say-in-proportion-to-effect": {"value":null,"sources":[],"rationale":""},
     "school-vouchers": {"value":null,"sources":[],"rationale":""},
     "scripture-inerrant": {"value":null,"sources":[],"rationale":""},
@@ -594,7 +567,7 @@
     "space-expansion": {"value":null,"sources":[],"rationale":""},
     "spiritual-nature": {"value":null,"sources":[],"rationale":""},
     "state-arms-monopoly": {"value":null,"sources":[],"rationale":""},
-    "state-as-business": {"value":1,"rationale":"At the 2012 convention he said attorneys make poor presidents and that it may be time 'for maybe a businessman'.","sources":["s3"]},
+    "state-as-business": {"value":null,"sources":[],"rationale":""},
     "state-class-instrument": {"value":null,"sources":[],"rationale":""},
     "state-directs-investment": {"value":null,"sources":[],"rationale":""},
     "state-finances-worker-businesses": {"value":null,"sources":[],"rationale":""},
@@ -628,7 +601,7 @@
     "trade-surplus": {"value":null,"sources":[],"rationale":""},
     "traditional-family": {"value":null,"sources":[],"rationale":""},
     "treaties-binding": {"value":null,"sources":[],"rationale":""},
-    "troops-home-from-abroad": {"value":1,"rationale":"At the 2012 Republican convention he said Romney 'asked the only sensible question' on Obama's Afghanistan timetable: 'Why don't you just bring them home tomorrow morning?'","sources":["s3"]},
+    "troops-home-from-abroad": {"value":null,"sources":[],"rationale":""},
     "turn-back-illegal-migrants": {"value":null,"sources":[],"rationale":""},
     "unbreakable-encryption": {"value":null,"sources":[],"rationale":""},
     "unbroken-national-continuity": {"value":null,"sources":[],"rationale":""},
@@ -684,6 +657,14 @@
       "reviewer": "claude-sonnet-5-5",
       "reviewedAt": "2026-11-13",
       "nulled": 2
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 1,
+      "changed": 1,
+      "nulled": 4
     }
   ],
   "passes": [
