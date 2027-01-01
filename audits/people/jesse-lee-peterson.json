@@ -101,15 +101,6 @@
       "usedFor": "Explicit distinction between equal protection and forced integration, and criticism of racial separation."
     },
     {
-      "id": "s12",
-      "kind": "primary",
-      "evidence": "words",
-      "title": "Jesse Lee Peterson Says Blacks Were BETTER OFF During Jim Crow",
-      "author": "Hodgetwins Podcast interview, August 19, 2026, transcript at Podscan",
-      "url": "https://podscan.fm/podcasts/hodgetwins-podcast/episodes/jesse-lee-peterson-says-blacks-were-better-off-during-jim-crow",
-      "usedFor": "Recent opening interview passage retains criticism of the civil-rights movement; claims distinguished from hosts’ remarks."
-    },
-    {
       "id": "s13",
       "kind": "primary",
       "evidence": "words",
@@ -255,7 +246,7 @@
     "discourage-race-mixing": {"value":null,"sources":[],"rationale":""},
     "disparate-impact-discrimination": {"value":null,"sources":[],"rationale":""},
     "disputed-territory-plebiscite": {"value":null,"sources":[],"rationale":""},
-    "distinct-gender-roles": {"value":2,"rationale":"He rejects women’s political leadership and maintains that men should lead while women follow.","sources":["s6","s2"]},
+    "distinct-gender-roles": {"value":2,"sources":["s6","s2"],"rationale":"In a sermon he says America should never have given women the vote and that wherever women take over, evil reigns. In a 2019 column he says men must take the helm on the pro-life issue and all issues."},
     "distribute-by-need": {"value":null,"sources":[],"rationale":""},
     "distribution-by-process": {"value":null,"sources":[],"rationale":""},
     "diversity-weakens-cohesion": {"value":null,"sources":[],"rationale":""},
@@ -549,7 +540,7 @@
     "racial-group-interests": {"value":-1,"rationale":"In a 2016 column he writes \"I'd like to see the races come together as just Americans.\"","sources":["s10"]},
     "racial-oppression-before-sexism": {"value":null,"sources":[],"rationale":""},
     "racial-pride": {"value":null,"sources":[],"rationale":""},
-    "racial-segregation-law": {"value":0,"rationale":"He supports equal protection and rejects racial separation in 2019, yet continues praising black life under Jim Crow in 2026.","sources":["s11","s12","s7"]},
+    "racial-segregation-law": {"value":-1,"sources":["s11"],"rationale":"In a 2019 column he says laws should allow blacks equal protection and freedom to move around freely, and he mocks a call for black separation as something segregationist George Wallace would be proud of; he does not endorse legal segregation."},
     "racial-superiority": {"value":null,"sources":[],"rationale":""},
     "racism-not-main-obstacle": {"value":2,"rationale":"He insists \"most black Americans are suffering not because of racism but lack of moral character.\"","sources":["s7"]},
     "raise-minimum-wage": {"value":-1,"rationale":"In a column reproduced by Right Wing Watch he writes that Obama \"called for a minimum wage increase\" and pushed \"socialist ideas.\"","sources":["s9"]},
@@ -699,7 +690,7 @@
     "uniformed-youth": {"value":null,"sources":[],"rationale":""},
     "unions-good": {"value":null,"sources":[],"rationale":""},
     "unions-run-economy": {"value":null,"sources":[],"rationale":""},
-    "universal-healthcare": {"value":-1,"rationale":"In a September 2020 interview he says government should not pay for health care for illegal immigrants or for anyone unwilling to work, which excludes some residents from publicly paid care.","sources":["s5"]},
+    "universal-healthcare": {"value":-2,"sources":["s5"],"rationale":"In a September 2020 interview he says that wanting to give free health care and free everything to people is pure communism, and he wants laws barring government-paid health care for illegal aliens."},
     "universal-morality": {"value":null,"sources":[],"rationale":""},
     "universal-suffrage": {"value":-2,"rationale":"In the same sermon he says \"I think that one of the greatest mistakes that America made was to allow women the opportunity to vote,\" which rejects the vote for adult women.","sources":["s6"]},
     "unjust-law-not-binding": {"value":null,"sources":[],"rationale":""},
@@ -746,6 +737,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 34,
+      "changed": 3,
+      "nulled": 0
     }
   ],
   "passes": [
