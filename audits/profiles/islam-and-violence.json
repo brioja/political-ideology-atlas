@@ -473,7 +473,7 @@
     "religious-equal-recognition": {"value":null,"sources":[],"rationale":""},
     "religious-exemptions": {"value":null,"sources":[],"rationale":""},
     "religious-nation": {"value":null,"sources":[],"rationale":""},
-    "religious-offensive-war": {"value":0,"rationale":"Mostfa says the classical legal tradition holds that \"just war is equally defensive and offensive\" and that Islam shows \"no moral reluctance to use weapons on behalf of the Muslim community\", while the Qur'anic reasons for war he lists are defensive; Lawrence says \"war was always and everywhere to be defensive\" of Muhammad's wars.","sources":["s7","s6"]},
+    "religious-offensive-war": {"value":0,"sources":["s7","s6"],"rationale":"Mostfa says Islam shows no moral reluctance to use weapons to extend dar al-Islam (not to convert by force) and that classical law treats offensive war as just, but also that the Qur'anic war is proclaimed for non-religious reasons; Lawrence says the divine command was to fight only in defence. The two sides lean opposite ways, so 0 stands, and the Qur'anic reasons listed are not all defensive."},
     "remove-indigenous-peoples": {"value":null,"sources":[],"rationale":""},
     "remove-other-ethnic-groups-from-country": {"value":null,"sources":[],"rationale":""},
     "rent-control": {"value":null,"sources":[],"rationale":""},
@@ -765,6 +765,16 @@
           "where": "section 4.1, line 210"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 6,
+      "changed": 1,
+      "nulled": 0
     }
   ]
 }
