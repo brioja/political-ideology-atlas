@@ -43,14 +43,6 @@
       "usedFor": "Students' right to control their own education."
     },
     {
-      "id": "s8",
-      "kind": "primary",
-      "title": "Principles of Anti-Ageism",
-      "author": "National Youth Rights Association",
-      "url": "https://www.youthrights.org/about/what-are-youth-rights/principles-of-anti-ageism/",
-      "usedFor": "Principles on respect, bodily choice and gender identity."
-    },
-    {
       "id": "s10",
       "kind": "primary",
       "title": "Making Decisions About Treatment",
@@ -195,7 +187,7 @@
     "deference-to-leading-power": {"value":null,"sources":[],"rationale":""},
     "delink-world-market": {"value":null,"sources":[],"rationale":""},
     "democracy-becomes-oligarchy": {"value":null,"sources":[],"rationale":""},
-    "democracy-best": {"value":1,"rationale":"NYRA calls voting the fairest and best way to select decision-makers and says capability is no ground for denying the vote, though it does not discuss voters choosing badly.","sources":["s2","s4"]},
+    "democracy-best": {"value":1,"sources":["s4","s5"],"rationale":"NYRA calls voting the fairest best way to select the people who make political decisions in a fully functioning democracy, and says that in a democracy people are not denied the vote because they might vote badly. It does not say democracy is the best form of government, so the answer stays at agree."},
     "democracy-is-procedure": {"value":null,"sources":[],"rationale":""},
     "democracy-needs-political-clash": {"value":null,"sources":[],"rationale":""},
     "democratic-peace": {"value":null,"sources":[],"rationale":""},
@@ -475,7 +467,7 @@
     "private-courts-defense": {"value":null,"sources":[],"rationale":""},
     "production-for-use": {"value":null,"sources":[],"rationale":""},
     "profit-exploitation": {"value":null,"sources":[],"rationale":""},
-    "prohibit-child-medical-transition": {"value":-2,"rationale":"NYRA's principles say young people should be empowered to make informed choices about their own bodies and to seek care in relation to gender and sexuality, which a blanket prohibition contradicts.","sources":["s8","s10"]},
+    "prohibit-child-medical-transition": {"value":null,"sources":[],"rationale":""},
     "promote-democracy-abroad": {"value":null,"sources":[],"rationale":""},
     "promote-ethnic-return-migration": {"value":null,"sources":[],"rationale":""},
     "promulgated-standing-laws": {"value":null,"sources":[],"rationale":""},
@@ -802,6 +794,16 @@
         }
       ],
       "addedAs": "youth-equal-civil-rights"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 8,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
