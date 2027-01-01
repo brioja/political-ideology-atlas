@@ -205,7 +205,7 @@
     "democratic-peace": {"value":null,"rationale":"","sources":[]},
     "dense-cities": {"value":null,"rationale":"","sources":[]},
     "destroy-worshipped-objects": {"value":null,"rationale":"","sources":[]},
-    "diaspora-return-right": {"value":2,"rationale":"Britannica defines the movement as supporting the return of the Jewish Diaspora to a homeland in Palestine, and Crome and Phillips describe Jewish return to the land as central to it; it is stated for the Jewish diaspora only.","sources":["s1","s2","s3"]},
+    "diaspora-return-right": {"value":1,"sources":["s1","s3"],"rationale":"Britannica and Phillips state that Christian Zionism supports Jewish diaspora return to Palestine or Israel. They state this only for Jews, so the general claim about any nation's diaspora is a lean, not a settled strong agreement."},
     "dictatorship-of-proletariat": {"value":null,"rationale":"","sources":[]},
     "direct-action": {"value":null,"rationale":"","sources":[]},
     "direct-election-head-of-state": {"value":null,"rationale":"","sources":[]},
@@ -300,8 +300,8 @@
     "historical-land-claim": {"value":1,"rationale":"The movement's claim to the land rests on a divine promise, not a historical tie, but it treats the Jews' title as stronger than that of others living there: ownership \"was eternally guaranteed on the basis of God’s unilateral oath\" (Wilkinson). Set at +1 because the basis is theological.","sources":["s1","s7"]},
     "history-own-civilization": {"value":null,"rationale":"","sources":[]},
     "holocaust-denial": {"value":null,"rationale":"","sources":[]},
-    "homeland-cultural-centre": {"value":-2,"rationale":"The LSE account of dispensationalist belief names \"the necessity of all living Jews gathering in Israel\" and holds that \"Jews will return to the land of Israel\", so the priority is gathering the people to the homeland, not diaspora culture.","sources":["s3"]},
-    "homeland-spiritual-bond": {"value":2,"rationale":"Christian Zionists hold that the Land of Israel, the Jewish people and Jerusalem are \"inextricably bonded together\" (Wilkinson), and the movement reads the region as \"a sacred land promised to the Jews by God\" (Britannica).","sources":["s1","s7"]},
+    "homeland-cultural-centre": {"value":-1,"sources":["s3"],"rationale":"Phillips describes dispensationalist belief as holding that all living Jews must gather in Israel. This is stated for Jews, and it does not address diaspora culture, so it leans against the claim."},
+    "homeland-spiritual-bond": {"value":1,"sources":["s7","s1"],"rationale":"Wilkinson says Christian Zionists hold that the Land of Israel, the Jewish people and Jerusalem are 'inextricably bonded together'. Britannica describes the region as 'a sacred land promised to the Jews by God'. The bond is stated for the Jewish people, so it leans toward the general claim."},
     "homestead-ownership": {"value":null,"rationale":"","sources":[]},
     "human-caused-global-warming": {"value":null,"rationale":"","sources":[]},
     "human-decline-since-golden-age": {"value":null,"rationale":"","sources":[]},
@@ -401,7 +401,7 @@
     "national-mission": {"value":null,"rationale":"","sources":[]},
     "national-rebirth": {"value":null,"rationale":"","sources":[]},
     "national-resource-control": {"value":null,"rationale":"","sources":[]},
-    "national-self-determination": {"value":2,"rationale":"Wilkinson describes the aim as a \"political restoration of the Jews to their own land and to their own nationality\", and CDAMM says Blackstone's 1891 memorial was \"appealing on the basis of national self-determination\".","sources":["s7","s2"]},
+    "national-self-determination": {"value":1,"sources":["s2"],"rationale":"Crome says the 1891 Blackstone Memorial appealed on national self-determination, citing Bulgaria and Serbia, to claim Palestine for the Jews. It is one petition's appeal for Jewish claims, so it leans toward the general claim rather than settling it."},
     "native-born-offices": {"value":null,"rationale":"","sources":[]},
     "natural-rulers": {"value":null,"rationale":"","sources":[]},
     "nature-as-capital": {"value":null,"rationale":"","sources":[]},
@@ -417,7 +417,7 @@
     "no-fault-divorce": {"value":null,"rationale":"","sources":[]},
     "no-fixed-category-of-women": {"value":null,"rationale":"","sources":[]},
     "no-foreign-bases": {"value":null,"rationale":"","sources":[]},
-    "no-land-for-peace": {"value":2,"rationale":"Wilkinson, reviewing Dave Hunt's book, compares land for peace to the appeasement of Hitler (\"Drawing parallels between the “land for peace” appeasement of Hitler\"). He also holds that ownership of the Land was eternally guaranteed by God's unilateral oath, so the Land is not for trading away.","sources":["s7"]},
+    "no-land-for-peace": {"value":1,"sources":["s7","s3"],"rationale":"Wilkinson reports Christian Zionists depicting Jerusalem as 'not up for negotiation with anyone at any time for any reason'. Phillips says American Christian Zionists lobby against Middle East peace. Neither addresses trading land for peace directly, so this is a lean."},
     "no-nuclear-weapons-on-territory": {"value":null,"rationale":"","sources":[]},
     "no-religion-state-schools": {"value":null,"rationale":"","sources":[]},
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
@@ -565,7 +565,7 @@
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
     "right-to-secede": {"value":null,"rationale":"","sources":[]},
-    "rights-where-you-live": {"value":-2,"rationale":"CDAMM says \"Shaftesbury worried that allowing Jews to sit in Parliament would discourage their return to Palestine\", so the movement's founding figure ranked return to the homeland above equal rights where Jews lived.","sources":["s2"]},
+    "rights-where-you-live": {"value":-1,"sources":["s2"],"rationale":"Crome says restorationists often rejected Jews becoming fully assimilated citizens, and that Shaftesbury worried Jewish seats in Parliament would discourage return to Palestine. The statement is general over persecuted minorities, and the evidence concerns Jews only, so it leans against the claim rather than settling it."},
     "rule-by-example": {"value":null,"rationale":"","sources":[]},
     "ruling-class-consent": {"value":null,"rationale":"","sources":[]},
     "rural-life-healthier": {"value":null,"rationale":"","sources":[]},
@@ -721,6 +721,16 @@
       "title": "Christian Restorationism Prior to 1900",
       "url": "https://www.cdamm.org/articles/christian-restorationism-prior-to-1900",
       "note": "Scholarly overview of the restorationist roots of the movement before dispensationalism took hold."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 6,
+      "nulled": 0
     }
   ]
 }
