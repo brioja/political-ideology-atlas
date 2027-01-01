@@ -63,13 +63,6 @@
       "evidence": "action",
       "title": "H.R.1 One Big Beautiful Bill Act (congress.gov, Wayback copy)",
       "url": "https://web.archive.org/web/20261222230407/https://www.congress.gov/bill/119th-congress/house-bill/1"
-    },
-    {
-      "id": "s10",
-      "kind": "primary",
-      "evidence": "action",
-      "title": "H.R.467 HALT Fentanyl Act (118th Congress, congress.gov, Wayback copy)",
-      "url": "https://web.archive.org/web/20260626183654/https://www.congress.gov/bill/118th-congress/house-bill/467"
     }
   ],
   "answers": {
@@ -353,7 +346,7 @@
     "majority-settlement": {"value":null,"sources":[],"rationale":""},
     "male-disadvantage-attention": {"value":null,"sources":[],"rationale":""},
     "mandatory-environmental-reporting": {"value":null,"sources":[],"rationale":""},
-    "mandatory-sentences": {"value":1,"rationale":"Gonzales voted yea on passage of H.R. 467, the HALT Fentanyl Act (25 May 2023, 289-133). The congress.gov summary says the bill sets \"a 10-year mandatory minimum prison term\" for fentanyl-related offences at set quantities. This supports mandatory minimums for serious drug offenders, but the bill does not address repeat offenders specifically, so the answer is +1.","sources":["s1","s10"]},
+    "mandatory-sentences": {"value":null,"sources":[],"rationale":""},
     "market-under-party-rule": {"value":null,"sources":[],"rationale":""},
     "markets-allocate-better": {"value":null,"sources":[],"rationale":""},
     "martyrs-honoured": {"value":null,"sources":[],"rationale":""},
@@ -385,7 +378,7 @@
     "municipal-businesses-mixed-economy": {"value":null,"sources":[],"rationale":""},
     "municipal-property": {"value":null,"sources":[],"rationale":""},
     "mutual-intelligibility-defines-language": {"value":null,"sources":[],"rationale":""},
-    "nation-first": {"value":1,"rationale":"In a 1 May 2024 floor speech, Gonzales said \"Under President Trump, other countries respected the United States, and under President Trump, Americans were put first, not last.\" This is a words-only statement favouring putting national interests first, though it does not address global cooperation directly.","sources":["s6"]},
+    "nation-first": {"value":null,"sources":[],"rationale":""},
     "national-church-status": {"value":null,"sources":[],"rationale":""},
     "national-cultural-autonomy": {"value":null,"sources":[],"rationale":""},
     "national-law-over-international": {"value":null,"sources":[],"rationale":""},
@@ -664,7 +657,7 @@
     "war-by-public-vote": {"value":null,"sources":[],"rationale":""},
     "war-morally-wrong": {"value":null,"sources":[],"rationale":""},
     "wealth-concentration-endangers-liberty": {"value":null,"sources":[],"rationale":""},
-    "welfare-for-citizens": {"value":1,"rationale":"Gonzales voted yea on passage of H.R. 1, the One Big Beautiful Bill Act (22 May 2025), and on the concurrence (3 July 2025). The congress.gov summary says the Act restricts Medicare eligibility to \"U.S. citizens, lawful permanent residents, Cuban-Haitian entrants, and Compact of Free Association migrants lawfully residing\" and limits SNAP eligibility for residents to listed citizen and legal-status groups. The eligibility limits go beyond citizens alone, so the answer is +1.","sources":["s1","s9"]},
+    "welfare-for-citizens": {"value":1,"sources":["s9","s1"],"rationale":"Gonzales voted yea on passage of H.R. 1, the One Big Beautiful Bill Act (22 May 2025, 215-214), and on the concurrence (3 July 2025, 218-214). The congress.gov summary says the Act restricts federal Medicaid and CHIP payments to U.S. citizens, lawful permanent residents, Cuban-Haitian entrants and Compact of Free Association migrants lawfully residing, and keeps SNAP eligibility for listed citizen and legal-status groups, so the limits extend beyond citizens alone. The earlier rationale wrongly named Medicare and misquoted the list as 'and'; the source says Medicaid and CHIP with 'or'."},
     "widespread-small-property": {"value":null,"sources":[],"rationale":""},
     "wife-divorce-without-consent": {"value":null,"sources":[],"rationale":""},
     "withdraw-from-politics": {"value":null,"sources":[],"rationale":""},
@@ -676,7 +669,7 @@
     "women-property-inheritance": {"value":null,"sources":[],"rationale":""},
     "women-suffrage": {"value":null,"sources":[],"rationale":""},
     "work-centre-of-life": {"value":null,"sources":[],"rationale":""},
-    "work-for-welfare": {"value":2,"rationale":"Gonzales voted yea on passage of H.R. 1, the One Big Beautiful Bill Act (22 May 2025, 215-214) and on the concurrence in the Senate amendment (3 July 2025, 218-214). The congress.gov summary says the Act \"increases the work requirements for certain SNAP recipients who are able-bodied adults.\" The vote supports work conditions for welfare.","sources":["s1","s9"]},
+    "work-for-welfare": {"value":1,"sources":["s9","s1"],"rationale":"The congress.gov summary of H.R. 1 says the Act 'increases the work requirements for certain SNAP recipients who are able-bodied adults', as one of many provisions in an omnibus bill. Gonzales voted yea on its passage and on the concurrence, so the votes support the statement without showing a forceful position on welfare work requirements in particular."},
     "worker-farmer-alliance": {"value":null,"sources":[],"rationale":""},
     "worker-ownership": {"value":null,"sources":[],"rationale":""},
     "workers-anti-imperialist-capitalist-alliance": {"value":null,"sources":[],"rationale":""},
@@ -689,5 +682,15 @@
     "youth-equal-civil-rights": {"value":null,"sources":[],"rationale":""}
   },
   "role": "U.S. representative for Texas's 23rd district (2021-2026); Navy veteran",
-  "summary": "Tony Gonzales is a Texas Republican who served in the U.S. House from 2021 until his resignation in April 2026. His roll-call votes include support for the Respect for Marriage Act, Ukraine and Israel aid, and border-enforcement bills, and he has described himself as pro-life. Where the record is thin, the audit leaves statements unanswered."
+  "summary": "Tony Gonzales is a Texas Republican who served in the U.S. House from 2021 until his resignation in April 2026. His roll-call votes include support for the Respect for Marriage Act, Ukraine and Israel aid, and border-enforcement bills, and he has described himself as pro-life. Where the record is thin, the audit leaves statements unanswered.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 10,
+      "changed": 2,
+      "nulled": 2
+    }
+  ]
 }
