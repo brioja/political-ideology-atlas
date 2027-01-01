@@ -157,7 +157,7 @@
     "civil-disobedience-accept-penalty": {"value":null,"rationale":"","sources":[]},
     "civil-marriage": {"value":null,"rationale":"","sources":[]},
     "civilians-legitimate-targets": {"value":null,"rationale":"","sources":[]},
-    "civilizational-union": {"value":1,"rationale":"Kazemzadeh defines a pan movement as dedicated to unifying a religious, racial, linguistic or geographic group, and Lüdke and Hegghammer count religion and territory-based groups such as Pan-Islam, Pan-Europe and \"the West\" or the \"ummah\" among the pan-groups or macro-nationalisms; the sources do not always require a full political union, so +1.","sources":["s8","s9","s13"]},
+    "civilizational-union": {"value":1,"sources":["s8"],"rationale":"Kazemzadeh defines a pan movement as dedicated to the unification of a geographic area, linguistic group, nation, race or religion, and says Pan-Islam called for the union of Muslim peoples and states."},
     "civilizing-tutelage": {"value":null,"rationale":"","sources":[]},
     "class-collaboration": {"value":null,"rationale":"","sources":[]},
     "class-struggle-history": {"value":null,"rationale":"","sources":[]},
@@ -224,7 +224,7 @@
     "distribution-by-process": {"value":null,"rationale":"","sources":[]},
     "diversity-weakens-cohesion": {"value":null,"rationale":"","sources":[]},
     "divine-source-of-authority": {"value":null,"rationale":"","sources":[]},
-    "divinely-chosen-superior-people": {"value":1,"rationale":"Arendt writes that, unlike overseas imperialism, the pan-movements started with absolute claims to chosenness, a theory of the divine origin of one people; her evidence is the Pan-German and Pan-Slav movements, and other pan-movements (anti-colonial ones) are not covered, so +1.","sources":["s14"]},
+    "divinely-chosen-superior-people": {"value":null,"sources":[],"rationale":""},
     "domestic-violence-symmetry": {"value":null,"rationale":"","sources":[]},
     "dominated-front": {"value":1,"rationale":"Lüdke: pan-ideologies combating the West put their hopes in cooperation of supra-national groups, the \"big battalions\" able to resist the imperialist West; anti-colonial strands (Pan-Islam, Pan-Africanism) join the colonised together for this.","sources":["s9"]},
     "domination-women-nature": {"value":null,"rationale":"","sources":[]},
@@ -597,7 +597,7 @@
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
     "single-official-language": {"value":null,"rationale":"","sources":[]},
-    "single-unit-for-people": {"value":1,"rationale":"Lüdke reports that the usual pan-ideological solution is to unify the pan-group into one coherent territory or state, which covers merging the territory a people lives in into a single unit.","sources":["s9"]},
+    "single-unit-for-people": {"value":null,"sources":[],"rationale":""},
     "slavery-not-civil-war-cause": {"value":null,"rationale":"","sources":[]},
     "slavery-reparations": {"value":null,"rationale":"","sources":[]},
     "small-step-social-reform": {"value":null,"rationale":"","sources":[]},
@@ -720,6 +720,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-11",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 12,
+      "changed": 1,
+      "nulled": 2
     }
   ],
   "passes": [
