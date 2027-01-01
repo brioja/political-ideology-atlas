@@ -251,7 +251,7 @@
     "homeland-spiritual-bond": {"value":null,"sources":[],"rationale":""},
     "homestead-ownership": {"value":null,"sources":[],"rationale":""},
     "human-caused-global-warming": {"value":null,"sources":[],"rationale":""},
-    "human-decline-since-golden-age": {"value":-2,"rationale":"The Oxford entry defines the Whig historian as one who interprets history as \"the continuing and inevitable victory of progress over reaction\", a story of advance that rejects a decline from a golden age. Cronon describes the Whig narratives as built on \"the friends and enemies of progress\", with no golden age to return to.","sources":["s3","s2"]},
+    "human-decline-since-golden-age": {"value":-2,"sources":["s3","s2"],"rationale":"The Oxford dictionary entry defines a Whig historian as one who sees history as the continuing and inevitable victory of progress over reaction. Cronon describes the term as applying to histories in which something becomes better over time. Neither source mentions a golden age or a decline, so the earlier claim that Cronon describes narratives with no golden age to return to is removed; both sources describe history as improving."},
     "human-enhancement": {"value":null,"sources":[],"rationale":""},
     "humans-entitled-to-use-animals": {"value":null,"sources":[],"rationale":""},
     "immigrants-learn-language": {"value":null,"sources":[],"rationale":""},
@@ -697,6 +697,16 @@
           "where": "Cronon, section on Butterfield's preface"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 1,
+      "changed": 1,
+      "nulled": 0
     }
   ]
 }
