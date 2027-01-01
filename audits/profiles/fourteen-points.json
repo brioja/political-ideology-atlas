@@ -506,7 +506,7 @@
     "restrict-technology-exports-to-rivals": {"value":null,"sources":[],"rationale":""},
     "restructure-world-economy": {"value":null,"sources":[],"rationale":""},
     "results-over-ideology": {"value":null,"sources":[],"rationale":""},
-    "return-lost-territory": {"value":1,"rationale":"Point VIII demands the undoing of one loss: \"the wrong done to France by Prussia in 1871 in the matter of Alsace-Lorraine, which has unsettled the peace of the world for nearly fifty years, should be righted\". This is a single case, not a general principle, so +1.","sources":["s1"]},
+    "return-lost-territory": {"value":1,"sources":["s1"],"rationale":"The speech calls for restoring several territories taken in war or by invasion (Belgium, the invaded portions of France, occupied territories in the Balkans), as well as righting the Alsace-Lorraine wrong, so it is not a single case. That supports returning territory taken in war, at +1."},
     "return-to-foraging": {"value":null,"sources":[],"rationale":""},
     "return-to-pre-conversion-religion": {"value":null,"sources":[],"rationale":""},
     "reunify-divided-nation": {"value":null,"sources":[],"rationale":""},
@@ -786,5 +786,15 @@
       ]
     }
   ],
-  "notes": "Scope and sources: the programme is one 8 January 1918 address, so its tenets are taken from the speech (s1, with the same text in s2 and s4) and from the Office of the Historian's account (s3). Wikipedia was used only as a lead and is not cited. Schrader's book (archive.org 16831920fourteen00schr) was opened: its saved copy is a catalogue record whose subtitle ('what became of them') reads as a critic's account, so it is not defining and not used. Hansen's book is a reporter's narrative of the Paris conference, not a statement of the programme; its archive.org records hold metadata only (see notFound). Reeve (fiction), the DTIC report (counterinsurgency) and Eco (Ur-fascism) are not defining. Henry Kissinger's Diplomacy (1994) was searched in the local reference copy, which discusses the Fourteen Points at several places; it is not cited, since no catalogue page for it was opened. Statements: the speech gives positions on the statements already answered and on four others (free trade and peace, national self-determination, return of lost territory, abolishing armed forces). The statements not addressed by the speech are left null. Points III, IV, VI, VIII, IX, X, XI, XII, XIII and XIV were matched against the statement list."
+  "notes": "Scope and sources: the programme is one 8 January 1918 address, so its tenets are taken from the speech (s1, with the same text in s2 and s4) and from the Office of the Historian's account (s3). Wikipedia was used only as a lead and is not cited. Schrader's book (archive.org 16831920fourteen00schr) was opened: its saved copy is a catalogue record whose subtitle ('what became of them') reads as a critic's account, so it is not defining and not used. Hansen's book is a reporter's narrative of the Paris conference, not a statement of the programme; its archive.org records hold metadata only (see notFound). Reeve (fiction), the DTIC report (counterinsurgency) and Eco (Ur-fascism) are not defining. Henry Kissinger's Diplomacy (1994) was searched in the local reference copy, which discusses the Fourteen Points at several places; it is not cited, since no catalogue page for it was opened. Statements: the speech gives positions on the statements already answered and on four others (free trade and peace, national self-determination, return of lost territory, abolishing armed forces). The statements not addressed by the speech are left null. Points III, IV, VI, VIII, IX, X, XI, XII, XIII and XIV were matched against the statement list.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 13,
+      "changed": 1,
+      "nulled": 0
+    }
+  ]
 }
