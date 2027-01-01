@@ -96,7 +96,7 @@
   "answers": {
     "abolish-armed-forces": {"value":null,"sources":[],"rationale":""},
     "abolish-central-banks": {"value":null,"sources":[],"rationale":""},
-    "abolish-division-of-labor": {"value":-2,"rationale":"The protectionist account lists the division of labour among the benefits of the protective policy: \"A positive augmentation of the produce and revenue of society, growing out of (a) division of labour, (b) extensive use of machinery\". Protection is argued to increase the division of labour, so the sources oppose abolishing it.","sources":["s3"]},
+    "abolish-division-of-labor": {"value":-2,"sources":["s5"],"rationale":"List makes the national division of labour and the confederation of productive powers the main object of a nation's exertions, and ties a nation's productive power to them, so the sources oppose abolishing it. The earlier basis, a listed aim in the 1911 summary of the protectionist case, is a single item among seven and doesn't carry a -2."},
     "abolish-hereditary-privilege": {"value":null,"sources":[],"rationale":""},
     "abolish-income-tax": {"value":null,"sources":[],"rationale":""},
     "abolish-ip": {"value":null,"rationale":"","sources":[]},
@@ -233,7 +233,7 @@
     "duties-before-rights": {"value":null,"sources":[],"rationale":""},
     "dynastic-succession": {"value":null,"sources":[],"rationale":""},
     "economic-freedom": {"value":null,"sources":[],"rationale":""},
-    "economic-self-sufficiency": {"value":-1,"rationale":"Patten rejects the picture of the tariff as a wall cutting each nation off from commerce, saying protectionists want foreign trade to grow; no defining source calls for a closed bloc of a country and its colonies.","sources":["s6"]},
+    "economic-self-sufficiency": {"value":-1,"sources":["s6"],"rationale":"Patten rejects the picture of protection as a tariff that cuts each nation off from commerce, saying protectionists wish to develop foreign trade. The earlier clause that no defining source calls for a closed bloc is an absence claim and is dropped; the text says nothing about colonial empires specifically."},
     "economy-in-majority-hands": {"value":null,"sources":[],"rationale":""},
     "educated-out-of-touch": {"value":null,"sources":[],"rationale":""},
     "elective-rulers": {"value":null,"sources":[],"rationale":""},
@@ -760,6 +760,16 @@
           "where": "section on Hamilton"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 12,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
