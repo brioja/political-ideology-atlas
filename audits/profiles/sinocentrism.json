@@ -38,7 +38,7 @@
     "abolish-rental-housing": {"value":null,"rationale":"","sources":[]},
     "abolish-wage-labour": {"value":null,"rationale":"","sources":[]},
     "abortion-legal": {"value":null,"rationale":"","sources":[]},
-    "accelerate-technology": {"value":-1,"rationale":"Kwon: a conservative movement aimed to preserve the existing dichotomy while repulsing Western learning, so it resisted rather than sped change.","sources":["s5"]},
+    "accelerate-technology": {"value":-1,"sources":["s5"],"rationale":"The source says the Self-Strengthening Movement sought to learn specific Western techniques while remaining a conservative movement that aimed to preserve the civilized-barbarian dichotomy. Repulsing Western learning is stated of Joseon's dominant camp, not of that movement."},
     "ageing-research-funding": {"value":null,"rationale":"","sources":[]},
     "algorithmic-government": {"value":null,"rationale":"","sources":[]},
     "alienated-labor": {"value":null,"rationale":"","sources":[]},
@@ -532,7 +532,7 @@
     "single-unit-for-people": {"value":null,"rationale":"","sources":[]},
     "slavery-not-civil-war-cause": {"value":null,"rationale":"","sources":[]},
     "slavery-reparations": {"value":null,"rationale":"","sources":[]},
-    "small-step-social-reform": {"value":1,"rationale":"Kwon: a conservative movement aimed to preserve the existing dichotomy, and reform-era Sinocentrism supported the existing system, so change works within established institutions.","sources":["s5"]},
+    "small-step-social-reform": {"value":0,"sources":["s5"],"rationale":"The source gives passages on both sides: the conservative Self-Strengthening movement and the Joseon camps kept the existing system, while the Jinwen-school reformers and Kang Youwei advocated radical reform. The sources lean both ways, so the answer is 0."},
     "smash-state-machine": {"value":null,"rationale":"","sources":[]},
     "social-market-economy": {"value":null,"rationale":"","sources":[]},
     "socialism-needs-revolutionary-war": {"value":null,"rationale":"","sources":[]},
@@ -669,6 +669,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-19",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 8,
+      "changed": 2,
+      "nulled": 0
     }
   ],
   "passes": [
