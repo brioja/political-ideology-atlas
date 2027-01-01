@@ -65,15 +65,6 @@
       "usedFor": "NATO collective defence, Arctic military capacity and Indigenous participation."
     },
     {
-      "id": "s10",
-      "kind": "scholarly",
-      "evidence": "words",
-      "title": "Mapping State Reactions to the ICC’s Netanyahu, Gallant Warrants",
-      "author": "Just Security, NYU School of Law",
-      "url": "https://www.justsecurity.org/105064/arrest-warrants-state-reactions-icc/",
-      "usedFor": "Records Joly’s November 21, 2024 statement on ICC accountability and treaty obligations."
-    },
-    {
       "id": "s11",
       "kind": "primary",
       "evidence": "words",
@@ -116,7 +107,7 @@
     "annexed-territory-occupation": {"value":2,"rationale":"She condemns Russia’s invasion as illegal and demands withdrawal from Ukraine.","sources":["s2"]},
     "anonymous-payments": {"value":null,"sources":[],"rationale":""},
     "antifascism-founding-value": {"value":null,"sources":[],"rationale":""},
-    "apologise-for-past-wrongs": {"value":1,"rationale":"Joly at the UN General Debate (30 Sep 2024): \"We acknowledge the pain caused by decades of abuse, neglect and racism\" and \"righting the wrongs of the past\". Acknowledgement of past wrongs, short of a formal apology.","sources":["s2"]},
+    "apologise-for-past-wrongs": {"value":null,"sources":[],"rationale":""},
     "apostasy-punishable": {"value":null,"sources":[],"rationale":""},
     "arbitrator-settles-disputes": {"value":null,"sources":[],"rationale":""},
     "arm-foreign-insurgents": {"value":null,"sources":[],"rationale":""},
@@ -159,11 +150,11 @@
     "civilians-legitimate-targets": {"value":-2,"rationale":"Joly said \"We have and always will insist that civilians be protected, wherever they're from\" and listed \"The protection of civilians\" among Canada's principles in the Middle East.","sources":["s2","s3"]},
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
     "civilizing-tutelage": {"value":null,"sources":[],"rationale":""},
-    "class-collaboration": {"value":1,"rationale":"She promotes an auto workforce alliance joining industry, labour and training partners.","sources":["s7"]},
+    "class-collaboration": {"value":null,"sources":[],"rationale":""},
     "class-struggle-history": {"value":null,"sources":[],"rationale":""},
     "class-struggle-under-socialism": {"value":null,"sources":[],"rationale":""},
     "clerical-rule": {"value":null,"sources":[],"rationale":""},
-    "close-ties-china": {"value":1,"rationale":"Her 2026 auto strategy favors Chinese joint ventures and a limited import arrangement to reduce U.S. dependence; it remains selective.","sources":["s7"]},
+    "close-ties-china": {"value":0,"sources":["s7","s11"],"rationale":"The 2026 auto strategy commits to a new strategic partnership with China to diversify trade, while the 2022 Indo-Pacific speech calls China an increasingly disruptive global power; the two lean opposite ways on the comparison, so 0."},
     "co-ethnic-territorial-claim": {"value":null,"sources":[],"rationale":""},
     "collective-bargaining": {"value":null,"sources":[],"rationale":""},
     "collective-defense": {"value":2,"rationale":"In launching Canada's Arctic Foreign Policy, Joly said \"Of the 8 Arctic countries, 7 are now members of NATO. Article 5 of NATO, therefore, protects us all.\"","sources":["s8"]},
@@ -336,7 +327,7 @@
     "interest-free-mutual-credit": {"value":null,"sources":[],"rationale":""},
     "interfaith-marriage-restriction": {"value":null,"sources":[],"rationale":""},
     "internal-colonialism": {"value":null,"sources":[],"rationale":""},
-    "international-criminal-courts": {"value":1,"rationale":"Secondhand report of Joly's 21 Nov 2024 remarks in Washington (Just Security, s10): \"We need accountability in our world, and so based on that, Canada will abide by its obligation under the ICC treaty.\" No primary transcript found; the quote does not say trial of leaders in terms, so +1.","sources":["s10"]},
+    "international-criminal-courts": {"value":null,"sources":[],"rationale":""},
     "internet-shutdowns": {"value":null,"sources":[],"rationale":""},
     "intersecting-oppressions": {"value":null,"sources":[],"rationale":""},
     "intervene-in-bloc": {"value":null,"sources":[],"rationale":""},
@@ -409,7 +400,7 @@
     "national-mission": {"value":null,"sources":[],"rationale":""},
     "national-rebirth": {"value":null,"sources":[],"rationale":""},
     "national-resource-control": {"value":null,"sources":[],"rationale":""},
-    "national-self-determination": {"value":1,"rationale":"Joly, Middle East speech (18 Mar 2024): \"The right to self-determination of the Palestinian people.\" UN General Debate (30 Sep 2024): \"Canada supports the creation of a Palestinian state.\" Applied to one people only, not a general principle.","sources":["s3","s2"]},
+    "national-self-determination": {"value":null,"sources":[],"rationale":""},
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
     "natural-rulers": {"value":null,"sources":[],"rationale":""},
     "nature-as-capital": {"value":null,"sources":[],"rationale":""},
@@ -710,6 +701,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 30,
+      "changed": 1,
+      "nulled": 4
     }
   ],
   "passes": [
