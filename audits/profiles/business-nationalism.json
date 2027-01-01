@@ -136,7 +136,7 @@
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
-    "decent-living-guarantee": {"value":-1,"rationale":"Lyons says business nationalists bitterly opposed the New Deal's welfare-state policies and wanted cheap, minimal government.","sources":["s1"]},
+    "decent-living-guarantee": {"value":-1,"sources":["s1"],"rationale":"Lyons says business nationalists bitterly opposed the New Deal, which had set up welfare-state policies such as unemployment insurance, and wanted cheap, minimal government."},
     "decide-locally": {"value":null,"rationale":"","sources":[]},
     "defeat-communism": {"value":2,"rationale":"After 1949 business nationalists turned toward a 'rollback' military strategy of unilateral attack against communism, rather than containment.","sources":["s1"]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
@@ -207,7 +207,7 @@
     "fiscal-rules-binding": {"value":null,"rationale":"","sources":[]},
     "flat-income-tax": {"value":null,"rationale":"","sources":[]},
     "force-to-prevent-secession": {"value":null,"rationale":"","sources":[]},
-    "force-without-un": {"value":1,"rationale":"Lyons says business nationalists favoured a unilateral attack against communism rather than multilateral containment; the UN is not named.","sources":["s1"]},
+    "force-without-un": {"value":1,"sources":["s1"],"rationale":"Lyons says business nationalists turned to rollback, a unilateral attack against communism, and the scope's unilateral foreign policy bears on acting without UN Security Council approval; the source does not name the UN."},
     "foreign-land-ownership": {"value":null,"rationale":"","sources":[]},
     "foreign-partition-plot": {"value":null,"rationale":"","sources":[]},
     "foreign-policy-non-interference": {"value":-1,"rationale":"Lyons says business nationalists favoured unilateral U.S. expansion into Latin America and Asia and rollback against communism, which runs against non-interference as the default.","sources":["s1"]},
@@ -564,7 +564,7 @@
     "state-promotes-atheism": {"value":null,"rationale":"","sources":[]},
     "state-strengthens-encirclement": {"value":null,"rationale":"","sources":[]},
     "state-supports-good-ways-of-life": {"value":null,"rationale":"","sources":[]},
-    "stay-neutral-between-blocs": {"value":-1,"rationale":"Lyons says business nationalists favoured rollback against the Soviet bloc in the cold war, which takes a side between the blocs.","sources":["s1"]},
+    "stay-neutral-between-blocs": {"value":0,"sources":["s1"],"rationale":"Lyons gives business nationalists isolationism with regard to Europe, which leans toward staying out of blocs, and after 1949 a rollback strategy against the communist bloc, which takes a side; the two passages lean opposite ways."},
     "strong-leader": {"value":null,"rationale":"","sources":[]},
     "student-debt-relief": {"value":null,"rationale":"","sources":[]},
     "students-direct-own-learning": {"value":null,"rationale":"","sources":[]},
@@ -665,6 +665,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 16,
+      "changed": 3,
+      "nulled": 0
     }
   ],
   "passes": [
