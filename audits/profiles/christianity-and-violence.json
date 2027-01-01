@@ -169,7 +169,7 @@
     "elective-rulers": {"value":null,"sources":[],"rationale":""},
     "elite-replacement": {"value":null,"sources":[],"rationale":""},
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
-    "empower-international-orgs": {"value":1,"rationale":"The commission asks for \"such an international authority as will be accepted as arbiter in all differences and disputes between nations which might lead to war\", and says \"the League of Nations itself is the only effective international machinery in the political realm for the prevention of war\". It states no enforcement power, so the value is +1 for an international authority with a judging role, not for enforcement against member states.","sources":["s1"]},
+    "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
     "end-colonial-rule": {"value":null,"sources":[],"rationale":""},
     "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
@@ -607,7 +607,7 @@
     "vote-delegation": {"value":null,"sources":[],"rationale":""},
     "voter-id": {"value":null,"sources":[],"rationale":""},
     "wages-fall-to-bare-minimum": {"value":null,"sources":[],"rationale":""},
-    "war-builds-character": {"value":-2,"rationale":"s1 lists the harm war does: in \"the deterioration of character and conduct\" it involves, war is still among the evils the pacifists condemn. It names no benefit to character, and the pacifist statement lists its \"spiritual and moral evil results\" as \"amongst the chief grounds for the Pacifist condemnation of it\".","sources":["s1"]},
+    "war-builds-character": {"value":-1,"sources":["s1"],"rationale":"The commission grants that in ancient times war laid foundations of courage and public spirit, but says modern war has no scope for those uses, is a dangerous survival, and involves a deterioration of character and conduct."},
     "war-by-public-vote": {"value":null,"sources":[],"rationale":""},
     "war-morally-wrong": {"value":0,"rationale":"Split within the sources, so 0. The pacifist statement in s1 holds that war is wrong: \"War is force carried to the slaughter of innocent people wholesale\". The non-pacifist statement in s1 accepts resistance to invasion: \"resistance to invasion or oppression may seem an imperative, however lamentable, necessity\". s2 reports the majority view that violence may be justified in war: \"the majority opinion for most of Christian history has held that there are situations when the follower of Jesus may be justified in inflicting violence on others, especially in the context of war\".","sources":["s1","s2"]},
     "wealth-concentration-endangers-liberty": {"value":null,"sources":[],"rationale":""},
@@ -653,6 +653,16 @@
       "title": "Christianity and War: report of the COPEC Commission (1924)",
       "url": "https://archive.org/details/christianitywarb00conf",
       "note": "The Christian churches' own 1924 statement of the pacifist, non-pacifist and agreed positions on war, with the Crusades discussed."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 6,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
