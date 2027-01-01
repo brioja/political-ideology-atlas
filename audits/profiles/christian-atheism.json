@@ -373,7 +373,7 @@
     "no-denominational-politics": {"value":null,"sources":[],"rationale":""},
     "no-duty-to-obey": {"value":null,"sources":[],"rationale":""},
     "no-fault-divorce": {"value":null,"sources":[],"rationale":""},
-    "no-fixed-category-of-women": {"value":-1,"rationale":"Žižek (p.239–240) says \"In our societies, being a woman is not just a fact of inner feeling, it resides in a set of social material practices\" and that TERFs \"have a point\" against simply accepting trans women as women: he gives one material definition rather than avoiding a fixed one.","sources":["s1"]},
+    "no-fixed-category-of-women": {"value":1,"sources":["s1"],"rationale":"Žižek, citing Mladen Dolar, writes that a woman's identity cannot be fixed into a signifier and that patriarchy consists in repeated attempts to impose a fixed symbolic identity on women (p.87-88). The earlier -1 rested on his material account of womanhood (p.239-240), which does not settle the question against avoiding a fixed definition."},
     "no-foreign-bases": {"value":null,"sources":[],"rationale":""},
     "no-land-for-peace": {"value":null,"sources":[],"rationale":""},
     "no-nuclear-weapons-on-territory": {"value":null,"sources":[],"rationale":""},
@@ -535,7 +535,7 @@
     "same-sex-marriage": {"value":null,"sources":[],"rationale":""},
     "say-in-proportion-to-effect": {"value":null,"sources":[],"rationale":""},
     "school-vouchers": {"value":null,"sources":[],"rationale":""},
-    "scripture-inerrant": {"value":-1,"rationale":"Altizer writes that \"the radical Christian rejects both the literal and the historical interpretation of the Bible, demanding instead a pneumatic or spiritual understanding of the Word\" (The Gospel of Christian Atheism, p.14–15).","sources":["s2"]},
+    "scripture-inerrant": {"value":-2,"sources":["s2"],"rationale":"Altizer says the radical Christian rejects both the literal and the historical interpretation of the Bible, and that the movement of the Spirit has passed beyond the revelation of the canonical Bible (The Gospel of Christian Atheism, p.14-15)."},
     "scripture-judged-by-women": {"value":null,"sources":[],"rationale":""},
     "second-chamber": {"value":null,"sources":[],"rationale":""},
     "security-forces-accountable": {"value":null,"sources":[],"rationale":""},
@@ -742,6 +742,14 @@
       "reviewedAt": "2026-12-18",
       "answered": 0,
       "nulls": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 40,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
