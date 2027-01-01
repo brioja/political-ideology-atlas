@@ -121,7 +121,7 @@
     "competition-drives-progress": {"value":null,"sources":[],"rationale":""},
     "confederal-coordination": {"value":null,"sources":[],"rationale":""},
     "conscription": {"value":null,"sources":[],"rationale":""},
-    "consent-of-governed": {"value":-1,"rationale":"EBSCO says that under baasskap \"non-whites were not allowed to participate in government activities or higher education\". That denies the governed majority any part in authority, but the source does not argue the consent principle itself, so -1.","sources":["s2"]},
+    "consent-of-governed": {"value":null,"sources":[],"rationale":""},
     "constituent-assembly": {"value":null,"sources":[],"rationale":""},
     "constitution-recognises-indigenous-nations": {"value":null,"sources":[],"rationale":""},
     "constitutional-jury-trial": {"value":null,"sources":[],"rationale":""},
@@ -248,7 +248,7 @@
     "harm-principle": {"value":null,"sources":[],"rationale":""},
     "head-commands-forces": {"value":null,"sources":[],"rationale":""},
     "head-of-state-dissolves-parliament": {"value":null,"sources":[],"rationale":""},
-    "hereditarian-race": {"value":1,"rationale":"Lazar describes Afrikaner intellectuals who tried to prove \"differences\" between the races scientifically, and quotes Cronje that \"the racial equipment of the native is\" different from that of the white man, in physical and spiritual respects (s6). The source speaks of biological difference, not specifically ability or genetic averages, so +1.","sources":["s6"]},
+    "hereditarian-race": {"value":null,"sources":[],"rationale":""},
     "heritable-defect-limits": {"value":null,"sources":[],"rationale":""},
     "historical-land-claim": {"value":null,"sources":[],"rationale":""},
     "history-own-civilization": {"value":null,"sources":[],"rationale":""},
@@ -356,7 +356,7 @@
     "national-mission": {"value":null,"sources":[],"rationale":""},
     "national-rebirth": {"value":null,"sources":[],"rationale":""},
     "national-resource-control": {"value":null,"sources":[],"rationale":""},
-    "national-self-determination": {"value":-1,"rationale":"Lazar records that Prime Minister Strydom was \"vehemently opposed to homeland independence\" (s6), and calls him \"the champion of baaskap\" (s6). That rejects independent statehood for African homelands only, not for every people that sees itself as a nation, so -1.","sources":["s6"]},
+    "national-self-determination": {"value":-1,"sources":["s6"],"rationale":"Lazar records Strydom as vehemently opposed to independence for the African homelands, saying Africans would not be developed enough for generations to come. That denies statehood to peoples the statement's 'every people' covers, so it disagrees with the statement, though on one group only."},
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
     "natural-rulers": {"value":null,"sources":[],"rationale":""},
     "nature-as-capital": {"value":null,"sources":[],"rationale":""},
@@ -455,7 +455,7 @@
     "punish-blasphemy": {"value":null,"sources":[],"rationale":""},
     "purge-loanwords": {"value":null,"sources":[],"rationale":""},
     "race-based-immigration-restrictions": {"value":null,"sources":[],"rationale":""},
-    "race-social-construct": {"value":-1,"rationale":"Lazar describes Afrikaner intellectuals who sought to prove scientifically the existence of racial differences between white and black people (s6). That contradicts the claim that racial categories lack scientific basis, but the source is about the intellectuals' arguments rather than the subject as a whole, so -1.","sources":["s6"]},
+    "race-social-construct": {"value":null,"sources":[],"rationale":""},
     "racial-community-economic-control": {"value":null,"sources":[],"rationale":""},
     "racial-franchise": {"value":2,"rationale":"McIntosh quotes Havenga that \"no policy would be pursued which would involve the granting of political rights to Africans\" that would endanger the baaskap of the White man (s5). Landis quotes a 1957 government statement to \"govern the country in the hands of the White man\" (s3), and EBSCO says non-whites \"were not allowed to participate in government activities\" (s2). The statement is about one group alone voting, which is the explicit disenfranchisement these sources describe, so +2.","sources":["s2","s3","s5"]},
     "racial-group-interests": {"value":null,"sources":[],"rationale":""},
@@ -496,7 +496,7 @@
     "rent-control": {"value":null,"sources":[],"rationale":""},
     "replace-appointed-officials": {"value":null,"sources":[],"rationale":""},
     "representatives-worker-pay": {"value":null,"sources":[],"rationale":""},
-    "reserved-seats-excluded-groups": {"value":-1,"rationale":"The same 1957 statement puts \"the power to govern the country\" solely \"in the hands of the White man\", which runs against reserving elected seats for excluded groups. The source does not mention seat reservation itself, so -1 rather than -2.","sources":["s3"]},
+    "reserved-seats-excluded-groups": {"value":null,"sources":[],"rationale":""},
     "residents-only-property": {"value":null,"sources":[],"rationale":""},
     "resist-lawless-ruler": {"value":null,"sources":[],"rationale":""},
     "resist-oppression-despite-death": {"value":null,"sources":[],"rationale":""},
@@ -750,6 +750,16 @@
           "how": "only reviews came up, with no baasskap passage; not fetched"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 9,
+      "changed": 1,
+      "nulled": 4
     }
   ]
 }
