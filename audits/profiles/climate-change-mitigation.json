@@ -148,7 +148,7 @@
     "democracy-is-procedure": {"value":null,"sources":[],"rationale":""},
     "democracy-needs-political-clash": {"value":null,"sources":[],"rationale":""},
     "democratic-peace": {"value":null,"sources":[],"rationale":""},
-    "dense-cities": {"value":1,"rationale":"IPCC SPM (s1, section C.8.2 on urban form) says: \"Rapidly growing cities can avoid future emissions by co-locating jobs and housing to achieve compact urban form.\" That treats compact, dense urban form as a way to cut emissions, though the source does not state the per-resident comparison with suburbs, so +1 rather than +2.","sources":["s1"]},
+    "dense-cities": {"value":1,"sources":["s1"],"rationale":"The IPCC says changes in urban form, including density, could reduce transport-related emissions in developed countries, and that rapidly growing cities can avoid emissions through compact urban form. It gives no per-resident comparison with suburbs, so +1."},
     "destroy-worshipped-objects": {"value":null,"sources":[],"rationale":""},
     "diaspora-return-right": {"value":null,"sources":[],"rationale":""},
     "dictatorship-of-proletariat": {"value":null,"sources":[],"rationale":""},
@@ -196,7 +196,7 @@
     "exclude-trans-women-women-only-spaces": {"value":null,"sources":[],"rationale":""},
     "existential-risk-priority": {"value":null,"sources":[],"rationale":""},
     "exit-over-voice": {"value":null,"sources":[],"rationale":""},
-    "expand-fossil-fuels": {"value":-1,"rationale":"The IPCC says that \"Reducing GHG emissions across the full energy sector requires major transitions, including a substantial reduction in overall fossil fuel use\" (C.4) and that limiting warming to 2°C or below \"will leave a substantial amount of fossil fuels unburned\" (C.4.4); it does not address new extraction directly.","sources":["s1"]},
+    "expand-fossil-fuels": {"value":null,"sources":[],"rationale":""},
     "expand-nuclear": {"value":null,"sources":[],"rationale":""},
     "experts-over-public": {"value":null,"sources":[],"rationale":""},
     "extrajudicial-killing": {"value":null,"sources":[],"rationale":""},
@@ -300,7 +300,7 @@
     "legalize-drugs": {"value":null,"sources":[],"rationale":""},
     "legalize-sex-work": {"value":null,"sources":[],"rationale":""},
     "limit-campaign-donations": {"value":null,"sources":[],"rationale":""},
-    "limit-growth": {"value":-2,"rationale":"Stern argues that the economic transformation of the next two decades \"can be combined and interwoven with action on climate change to produce both strong growth and powerful acceleration of action on climate change\" (Ch. 1 intro).","sources":["s3"]},
+    "limit-growth": {"value":-2,"sources":["s3"],"rationale":"Stern's introduction says growth, development, mitigation and adaptation 'go hand in hand' and calls the portrayal of climate action as in inexorable conflict with growth 'false and diversionary'. That rejects the premise that growth must be limited to protect the environment."},
     "limit-guns": {"value":null,"sources":[],"rationale":""},
     "limit-population": {"value":null,"sources":[],"rationale":""},
     "local-essentials-public": {"value":null,"sources":[],"rationale":""},
@@ -509,7 +509,7 @@
     "reunify-divided-nation": {"value":null,"sources":[],"rationale":""},
     "revive-national-language": {"value":null,"sources":[],"rationale":""},
     "revolution-legitimate": {"value":null,"sources":[],"rationale":""},
-    "rich-countries-aid-poor": {"value":1,"rationale":"Stern (s3, ch. on the moral case) writes: \"Crucial here will be recognition of the strong moral responsibility and self-interest in long-term support from the developed world.\" This backs support from rich countries but not aid to the world's poor in general, so +1.","sources":["s3"]},
+    "rich-countries-aid-poor": {"value":null,"sources":[],"rationale":""},
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
     "right-to-secede": {"value":null,"sources":[],"rationale":""},
@@ -698,6 +698,16 @@
           "where": "Stern, Why Are We Waiting? (MIT Press 2015), copy on archive.org, around line 5440 of the saved text"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 2,
+      "changed": 2,
+      "nulled": 2
     }
   ]
 }
