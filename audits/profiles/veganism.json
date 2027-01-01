@@ -143,7 +143,7 @@
     "alienated-labor": {"value":null,"sources":[],"rationale":""},
     "all-land-state-owned": {"value":null,"sources":[],"rationale":""},
     "allow-dual-citizenship": {"value":null,"sources":[],"rationale":""},
-    "animal-suffering-matters": {"value":2,"rationale":"The Vegan Society's definition makes veganism a philosophy that seeks to exclude all cruelty to animals, and Britannica gives animal rights and the wrongness of inflicting suffering on animals as its core motive.","sources":["s1","s3"]},
+    "animal-suffering-matters": {"value":2,"sources":["s8","s1","s3"],"rationale":"The Green Road says vegans believe animals should have fundamental rights because they are sentient individuals. The Vegan Society's definition excludes all cruelty to animals, and Britannica says many vegans believe humans should not cause suffering to animals; Britannica lists health, environmentalism and ethics among the motives, not animal rights alone."},
     "animal-use-humane": {"value":-2,"rationale":"Veganism excludes eating animal products altogether and seeks an end to animal use for food, with no exception for humane conditions; Francione calls veganism the moral baseline and rejects humane-meat reforms as a substitute.","sources":["s1","s2","s6"]},
     "annexed-territory-occupation": {"value":null,"sources":[],"rationale":""},
     "anonymous-payments": {"value":null,"sources":[],"rationale":""},
@@ -343,7 +343,7 @@
     "human-caused-global-warming": {"value":1,"rationale":"The Green Road (p.15-16) calls animal agriculture \"one of the key drivers of climate change\" and (p.35-36) describes \"an overwhelming scientific consensus\" that humans are causing an environmental crisis; Barquero (p.147-148) says climate change deniers \"affirm that it is not the fault of the human being and downplay it\". Neither source compares human and natural causes directly, so the answer is +1.","sources":["s8","s9"]},
     "human-decline-since-golden-age": {"value":null,"sources":[],"rationale":""},
     "human-enhancement": {"value":null,"sources":[],"rationale":""},
-    "humans-entitled-to-use-animals": {"value":-2,"rationale":"The Vegan Society's definition seeks to exclude all forms of exploitation of animals for food, clothing or any other purpose, and its 1949 definition aimed at ending the use of animals by man; Britannica says vegans hold humans have no right to exploit animals.","sources":["s1","s2","s3"]},
+    "humans-entitled-to-use-animals": {"value":-2,"sources":["s1","s2","s3"],"rationale":"The Vegan Society's definition excludes all exploitation of animals for food, clothing or any other purpose, and Leslie Cross's 1949 suggestion was the emancipation of animals from exploitation by man. Britannica says philosophers have argued that humans do not have the right to exploit animals, not that vegans hold it."},
     "immigrants-learn-language": {"value":null,"sources":[],"rationale":""},
     "immigration-favours-shared-culture": {"value":null,"sources":[],"rationale":""},
     "in-work-tax-credits": {"value":null,"sources":[],"rationale":""},
@@ -833,6 +833,16 @@
           "where": "FAQs, line 76"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
