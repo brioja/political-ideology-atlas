@@ -236,7 +236,7 @@
     "exit-over-voice": {"value":null,"sources":[],"rationale":""},
     "expand-fossil-fuels": {"value":null,"sources":[],"rationale":""},
     "expand-nuclear": {"value":null,"sources":[],"rationale":""},
-    "experts-over-public": {"value":0,"rationale":"Powell says that \"in a well-functioning democracy, important public policy decisions should be made, in almost all cases, by the elected branches of government,\" but also defends monetary policy being insulated from elected politicians on technical grounds.","sources":["s1"]},
+    "experts-over-public": {"value":0,"sources":["s1"],"rationale":"Powell says important policy decisions should be made, in almost all cases, by the elected branches, and that the case for monetary policy independence lies in insulating it from short-term political considerations. The two lean opposite ways, so 0 stands; the rationale's 'technical grounds' is not in the source."},
     "extrajudicial-killing": {"value":null,"sources":[],"rationale":""},
     "family-wage": {"value":null,"sources":[],"rationale":""},
     "farm-price-support": {"value":null,"sources":[],"rationale":""},
@@ -402,7 +402,7 @@
     "never-kill-self-defence": {"value":null,"sources":[],"rationale":""},
     "night-watchman-state": {"value":null,"sources":[],"rationale":""},
     "no-bailouts": {"value":1,"rationale":"Powell argues that too big to fail \"must end\" and that a failing firm's losses should fall on its shareholders and creditors rather than taxpayers, and says that when failures are unusual and their costs modest the expectation of rescue \"will be substantially eliminated.\"","sources":["s3"]},
-    "no-business-privileges": {"value":1,"rationale":"Powell says the market's expectation of government rescue gives very large banks a subsidy that \"may encourage too-bigness,\" and argues that too big to fail \"must end,\" so that large firms can be allowed to fail like any other private business.","sources":["s3"]},
+    "no-business-privileges": {"value":null,"sources":[],"rationale":""},
     "no-central-bank": {"value":-2,"rationale":"Powell argues that \"the record shows that independent central banks deliver better economic outcomes,\" which runs against the claim that there should be no central bank.","sources":["s2"]},
     "no-denominational-politics": {"value":null,"sources":[],"rationale":""},
     "no-duty-to-obey": {"value":null,"sources":[],"rationale":""},
@@ -467,7 +467,7 @@
     "press-owned-by-wealth": {"value":null,"sources":[],"rationale":""},
     "price-controls-essentials": {"value":null,"sources":[],"rationale":""},
     "price-controls-fight-inflation": {"value":null,"sources":[],"rationale":""},
-    "price-stability-first": {"value":1,"rationale":"Powell calls price stability \"the bedrock of a healthy economy\" but pairs it with maximum employment as the Fed's assigned goals, so he does not place it strictly first.","sources":["s1"]},
+    "price-stability-first": {"value":0,"sources":["s1"],"rationale":"Powell names price stability and maximum employment together as the Fed's assigned goals, with no ranking, and calls price stability the bedrock of a healthy economy. The source doesn't rank price stability first, so 0."},
     "priority-to-poor": {"value":null,"sources":[],"rationale":""},
     "private-courts-defense": {"value":null,"sources":[],"rationale":""},
     "production-for-use": {"value":null,"sources":[],"rationale":""},
@@ -484,7 +484,7 @@
     "proportional-representation": {"value":null,"sources":[],"rationale":""},
     "protect-kin-minorities": {"value":null,"sources":[],"rationale":""},
     "public-access-to-information": {"value":null,"sources":[],"rationale":""},
-    "public-money-creation": {"value":-1,"rationale":"Asked about stablecoins, Powell said \"We need a stablecoin framework,\" backing regulated privately issued dollar payment tokens rather than limiting money creation to public institutions.","sources":["s6"]},
+    "public-money-creation": {"value":null,"sources":[],"rationale":""},
     "public-natural-resources": {"value":null,"sources":[],"rationale":""},
     "public-ownership": {"value":null,"sources":[],"rationale":""},
     "public-service-media": {"value":null,"sources":[],"rationale":""},
@@ -696,5 +696,15 @@
   },
   "living": true,
   "role": "Chair of the Federal Reserve (2018–2026); Federal Reserve Board governor (2012– )",
-  "summary": "Jerome Powell is an American lawyer, investment banker and central banker who chaired the Federal Reserve from 2018 to 2026 and remains a member of its Board of Governors. As chair he defended the Fed's operational independence from the president and Congress and framed monetary policy around price stability and maximum employment. He has spoken on financial regulation and fiscal sustainability but has taken few public positions on most questions in the statement list."
+  "summary": "Jerome Powell is an American lawyer, investment banker and central banker who chaired the Federal Reserve from 2018 to 2026 and remains a member of its Board of Governors. As chair he defended the Fed's operational independence from the president and Congress and framed monetary policy around price stability and maximum employment. He has spoken on financial regulation and fiscal sustainability but has taken few public positions on most questions in the statement list.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 16,
+      "changed": 2,
+      "nulled": 2
+    }
+  ]
 }
