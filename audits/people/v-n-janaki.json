@@ -132,7 +132,7 @@
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
-    "decent-living-guarantee": {"value":1,"rationale":"Her reported January 1988 address promised continued welfare schemes for poorer people, disadvantaged groups and women.","sources":["s2"],"auditor":"claude-opus-5-5"},
+    "decent-living-guarantee": {"value":null,"sources":[],"rationale":""},
     "decide-locally": {"value":null,"rationale":"","sources":[]},
     "defeat-communism": {"value":null,"rationale":"","sources":[]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
@@ -558,7 +558,7 @@
     "state-class-instrument": {"value":null,"rationale":"","sources":[]},
     "state-directs-investment": {"value":null,"rationale":"","sources":[]},
     "state-finances-worker-businesses": {"value":null,"rationale":"","sources":[]},
-    "state-harmful": {"value":-1,"rationale":"Her ministry launched a publicly funded footwear programme for children and women and announced state-funded prizes for original science and technology books in Tamil.","sources":["s4"]},
+    "state-harmful": {"value":-1,"sources":["s4"],"rationale":"The Hindu reports decisions of the Janaki government: a free footwear supply scheme for 90 lakh children and 40 lakh women, and two awards in MGR's name with cash prizes for original Tamil books on science and technology. It does not say the prizes were state-funded, and it says nothing about whether the state should be abolished; the -1 rests on the government's own programmes, which presuppose the state."},
     "state-laws-apply-online": {"value":null,"rationale":"","sources":[]},
     "state-promotes-atheism": {"value":null,"rationale":"","sources":[]},
     "state-strengthens-encirclement": {"value":null,"rationale":"","sources":[]},
@@ -686,6 +686,16 @@
           "how": "Checked its February 1989 election coverage and used English and Tamil searches for the programme."
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 2,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
