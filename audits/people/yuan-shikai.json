@@ -156,7 +156,7 @@
     "defeat-own-government-war": {"value":null,"sources":[],"rationale":""},
     "defend-planned-state": {"value":null,"sources":[],"rationale":""},
     "defensive-jihad-duty": {"value":null,"sources":[],"rationale":""},
-    "deference-to-leading-power": {"value":1,"rationale":"Zarrow records that Yuan yielded to most of Japan's Twenty-one Demands.","sources":["s1"]},
+    "deference-to-leading-power": {"value":0,"sources":["s1"],"rationale":"Zarrow records that Yuan yielded to most of Japan's Twenty-one Demands under an ultimatum, but first tried to rally protest to force Japan back; the record leans both ways, so 0."},
     "delink-world-market": {"value":null,"sources":[],"rationale":""},
     "democracy-becomes-oligarchy": {"value":null,"sources":[],"rationale":""},
     "democracy-best": {"value":-2,"rationale":"Zarrow records that the Nationalist Party won the elections, and Yuan then proscribed that party and dissolved parliament, overriding the voters' choice.","sources":["s1"]},
@@ -340,7 +340,7 @@
     "military-force-for-human-rights": {"value":null,"sources":[],"rationale":""},
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
     "military-organisation-revolutionary-party": {"value":null,"sources":[],"rationale":""},
-    "military-superiority": {"value":1,"rationale":"Weale records that from 1902 to 1907 Yuan concentrated on raising an efficient fighting force, six divisions of modern troops.","sources":["s3"]},
+    "military-superiority": {"value":1,"sources":["s3"],"rationale":"Weale records that from 1902 to 1907 Yuan's great effort was concentrated on raising an efficient fighting force: six excellent divisions of field troops, which favours building up the army."},
     "minority-conspiracy": {"value":null,"sources":[],"rationale":""},
     "minority-language-support": {"value":null,"sources":[],"rationale":""},
     "minority-territorial-autonomy": {"value":null,"sources":[],"rationale":""},
@@ -386,7 +386,7 @@
     "noblesse-oblige": {"value":null,"sources":[],"rationale":""},
     "nonpartisan-head-of-state": {"value":null,"sources":[],"rationale":""},
     "occupational-licensing": {"value":null,"sources":[],"rationale":""},
-    "office-by-exam": {"value":2,"rationale":"Zarrow records that Yuan established a modernized civil service exam system.","sources":["s1"]},
+    "office-by-exam": {"value":1,"sources":["s1"],"rationale":"Zarrow lists establishing a modernized civil service exam system as one clause among many state-building reforms, with no stress on it in his account of Yuan, so 1 rather than 2."},
     "offices-by-lottery": {"value":null,"sources":[],"rationale":""},
     "one-party-rule": {"value":null,"sources":[],"rationale":""},
     "one-spouse-at-a-time": {"value":null,"sources":[],"rationale":""},
@@ -411,7 +411,7 @@
     "patriotism-serves-workers": {"value":null,"sources":[],"rationale":""},
     "pay-for-effort": {"value":null,"sources":[],"rationale":""},
     "pay-off-national-debt": {"value":null,"sources":[],"rationale":""},
-    "people-in-arms": {"value":-1,"rationale":"Weale records that Yuan's effort went into raising a professional, efficient fighting force of modern divisions, not an armed citizenry.","sources":["s3"]},
+    "people-in-arms": {"value":-1,"sources":["s3"],"rationale":"Weale records that Yuan's great effort from 1902 to 1907 went into raising an efficient fighting force of six excellent divisions of field troops, which favours a standing army over an armed citizenry, though mildly."},
     "person-over-state": {"value":null,"sources":[],"rationale":""},
     "personal-loyalty-rule": {"value":null,"sources":[],"rationale":""},
     "personal-possessions-private": {"value":null,"sources":[],"rationale":""},
@@ -581,7 +581,7 @@
     "state-finances-worker-businesses": {"value":null,"sources":[],"rationale":""},
     "state-harmful": {"value":null,"sources":[],"rationale":""},
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
-    "state-promotes-atheism": {"value":-2,"rationale":"Weale records Yuan's order that schools revive Confucius sacrifices, the opposite of promoting atheism in state education.","sources":["s3"]},
+    "state-promotes-atheism": {"value":-1,"sources":["s3"],"rationale":"Weale records Yuan's order that colleges and schools revive the sacrificial ceremony of Confucius, which is state-backed religious ritual in education rather than a stated position on atheism, so -1 rather than -2."},
     "state-strengthens-encirclement": {"value":null,"sources":[],"rationale":""},
     "state-supports-good-ways-of-life": {"value":1,"rationale":"Weale records Yuan's order that colleges, schools and public bodies revive the sacrificial ceremony of Confucius, the state backing one way of life.","sources":["s3"]},
     "stay-neutral-between-blocs": {"value":1,"rationale":"Zarrow says that when World War I broke out China initially remained neutral, during Yuan's government.","sources":["s1"]},
@@ -660,5 +660,15 @@
   },
   "living": false,
   "role": "First president of the Republic of China (1912–1916) and short-lived Hongxian emperor (1915–1916); Beiyang Army commander and Qing-era official",
-  "summary": "Yuan Shikai was a Qing-era army commander who helped secure the Qing abdication and then governed the early Republic of China as president. Scholarly accounts describe his rule as military and top-down: he suppressed the Nationalist Party and parliament, ruled largely by decree, and tried to found a new monarchy in 1915–16, which he abandoned months later. The answers below rest on his record (acts) as reported in scholarly and contemporary sources."
+  "summary": "Yuan Shikai was a Qing-era army commander who helped secure the Qing abdication and then governed the early Republic of China as president. Scholarly accounts describe his rule as military and top-down: he suppressed the Nationalist Party and parliament, ruled largely by decree, and tried to found a new monarchy in 1915–16, which he abandoned months later. The answers below rest on his record (acts) as reported in scholarly and contemporary sources.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 28,
+      "changed": 5,
+      "nulled": 0
+    }
+  ]
 }
