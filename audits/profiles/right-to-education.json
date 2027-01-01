@@ -232,7 +232,7 @@
     "four-day-week": {"value":null,"sources":[],"rationale":""},
     "free-basic-services-for-all": {"value":null,"sources":[],"rationale":""},
     "free-economic-experiment": {"value":null,"sources":[],"rationale":""},
-    "free-public-college": {"value":2,"rationale":"ICESCR art. 13(2)(c) makes higher education accessible \"by the progressive introduction of free education\"; Abidjan para 36 says States must provide \"free, public education of the highest attainable quality at all levels\".","sources":["s3","s2"]},
+    "free-public-college": {"value":1,"sources":["s3","s4","s2"],"rationale":"ICESCR art. 13(2)(c) and GC13 para 14 state free higher education as a progressive aim, with States taking concrete steps towards it; Abidjan para 36 frames the obligation to provide free public education at all levels as progressively realised."},
     "free-trade": {"value":null,"sources":[],"rationale":""},
     "free-trade-promotes-peace": {"value":null,"sources":[],"rationale":""},
     "freedom-as-non-domination": {"value":null,"sources":[],"rationale":""},
@@ -547,7 +547,7 @@
     "sacrifice-heritage": {"value":null,"sources":[],"rationale":""},
     "same-sex-marriage": {"value":null,"sources":[],"rationale":""},
     "say-in-proportion-to-effect": {"value":null,"sources":[],"rationale":""},
-    "school-vouchers": {"value":-1,"rationale":"Abidjan para 65a allows public funding of private institutions only as \"a time-bound measure, which the State publicly demonstrates to be the only effective option\"; GC13 para 29 protects \"the liberty of parents and guardians to choose other than public schools for their children\". Vouchers as a general policy are not addressed.","sources":["s2","s4"]},
+    "school-vouchers": {"value":-1,"sources":["s2"],"rationale":"Abidjan principle 64-65 treats any public funding of private schools, direct or indirect, as a time-bound measure that the State shows to be the only effective option, and a general voucher for any school is such funding."},
     "scripture-inerrant": {"value":null,"sources":[],"rationale":""},
     "scripture-judged-by-women": {"value":null,"sources":[],"rationale":""},
     "second-chamber": {"value":null,"sources":[],"rationale":""},
@@ -710,6 +710,16 @@
       "title": "Primer No. 3: Making Education Available, Accessible, Acceptable and Adaptable",
       "url": "https://www.right-to-education.org/node/57",
       "note": "Katarina Tomaševski's 4As framework of the state's obligations, from the Right to Education Initiative."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
