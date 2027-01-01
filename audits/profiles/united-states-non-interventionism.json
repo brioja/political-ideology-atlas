@@ -205,15 +205,15 @@
     "duties-before-rights": {"value":null,"sources":[],"rationale":""},
     "dynastic-succession": {"value":null,"sources":[],"rationale":""},
     "economic-freedom": {"value":null,"sources":[],"rationale":""},
-    "economic-self-sufficiency": {"value":-1,"rationale":"The EBSCO entry says America \"should have open economic relations with as many countries as possible\", which runs against a closed self-sufficient trading bloc; applied to a colonial empire, -1.","sources":["s1"]},
+    "economic-self-sufficiency": {"value":null,"sources":[],"rationale":""},
     "economy-in-majority-hands": {"value":null,"sources":[],"rationale":""},
     "educated-out-of-touch": {"value":null,"sources":[],"rationale":""},
     "elective-rulers": {"value":null,"sources":[],"rationale":""},
     "elite-replacement": {"value":null,"sources":[],"rationale":""},
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
-    "empower-international-orgs": {"value":0,"rationale":"Documented split: the entry records isolationist opposition to \"participation in organizations of collective security\" before the war, but says that former isolationists after 1945 \"All favored increasing the role of the United Nations\".","sources":["s14"]},
+    "empower-international-orgs": {"value":0,"sources":["s14"],"rationale":"The entry lists isolationist opposition to participation in organizations of collective security, and separately says that even former isolationists rallied behind the creation of the United Nations. The two lean opposite ways, so the answer is a split; the earlier quote about post-1945 critics concerned non-isolationists."},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
-    "end-colonial-rule": {"value":1,"rationale":"The EBSCO definition rests on \"the right of sovereign nations to govern themselves\", which supports self-government; it does not discuss colonies directly, so +1.","sources":["s1"]},
+    "end-colonial-rule": {"value":null,"sources":[],"rationale":""},
     "end-foreign-alliances": {"value":2,"rationale":"The Encyclopedia.com isolationism entry defines the tradition as opposition \"to involvement in permanent military alliances\"; the HISTORY article says Washington's Farewell warned \"against permanent foreign alliances\".","sources":["s14","s12"]},
     "end-racial-preferences": {"value":null,"sources":[],"rationale":""},
     "entrenched-bill-of-rights": {"value":null,"sources":[],"rationale":""},
@@ -357,7 +357,7 @@
     "media-academia-power": {"value":null,"sources":[],"rationale":""},
     "member-state-blocks-federal-overreach": {"value":null,"sources":[],"rationale":""},
     "men-more-spouses": {"value":null,"sources":[],"rationale":""},
-    "military-force-beyond-defence": {"value":-2,"rationale":"The Encyclopedia.com entry describes the tradition as \"opposition to intervention in war outside the western hemisphere\", so force for purposes beyond defence is opposed.","sources":["s14"]},
+    "military-force-beyond-defence": {"value":0,"sources":["s14"],"rationale":"The entry defines isolationism as opposition to intervention in war outside the Western Hemisphere, but also says isolationists sanction certain forms of imperialism and engage in outright war, particularly in Latin America or the Pacific. The passages lean opposite ways, so the answer is a split."},
     "military-force-for-human-rights": {"value":-2,"rationale":"The EBSCO definition: non-interventionism is \"refusing to intervene in the affairs of other nations without their consent\", which covers force used abroad for human rights without consent.","sources":["s1"]},
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
     "military-organisation-revolutionary-party": {"value":null,"sources":[],"rationale":""},
@@ -464,7 +464,7 @@
     "production-for-use": {"value":null,"sources":[],"rationale":""},
     "profit-exploitation": {"value":null,"sources":[],"rationale":""},
     "prohibit-child-medical-transition": {"value":null,"sources":[],"rationale":""},
-    "promote-democracy-abroad": {"value":-1,"rationale":"Promoting liberal democracy abroad by government action is a kind of interference that the EBSCO definition (\"refrains from interfering in the internal affairs of other countries without their consent\") does not allow; the source does not discuss democracy promotion directly, so -1.","sources":["s1"]},
+    "promote-democracy-abroad": {"value":null,"sources":[],"rationale":""},
     "promote-ethnic-return-migration": {"value":null,"sources":[],"rationale":""},
     "promulgated-standing-laws": {"value":null,"sources":[],"rationale":""},
     "pronatalist-incentives": {"value":null,"sources":[],"rationale":""},
@@ -704,6 +704,16 @@
     {
       "title": "Office of the Historian, American Isolationism in the 1930s",
       "url": "https://history.state.gov/milestones/1937-1945/american-isolationism"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 12,
+      "changed": 2,
+      "nulled": 3
     }
   ]
 }
