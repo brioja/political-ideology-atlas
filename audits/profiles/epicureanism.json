@@ -249,7 +249,7 @@
     "constitution-recognises-indigenous-nations": {"value":null,"rationale":"","sources":[]},
     "constitutional-jury-trial": {"value":null,"rationale":"","sources":[]},
     "consumerism-harmful": {"value":2,"rationale":"The Epicurean sayings in the Penguin collection hold that the desire for wealth beyond natural needs is limitless and self-defeating, and the Penguin introduction lists pursuing wealth, fame and power as harmful in their consequences.","sources":["s4"]},
-    "cooperative-communities": {"value":-1,"rationale":"Epicurus refused to pool friends' property: it is not right to \"deposit their property in a common fund\" (s4), and he \"did not accept the principle that the possessions of friends should be held in common\" (s6).","sources":["s4","s6"]},
+    "cooperative-communities": {"value":0,"sources":["s4","s6","s5"],"rationale":"Epicurus did not accept that friends' possessions should be held in common or pooled in a common fund (s4, s6), but DeWitt says adherents of the sect practised a voluntary sharing of goods in common (s5), so the sources lean both ways."},
     "corporate-influence": {"value":null,"rationale":"","sources":[]},
     "corporatist-bargaining": {"value":null,"rationale":"","sources":[]},
     "correct-racial-injustice": {"value":null,"rationale":"","sources":[]},
@@ -486,7 +486,7 @@
     "no-business-privileges": {"value":null,"rationale":"","sources":[]},
     "no-central-bank": {"value":null,"rationale":"","sources":[]},
     "no-denominational-politics": {"value":null,"rationale":"","sources":[]},
-    "no-duty-to-obey": {"value":1,"rationale":"Principal Doctrines 37-38 say a law has the character of justice only while it proves useful in human relations, and becomes unjust when it does not, so a law's legal status alone does not make it binding.","sources":["s4","s1"]},
+    "no-duty-to-obey": {"value":1,"sources":["s4"],"rationale":"Epicurus says injustice is not an evil in itself, its evil lying in the fear of punishment, and that laws were just only as long as they were useful to the community of citizens."},
     "no-fault-divorce": {"value":null,"rationale":"","sources":[]},
     "no-fixed-category-of-women": {"value":null,"rationale":"","sources":[]},
     "no-foreign-bases": {"value":null,"rationale":"","sources":[]},
@@ -683,7 +683,7 @@
     "sovereign-debt-cancellation": {"value":null,"rationale":"","sources":[]},
     "soviet-state-capitalist": {"value":null,"rationale":"","sources":[]},
     "space-expansion": {"value":null,"rationale":"","sources":[]},
-    "spiritual-nature": {"value":-1,"rationale":"DeWitt says that since philosophy heals the soul, \"the necessity for its involvement with politics was nonexistent\" (p.26-27, s5); politics is not the route to spiritual needs for Epicurus.","sources":["s5"]},
+    "spiritual-nature": {"value":-1,"sources":["s5"],"rationale":"DeWitt says that if philosophy is to heal the maladies of the soul, its involvement with politics is unnecessary, so politics is not the route to spiritual needs (s5)."},
     "state-arms-monopoly": {"value":null,"rationale":"","sources":[]},
     "state-as-business": {"value":null,"rationale":"","sources":[]},
     "state-class-instrument": {"value":null,"rationale":"","sources":[]},
@@ -750,7 +750,7 @@
     "women-equality-needs-economic-change": {"value":null,"rationale":"","sources":[]},
     "women-in-religious-leadership": {"value":null,"rationale":"","sources":[]},
     "women-must-cover": {"value":null,"rationale":"","sources":[]},
-    "women-organise-apart-from-men": {"value":-1,"rationale":"The Garden was mixed-sex: \"the Garden, which included women and slaves as members\", and \"More women are associated with Epicurus’ Garden than are recorded for any other ‘school’\". The sources show women in the same community as men, not organised apart.","sources":["s6"]},
+    "women-organise-apart-from-men": {"value":-1,"sources":["s5","s6"],"rationale":"DeWitt says the Epicurean creed became applicable to women as well as to men (s5), and the Garden included women and slaves as members (s6), so the school's community was mixed-sex."},
     "women-property-inheritance": {"value":null,"rationale":"","sources":[]},
     "women-suffrage": {"value":null,"rationale":"","sources":[]},
     "work-centre-of-life": {"value":-1,"rationale":"Leading Doctrine 27 calls friendship \"by far the most important\" thing wisdom provides for happiness, and Leading Doctrine 21 says there is \"no need for enterprises that entail the struggle for success\" (s4).","sources":["s4"]},
@@ -809,6 +809,16 @@
           "how": "searched for On Nature with Epicurean terms in the same passage; found mentions of the book but no passage naming it as Epicurean canon"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 23,
+      "changed": 4,
+      "nulled": 0
     }
   ]
 }
