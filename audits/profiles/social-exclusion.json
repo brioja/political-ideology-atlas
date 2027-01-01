@@ -414,7 +414,7 @@
     "price-controls-essentials": {"value":null,"sources":[],"rationale":""},
     "price-controls-fight-inflation": {"value":null,"sources":[],"rationale":""},
     "price-stability-first": {"value":null,"sources":[],"rationale":""},
-    "priority-to-poor": {"value":1,"rationale":"The SEU reports that \"changes in basic public and private services are focusing improvements on the poorest\". The Vienna Declaration (para. 14) calls the alleviation and elimination of extreme poverty \"a high priority for the international community\". The SEU's focus is social exclusion, which it says is broader than poverty, so +1.","sources":["s1","s4"]},
+    "priority-to-poor": {"value":1,"sources":["s1","s4"],"rationale":"The SEU says public and private services are focusing improvements on the poorest, and Vienna para. 25 says States must promote the human rights of the poorest. Vienna para. 14's priority is for the international community, not public policy, so it is no longer cited."},
     "private-courts-defense": {"value":null,"sources":[],"rationale":""},
     "production-for-use": {"value":null,"sources":[],"rationale":""},
     "profit-exploitation": {"value":null,"sources":[],"rationale":""},
@@ -710,6 +710,16 @@
           "where": "b3222283x.txt line 236"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 3,
+      "changed": 1,
+      "nulled": 0
     }
   ]
 }
