@@ -20,15 +20,6 @@
       "evidence": "words"
     },
     {
-      "id": "s3",
-      "kind": "primary",
-      "title": "Joaquin Phoenix arrested during Jane Fonda's weekly climate change protest",
-      "author": "CBS News",
-      "url": "https://www.cbsnews.com/news/joaquin-phoenix-arrested-jane-fonda-fire-drill-fridays-protest-climate-change-today-2020-01-10/",
-      "usedFor": "His rally remark on meat and dairy and climate change",
-      "evidence": "action"
-    },
-    {
       "id": "s4",
       "kind": "primary",
       "evidence": "words",
@@ -193,7 +184,7 @@
     "domestic-violence-symmetry": {"value":null,"sources":[],"rationale":""},
     "dominated-front": {"value":null,"sources":[],"rationale":""},
     "domination-women-nature": {"value":null,"sources":[],"rationale":""},
-    "drastic-climate-action": {"value":2,"rationale":"On 10 January 2020 he was arrested at Jane Fonda's Fire Drill Fridays climate protest in Washington, D.C., where, CBS reported, he called out the meat and dairy industries and demanded climate action.","sources":["s3"],"auditor":"claude-sonnet-5-5"},
+    "drastic-climate-action": {"value":null,"sources":[],"rationale":""},
     "duties-before-rights": {"value":null,"sources":[],"rationale":""},
     "dynastic-succession": {"value":null,"sources":[],"rationale":""},
     "economic-freedom": {"value":null,"sources":[],"rationale":""},
@@ -276,7 +267,7 @@
     "homeland-cultural-centre": {"value":null,"sources":[],"rationale":""},
     "homeland-spiritual-bond": {"value":null,"sources":[],"rationale":""},
     "homestead-ownership": {"value":null,"sources":[],"rationale":""},
-    "human-caused-global-warming": {"value":1,"rationale":"In his VegNews interview he speaks of \"the effect that animal agriculture and the meat and dairy industries have on climate change\", attributing the climate problem to human industry; he does not address natural factors, so this is a moderate rather than full agreement.","sources":["s4"]},
+    "human-caused-global-warming": {"value":null,"sources":[],"rationale":""},
     "human-decline-since-golden-age": {"value":null,"sources":[],"rationale":""},
     "human-enhancement": {"value":null,"sources":[],"rationale":""},
     "humans-entitled-to-use-animals": {"value":-2,"rationale":"His Oscars speech opposes the belief that \"one species, has the right to dominate, use and control another with impunity\" and criticises the feeling of entitlement to take a cow's calf and milk; in VegNews he says \"I don't have a right to take this life for my own needs\".","sources":["s2","s4"]},
@@ -385,7 +376,7 @@
     "never-kill-self-defence": {"value":null,"sources":[],"rationale":""},
     "night-watchman-state": {"value":null,"sources":[],"rationale":""},
     "no-bailouts": {"value":null,"sources":[],"rationale":""},
-    "no-business-privileges": {"value":1,"rationale":"In the 2022 ALDF release he criticises government subsidies and tax credits for factory farm biogas, calling the incentives for unregulated polluters \"deplorable\"; the evidence concerns one campaign.","sources":["s7"]},
+    "no-business-privileges": {"value":1,"sources":["s7"],"rationale":"Phoenix's quoted words call government incentives for unregulated polluters to expand operations deplorable; the release's description of subsidies and tax credits for factory farm biogas is the organisation's own prose, not his words."},
     "no-central-bank": {"value":null,"sources":[],"rationale":""},
     "no-denominational-politics": {"value":null,"sources":[],"rationale":""},
     "no-duty-to-obey": {"value":null,"sources":[],"rationale":""},
@@ -687,5 +678,15 @@
       "auditedAt": "2026-12-19"
     }
   ],
-  "summary": "Joaquin Phoenix is an American actor and a longtime vegan animal-rights activist. His public statements focus on farmed animals, the link he draws between animal agriculture and climate change, and social-justice themes, and he has spoken on the Gaza war; his record is mainly activism, not political office. Most political statements in this audit are left unanswered for lack of his own words or acts on them."
+  "summary": "Joaquin Phoenix is an American actor and a longtime vegan animal-rights activist. His public statements focus on farmed animals, the link he draws between animal agriculture and climate change, and social-justice themes, and he has spoken on the Gaza war; his record is mainly activism, not political office. Most political statements in this audit are left unanswered for lack of his own words or acts on them.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 8,
+      "changed": 1,
+      "nulled": 2
+    }
+  ]
 }
