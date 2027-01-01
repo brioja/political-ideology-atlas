@@ -137,7 +137,7 @@
     "constitution-recognises-indigenous-nations": {"value":null,"sources":[],"rationale":""},
     "constitutional-jury-trial": {"value":null,"sources":[],"rationale":""},
     "consumerism-harmful": {"value":null,"sources":[],"rationale":""},
-    "cooperative-communities": {"value":1,"rationale":"The manifesto's commons-centric society: \"Commoners establish their economic entities and create livelihoods for productive communities.\" It proposes cooperatives but not small self-governing communities as such.","sources":["s1"]},
+    "cooperative-communities": {"value":null,"sources":[],"rationale":""},
     "corporate-influence": {"value":null,"sources":[],"rationale":""},
     "corporatist-bargaining": {"value":null,"sources":[],"rationale":""},
     "correct-racial-injustice": {"value":null,"sources":[],"rationale":""},
@@ -237,7 +237,7 @@
     "free-public-college": {"value":null,"sources":[],"rationale":""},
     "free-trade": {"value":null,"sources":[],"rationale":""},
     "free-trade-promotes-peace": {"value":null,"sources":[],"rationale":""},
-    "freedom-as-non-domination": {"value":1,"rationale":"The book says commons-based property helps commoners avoid \"the domineering or dependent social roles that ownership generally entails\", a concern with domination even without interference.","sources":["s2"]},
+    "freedom-as-non-domination": {"value":1,"sources":["s2"],"rationale":"The book says relationalized property helps commoners avoid the domineering or dependent social roles that conventional property rights generally entail. That is a concern with domination from property relations; it doesn't state the claim about arbitrary power or interference."},
     "freedom-is-self-government-of-desire": {"value":null,"sources":[],"rationale":""},
     "freedom-of-the-seas": {"value":null,"sources":[],"rationale":""},
     "freedom-to-discriminate": {"value":null,"sources":[],"rationale":""},
@@ -355,7 +355,7 @@
     "more-religion-public": {"value":null,"sources":[],"rationale":""},
     "multipolar-world": {"value":null,"sources":[],"rationale":""},
     "municipal-businesses-mixed-economy": {"value":null,"sources":[],"rationale":""},
-    "municipal-property": {"value":1,"rationale":"The manifesto: \"Commons-based forms of property could be implemented that are neither state property nor necessarily individual private property.\" It describes commons funds that contributors co-own; it does not name a local community as the owner.","sources":["s1"]},
+    "municipal-property": {"value":null,"sources":[],"rationale":""},
     "mutual-intelligibility-defines-language": {"value":null,"sources":[],"rationale":""},
     "nation-first": {"value":null,"sources":[],"rationale":""},
     "national-church-status": {"value":null,"sources":[],"rationale":""},
@@ -456,7 +456,7 @@
     "public-access-to-information": {"value":null,"sources":[],"rationale":""},
     "public-money-creation": {"value":null,"sources":[],"rationale":""},
     "public-natural-resources": {"value":2,"rationale":"Bollier: \"Governments throughout the world are conspiring with, or acquiescing in, the plunder of our common wealth. This is the net effect of the privatization of public resources and services.\"","sources":["s3"]},
-    "public-ownership": {"value":-1,"rationale":"Bollier rejects the commons as \"simply another term for socialism or communism\", since \"Both of those systems of governance rely upon state ownership and centralized bureaucracies to manage the people’s resources\".","sources":["s3"]},
+    "public-ownership": {"value":0,"sources":["s3"],"rationale":"Bollier says the commons is not socialism or communism, which rely on state ownership of the people's resources, and that the commons is not government; but he also calls the privatization of public resources and services plunder of the common wealth. The passages lean opposite ways on public ownership, so the answer is a middle, not disagreement."},
     "public-service-media": {"value":null,"sources":[],"rationale":""},
     "publish-international-agreements": {"value":null,"sources":[],"rationale":""},
     "punish-blasphemy": {"value":null,"sources":[],"rationale":""},
@@ -748,6 +748,16 @@
           "where": "line 117"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 25,
+      "changed": 2,
+      "nulled": 2
     }
   ]
 }
