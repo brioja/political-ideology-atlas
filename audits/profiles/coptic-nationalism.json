@@ -507,7 +507,7 @@
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
     "right-to-secede": {"value":1,"rationale":"The blog says that if equal rights within Egypt prove impossible, \"we shall fight for secession and the establishment of an independent Coptic State\"; secession is a conditional fallback, not the first option.","sources":["s2"]},
-    "rights-where-you-live": {"value":1,"rationale":"The blog says Coptic nationalists want \"full equality and freedom within a one united Egypt\" and that partition \"is not our first and preferred option\"; the statement is about emigration, which neither source addresses, so this is a partial match rather than a full one.","sources":["s2","s1"]},
+    "rights-where-you-live": {"value":null,"sources":[],"rationale":""},
     "rule-by-example": {"value":null,"sources":[],"rationale":""},
     "ruling-class-consent": {"value":null,"sources":[],"rationale":""},
     "rural-life-healthier": {"value":null,"sources":[],"rationale":""},
@@ -685,6 +685,14 @@
       "reviewer": "claude-sonnet-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 195
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 7,
+      "changed": 0,
+      "nulled": 1
     }
   ],
   "rules": 8,
