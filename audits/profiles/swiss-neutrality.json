@@ -337,8 +337,8 @@
     "means-match-ends": {"value":null,"sources":[],"rationale":""},
     "media-academia-power": {"value":null,"sources":[],"rationale":""},
     "member-state-blocks-federal-overreach": {"value":null,"sources":[],"rationale":""},
-    "military-force-beyond-defence": {"value":-2,"rationale":"The 1993 White Paper says Switzerland's forces are \"structurally equipped only to defend the country\", and Loeffel writes that \"The refusal to use force is absolute, even in the name of peace\".","sources":["s2","s6"]},
-    "military-force-for-human-rights": {"value":-1,"rationale":"The 1993 White Paper states that \"As a matter of principle, Switzerland has never participated in military measures.\"","sources":["s2"]},
+    "military-force-beyond-defence": {"value":0,"sources":["s2"],"rationale":"The 1993 White Paper says Switzerland's armed force serves purely defensive purposes under neutrality, but also names collective coercive measures under the UN Charter as a permitted exception to the ban on force. The two passages lean in opposite directions, so the answer is a split, not -2."},
+    "military-force-for-human-rights": {"value":0,"sources":["s2"],"rationale":"The 1993 White Paper leaves the decision whether to join military sanctions or interventions to each state's own political discretion, and says Switzerland has never taken part in military measures as a matter of principle. Neither passage says countries should or should not use force abroad for human rights, so the sources lean neither way on the statement."},
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
     "military-organisation-revolutionary-party": {"value":null,"sources":[],"rationale":""},
     "military-superiority": {"value":null,"sources":[],"rationale":""},
@@ -727,6 +727,16 @@
           "where": "1993 White Paper, line 442"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 6,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
