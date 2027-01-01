@@ -95,7 +95,7 @@
     "citizenship-by-descent": {"value":null,"sources":[],"rationale":""},
     "civil-disobedience-accept-penalty": {"value":null,"sources":[],"rationale":""},
     "civil-marriage": {"value":null,"sources":[],"rationale":""},
-    "civilians-legitimate-targets": {"value":-1,"rationale":"Finkelstein writes that \"The demand that Hamas cease attacks on Israeli civilians was surely reasonable.\" This rejects attacks on civilians, though the sources do not state the general principle in the statement.","sources":["s1"]},
+    "civilians-legitimate-targets": {"value":-1,"sources":["s1"],"rationale":"Finkelstein quotes Dinstein's statement that premeditated attacks against civilians and reckless disregard of the principle of distinction are equally forbidden, and calls the demand that Hamas cease attacks on Israeli civilians surely reasonable."},
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
     "civilizing-tutelage": {"value":null,"sources":[],"rationale":""},
     "class-collaboration": {"value":null,"sources":[],"rationale":""},
@@ -244,7 +244,7 @@
     "head-of-state-dissolves-parliament": {"value":null,"sources":[],"rationale":""},
     "hereditarian-race": {"value":null,"sources":[],"rationale":""},
     "heritable-defect-limits": {"value":null,"sources":[],"rationale":""},
-    "historical-land-claim": {"value":-1,"rationale":"A letter in the compilation says \"Zionism is not a set of ideas supporting human rights of Jews to live in the former biblical homeland of the Hebrews\", calling it instead \"an exclusionary nationalism\". This rejects a historical-homeland claim as the basis of a right to the land.","sources":["s2"]},
+    "historical-land-claim": {"value":-1,"sources":["s1"],"rationale":"Finkelstein says the Zionist claim of Jewish 'historical rights' to Palestine was neither historical nor based on any accepted notion of right, and was not a right except in mystical, Romantic nationalist ideologies."},
     "history-own-civilization": {"value":null,"sources":[],"rationale":""},
     "holocaust-denial": {"value":null,"sources":[],"rationale":""},
     "homeland-cultural-centre": {"value":null,"sources":[],"rationale":""},
@@ -275,7 +275,7 @@
     "interest-free-mutual-credit": {"value":null,"sources":[],"rationale":""},
     "interfaith-marriage-restriction": {"value":null,"sources":[],"rationale":""},
     "internal-colonialism": {"value":null,"sources":[],"rationale":""},
-    "international-criminal-courts": {"value":1,"rationale":"The compilation notes the Rome Statute of the ICC and says \"Israel is flagrantly guilty but yet to be held accountable.\" This supports accountability through international courts.","sources":["s2"]},
+    "international-criminal-courts": {"value":null,"sources":[],"rationale":""},
     "internet-shutdowns": {"value":null,"sources":[],"rationale":""},
     "intersecting-oppressions": {"value":null,"sources":[],"rationale":""},
     "intervene-in-bloc": {"value":null,"sources":[],"rationale":""},
@@ -587,7 +587,7 @@
     "technology-design-reflects-political-interests": {"value":null,"sources":[],"rationale":""},
     "term-limits": {"value":null,"sources":[],"rationale":""},
     "territorial-expansion": {"value":null,"sources":[],"rationale":""},
-    "torture-always-illegal": {"value":1,"rationale":"Finkelstein documents that Israeli detainees were \"systematically ill treated and tortured\", quotes the Public Committee Against Torture in Israel calling for \"international standards which prohibit torture and illtreatment under any circumstances\", and treats a professor's \"defending the use of torture\" as an object of criticism.","sources":["s1"]},
+    "torture-always-illegal": {"value":1,"sources":["s1"],"rationale":"Finkelstein reports that Israel systematically ill-treated and tortured Palestinian detainees, and quotes the Public Committee Against Torture in Israel calling for international standards that prohibit torture and ill-treatment under any circumstances."},
     "total-state": {"value":null,"sources":[],"rationale":""},
     "totalitarianisms-equivalent": {"value":null,"sources":[],"rationale":""},
     "trade-labor-env-standards": {"value":null,"sources":[],"rationale":""},
@@ -702,6 +702,16 @@
           "where": "p.190-191, line 8746"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 10,
+      "changed": 3,
+      "nulled": 1
     }
   ]
 }
