@@ -278,7 +278,7 @@
     "land-use-tenure": {"value":null,"sources":[],"rationale":""},
     "land-value-tax": {"value":null,"sources":[],"rationale":""},
     "language-defines-nation": {"value":null,"sources":[],"rationale":""},
-    "laws-from-scripture": {"value":0,"rationale":"Two passages lean opposite ways. For scripture-based law: Sultan-Husain \"issued decrees assuring the religious classes of his support and of his intention to enforce the Shari'a\", and \"vowed not to neglect any matter concerning the Shari'a\" in his \"return to Islam\" policy (p.61-62, p.78-79). Against: Temür \"gave preference to the Chinggisid yasa over the Islamic\" Shari'a and \"staunchly adhered to it\" (p.18-19), a Turko-Mongolian custom the book calls a competing tendency to the Perso-Islamic one.","sources":["s1"]},
+    "laws-from-scripture": {"value":0,"sources":["s1"],"rationale":"Sultan-Husain issued decrees assuring the religious classes he would enforce the Shari'a (p.61-62), while Temür gave preference to the Chinggisid yasa over the Islamic Shari'a (p.19-20). The rationale's page numbers were off by one for the Temür passage."},
     "leader-cult": {"value":null,"sources":[],"rationale":""},
     "left-right-obsolete": {"value":null,"sources":[],"rationale":""},
     "legal-duty-to-work": {"value":null,"sources":[],"rationale":""},
@@ -322,7 +322,7 @@
     "money-backed-by-precious-metals": {"value":null,"sources":[],"rationale":""},
     "moral-incentives": {"value":null,"sources":[],"rationale":""},
     "morality-needs-religion": {"value":null,"sources":[],"rationale":""},
-    "more-religion-public": {"value":1,"rationale":"Subtelny describes Sultan-Husain's \"return to Islam\" policy as extending into everyday life, and the Perso-Islamic mirror tradition as holding \"the co-dependence of religion and kingship\" (p.105-106). Set at +1 because the Turko-Mongolian tendency, which the book sets against it, does not give religion a public role.","sources":["s1"]},
+    "more-religion-public": {"value":1,"sources":["s1"],"rationale":"Subtelny says the Perso-Islamic mirror tradition held religion and kingship codependent (p.105-106), and that Sultan-Husain's 'return to Islam' policy extended into everyday life (p.78-79). The rationale's claim that the Turko-Mongolian tendency gives religion no public role is not stated in the book."},
     "multipolar-world": {"value":null,"sources":[],"rationale":""},
     "municipal-businesses-mixed-economy": {"value":null,"sources":[],"rationale":""},
     "municipal-property": {"value":null,"sources":[],"rationale":""},
@@ -416,7 +416,7 @@
     "prohibit-child-medical-transition": {"value":null,"sources":[],"rationale":""},
     "promote-democracy-abroad": {"value":null,"sources":[],"rationale":""},
     "promote-ethnic-return-migration": {"value":null,"sources":[],"rationale":""},
-    "promulgated-standing-laws": {"value":0,"rationale":"Two passages lean opposite ways on rule under established public law. For: a religious scholar of Shahrukh's time praised that \"Absolutely everyone with a legal case has it heard in accordance with the\" Shari'a (p.26-28), and the mirrors expect the ruler to \"uphold Islamic law\" (p.105-106). Against: the Chinggisid yasa \"does not appear to have been a fixed written code of law, but rather an evolving body of individual decrees\" (p.18-19).","sources":["s1"]},
+    "promulgated-standing-laws": {"value":0,"sources":["s1"],"rationale":"A Shahrukh-era scholar praised every legal case being heard under the Shari'a (p.26-28), while the Chinggisid yasa 'does not appear to have been a fixed written code of law, but rather an evolving body of individual decrees' (p.19-20). The rationale's page for the yasa passage was off by one."},
     "pronatalist-incentives": {"value":null,"sources":[],"rationale":""},
     "property-franchise": {"value":null,"sources":[],"rationale":""},
     "property-fundamental": {"value":null,"sources":[],"rationale":""},
@@ -730,5 +730,15 @@
       ]
     }
   ],
-  "notes": "Gate: the tradition is a historical culture, not a set of political ideas, and the first check (EVENT: a history of a people) was considered. It is audited because the Perso-Islamic mirrors state normative ideas of rule and at least two statements are answerable (rule of two). The thinness is stated honestly: one defining scholarly source (Subtelny 2007) carries all the answers; the Canfield 1991 volume and the Green PDF could not be read. Most of the 614 statements are unanswered because the sources record no position on them."
+  "notes": "Gate: the tradition is a historical culture, not a set of political ideas, and the first check (EVENT: a history of a people) was considered. It is audited because the Perso-Islamic mirrors state normative ideas of rule and at least two statements are answerable (rule of two). The thinness is stated honestly: one defining scholarly source (Subtelny 2007) carries all the answers; the Canfield 1991 volume and the Green PDF could not be read. Most of the 614 statements are unanswered because the sources record no position on them.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 3,
+      "nulled": 0
+    }
+  ]
 }
