@@ -161,7 +161,7 @@
     "cooperative-communities": {"value":null,"rationale":"","sources":[]},
     "corporate-influence": {"value":null,"rationale":"","sources":[]},
     "corporatist-bargaining": {"value":null,"rationale":"","sources":[]},
-    "correct-racial-injustice": {"value":2,"rationale":"Martschukat (s9) says being woke has come to signify a willingness to fight discrimination and injustice, and the scholarly account (s13) says the term's meaning came to include a commitment to oppose social injustice. Bacon (s10) lists reparations for slavery among the views on the left that critics call woke.","sources":["s9","s10","s13"]},
+    "correct-racial-injustice": {"value":1,"sources":["s10"],"rationale":"The list of views critics call woke says Black Americans deserve reparations to make up for slavery and post-slavery discrimination: a correction of historical racial injustice, stated flatly within an informal list, so agree but not strongly. The general description of the term as a commitment to oppose injustice does not settle the specific claim about historical injustice, and is not cited for it."},
     "country-wealth-only-from-land": {"value":null,"rationale":"","sources":[]},
     "courts-bound-by-majority": {"value":null,"rationale":"","sources":[]},
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
@@ -193,7 +193,7 @@
     "direct-election-head-of-state": {"value":null,"rationale":"","sources":[]},
     "direct-votes": {"value":null,"rationale":"","sources":[]},
     "discourage-race-mixing": {"value":null,"rationale":"","sources":[]},
-    "disparate-impact-discrimination": {"value":1,"rationale":"Bacon (s10) says that a racial or gender disparity in representation is evidence of discrimination even where no overt acts are visible; it treats disparity as evidence, not as sufficient in itself.","sources":["s10"]},
+    "disparate-impact-discrimination": {"value":null,"sources":[],"rationale":""},
     "disputed-territory-plebiscite": {"value":null,"rationale":"","sources":[]},
     "distinct-gender-roles": {"value":null,"rationale":"","sources":[]},
     "distribute-by-need": {"value":null,"rationale":"","sources":[]},
@@ -424,7 +424,7 @@
     "party-controls-media": {"value":null,"rationale":"","sources":[]},
     "party-discipline-binding": {"value":null,"rationale":"","sources":[]},
     "party-own-road": {"value":null,"rationale":"","sources":[]},
-    "patriarchy-structural": {"value":2,"rationale":"Bacon (s10) lists \"Women suffer from systemic sexism\" among the ten views on the left that critics call woke.","sources":["s10"]},
+    "patriarchy-structural": {"value":1,"sources":["s10"],"rationale":"The list of views critics call woke says white men are especially advantaged in American society and that women suffer from systemic sexism. These are flat claims inside an informal list, not stated forcefully, so agree at 1; the list does not name institutions as the source of the advantage."},
     "patriotic-education": {"value":null,"rationale":"","sources":[]},
     "patriotism-serves-workers": {"value":null,"rationale":"","sources":[]},
     "pay-for-effort": {"value":null,"rationale":"","sources":[]},
@@ -575,7 +575,7 @@
     "single-official-language": {"value":null,"rationale":"","sources":[]},
     "single-unit-for-people": {"value":null,"rationale":"","sources":[]},
     "slavery-not-civil-war-cause": {"value":null,"rationale":"","sources":[]},
-    "slavery-reparations": {"value":2,"rationale":"Bacon (s10) lists \"Black Americans deserve reparations to make up for slavery and post-slavery racial discrimination\" among the ten views on the left that critics call woke.","sources":["s10"]},
+    "slavery-reparations": {"value":1,"sources":["s10"],"rationale":"The list of views critics call woke says Black Americans deserve reparations to make up for slavery and post-slavery discrimination. It does not name governments as the payers or descendants as the recipients, and it states the claim flatly inside an informal list, so agree at 1 rather than strongly."},
     "small-step-social-reform": {"value":null,"rationale":"","sources":[]},
     "smash-state-machine": {"value":null,"rationale":"","sources":[]},
     "social-market-economy": {"value":null,"rationale":"","sources":[]},
@@ -705,5 +705,15 @@
       "note": "A list of the left-leaning views that critics call woke, with the polling behind them."
     }
   ],
-  "notes": "Key work withdrawn: no defining source quotes the title 'Remaining Awake Through a Great Revolution' together with woke, so the MLK speech (primary, s8) is not tied and was dropped. Critics' texts (Al Gharbi's We Have Never Been Woke, BDM's The Abyss of the Woke Cultural Revolution, Neiman) are not used for answers; the Al Gharbi copies saved hold only the catalogue page and the book's introduction. Four statements have stated answers from the defining sources; the rest are null after topic searches of the saved defining sources (s1, s2, s9, s10, s11, s12, s13)."
+  "notes": "Key work withdrawn: no defining source quotes the title 'Remaining Awake Through a Great Revolution' together with woke, so the MLK speech (primary, s8) is not tied and was dropped. Critics' texts (Al Gharbi's We Have Never Been Woke, BDM's The Abyss of the Woke Cultural Revolution, Neiman) are not used for answers; the Al Gharbi copies saved hold only the catalogue page and the book's introduction. Four statements have stated answers from the defining sources; the rest are null after topic searches of the saved defining sources (s1, s2, s9, s10, s11, s12, s13).",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 0,
+      "changed": 3,
+      "nulled": 1
+    }
+  ]
 }
