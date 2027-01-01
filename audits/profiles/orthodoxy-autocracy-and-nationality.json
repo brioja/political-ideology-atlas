@@ -148,7 +148,7 @@
     "competition-drives-progress": {"value":null,"sources":[],"rationale":""},
     "confederal-coordination": {"value":null,"sources":[],"rationale":""},
     "conscription": {"value":null,"sources":[],"rationale":""},
-    "consent-of-governed": {"value":-1,"rationale":"The sources ground legitimate rule in Orthodoxy, autocracy and the dynasty, and Ilyin describes the people as submissive and devoted to the autocrat; consent as the basis of legitimacy is not part of the doctrine.","sources":["s1","s2"]},
+    "consent-of-governed": {"value":0,"sources":["s2"],"rationale":"Ilyin says the Russian ruler was summoned by the people and is the people's stavlennik, which leans toward consent as the origin of authority; the same passage says the people are submissive and devoted to the autocrat, so the source leans both ways."},
     "constituent-assembly": {"value":null,"sources":[],"rationale":""},
     "constitution-recognises-indigenous-nations": {"value":null,"sources":[],"rationale":""},
     "constitutional-jury-trial": {"value":null,"sources":[],"rationale":""},
@@ -374,7 +374,7 @@
     "monarchy-legitimate": {"value":-2,"rationale":"Sources name absolute monarchy as central: s1 says \"Autocracy, or absolute monarchy, involved the conviction\" of enlightened tsarist leadership, and s6 quotes Uvarov that \"Самодержавие представляет главное условие политического существования России\", which rules out a merely ceremonial head.","sources":["s1","s6"]},
     "money-backed-by-precious-metals": {"value":null,"sources":[],"rationale":""},
     "moral-incentives": {"value":null,"sources":[],"rationale":""},
-    "morality-needs-religion": {"value":1,"rationale":"The Encyclopedia of Russian History says the Orthodox faith formed the foundation of Russian ethical life; it does not state the general claim that every society needs religion to sustain morals.","sources":["s1"]},
+    "morality-needs-religion": {"value":1,"sources":["s1","s2"],"rationale":"The Encyclopedia says the Orthodox faith was the foundation of Russian ethical life, and Ilyin quotes Uvarov that a people without love of its ancestral faith must perish; the sources speak of Russia, not of every society's need for religion."},
     "more-religion-public": {"value":2,"rationale":"Orthodoxy is one of the doctrine's three pillars, the Encyclopedia of Russian History calls it the foundation of Russian spiritual, ethical and cultural life, and Ilyin records Uvarov's pairing of the throne and the church.","sources":["s1","s2"]},
     "multinational-federation": {"value":null,"sources":[],"rationale":""},
     "multipolar-world": {"value":null,"sources":[],"rationale":""},
@@ -382,7 +382,7 @@
     "municipal-property": {"value":null,"sources":[],"rationale":""},
     "mutual-intelligibility-defines-language": {"value":null,"sources":[],"rationale":""},
     "nation-first": {"value":null,"sources":[],"rationale":""},
-    "national-church-status": {"value":1,"rationale":"The Encyclopedia of Russian History makes Orthodoxy one of the three pillars and a unifying factor in the nation; the sources give the church a central role but do not describe a special legal status over other faiths.","sources":["s1"]},
+    "national-church-status": {"value":null,"sources":[],"rationale":""},
     "national-cultural-autonomy": {"value":-1,"rationale":"Kiselev says Uvarov cared \"о водворении русского просвещения\" on the borderlands, and Shaposhnikov quotes Uvarov on the \"слияния всех местных патриотизмов в один общий патриотизм\", which cuts against separate local cultural spheres.","sources":["s6","s7"]},
     "national-law-over-international": {"value":null,"sources":[],"rationale":""},
     "national-mission": {"value":null,"sources":[],"rationale":""},
@@ -523,7 +523,7 @@
     "religious-dress-in-state": {"value":null,"sources":[],"rationale":""},
     "religious-equal-recognition": {"value":null,"sources":[],"rationale":""},
     "religious-exemptions": {"value":null,"sources":[],"rationale":""},
-    "religious-nation": {"value":1,"rationale":"The Encyclopedia of Russian History says Orthodoxy has always been a unifying factor in the nation; it also says Russianness revolved around loyalty to the autocrat, so religion is one element, not the whole definition.","sources":["s1"]},
+    "religious-nation": {"value":0,"sources":["s1"],"rationale":"The Encyclopedia says Orthodoxy has always been a unifying factor in the nation, but also that Russianness, even for Baltic Germans or Poles, revolved around loyalty to the autocrat rather than religion; the sources lean both ways."},
     "religious-offensive-war": {"value":null,"sources":[],"rationale":""},
     "remove-indigenous-peoples": {"value":null,"sources":[],"rationale":""},
     "remove-other-ethnic-groups-from-country": {"value":null,"sources":[],"rationale":""},
@@ -635,7 +635,7 @@
     "term-limits": {"value":null,"sources":[],"rationale":""},
     "territorial-expansion": {"value":null,"sources":[],"rationale":""},
     "torture-always-illegal": {"value":null,"sources":[],"rationale":""},
-    "total-state": {"value":1,"rationale":"The Encyclopedia of Russian History says Uvarov believed the state should define, guide and impose national values on a passive population; this is direction of culture, not of every area of life.","sources":["s1"]},
+    "total-state": {"value":1,"sources":["s6","s1"],"rationale":"Kiselev says that under the ministry's circulars officials began to manage everything from the economy to science and education; the Encyclopedia says Uvarov wanted the state to define, guide and impose national values, so the state's direction reaches beyond culture alone."},
     "totalitarianisms-equivalent": {"value":null,"sources":[],"rationale":""},
     "trade-labor-env-standards": {"value":null,"sources":[],"rationale":""},
     "trade-surplus": {"value":null,"sources":[],"rationale":""},
@@ -754,6 +754,16 @@
           "how": "searched for the 1833 circular; no full text found online"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 41,
+      "changed": 4,
+      "nulled": 1
     }
   ]
 }
