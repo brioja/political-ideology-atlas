@@ -490,7 +490,7 @@
     "reinterpret-religion": {"value":null,"sources":[],"rationale":""},
     "religion-from-peoples-character": {"value":null,"sources":[],"rationale":""},
     "religion-illusion": {"value":null,"sources":[],"rationale":""},
-    "religion-oppresses-women": {"value":1,"rationale":"Evteeva says the Bible \"played a pivotal role in firmly establishing misogynistic beliefs within society\", but frames this as a cause of beliefs rather than of women's oppression as such.","sources":["s2"]},
+    "religion-oppresses-women": {"value":null,"sources":[],"rationale":""},
     "religions-one-truth": {"value":null,"sources":[],"rationale":""},
     "religious-dress-in-state": {"value":null,"sources":[],"rationale":""},
     "religious-equal-recognition": {"value":null,"sources":[],"rationale":""},
@@ -551,7 +551,7 @@
     "separate-church-state": {"value":null,"sources":[],"rationale":""},
     "separated-powers": {"value":null,"sources":[],"rationale":""},
     "settler-state-colonial": {"value":null,"sources":[],"rationale":""},
-    "sex-ed-in-schools": {"value":1,"rationale":"Evteeva counts limits on \"comprehensive sexual education\" among restrictions that \"encroaches upon women's autonomy\"; the source does not address school curricula directly.","sources":["s2"]},
+    "sex-ed-in-schools": {"value":null,"sources":[],"rationale":""},
     "sex-socially-constructed": {"value":null,"sources":[],"rationale":""},
     "shared-human-nature": {"value":null,"sources":[],"rationale":""},
     "shared-marital-authority": {"value":null,"rationale":"","sources":[]},
@@ -611,7 +611,7 @@
     "totalitarianisms-equivalent": {"value":null,"sources":[],"rationale":""},
     "trade-labor-env-standards": {"value":null,"sources":[],"rationale":""},
     "trade-surplus": {"value":null,"sources":[],"rationale":""},
-    "traditional-family": {"value":-2,"rationale":"Evteeva calls the promotion of patriarchal family structures \"deeply troubling\" and says it \"serves to reinforce existing gender norms\"; she adds that \"these ideologies justify male authority and control within the family\".","sources":["s2"]},
+    "traditional-family": {"value":-1,"sources":["s2"],"rationale":"Evteeva calls the promotion of patriarchal family structures deeply troubling and says they reinforce existing gender norms. The passage targets patriarchal family structures, not traditional family structures as such, so the disagreement is milder than strong."},
     "treaties-binding": {"value":null,"sources":[],"rationale":""},
     "troops-home-from-abroad": {"value":null,"sources":[],"rationale":""},
     "turn-back-illegal-migrants": {"value":null,"sources":[],"rationale":""},
@@ -766,5 +766,15 @@
       ]
     }
   ],
-  "notes": "Searched every theme of the statements file against s1, s2 and the s3 abstract. Most statements (economy, ecology, technology, state and government, military, most culture and globalism items) are not addressed by the defining sources and are left null. Bearman & Amrhein's chapter was read only as a publisher abstract, so its positions are not used beyond the abstract. No Wikipedia article for the lead author was found, so no key figure is listed. Pheterson 1986 and Szymanski et al. 2009 were looked for but not used."
+  "notes": "Searched every theme of the statements file against s1, s2 and the s3 abstract. Most statements (economy, ecology, technology, state and government, military, most culture and globalism items) are not addressed by the defining sources and are left null. Bearman & Amrhein's chapter was read only as a publisher abstract, so its positions are not used beyond the abstract. No Wikipedia article for the lead author was found, so no key figure is listed. Pheterson 1986 and Szymanski et al. 2009 were looked for but not used.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 6,
+      "changed": 1,
+      "nulled": 2
+    }
+  ]
 }
