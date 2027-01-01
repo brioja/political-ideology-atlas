@@ -159,7 +159,7 @@
     "cut-consumption-tax": {"value":null,"sources":[],"rationale":""},
     "death-penalty": {"value":null,"sources":[],"rationale":""},
     "decent-living-guarantee": {"value":null,"sources":[],"rationale":""},
-    "decide-locally": {"value":2,"rationale":"Gandhi's village swaraj would make \"each village self-governing and self-contained\" (s2, p.1); the Study Team on Panchayati Raj names \"Democratic Decentralisation\" as the answer that became Panchayati Raj (s3, ch. 1 intro, line 570, paraphrased); the 73rd Amendment gives the Gram Sabha powers \"at the village level\" (s1, Art. 243A).","sources":["s2","s3","s1"]},
+    "decide-locally": {"value":2,"sources":["s2","s1"],"rationale":"Gandhi's village swaraj makes every village 'a republic or Panchayat having full powers' (s2, pp. 3-4). The 73rd Amendment lets a Gram Sabha exercise powers at the village level only as the state legislature provides by law (s1, Art. 243A)."},
     "defeat-communism": {"value":null,"sources":[],"rationale":""},
     "defeat-own-government-war": {"value":null,"sources":[],"rationale":""},
     "defend-planned-state": {"value":null,"sources":[],"rationale":""},
@@ -331,7 +331,7 @@
     "limit-guns": {"value":null,"sources":[],"rationale":""},
     "limit-population": {"value":null,"sources":[],"rationale":""},
     "local-essentials-public": {"value":null,"sources":[],"rationale":""},
-    "local-production": {"value":1,"rationale":"Gandhi describes a village that is \"a complete republic, independent of its neighbours for its own vital wants\" (s2), which implies goods made close to where they are used; the source does not address goods in general, so +1.","sources":["s2"]},
+    "local-production": {"value":1,"sources":["s2"],"rationale":"Gandhi's village is to be independent of its neighbours for its vital wants but interdependent for many others, and to concentrate on manufacturing mainly for use; mass industrialisation is rejected (s2, pp. 4-5 and 10-11). The source does not say most goods in general are made where they are used, so +1."},
     "local-veto-new-housing": {"value":null,"sources":[],"rationale":""},
     "long-naturalization-wait": {"value":null,"sources":[],"rationale":""},
     "majority-settlement": {"value":null,"sources":[],"rationale":""},
@@ -783,6 +783,16 @@
           "where": "Recommendations of the Congress Village Panchayat Committee, quoted in Malaviya, p. 273, file line 19826"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
