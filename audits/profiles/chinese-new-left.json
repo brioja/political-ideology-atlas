@@ -240,7 +240,7 @@
     "free-basic-services-for-all": {"value":null,"rationale":"","sources":[]},
     "free-economic-experiment": {"value":null,"rationale":"","sources":[]},
     "free-public-college": {"value":null,"rationale":"","sources":[]},
-    "free-trade": {"value":-1,"rationale":"Li He: the New Left's stance is a \"struggle against prevalent neoliberal practices in the name of market efficiency and globalisation.\"","sources":["s12"]},
+    "free-trade": {"value":null,"sources":[],"rationale":""},
     "free-trade-promotes-peace": {"value":null,"rationale":"","sources":[]},
     "freedom-as-non-domination": {"value":null,"rationale":"","sources":[]},
     "freedom-is-self-government-of-desire": {"value":null,"rationale":"","sources":[]},
@@ -290,7 +290,7 @@
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
     "initiating-nondefensive-force-unjustified": {"value":null,"rationale":"","sources":[]},
-    "institutions-fit-civilization": {"value":1,"rationale":"Carter reports the New Left's main quarrel with liberals is their uncritical appropriation of values and institutions specific to the West.","sources":["s11"]},
+    "institutions-fit-civilization": {"value":1,"sources":["s9"],"rationale":"The Wayback copy of the Journal of Contemporary China article says Wang Shaoguang and Gan Yang suggest that democracy and other Western values and institutions are exclusively Western, and that non-Western civilizations adopting them would fail; Carter's account of the New Left's quarrel with liberals is about uncritical appropriation of Western institutions, not their unsuitability."},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":null,"rationale":"","sources":[]},
     "internal-colonialism": {"value":null,"rationale":"","sources":[]},
@@ -451,7 +451,7 @@
     "promulgated-standing-laws": {"value":null,"rationale":"","sources":[]},
     "pronatalist-incentives": {"value":null,"rationale":"","sources":[]},
     "property-franchise": {"value":null,"rationale":"","sources":[]},
-    "property-fundamental": {"value":-1,"rationale":"Li He: the New Left opposed the Property Law's affirmation of private property; Gong Xiantian's letter \"accuses the Property Law of violating China’s Constitution.\"","sources":["s12"]},
+    "property-fundamental": {"value":-1,"sources":["s12"],"rationale":"Li He reports that Gong Xiantian's letter called the draft Property Law unconstitutional for giving state, collective and private ownership equal status, and that the New Left was critical of selling off state enterprises, which it said benefited a small group of wealthy people."},
     "property-sabotage-justified": {"value":null,"rationale":"","sources":[]},
     "property-serves-common-good": {"value":null,"rationale":"","sources":[]},
     "proportional-representation": {"value":null,"rationale":"","sources":[]},
@@ -701,6 +701,14 @@
       "reviewer": "claude-sonnet-5-5",
       "reviewedAt": "2026-11-25",
       "nulled": 145
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 3,
+      "changed": 2,
+      "nulled": 1
     }
   ],
   "passes": [
