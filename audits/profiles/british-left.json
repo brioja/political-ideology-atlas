@@ -90,7 +90,7 @@
     "civilians-legitimate-targets": {"value":null,"sources":[],"rationale":""},
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
     "civilizing-tutelage": {"value":null,"sources":[],"rationale":""},
-    "class-collaboration": {"value":0,"rationale":"Meehan (1960) records a split: \"The Left Wing differs from the bulk of the British Labour movement in the stress which it places upon particular aspects of socialist doctrines\", and its stress is on the class struggle. The sources document two emphases, so 0.","sources":["s3"]},
+    "class-collaboration": {"value":-1,"sources":["s3"],"rationale":"Meehan (1960) presents the class struggle as the frame of British socialism's domestic politics and as continuing under capitalism. Its contrast between the Left Wing and the bulk of Labour is about how much stress each places on class struggle, not a statement that partnership should come first, so no passage leans toward the statement and the answer is disagreement, not a split."},
     "class-struggle-history": {"value":null,"sources":[],"rationale":""},
     "class-struggle-under-socialism": {"value":-2,"rationale":"Meehan (1960), on the Left Wing: \"A socialist victory, on the other hand, would end the class struggle\", and \"Capitalism is of course held responsible for the continuation of the class struggle in Britain and elsewhere.\"","sources":["s3"]},
     "clerical-rule": {"value":null,"sources":[],"rationale":""},
@@ -404,7 +404,7 @@
     "politics-spiritual-struggle": {"value":null,"sources":[],"rationale":""},
     "pollution-taxes": {"value":null,"sources":[],"rationale":""},
     "pollution-tort-liability": {"value":null,"sources":[],"rationale":""},
-    "pool-sovereignty": {"value":1,"rationale":"Meehan (1960) quotes Attlee's description of the Labour Party: \"It aims at the subordination of national sovereignty to world loyalty\". This favours a supranational aim, but Attlee does not name a pooling union, so 1.","sources":["s3"]},
+    "pool-sovereignty": {"value":0,"sources":["s3"],"rationale":"Meehan (1960) describes the Left Wing as welcoming a Western Union, on socialist terms, while British Labour and Conservative leaders were reluctant to unite Britain closely with the Continent. The two passages lean opposite ways on a European union, so the documented middle is 0; the Attlee 'world loyalty' line names no union and is no basis for agreement."},
     "population-causes-poverty": {"value":null,"sources":[],"rationale":""},
     "population-transfer": {"value":null,"sources":[],"rationale":""},
     "positive-liberty": {"value":null,"sources":[],"rationale":""},
@@ -605,7 +605,7 @@
     "unlimited-reelection": {"value":null,"sources":[],"rationale":""},
     "unpaid-domestic-work-exploitation": {"value":null,"sources":[],"rationale":""},
     "unreligious-rulers-fought": {"value":null,"sources":[],"rationale":""},
-    "vanguard-party": {"value":-1,"rationale":"Meehan (1960): \"It relies upon mass organization and the democratic voting process, rather than direct action and the carefully disciplined revolutionary elite.\" This describes the mainstream's method, not a stated view on whether workers need a vanguard, so value -1.","sources":["s3"]},
+    "vanguard-party": {"value":0,"sources":["s3","s1"],"rationale":"Meehan (1960) says British socialism relies on mass organisation rather than a disciplined revolutionary elite, while Williams (1965) reports the Left proposing a principled socialist party of committed militants. The two lean opposite ways on a committed party leading workers, so the documented middle is 0."},
     "voluntary-union-payments-at-work": {"value":null,"sources":[],"rationale":""},
     "vote-at-sixteen": {"value":null,"sources":[],"rationale":""},
     "vote-delegation": {"value":null,"sources":[],"rationale":""},
@@ -633,7 +633,7 @@
     "workers-anti-imperialist-capitalist-alliance": {"value":null,"sources":[],"rationale":""},
     "workers-councils": {"value":null,"sources":[],"rationale":""},
     "workers-nation": {"value":-2,"rationale":"Williams (1965): the working-class movement \"can be frequently limited, or even corrupted, by nationalism\". Meehan (1960): \"The triumph of world socialism becomes an article of faith for British socialists.\"","sources":["s1","s3"]},
-    "workers-own-party": {"value":1,"rationale":"Williams (1965): \"Even when, in subsequent decades, the Labour Party had been accepted as the political instrument of the trade unions\". Williams does not say workers should have a party of their own, so value 1.","sources":["s1"]},
+    "workers-own-party": {"value":1,"sources":["s1"],"rationale":"Williams (1965) says the demand for a political initiative by the unions won in practical terms, with Labour accepted as their political instrument, though trade-union opinion on that role stayed divided. He does not state a view on whether workers should have their own party, so 1 is a mild agreement."},
     "workers-parties-campaign-reforms": {"value":null,"sources":[],"rationale":""},
     "workplace-democracy": {"value":null,"sources":[],"rationale":""},
     "world-economy-extracts-surplus": {"value":null,"sources":[],"rationale":""},
@@ -664,6 +664,16 @@
       "title": "Eugene J. Meehan, The British Left Wing and Foreign Policy (1960)",
       "url": "https://archive.org/details/britishleftwinga030806mbp",
       "note": "A 1960 study that describes British socialism's gradualist and parliamentary character."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 11,
+      "changed": 4,
+      "nulled": 0
     }
   ]
 }
