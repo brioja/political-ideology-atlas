@@ -26,14 +26,6 @@
       "usedFor": "Defines an established church as the official religion of a country."
     },
     {
-      "id": "s2",
-      "kind": "reference",
-      "title": "Official Religion (Religion and State Project variable, QoG Data)",
-      "author": "Religion and State Project, Bar-Ilan University",
-      "url": "https://datafinder.qog.gu.se/variable/biu_offrel",
-      "usedFor": "Defines an established (official) religion by an explicit constitutional or legal designation."
-    },
-    {
       "id": "s6",
       "kind": "scholarly",
       "title": "Religion and Politics",
@@ -356,7 +348,7 @@
     "municipal-property": {"value":null,"rationale":"","sources":[]},
     "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
     "nation-first": {"value":null,"rationale":"","sources":[]},
-    "national-church-status": {"value":2,"rationale":"A state religion is by definition a church or religion that state law recognises as the country's official one, which gives it a status above other bodies.","sources":["s1","s2"]},
+    "national-church-status": {"value":2,"sources":["s6","s7"],"rationale":"The IEP states that the state must (or at least may) privilege a religious institution or creed, and Miller defends an arrangement in which the state recognises and supports a national church."},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
     "national-law-over-international": {"value":null,"rationale":"","sources":[]},
     "national-mission": {"value":null,"rationale":"","sources":[]},
@@ -490,7 +482,7 @@
     "religion-oppresses-women": {"value":null,"rationale":"","sources":[]},
     "religions-one-truth": {"value":null,"rationale":"","sources":[]},
     "religious-dress-in-state": {"value":null,"rationale":"","sources":[]},
-    "religious-equal-recognition": {"value":-1,"rationale":"Miller defends a single institution recognised as the national church and rejects multi-faith establishment, in which several bodies would receive equal recognition.","sources":["s7"]},
+    "religious-equal-recognition": {"value":-1,"sources":["s7"],"rationale":"Miller defends the possibility of a single institution recognised as the national church, and notes that establishment requires the state to privilege one confession at the expense of others."},
     "religious-exemptions": {"value":null,"rationale":"","sources":[]},
     "religious-nation": {"value":null,"rationale":"","sources":[]},
     "religious-offensive-war": {"value":null,"rationale":"","sources":[]},
@@ -505,7 +497,7 @@
     "resist-oppression-despite-death": {"value":null,"rationale":"","sources":[]},
     "resources-common-ownership": {"value":null,"rationale":"","sources":[]},
     "restore-past-order": {"value":null,"rationale":"","sources":[]},
-    "restrict-conversion": {"value":-1,"rationale":"Miller says people should be free to choose which church to join or to start one without penalty; he does not address legal restrictions on conversion directly.","sources":["s7"]},
+    "restrict-conversion": {"value":-1,"sources":["s7"],"rationale":"Miller says people can rightfully claim the freedom to choose which church to join or to start up, and to suffer no external penalties for those choices; he does not mention conversion laws by name."},
     "restrict-foreign-funding": {"value":null,"rationale":"","sources":[]},
     "restrict-freedoms-for-growth": {"value":null,"rationale":"","sources":[]},
     "restrict-hate-speech": {"value":null,"rationale":"","sources":[]},
@@ -542,7 +534,7 @@
     "self-interest-moral": {"value":null,"rationale":"","sources":[]},
     "self-ownership": {"value":null,"rationale":"","sources":[]},
     "self-reliance-over-aid": {"value":null,"rationale":"","sources":[]},
-    "separate-church-state": {"value":-2,"rationale":"Designating an official religion in law is itself a link between religion and the state, so a state religion could not be true alongside strict separation.","sources":["s1","s2"]},
+    "separate-church-state": {"value":-2,"sources":["s6","s7"],"rationale":"The IEP sets establishment against complete separation of church and state as alternatives, and Miller defends an arrangement in which the state recognises and supports a national church."},
     "separated-powers": {"value":null,"rationale":"","sources":[]},
     "settler-state-colonial": {"value":null,"rationale":"","sources":[]},
     "sex-ed-in-schools": {"value":null,"rationale":"","sources":[]},
@@ -727,6 +719,16 @@
         }
       ],
       "addedAs": "national-church-status"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 5,
+      "changed": 4,
+      "nulled": 0
     }
   ]
 }
