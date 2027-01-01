@@ -114,7 +114,7 @@
     "constituent-assembly": {"value":null,"sources":[],"rationale":""},
     "constitution-recognises-indigenous-nations": {"value":null,"sources":[],"rationale":""},
     "constitutional-jury-trial": {"value":null,"sources":[],"rationale":""},
-    "consumerism-harmful": {"value":-1,"rationale":"Patrick calls avarice \"a deadly sin\" and warns \"Woe unto those who fill themselves with things which are not their own\" (Letter to Coroticus, section 4).","sources":["s2"]},
+    "consumerism-harmful": {"value":1,"sources":["s2"],"rationale":"The Letter to Coroticus calls avarice 'a deadly sin' and warns 'Woe unto those who fill themselves with things which are not their own', so it condemns greed and goods not rightfully one's own. It does not address possessions as such."},
     "cooperative-communities": {"value":null,"sources":[],"rationale":""},
     "corporate-influence": {"value":null,"sources":[],"rationale":""},
     "corporatist-bargaining": {"value":null,"sources":[],"rationale":""},
@@ -567,7 +567,7 @@
     "strong-leader": {"value":null,"sources":[],"rationale":""},
     "student-debt-relief": {"value":null,"sources":[],"rationale":""},
     "students-direct-own-learning": {"value":null,"sources":[],"rationale":""},
-    "subordinate-church-to-state": {"value":-2,"rationale":"Patrick excommunicates the soldiers of King Coroticus and faults the king as one who \"fears not God, nor His priests\", to whom God committed \"greatest, Divine, sublime power\" (Letter to Coroticus, sections 1, 3).","sources":["s2"]},
+    "subordinate-church-to-state": {"value":-2,"sources":["s2"],"rationale":"The Letter to Coroticus faults King Coroticus as one who 'fears not God, nor His priests', to whom God committed 'greatest, Divine, sublime power', and tells the faithful not to take food, drink or alms from his men until they repent. The source does not use the word 'excommunicates'."},
     "suppress-opposition": {"value":null,"sources":[],"rationale":""},
     "surveillance-ok": {"value":null,"sources":[],"rationale":""},
     "targeted-social-spending": {"value":null,"sources":[],"rationale":""},
@@ -639,5 +639,15 @@
   },
   "role": "Romano-British Christian missionary and bishop in Ireland (fifth century)",
   "summary": "Patrick's two surviving Latin writings, the Confessio and the Letter to the Soldiers of Coroticus, present a Christian bishop who credits God with his escape from captivity and his mission to Ireland, and who sets God's gift above his own learning. In the Letter he excommunicates the soldiers of a British king for killing and enslaving newly baptised Christians, and he condemns avarice. The seventh-century hagiographies describe a more combative figure; they are not his own words, and the answers here rest on his writings.",
-  "living": false
+  "living": false,
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 6,
+      "changed": 2,
+      "nulled": 0
+    }
+  ]
 }
