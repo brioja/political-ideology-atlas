@@ -197,7 +197,7 @@
     "extrajudicial-killing": {"value":null,"rationale":"","sources":[]},
     "family-wage": {"value":null,"rationale":"","sources":[]},
     "farm-price-support": {"value":null,"rationale":"","sources":[]},
-    "femininity-compatible-with-feminism": {"value":0,"rationale":"Documented split: Irigaray and Cixous value the feminine (\"écriture féminine\"), while Wittig rejects the category of woman and proposes a \"lesbianization of language\" (Mambrol).","sources":["s6"]},
+    "femininity-compatible-with-feminism": {"value":0,"sources":["s6"],"rationale":"Kristeva favours a concept of femininity taking as many forms as there are women, and Cixous develops “feminine writing”; Irigaray calls woman a masquerade of femininity, and Wittig rejects the category of woman. Irigaray is not shown to value the feminine, so the rationale is corrected."},
     "filial-duty": {"value":null,"rationale":"","sources":[]},
     "financial-transactions-tax": {"value":null,"rationale":"","sources":[]},
     "fiscal-rules-binding": {"value":null,"rationale":"","sources":[]},
@@ -359,7 +359,7 @@
     "no-denominational-politics": {"value":null,"rationale":"","sources":[]},
     "no-duty-to-obey": {"value":null,"rationale":"","sources":[]},
     "no-fault-divorce": {"value":null,"rationale":"","sources":[]},
-    "no-fixed-category-of-women": {"value":2,"rationale":"Mambrol: Kristeva says there is \"no such thing as woman\"; Irigaray refuses to answer \"What is woman?\"; Butler calls \"women\" a contested site of meaning.","sources":["s6"]},
+    "no-fixed-category-of-women": {"value":1,"sources":["s6"],"rationale":"Butler holds it wrong to assume in advance a fixed category of women, and Kristeva favours a concept of femininity taking as many forms as there are women; Riley says naming as a woman can be the precondition for some kinds of solidarity. The sources mix theory of woman with political solidarity, so 1 rather than 2."},
     "no-foreign-bases": {"value":null,"rationale":"","sources":[]},
     "no-land-for-peace": {"value":null,"rationale":"","sources":[]},
     "no-nuclear-weapons-on-territory": {"value":null,"rationale":"","sources":[]},
@@ -590,7 +590,7 @@
     "totalitarianisms-equivalent": {"value":null,"rationale":"","sources":[]},
     "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
-    "traditional-family": {"value":-1,"rationale":"Mambrol: Cixous valorises the mother \"so as to remove her from the patriarchal structures of the family\". The source does not address the family as a foundation of society.","sources":["s6"]},
+    "traditional-family": {"value":null,"sources":[],"rationale":""},
     "treaties-binding": {"value":null,"rationale":"","sources":[]},
     "troops-home-from-abroad": {"value":null,"rationale":"","sources":[]},
     "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
@@ -672,6 +672,14 @@
       "reviewedAt": "2026-12-18",
       "answered": 0,
       "nulls": 14
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 7,
+      "changed": 2,
+      "nulled": 1
     }
   ],
   "passes": [
