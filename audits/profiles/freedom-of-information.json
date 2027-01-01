@@ -423,7 +423,7 @@
     "online-anonymity": {"value":null,"sources":[],"rationale":""},
     "online-participation": {"value":null,"sources":[],"rationale":""},
     "open-borders": {"value":null,"sources":[],"rationale":""},
-    "open-government-data": {"value":1,"rationale":"ARTICLE 19 lists among the minimum categories a public body must routinely publish \"the content of any decision or policy affecting the public, along with reasons for the decision\" (s1, Principle 2). The statement is one of several publication duties, so the answer is +1.","sources":["s1"]},
+    "open-government-data": {"value":2,"sources":["s1"],"rationale":"ARTICLE 19 states that public bodies should, as a minimum, be under an obligation to routinely publish the content of any decision or policy affecting the public, along with reasons for the decision. That is an explicit obligation, so the answer is +2."},
     "open-lgbt-military-service": {"value":null,"sources":[],"rationale":""},
     "opposition-only-legal-channels": {"value":null,"sources":[],"rationale":""},
     "organic-representation": {"value":null,"sources":[],"rationale":""},
@@ -816,5 +816,15 @@
       ]
     }
   ],
-  "notes": "Sources searched: Wikipedia (lead and redirects; redirects are the aliases the prompt lists); ARTICLE 19 principles (s1); Mendel's UNESCO survey (s2); UNGA resolution 59(I) (s3); UN Rule of Law page (s4); Dogra (s5); Stefanick (s6); IFLA/FAIFE report via ERIC (s7). Every statement in the bank was scanned for FOI topics; only public-access-to-information and open-government-data are answered. Left open: publish-international-agreements, surveillance-ok, unbreakable-encryption, online-anonymity, anonymous-payments, party-controls-media, public-service-media, press-owned-by-wealth. Books set aside as outside the subject's tenets: FBI FOIA manual and Tesla FOI release (agency procedure); Congressional FOI hearings and the 1978 state compilation (legislative debate); DTIC and National Research Council public-release reports (security review of publications); Canadian ATIA register; USCC report on China's information disclosure (government commission account); 1999 consumer and investor hearing. Key figure: none. Toby Mendel wrote the ARTICLE 19 principles, but the sources present him as author of a standard, not as originator of the subject's thought, and the cache has no English Wikipedia article on him."
+  "notes": "Sources searched: Wikipedia (lead and redirects; redirects are the aliases the prompt lists); ARTICLE 19 principles (s1); Mendel's UNESCO survey (s2); UNGA resolution 59(I) (s3); UN Rule of Law page (s4); Dogra (s5); Stefanick (s6); IFLA/FAIFE report via ERIC (s7). Every statement in the bank was scanned for FOI topics; only public-access-to-information and open-government-data are answered. Left open: publish-international-agreements, surveillance-ok, unbreakable-encryption, online-anonymity, anonymous-payments, party-controls-media, public-service-media, press-owned-by-wealth. Books set aside as outside the subject's tenets: FBI FOIA manual and Tesla FOI release (agency procedure); Congressional FOI hearings and the 1978 state compilation (legislative debate); DTIC and National Research Council public-release reports (security review of publications); Canadian ATIA register; USCC report on China's information disclosure (government commission account); 1999 consumer and investor hearing. Key figure: none. Toby Mendel wrote the ARTICLE 19 principles, but the sources present him as author of a standard, not as originator of the subject's thought, and the cache has no English Wikipedia article on him.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 1,
+      "changed": 1,
+      "nulled": 0
+    }
+  ]
 }
