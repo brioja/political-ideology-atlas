@@ -170,7 +170,7 @@
     "educated-out-of-touch": {"value":null,"sources":[],"rationale":""},
     "elective-rulers": {"value":null,"sources":[],"rationale":""},
     "elite-replacement": {"value":null,"sources":[],"rationale":""},
-    "emergency-suspend-protections": {"value":1,"rationale":"Leal Buitrago: \"los métodos psicológicos, como la persecución, el hostigamiento, la detención arbitraria, la tortura y la desaparición, fueron prioritarios en esta guerra\" against internal enemies; the source describes practice, not a stated legal rule about emergencies.","sources":["s2"]},
+    "emergency-suspend-protections": {"value":1,"sources":["s2","s3"],"rationale":"The sources describe the doctrine's counterinsurgency against the internal enemy as prioritising arbitrary detention and torture, and as usually accompanied by states of exception under which norms curbed rights. They describe practice rather than a stated rule on emergencies, so 1 rather than 2."},
     "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
     "end-colonial-rule": {"value":null,"sources":[],"rationale":""},
@@ -398,7 +398,7 @@
     "political-borders-follow-ecosystems": {"value":null,"sources":[],"rationale":""},
     "political-decisions-consensus": {"value":null,"sources":[],"rationale":""},
     "political-elite-corrupt": {"value":null,"sources":[],"rationale":""},
-    "political-violence-legitimate": {"value":1,"rationale":"Leal Buitrago: the doctrine's coups justified \"la instauración del terrorismo de Estado como sistema de acción política\" — endorses state violence, but the statement is general and the source does not address non-state violence.","sources":["s2"]},
+    "political-violence-legitimate": {"value":0,"sources":["s2"],"rationale":"The sources justify the coup and state terrorism as a system of political action, but describe revolutionary war as an aggression to be defeated; they lean opposite ways on violence as a means of political goals, so 0. The earlier 1 extended state violence to violence in general."},
     "politics-spiritual-struggle": {"value":null,"sources":[],"rationale":""},
     "pollution-taxes": {"value":null,"sources":[],"rationale":""},
     "pollution-tort-liability": {"value":null,"sources":[],"rationale":""},
@@ -706,5 +706,15 @@
       ]
     }
   ],
-  "notes": "Scope: the entry's own Wikipedia article covers national security in general (a state's security and defence as a government duty). The sources tie an ideology to the Cold War Latin American National Security Doctrine only, so the profile represents that strand. Golbery do Couto e Silva was considered as key figure; the saved texts name him with a misspelling ('Cauto') in the Sala review and only one passage gives the correct surname with the doctrine, so no key figure is listed. The key work's title is given in short form ('El terrorismo de Estado'); the full title is 'El terrorismo de Estado. La Doctrina de la Seguridad Nacional en el Cono Sur' (Tapia Valdés 1980). Statements: answered only where a defining source states a position; the rest are null, after theme searches of the two defining texts and Velásquez Rivera, not a separate search per statement. Colour is a guess (no documented flag or party colour found)."
+  "notes": "Scope: the entry's own Wikipedia article covers national security in general (a state's security and defence as a government duty). The sources tie an ideology to the Cold War Latin American National Security Doctrine only, so the profile represents that strand. Golbery do Couto e Silva was considered as key figure; the saved texts name him with a misspelling ('Cauto') in the Sala review and only one passage gives the correct surname with the doctrine, so no key figure is listed. The key work's title is given in short form ('El terrorismo de Estado'); the full title is 'El terrorismo de Estado. La Doctrina de la Seguridad Nacional en el Cono Sur' (Tapia Valdés 1980). Statements: answered only where a defining source states a position; the rest are null, after theme searches of the two defining texts and Velásquez Rivera, not a separate search per statement. Colour is a guess (no documented flag or party colour found).",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 9,
+      "changed": 2,
+      "nulled": 0
+    }
+  ]
 }
