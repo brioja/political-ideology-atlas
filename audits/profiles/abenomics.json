@@ -74,7 +74,7 @@
     "assisted-dying": {"value":null,"sources":[],"rationale":""},
     "automate-paid-work": {"value":null,"sources":[],"rationale":""},
     "automation-leaves-most-without-work": {"value":null,"sources":[],"rationale":""},
-    "avoid-deficit-stimulus": {"value":-2,"rationale":"Abenomics' flexible fiscal policy was fiscal expansion to stimulate the economy: Hoshi and Lipscy write that \"'Flexible' fiscal policy meant that the government pursued fiscal expansion to stimulate the economy\" (s2), and the government's own explainer records a stimulus package and a supplementary budget of 10 trillion yen (s1).","sources":["s2","s1"]},
+    "avoid-deficit-stimulus": {"value":-2,"sources":["s2","s1"],"rationale":"Hoshi and Lipscy write that 'flexible' fiscal policy meant fiscal expansion to stimulate the economy. The government's explainer records a stimulus package with an additional budget of 10 trillion yen."},
     "ban-alcohol-sales": {"value":null,"sources":[],"rationale":""},
     "ban-cartels": {"value":null,"sources":[],"rationale":""},
     "ban-cattle-slaughter": {"value":null,"sources":[],"rationale":""},
@@ -209,7 +209,7 @@
     "experts-over-public": {"value":null,"sources":[],"rationale":""},
     "extrajudicial-killing": {"value":null,"sources":[],"rationale":""},
     "family-wage": {"value":null,"sources":[],"rationale":""},
-    "farm-price-support": {"value":-1,"rationale":"Borderline: the CFR describes a reform programme \"including slashing business regulations, liberalizing the labor market and agricultural sector\" (s3), i.e. removing state protection from farming. No source names price support itself, so this is -1 with that caveat.","sources":["s3"]},
+    "farm-price-support": {"value":null,"sources":[],"rationale":""},
     "femininity-compatible-with-feminism": {"value":null,"sources":[],"rationale":""},
     "filial-duty": {"value":null,"sources":[],"rationale":""},
     "financial-transactions-tax": {"value":null,"sources":[],"rationale":""},
@@ -221,7 +221,7 @@
     "foreign-partition-plot": {"value":null,"sources":[],"rationale":""},
     "foreign-policy-non-interference": {"value":null,"sources":[],"rationale":""},
     "foreign-residents-local-vote": {"value":null,"sources":[],"rationale":""},
-    "foreign-takeover-block": {"value":-1,"rationale":"The explainer lists \"Promote inbound direct investment\" among its measures (s1). It promotes inward investment, which opposes blocking foreign takeovers; the sources do not address strategic-industry blocking directly, hence -1.","sources":["s1"]},
+    "foreign-takeover-block": {"value":null,"sources":[],"rationale":""},
     "former-empire-equal-treatment": {"value":null,"sources":[],"rationale":""},
     "four-day-week": {"value":null,"sources":[],"rationale":""},
     "free-basic-services-for-all": {"value":null,"sources":[],"rationale":""},
@@ -320,7 +320,7 @@
     "mandatory-environmental-reporting": {"value":null,"sources":[],"rationale":""},
     "mandatory-sentences": {"value":null,"sources":[],"rationale":""},
     "market-under-party-rule": {"value":null,"sources":[],"rationale":""},
-    "markets-allocate-better": {"value":1,"rationale":"The government's growth strategy starts from the market: \"Fully unleash the power of the private sector by stimulating private investment and refocusing human resources\" (s1). A preference for private over state allocation is stated; no comparative claim is made, hence +1.","sources":["s1"]},
+    "markets-allocate-better": {"value":1,"sources":["s1"],"rationale":"The programme says opening infrastructure development and operation to private companies 'will raise the efficiency of infrastructure management', and it aims to fully unleash the power of the private sector. That is a pro-private-provision position, stated without a comparison to the state."},
     "martyrs-honoured": {"value":null,"sources":[],"rationale":""},
     "mass-culture-pacifies": {"value":null,"sources":[],"rationale":""},
     "material-conditions-drive-history": {"value":null,"sources":[],"rationale":""},
@@ -448,7 +448,7 @@
     "public-access-to-information": {"value":null,"sources":[],"rationale":""},
     "public-money-creation": {"value":null,"sources":[],"rationale":""},
     "public-natural-resources": {"value":null,"sources":[],"rationale":""},
-    "public-ownership": {"value":-1,"rationale":"The government states it will open infrastructure that \"has been dominated by the public sector\" to private operation: \"Drastically open-up infrastructure development and operation, which has been dominated by the public sector\" (s1). This opposes public ownership of infrastructure but does not address major industries generally, hence -1.","sources":["s1"]},
+    "public-ownership": {"value":null,"sources":[],"rationale":""},
     "public-service-media": {"value":null,"sources":[],"rationale":""},
     "publish-international-agreements": {"value":null,"sources":[],"rationale":""},
     "punish-blasphemy": {"value":null,"sources":[],"rationale":""},
@@ -687,6 +687,16 @@
           "where": "imf-org Japan's Three Arrows, 'Abenomics: Changing Minds'"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 6,
+      "changed": 2,
+      "nulled": 3
     }
   ]
 }
