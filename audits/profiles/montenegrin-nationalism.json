@@ -329,7 +329,7 @@
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
-    "mutual-intelligibility-defines-language": {"value":-1,"rationale":"The nationalist linguists present Montenegrin as a language separate from Serbian, and Đurović's claim is that Serbs cannot follow Montenegrin writers without a dictionary; Jovanović records mutual intelligibility as the view of other linguists, which the nationalists reject.","sources":["s7"]},
+    "mutual-intelligibility-defines-language": {"value":-1,"sources":["s7"],"rationale":"Jovanović describes the nationalist discourse as treating it as natural that a state has its own language, a criterion other than mutual intelligibility, and the nationalist linguists present Montenegrin as significantly different from Serbian, claiming Serbs cannot understand its writers without a dictionary; this leans against the statement, so -1."},
     "nation-first": {"value":null,"rationale":"","sources":[]},
     "national-church-status": {"value":null,"rationale":"","sources":[]},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
@@ -651,6 +651,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-11",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 5,
+      "changed": 1,
+      "nulled": 0
     }
   ],
   "passes": [
