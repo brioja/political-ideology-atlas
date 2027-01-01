@@ -201,7 +201,7 @@
     "dense-cities": {"value":null,"sources":[],"rationale":""},
     "destroy-worshipped-objects": {"value":null,"sources":[],"rationale":""},
     "diaspora-return-right": {"value":null,"sources":[],"rationale":""},
-    "dictatorship-of-proletariat": {"value":2,"rationale":"Britannica gives the dictatorship of the proletariat as the aim the vanguard party leads the proletariat to, and the Verso entry names its goal as the overthrow of the bourgeois order.","sources":["s6"]},
+    "dictatorship-of-proletariat": {"value":2,"sources":["s6"],"rationale":"Britannica states that Leninism advocates the dictatorship of the proletariat to achieve socialism. The rationale's claim that the entry names the overthrow of the bourgeois order as its goal is not in the cited sources."},
     "direct-action": {"value":null,"sources":[],"rationale":""},
     "direct-election-head-of-state": {"value":null,"sources":[],"rationale":""},
     "direct-votes": {"value":null,"sources":[],"rationale":""},
@@ -692,7 +692,7 @@
     "workers-councils": {"value":1,"rationale":"Mandel: the soviet was \"the future form of workers’ power\" (s14, line 59), and \"Workers councils are the organs of the proletarian revolution\" (s14, line 61). The sources do not mention parliaments, so +1 rather than +2.","sources":["s14"]},
     "workers-nation": {"value":-2,"rationale":"Seymour: \"an internationalist vanguard party\" (s11, p.3), and Lenin and Trotsky held that \"it must immediately extend to industrialized Western Europe\" for the revolution to survive in Russia (s11, p.8-9).","sources":["s11"]},
     "workers-own-party": {"value":2,"rationale":"Mandel: \"The revolutionary vanguard party distinguishes itself from other workers’ parties\" (s14, line 163). Seymour: \"an internationalist vanguard party\" (s11, p.3).","sources":["s14","s11"]},
-    "workers-parties-campaign-reforms": {"value":-2,"rationale":"The Soviet-era text calls social-reformism \"Right opportunism and its most consummate expression\" (s12, p.46-47 area). Seymour criticises reformist politics: \"the SWP continues to peddle its reformist wares as a so-called “socialist alternative.”\" (s11, p.3). Both reject reform-only politics as opposed to the revolutionary vanguard, so -2 on this reading.","sources":["s12","s11"]},
+    "workers-parties-campaign-reforms": {"value":null,"sources":[],"rationale":""},
     "workplace-democracy": {"value":null,"sources":[],"rationale":""},
     "world-economy-extracts-surplus": {"value":null,"sources":[],"rationale":""},
     "youth-equal-civil-rights": {"value":null,"sources":[],"rationale":""}
@@ -727,6 +727,14 @@
       "reviewer": "claude-sonnet-5-5",
       "reviewedAt": "2026-11-17",
       "nulled": 44
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 13,
+      "changed": 1,
+      "nulled": 1
     }
   ],
   "rules": 8,
