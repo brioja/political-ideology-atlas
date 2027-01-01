@@ -201,7 +201,7 @@
     "end-racial-preferences": {"value":null,"rationale":"","sources":[]},
     "entrenched-bill-of-rights": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
-    "equal-conscription": {"value":1,"rationale":"Lilly lists male-only selective service among the MRA subculture's issues and quotes writers citing military conscription as evidence that men are disadvantaged; the sources do not say whether the fix is to include women or to end the draft, and either satisfies this statement.","sources":["s2"]},
+    "equal-conscription": {"value":1,"sources":["s6","s2"],"rationale":"Sugiura states that MRAs seek the compulsory inclusion of women in the draft, among other concerns; Lilly lists male-only selective service among the MRA subculture's legal-rights issues."},
     "equal-moral-worth": {"value":null,"rationale":"","sources":[]},
     "equal-outcomes": {"value":null,"rationale":"","sources":[]},
     "equal-parenting": {"value":1,"rationale":"Lilly calls the fathers' rights campaign for maintaining visitation rights or sharing or gaining custody 'laudable goals', and Sugiura says Fathers for Justice seeks to ensure fathers have access to their children when relationships break down.","sources":["s2","s6"]},
@@ -532,7 +532,7 @@
     "sacred-nation": {"value":null,"rationale":"","sources":[]},
     "sacred-ruler": {"value":null,"rationale":"","sources":[]},
     "sacrifice-heritage": {"value":null,"rationale":"","sources":[]},
-    "same-sex-marriage": {"value":0,"rationale":"Lilly finds the sources divided: PUA writers tie gay marriage to the destruction of the family and society, while A Voice for Men posts at times present the men's movement as an ally of gay men.","sources":["s2"]},
+    "same-sex-marriage": {"value":-1,"sources":["s2"],"rationale":"The only passage stating a view on gay marriage says the PUA community is strongly anti-gay rights and ties gay marriage to the destruction of the family and decline of society. The MRA passages that frame the men's movement as an ally of gay men concern gay men as victims of partner violence, not marriage, so they do not answer the statement and give no middle."},
     "say-in-proportion-to-effect": {"value":null,"rationale":"","sources":[]},
     "school-vouchers": {"value":null,"rationale":"","sources":[]},
     "scripture-inerrant": {"value":null,"rationale":"","sources":[]},
@@ -546,9 +546,9 @@
     "separated-powers": {"value":null,"rationale":"","sources":[]},
     "settler-state-colonial": {"value":null,"rationale":"","sources":[]},
     "sex-ed-in-schools": {"value":null,"rationale":"","sources":[]},
-    "sex-socially-constructed": {"value":-1,"rationale":"The sources ground the manosphere's arguments in evolutionary psychology, which they say most manosphere, anti-feminist and incel arguments are based on (s4), and say the men's rights movement it grew from is thought to embrace essentialist and biologically determinist accounts of gender (s2). That gives a rejection of the claim that sex is socially constructed; the incel-only passages are not used.","sources":["s4","s2"]},
+    "sex-socially-constructed": {"value":-1,"sources":["s6","s4"],"rationale":"Sugiura says incels' views rest on biologically essentialist assumptions about binary male and female sex categories, and Gerrand et al. say most manosphere arguments rest on evolutionary psychology, a biological science. The sources do not speak to social construction of sex in the manosphere's own words, so the value is a moderate disagreement."},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
-    "shared-marital-authority": {"value":-1,"rationale":"Lilly reports manosphere writers arguing that families are stronger and more moral when led by an authoritative father figure, with traditional gender roles; the sources do not frame it as a statement about marital authority in law.","sources":["s2"]},
+    "shared-marital-authority": {"value":-2,"sources":["s2"],"rationale":"Lilly reports writers who describe marriage as led by the husband as captain with the ultimate authority, and who hold that women ought to submit to men's authority in relationships, which is the opposite of equal marital authority."},
     "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
@@ -803,5 +803,15 @@
       "declined": "Names a movement rather than a position on what society should be (STANDARD.md test 3); agreed with Codex."
     }
   ],
-  "notes": "Statements searched by theme against saved sources s2-s6 with passage sweeps. Eleven statements have stated positions; the rest are null where the sources record no position. Answers rest on manosphere-wide passages; incel-only passages were not used to answer for the whole (e.g. race-social-construct is null). Null on political violence (the sources tie encouragement of violence to violence against women, not political violence generally), on conscription (the MRA demand that women be drafted is not a view on conscription), and on democracy (the neoreactionary anti-democracy passage is about a related movement, not the manosphere). missingStatements: three positions that define the manosphere (male victimisation, women's subordination, feminism's harm) with two or more quotes from separate places each. keyFigures and keyWorks are empty: no single figure is presented as the ideology's thought, and The Game is named only as a PUA-subculture text."
+  "notes": "Statements searched by theme against saved sources s2-s6 with passage sweeps. Eleven statements have stated positions; the rest are null where the sources record no position. Answers rest on manosphere-wide passages; incel-only passages were not used to answer for the whole (e.g. race-social-construct is null). Null on political violence (the sources tie encouragement of violence to violence against women, not political violence generally), on conscription (the MRA demand that women be drafted is not a view on conscription), and on democracy (the neoreactionary anti-democracy passage is about a related movement, not the manosphere). missingStatements: three positions that define the manosphere (male victimisation, women's subordination, feminism's harm) with two or more quotes from separate places each. keyFigures and keyWorks are empty: no single figure is presented as the ideology's thought, and The Game is named only as a PUA-subculture text.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 13,
+      "changed": 4,
+      "nulled": 0
+    }
+  ]
 }
