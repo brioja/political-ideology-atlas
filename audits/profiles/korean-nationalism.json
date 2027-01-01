@@ -9,14 +9,6 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Korean_nationalism",
   "sources": [
     {
-      "id": "s1",
-      "kind": "reference",
-      "title": "Korean nationalism",
-      "author": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Korean_nationalism",
-      "usedFor": "Finding aid and the romanized names in its infobox (aliases only). Not cited for any answer."
-    },
-    {
       "id": "s2",
       "kind": "scholarly",
       "title": "Korea faces challenges of multiethnic society",
@@ -204,7 +196,7 @@
     "equal-moral-worth": {"value":null,"rationale":"","sources":[]},
     "equal-outcomes": {"value":null,"rationale":"","sources":[]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
-    "ethnic-nation": {"value":2,"rationale":"Ethnic nationalism rests on the belief that Koreans are a nation of shared blood and ancestry, and Shin treats the minjok as the foundation of history.","sources":["s2"]},
+    "ethnic-nation": {"value":1,"sources":["s2"],"rationale":"Shin states that Koreans have developed a sense of nation based on shared blood and ancestry, and describes the belief in an ethnically homogeneous nation; the passage does not state a requirement that a nation have an ethnic majority, so agreement is moderate, not strong."},
     "ethnicity-statistics": {"value":null,"rationale":"","sources":[]},
     "every-country-ready-for-democracy": {"value":null,"rationale":"","sources":[]},
     "evolved-behavioural-sex-differences": {"value":null,"rationale":"","sources":[]},
@@ -279,7 +271,7 @@
     "indigenous-political-leadership": {"value":null,"rationale":"","sources":[]},
     "indirect-election": {"value":null,"rationale":"","sources":[]},
     "individual-pension-accounts": {"value":null,"rationale":"","sources":[]},
-    "individual-rights-only": {"value":-1,"rationale":"Shin documents ethnic nationalism placing the collective above individual rights.","sources":["s2"]},
+    "individual-rights-only": {"value":null,"sources":[],"rationale":""},
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
@@ -390,7 +382,7 @@
     "one-spouse-at-a-time": {"value":null,"rationale":"","sources":[]},
     "online-anonymity": {"value":null,"rationale":"","sources":[]},
     "online-participation": {"value":null,"rationale":"","sources":[]},
-    "open-borders": {"value":-1,"rationale":"A nation defined by shared blood makes open borders contrary to the ideology, per Shin's account of descent-based citizenship.","sources":["s2"]},
+    "open-borders": {"value":null,"sources":[],"rationale":""},
     "open-government-data": {"value":null,"rationale":"","sources":[]},
     "open-lgbt-military-service": {"value":null,"rationale":"","sources":[]},
     "opposition-only-legal-channels": {"value":null,"rationale":"","sources":[]},
@@ -458,12 +450,12 @@
     "punish-blasphemy": {"value":null,"rationale":"","sources":[]},
     "purge-loanwords": {"value":null,"rationale":"","sources":[]},
     "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
-    "race-social-construct": {"value":-1,"rationale":"Shin says Koreans have not distinguished race from ethnicity, treat race as innate and immutable, and use race as the marker of the Korean nation.","sources":["s2"]},
+    "race-social-construct": {"value":-1,"sources":["s2"],"rationale":"Shin defines race as a collectivity of innate and immutable characteristics, and says Koreans did not distinguish race from ethnicity, with race serving as the marker that strengthened ethnic identity in defining the nation; this treats racial categories as real markers, not as social constructs."},
     "racial-community-economic-control": {"value":null,"rationale":"","sources":[]},
     "racial-franchise": {"value":null,"rationale":"","sources":[]},
     "racial-group-interests": {"value":null,"rationale":"","sources":[]},
     "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
-    "racial-pride": {"value":1,"rationale":"Shin says ethnic nationalism has been a crucial source of pride and inspiration for Koreans, and he calls it dangerous only when fused with racism.","sources":["s2"]},
+    "racial-pride": {"value":1,"sources":["s2"],"rationale":"Shin calls ethnic nationalism a crucial source of pride and inspiration for Koreans, and says it can be oppressive and dangerous when fused with racism and other essentialist ideologies; the passage does not limit the danger to racist fusion."},
     "racial-segregation-law": {"value":null,"rationale":"","sources":[]},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
@@ -517,7 +509,7 @@
     "return-lost-territory": {"value":null,"rationale":"","sources":[]},
     "return-to-foraging": {"value":null,"rationale":"","sources":[]},
     "return-to-pre-conversion-religion": {"value":null,"rationale":"","sources":[]},
-    "reunify-divided-nation": {"value":1,"rationale":"Shin says the sense of unity in the face of territorial partition led both states to claim sole representation of the one Korean nation, and that ethnic identity gives the impetus toward unification.","sources":["s2"]},
+    "reunify-divided-nation": {"value":1,"sources":["s2"],"rationale":"Shin says ethnic identity of homogeneity can serve as the basis for the initial impetus toward unification, and that both sides contested for sole representation of the ethnically homogeneous Korean nation."},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
     "revolution-legitimate": {"value":null,"rationale":"","sources":[]},
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
@@ -681,6 +673,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 10,
+      "changed": 4,
+      "nulled": 2
     }
   ],
   "passes": [
