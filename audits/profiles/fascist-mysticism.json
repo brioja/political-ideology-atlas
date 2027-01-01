@@ -9,14 +9,6 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Fascist_mysticism",
   "sources": [
     {
-      "id": "s2",
-      "kind": "reference",
-      "title": "Fascist mysticism",
-      "author": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Fascist_mysticism",
-      "usedFor": "Article link and the Italian name 'Mistica fascista' (lead). Not an answer source."
-    },
-    {
       "id": "s5",
       "kind": "scholarly",
       "title": "Niccolò Giani e la Scuola di mistica fascista, History of Education & Children's Literature XIX, 2 (2024), pp. 183–205",
@@ -88,7 +80,7 @@
     "censor-art-for-virtue": {"value":null,"rationale":"","sources":[]},
     "central-bank-independence": {"value":null,"rationale":"","sources":[]},
     "central-planning": {"value":null,"rationale":"","sources":[]},
-    "change-traditions-that-no-longer-suit": {"value":1,"rationale":"s6 461-463: discarding the inherited past in favour of the future; partial.","sources":["s6"]},
+    "change-traditions-that-no-longer-suit": {"value":null,"sources":[],"rationale":""},
     "character-from-environment": {"value":null,"rationale":"","sources":[]},
     "charity-over-state-aid": {"value":null,"rationale":"","sources":[]},
     "church-by-bishops": {"value":null,"rationale":"","sources":[]},
@@ -263,7 +255,7 @@
     "indigenous-political-leadership": {"value":null,"rationale":"","sources":[]},
     "indirect-election": {"value":null,"rationale":"","sources":[]},
     "individual-pension-accounts": {"value":null,"rationale":"","sources":[]},
-    "individual-rights-only": {"value":-1,"rationale":"s6 311-313: the collective is placed above the individual. The sources do not address group rights directly; partial.","sources":["s6"]},
+    "individual-rights-only": {"value":null,"sources":[],"rationale":""},
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
@@ -378,7 +370,7 @@
     "open-government-data": {"value":null,"rationale":"","sources":[]},
     "open-lgbt-military-service": {"value":null,"rationale":"","sources":[]},
     "opposition-only-legal-channels": {"value":null,"rationale":"","sources":[]},
-    "organic-representation": {"value":1,"rationale":"s5 620-621: \"la civiltà dei fasci e delle corporazioni\" as the framework. Corporatist framing; parties are not explicitly replaced. Partial.","sources":["s5"]},
+    "organic-representation": {"value":null,"sources":[],"rationale":""},
     "paid-care-work": {"value":null,"rationale":"","sources":[]},
     "parents-choose-intersex-surgery": {"value":null,"rationale":"","sources":[]},
     "parliament-supreme": {"value":null,"rationale":"","sources":[]},
@@ -414,7 +406,7 @@
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
     "preserve-contested-monuments": {"value":null,"rationale":"","sources":[]},
-    "preserve-national-culture": {"value":1,"rationale":"s5 967-969: re-examining \"le fonti della nostra tradizione\" and \"i valori della nostra civiltà italica\" to re-interpret them rather than preserve them unchanged; partial.","sources":["s5"]},
+    "preserve-national-culture": {"value":0,"sources":["s5","s6"],"rationale":"The school's 1940 programme is to reaffirm the values of Italic civilisation, while the fascist will is described as annulling the vestiges of the past at any cost; the two lean opposite ways."},
     "press-owned-by-wealth": {"value":null,"rationale":"","sources":[]},
     "price-controls-essentials": {"value":null,"rationale":"","sources":[]},
     "price-controls-fight-inflation": {"value":null,"rationale":"","sources":[]},
@@ -541,7 +533,7 @@
     "slavery-not-civil-war-cause": {"value":null,"rationale":"","sources":[]},
     "slavery-reparations": {"value":null,"rationale":"","sources":[]},
     "small-step-social-reform": {"value":-1,"rationale":"s5 1111-1118: the school criticises treating the revolution as the normal institutions of the state; s5 1125-1127: institutions must be adjusted to the national evolution. Partial.","sources":["s5"]},
-    "smash-state-machine": {"value":1,"rationale":"s5 1125-1127: \"risolvere la crisi di quegli istituti\" through renewal within fascism, not replacement. Partial.","sources":["s5"]},
+    "smash-state-machine": {"value":-1,"sources":["s5"],"rationale":"The school says the state's institutions should adapt their function to national evolution and that their crisis should be resolved, which leans against replacing them with fundamentally different ones."},
     "social-market-economy": {"value":null,"rationale":"","sources":[]},
     "socialism-needs-revolutionary-war": {"value":null,"rationale":"","sources":[]},
     "socialism-needs-workers-power": {"value":null,"rationale":"","sources":[]},
@@ -555,7 +547,7 @@
     "space-expansion": {"value":null,"rationale":"","sources":[]},
     "spiritual-nature": {"value":2,"rationale":"s6 480-488: politics as a manifestation of a deep desire for a new religiosity and for a community with a moral and universal unity; s6 259-261: Mussolini's \"concepción religiosa de la vida\".","sources":["s6"]},
     "state-arms-monopoly": {"value":null,"rationale":"","sources":[]},
-    "state-as-business": {"value":-1,"rationale":"s5 905-907: \"Quando una rivoluzione diventa amministrazione, si può dire che è terminata\". Administration is rejected; business methods are not addressed. Partial.","sources":["s5"]},
+    "state-as-business": {"value":null,"sources":[],"rationale":""},
     "state-class-instrument": {"value":null,"rationale":"","sources":[]},
     "state-directs-investment": {"value":null,"rationale":"","sources":[]},
     "state-finances-worker-businesses": {"value":null,"rationale":"","sources":[]},
@@ -689,6 +681,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 40,
+      "changed": 2,
+      "nulled": 4
     }
   ],
   "passes": [
