@@ -435,7 +435,7 @@
     "military-force-beyond-defence": {"value":null,"sources":[],"rationale":""},
     "military-force-for-human-rights": {"value":null,"sources":[],"rationale":""},
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
-    "military-organisation-revolutionary-party": {"value":1,"rationale":"Lenin's condition 13 for Comintern parties requires organisation by democratic centralism with 'iron discipline bordering on military discipline' during acute civil war, and the glossary uses the military unit as the model for the centralist pole.","sources":["s4","s2"]},
+    "military-organisation-revolutionary-party": {"value":1,"sources":["s4","s2"],"rationale":"Condition 13 requires party organisation with 'iron discipline bordering on military discipline' in acute civil war; the glossary gives a soldiers-under-fire example of when total centralism is the best policy, not a model for party organisation."},
     "military-superiority": {"value":null,"sources":[],"rationale":""},
     "minority-conspiracy": {"value":null,"sources":[],"rationale":""},
     "minority-language-support": {"value":null,"sources":[],"rationale":""},
@@ -513,7 +513,7 @@
     "personal-possessions-private": {"value":null,"sources":[],"rationale":""},
     "physical-labour-duty": {"value":null,"sources":[],"rationale":""},
     "political-borders-follow-ecosystems": {"value":null,"sources":[],"rationale":""},
-    "political-decisions-consensus": {"value":-2,"rationale":"Rodionov states the party principle that \"The minority is subordinated to the majority\", so requiring agreement of nearly everyone involved is opposed. The sources speak to party decisions, not to politics in general.","sources":["s5"]},
+    "political-decisions-consensus": {"value":0,"sources":["s2","s5"],"rationale":"Two passages lean opposite ways. The glossary says consensus decision-making is the order of the day for a trade union deciding a strike, and that the balance between democracy and centralism moves with circumstances; Rodionov says that in the party the minority is subordinated to the majority."},
     "political-elite-corrupt": {"value":null,"sources":[],"rationale":""},
     "political-violence-legitimate": {"value":null,"sources":[],"rationale":""},
     "politics-spiritual-struggle": {"value":null,"sources":[],"rationale":""},
@@ -829,6 +829,16 @@
           "where": "Rodionov, saved text, Essence and Import section (around lines 360-385)"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 25,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
