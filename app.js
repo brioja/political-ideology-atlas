@@ -1039,7 +1039,7 @@ function showResults(shared = null) {
         <label><input type="radio" name="card-kind" value="short" checked><span>Short card</span></label>
         <label><input type="radio" name="card-kind" value="detailed"><span>Detailed card</span></label>
       </fieldset>
-      <p class="card-note" id="card-note"></p>
+      <p class="card-note" id="card-note">Contains none of ${your} answers. To share more, use the <button class="link" id="to-detailed">detailed card</button>.</p>
       <figure class="card-figure">
         <a id="card-open" target="_blank"><canvas id="card" class="card-preview" width="1080" height="1350" aria-label="Shareable image of ${your} result"></canvas></a>
         <figcaption class="card-actions">
@@ -1193,7 +1193,7 @@ function setUpSharing(given, ranked, you, shared, answered) {
   const cardResult = { ranked, you, people: cardPeople(given), answered, early: placementProgress(model, given) < 1 };
   const slug = ranked[0].name.toLowerCase().replace(/[^a-z]+/g, "-");
   const KINDS = {
-    short: { file: `political-ideology-${slug}.png`, note: `Contains none of ${shared ? "their" : "your"} answers.`,
+    short: { file: `political-ideology-${slug}.png`,
       draw: (c) => drawShareCard(c, cardResult), alt: () => shareCardAlt(cardResult) },
     detailed: { file: `political-ideology-${slug}-detailed.png`,
       draw: (c) => drawDetailedCard(c, detailedResult()), alt: () => detailedCardAlt(detailedResult()) },
@@ -1220,8 +1220,7 @@ function setUpSharing(given, ranked, you, shared, answered) {
   const show = async (k) => {
     kind = k; ready = null; shareBtn.disabled = saveBtn.disabled = true;
     open.style.visibility = "hidden"; // the other card never shows under this one's tab and note
-    $("card-note").textContent = KINDS[k].note || "";
-    $("card-note").hidden = !KINDS[k].note;
+    $("card-note").hidden = k !== "short";
     open.removeAttribute("href");
     const m = await make(k);
     if (kind !== k || !canvas.isConnected) return; // another tab, or the page now shows another result
@@ -1235,6 +1234,11 @@ function setUpSharing(given, ranked, you, shared, answered) {
     shareBtn.hidden = !(navigator.canShare && navigator.canShare({ files: m.files }));
   };
   document.querySelectorAll('input[name="card-kind"]').forEach((r) => r.addEventListener("change", () => { cardStatus.textContent = ""; show(r.value); }));
+  $("to-detailed").addEventListener("click", () => {
+    const tab = document.querySelector('input[name="card-kind"][value="detailed"]');
+    tab.click();
+    tab.focus({ preventScroll: true }); // the link is hidden with its note
+  });
   show("short");
   // The phone's share sheet with the image and a line of text the app pre-fills (the site, not the answers).
   const text = `${shared ? "" : "I got "}${ranked[0].name} on ${location.origin}`; // the scheme makes chat apps link it
