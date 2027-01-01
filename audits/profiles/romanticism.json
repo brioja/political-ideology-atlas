@@ -239,7 +239,7 @@
     "elite-replacement": {"value":null,"rationale":"","sources":[]},
     "emergency-suspend-protections": {"value":null,"rationale":"","sources":[]},
     "empower-international-orgs": {"value":null,"rationale":"","sources":[]},
-    "encourage-eccentricity": {"value":1,"rationale":"Britannica says \"Romanticism emphasized the individual, the subjective, the irrational, the imaginative, the personal, the spontaneous, the emotional, the visionary, and the transcendental.\"","sources":["s1"]},
+    "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
     "end-colonial-rule": {"value":null,"rationale":"","sources":[]},
     "end-foreign-alliances": {"value":null,"rationale":"","sources":[]},
     "end-racial-preferences": {"value":null,"rationale":"","sources":[]},
@@ -325,7 +325,7 @@
     "indigenous-political-leadership": {"value":null,"rationale":"","sources":[]},
     "indirect-election": {"value":null,"rationale":"","sources":[]},
     "individual-pension-accounts": {"value":null,"rationale":"","sources":[]},
-    "individual-rights-only": {"value":-1,"rationale":"The SEP says that in the romantic organic state \"the state as a whole should be prior to its parts\", so groups are not denied standing.","sources":["s2"]},
+    "individual-rights-only": {"value":null,"sources":[],"rationale":""},
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
@@ -389,7 +389,7 @@
     "minority-language-support": {"value":null,"rationale":"","sources":[]},
     "minority-territorial-autonomy": {"value":null,"rationale":"","sources":[]},
     "minority-veto": {"value":null,"rationale":"","sources":[]},
-    "mixed-constitution": {"value":1,"rationale":"SEP quotes Schlegel that a perfect republic would have to be democratic, aristocratic and monarchic at the same time, the German romantics' later view, though their early ideal was purely democratic.","sources":["s2"]},
+    "mixed-constitution": {"value":1,"sources":["s2","s4"],"rationale":"The SEP on romantic aesthetics says a perfect republic must be democratic, aristocratic and monarchic at once; the SEP on Schlegel says his 1797 essay made republicanism necessarily democratic, and the later view adds aristocratic and monarchic elements."},
     "mixed-public-service-providers": {"value":null,"rationale":"","sources":[]},
     "monarchy-legitimate": {"value":1,"rationale":"The SEP says \"A perfect republic would have to be not just democratic but aristocratic and monarchic at the same time\". Novalis in 1798 saw the monarchy as a symbol: \"would turn the monarchy into a symbol of the democratic state itself\".","sources":["s2","s9"]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
@@ -440,7 +440,7 @@
     "open-government-data": {"value":null,"rationale":"","sources":[]},
     "open-lgbt-military-service": {"value":null,"rationale":"","sources":[]},
     "opposition-only-legal-channels": {"value":null,"rationale":"","sources":[]},
-    "organic-representation": {"value":1,"rationale":"Late Schlegel's ideal state consists of \"corporations\" that \"form a living whole around the monarch\", such as church, school, family and guild, rather than parties.","sources":["s4"]},
+    "organic-representation": {"value":1,"sources":["s4"],"rationale":"Late Schlegel's 1820 essay attacks British-American parliamentary government and advocates as his ideal an organic Christian state of corporations (church, school, family, guild) that form a living whole around the monarch."},
     "paid-care-work": {"value":null,"rationale":"","sources":[]},
     "parents-choose-intersex-surgery": {"value":null,"rationale":"","sources":[]},
     "parliament-supreme": {"value":-1,"rationale":"Late Schlegel \"attacks the twin evils of idealism and British-American parliamentary government\".","sources":["s4"]},
@@ -514,7 +514,7 @@
     "racial-superiority": {"value":null,"rationale":"","sources":[]},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
-    "reason-over-faith": {"value":-1,"rationale":"Britannica describes Romanticism as \"an emphasis upon imagination as a gateway to transcendent experience and spiritual truth\"; Encyclopedia.com says the Romantics developed \"this essentially romantic reliance on a\" faculty transcending calculating logic.","sources":["s1","s8"]},
+    "reason-over-faith": {"value":-1,"sources":["s1","s8"],"rationale":"Britannica lists a general exaltation of emotion over reason among Romanticism's attitudes, and Encyclopedia.com says romantic thought exalted intuition and faith against eighteenth-century rationalism."},
     "recall-officials": {"value":null,"rationale":"","sources":[]},
     "recallable-delegates": {"value":null,"rationale":"","sources":[]},
     "recognise-genocide": {"value":null,"rationale":"","sources":[]},
@@ -574,7 +574,7 @@
     "rights-where-you-live": {"value":null,"rationale":"","sources":[]},
     "rule-by-example": {"value":null,"rationale":"","sources":[]},
     "ruling-class-consent": {"value":null,"rationale":"","sources":[]},
-    "rural-life-healthier": {"value":1,"rationale":"Wordsworth's Preface, called the manifesto of English Romanticism, chose rustic life because there the essential passions find a better soil and are joined to the forms of nature, and blames the accumulation of men in cities for blunting the mind.","sources":["s1","s6"]},
+    "rural-life-healthier": {"value":1,"sources":["s6","s1"],"rationale":"Wordsworth's 1800 Preface, which Britannica calls the manifesto of English Romantic poetry, says low and rustic life was chosen because the essential passions find a better soil there, and it blames the accumulation of men in cities for craving extraordinary incident and blunting the mind."},
     "sacred-nation": {"value":null,"rationale":"","sources":[]},
     "sacred-ruler": {"value":null,"rationale":"","sources":[]},
     "sacrifice-heritage": {"value":null,"rationale":"","sources":[]},
@@ -763,6 +763,16 @@
           "how": "Searched for Defence of Poetry near romantic/romanticism; only Peacock, Symons (1909), the Ronald Press guide (1949) and a bibliography name the title, none states the work as a romantic manifesto with the ideology named in the same passage."
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 20,
+      "changed": 4,
+      "nulled": 2
     }
   ]
 }
