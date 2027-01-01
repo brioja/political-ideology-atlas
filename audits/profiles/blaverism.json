@@ -210,7 +210,7 @@
     "economic-freedom": {"value":null,"sources":[],"rationale":""},
     "economic-self-sufficiency": {"value":null,"sources":[],"rationale":""},
     "economy-in-majority-hands": {"value":null,"sources":[],"rationale":""},
-    "educated-out-of-touch": {"value":1,"rationale":"Flor describes blaverism as \"antiintelectual y populista\" (s10) and says it disparages \"quei gruppi sociali che sfuggono ai suoi schemi\", meaning those with more educational and cultural capital (b2). The sources state the disdain for educated groups, not their poor understanding of everyday life, so +1.","sources":["b2","s10"]},
+    "educated-out-of-touch": {"value":null,"sources":[],"rationale":""},
     "elective-rulers": {"value":null,"sources":[],"rationale":""},
     "elite-replacement": {"value":null,"sources":[],"rationale":""},
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
@@ -361,7 +361,7 @@
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
     "military-organisation-revolutionary-party": {"value":null,"sources":[],"rationale":""},
     "military-superiority": {"value":null,"sources":[],"rationale":""},
-    "minority-conspiracy": {"value":1,"rationale":"Flor reports that blaverism argues a Catalan plot against Valencians: \"macchinazione catalana volta a sottrarre ai valenzani il\" (Bodoque, quoted by Flor). Blaverists see Catalans as the great other threatening Valencian identity, but the source does not frame it as a secret conspiracy against the nation as a whole, so +1.","sources":["b2"]},
+    "minority-conspiracy": {"value":1,"sources":["b2","s8"],"rationale":"b2 and s8 report the blaverist claim of a Catalan plot aimed at Valencian heritage and identity, and at wiping out the Valencian people's identity; the source does not say the plot is secret or that the nation as a whole is its target."},
     "minority-language-support": {"value":null,"rationale":"","sources":[],"auditor":["claude-sonnet-5-5","gpt-6.1-sol"]},
     "minority-territorial-autonomy": {"value":null,"sources":[],"rationale":""},
     "minority-veto": {"value":null,"sources":[],"rationale":""},
@@ -526,7 +526,7 @@
     "resist-lawless-ruler": {"value":null,"sources":[],"rationale":""},
     "resist-oppression-despite-death": {"value":null,"sources":[],"rationale":""},
     "resources-common-ownership": {"value":null,"sources":[],"rationale":""},
-    "restore-past-order": {"value":-1,"rationale":"Flor (2021) describes blaverism as a conservative counter-revolution that tried to reverse the direction of events of the Transition (s7: \"la contrarevolució conservadora va impulsar un moviment anticatalanista per fer virar la direcció dels esdeveniments\"), and Flor (2013) calls it a conservative, rhetorically anti-modern movement reacting against rapid modernisation (b2: \"un movimento conservatore e retoricamente antimoderno, di reazione al cambiamento\"). The sources state a reaction against change rather than an explicit priority of a lost order over progress, so the answer is moderate.","sources":["s7","b2"]},
+    "restore-past-order": {"value":1,"sources":["b2","s7"],"rationale":"Flor says blaverism rhetorically defends a pre-industrial, premodern Valencia that no longer exists (b2), and describes it as a conservative counter-revolution that sought to reverse the direction of events (s7); both lean toward restoration over progress."},
     "restrict-conversion": {"value":null,"sources":[],"rationale":""},
     "restrict-foreign-funding": {"value":null,"sources":[],"rationale":""},
     "restrict-freedoms-for-growth": {"value":null,"sources":[],"rationale":""},
@@ -579,7 +579,7 @@
     "single-unit-for-people": {"value":null,"sources":[],"rationale":""},
     "slavery-not-civil-war-cause": {"value":null,"sources":[],"rationale":""},
     "slavery-reparations": {"value":null,"sources":[],"rationale":""},
-    "small-step-social-reform": {"value":1,"rationale":"Blaverism is a conservative movement reacting against change: \"un movimento conservatore e retoricamente antimoderno, di reazione al cambiamento\". It defends established institutions such as the institutionalised blaverist symbols in the Statute of Autonomy. +1.","sources":["b2"]},
+    "small-step-social-reform": {"value":1,"sources":["b2"],"rationale":"Flor describes blaverism as a conservative, rhetorically anti-modern movement reacting against the change brought by rapid modernisation; the source does not say blaverism defends established institutions."},
     "smash-state-machine": {"value":null,"sources":[],"rationale":""},
     "social-market-economy": {"value":null,"sources":[],"rationale":""},
     "socialism-needs-revolutionary-war": {"value":null,"sources":[],"rationale":""},
@@ -626,7 +626,7 @@
     "totalitarianisms-equivalent": {"value":null,"sources":[],"rationale":""},
     "trade-labor-env-standards": {"value":null,"sources":[],"rationale":""},
     "trade-surplus": {"value":null,"sources":[],"rationale":""},
-    "traditional-family": {"value":1,"rationale":"Flor describes the blaverist social imaginary in which the family is the place of community continuity: \"Nell'immaginario sociale blaverista la famiglia ricopre il ruolo\" and the father is the main transmitter of authentic Valencian identity. The source does not state that family is the foundation of a healthy society, so +1.","sources":["b2"]},
+    "traditional-family": {"value":null,"sources":[],"rationale":""},
     "treaties-binding": {"value":null,"sources":[],"rationale":""},
     "troops-home-from-abroad": {"value":null,"sources":[],"rationale":""},
     "turn-back-illegal-migrants": {"value":null,"sources":[],"rationale":""},
@@ -738,6 +738,16 @@
         "s8"
       ],
       "declined": "Specific to one region."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 9,
+      "changed": 3,
+      "nulled": 2
     }
   ]
 }
