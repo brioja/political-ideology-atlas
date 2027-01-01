@@ -36,13 +36,6 @@
       "title": "House of Commons Hansard, Business of the House, 20 July 2023 (official PDF, Penny Mordaunt as Leader of the House)",
       "url": "https://hansard.parliament.uk/pdf/Commons/2023-07-20",
       "evidence": "words"
-    },
-    {
-      "id": "s6",
-      "kind": "primary",
-      "title": "House of Commons Hansard, Business of the House, 19 January 2023 (official PDF)",
-      "url": "https://hansard.parliament.uk/pdf/Commons/2023-01-19",
-      "evidence": "words"
     }
   ],
   "answers": {
@@ -50,7 +43,7 @@
     "abolish-caste": {"value":null,"sources":[],"rationale":""},
     "abolish-central-banks": {"value":null,"sources":[],"rationale":""},
     "abolish-division-of-labor": {"value":null,"sources":[],"rationale":""},
-    "abolish-hereditary-privilege": {"value":-2,"rationale":"Record: \"Consistently voted against removing hereditary peers from the House of Lords\" and \"Consistently voted against a wholly elected House of Lords\". Consistent multi-vote record, so -2 (replaces the earlier -1).","sources":["s1"]},
+    "abolish-hereditary-privilege": {"value":null,"sources":[],"rationale":""},
     "abolish-income-tax": {"value":null,"sources":[],"rationale":""},
     "abolish-ip": {"value":null,"sources":[],"rationale":""},
     "abolish-legal-marriage": {"value":null,"sources":[],"rationale":""},
@@ -247,7 +240,7 @@
     "freedom-to-discriminate": {"value":null,"sources":[],"rationale":""},
     "future-generations": {"value":null,"sources":[],"rationale":""},
     "gender-equality-agencies": {"value":null,"sources":[],"rationale":""},
-    "gender-identity-recognition": {"value":-1,"rationale":"Opposed the Scottish Gender Recognition Reform (Scotland) Bill: in the Commons on 19 January 2023 she said \"the Gender Recognition Reform (Scotland) Bill would have serious implications for the working of the Equality Act 2010\". A single documented statement on a specific reform, so -1.","sources":["s6"]},
+    "gender-identity-recognition": {"value":null,"sources":[],"rationale":""},
     "gender-parity-bodies": {"value":null,"sources":[],"rationale":""},
     "gender-social-construct": {"value":null,"sources":[],"rationale":""},
     "gendered-self-government": {"value":null,"sources":[],"rationale":""},
@@ -497,7 +490,7 @@
     "region-keeps-system": {"value":null,"sources":[],"rationale":""},
     "regional-powers-revocable": {"value":null,"sources":[],"rationale":""},
     "regional-resource-ownership": {"value":null,"sources":[],"rationale":""},
-    "regional-revenue-retention": {"value":1,"rationale":"Record: \"Consistently voted for local councils keeping money raised from taxes on business premises in their areas\". Local councils rather than regions, so +1.","sources":["s1"]},
+    "regional-revenue-retention": {"value":null,"sources":[],"rationale":""},
     "regulate-corporations": {"value":null,"sources":[],"rationale":""},
     "rehabilitation": {"value":null,"sources":[],"rationale":""},
     "reification": {"value":null,"sources":[],"rationale":""},
@@ -539,7 +532,7 @@
     "reunify-divided-nation": {"value":null,"sources":[],"rationale":""},
     "revive-national-language": {"value":null,"sources":[],"rationale":""},
     "revolution-legitimate": {"value":null,"sources":[],"rationale":""},
-    "rich-countries-aid-poor": {"value":1,"rationale":"As International Development Secretary she defended UK aid spending, saying \"without diplomacy and the 0.7% on aid we are going to need an even bigger stick\"; she framed aid as serving national interest rather than as a duty.","sources":["s3"]},
+    "rich-countries-aid-poor": {"value":1,"sources":["s3"],"rationale":"She defends the 0.7% aid commitment, saying 'we still need to deliver more for the world's poorest', while also framing aid partly as serving the national interest, so +1 rather than a firm duty claim."},
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
     "right-to-secede": {"value":null,"sources":[],"rationale":""},
@@ -677,5 +670,15 @@
     "youth-equal-civil-rights": {"value":null,"sources":[],"rationale":""}
   },
   "role": "Conservative MP for Portsmouth North (2010-2024); Leader of the House of Commons (2022-2024); former Defence Secretary (2019) and International Development Secretary (2017-2019)",
-  "summary": "Penny Mordaunt is a British Conservative politician who held cabinet posts in the Cameron, May, Johnson, Truss and Sunak governments, including Defence Secretary and International Development Secretary. Her documented positions are those of a Conservative, pro-Brexit, pro-defence and pro-nuclear-deterrent MP who voted with her party on most divisions, with a record on social issues that includes support for same-sex marriage and abortion access."
+  "summary": "Penny Mordaunt is a British Conservative politician who held cabinet posts in the Cameron, May, Johnson, Truss and Sunak governments, including Defence Secretary and International Development Secretary. Her documented positions are those of a Conservative, pro-Brexit, pro-defence and pro-nuclear-deterrent MP who voted with her party on most divisions, with a record on social issues that includes support for same-sex marriage and abortion access.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 25,
+      "changed": 1,
+      "nulled": 3
+    }
+  ]
 }
