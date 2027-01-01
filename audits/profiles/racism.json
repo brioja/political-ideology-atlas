@@ -168,7 +168,7 @@
     "direct-election-head-of-state": {"value":null,"rationale":"","sources":[]},
     "direct-votes": {"value":null,"rationale":"","sources":[]},
     "discourage-race-mixing": {"value":1,"rationale":"Gobineau's main thesis is that peoples degenerate only through admixture of blood, and the SEP reports that further intermingling after conquest leads the white race to decline; he describes the harm more than he prescribes a policy.","sources":["s1","s3"]},
-    "disparate-impact-discrimination": {"value":-1,"rationale":"Gobineau's chapter 'Racial inequality is not the result of institutions' attributes unequal results to innate racial differences instead of to policy, which contradicts treating unequal outcomes as discrimination whatever the intent.","sources":["s3"]},
+    "disparate-impact-discrimination": {"value":null,"sources":[],"rationale":""},
     "disputed-territory-plebiscite": {"value":null,"rationale":"","sources":[]},
     "distinct-gender-roles": {"value":null,"rationale":"","sources":[]},
     "distribute-by-need": {"value":null,"rationale":"","sources":[]},
@@ -196,7 +196,7 @@
     "entrenched-bill-of-rights": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
-    "equal-moral-worth": {"value":-2,"rationale":"Intrinsic racists give each race a different moral status (SEP), and Gobineau mocks the maxim that all men are brothers as the belief of mixed-blood peoples who deny hereditary superiority.","sources":["s1","s3"]},
+    "equal-moral-worth": {"value":-2,"sources":["s2","s4"],"rationale":"Encyclopedia.com says racist beliefs found special rights for a superior race and withheld rights from races believed inferior, and Britannica says those who professed racism held the dominant race should have exclusive access to unrestricted civil rights. Both describe legal rights differing by race, not equal rights before the law."},
     "equal-outcomes": {"value":null,"rationale":"","sources":[]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
     "ethnic-nation": {"value":1,"rationale":"Gobineau says a society is great only so far as it preserves the blood of the group that created it, and that a civilization needs homogeneity of its ruling elements to live.","sources":["s3"]},
@@ -459,7 +459,7 @@
     "racial-group-interests": {"value":null,"rationale":"","sources":[]},
     "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
     "racial-pride": {"value":null,"rationale":"","sources":[]},
-    "racial-segregation-law": {"value":2,"rationale":"Britannica says racism dictated that different races should be segregated from one another and have their own communities and institutions, in North America and apartheid-era South Africa; it does not separately discuss legislation.","sources":["s4"]},
+    "racial-segregation-law": {"value":2,"sources":["s4","s2"],"rationale":"Britannica says racism dictated that different races be segregated from one another in North America and apartheid-era South Africa. Encyclopedia.com says the goal of Jim Crow segregation laws was the complete separation of black and white races from all social interactions. Both sources record segregation as racism's avowed policy, enforced by the state in those regimes."},
     "racism-not-main-obstacle": {"value":null,"rationale":"","sources":[]},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
     "reason-over-faith": {"value":null,"rationale":"","sources":[]},
@@ -744,6 +744,16 @@
       ],
       "group": "rights-differ-by-race",
       "addedAs": "rights-differ-by-race"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 12,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
