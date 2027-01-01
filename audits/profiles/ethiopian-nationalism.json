@@ -473,7 +473,7 @@
     "refuse-lender-austerity": {"value":null,"sources":[],"rationale":""},
     "refuse-to-join-illegitimate-government": {"value":null,"sources":[],"rationale":""},
     "region-keeps-system": {"value":null,"sources":[],"rationale":""},
-    "regional-powers-revocable": {"value":1,"rationale":"The sources describe the pan-Ethiopian centre as recentralising: s9 refers to \"Ahmed's neo-pan-Ethiopianist recentralization\", and s10 calls Pan-Ethiopianism \"a centralizing vision of the Ethiopian state\". The sources do not say the centre may take back any power it has granted, so the value is +1 not +2.","sources":["s9","s10"]},
+    "regional-powers-revocable": {"value":null,"sources":[],"rationale":""},
     "regional-resource-ownership": {"value":null,"sources":[],"rationale":""},
     "regional-revenue-retention": {"value":null,"sources":[],"rationale":""},
     "regulate-corporations": {"value":null,"sources":[],"rationale":""},
@@ -510,7 +510,7 @@
     "restrict-technology-exports-to-rivals": {"value":null,"sources":[],"rationale":""},
     "restructure-world-economy": {"value":null,"sources":[],"rationale":""},
     "results-over-ideology": {"value":null,"sources":[],"rationale":""},
-    "return-lost-territory": {"value":1,"rationale":"s9 says pan-Ethiopianists assert that Ethiopia's \"territorial boundary has been 'up to the Red Sea'\" and claim Eritrea was part of Ethiopia. s8 says EPRDF's leadership was \"criticized for the way they\" 'abandoned' what CUD leadership considered an 'Ethiopian region', in 1993 and 2000. Eritrea's separation was not strictly a war loss to a neighbour, so the value is +1.","sources":["s9","s8"]},
+    "return-lost-territory": {"value":1,"sources":["s8","s9"],"rationale":"The Coalition for Unity and Democracy leadership, a pan-Ethiopian camp, criticised EPRDF for abandoning a region it considered Ethiopian in 1993 and 2000; the pan-Ethiopianist claim is that Ethiopia's boundary runs 'up to the Red Sea'. Eritrea's separation was not a war loss to a neighbour, so the value is held at +1 rather than +2."},
     "return-to-foraging": {"value":null,"sources":[],"rationale":""},
     "return-to-pre-conversion-religion": {"value":null,"sources":[],"rationale":""},
     "reunify-divided-nation": {"value":null,"sources":[],"rationale":""},
@@ -710,6 +710,16 @@
       ],
       "group": "multinational-federation",
       "addedAs": "multinational-federation"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 6,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
