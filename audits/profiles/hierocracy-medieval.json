@@ -169,7 +169,7 @@
     "entrenched-bill-of-rights": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
-    "equal-moral-worth": {"value":-1,"rationale":"The dissertation says the pope holds the final judgment in any dispute, so he stands above ordinary law; it says nothing on equal rights for all people.","sources":["s9"]},
+    "equal-moral-worth": {"value":-2,"sources":["s9"],"rationale":"The source makes rights depend on membership of the Church: one who is not inserted in the Church owns nothing and is only a usurper, and the pope holds the final judgment in any dispute. That denies equal rights before the law for all people."},
     "equal-outcomes": {"value":null,"rationale":"","sources":[]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
     "ethnic-nation": {"value":null,"rationale":"","sources":[]},
@@ -247,7 +247,7 @@
     "indigenous-political-leadership": {"value":null,"rationale":"","sources":[]},
     "indirect-election": {"value":null,"rationale":"","sources":[]},
     "individual-pension-accounts": {"value":null,"rationale":"","sources":[]},
-    "individual-rights-only": {"value":-1,"rationale":"The dissertation says the supreme spiritual head of the Church holds a supreme universal right of property; the right is held by the head of the Church, and the source does not say that groups have no rights.","sources":["s9"]},
+    "individual-rights-only": {"value":null,"sources":[],"rationale":""},
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
@@ -453,7 +453,7 @@
     "reification": {"value":null,"rationale":"","sources":[]},
     "reinterpret-religion": {"value":null,"rationale":"","sources":[]},
     "religion-from-peoples-character": {"value":null,"rationale":"","sources":[]},
-    "religion-illusion": {"value":-1,"rationale":"The dissertation treats the sacraments, especially baptism, as conferring legitimacy and the salvation of the soul, so religion is treated as effective; it does not address comfort in material suffering.","sources":["s9"]},
+    "religion-illusion": {"value":null,"sources":[],"rationale":""},
     "religion-oppresses-women": {"value":null,"rationale":"","sources":[]},
     "religions-one-truth": {"value":null,"rationale":"","sources":[]},
     "religious-dress-in-state": {"value":null,"rationale":"","sources":[]},
@@ -649,6 +649,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 11,
+      "changed": 1,
+      "nulled": 2
     }
   ],
   "passes": [
