@@ -277,7 +277,7 @@
     "homeland-cultural-centre": {"value":null,"sources":[],"rationale":""},
     "homeland-spiritual-bond": {"value":null,"sources":[],"rationale":""},
     "homestead-ownership": {"value":null,"sources":[],"rationale":""},
-    "human-caused-global-warming": {"value":-2,"rationale":"Denial is defined by the scholarship as contesting the science of anthropogenic climate change (claims such as 'it's not caused by humans'); Inhofe's 2017 remarks reject the view that 'the world is coming to an end because of manmade gases' and dispute the scientific consensus, though he grants the climate has always changed.","sources":["s1","s2"]},
+    "human-caused-global-warming": {"value":-2,"sources":["s4","s5","s1"],"rationale":"Inhofe's 2010 floor speech places himself at the extreme opposed to the view that anthropogenic gas is a major cause of warming; Almiron and Xifra say rejection of anthropogenic causes leads organized denial; Dunlap and McCright list 'it's not caused by humans' among denial claims."},
     "human-decline-since-golden-age": {"value":null,"sources":[],"rationale":""},
     "human-enhancement": {"value":null,"sources":[],"rationale":""},
     "humans-entitled-to-use-animals": {"value":null,"sources":[],"rationale":""},
@@ -327,9 +327,9 @@
     "legalize-drugs": {"value":null,"sources":[],"rationale":""},
     "legalize-sex-work": {"value":null,"sources":[],"rationale":""},
     "limit-campaign-donations": {"value":null,"sources":[],"rationale":""},
-    "limit-growth": {"value":-2,"rationale":"Almiron & Xifra (s5, chapter 1, p. 2) define the countermovement worldview as including \"support for economic growth\"; their chapter \"The growthist memeplex and population denialism\" gives \"Indefinite economic growth is both possible and desirable\" as a cluster idea. Opposed to limiting growth, so -2.","sources":["s5"]},
+    "limit-growth": {"value":-2,"sources":["s5"],"rationale":"Almiron and Xifra describe the denial countermovement as rejecting any deceleration of economic growth, and list support for economic growth in its worldview. The earlier growthist-memeplex passage describes growthists in general, not the denial movement, so it is dropped."},
     "limit-guns": {"value":null,"sources":[],"rationale":""},
-    "limit-population": {"value":-1,"rationale":"Chapter \"The growthist memeplex and population denialism\" (s5) lists \"Population growth promotes economic growth, dynamism, innovation, and military might; it is a sign of prosperity and freedom.\" The authors apply this to growthists generally, not only to climate-denial actors, so -1.","sources":["s5"]},
+    "limit-population": {"value":-2,"sources":["s5"],"rationale":"Almiron and Xifra state that denialists reject any deceleration of population growth and lobby for more of it. The general growthist memeplex passage, which covers growthists in general, is dropped."},
     "local-essentials-public": {"value":null,"sources":[],"rationale":""},
     "local-production": {"value":null,"sources":[],"rationale":""},
     "local-veto-new-housing": {"value":null,"sources":[],"rationale":""},
@@ -441,7 +441,7 @@
     "positive-liberty": {"value":null,"sources":[],"rationale":""},
     "power-shapes-accepted-knowledge": {"value":null,"sources":[],"rationale":""},
     "power-sharing-divided-societies": {"value":null,"sources":[],"rationale":""},
-    "precautionary-principle": {"value":-2,"rationale":"Powell's successive denial claims, as set out by Almiron & Xifra (s5, chapter 1), include \"we need to wait for sound science, new technologies, and geoengineering.\" Garrard et al. (s6) quote the argument \"we shouldn't wreck the economy to fix the problem when many parts of the science are uncertain\". Both reject acting before certainty, so -2.","sources":["s5","s6"]},
+    "precautionary-principle": {"value":-2,"sources":["s5"],"rationale":"Almiron and Xifra list, among the successive claims of denial they attribute to Powell, the claim that one needs to wait for sound science before acting. The Garrard et al. passage is a satirical summary, so it is dropped."},
     "premarital-sex": {"value":null,"sources":[],"rationale":""},
     "preserve-contested-monuments": {"value":null,"sources":[],"rationale":""},
     "preserve-national-culture": {"value":null,"sources":[],"rationale":""},
@@ -807,6 +807,16 @@
         }
       ],
       "addedAs": "human-caused-global-warming"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 3,
+      "changed": 4,
+      "nulled": 0
     }
   ]
 }
