@@ -198,11 +198,11 @@
     "end-colonial-rule": {"value":null,"sources":[],"rationale":""},
     "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
     "end-racial-preferences": {"value":null,"sources":[],"rationale":""},
-    "entrenched-bill-of-rights": {"value":1,"rationale":"The 1993 draft describes \"The Constitution is a rigid one providing for specified majorities for its amendment,\" with a Part 2 of fundamental rights; +1 because the rights are limited to citizens.","sources":["s4"]},
+    "entrenched-bill-of-rights": {"value":2,"sources":["s4"],"rationale":"The draft is a rigid constitution requiring specified majorities to amend it, and its Part 2 sets out the fundamental rights that regulate the state-individual relationship; both features are stated outright, so the answer is agreement at +2."},
     "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
-    "equal-moral-worth": {"value":-1,"rationale":"The Conservative Party draft would make rights unequal by citizenship: \"all non-Afrikaners born in or residing in the state are not citizens of the proposed state, and indeed would be constitutionally disenfranchised in the state.\" Scored -1 because it applies to residents, not a stated rejection of equal rights as such.","sources":["s4"]},
+    "equal-moral-worth": {"value":-2,"sources":["s4"],"rationale":"The draft limits fundamental rights to citizens and would disenfranchise non-Afrikaner residents, so the draft denies equal rights before the law to those groups; the explicit citizenship-based limit on rights settles the statement against it."},
     "equal-outcomes": {"value":null,"sources":[],"rationale":""},
     "equal-parenting": {"value":null,"sources":[],"rationale":""},
     "ethnic-nation": {"value":2,"rationale":"The report states the test for a volkstaat territory: \"The radical test for the delimitation of a territory for the Afrikaners is that they should, in the long run, be able to become the vast majority of residents and citizens in the specific territory.\" Griggs describes the Volkstaat as \"proposed as an ethnic state\" and says that at its creation \"Afrikaners must constitute a majority of the population.\"","sources":["s1","s2"]},
@@ -260,7 +260,7 @@
     "head-of-state-dissolves-parliament": {"value":null,"sources":[],"rationale":""},
     "hereditarian-race": {"value":null,"sources":[],"rationale":""},
     "heritable-defect-limits": {"value":null,"sources":[],"rationale":""},
-    "historical-land-claim": {"value":1,"rationale":"The ISS monograph describes the Afrikaner right: \"Afrikaner right wing has a firm conviction that it can lay claim to a historically distinct territory.\" Scored +1 because the claim rests on history, but the source also notes that the basis is weakened where black majorities live.","sources":["s5"]},
+    "historical-land-claim": {"value":1,"sources":["s5"],"rationale":"The monograph states that the Afrikaner right holds it can lay claim to a historically distinct territory and that historical evidence of the link to that territory is fundamental to its demand; it does not compare that claim with other peoples' claims, so +1 is a modest agreement."},
     "history-own-civilization": {"value":null,"sources":[],"rationale":""},
     "holocaust-denial": {"value":null,"sources":[],"rationale":""},
     "homeland-cultural-centre": {"value":-2,"rationale":"The Council's report says that while proposals for Afrikaners outside the volkstaat \"are certainly important, yet the volkstaat, as the first essential prerequisite for the future of the Afrikanervolk, should remain the first priority.\"","sources":["s1"]},
@@ -343,7 +343,7 @@
     "military-organisation-revolutionary-party": {"value":null,"sources":[],"rationale":""},
     "military-superiority": {"value":null,"sources":[],"rationale":""},
     "minority-conspiracy": {"value":null,"sources":[],"rationale":""},
-    "minority-language-support": {"value":-1,"rationale":"A submission on language states: \"It is essential that the Afrikaner volkstaat should have only one official language.\" This rejects multiple official languages, so -1 rather than -2 since it concerns the state's official language rather than all public minority-language support.","sources":["s1"]},
+    "minority-language-support": {"value":0,"sources":["s1"],"rationale":"Two passages in the report lean opposite ways: one demands a single official language for the volkstaat, while another allows non-Afrikaners to be educated in their own languages, so the report is a split (0) on public minority-language support."},
     "minority-territorial-autonomy": {"value":2,"rationale":"Griggs says the Volkstaat Council was set up \"to seek out the boundaries of an autonomous region for the Afrikaners,\" and the Council's principle is self-determination \"in a territorial entity within the Republic.\"","sources":["s2","s1"]},
     "minority-veto": {"value":null,"sources":[],"rationale":""},
     "mixed-constitution": {"value":null,"sources":[],"rationale":""},
@@ -529,7 +529,7 @@
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
     "right-to-secede": {"value":1,"rationale":"Principle submissions in the Council's report state that \"Should a situation be created in South Africa, where the Afrikaner's right to self-determination is ignored by the central government in terms of constitutional principles, then he has the right to secession\"; +1 because the right is conditional.","sources":["s1"]},
-    "rights-where-you-live": {"value":-1,"rationale":"The report records a submission that \"apart from the volkstaat idea, no real solution for peoples with minority status\" exists, and that the volkstaat \"should remain the first priority\" over rights and measures for Afrikaners outside it; the homeland it proposes is inside South Africa, so the answer is -1 rather than -2.","sources":["s1"]},
+    "rights-where-you-live": {"value":-2,"sources":["s1"],"rationale":"The submission says that apart from the volkstaat idea there is no real solution for minority peoples and that the volkstaat should stay the first priority over measures for Afrikaners outside it, so it rejects prioritising equal rights where they live."},
     "rule-by-example": {"value":null,"sources":[],"rationale":""},
     "ruling-class-consent": {"value":null,"sources":[],"rationale":""},
     "rural-life-healthier": {"value":null,"sources":[],"rationale":""},
@@ -711,6 +711,16 @@
           "how": "fetch_page: 403 on all download agents, no Wayback capture"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 27,
+      "changed": 5,
+      "nulled": 0
     }
   ]
 }
