@@ -19,15 +19,6 @@
       "evidence": "words"
     },
     {
-      "id": "s4",
-      "kind": "primary",
-      "title": "The White Man's Burden (1899)",
-      "author": "Rudyard Kipling (Fordham Internet Modern History Sourcebook)",
-      "url": "https://sourcebooks.web.fordham.edu/mod/kipling.asp",
-      "usedFor": "Imperial rule as a thankless duty: famine relief, ending disease, governing resentful peoples.",
-      "evidence": "words"
-    },
-    {
       "id": "s5",
       "kind": "primary",
       "title": "The True Conception of Empire (speech to the Royal Colonial Institute, 31 March 1897)",
@@ -203,7 +194,7 @@
     "competition-drives-progress": {"value":null,"sources":[],"rationale":""},
     "confederal-coordination": {"value":null,"sources":[],"rationale":""},
     "conscription": {"value":null,"sources":[],"rationale":""},
-    "consent-of-governed": {"value":-2,"rationale":"Beveridge says the principle of consent applies only to peoples capable of self-government and defends ruling the Philippines without it; Kipling's poem speaks of governing sullen, new-caught peoples against their resentment.","sources":["s10","s4"]},
+    "consent-of-governed": {"value":-2,"sources":["s10"],"rationale":"The source says the principle that just government derives its authority from the consent of the governed applies only to those capable of self-government, and that the United States governs its territories without their consent."},
     "constituent-assembly": {"value":null,"sources":[],"rationale":""},
     "constitution-recognises-indigenous-nations": {"value":null,"sources":[],"rationale":""},
     "constitutional-jury-trial": {"value":null,"sources":[],"rationale":""},
@@ -306,7 +297,7 @@
     "free-basic-services-for-all": {"value":null,"sources":[],"rationale":""},
     "free-economic-experiment": {"value":null,"sources":[],"rationale":""},
     "free-public-college": {"value":null,"sources":[],"rationale":""},
-    "free-trade": {"value":-1,"rationale":"Chamberlain's tariff reform abandoned free trade for a system in which he would \"cultivate a system of preferential commerce with the colonies\".","sources":["s17"]},
+    "free-trade": {"value":-1,"sources":["s17"],"rationale":"The source says Chamberlain argued Britain should abandon free trade for preferential colonial commerce; the plan was blocked, and Balfour kept free trade in principle, so it was never adopted."},
     "free-trade-promotes-peace": {"value":null,"sources":[],"rationale":""},
     "freedom-as-non-domination": {"value":null,"sources":[],"rationale":""},
     "freedom-is-self-government-of-desire": {"value":null,"sources":[],"rationale":""},
@@ -617,7 +608,7 @@
     "self-interest-moral": {"value":null,"sources":[],"rationale":""},
     "self-ownership": {"value":null,"sources":[],"rationale":""},
     "self-reliance-over-aid": {"value":null,"sources":[],"rationale":""},
-    "separate-church-state": {"value":1,"rationale":"Lugard states that British governments in Africa aimed at strict neutrality, impartiality and tolerance in all religious matters, with every man free to worship as he chooses, intervening only against practices contrary to humanity or good order.","sources":["s7"]},
+    "separate-church-state": {"value":0,"sources":["s7"],"rationale":"The source says British governments aimed at strict neutrality among religions, but it also says native courts in a protectorate are empowered to administer Mohamedan law, so the text leans both ways on a state separate from religion."},
     "separated-powers": {"value":null,"sources":[],"rationale":""},
     "settler-state-colonial": {"value":null,"sources":[],"rationale":""},
     "sex-ed-in-schools": {"value":null,"sources":[],"rationale":""},
@@ -766,6 +757,14 @@
       "reviewer": "claude-sonnet-5-5",
       "reviewedAt": "2026-11-14",
       "nulled": 50
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 19,
+      "changed": 3,
+      "nulled": 0
     }
   ],
   "rules": 8,
