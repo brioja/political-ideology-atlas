@@ -212,7 +212,7 @@
     "equal-moral-worth": {"value":null,"rationale":"","sources":[]},
     "equal-outcomes": {"value":null,"rationale":"","sources":[]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
-    "ethnic-nation": {"value":-1,"rationale":"Banglapedia says Bangladeshi nationalism conceptualises the nation \"in terms of territory rather than language or culture\" and integrates citizens \"irrespective of ... ethnicity\"; it does not address ethnic majority composition directly.","sources":["s9"]},
+    "ethnic-nation": {"value":null,"sources":[],"rationale":""},
     "ethnicity-statistics": {"value":null,"rationale":"","sources":[]},
     "every-country-ready-for-democracy": {"value":null,"rationale":"","sources":[]},
     "evolved-behavioural-sex-differences": {"value":null,"rationale":"","sources":[]},
@@ -380,7 +380,7 @@
     "no-bailouts": {"value":null,"rationale":"","sources":[]},
     "no-business-privileges": {"value":null,"rationale":"","sources":[]},
     "no-central-bank": {"value":null,"rationale":"","sources":[]},
-    "no-denominational-politics": {"value":-1,"rationale":"The BNP principles page lists \"Full faith and trust in Allah\" as the main basis of its politics; the sources do not address denominational parties directly.","sources":["s11"]},
+    "no-denominational-politics": {"value":null,"sources":[],"rationale":""},
     "no-duty-to-obey": {"value":null,"rationale":"","sources":[]},
     "no-fault-divorce": {"value":null,"rationale":"","sources":[]},
     "no-fixed-category-of-women": {"value":null,"rationale":"","sources":[]},
@@ -499,7 +499,7 @@
     "religious-dress-in-state": {"value":null,"rationale":"","sources":[]},
     "religious-equal-recognition": {"value":null,"rationale":"","sources":[]},
     "religious-exemptions": {"value":null,"rationale":"","sources":[]},
-    "religious-nation": {"value":-2,"rationale":"The sources describe the ideology as national unity and integration of all citizens irrespective of religion, caste, creed and ethnicity (Banglapedia Zia entry), so a nation defined by a shared religion runs against it (Mahbub 2025 on Zia's introduction of Bangladeshi nationalism).","sources":["s5","s9"]},
+    "religious-nation": {"value":0,"sources":["s9","s6"],"rationale":"Banglapedia's Zia entry says Bangladeshi nationalism integrates all citizens irrespective of religion, while the Shewly and Gerharz article says the BNP supports a Bangladeshi-Muslim form of nationalism; the sources lean both ways, so the answer is a split."},
     "religious-offensive-war": {"value":null,"rationale":"","sources":[]},
     "remove-indigenous-peoples": {"value":null,"rationale":"","sources":[]},
     "remove-other-ethnic-groups-from-country": {"value":null,"rationale":"","sources":[]},
@@ -701,6 +701,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 10,
+      "changed": 1,
+      "nulled": 2
     }
   ],
   "passes": [
