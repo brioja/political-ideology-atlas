@@ -183,7 +183,7 @@
     "elective-rulers": {"value":null,"sources":[],"rationale":""},
     "elite-replacement": {"value":null,"sources":[],"rationale":""},
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
-    "empower-international-orgs": {"value":1,"rationale":"Just says the liberal hawks \"would rather relinquish even little means of direct military control in favor of international agreements implemented through treaties and international organizations\". This leans toward strengthening international bodies, though the source does not mention enforcement against member states.","sources":["s2"]},
+    "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
     "end-colonial-rule": {"value":null,"sources":[],"rationale":""},
     "end-foreign-alliances": {"value":-1,"rationale":"Just says a major and distinctly liberal point of the Kosovo intervention was the multilateralism that working through NATO witnessed to.","sources":["s2"]},
@@ -217,7 +217,7 @@
     "force-without-un": {"value":0,"rationale":"Just says the liberal hawks accepted an ad-hoc coalition for the invasion of Iraq, but also describes a liberal reluctance to embrace ad-hoc coalitions built for one common goal, so the source leans both ways.","sources":["s2"]},
     "foreign-land-ownership": {"value":null,"sources":[],"rationale":""},
     "foreign-partition-plot": {"value":null,"sources":[],"rationale":""},
-    "foreign-policy-non-interference": {"value":-2,"rationale":"Just describes these liberals as holding interventionist convictions, and Ryan describes the liberal hawks as campaigning for the Kosovo-era and Iraq interventions as wars of liberation, so they reject non-intervention as the default.","sources":["s2","s1"]},
+    "foreign-policy-non-interference": {"value":-2,"sources":["s2","s1"],"rationale":"Just describes these liberals as holding interventionist convictions. Ryan says the liberal hawks campaigned for the Afghanistan and Iraq wars as wars of liberation; Ryan does not call the Kosovo-era interventions wars of liberation."},
     "foreign-residents-local-vote": {"value":null,"sources":[],"rationale":""},
     "foreign-takeover-block": {"value":null,"sources":[],"rationale":""},
     "former-empire-equal-treatment": {"value":null,"sources":[],"rationale":""},
@@ -718,6 +718,16 @@
           "how": "fetched and read; it is a different document that does not name the manifesto or the liberal hawks, so it was not used"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 10,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
