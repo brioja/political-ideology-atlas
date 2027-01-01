@@ -149,7 +149,7 @@
     "criminalize-genocide-denial": {"value":null,"sources":[],"rationale":""},
     "criminalize-homosexuality": {"value":null,"sources":[],"rationale":""},
     "culture-before-state": {"value":null,"sources":[],"rationale":""},
-    "cultures-equal-different": {"value":-2,"rationale":"s2: Hungarian exceptionalism, \"Hungary’s superiority to other nations and of a special mission\", \"was official state doctrine from the Compromise of\" 1867.","sources":["s2"]},
+    "cultures-equal-different": {"value":-2,"sources":["s5","s2"],"rationale":"s5 says Magyar culture could conquer assimilation only in virtue of its innate superiority and moral force, the assimilation doctrine of Deák, Eötvös and Tisza alike. s2 quotes Béla Grünwald that minorities should be absorbed into a superior people. The Hungarian-exceptionalism passage the earlier rationale cited is Lendvai's claim, which s2 calls an overgeneralisation."},
     "customary-chiefs-lawmaking": {"value":null,"sources":[],"rationale":""},
     "customs-union": {"value":null,"sources":[],"rationale":""},
     "cut-consumption-tax": {"value":null,"sources":[],"rationale":""},
@@ -353,7 +353,7 @@
     "minority-assimilation": {"value":2,"rationale":"s5 says Tisza's government was \"adopting a policy of active Magyarization\" and that Deák and Eötvös with Tisza \"regarding assimilation as the ideal solution\"; s2 calls it \"the Magyarization of everything that is not Magyar in the Hungarian state\" and \"the destiny of Magyardom to assimilate\".","sources":["s5","s2"]},
     "minority-conspiracy": {"value":null,"sources":[],"rationale":""},
     "minority-language-support": {"value":0,"rationale":"Documented split: s4 \"It guaranteed broad use of non-Hungarian languages.\" against s4 \"In 1879, the teaching of Hungarian was made obligatory in all elementary schools.\"; s5 quotes a Magyar writer urging \"to further manfully the Magyarization of our country\".","sources":["s4","s5"]},
-    "minority-territorial-autonomy": {"value":-2,"rationale":"s4: \"Hungarians generally opposed the proposal, which seemed to aim at a federal system.\"; s2: \"the Hungarian Parliament decried their demands as treason\".","sources":["s4","s2"]},
+    "minority-territorial-autonomy": {"value":-2,"sources":["s2","s4"],"rationale":"s2 says the Hungarian Parliament decried the Romanian demands as treasonous; s4 says Hungarians generally opposed the Romanian and Serb proposal for ethnically drawn counties with full political autonomy. The earlier rationale misquoted s2 as 'treason'."},
     "minority-veto": {"value":null,"sources":[],"rationale":""},
     "mixed-constitution": {"value":null,"sources":[],"rationale":""},
     "mixed-public-service-providers": {"value":null,"sources":[],"rationale":""},
@@ -606,7 +606,7 @@
     "strong-leader": {"value":null,"sources":[],"rationale":""},
     "student-debt-relief": {"value":null,"sources":[],"rationale":""},
     "students-direct-own-learning": {"value":null,"sources":[],"rationale":""},
-    "subordinate-church-to-state": {"value":1,"rationale":"s6: the Bánffy government \"pursued a double tactic in its attempt to bring schools and the Churches under state supervision\"; Bánffy wrote of the aim to \"bind the Church and clergy\" \"more closely to the state and the government\". Kept at +1: a government aim aimed at Romanian churches, not a general principle.","sources":["s6"]},
+    "subordinate-church-to-state": {"value":null,"sources":[],"rationale":""},
     "suppress-opposition": {"value":null,"sources":[],"rationale":""},
     "surveillance-ok": {"value":null,"sources":[],"rationale":""},
     "targeted-social-spending": {"value":null,"sources":[],"rationale":""},
@@ -717,6 +717,16 @@
       "title": "Jákob István Ware, Natio Hungarica (MA thesis, NCSU)",
       "url": "https://repository.lib.ncsu.edu/server/api/core/bitstreams/109c8af2-3765-43d0-8f98-adb1c7cd2e4c/content",
       "note": "Surveys the debate over inclusive and exclusive Magyar nationalism, 1867–1896"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 12,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
