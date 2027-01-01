@@ -253,7 +253,7 @@
     "independence-needs-economic-change": {"value":null,"sources":[],"rationale":""},
     "independent-nuclear-deterrent": {"value":null,"sources":[],"rationale":""},
     "independent-unions": {"value":null,"sources":[],"rationale":""},
-    "indigenous-assimilation": {"value":2,"rationale":"s1: \"all aborigines and part-aborigines are expected eventually to attain the same manner of living as other Australians\"; s1: \"They would proceed to act and think like them as they became progressively europeanised\".","sources":["s1"]},
+    "indigenous-assimilation": {"value":0,"sources":["s1"],"rationale":"The 1961 official definition of assimilation expects Aborigines to attain the same manner of living as other Australians, but Armitage concludes that assimilation policies failed and that Aboriginal cultures deserve respect and may adapt European ideas, so the passages lean opposite ways."},
     "indigenous-internal-justice": {"value":null,"rationale":"","sources":[]},
     "indigenous-land-authority": {"value":null,"sources":[],"rationale":""},
     "indigenous-political-leadership": {"value":null,"sources":[],"rationale":""},
@@ -685,6 +685,16 @@
       ],
       "group": "indigenous-assimilate",
       "addedAs": "indigenous-assimilation"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 2,
+      "changed": 1,
+      "nulled": 0
     }
   ]
 }
