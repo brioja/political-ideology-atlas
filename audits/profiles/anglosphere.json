@@ -280,7 +280,7 @@
     "equal-moral-worth": {"value":1,"rationale":"Daniels, in a symposium piece Kimball introduces, laments a shift from \"freedom and equality before the law\" to a pursuit of equal outcomes.","sources":["s4"]},
     "equal-outcomes": {"value":-1,"rationale":"Kimball introduces Daniels's lament about a turn \"to equality of outcome\" from freedom and equality before the law.","sources":["s4"]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
-    "ethnic-nation": {"value":-1,"rationale":"Bennett's Anglosphere is a union that \"has nothing to do with race\" (s1). The sources reject a racial basis for membership but do not address an ethnic majority, so -1.","sources":["s1"]},
+    "ethnic-nation": {"value":null,"sources":[],"rationale":""},
     "ethnicity-statistics": {"value":null,"rationale":"","sources":[]},
     "every-country-ready-for-democracy": {"value":null,"rationale":"","sources":[]},
     "evolved-behavioural-sex-differences": {"value":null,"rationale":"","sources":[]},
@@ -374,7 +374,7 @@
     "keep-colonial-borders": {"value":null,"rationale":"","sources":[]},
     "keep-nuclear-weapons": {"value":null,"rationale":"","sources":[]},
     "keep-public-institutions-small": {"value":1,"rationale":"Ferguson credits Conquest with an \"emphasis on decentralization\", and Kimball praises \"local initiative\" against central authority.","sources":["s2","s4"]},
-    "kin-peoples-union": {"value":-1,"rationale":"Bennett's Anglosphere is a cultural union that \"has nothing to do with race\" (s1); its basis is shared values, not ethnic kinship. -1 because the source does not address a single state.","sources":["s1"]},
+    "kin-peoples-union": {"value":-1,"sources":["s1"],"rationale":"Windschuttle reports that Bennett's Anglosphere is not a state at all and is a cultural union that has nothing to do with race, so it rejects both an ethnic basis and a single state."},
     "labor-aristocracy": {"value":null,"rationale":"","sources":[]},
     "labour-priority-over-capital": {"value":null,"rationale":"","sources":[]},
     "labour-theory-of-value": {"value":null,"rationale":"","sources":[]},
@@ -420,7 +420,7 @@
     "minority-territorial-autonomy": {"value":null,"rationale":"","sources":[]},
     "minority-veto": {"value":null,"rationale":"","sources":[]},
     "mixed-constitution": {"value":null,"rationale":"","sources":[]},
-    "mixed-public-service-providers": {"value":1,"rationale":"Pearce describes the Anglosphere's Brexit-era vision as \"a global, deregulated and privatised economy outside the EU\".","sources":["s6"]},
+    "mixed-public-service-providers": {"value":null,"sources":[],"rationale":""},
     "monarchy-legitimate": {"value":null,"rationale":"","sources":[]},
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
@@ -433,7 +433,7 @@
     "nation-first": {"value":1,"rationale":"Windschuttle says Bennett's concept is set against \"bureaucratic internationalism abroad\", and Mycock and Wellings describe \"a shared ascription to the defence of national\" sovereignty.","sources":["s1","s5"]},
     "national-church-status": {"value":null,"rationale":"","sources":[]},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
-    "national-law-over-international": {"value":1,"rationale":"Ferguson quotes Hannan's Vote Leave aims, including \"the primacy of UK over EU law on our own territory\".","sources":["s2"]},
+    "national-law-over-international": {"value":null,"sources":[],"rationale":""},
     "national-mission": {"value":null,"rationale":"","sources":[]},
     "national-rebirth": {"value":null,"rationale":"","sources":[]},
     "national-resource-control": {"value":null,"rationale":"","sources":[]},
@@ -466,7 +466,7 @@
     "one-spouse-at-a-time": {"value":null,"rationale":"","sources":[]},
     "online-anonymity": {"value":null,"rationale":"","sources":[]},
     "online-participation": {"value":null,"rationale":"","sources":[]},
-    "open-borders": {"value":1,"rationale":"Windschuttle says Bennett wants \"free movement of peoples throughout the Anglosphere\", a partial open-borders policy among member states.","sources":["s1"]},
+    "open-borders": {"value":null,"sources":[],"rationale":""},
     "open-government-data": {"value":null,"rationale":"","sources":[]},
     "open-lgbt-military-service": {"value":null,"rationale":"","sources":[]},
     "opposition-only-legal-channels": {"value":null,"rationale":"","sources":[]},
@@ -633,7 +633,7 @@
     "single-unit-for-people": {"value":null,"rationale":"","sources":[]},
     "slavery-not-civil-war-cause": {"value":null,"rationale":"","sources":[]},
     "slavery-reparations": {"value":null,"rationale":"","sources":[]},
-    "small-step-social-reform": {"value":1,"rationale":"Windschuttle describes Bennett's concept as offering \"not of radical change but of a reaffirmation of deep cultural roots\", and calls it \"decidedly conservative\".","sources":["s1"]},
+    "small-step-social-reform": {"value":0,"sources":["s1"],"rationale":"Windschuttle calls Bennett's concept decidedly conservative, but says its network works by bypassing the gatekeeper institutions of the past; the two passages lean opposite ways on respecting established institutions."},
     "smash-state-machine": {"value":-1,"rationale":"Windschuttle says the Anglosphere concept is \"not of radical change but of a reaffirmation of deep cultural roots\".","sources":["s1"]},
     "social-market-economy": {"value":null,"rationale":"","sources":[]},
     "socialism-needs-revolutionary-war": {"value":null,"rationale":"","sources":[]},
@@ -785,6 +785,16 @@
       "title": "Sphere of Influence? (review of The Anglosphere Challenge)",
       "url": "https://www.nationalreview.com/2005/04/sphere-influence-keith-windschuttle/",
       "note": "A sympathetic review that sets out Bennett's thesis: the network commonwealth, shared values and proposed policies."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 35,
+      "changed": 2,
+      "nulled": 4
     }
   ]
 }
