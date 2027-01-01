@@ -527,7 +527,25 @@ if (MANY) {
   process.exit(0);
 }
 const passages = found[0].list;
-if (!passages.length) { console.log(`no match in ${files.length} file(s)`); process.exit(0); }
+if (!passages.length) {
+  // A scan that splits words ("racis t regim e"; paul-biya, 2026-12-31: check_quotes found what this didn't): a phrase
+  // not found as written is looked for by its letters alone.
+  const bare = (t) => t.toLowerCase().replace(/[^\p{L}\p{M}]/gu, "");
+  const phrases = ins.length ? [...new Set(String(argv[1] || "").split("|").filter((x) => /^[\p{L}\p{M}\s,'’-]+$/u.test(x)).map(bare).filter((x) => x.length >= 10))] : [];
+  const split = [];
+  for (const f of phrases.length ? files : []) {
+    const u = units(f); if (!u.lines) continue;
+    let all = ""; const starts = [];
+    for (const l of u.lines) { starts.push(all.length); all += bare(l); }
+    for (const x of phrases) for (let at = all.indexOf(x); at >= 0 && split.length < 10; at = all.indexOf(x, at + x.length)) {
+      let i = 0, hi = starts.length - 1;
+      while (i < hi) { const m = (i + hi + 1) >> 1; if (starts[m] <= at) i = m; else hi = m - 1; }
+      split.push(`${show(f)}:${i + 1}\n${flat(u.lines.slice(Math.max(0, i - 2), i + 4).join("\n")).slice(0, CHARS)}`);
+    }
+  }
+  console.log(split.length ? `no match as written, but the same letters with other spacing (this scan splits words):\n\n${split.join("\n\n")}` : `no match in ${files.length} file(s)`);
+  process.exit(0);
+}
 const pages = paged(passages, PAGE_BYTES);
 if (PAGE > pages.length) { console.log(`only ${pages.length} page(s)`); process.exit(0); }
 console.log(pages[PAGE - 1].join(SEP));
