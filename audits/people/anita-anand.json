@@ -180,7 +180,7 @@
     "arbitrator-settles-disputes": {"value":null,"sources":[],"rationale":""},
     "arm-foreign-insurgents": {"value":null,"sources":[],"rationale":""},
     "armed-group-creates-revolution": {"value":null,"sources":[],"rationale":""},
-    "armed-resistance-to-occupation": {"value":2,"rationale":"As defence minister Anand's department supplied Ukraine's forces with artillery, anti-armour weapons and ammunition to resist Russia's full-scale invasion.","sources":["s9"]},
+    "armed-resistance-to-occupation": {"value":1,"sources":["s9"],"rationale":"The 2022 release has Canada supplying Ukrainian forces with artillery and anti-armour ammunition so that Ukrainians can fight and win a war against Russia's invasion; it does not mention occupation, so it supports resistance to invasion rather than to occupation."},
     "arms-reduction": {"value":null,"sources":[],"rationale":""},
     "assimilate-immigrants": {"value":null,"sources":[],"rationale":""},
     "assisted-dying": {"value":null,"sources":[],"rationale":""},
@@ -401,7 +401,7 @@
     "internet-shutdowns": {"value":null,"sources":[],"rationale":""},
     "intersecting-oppressions": {"value":null,"sources":[],"rationale":""},
     "intervene-in-bloc": {"value":null,"sources":[],"rationale":""},
-    "islam-incompatible": {"value":-1,"rationale":"The UN speech says Canada will speak out against the unacceptable rise in hatred, including antisemitism and Islamophobia; it does not address compatibility directly, so this is a mild -1.","sources":["s1"]},
+    "islam-incompatible": {"value":null,"sources":[],"rationale":""},
     "jewish-state-israel": {"value":null,"sources":[],"rationale":""},
     "job-guarantee": {"value":null,"sources":[],"rationale":""},
     "keep-colonial-borders": {"value":null,"sources":[],"rationale":""},
@@ -471,7 +471,7 @@
     "national-mission": {"value":null,"sources":[],"rationale":""},
     "national-rebirth": {"value":null,"sources":[],"rationale":""},
     "national-resource-control": {"value":null,"sources":[],"rationale":""},
-    "national-self-determination": {"value":1,"rationale":"Both the UN speech and the July 2025 remarks say the right of the Palestinian people to self-determination in a state of their own is not up for debate and that Canada supports it; the statement is general, so this is a +1.","sources":["s1","s2"]},
+    "national-self-determination": {"value":1,"sources":["s1","s2"],"rationale":"The 2026 UN speech says the Palestinian people's right to self-determination in a state of their own is not up for debate, and the July 2025 remarks say Canada supports the Palestinian people's right to self-determination. Both apply the principle to one people, not to every nation, so +1."},
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
     "natural-rulers": {"value":null,"sources":[],"rationale":""},
     "nature-as-capital": {"value":null,"sources":[],"rationale":""},
@@ -650,7 +650,7 @@
     "scripture-inerrant": {"value":null,"sources":[],"rationale":""},
     "scripture-judged-by-women": {"value":null,"sources":[],"rationale":""},
     "second-chamber": {"value":null,"sources":[],"rationale":""},
-    "security-forces-accountable": {"value":1,"rationale":"As defence minister she apologised on behalf of the government for past sexual misconduct in the armed forces, and the release records her acceptance of interim recommendations to move criminal cases into civilian prosecution and a class action settlement with about 19,000 claims; accountability through legal channels, so +1.","sources":["s17"]},
+    "security-forces-accountable": {"value":1,"sources":["s17"],"rationale":"The 2021 release records Anand's apology on behalf of the government for sexual misconduct and discrimination in the Defence Team, her acceptance of the Arbour interim recommendations, and close to 19,000 claims filed in the class action settlement."},
     "self-interest-moral": {"value":null,"sources":[],"rationale":""},
     "self-ownership": {"value":null,"sources":[],"rationale":""},
     "self-reliance-over-aid": {"value":null,"sources":[],"rationale":""},
@@ -795,6 +795,16 @@
           "how": "query on Alto high-speed rail and Anand; no canada.ca release by her"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 30,
+      "changed": 3,
+      "nulled": 1
     }
   ]
 }
