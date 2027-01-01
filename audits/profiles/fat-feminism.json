@@ -53,14 +53,6 @@
       "usedFor": "Argues fat is a feminist issue; sexist valuation of women, fear of fat used to divide women."
     },
     {
-      "id": "b7",
-      "kind": "primary",
-      "title": "A conversation about fat activism among activists in community with Nolose (2021)",
-      "author": "Sarah Doherty, Shana McDavis-Conway, Adrienne Hill, Elaine Lee, Sydney Lewis, Aaminah Shakur and Cicely Smith; Fat Studies 10(3):328–347",
-      "url": "https://fatlibarchive.org/a-conversation-about-fat-activism-among-activists-in-community-with-nolose-2021/",
-      "usedFor": "Contemporary queer fat feminist activists explain interlocking oppressions and material barriers to access; their individual unrelated affiliations do not answer for the whole movement."
-    },
-    {
       "id": "s9",
       "kind": "primary",
       "title": "Fat Feminism: Politics and Perspective (Largesse, archived)",
@@ -105,7 +97,7 @@
     "abolish-police-prisons": {"value":null,"sources":[],"rationale":""},
     "abolish-rental-housing": {"value":null,"sources":[],"rationale":""},
     "abolish-wage-labour": {"value":null,"sources":[],"rationale":""},
-    "abortion-legal": {"value":2,"rationale":"Stimson records the organised fat feminist caucus campaigning for abortion rights at the 1989 Washington march; this is documented advocacy by fat feminists themselves.","sources":["b5"],"auditor":["claude-sonnet-5-5","gpt-6.1-sol"]},
+    "abortion-legal": {"value":1,"sources":["b5"],"rationale":"Herstory records NAAFA's Feminist Caucus members joining NOW's 1989 march for the ERA and abortion rights. It is a single event in the chronology and the only passage on abortion, so the position is agreement at +1."},
     "accelerate-technology": {"value":null,"sources":[],"rationale":""},
     "ageing-research-funding": {"value":null,"sources":[],"rationale":""},
     "algorithmic-government": {"value":null,"sources":[],"rationale":""},
@@ -192,7 +184,7 @@
     "courts-bound-by-majority": {"value":null,"sources":[],"rationale":""},
     "creationism-in-schools": {"value":null,"sources":[],"rationale":""},
     "criminalize-genocide-denial": {"value":null,"sources":[],"rationale":""},
-    "criminalize-homosexuality": {"value":-2,"rationale":"The movement Stimson describes organises lesbian and bisexual liberation and fat contingents in gay-pride marches; criminalising their consensual relationships contradicts that stated liberation project.","sources":["b5","b7"],"auditor":["claude-sonnet-5-5","gpt-6.1-sol"]},
+    "criminalize-homosexuality": {"value":-1,"sources":["b5"],"rationale":"Herstory places fat lesbians and bisexuals within the radical fat feminist movement and records fat contingents in gay pride marches. It does not address criminal law, so the position is held at -1 rather than stated at -2."},
     "culture-before-state": {"value":null,"sources":[],"rationale":""},
     "cultures-equal-different": {"value":null,"sources":[],"rationale":""},
     "customary-chiefs-lawmaking": {"value":null,"sources":[],"rationale":""},
@@ -250,7 +242,7 @@
     "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
-    "equal-moral-worth": {"value":1,"rationale":"The Manifesto states that \"WE demand equal rights for fat people in all aspects of life, as promised in the Constitution of the United States\", applying the principle to fat people rather than stating it for all people.","sources":["b1"]},
+    "equal-moral-worth": {"value":null,"sources":[],"rationale":""},
     "equal-outcomes": {"value":null,"sources":[],"rationale":""},
     "equal-parenting": {"value":null,"sources":[],"rationale":""},
     "ethnic-nation": {"value":null,"sources":[],"rationale":""},
@@ -457,7 +449,7 @@
     "party-controls-media": {"value":null,"sources":[],"rationale":""},
     "party-discipline-binding": {"value":null,"sources":[],"rationale":""},
     "party-own-road": {"value":null,"sources":[],"rationale":""},
-    "patriarchy-structural": {"value":1,"rationale":"Karen Jones writes that \"Fat women are victimized by society’s valuation of women in sexist terms\", and Stimson describes a \"male power structure\" that women seek to enter; the sources describe sexism in society but not institutions as such.","sources":["s7","s9"]},
+    "patriarchy-structural": {"value":1,"sources":["s7"],"rationale":"Jones says that being fat and female in society makes college places and most jobs harder to get than for a fat man, and that fat women's condition reflects women's position in society. These passages name institutions (colleges, employers) and a gender disadvantage, so the answer is agreement at +1."},
     "patriotic-education": {"value":null,"sources":[],"rationale":""},
     "patriotism-serves-workers": {"value":null,"sources":[],"rationale":""},
     "patriotism-virtue": {"value":null,"sources":[],"rationale":""},
@@ -799,6 +791,14 @@
       "reviewedAt": "2026-12-18",
       "answered": 0,
       "nulls": 10
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 3,
+      "nulled": 1
     }
   ]
 }
