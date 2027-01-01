@@ -23,22 +23,6 @@
       "usedFor": "Key work: the text Britannica and Rostow name as the founding text of classical economics; source of Smith's own positions"
     },
     {
-      "id": "s3",
-      "kind": "scholarly",
-      "title": "Nassau Senior and Classical Economics",
-      "author": "Marian Bowley (1937)",
-      "url": "https://archive.org/details/in.ernet.dli.2015.187098",
-      "usedFor": "Scope: the classical school as the economists before Jevons drawing on Adam Smith, ending at Cairnes; Smith's place at the school's start"
-    },
-    {
-      "id": "s5",
-      "kind": "scholarly",
-      "title": "Classical Economics Today: Essays in Honor of Alessandro Roncaglia",
-      "author": "Marcella Corsi, Jan Kregel and Carlo D'Ippoliti (eds., 2018)",
-      "url": "https://archive.org/details/oapen-20.500.12657-44095",
-      "usedFor": "Scholarly account of classical economists' views, including Smith's Wealth of Nations as an alternative to mercantilist balance-of-trade theory and the division of labour"
-    },
-    {
       "id": "s6",
       "kind": "scholarly",
       "title": "Theorists of Economic Growth from David Hume to the Present: with a perspective on the next century",
@@ -82,7 +66,7 @@
     "assisted-dying": {"value":null,"sources":[],"rationale":""},
     "automate-paid-work": {"value":null,"sources":[],"rationale":""},
     "automation-leaves-most-without-work": {"value":null,"sources":[],"rationale":""},
-    "avoid-deficit-stimulus": {"value":1,"rationale":"Smith criticises borrowing as a means of funding the state: \"the ruinous expedient of perpetual funding\" (Wealth of Nations, Book V, chap. 3). He does not discuss deficits as a tool to stimulate the economy.","sources":["s2"]},
+    "avoid-deficit-stimulus": {"value":null,"sources":[],"rationale":""},
     "ban-alcohol-sales": {"value":null,"sources":[],"rationale":""},
     "ban-cartels": {"value":null,"sources":[],"rationale":""},
     "ban-cattle-slaughter": {"value":null,"sources":[],"rationale":""},
@@ -218,7 +202,7 @@
     "experts-over-public": {"value":null,"sources":[],"rationale":""},
     "extrajudicial-killing": {"value":null,"sources":[],"rationale":""},
     "family-wage": {"value":null,"sources":[],"rationale":""},
-    "farm-price-support": {"value":-1,"rationale":"Smith criticises the corn export bounty: \"the bounty, by occasioning an extraordinary exportation, necessarily raises the price of corn above what it otherwise\" would be. He opposes that price-support measure, but says nothing on protecting farmers from price swings in general.","sources":["s2"]},
+    "farm-price-support": {"value":-1,"sources":["s2"],"rationale":"Smith describes English law favouring cultivators with an export bounty and duties on foreign corn in plenty, and calls that a monopoly against their countrymen. It objects to these price-support measures, not to protection in general."},
     "femininity-compatible-with-feminism": {"value":null,"sources":[],"rationale":""},
     "filial-duty": {"value":null,"sources":[],"rationale":""},
     "financial-transactions-tax": {"value":null,"sources":[],"rationale":""},
@@ -415,7 +399,7 @@
     "patriotism-serves-workers": {"value":null,"sources":[],"rationale":""},
     "patriotism-virtue": {"value":null,"sources":[],"rationale":""},
     "pay-for-effort": {"value":null,"sources":[],"rationale":""},
-    "pay-off-national-debt": {"value":1,"rationale":"Smith treats reducing the national debt as a duty: \"the more necessary it may have become to study to reduce them\", and calls perpetual borrowing \"the ruinous expedient of perpetual funding\". He prefers a sinking fund to reduce debt, which is short of paying it off completely.","sources":["s2"]},
+    "pay-off-national-debt": {"value":-1,"sources":["s2"],"rationale":"Smith calls expecting the public debt to be completely discharged from ordinary revenue 'altogether chimerical', and says national debts have scarcely ever been fairly and completely paid."},
     "people-in-arms": {"value":null,"sources":[],"rationale":""},
     "person-over-state": {"value":null,"sources":[],"rationale":""},
     "personal-loyalty-rule": {"value":null,"sources":[],"rationale":""},
@@ -597,7 +581,7 @@
     "suppress-opposition": {"value":null,"sources":[],"rationale":""},
     "surveillance-ok": {"value":null,"sources":[],"rationale":""},
     "targeted-social-spending": {"value":null,"sources":[],"rationale":""},
-    "tariffs-protect-industry": {"value":-2,"rationale":"Britannica: classical economics was opposed to mercantilist policy. Smith: \"in the mercantile system, the interest of the consumer is almost constantly sacrificed to that of the producer\" (s2, Wealth of Nations).","sources":["s1","s2"]},
+    "tariffs-protect-industry": {"value":-1,"sources":["s2"],"rationale":"Smith opposes protective duties as the mercantile system's sacrifice of consumers to producers, but names two cases (defence, and offsetting a domestic tax) in which a duty is generally advantageous."},
     "tax-holding-cash": {"value":null,"sources":[],"rationale":""},
     "tax-inheritance": {"value":null,"sources":[],"rationale":""},
     "tax-the-wealthy": {"value":1,"rationale":"Smith: \"It is not very unreasonable that the rich should contribute to the public expense, not only in proportion to their revenue, but something more than in that proportion.\"","sources":["s2"]},
@@ -611,7 +595,7 @@
     "total-state": {"value":null,"sources":[],"rationale":""},
     "totalitarianisms-equivalent": {"value":null,"sources":[],"rationale":""},
     "trade-labor-env-standards": {"value":null,"sources":[],"rationale":""},
-    "trade-surplus": {"value":-2,"rationale":"Corsi et al. (2018): \"Smith's Wealth of Nations provides a full-fledged alternative to the mercantilist 'balance of trade theory' of wealth.\" Britannica: Smith was opposed to \"the mercantilist theory and policy\" that had prevailed in Britain.","sources":["s1","s5"]},
+    "trade-surplus": {"value":-2,"sources":["s2","s1"],"rationale":"Smith calls the balance-of-trade doctrine 'absurd' and says a nation may import to a greater value than it exports without loss; Britannica says classical economics was strongly opposed to the mercantilist theory and policy."},
     "traditional-family": {"value":null,"sources":[],"rationale":""},
     "treaties-binding": {"value":null,"sources":[],"rationale":""},
     "troops-home-from-abroad": {"value":null,"sources":[],"rationale":""},
@@ -708,6 +692,16 @@
       "title": "Nassau Senior and Classical Economics",
       "url": "https://archive.org/details/in.ernet.dli.2015.187098",
       "note": "Marian Bowley's 1937 study of the classical school and who counts as part of it"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 16,
+      "changed": 4,
+      "nulled": 1
     }
   ]
 }
