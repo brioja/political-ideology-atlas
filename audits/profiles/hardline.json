@@ -278,7 +278,7 @@
     "human-caused-global-warming": {"value":null,"sources":[],"rationale":""},
     "human-decline-since-golden-age": {"value":null,"sources":[],"rationale":""},
     "human-enhancement": {"value":null,"sources":[],"rationale":""},
-    "humans-entitled-to-use-animals": {"value":-2,"rationale":"The Creed forbids consuming any animal product (s6); Staudenmaier says its animal liberation \"professes absolute authority based on the 'laws of nature'\" (s1). Hardline denies humans any right to use animals for food.","sources":["s6","s1"]},
+    "humans-entitled-to-use-animals": {"value":-2,"sources":["s6"],"rationale":"The Creed says all innocent life must have the right to live in peace without interference, and that any action interfering with such rights shall not be tolerated, which covers human use of animals generally. It also bars consuming any animal product."},
     "husband-greater-divorce-right": {"value":null,"sources":[],"rationale":""},
     "immigrants-learn-language": {"value":null,"sources":[],"rationale":""},
     "immigration-favours-shared-culture": {"value":null,"sources":[],"rationale":""},
@@ -297,7 +297,7 @@
     "industrial-civilization-disaster": {"value":null,"sources":[],"rationale":""},
     "industrial-unions": {"value":null,"sources":[],"rationale":""},
     "informal-organisation": {"value":null,"sources":[],"rationale":""},
-    "initiating-nondefensive-force-unjustified": {"value":-1,"rationale":"The Creed calls for \"dealing out justice to those guilty of destoying it\" (s6), and Haenfler says that some hardliners' conduct \"arrives at a near-vigilante state\" (s4). This is a minority position, so the value is -1, not -2.","sources":["s6","s4"]},
+    "initiating-nondefensive-force-unjustified": {"value":-2,"sources":["s6","s4"],"rationale":"The Creed tells hardliners to liberate the world, saving lives in some cases and in others 'dealing out justice to those guilty of destoying it'. Haenfler says some members take action 'to stop or harm those who they deem', which is offensive rather than defensive force. The 'minority position' reason is not in the sources, so it is dropped."},
     "institutions-fit-civilization": {"value":null,"sources":[],"rationale":""},
     "interest-free-mutual-credit": {"value":null,"sources":[],"rationale":""},
     "interfaith-marriage-restriction": {"value":null,"sources":[],"rationale":""},
@@ -437,7 +437,7 @@
     "political-decisions-consensus": {"value":null,"sources":[],"rationale":""},
     "political-elite-corrupt": {"value":null,"sources":[],"rationale":""},
     "political-violence-legitimate": {"value":null,"sources":[],"rationale":""},
-    "politics-spiritual-struggle": {"value":1,"rationale":"The Creed is a call \"to do battle against the forces of evil that are destroying the earth\" (s6), and the Manifesto is quoted in the Bidoun interview with the same language (s5). The Hardline Creed also calls itself a \"political eco-defense movement\" (s6). Political struggle framed as moral battle against evil, value +1.","sources":["s6","s5"]},
+    "politics-spiritual-struggle": {"value":1,"sources":["s6"],"rationale":"The Creed calls for an ideology and a movement, physically and morally strong enough, to do battle against the forces of evil destroying the earth. The 'political eco-defense movement' phrase is a 1997 Usenet poster's description quoted in the FAQ, not the Creed's own words, so it is dropped."},
     "pollution-taxes": {"value":null,"sources":[],"rationale":""},
     "pollution-tort-liability": {"value":null,"sources":[],"rationale":""},
     "pool-sovereignty": {"value":null,"sources":[],"rationale":""},
@@ -447,7 +447,7 @@
     "power-shapes-accepted-knowledge": {"value":null,"sources":[],"rationale":""},
     "power-sharing-divided-societies": {"value":null,"sources":[],"rationale":""},
     "precautionary-principle": {"value":null,"sources":[],"rationale":""},
-    "premarital-sex": {"value":-2,"rationale":"Staudenmaier: hardliners treat as \"deviant\" sexual behavior \"any sex for pleasure rather than procreation\" (s1). Muttaqi: \"There was a conservative moralism there, the notion that sex was for family\" (s5). The view applies to sex outside procreation generally, including outside marriage.","sources":["s1","s5"]},
+    "premarital-sex": {"value":-2,"sources":["s1","s6"],"rationale":"Staudenmaier says hardline counts as 'deviant' any sex for pleasure rather than procreation, and the Creed bars adherents from forsaking the laws of nature for pleasure through deviant sexual acts. The Muttaqi 'sex was for family' remark is made about homosexuality, so it is dropped."},
     "preserve-contested-monuments": {"value":null,"sources":[],"rationale":""},
     "preserve-national-culture": {"value":null,"sources":[],"rationale":""},
     "press-owned-by-wealth": {"value":null,"sources":[],"rationale":""},
@@ -714,6 +714,16 @@
       "title": "alt.punk.straight-edge sXe FAQ, \"What is hardline straight-edge?\"",
       "url": "http://www.faqs.org/faqs/cultures/straight-edge-faq/section-88.html",
       "note": "Quotes the Hardline Creed in full, the movement's own statement of its tenets."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 5,
+      "changed": 4,
+      "nulled": 0
     }
   ]
 }
