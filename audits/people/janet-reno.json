@@ -15,22 +15,6 @@
       "usedFor": "Reno's decisions on the federal death penalty: rejected a moratorium and held that the evidence and law justified seeking capital punishment in the cases reviewed"
     },
     {
-      "id": "s6",
-      "kind": "reference",
-      "evidence": "action",
-      "title": "Reno addresses lawyer groups at Bar's Annual Meeting (The Florida Bar News, 2001)",
-      "url": "https://www.floridabar.org/the-florida-bar-news/reno-addresses-lawyer-groups-at-bars-annual-meeting/",
-      "usedFor": "Report that as Miami-Dade state attorney she was instrumental in setting up the county's Drug Court"
-    },
-    {
-      "id": "s7",
-      "kind": "primary",
-      "evidence": "action",
-      "title": "Remarks by President Clinton on the crime bill and assault weapons, April 1994 (Public Papers of the Presidents, 1994, Book I)",
-      "url": "https://www.govinfo.gov/content/pkg/PPP-1994-book1/html/PPP-1994-book1-doc-pg772.htm",
-      "usedFor": "Record of her appointment to spearhead the assault weapons ban effort"
-    },
-    {
       "id": "s8",
       "kind": "primary",
       "evidence": "words",
@@ -97,7 +81,7 @@
     "abolish-ip": {"value":null,"sources":[],"rationale":""},
     "abolish-legal-marriage": {"value":null,"sources":[],"rationale":""},
     "abolish-money-wages": {"value":null,"sources":[],"rationale":""},
-    "abolish-police-prisons": {"value":-2,"rationale":"Reno, as Attorney General, reported in the September 1997 crime-bill statement that the department had funded more than 65,000 community police officers. Her record is to fund and expand police, the opposite of abolishing them, so -2.","sources":["s13"]},
+    "abolish-police-prisons": {"value":-1,"sources":["s13"],"rationale":"The 1997 statement says the department funded more than 65,000 community police officers and praises the crime bill's policing. It speaks to policing but does not state a forceful view on abolishing the police, so -1 rather than -2."},
     "abolish-rental-housing": {"value":null,"sources":[],"rationale":""},
     "abolish-wage-labour": {"value":null,"sources":[],"rationale":""},
     "abortion-legal": {"value":null,"sources":[],"rationale":""},
@@ -366,7 +350,7 @@
     "legalize-sex-work": {"value":null,"sources":[],"rationale":""},
     "limit-campaign-donations": {"value":null,"sources":[],"rationale":""},
     "limit-growth": {"value":null,"sources":[],"rationale":""},
-    "limit-guns": {"value":1,"rationale":"As the President's appointee she was named to spearhead the push for the assault weapons ban in the 1994 crime law (a limit on specific firearms, not a general limit on gun ownership).","sources":["s7"]},
+    "limit-guns": {"value":null,"sources":[],"rationale":""},
     "limit-population": {"value":null,"sources":[],"rationale":""},
     "local-essentials-public": {"value":null,"sources":[],"rationale":""},
     "local-production": {"value":null,"sources":[],"rationale":""},
@@ -447,7 +431,7 @@
     "online-anonymity": {"value":null,"sources":[],"rationale":""},
     "online-participation": {"value":null,"sources":[],"rationale":""},
     "open-borders": {"value":null,"sources":[],"rationale":""},
-    "open-government-data": {"value":1,"rationale":"Her October 1993 FOIA memorandum directed agencies to apply a presumption of disclosure of records, which supports publishing government records. This is a record of policy, not a stated view on publishing explanations of decisions, so +1.","sources":["s12"]},
+    "open-government-data": {"value":null,"sources":[],"rationale":""},
     "open-lgbt-military-service": {"value":null,"sources":[],"rationale":""},
     "opposition-only-legal-channels": {"value":null,"sources":[],"rationale":""},
     "organic-representation": {"value":null,"sources":[],"rationale":""},
@@ -541,7 +525,7 @@
     "regional-resource-ownership": {"value":null,"sources":[],"rationale":""},
     "regional-revenue-retention": {"value":null,"sources":[],"rationale":""},
     "regulate-corporations": {"value":1,"rationale":"As Attorney General her department sued the cigarette companies for fraud and sued Microsoft under antitrust law to restrain its conduct.","sources":["s9","s11"]},
-    "rehabilitation": {"value":1,"rationale":"As Miami-Dade state attorney she helped set up the county's drug court, and as Attorney General her department made grants of more than $45 million to help cities create drug courts; the record covers drug cases, not prisons generally.","sources":["s6","s13"]},
+    "rehabilitation": {"value":0,"sources":["s13"],"rationale":"The 1997 statement credits the Crime Act with toughened punishments and more prisons grants, and also with support for drug treatment programs for prisoners. The two passages lean opposite ways, so 0."},
     "reification": {"value":null,"sources":[],"rationale":""},
     "reinterpret-religion": {"value":null,"sources":[],"rationale":""},
     "religion-from-peoples-character": {"value":null,"sources":[],"rationale":""},
@@ -720,5 +704,15 @@
   },
   "role": "United States Attorney General (1993–2001); Miami-Dade County State Attorney (1978–1993)",
   "summary": "Janet Reno was the first woman U.S. Attorney General, serving under President Clinton from March 1993 to 2001. Before that she was Miami-Dade County state attorney from 1978 to 1993, where she was instrumental in setting up the county's drug court. Her record as Attorney General includes federal death-penalty review, support for the 1994 crime bill and its assault weapons ban, antitrust and civil-rights enforcement, and FOIA disclosure policy.",
-  "living": false
+  "living": false,
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 8,
+      "changed": 2,
+      "nulled": 2
+    }
+  ]
 }
