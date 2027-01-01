@@ -29,14 +29,6 @@
       "author": "Jack Heslehurst, Metropolis Magazine (28 July 2017)",
       "url": "https://metropolisjapan.com/book-review-dissenting-japan/",
       "usedFor": "Names the uyoku dantai and describes their core ideas: supremacy of the Emperor, denial of wartime atrocities, rejection of the US-drafted constitution, reassembling the military, anti-communism, anti-feminism, traditional values"
-    },
-    {
-      "id": "s5",
-      "kind": "secondary",
-      "title": "Uyoku Dantai: Japan's Growing Far-Right Movement",
-      "author": "VICE Japan",
-      "url": "https://vice.com/en/article/3b7b7b/uyoku-dentai-japans-growing-far-right-movement",
-      "usedFor": "Names Uyoku dantai as right-wing nationalist groups, over 1,000 in number; reports them demanding ownership of the Senkaku and Kuril Islands"
     }
   ],
   "answers": {
@@ -145,7 +137,7 @@
     "death-penalty": {"value":null,"sources":[],"rationale":""},
     "decent-living-guarantee": {"value":null,"sources":[],"rationale":""},
     "decide-locally": {"value":null,"sources":[],"rationale":""},
-    "defeat-communism": {"value":2,"rationale":"Shibuichi's summary of the radical right's agenda lists \"Anti-communism, socialism and unionism\" as one of six aspects; Heslehurst's review of Dissenting Japan lists \"anti-communism\" among the common themes of the uyoku dantai.","sources":["s1","s4"]},
+    "defeat-communism": {"value":1,"sources":["s1","s4"],"rationale":"Shibuichi lists anti-communism as one of six aspects of the radical right's agenda, and Heslehurst lists it among commonalities that come after the core ideas. Opposition to communism is stated, but not as a central or forceful position, so the value is 1 rather than 2."},
     "defeat-own-government-war": {"value":null,"sources":[],"rationale":""},
     "defend-planned-state": {"value":null,"sources":[],"rationale":""},
     "defensive-jihad-duty": {"value":null,"sources":[],"rationale":""},
@@ -372,7 +364,7 @@
     "no-fault-divorce": {"value":null,"sources":[],"rationale":""},
     "no-fixed-category-of-women": {"value":null,"sources":[],"rationale":""},
     "no-foreign-bases": {"value":null,"sources":[],"rationale":""},
-    "no-land-for-peace": {"value":1,"rationale":"VICE Japan describes uyoku dantai as \"demanding ownership of places like the Senkaku and Kuril Islands\". Claims to the islands are stated; that land should not be given up for peace is not stated outright, so capped at 1.","sources":["s5"]},
+    "no-land-for-peace": {"value":null,"sources":[],"rationale":""},
     "no-nuclear-weapons-on-territory": {"value":null,"sources":[],"rationale":""},
     "no-religion-state-schools": {"value":null,"sources":[],"rationale":""},
     "no-transition-to-communism": {"value":null,"sources":[],"rationale":""},
@@ -735,6 +727,16 @@
           "where": "japanesestudies-org-uk-discussionpapers-2007-Shibuichi-html.txt, lines 104-106"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 3,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
