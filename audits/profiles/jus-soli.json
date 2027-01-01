@@ -162,7 +162,7 @@
     "charity-over-state-aid": {"value":null,"sources":[],"rationale":""},
     "church-by-bishops": {"value":null,"sources":[],"rationale":""},
     "citizens-assembly": {"value":null,"sources":[],"rationale":""},
-    "citizenship-by-descent": {"value":-2,"rationale":"Britannica defines jus soli as citizenship acquired by birth within the territory regardless of parental citizenship, in contrast to jus sanguinis, which grants it by a parent's citizenship; the statement is that contrasting rule.","sources":["s1","s4"]},
+    "citizenship-by-descent": {"value":-2,"sources":["s3"],"rationale":"Sullivan argues that children should be granted citizenship where they are born, without exceptions, and that concerns about overinclusion should not override that. This opposes limiting birth-based citizenship to children of citizens. Britannica describes the rule but states no position on what should be the case."},
     "civil-disobedience-accept-penalty": {"value":null,"sources":[],"rationale":""},
     "civil-marriage": {"value":null,"sources":[],"rationale":""},
     "civilians-legitimate-targets": {"value":null,"sources":[],"rationale":""},
@@ -256,7 +256,7 @@
     "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
-    "equal-moral-worth": {"value":1,"rationale":"Sullivan presents territorial birthright citizenship as protecting children against political majorities that would deprive them of rights on grounds of their parents' status: \"Territorial birthright citizenship elevates the claims of children to protection over the considerations of political majorities\". This is a stated principle of equal treatment regardless of origin, though Sullivan argues about citizens' status rather than the rights of all persons.","sources":["s3"]},
+    "equal-moral-worth": {"value":null,"sources":[],"rationale":""},
     "equal-outcomes": {"value":null,"sources":[],"rationale":""},
     "equal-parenting": {"value":null,"sources":[],"rationale":""},
     "ethnic-nation": {"value":null,"sources":[],"rationale":""},
@@ -776,6 +776,16 @@
         }
       ],
       "addedAs": "citizenship-by-descent"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 2,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
