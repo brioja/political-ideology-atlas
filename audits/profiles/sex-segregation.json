@@ -383,7 +383,7 @@
     "party-controls-media": {"value":null,"sources":[],"rationale":""},
     "party-discipline-binding": {"value":null,"sources":[],"rationale":""},
     "party-own-road": {"value":null,"sources":[],"rationale":""},
-    "patriarchy-structural": {"value":1,"rationale":"Cohen says the forms of sex segregation he examines \"contribute to the dominance of men over women\", and that anti-essentialism sees that categorization \"furthers hierarchy\". It is a claim about segregation's effects, not about all institutions.","sources":["s1"]},
+    "patriarchy-structural": {"value":1,"sources":["s1"],"rationale":"Cohen says the forms of sex segregation he examines substantially contribute to the dominance of men over women, and that through differentiation in society and law sex and gender hierarchies are created, perpetuated and normalized. The claim covers societal institutions more broadly, not only segregation."},
     "patriotic-education": {"value":null,"sources":[],"rationale":""},
     "patriotism-serves-workers": {"value":null,"sources":[],"rationale":""},
     "pay-for-effort": {"value":null,"sources":[],"rationale":""},
@@ -526,7 +526,7 @@
     "separated-powers": {"value":null,"sources":[],"rationale":""},
     "settler-state-colonial": {"value":null,"sources":[],"rationale":""},
     "sex-ed-in-schools": {"value":null,"sources":[],"rationale":""},
-    "sex-socially-constructed": {"value":1,"rationale":"Cohen says that \"categories associated with sex and gender\" are \"the product of socially-imposed categorization\". The source speaks of the categories, not of sex itself, so only a partial answer.","sources":["s1"]},
+    "sex-socially-constructed": {"value":0,"sources":["s1"],"rationale":"The source says the sex and gender categories are socially imposed rather than merely reflecting difference, but defines sex as the apparent biological distinctions between men and women, in contrast to gender. It leans both ways on sex itself, so the answer is a middle."},
     "shared-human-nature": {"value":null,"sources":[],"rationale":""},
     "shared-marital-authority": {"value":null,"sources":[],"rationale":""},
     "shared-state-rival-peoples": {"value":null,"sources":[],"rationale":""},
@@ -700,6 +700,16 @@
           "where": "policy goal, lines 1741-1745"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 5,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
