@@ -337,7 +337,7 @@
     "land-value-tax": {"value":null,"sources":[],"rationale":""},
     "language-defines-nation": {"value":null,"sources":[],"rationale":""},
     "laws-from-scripture": {"value":null,"sources":[],"rationale":""},
-    "leader-cult": {"value":2,"rationale":"Kozloff calls his deification \"his most profound effect on religion, at the climax of his reign\", and World History Encyclopedia says the divine aspect of the sun \"was chosen by Amenhotep III as a primary focus of his incarnation\": a record of the king honoured as the embodiment of the state.","sources":["s9","s10"]},
+    "leader-cult": {"value":null,"sources":[],"rationale":""},
     "left-right-obsolete": {"value":null,"sources":[],"rationale":""},
     "legal-duty-to-work": {"value":null,"sources":[],"rationale":""},
     "legalize-drugs": {"value":null,"sources":[],"rationale":""},
@@ -692,6 +692,14 @@
       "reviewer": "scripts/inference-to-null.js",
       "reviewedAt": "2026-10-30",
       "nulled": 3
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 20,
+      "changed": 0,
+      "nulled": 1
     }
   ],
   "passes": [
