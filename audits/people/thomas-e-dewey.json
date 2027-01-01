@@ -235,7 +235,7 @@
     "drastic-climate-action": {"value":null,"sources":[],"rationale":""},
     "duties-before-rights": {"value":null,"sources":[],"rationale":""},
     "dynastic-succession": {"value":null,"sources":[],"rationale":""},
-    "economic-freedom": {"value":1,"rationale":"In his 1948 acceptance address Dewey listed freedoms including \"free to choose their occupations, free to enjoy and to save and to use the fruits of their labor,\" and said these rights should be secure. The statement that political freedom depends on economic freedom is close to this, but Dewey did not say it in those words.","sources":["s1"]},
+    "economic-freedom": {"value":1,"sources":["s2"],"rationale":"The 1948 platform calls the competitive system 'the mainspring of material well-being and political freedom,' tying the economic system to political freedom; the speech lists economic freedoms only among general freedoms."},
     "economic-self-sufficiency": {"value":null,"sources":[],"rationale":""},
     "economy-in-majority-hands": {"value":null,"sources":[],"rationale":""},
     "educated-out-of-touch": {"value":null,"sources":[],"rationale":""},
@@ -289,7 +289,7 @@
     "freedom-as-non-domination": {"value":null,"sources":[],"rationale":""},
     "freedom-is-self-government-of-desire": {"value":null,"sources":[],"rationale":""},
     "freedom-of-the-seas": {"value":null,"sources":[],"rationale":""},
-    "freedom-to-discriminate": {"value":-1,"rationale":"The 1948 platform says equal opportunity \"should never be limited in any individual because of race, religion, color, or country of origin\" and calls for federal legislation to maintain it, which limits unrestricted choice of whom to deal with.","sources":["s2"]},
+    "freedom-to-discriminate": {"value":-1,"sources":["s4"],"rationale":"As governor Dewey signed the Ives-Quinn Bill, a state law barring racial and religious discrimination in employment, which restricts employers' choice of whom to hire; the platform's words are left out as the record covers this."},
     "future-generations": {"value":null,"sources":[],"rationale":""},
     "gender-equality-agencies": {"value":null,"sources":[],"rationale":""},
     "gender-identity-recognition": {"value":null,"sources":[],"rationale":""},
@@ -574,7 +574,7 @@
     "restrict-hate-speech": {"value":null,"sources":[],"rationale":""},
     "restrict-indigenous-settlement": {"value":null,"sources":[],"rationale":""},
     "restrict-private-adult-pornography-access": {"value":null,"sources":[],"rationale":""},
-    "restrict-strikes-picketing": {"value":-1,"rationale":"The 1948 platform says \"the fundamental right to strike is subordinate only to paramount considerations of public health and safety,\" which accepts legal limits on strikes but only for health and safety.","sources":["s2"]},
+    "restrict-strikes-picketing": {"value":0,"sources":["s2"],"rationale":"The platform calls the right to strike 'fundamental' but also favours safeguarding the community against strike breakdowns in essential industries, leaning both ways."},
     "restrict-technology-exports-to-rivals": {"value":null,"sources":[],"rationale":""},
     "restructure-world-economy": {"value":null,"sources":[],"rationale":""},
     "results-over-ideology": {"value":null,"sources":[],"rationale":""},
@@ -654,11 +654,11 @@
     "subordinate-church-to-state": {"value":null,"sources":[],"rationale":""},
     "suppress-opposition": {"value":null,"sources":[],"rationale":""},
     "surveillance-ok": {"value":null,"sources":[],"rationale":""},
-    "targeted-social-spending": {"value":-1,"rationale":"The 1948 platform calls for \"extension of the Federal Old Age and Survivors' Insurance program and increase of the benefits,\" a universal social insurance program, not means-tested programmes replacing it.","sources":["s2"]},
+    "targeted-social-spending": {"value":-1,"sources":["s2"],"rationale":"The platform calls to extend and raise the Old Age and Survivors' Insurance program, a contributory social insurance scheme not limited to the poor, which runs against replacing broad programmes with targeted ones."},
     "tariffs-protect-industry": {"value":0,"rationale":"Mixed. The 1948 platform calls for \"safeguarding our own industry and agriculture\" but also to \"support the system of reciprocal trade and encourage international commerce.\"","sources":["s2"]},
     "tax-holding-cash": {"value":null,"sources":[],"rationale":""},
     "tax-inheritance": {"value":-1,"rationale":"The 1948 platform calls to \"withdraw or reduce those taxes which can be best administered by local governments, with particular consideration of excise and inheritance taxes.\"","sources":["s2"]},
-    "tax-the-wealthy": {"value":-1,"rationale":"The 1948 platform calls to \"reduce the enormous burden of taxation.\" This is a general call for lower taxes, not a higher share for the wealthy.","sources":["s2"]},
+    "tax-the-wealthy": {"value":null,"sources":[],"rationale":""},
     "taxation-theft": {"value":null,"sources":[],"rationale":""},
     "tech-solves-problems": {"value":null,"sources":[],"rationale":""},
     "tech-with-ancestral-values": {"value":null,"sources":[],"rationale":""},
@@ -723,5 +723,15 @@
   },
   "role": "Governor of New York (1943–1954), Republican presidential nominee (1944, 1948), Manhattan district attorney",
   "summary": "A moderate, internationalist Republican who as governor combined fiscal restraint with expanded state services and who opposed what he called big-government and socialized programmes. Sources for his positions are his campaign addresses and governorship record; many statements are not addressed by the material located.",
-  "living": false
+  "living": false,
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 33,
+      "changed": 4,
+      "nulled": 1
+    }
+  ]
 }
