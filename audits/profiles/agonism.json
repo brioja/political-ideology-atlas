@@ -77,7 +77,7 @@
     "ban-alcohol-sales": {"value":null,"sources":[],"rationale":""},
     "ban-cartels": {"value":null,"sources":[],"rationale":""},
     "ban-cattle-slaughter": {"value":null,"sources":[],"rationale":""},
-    "ban-extremist-parties": {"value":1,"rationale":"Mouffe: the \"enemy\" category \"remains pertinent with respect to those who do not accept the democratic 'rules of the game' and who thereby exclude themselves from the political community\" (s4); \"some limits need to be put to the kind of confrontation which is going to be seen as legitimate in the public sphere\" (s1). Scored +1: she accepts limits on who can take part, not a specific ban on parties.","sources":["s4","s1"]},
+    "ban-extremist-parties": {"value":null,"sources":[],"rationale":""},
     "ban-interest": {"value":null,"sources":[],"rationale":""},
     "ban-interracial-marriage": {"value":null,"sources":[],"rationale":""},
     "ban-patents-on-life": {"value":null,"sources":[],"rationale":""},
@@ -564,7 +564,7 @@
     "shared-state-rival-peoples": {"value":null,"sources":[],"rationale":""},
     "shut-down-tax-havens": {"value":null,"sources":[],"rationale":""},
     "simple-living": {"value":null,"sources":[],"rationale":""},
-    "single-common-good": {"value":-1,"rationale":"Mouffe rejects a \"substantive idea of the 'common good'\" as \"another way of evading the ineluctability of antagonism\" (s4) and calls the consensus on it \"illusory\" (s1: \"mobilizing people towards an illusory consensus on the common good\"). Scored -1 because she does accept negotiated compromise among adversaries within agonistic politics.","sources":["s4","s1"]},
+    "single-common-good": {"value":-1,"sources":["s4","s1"],"rationale":"Mouffe rejects a substantive idea of the common good as another way of evading antagonism, and calls compromise part and parcel of politics though only a temporary respite. Each adversarial tradition proposes its own interpretation of the common good, so the answer stays at disagree rather than strong disagree."},
     "single-official-language": {"value":null,"sources":[],"rationale":""},
     "single-unit-for-people": {"value":null,"sources":[],"rationale":""},
     "slavery-not-civil-war-cause": {"value":null,"sources":[],"rationale":""},
@@ -647,7 +647,7 @@
     "welfare-for-citizens": {"value":null,"sources":[],"rationale":""},
     "widespread-small-property": {"value":null,"sources":[],"rationale":""},
     "wife-divorce-without-consent": {"value":null,"sources":[],"rationale":""},
-    "withdraw-from-politics": {"value":-2,"rationale":"Mouffe: \"The illusion of consensus and unanimity, as well as the calls for 'anti-politics', should be recognized as being fatal for democracy and therefore abandoned\" (s4).","sources":["s4"]},
+    "withdraw-from-politics": {"value":-2,"sources":["s1","s4"],"rationale":"Mouffe says that discouraging citizens' active involvement and encouraging the privatization of life have not secured stability, and that too much emphasis on consensus leads to apathy and disaffection with political participation. She also calls the calls for anti-politics fatal for democracy."},
     "women-distinct-values": {"value":null,"sources":[],"rationale":""},
     "women-equality-needs-economic-change": {"value":null,"sources":[],"rationale":""},
     "women-in-religious-leadership": {"value":null,"sources":[],"rationale":""},
@@ -761,6 +761,16 @@
           "where": "Electra Magazine, Mouffe, article text (about line 59)"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 12,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
