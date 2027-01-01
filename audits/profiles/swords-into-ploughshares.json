@@ -61,7 +61,7 @@
     "arm-foreign-insurgents": {"value":null,"sources":[],"rationale":""},
     "armed-group-creates-revolution": {"value":null,"sources":[],"rationale":""},
     "armed-resistance-to-occupation": {"value":null,"sources":[],"rationale":""},
-    "arms-reduction": {"value":1,"rationale":"Thee (s6) names \"general and complete disarmament under effective international control\" as the ultimate objective; UNODA (s7) says \"reductions in military spending must be accompanied by reinvestment of the resulting savings\"; the bpb (s3) reports that the independent GDR peace movement demanded energetic disarmament from both superpowers equally. Rated +1, not +2, because no source endorses a limit of armaments to the minimum needed for national safety.","sources":["s3","s6","s7"]},
+    "arms-reduction": {"value":1,"sources":["s6","s7","s3"],"rationale":"The ILO text reports the ultimate objective of general and complete disarmament under effective international control as proclaimed by the United Nations, not as its own naming; the UNODA paper ties reductions in military spending to reinvestment of the savings; the bpb text says the independent GDR peace movement demanded energetic disarmament from both superpowers equally."},
     "assimilate-immigrants": {"value":null,"sources":[],"rationale":""},
     "assisted-dying": {"value":null,"sources":[],"rationale":""},
     "automate-paid-work": {"value":null,"sources":[],"rationale":""},
@@ -259,7 +259,7 @@
     "in-work-tax-credits": {"value":null,"sources":[],"rationale":""},
     "income-for-work-not-ownership": {"value":null,"sources":[],"rationale":""},
     "independence-needs-economic-change": {"value":null,"sources":[],"rationale":""},
-    "independent-nuclear-deterrent": {"value":-1,"rationale":"The same opposition to the nuclear arms race (s6 and s7 passages as above). Neither source discusses national control of nuclear weapons; -1 applies the stated opposition to stockpiling.","sources":["s6","s7"]},
+    "independent-nuclear-deterrent": {"value":-1,"sources":["s6","s7"],"rationale":"The sources state general and complete disarmament under effective international control as the ultimate objective, and a disarmament programme in which states would have only non-nuclear armaments. Both run against a state holding nuclear weapons under its own control."},
     "independent-unions": {"value":null,"sources":[],"rationale":""},
     "indigenous-internal-justice": {"value":null,"sources":[],"rationale":""},
     "indigenous-land-authority": {"value":null,"sources":[],"rationale":""},
@@ -283,7 +283,7 @@
     "jewish-state-israel": {"value":null,"sources":[],"rationale":""},
     "job-guarantee": {"value":null,"sources":[],"rationale":""},
     "keep-colonial-borders": {"value":null,"sources":[],"rationale":""},
-    "keep-nuclear-weapons": {"value":-1,"rationale":"Thee (s6): \"To halt and reverse the arms race-the drift towards nuclear catastrophe-is today the greatest challenge facing humanity.\" UNODA (s7) describes the movement's first-step goal as \"a mutually-agreed pause by the two superpowers in the stockpiling of nuclear weapons.\" Both oppose the nuclear build-up; neither addresses keeping weapons against nuclear-armed rivals, so this is the nearest documented side.","sources":["s6","s7"]},
+    "keep-nuclear-weapons": {"value":null,"sources":[],"rationale":""},
     "keep-public-institutions-small": {"value":null,"sources":[],"rationale":""},
     "kin-peoples-union": {"value":null,"sources":[],"rationale":""},
     "labor-aristocracy": {"value":null,"sources":[],"rationale":""},
@@ -424,7 +424,7 @@
     "price-stability-first": {"value":null,"sources":[],"rationale":""},
     "priority-to-poor": {"value":null,"sources":[],"rationale":""},
     "private-courts-defense": {"value":null,"sources":[],"rationale":""},
-    "production-for-use": {"value":1,"rationale":"Thee (s6) quotes Kaldor: \"For the management, the criterion is profit. For the workers, the criterion is whether the product satisfies a social need\" and calls for \"socially useful production versus barren waste\" in conversion. The article presents the social-need criterion as the one conversion should follow. Rated +1 for organising production around needs; the source does not reject all profit-making.","sources":["s6"]},
+    "production-for-use": {"value":null,"sources":[],"rationale":""},
     "profit-exploitation": {"value":null,"sources":[],"rationale":""},
     "prohibit-child-medical-transition": {"value":null,"sources":[],"rationale":""},
     "promote-democracy-abroad": {"value":null,"sources":[],"rationale":""},
@@ -708,6 +708,16 @@
           "quote": "Converting military resources to civilian use can free up resources that countries can use to make life better for their citizens."
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 7,
+      "changed": 2,
+      "nulled": 2
     }
   ]
 }
