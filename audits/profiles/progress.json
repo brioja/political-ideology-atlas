@@ -200,7 +200,7 @@
     "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
-    "equal-moral-worth": {"value":2,"rationale":"Bury, on Condorcet's social theory: \"For him the goal of political progress is equality; equality is to be the aim of social effort--the ideal of the Revolution.\" He adds that \"You may establish social equality by means of laws and institutions,\" (s1, ch. XI).","sources":["s1"]},
+    "equal-moral-worth": {"value":1,"sources":["s1","s3"],"rationale":"The Bury passage states that Condorcet's goal is equality, to be aimed at by social effort and established by laws and institutions, which is social equality rather than equal legal rights for all. The Sketch calls for destroying the laws that enforce inequality between the sexes. That supports agreement, not strong agreement."},
     "equal-outcomes": {"value":1,"rationale":"Bury: Condorcet's \"goal of political progress is equality\", and he \"attributes it to three principal causes: inequality in wealth; inequality in position\" (s1, ch. XI), which he expected to diminish over time. The passage names wealth and position, not equal outcomes as such; +1.","sources":["s1"]},
     "equal-parenting": {"value":null,"sources":[],"rationale":""},
     "ethnic-nation": {"value":null,"sources":[],"rationale":""},
@@ -251,7 +251,7 @@
     "government-encourage-intercultural-contact": {"value":null,"sources":[],"rationale":""},
     "government-nudges": {"value":null,"sources":[],"rationale":""},
     "government-production-fills-gaps": {"value":null,"sources":[],"rationale":""},
-    "gradual-change": {"value":1,"rationale":"Bury on Condorcet's approach to inequality: \"He did not propose any radical methods for dealing with these difficulties, which he thought would diminish in time, without, however, entirely disappearing.\" The passage covers inequality only; the answer is +1 on reform in general.","sources":["s1"]},
+    "gradual-change": {"value":2,"sources":["s2"],"rationale":"The passage states that, on Comte's theory of progress, gradual, evolutionary change rather than drastic, revolutionary change was the correct road to progress, and that social reform was the mainstay of positivist activity. It speaks to reform in general, which the Bury passage on inequality alone did not."},
     "harassment-claims-court-access": {"value":null,"sources":[],"rationale":""},
     "harm-principle": {"value":null,"sources":[],"rationale":""},
     "head-commands-forces": {"value":null,"sources":[],"rationale":""},
@@ -609,7 +609,7 @@
     "tax-inheritance": {"value":null,"sources":[],"rationale":""},
     "tax-the-wealthy": {"value":null,"sources":[],"rationale":""},
     "taxation-theft": {"value":null,"sources":[],"rationale":""},
-    "tech-solves-problems": {"value":1,"rationale":"Condorcet expects technical and medical progress to remove obstacles: \"the obstacles that still impede this progress will disappear, and along with them accidents that will become preventable\"; and he holds that progress in preventive medicine \"will eventually banish communicable or contagious illnesses\" (s3). The passage speaks of obstacles, accidents and disease, not of solving most of humanity's problems; +1.","sources":["s3"]},
+    "tech-solves-problems": {"value":null,"sources":[],"rationale":""},
     "tech-with-ancestral-values": {"value":null,"sources":[],"rationale":""},
     "technology-design-reflects-political-interests": {"value":null,"sources":[],"rationale":""},
     "term-limits": {"value":null,"sources":[],"rationale":""},
@@ -819,6 +819,16 @@
           "where": "ch. I, Gutenberg text lines 284-301"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 3,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
