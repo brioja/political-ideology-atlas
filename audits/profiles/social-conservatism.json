@@ -139,7 +139,7 @@
     "central-planning": {"value":-1,"rationale":"Bastien says that unlike socialists, social conservatives believe economics has its own laws that must be allowed to function freely, and that the market allows greater overall prosperity.","sources":["s7"]},
     "change-traditions-that-no-longer-suit": {"value":-2,"rationale":"Bastien says that if \"long-standing practices and institutions have survived the test of time, they should enjoy a moral authority that untested practices or ideas do not have.\"","sources":["s7"]},
     "character-from-environment": {"value":null,"sources":[],"rationale":""},
-    "charity-over-state-aid": {"value":1,"rationale":"Anderson says that \"Families, religious institutions, and individuals are at the heart of America's thriving civil society, providing effectively for the welfare of communities in ways the government can't.\" He does not compare charity with government programmes for the poor directly.","sources":["s10"]},
+    "charity-over-state-aid": {"value":1,"sources":["s10"],"rationale":"Anderson says families, religious institutions and individuals provide for community welfare 'in ways the government can't', and also says government can perform certain welfare activities without distorting markets."},
     "church-by-bishops": {"value":null,"sources":[],"rationale":""},
     "citizens-assembly": {"value":null,"sources":[],"rationale":""},
     "citizenship-by-descent": {"value":null,"sources":[],"rationale":""},
@@ -229,7 +229,7 @@
     "elite-replacement": {"value":null,"sources":[],"rationale":""},
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
     "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
-    "encourage-eccentricity": {"value":-1,"rationale":"Bastien says social conservatives \"emphasize the importance of tradition\" and \"seek sexual restraint\". That points away from encouraging unconventional ways of living, though the sources do not address eccentricity directly.","sources":["s7"]},
+    "encourage-eccentricity": {"value":-1,"sources":["s7"],"rationale":"Bastien says social conservatives seek sexual restraint and opposes a secularist aim of emancipating individuals from any moral code that restrains their impulses and desires."},
     "end-colonial-rule": {"value":null,"sources":[],"rationale":""},
     "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
     "end-racial-preferences": {"value":null,"sources":[],"rationale":""},
@@ -620,7 +620,7 @@
     "state-finances-worker-businesses": {"value":null,"sources":[],"rationale":""},
     "state-harmful": {"value":-2,"rationale":"Bastien says social conservatives seek limited government, not its removal, and that the family has priority over the state.","sources":["s7"]},
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
-    "state-promotes-atheism": {"value":-1,"rationale":"Bastien opposes secularism's aim to transform society so that \"the role of religion in social life\" is changed, and describes secularists as maintaining that \"God can be reduced to a simple 'hypothesis'\". He does not address state schooling directly.","sources":["s7"]},
+    "state-promotes-atheism": {"value":-1,"sources":["s7"],"rationale":"Bastien says the secularist political programme aims to transform the role of family and school and of religion in social life, which social conservatives oppose."},
     "state-strengthens-encirclement": {"value":null,"sources":[],"rationale":""},
     "state-supports-good-ways-of-life": {"value":null,"sources":[],"rationale":""},
     "stay-neutral-between-blocs": {"value":null,"sources":[],"rationale":""},
@@ -733,6 +733,14 @@
       "reviewer": "claude-sonnet-5-5",
       "reviewedAt": "2026-11-18",
       "nulled": 107
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 35,
+      "changed": 3,
+      "nulled": 0
     }
   ],
   "rules": 8,
