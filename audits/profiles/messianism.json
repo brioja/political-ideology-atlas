@@ -181,7 +181,7 @@
     "democratic-peace": {"value":null,"sources":[],"rationale":""},
     "dense-cities": {"value":null,"sources":[],"rationale":""},
     "destroy-worshipped-objects": {"value":null,"sources":[],"rationale":""},
-    "diaspora-return-right": {"value":0,"rationale":"The Pittsburgh Platform (1885) quoted in the article expects \"neither a return to Palestine\", while the 1937 Columbus statement says \"we affirm the obligation of all Jewry to aid in its upbuilding as a Jewish homeland\"; the sources split.","sources":["s2"]},
+    "diaspora-return-right": {"value":0,"sources":["s2"],"rationale":"The article's classical messianic doctrine has all the Jews of the Exile returning to a restored kingdom, while the 1885 Pittsburgh Platform it quotes expects neither a return to Palestine: the sources split on return."},
     "dictatorship-of-proletariat": {"value":null,"sources":[],"rationale":""},
     "direct-action": {"value":null,"sources":[],"rationale":""},
     "direct-election-head-of-state": {"value":null,"sources":[],"rationale":""},
@@ -194,7 +194,7 @@
     "distribution-by-process": {"value":null,"sources":[],"rationale":""},
     "diversity-weakens-cohesion": {"value":null,"sources":[],"rationale":""},
     "divine-source-of-authority": {"value":2,"rationale":"The Encyclopedia of Religion entry describes the messianic kingdom as \"Yahweh's divine reign through justice and judgment as executed by His mysterious vicar, the Messiah\", so the messianic king's rule is God's rule.","sources":["s7"]},
-    "divinely-chosen-superior-people": {"value":1,"rationale":"Brisbin says \"belief in the ultimate supremacy of Israel over other nations\" was \"a prominent factor in the Jewish religion from comparatively ancient times\", though he treats it as a hope rather than as a divine choice.","sources":["s8"]},
+    "divinely-chosen-superior-people": {"value":1,"sources":["s8","s10"],"rationale":"Brisbin says belief in Israel's ultimate supremacy over other nations was a prominent factor in the Jewish religion, and Landman says the messianic hope rests on God's election of a people in whom His glory should be manifested."},
     "divorce-illegal": {"value":null,"sources":[],"rationale":""},
     "domestic-violence-symmetry": {"value":null,"sources":[],"rationale":""},
     "dominated-front": {"value":null,"sources":[],"rationale":""},
@@ -313,7 +313,7 @@
     "intersecting-oppressions": {"value":null,"sources":[],"rationale":""},
     "intervene-in-bloc": {"value":null,"sources":[],"rationale":""},
     "islam-incompatible": {"value":null,"sources":[],"rationale":""},
-    "jewish-state-israel": {"value":0,"rationale":"The Jewish Virtual Library's account has the classical Davidic Messiah restore Israel's kingdom and gather the exiles back to the Land, while the Reform Pittsburgh Platform it cites for modern messianic thought expects no return to Palestine and no restoration of the Jewish state; the account of messianism itself holds both sides.","sources":["s2"]},
+    "jewish-state-israel": {"value":0,"sources":["s2"],"rationale":"The Encyclopaedia Judaica entry has the messiah reign over a restored kingdom of Israel to which the exiles return, while the Pittsburgh Platform it quotes expects neither a return to Palestine nor the restoration of any of the laws concerning the Jewish state: the sources split."},
     "job-guarantee": {"value":null,"sources":[],"rationale":""},
     "keep-colonial-borders": {"value":null,"sources":[],"rationale":""},
     "keep-nuclear-weapons": {"value":null,"sources":[],"rationale":""},
@@ -516,7 +516,7 @@
     "religious-equal-recognition": {"value":null,"sources":[],"rationale":""},
     "religious-exemptions": {"value":null,"sources":[],"rationale":""},
     "religious-nation": {"value":null,"sources":[],"rationale":""},
-    "religious-offensive-war": {"value":1,"rationale":"Brisbin says the Messianic age \"would end with a tremendous war waged against the heathen nations, in which war the Jews would be victorious\", and Landman's Fourth Ezra passage says Vir \"would appear and destroy all the nations that had oppressed His chosen people\" and \"All the nations would join the Israelites\".","sources":["s8","s10"]},
+    "religious-offensive-war": {"value":0,"sources":["s8","s10"],"rationale":"Brisbin and Landman's Fourth Ezra describe an end-time war against the nations after which they join Israel, but Landman's rabbinic sources warn against human action that dares to bring about redemption: the sources split, and none says starting such a war is justified."},
     "remove-indigenous-peoples": {"value":null,"sources":[],"rationale":""},
     "remove-other-ethnic-groups-from-country": {"value":null,"sources":[],"rationale":""},
     "rent-control": {"value":null,"sources":[],"rationale":""},
@@ -548,12 +548,12 @@
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
     "right-to-secede": {"value":null,"sources":[],"rationale":""},
-    "rights-where-you-live": {"value":0,"rationale":"Reform thinkers saw the exile \"not as calamities but as affording greater opportunities\" for Judaism's mission, while Landman's classical account has the Messiah \"gather all the Jews from the four corners of the earth into the Holy Land\", and the 1937 Columbus statement says \"we affirm the obligation of all Jewry to aid in its upbuilding as a Jewish homeland\"; the sources split.","sources":["s2","s10"]},
+    "rights-where-you-live": {"value":0,"sources":["s2"],"rationale":"The 1937 Columbus statement quoted in the article has Jews in all lands where they live seek the duties and responsibilities of citizenship there, but calls the homeland a haven or refuge for the oppressed: the sources split."},
     "rule-by-example": {"value":null,"sources":[],"rationale":""},
     "ruling-class-consent": {"value":null,"sources":[],"rationale":""},
     "rural-life-healthier": {"value":null,"sources":[],"rationale":""},
     "sacred-nation": {"value":null,"sources":[],"rationale":""},
-    "sacred-ruler": {"value":1,"rationale":"The overview says the term messiah originally denoted \"a king whose reign was consecrated by a rite of anointment with oil\", and the Messiah is described as God's vicar, so the ruler's consecration is stated, though not the word \"sacred\".","sources":["s3"]},
+    "sacred-ruler": {"value":1,"sources":["s3","s7"],"rationale":"The overview says messiah originally denoted a king whose reign was consecrated by anointment with oil, and the Encyclopedia of Religion entry describes the king as God's vicar endowed with divine strength at his anointing, so the ruler's consecration is stated though not the word sacred."},
     "sacrifice-heritage": {"value":null,"sources":[],"rationale":""},
     "same-sex-marriage": {"value":null,"sources":[],"rationale":""},
     "say-in-proportion-to-effect": {"value":null,"sources":[],"rationale":""},
@@ -727,6 +727,16 @@
           "where": "m-archive-org-details-messianisminthe.txt, line 4575"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 13,
+      "changed": 6,
+      "nulled": 0
     }
   ]
 }
