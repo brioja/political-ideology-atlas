@@ -182,7 +182,7 @@
     "economy-in-majority-hands": {"value":null,"sources":[],"rationale":""},
     "educated-out-of-touch": {"value":null,"sources":[],"rationale":""},
     "elective-rulers": {"value":null,"sources":[],"rationale":""},
-    "elite-replacement": {"value":0,"rationale":"Abdel-Fadil says the trope casts Western governments and leftist politicians either as too naive to see Islam's ambitions or as in bed with the enemy, which supports the deliberate-complicity side. The MEND report calls the white genocide theory a deliberate plot of forced assimilation and mass immigration, but it also describes the elites as naive, so the sources do not settle on a deliberate replacement by elites.","sources":["s3","s2"]},
+    "elite-replacement": {"value":1,"sources":["s2","s3"],"rationale":"MEND says the Eurabia writers blame the elite for enacting the extinction of Europe's indigenous populations and for plotting to hand Europe to the Arabs, and it reports belief in elites encouraging immigration as a plot. Abdel-Fadil places Western governments and politicians either as naive or as in bed with the enemy, so the sources lean toward deliberate elite complicity. The earlier rationale's claim that MEND calls the elites naive is not in MEND."},
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
     "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
@@ -335,7 +335,7 @@
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
     "military-organisation-revolutionary-party": {"value":null,"sources":[],"rationale":""},
     "military-superiority": {"value":null,"sources":[],"rationale":""},
-    "minority-conspiracy": {"value":1,"rationale":"Abdel-Fadil describes the trope's Muslims as disloyal citizens and a security threat from within, and quotes a claim that Muslims are working toward a full Islamization of Norway. The statement is general, so the answer is only +1: the sources apply the conspiracy claim to Muslims specifically.","sources":["s3"]},
+    "minority-conspiracy": {"value":1,"sources":["s2","s3"],"rationale":"MEND calls the Muslim conspiracy to subjugate and Islamise Europe the central theme of Islamophobic websites, and Abdel-Fadil says Muslims have duped Western politicians into turning Europe into an Islamic enclave and are seen as a security threat from within. The statement is general, so the answer stays at agree (+1): the sources apply the conspiracy claim to Muslims specifically."},
     "minority-language-support": {"value":null,"sources":[],"rationale":""},
     "minority-territorial-autonomy": {"value":null,"sources":[],"rationale":""},
     "minority-veto": {"value":null,"sources":[],"rationale":""},
@@ -766,6 +766,16 @@
           "how": "Only 'Islamophobia' appears, in reference titles; no use of the subject's name."
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 3,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
