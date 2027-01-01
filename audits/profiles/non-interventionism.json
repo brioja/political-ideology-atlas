@@ -294,7 +294,7 @@
     "industrial-civilization-disaster": {"value":null,"sources":[],"rationale":""},
     "industrial-unions": {"value":null,"sources":[],"rationale":""},
     "informal-organisation": {"value":null,"sources":[],"rationale":""},
-    "initiating-nondefensive-force-unjustified": {"value":2,"rationale":"Stromberg: \"Since our philosophy calls for the use of force only in self-defense against those who violate the rights of individuals to their life, liberty or justly acquired property\" (s6). Libertarians \"reject the whole notion of a U.S. role as either world policeman\" (s6).","sources":["s6"]},
+    "initiating-nondefensive-force-unjustified": {"value":0,"sources":["s6","s7"],"rationale":"Stromberg (s6) says force is used only in self-defence; Mill (s7) says there are cases where going to war is allowable without having been attacked or threatened with attack. The two passages lean opposite ways on a universal claim, so 0."},
     "institutions-fit-civilization": {"value":null,"sources":[],"rationale":""},
     "interest-free-mutual-credit": {"value":null,"sources":[],"rationale":""},
     "interfaith-marriage-restriction": {"value":null,"sources":[],"rationale":""},
@@ -734,5 +734,15 @@
     }
   ],
   "notes": "Searched: the local ideology-books corpus (Maclean, Stapleton x2, Douglas, Quaife, Sharma, two DTIC reports) and the reference library (Ron Paul, Mill volumes, Washington, Adams). Used only the sources in the draft. Not used: Sharma (Spanish Civil War non-intervention committee), Douglas and Quaife (slavery in the territories), the two DTIC reports (case studies), China non-interference, cobden-russia (namesake reserved). Not yet found a usable online copy of Ron Paul's A Foreign Policy of Freedom or Lindbergh's 1940 speech with a URL, so they are not cited. Mill's full text was not retrievable.",
-  "missingStatements": []
+  "missingStatements": [],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 27,
+      "changed": 1,
+      "nulled": 0
+    }
+  ]
 }
