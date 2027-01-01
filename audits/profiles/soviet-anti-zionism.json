@@ -74,7 +74,7 @@
     "allow-dual-citizenship": {"value":null,"sources":[],"rationale":""},
     "animal-suffering-matters": {"value":null,"sources":[],"rationale":""},
     "animal-use-humane": {"value":null,"sources":[],"rationale":""},
-    "annexed-territory-occupation": {"value":2,"rationale":"The campaign condemned \"justification of territorial seizure and annexation\" as a feature of Zionism, and it described Arab lands captured by Israel as \"occupied Arab lands of Lebanon, Syria and Jordan.\"","sources":["s3","s4"]},
+    "annexed-territory-occupation": {"value":1,"sources":["s3","s4"],"rationale":"The campaign called Arab lands held by Israel occupied and condemned territorial seizure and annexation as a feature of Zionism. No passage addresses the consent condition or calls annexed land unlawfully occupied, so the strength is +1, not +2."},
     "anonymous-payments": {"value":null,"sources":[],"rationale":""},
     "antifascism-founding-value": {"value":null,"sources":[],"rationale":""},
     "apologise-for-past-wrongs": {"value":null,"sources":[],"rationale":""},
@@ -145,7 +145,7 @@
     "cooperative-communities": {"value":null,"sources":[],"rationale":""},
     "corporate-influence": {"value":null,"sources":[],"rationale":""},
     "corporatist-bargaining": {"value":null,"sources":[],"rationale":""},
-    "correct-racial-injustice": {"value":1,"rationale":"The campaign cast the USSR as \"the vanguard of the global struggle against racism,\" and it presented Zionism as racist, claiming Judaism was \"an inherently racist religion.\" The anti-racist claim was applied selectively, but the stated principle is one the campaign endorsed.","sources":["s3","s4"]},
+    "correct-racial-injustice": {"value":null,"sources":[],"rationale":""},
     "country-wealth-only-from-land": {"value":null,"sources":[],"rationale":""},
     "courts-bound-by-majority": {"value":null,"sources":[],"rationale":""},
     "creationism-in-schools": {"value":null,"sources":[],"rationale":""},
@@ -265,7 +265,7 @@
     "heritable-defect-limits": {"value":null,"sources":[],"rationale":""},
     "historical-land-claim": {"value":null,"rationale":"","sources":[],"auditor":["claude-sonnet-5-5","gpt-6.1-sol"]},
     "history-own-civilization": {"value":null,"sources":[],"rationale":""},
-    "holocaust-denial": {"value":-1,"rationale":"The campaign did not deny the Holocaust. It \"claimed that Zionists collaborated with the Nazis and were complicit in the Holocaust\", and it \"accused them of falsely inflating the significance of antisemitism and Jewish victimhood in World War II.\"","sources":["s3","s4"]},
+    "holocaust-denial": {"value":1,"sources":["s4"],"rationale":"As s4 describes the Soviet campaign's 1985 brochure, it accused Zionists of falsely inflating the significance of antisemitism and Jewish victimhood in World War II, which disputes the standard account of the Holocaust's weight. The answer is +1."},
     "homeland-cultural-centre": {"value":null,"sources":[],"rationale":""},
     "homeland-spiritual-bond": {"value":null,"sources":[],"rationale":""},
     "homestead-ownership": {"value":null,"sources":[],"rationale":""},
@@ -478,7 +478,7 @@
     "recall-officials": {"value":null,"sources":[],"rationale":""},
     "recallable-delegates": {"value":null,"sources":[],"rationale":""},
     "recognise-genocide": {"value":null,"sources":[],"rationale":""},
-    "recognize-territorial-claims-from-conquest": {"value":-1,"rationale":"The 1983 Pravda declaration of the Anti-Zionist Committee, quoted by s4, denounced Zionism for \"justification of territorial seizure and annexation\"; the sources do not address international law itself.","sources":["s4"]},
+    "recognize-territorial-claims-from-conquest": {"value":null,"sources":[],"rationale":""},
     "reduce-immigration": {"value":null,"sources":[],"rationale":""},
     "refugee-return": {"value":null,"sources":[],"rationale":""},
     "refuse-lender-austerity": {"value":null,"sources":[],"rationale":""},
@@ -703,5 +703,15 @@
       ]
     }
   ],
-  "missingStatements": []
+  "missingStatements": [],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 3,
+      "changed": 2,
+      "nulled": 2
+    }
+  ]
 }
