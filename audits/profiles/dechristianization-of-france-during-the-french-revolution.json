@@ -345,7 +345,7 @@
     "municipal-property": {"value":null,"sources":[],"rationale":""},
     "mutual-intelligibility-defines-language": {"value":null,"sources":[],"rationale":""},
     "nation-first": {"value":null,"sources":[],"rationale":""},
-    "national-church-status": {"value":0,"rationale":"Jaurès quotes the Fouché decree that the Republic was \"not recognizing a dominant or privileged religion\" (s1), while Kropotkin says the Convention \"decided to retain a National Church, subject to the State and paid by it\" (s2). The two passages lean opposite ways, so the answer is 0.","sources":["s1","s2"]},
+    "national-church-status": {"value":-1,"sources":["s1"],"rationale":"Jaurès quotes Fouché's decree that the Republic recognises no dominant or privileged religion, which goes against special legal status for any church. The only passage for special status, Kropotkin's Convention 'National Church, subject to the State', concerns the constitutional church that Kropotkin sets apart from the dechristianising Commune, not a traditional national church, so it does not settle the statement."},
     "national-cultural-autonomy": {"value":null,"sources":[],"rationale":""},
     "national-law-over-international": {"value":null,"sources":[],"rationale":""},
     "national-mission": {"value":null,"sources":[],"rationale":""},
@@ -572,7 +572,7 @@
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
     "state-promotes-atheism": {"value":null,"sources":[],"rationale":""},
     "state-strengthens-encirclement": {"value":null,"sources":[],"rationale":""},
-    "state-supports-good-ways-of-life": {"value":1,"rationale":"Kropotkin reports that a course of morality lectures was established \"to prepare the preachers of the new cult\" (s2), and that the Convention's measures aimed at \"a worship of the Republic and of natural morality\" (s2).","sources":["s2"]},
+    "state-supports-good-ways-of-life": {"value":0,"sources":["s2"],"rationale":"Kropotkin reports the Commune set up morality lectures to prepare the preachers of the new cult, which leans toward the state promoting a way of life. He also reports the Convention recognising citizens' right to adopt whatever worship suits them, which leans the other way, so the two passages split."},
     "stay-neutral-between-blocs": {"value":null,"sources":[],"rationale":""},
     "strong-leader": {"value":null,"sources":[],"rationale":""},
     "student-debt-relief": {"value":null,"sources":[],"rationale":""},
@@ -662,6 +662,16 @@
     {
       "title": "Michel Vovelle, The Revolution against the Church: From Reason to the Supreme Being (archive.org)",
       "url": "https://archive.org/details/revolutionagains0000vove"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 8,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
