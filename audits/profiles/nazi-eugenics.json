@@ -121,7 +121,7 @@
     "colonies-serve-metropole": {"value":null,"sources":[],"rationale":""},
     "common-currency": {"value":null,"sources":[],"rationale":""},
     "communal-electorates": {"value":null,"sources":[],"rationale":""},
-    "competition-drives-progress": {"value":1,"rationale":"Hitler praises struggle as selection: \"a struggle which fosters a natural selection\" (s3). The text does not say rivalry between peoples outranks all other forces, so the value is modest.","sources":["s3"]},
+    "competition-drives-progress": {"value":0,"sources":["s3"],"rationale":"Hitler calls the struggle for living space the basis for evolution and describes politics as a nation's struggle for existence. He also states that the individual person has always been the originator of human progress, so the text leans neither way on whether rivalry between peoples outranks other forces."},
     "confederal-coordination": {"value":null,"sources":[],"rationale":""},
     "conscription": {"value":null,"sources":[],"rationale":""},
     "consent-of-governed": {"value":null,"sources":[],"rationale":""},
@@ -198,7 +198,7 @@
     "equal-outcomes": {"value":null,"sources":[],"rationale":""},
     "equal-parenting": {"value":null,"sources":[],"rationale":""},
     "ethnic-nation": {"value":2,"rationale":"Nation defined by blood, not assimilation: \"The Folkish State, conversely, must under no conditions annex Poles with the intention of wanting to make Germans out of them some day\" (s3).","sources":["s3"]},
-    "ethnicity-statistics": {"value":1,"rationale":"The regime built registers of heredity: Bachrach says it \"created vast hereditary data banks\" run by clinics that \"examined people's family histories\" (s1). The sources do not describe ethnicity counts as such, so the value is modest.","sources":["s1"]},
+    "ethnicity-statistics": {"value":null,"sources":[],"rationale":""},
     "every-country-ready-for-democracy": {"value":null,"sources":[],"rationale":""},
     "evolved-behavioural-sex-differences": {"value":null,"sources":[],"rationale":""},
     "exclude-trans-women-women-only-spaces": {"value":null,"sources":[],"rationale":""},
@@ -259,7 +259,7 @@
     "homeland-spiritual-bond": {"value":null,"sources":[],"rationale":""},
     "homestead-ownership": {"value":null,"sources":[],"rationale":""},
     "human-caused-global-warming": {"value":null,"sources":[],"rationale":""},
-    "human-decline-since-golden-age": {"value":1,"rationale":"The ideology describes decline from an earlier racially pure state: \"Racial mixing, and the resulting decline in racial quality, is the single cause for the death of ancient cultures\" (s4); \"a gradual degeneration sets in\" (s3). The sources describe decline of peoples, not humanity as a whole, so the value is modest.","sources":["s3","s4"]},
+    "human-decline-since-golden-age": {"value":null,"sources":[],"rationale":""},
     "human-enhancement": {"value":null,"sources":[],"rationale":""},
     "humans-entitled-to-use-animals": {"value":null,"sources":[],"rationale":""},
     "immigrants-learn-language": {"value":null,"sources":[],"rationale":""},
@@ -769,5 +769,15 @@
       ]
     }
   ],
-  "notes": "Answered the statements that the eugenic sources address (race, heredity, reproduction, marriage, family, abortion, euthanasia, population, ethnicity, and a few national-identity items). Did not search every statement in the bank: most of economy, liberty, government, world, technology and foreign policy lie outside the racial-hygiene scope, and their positions are left null. Alias: no alias added. Bachrach's title 'Nazi Racial Hygiene' names the topic, but no saved source names the entry's name or an alias alongside 'racial hygiene' in a way that equates them, so the SUPPORTED check fails. Mein Kampf: the 'only the healthy beget children' line is cited only through Bachrach's text. Reich Citizenship Law, Hitler Youth Law and Paragraph 175 materials were saved but not tied to this entry, so they are not cited for answers."
+  "notes": "Answered the statements that the eugenic sources address (race, heredity, reproduction, marriage, family, abortion, euthanasia, population, ethnicity, and a few national-identity items). Did not search every statement in the bank: most of economy, liberty, government, world, technology and foreign policy lie outside the racial-hygiene scope, and their positions are left null. Alias: no alias added. Bachrach's title 'Nazi Racial Hygiene' names the topic, but no saved source names the entry's name or an alias alongside 'racial hygiene' in a way that equates them, so the SUPPORTED check fails. Mein Kampf: the 'only the healthy beget children' line is cited only through Bachrach's text. Reich Citizenship Law, Hitler Youth Law and Paragraph 175 materials were saved but not tied to this entry, so they are not cited for answers.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 15,
+      "changed": 1,
+      "nulled": 2
+    }
+  ]
 }
