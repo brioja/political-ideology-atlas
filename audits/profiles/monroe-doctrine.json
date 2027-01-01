@@ -214,7 +214,7 @@
     "emergency-suspend-protections": {"value":null,"rationale":"","sources":[]},
     "empower-international-orgs": {"value":null,"rationale":"","sources":[]},
     "encourage-eccentricity": {"value":null,"rationale":"","sources":[]},
-    "end-foreign-alliances": {"value":1,"rationale":"Monroe's declaration was made unilaterally instead of as a joint statement with Britain, which Hall says \"avoided an entangling alliance with a European power\", and the Office of the Historian names disentanglement from European affairs as a founding ideal of the doctrine.","sources":["s2","s4","s5"]},
+    "end-foreign-alliances": {"value":0,"sources":["s5","s2","s4"],"rationale":"The sources lean both ways. Perkins reports the 1826 House opinion that the US should abstain from entangling alliances and form them with none, and the Office of the Historian lists disentanglement from European affairs among the doctrine's ideals. Hall, in the 1920 book, argues that the policy against entangling alliances is inconsistent with the nation's needs and that the Doctrine of Isolation is not part of the Monroe Doctrine, so the answer is a split."},
     "end-racial-preferences": {"value":null,"rationale":"","sources":[]},
     "entrenched-bill-of-rights": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
@@ -598,7 +598,7 @@
     "state-promotes-atheism": {"value":null,"rationale":"","sources":[]},
     "state-strengthens-encirclement": {"value":null,"rationale":"","sources":[]},
     "state-supports-good-ways-of-life": {"value":null,"rationale":"","sources":[]},
-    "stay-neutral-between-blocs": {"value":1,"rationale":"Monroe says the United States has never taken part in the wars of the European powers and that doing so does not comport with its policy, and the doctrine pledges to stay out of Europe's political affairs.","sources":["s1","s2"]},
+    "stay-neutral-between-blocs": {"value":null,"sources":[],"rationale":""},
     "strong-leader": {"value":null,"rationale":"","sources":[]},
     "student-debt-relief": {"value":null,"rationale":"","sources":[]},
     "students-direct-own-learning": {"value":null,"rationale":"","sources":[]},
@@ -778,6 +778,16 @@
           "where": "Office of the Historian, Monroe Doctrine, 1823 (history.state.gov)"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 1,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
