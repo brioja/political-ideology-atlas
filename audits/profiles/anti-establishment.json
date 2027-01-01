@@ -203,7 +203,7 @@
     "exit-over-voice": {"value":null,"sources":[],"rationale":""},
     "expand-fossil-fuels": {"value":null,"sources":[],"rationale":""},
     "expand-nuclear": {"value":null,"sources":[],"rationale":""},
-    "experts-over-public": {"value":-1,"rationale":"Uscinski et al.'s anti-establishment survey factor includes the item that the opinion of ordinary people is worth more than that of experts and politicians, with a moderate loading. Quote: \"The opinion of ordinary people is worth more than that of\"","sources":["s5"]},
+    "experts-over-public": {"value":null,"sources":[],"rationale":""},
     "extrajudicial-killing": {"value":null,"sources":[],"rationale":""},
     "family-wage": {"value":null,"sources":[],"rationale":""},
     "farm-price-support": {"value":null,"sources":[],"rationale":""},
@@ -412,7 +412,7 @@
     "political-borders-follow-ecosystems": {"value":null,"sources":[],"rationale":""},
     "political-decisions-consensus": {"value":null,"sources":[],"rationale":""},
     "political-elite-corrupt": {"value":2,"rationale":"Scholarship defines the stance as setting the people against a corrupt political establishment that is fundamentally divided from the people (Uscinski et al., Abedi).","sources":["s5","s7"]},
-    "political-violence-legitimate": {"value":1,"rationale":"Uscinski et al. find the anti-establishment dimension of opinion strongly related to support for political violence in two national surveys, an association rather than a stated endorsement. Quote: \"strongly related to anti-social psychological traits\"","sources":["s5"]},
+    "political-violence-legitimate": {"value":null,"sources":[],"rationale":""},
     "politics-spiritual-struggle": {"value":null,"sources":[],"rationale":""},
     "pollution-taxes": {"value":null,"sources":[],"rationale":""},
     "pollution-tort-liability": {"value":null,"sources":[],"rationale":""},
@@ -693,6 +693,14 @@
       "reviewer": "claude-sonnet-5-5",
       "reviewedAt": "2026-11-20",
       "nulled": 177
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 3,
+      "changed": 0,
+      "nulled": 2
     }
   ],
   "rules": 8,
