@@ -93,7 +93,7 @@
     "church-by-bishops": {"value":null,"sources":[],"rationale":""},
     "citizens-assembly": {"value":null,"sources":[],"rationale":""},
     "citizenship-by-descent": {"value":null,"sources":[],"rationale":""},
-    "civil-disobedience-accept-penalty": {"value":1,"rationale":"Non-cooperators who defied the bans were jailed: \"Those who defied these orders were arrested, and in a few weeks some 30,000 people were imprisoned\", and the Ali brothers were \"tried and sentenced to two years in prison\" for their speeches. Congress resolutions named \"the imprisonment, without defence, of innocent men and women\" as the means to swaraj. Against this, \"the Ali brothers had apologized in order to escape imprisonment\" when the government offered not to prosecute; +1 as a mixed record.","sources":["s1"]},
+    "civil-disobedience-accept-penalty": {"value":1,"sources":["s1"],"rationale":"Niemeijer reports that the Ali brothers were arrested in September 1921 and tried and sentenced to two years in prison in November, and that they had apologised after speeches the government then chose not to prosecute. That they apologised to escape imprisonment is the reading the public put on the events, not a finding of the source."},
     "civil-marriage": {"value":null,"sources":[],"rationale":""},
     "civilians-legitimate-targets": {"value":null,"sources":[],"rationale":""},
     "civilizational-union": {"value":null,"rationale":"","sources":[]},
@@ -293,7 +293,7 @@
     "land-use-tenure": {"value":null,"sources":[],"rationale":""},
     "land-value-tax": {"value":null,"sources":[],"rationale":""},
     "language-defines-nation": {"value":null,"sources":[],"rationale":""},
-    "laws-from-scripture": {"value":1,"rationale":"Niemeijer (ch. II, p.62-63) says the Caliph's duty was \"to implement the sharia\", and the Karachi conference resolution (ch. VII, p.131-132) declared that \"the Holy Shariat forbids every Mussalman to serve or enlist himself in the British Army\". Political duties were framed as commands of sacred law.","sources":["s1"]},
+    "laws-from-scripture": {"value":1,"sources":["s1"],"rationale":"Niemeijer says the Caliph's duty was to implement the sharia (ch. II, p.62-63). The July 1921 Karachi conference resolution (ch. VI, p.131-132) declared that the Holy Shariat forbids Muslims to enlist in the British Army."},
     "leader-cult": {"value":null,"sources":[],"rationale":""},
     "left-right-obsolete": {"value":null,"sources":[],"rationale":""},
     "legal-duty-to-work": {"value":null,"sources":[],"rationale":""},
@@ -359,7 +359,7 @@
     "no-bailouts": {"value":null,"sources":[],"rationale":""},
     "no-business-privileges": {"value":null,"sources":[],"rationale":""},
     "no-central-bank": {"value":null,"sources":[],"rationale":""},
-    "no-denominational-politics": {"value":-2,"rationale":"Niemeijer (ch. VIII) concludes that the Khilafat movement \"remained largely a communal movement; its failure furthered Muslim communalism\". Niemeijer also says \"The Khilafat question for the Indian Muslims was a politico-religious one\". Its mobilisation was organised along Muslim religious lines, the opposite of the statement.","sources":["s1"]},
+    "no-denominational-politics": {"value":-2,"sources":["s1"],"rationale":"Niemeijer describes the movement as a communal one: it started as a communal movement trying to consolidate Muslim solidarity (ch. VIII, p.170-171), and remained largely a communal movement (ch. I, p.62-63). He also calls the Khilafat question for Indian Muslims a politico-religious one (ch. V, p.106-107)."},
     "no-duty-to-obey": {"value":null,"sources":[],"rationale":""},
     "no-fault-divorce": {"value":null,"sources":[],"rationale":""},
     "no-fixed-category-of-women": {"value":null,"sources":[],"rationale":""},
@@ -503,7 +503,7 @@
     "restrict-technology-exports-to-rivals": {"value":null,"sources":[],"rationale":""},
     "restructure-world-economy": {"value":null,"sources":[],"rationale":""},
     "results-over-ideology": {"value":null,"sources":[],"rationale":""},
-    "return-lost-territory": {"value":1,"rationale":"Niemeijer (ch. V, p.98-100) reports the movement's claim for Turkey: \"the restoration of the territorial\" status quo ante bellum, with Turkey to \"retain European Turkey\" under guarantees. Minault (1914-1918) says the Khilafat cause sought to \"restore the 1914 boundaries of the Ottoman Empire\". This applies to the movement's claim for Ottoman territory, not a general national principle.","sources":["s1","s3"]},
+    "return-lost-territory": {"value":1,"sources":["s1","s3"],"rationale":"Niemeijer (ch. IV, p.98-100) reports Muhammad Ali's statement of the movement's claim for Turkey as the restoration of the territorial status quo ante bellum. Minault says Indian Muslims sought to restore the 1914 boundaries of the Ottoman Empire."},
     "return-to-foraging": {"value":null,"sources":[],"rationale":""},
     "return-to-pre-conversion-religion": {"value":null,"sources":[],"rationale":""},
     "reunify-divided-nation": {"value":null,"sources":[],"rationale":""},
@@ -554,7 +554,7 @@
     "socialized-care": {"value":null,"sources":[],"rationale":""},
     "socialized-markets": {"value":null,"sources":[],"rationale":""},
     "soldiers-refuse-war": {"value":null,"rationale":"","sources":[]},
-    "sovereign-above-law": {"value":-1,"rationale":"Niemeijer presents the caliphate theory as the basis of the movement's aims: \"The theory on which these aims were based was relatively simple: sovereignty belonged to God\". Gibb, quoted there, says the Caliph is \"Being himself bound by the Law, he may neither modify it nor interpret it in his own responsibility\". The movement's practical acceptance of the Ottoman sultan's power is not a claim that he stands above the law, so this is -1 rather than -2.","sources":["s1"]},
+    "sovereign-above-law": {"value":-2,"sources":["s1"],"rationale":"Niemeijer sets out the caliphate theory on which the movement's aims rested: the Caliph's duty was to implement the sharia, and Gibb, quoted there, says the Caliph is himself bound by the Law and may not modify or interpret it on his own responsibility."},
     "sovereign-debt-cancellation": {"value":null,"sources":[],"rationale":""},
     "soviet-state-capitalist": {"value":null,"sources":[],"rationale":""},
     "space-expansion": {"value":null,"sources":[],"rationale":""},
@@ -730,6 +730,16 @@
           "where": "Britannica, paragraph on the 1920 hijrat"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 12,
+      "changed": 5,
+      "nulled": 0
     }
   ]
 }
