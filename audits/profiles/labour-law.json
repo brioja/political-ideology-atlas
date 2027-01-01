@@ -29,13 +29,6 @@
       "author": "Igor Yakovlevich Kiselyov",
       "url": "https://archive.org/details/statemonopolycapitalismlabourlaw",
       "usedFor": "Soviet Marxist scholarship on bourgeois labour law: its role under state-monopoly capitalism, trade unions and strikes, and the exploitation of labour power."
-    },
-    {
-      "id": "s5",
-      "kind": "scholarly",
-      "title": "International Labor Legislation (1920)",
-      "author": "Iwao Frederick Ayusawa",
-      "url": "https://archive.org/details/internationallab00ayusrich"
     }
   ],
   "answers": {
@@ -510,7 +503,7 @@
     "restrict-hate-speech": {"value":null,"sources":[],"rationale":""},
     "restrict-indigenous-settlement": {"value":null,"sources":[],"rationale":""},
     "restrict-private-adult-pornography-access": {"value":null,"sources":[],"rationale":""},
-    "restrict-strikes-picketing": {"value":-2,"rationale":"Commons states that \"Legislation which restricts or prohibits strikes, restricts or prohibits collective bargaining itself,\" and that \"Restrictions in the law upon collective action upon either side are inconsistent with collective bargaining.\"","sources":["s2"]},
+    "restrict-strikes-picketing": {"value":-1,"sources":["s2"],"rationale":"Commons states that legislation restricting strikes restricts collective bargaining itself, and that restrictions on collective action are inconsistent with bargaining. His chapter on compulsory arbitration, though, calls the constitutional objection to penalising strikes under such a law 'probably not sound', and describes Canadian and Colorado strike restrictions without condemning them, so his opposition is stated but not absolute: -1, not -2."},
     "restrict-technology-exports-to-rivals": {"value":null,"sources":[],"rationale":""},
     "restructure-world-economy": {"value":null,"sources":[],"rationale":""},
     "results-over-ideology": {"value":null,"sources":[],"rationale":""},
@@ -601,7 +594,7 @@
     "torture-always-illegal": {"value":null,"sources":[],"rationale":""},
     "total-state": {"value":null,"sources":[],"rationale":""},
     "totalitarianisms-equivalent": {"value":null,"sources":[],"rationale":""},
-    "trade-labor-env-standards": {"value":1,"rationale":"Ayusawa's history (s5, printed p.32) reports Vaillant's view that \"the experience of international commercial treaties afforded a basis for international labor laws\", and frames fears of trade competition \"from countries with lower standards\" as having \"obstructed the progress of labor protection along international lines\". He treats linking trade and labour standards as a route to labour protection, but he doesn't state that trade agreements should carry binding standards, so +1.","sources":["s5"]},
+    "trade-labor-env-standards": {"value":null,"sources":[],"rationale":""},
     "trade-surplus": {"value":null,"sources":[],"rationale":""},
     "traditional-family": {"value":null,"sources":[],"rationale":""},
     "treaties-binding": {"value":null,"sources":[],"rationale":""},
@@ -625,7 +618,7 @@
     "vote-at-sixteen": {"value":null,"sources":[],"rationale":""},
     "vote-delegation": {"value":null,"sources":[],"rationale":""},
     "voter-id": {"value":null,"sources":[],"rationale":""},
-    "wages-fall-to-bare-minimum": {"value":1,"rationale":"Kiselyov (s4, printed p.18-19) quotes Lenin that impoverishment of the proletariat is \"characteristic of capitalism\", which he takes as a tendency. He adds that it \"becomes a reality in the absence of the class struggle of the proletariat against it\" and of labour protection laws, so the decline is not fixed. He endorses the tendency but not the statement's claim that it is bound to happen, so +1.","sources":["s4"]},
+    "wages-fall-to-bare-minimum": {"value":0,"sources":["s4"],"rationale":"Kiselyov accepts Lenin's tendency towards impoverishment as characteristic of capitalism, but says it becomes a reality only in the absence of class struggle and labour protection laws, which also hinder the deterioration to an extent. The sources neither back nor reject the tendency outright, and deny the statement's 'bound to' inevitability: a mixed record, so 0, not +1."},
     "war-builds-character": {"value":null,"sources":[],"rationale":""},
     "war-by-public-vote": {"value":null,"sources":[],"rationale":""},
     "war-morally-wrong": {"value":null,"sources":[],"rationale":""},
@@ -701,6 +694,16 @@
           "how": "not retried in this pass; the saved copy is an error page and is not cited"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 12,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
