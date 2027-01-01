@@ -39,6 +39,19 @@ jobs:
       # Stamp this commit onto the script links so phones never mix a new page with old cached scripts.
       - name: Version script links
         run: sed -i "s/?v=dev/?v=${GITHUB_SHA::7}/g" index.html
+      # Audits are committed all day but data.js and people.js are built once a day. Publish the audits each was built
+      # from, so a page never shows one answer with the reasoning for another (2027-01-01: 580 answers, 7 of them opposite).
+      # If that fails, so does the deploy, and the site stays as it was.
+      - name: Use the audits the site data was built from
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          publish() {
+            built=$(gh api "repos/$GITHUB_REPOSITORY/commits?path=$1&sha=$GITHUB_SHA&per_page=1" --jq '.[0].sha')
+            git fetch --quiet --depth 1 origin "$built" && git checkout --quiet --no-overlay "$built" -- "${@:2}"
+          }
+          publish data.js audits/profiles
+          publish people.js audits/people audits/models
       # Static ideology and people pages plus sitemap.xml for search engines, from the stamped index.html.
       - name: Write static pages
         run: node scripts/pages.js --stamp

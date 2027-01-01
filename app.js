@@ -543,9 +543,10 @@ function renderQuestion() {
   $("ex-note").textContent = Q.note || "";
 }
 
-function answer(value) {
+function answer(value, click) {
   // Touch browsers keep focus (and :hover) on the tapped button; drop it so the next statement starts clean.
-  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  // A keyboard press (a click with no pointer: detail 0) keeps it, so the next answer doesn't start from the top of the page.
+  if (click && click.detail > 0 && document.activeElement && document.activeElement.blur) document.activeElement.blur();
   answers[order[position]] = value;
   opened.delete(order[position]);
   position++;
@@ -625,7 +626,7 @@ for (const [i, c] of SHOWN_CHOICES.entries()) {
   b.id = `choice-${i}`;
   b.dataset.value = c.value;
   b.innerHTML = `<span class="dot" aria-hidden="true"></span><span>${c.label}</span><span class="their-tag"></span><span class="key" aria-hidden="true">${i + 1}</span>`;
-  b.addEventListener("click", () => answer(c.value));
+  b.addEventListener("click", (e) => answer(c.value, e));
   $("likert").append(b);
 }
 // "No opinion": off the agree–disagree scale (the statement isn't counted), so it comes last, but
@@ -635,7 +636,7 @@ for (const [i, c] of SHOWN_CHOICES.entries()) {
   b.id = "choice-none";
   b.className = "no-opinion";
   b.innerHTML = `<span class="dot" aria-hidden="true"></span><span>No opinion</span><span class="their-tag"></span><span class="key" aria-hidden="true">6</span>`;
-  b.addEventListener("click", () => answer(null));
+  b.addEventListener("click", (e) => answer(null, e));
   $("likert").append(b);
 }
 $("back").addEventListener("click", () => { if (position > 0) { position--; save(); renderQuestion(); } });
@@ -671,22 +672,25 @@ $("restart").addEventListener("click", () => {
   startQuiz(null);
 });
 document.addEventListener("keydown", (e) => {
-  if ($("page-test").hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+  if ($("page-test").hidden || e.repeat || document.querySelector("dialog[open]") || e.metaKey || e.ctrlKey || e.altKey) return;
   const n = Number(e.key);
   if (n >= 1 && n <= 5) answer(SHOWN_CHOICES[n - 1].value);
   else if (n === 6) answer(null);
   else if (e.key === "Backspace") $("back").click();
 });
+// A held Enter would press the focused answer again on every statement.
+$("likert").addEventListener("keydown", (e) => { if (e.repeat && e.key === "Enter") e.preventDefault(); });
 
 // ---------- Results ----------
 
 // ---------- Share links ----------
-// A result link carries only the answers, by slot (see encodeShare in pca.js).
+// A result link carries only the answers, by slot (see encodeShare in pca.js). They follow the "#", which browsers
+// never send, so opening a link doesn't give the answers to the web host.
 
 const encodeAnswers = (given) => encodeShare(given, QUESTIONS.map((q) => q.id), SHARE_SLOTS);
 const decodeAnswers = (s) => decodeShare(s, QUESTIONS.map((q) => q.id), SHARE_SLOTS);
 function shareUrl(given) {
-  return `${location.origin}${location.pathname}?r=${encodeAnswers(given)}`;
+  return `${location.origin}${location.pathname}#/shared/${encodeAnswers(given)}`;
 }
 
 const REPO = "https://github.com/brioja/political-ideology-atlas";
@@ -2469,12 +2473,12 @@ function positionsList(profile, audit, auditUrl = null, key = null) {
   };
   const item = (j) => {
     const v = profile[j];
-    const a = answerOf(j);
+    const a = answerOf(j); // its reasoning shows only when it's for the answer shown (audits can be newer than data.js)
     return `<li>${topicIcon(QUESTIONS[j])}
       <div class="stack-tight">
         <p class="stance">${statementLink(QUESTIONS[j], v === 0 ? QUESTIONS[j].text : stance(QUESTIONS[j], v).text, key)}</p>
         ${v === 0 && strongest > 0 ? `<p class="muted small">Neither agrees nor disagrees.</p>` : ""}
-        ${a && (a.rationale || a.reason) ? `<p class="muted small">${esc(a.rationale || a.reason)}
+        ${a && a.value === v && (a.rationale || a.reason) ? `<p class="muted small">${esc(a.rationale || a.reason)}
           ${a.sources && a.sources.length ? `<span class="conf">sources ${a.sources.map(sourceLink).join(", ")}</span>` : ""}</p>` : ""}
       </div></li>`;
   };
@@ -2858,11 +2862,18 @@ document.addEventListener("keydown", (e) => {
 });
 
 // Routes: #/ (home), #/test[/<statement id>[/<compare key>[/<compare key>]]], #/results, #/ideologies[/<id>], #/people[/<id>],
-// #/compare/<a>/<b>, #/about.
-// A shared result (?r=…) opens on the results page.
+// #/compare/<a>/<b>, #/about, #/shared/<answers> (someone's shared result; #/results is always your own).
+// Older share links (?r=<answers>) open as #/shared/<answers>, and the address drops the query.
+{
+  const url = new URL(location.href), old = url.searchParams.get("r");
+  if (old != null) {
+    url.searchParams.delete("r");
+    if (/^(#\/?)?$|^#\/results$/.test(url.hash)) url.hash = `#/shared/${old}`;
+    history.replaceState(null, "", url);
+  }
+}
 function route() {
   const [page = "", arg, arg2, arg3] = location.hash.replace(/^#\/?/, "").split("/");
-  const shared = decodeAnswers(new URLSearchParams(location.search).get("r"));
   $("start").firstChild.textContent = begun() ? "Continue the test " : "Start the test ";
   $("last-result").hidden = !savedResult();
 
@@ -2879,10 +2890,11 @@ function route() {
       show("test");
       renderQuestion();
     }
-  } else if (page === "results" || (page === "" && shared)) {
-    if (shared && page !== "results" && !lastAnswers) { show("results"); showResults(shared); }
-    else if (lastAnswers) { show("results"); showResults(); }
-    else if (shared) { show("results"); showResults(shared); }
+  } else if (page === "shared") {
+    const shared = decodeAnswers(arg);
+    if (shared) { show("results"); showResults(shared); } else go("#/");
+  } else if (page === "results") {
+    if (lastAnswers) { show("results"); showResults(); }
     else if ((lastAnswers = savedResult())) { show("results"); showResults(); }
     else go("#/");
   } else if (page === "ideologies" && arg) {
