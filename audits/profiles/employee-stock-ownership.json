@@ -658,7 +658,7 @@
     "work-centre-of-life": {"value":null,"sources":[],"rationale":""},
     "work-for-welfare": {"value":null,"sources":[],"rationale":""},
     "worker-farmer-alliance": {"value":null,"sources":[],"rationale":""},
-    "worker-ownership": {"value":1,"rationale":"Kelso's ESOP makes employees owners of the company they work for: \"Five or six years downstream, the employees will own the business free and clear.\" (s1). The value is +1 not +2: the ESOP gives individual stakes rather than collective control, and the Nation account says the model \"entails little in the way of worker governance\" (s6).","sources":["s1","s6"]},
+    "worker-ownership": {"value":1,"sources":["s1"],"rationale":"Kelso's ESOP gives each employee an individual stake: the number of new stockholders would equal the number of employees, and the capital ownership is spread into 40,000 families. Individual shares fit the statement only in part, since it asks for collective ownership, so the value stays +1; governance is not what the statement asks."},
     "workers-anti-imperialist-capitalist-alliance": {"value":null,"sources":[],"rationale":""},
     "workers-councils": {"value":null,"sources":[],"rationale":""},
     "workers-nation": {"value":null,"sources":[],"rationale":""},
@@ -760,6 +760,16 @@
           "how": "fetch_page: page saved, bibliographic metadata only, no readable text; the work is quoted only through the Kelso Institute and Morrison texts"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 12,
+      "changed": 1,
+      "nulled": 0
     }
   ]
 }
