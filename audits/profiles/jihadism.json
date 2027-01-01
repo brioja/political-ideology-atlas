@@ -203,8 +203,8 @@
     "deference-to-leading-power": {"value":null,"sources":[],"rationale":""},
     "delink-world-market": {"value":null,"sources":[],"rationale":""},
     "democracy-becomes-oligarchy": {"value":null,"sources":[],"rationale":""},
-    "democracy-best": {"value":-2,"rationale":"The Atlas summarises al-Maqdisi's \"Democracy is a Religion\", an author holding that democracy gives the human a godly nature, and a call for a banner of jihad unsullied by democracy.","sources":["s9"]},
-    "democracy-is-procedure": {"value":-2,"rationale":"Maqdisi's \"democracy, which in his view is a religion\" (s15) and 'Abd al-Qadir's \"Western political terminology, which means the sovereignty of the people\" (s9) reject democratic lawmaking as such, not only the claim that elections suffice.","sources":["s9","s15"]},
+    "democracy-best": {"value":-2,"sources":["s9","s15"],"rationale":"The Atlas passage on Abd al-Qadir says he criticises the notion, structure and objectives of the democratic parliamentary system; Lohlker's text says al-Maqdisi calls democracy a religion. Both reject democracy as a form of government."},
+    "democracy-is-procedure": {"value":null,"sources":[],"rationale":""},
     "democracy-needs-political-clash": {"value":null,"sources":[],"rationale":""},
     "democratic-peace": {"value":null,"sources":[],"rationale":""},
     "dense-cities": {"value":null,"sources":[],"rationale":""},
@@ -459,7 +459,7 @@
     "patriotism-virtue": {"value":null,"sources":[],"rationale":""},
     "pay-for-effort": {"value":null,"sources":[],"rationale":""},
     "pay-off-national-debt": {"value":null,"sources":[],"rationale":""},
-    "people-in-arms": {"value":1,"rationale":"\"armed jihad is the individual obligation of every Muslim\" (s17). The duty to bear arms is stated, but the source does not address replacing a professional army.","sources":["s17"]},
+    "people-in-arms": {"value":null,"sources":[],"rationale":""},
     "person-over-state": {"value":null,"sources":[],"rationale":""},
     "personal-loyalty-rule": {"value":null,"sources":[],"rationale":""},
     "personal-possessions-private": {"value":null,"sources":[],"rationale":""},
@@ -468,7 +468,7 @@
     "political-decisions-consensus": {"value":null,"sources":[],"rationale":""},
     "political-elite-corrupt": {"value":null,"sources":[],"rationale":""},
     "political-violence-legitimate": {"value":2,"rationale":"Jihadis \"argue that the current context calls for violence and revolution\" (s5); Salafi-Jihadist ideology \"provides just cause and proper authority for waging war against apostate governments and Western targets\" (s14).","sources":["s5","s14"]},
-    "politics-spiritual-struggle": {"value":1,"rationale":"\"Abd Allah `Azzam talks about jihad as a dialectic struggle between good and evil to 'reform humanity'\" (s9). Jihad is framed as a struggle between good and evil, but the source does not say all politics is one.","sources":["s9"]},
+    "politics-spiritual-struggle": {"value":null,"sources":[],"rationale":""},
     "pollution-taxes": {"value":null,"sources":[],"rationale":""},
     "pollution-tort-liability": {"value":null,"sources":[],"rationale":""},
     "pool-sovereignty": {"value":null,"sources":[],"rationale":""},
@@ -754,6 +754,14 @@
       "reviewer": "claude-sonnet-5-5",
       "reviewedAt": "2026-11-17",
       "nulled": 251
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 28,
+      "changed": 1,
+      "nulled": 3
     }
   ],
   "passes": [
