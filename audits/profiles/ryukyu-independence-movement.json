@@ -348,7 +348,7 @@
     "national-mission": {"value":null,"sources":[],"rationale":""},
     "national-rebirth": {"value":null,"sources":[],"rationale":""},
     "national-resource-control": {"value":null,"sources":[],"rationale":""},
-    "national-self-determination": {"value":2,"rationale":"Matsushima's abstract claims a right of Ryukyuans to statehood: \"I argue that Ryukyuans have the right to rebuild their state\" (s3; same in s2). This is an explicit claim of a people's right to its own state.","sources":["s3","s2"]},
+    "national-self-determination": {"value":1,"sources":["s3"],"rationale":"The abstract argues that Ryukyuans, as a national minority, have the right to rebuild their state; it does not state the right for every people that sees itself as a nation, so +1 rather than +2."},
     "national-transport-funding": {"value":null,"sources":[],"rationale":""},
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
     "natural-rulers": {"value":null,"sources":[],"rationale":""},
@@ -666,5 +666,15 @@
       "url": "https://www.cambridge.org/core/product/identifier/S2044251322000157/type/journal_article"
     }
   ],
-  "aliases": []
+  "aliases": [],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 2,
+      "changed": 1,
+      "nulled": 0
+    }
+  ]
 }
