@@ -137,10 +137,10 @@
     "constitution-recognises-indigenous-nations": {"value":null,"sources":[],"rationale":""},
     "constitutional-jury-trial": {"value":null,"sources":[],"rationale":""},
     "consumerism-harmful": {"value":1,"rationale":"Kilhefner lists \"valuing charity and generosity over hoarding and self-centeredness\" among the Faeries' values, and Sanford describes \"the (apparent) rejection of consumerism\" as one of their practices.","sources":["s3","s1"]},
-    "cooperative-communities": {"value":1,"rationale":"Sanford describes the faeries' ideology as \"naturist, millennial and communalist\" and says that groups which \"fair best\" in an impending collapse \"will be faerie collectives and communes with tight interpersonal bonds\"; this describes the movement's own communal organising rather than a programme for society at large.","sources":["s1"]},
+    "cooperative-communities": {"value":null,"sources":[],"rationale":""},
     "corporate-influence": {"value":null,"sources":[],"rationale":""},
     "corporatist-bargaining": {"value":null,"sources":[],"rationale":""},
-    "correct-racial-injustice": {"value":1,"rationale":"Folleterre says faeries \"recognize the existence of white supremacy, systemic racism, and colonialism in the world\" and \"work to address its effect within the community\"; the commitment is stated for the community itself, not for society at large.","sources":["s4"]},
+    "correct-racial-injustice": {"value":null,"sources":[],"rationale":""},
     "country-wealth-only-from-land": {"value":null,"sources":[],"rationale":""},
     "courts-bound-by-majority": {"value":null,"sources":[],"rationale":""},
     "creationism-in-schools": {"value":null,"sources":[],"rationale":""},
@@ -168,7 +168,7 @@
     "destroy-worshipped-objects": {"value":null,"sources":[],"rationale":""},
     "diaspora-return-right": {"value":null,"sources":[],"rationale":""},
     "dictatorship-of-proletariat": {"value":null,"sources":[],"rationale":""},
-    "direct-action": {"value":0,"rationale":"Kilhefner says the Faeries \"support electoral politics where there is integrity, imagination, and substance\", while Sanford reports that for some faeries the word means \"Radical faeries, in this notion, should be in the streets\"; the sources lean in opposite directions.","sources":["s3","s1"]},
+    "direct-action": {"value":-1,"sources":["s3"],"rationale":"Kilhefner states that the Radical Faeries support electoral politics where there is integrity, imagination and substance, which disagrees with direct action replacing it. The passage on faeries taking direct action does not mention electoral politics, so it doesn't speak to replacement."},
     "direct-election-head-of-state": {"value":null,"sources":[],"rationale":""},
     "direct-votes": {"value":null,"sources":[],"rationale":""},
     "discourage-race-mixing": {"value":null,"sources":[],"rationale":""},
@@ -195,7 +195,7 @@
     "elite-replacement": {"value":null,"sources":[],"rationale":""},
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
     "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
-    "encourage-eccentricity": {"value":2,"rationale":"Folleterre lists among the early faeries' aims \"To talk about gay living/loving alternatives\", and says the movement grew to create spaces for queer people to develop \"special and unique characteristics\" against urban gay assimilation.","sources":["s4"]},
+    "encourage-eccentricity": {"value":2,"sources":["s1","s4"],"rationale":"Sanford reports that faeries almost uniformly argue that their unique gifts should be encouraged and cultivated, and that much of what happens in faerie spaces attempts to do so. Folleterre says the movement grew to create spaces for queer people to develop their special and unique characteristics."},
     "end-colonial-rule": {"value":null,"sources":[],"rationale":""},
     "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
     "end-racial-preferences": {"value":null,"sources":[],"rationale":""},
@@ -295,7 +295,7 @@
     "internal-colonialism": {"value":null,"sources":[],"rationale":""},
     "international-criminal-courts": {"value":null,"sources":[],"rationale":""},
     "internet-shutdowns": {"value":null,"sources":[],"rationale":""},
-    "intersecting-oppressions": {"value":1,"rationale":"Folleterre says faeries \"renew our oaths against patriarchy/corporations/racism\" in one list, which names several oppressions together as a shared aim.","sources":["s4"]},
+    "intersecting-oppressions": {"value":null,"sources":[],"rationale":""},
     "intervene-in-bloc": {"value":null,"sources":[],"rationale":""},
     "islam-incompatible": {"value":null,"sources":[],"rationale":""},
     "jewish-state-israel": {"value":null,"sources":[],"rationale":""},
@@ -724,6 +724,16 @@
           "how": "fetch_page of the archive.org details page (catalogue and navigation only); passages search of the local reference library for Hay and Faerie titles found no copy"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 6,
+      "changed": 2,
+      "nulled": 3
     }
   ]
 }
