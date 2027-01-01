@@ -57,15 +57,6 @@
       "usedFor": "Defines speciesism, its origin with Ryder and Singer, and its ideological and institutional character."
     },
     {
-      "id": "s2",
-      "kind": "scholarly",
-      "evidence": "words",
-      "title": "Animals and Ethics",
-      "author": "Internet Encyclopedia of Philosophy",
-      "url": "https://iep.utm.edu/animals-and-ethics/",
-      "usedFor": "Describes speciesism as preference for one's own species' interests and its application to farming and research."
-    },
-    {
       "id": "s3",
       "kind": "reference",
       "evidence": "words",
@@ -130,7 +121,7 @@
     "alienated-labor": {"value":null,"sources":[],"rationale":""},
     "all-land-state-owned": {"value":null,"sources":[],"rationale":""},
     "allow-dual-citizenship": {"value":null,"sources":[],"rationale":""},
-    "animal-suffering-matters": {"value":-1,"rationale":"The SEP defines speciesism as the view that only humans should be morally considered, while Singer's account has the speciesist give animals' interests less weight rather than none, so the sources reject equal moral weight for animal suffering but differ on whether it counts at all.","sources":["s1","s2","s3"]},
+    "animal-suffering-matters": {"value":0,"sources":["s1"],"rationale":"The SEP first defines speciesism as the view that only humans should be morally considered, which denies animal suffering moral weight. Its account of Singer's speciesist has him override the greater interests of other species, which treats those interests as counting. The two passages lean opposite ways on whether animal interests count at all, so the answer is a split, 0."},
     "animal-use-humane": {"value":null,"sources":[],"rationale":""},
     "annexed-territory-occupation": {"value":null,"sources":[],"rationale":""},
     "anonymous-payments": {"value":null,"sources":[],"rationale":""},
@@ -432,7 +423,7 @@
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
     "natural-rulers": {"value":null,"sources":[],"rationale":""},
     "nature-as-capital": {"value":null,"sources":[],"rationale":""},
-    "nature-intrinsic-value": {"value":1,"rationale":"Swartz (ed.), the book's introduction on speciesism and dominion over nature, says: \"We often overlook intrinsic values in organisms and natural resources\", and goes on to say we instead pursue instrumental values. This affirms intrinsic value of organisms and natural resources, not all of nature, so +1 rather than +2.","sources":["s8"]},
+    "nature-intrinsic-value": {"value":1,"sources":["s8"],"rationale":"Chapter 1 (section 1.1, What is Speciesism?) states that we often overlook intrinsic values in organisms and natural resources and instead pursue instrumental values that relate solely to our benefit. It speaks of organisms and natural resources, not of all of nature, so +1 rather than +2."},
     "negative-income-tax": {"value":null,"sources":[],"rationale":""},
     "never-kill-self-defence": {"value":null,"sources":[],"rationale":""},
     "night-watchman-state": {"value":null,"sources":[],"rationale":""},
@@ -818,6 +809,16 @@
           "where": "Swartz (ed.), Speciesism in Biology and Culture, chapter 1 (file line 783)"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 1,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
