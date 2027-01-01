@@ -473,7 +473,7 @@ function setHeaderAction(mode) {
     btn.setAttribute("href", "#/results");
     btn.onclick = (e) => { e.preventDefault(); finishQuiz(); };
   } else {
-    btn.innerHTML = `Start <span aria-hidden="true">→</span>`;
+    btn.innerHTML = `${begun() ? "Continue" : "Start"} <span aria-hidden="true">→</span>`;
     btn.title = "";
     btn.setAttribute("href", "#/test");
     btn.onclick = null;
@@ -558,6 +558,22 @@ function answer(value) {
   renderQuestion();
 }
 
+// Opening the test goes on from the first statement still waiting for an answer, not from one reached with Back or from a
+// link. The waiting one may have left the test since (a saved order only keeps the statements still in it): ask the next.
+function toWaiting() {
+  const linked = order.findIndex((q) => opened.has(q));
+  if (linked >= 0) { position = linked; return; }
+  // The last one is waiting unless it was answered, or skipped (then the saved position is past it).
+  if (answers[order.at(-1)] !== null || position >= order.length) {
+    const next = nextQuestion(model, answers, new Set(order));
+    if (next) order.push(next.q);
+  }
+  position = order.length - 1;
+}
+
+// Whether any statement was answered (or skipped) in this browser.
+const begun = () => { const s = load(); return !!s && (s.position > 0 || s.answers.some((a) => a !== null)); };
+
 function startQuiz(saved) {
   if (saved) ({ order, answers, position, opened } = saved);
   else {
@@ -566,6 +582,7 @@ function startQuiz(saved) {
     order = [nextQuestion(model, answers, new Set()).q];
     position = 0;
   }
+  toWaiting();
   show("test");
   renderQuestion();
 }
@@ -622,7 +639,6 @@ for (const [i, c] of SHOWN_CHOICES.entries()) {
   $("likert").append(b);
 }
 $("back").addEventListener("click", () => { if (position > 0) { position--; save(); renderQuestion(); } });
-$("resume").addEventListener("click", () => go("#/test"));
 
 
 // On phones the agree/disagree explanation opens as a bottom sheet instead of taking up the page.
@@ -2778,7 +2794,7 @@ function renderComparePage(aKey, bKey) {
   const root = $("compare-detail");
   if (!a || !b) {
     root.innerHTML = `<h1>Compare</h1><p>${aKey === "me" || bKey === "me"
-      ? `Take the test first to compare your own answers. <a href="#/test">Start the test</a>`
+      ? `Take the test first to compare your own answers. <a href="#/test">${begun() ? "Continue" : "Start"} the test</a>`
       : "One of these isn't in the atlas any more."}</p>`;
     return "Compare";
   }
@@ -2859,7 +2875,7 @@ document.addEventListener("keydown", (e) => {
 function route() {
   const [page = "", arg, arg2, arg3] = location.hash.replace(/^#\/?/, "").split("/");
   const shared = decodeAnswers(new URLSearchParams(location.search).get("r"));
-  $("resume").hidden = !load();
+  $("start").firstChild.textContent = begun() ? "Continue the test " : "Start the test ";
   $("last-result").hidden = !savedResult();
 
   if (page === "test") {
@@ -2870,7 +2886,11 @@ function route() {
       history.replaceState(null, "", `${location.pathname}#/test`); // so a reload doesn't ask it again
     }
     if (order.length === 0) startQuiz(load());
-    else { show("test"); renderQuestion(); }
+    else {
+      if (!QUESTIONS.some((s) => s.id === decodeURIComponent(arg || ""))) toWaiting(); // no statement asked for, or one no longer in the test
+      show("test");
+      renderQuestion();
+    }
   } else if (page === "results" || (page === "" && shared)) {
     if (shared && page !== "results" && !lastAnswers) { show("results"); showResults(shared); }
     else if (lastAnswers) { show("results"); showResults(); }
