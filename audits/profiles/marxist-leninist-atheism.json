@@ -74,7 +74,7 @@
     "central-planning": {"value":null,"rationale":"","sources":[]},
     "change-traditions-that-no-longer-suit": {"value":null,"rationale":"","sources":[]},
     "character-from-environment": {"value":null,"rationale":"","sources":[]},
-    "charity-over-state-aid": {"value":-1,"rationale":"Abbott, ch. I, quoting Lenin: religion \"teaches those who live on the labor of others to be charitable, thus providing a cheap justification for their whole exploiting existence\". Charity is treated as a cheap justification, not a remedy; government aid is not addressed, so -1.","sources":["s6"]},
+    "charity-over-state-aid": {"value":null,"sources":[],"rationale":""},
     "church-by-bishops": {"value":null,"rationale":"","sources":[]},
     "citizens-assembly": {"value":null,"rationale":"","sources":[]},
     "citizenship-by-descent": {"value":null,"rationale":"","sources":[]},
@@ -349,7 +349,7 @@
     "no-nuclear-weapons-on-territory": {"value":null,"rationale":"","sources":[]},
     "no-religion-state-schools": {"value":null,"rationale":"","sources":[]},
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
-    "noblesse-oblige": {"value":-1,"rationale":"Abbott, ch. I, quoting Lenin: charity \"thus providing a cheap justification for their whole exploiting existence\". The duty of the wealthy to help is framed as a justification for exploitation; -1 because Abbott does not reject the duty itself.","sources":["s6"]},
+    "noblesse-oblige": {"value":null,"sources":[],"rationale":""},
     "nonpartisan-head-of-state": {"value":null,"rationale":"","sources":[]},
     "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
@@ -655,6 +655,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-11",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 16,
+      "changed": 0,
+      "nulled": 2
     }
   ],
   "passes": [
