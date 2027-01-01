@@ -171,7 +171,7 @@
     "civilians-legitimate-targets": {"value":null,"sources":[],"rationale":""},
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
     "civilizing-tutelage": {"value":null,"sources":[],"rationale":""},
-    "class-collaboration": {"value":1,"rationale":"Ludendorff's memoirs, as quoted in s2 (Fahrenwaldt), set \"all social classes united in their will to victory\" against \"party political interests\". Stated for wartime unity only, so +1 for partnership in the war, not a general rule.","sources":["s2"]},
+    "class-collaboration": {"value":null,"sources":[],"rationale":""},
     "class-struggle-history": {"value":null,"sources":[],"rationale":""},
     "class-struggle-under-socialism": {"value":null,"sources":[],"rationale":""},
     "clerical-rule": {"value":null,"sources":[],"rationale":""},
@@ -211,7 +211,7 @@
     "decent-living-guarantee": {"value":null,"sources":[],"rationale":""},
     "decide-locally": {"value":null,"sources":[],"rationale":""},
     "defeat-communism": {"value":null,"sources":[],"rationale":""},
-    "defeat-own-government-war": {"value":-2,"rationale":"s4 (Sammet) says the right's press called the January 1918 strikes \"Landesverrat\" (treason), and blamed \"Defätismus der Bevölkerung\" for the defeat. Working people acting for the defeat is treated as treason.","sources":["s4"]},
+    "defeat-own-government-war": {"value":-2,"sources":["s4"],"rationale":"The sources say that after the January 1918 strikes 'Landesverrat' (treason) was the word used in numerous daily papers, and that the right held that promoting defeatism undermined the morale of army and home front. The rationale's attribution of the treason charge to the right's press is not in the text."},
     "defend-planned-state": {"value":null,"sources":[],"rationale":""},
     "defensive-jihad-duty": {"value":null,"sources":[],"rationale":""},
     "deference-to-leading-power": {"value":null,"sources":[],"rationale":""},
@@ -623,7 +623,7 @@
     "socialism-one-country": {"value":null,"sources":[],"rationale":""},
     "socialized-care": {"value":null,"sources":[],"rationale":""},
     "socialized-markets": {"value":null,"sources":[],"rationale":""},
-    "soldiers-refuse-war": {"value":-2,"rationale":"s4 says the right treated \"Drückebergerei\" and desertion as a symptom of \"bewusst herbeigeführten moralischen Verfalls\" (deliberately caused moral decay).","sources":["s4"]},
+    "soldiers-refuse-war": {"value":-2,"sources":["s1","s4"],"rationale":"The sources say the legend blamed naval mutinies for the army's defeat, and that the right treated desertion and shirking as symptoms of deliberately caused moral decay. Both are refusals to keep fighting, so the answer stays strongly against."},
     "sovereign-above-law": {"value":null,"sources":[],"rationale":""},
     "sovereign-debt-cancellation": {"value":null,"sources":[],"rationale":""},
     "soviet-state-capitalist": {"value":null,"sources":[],"rationale":""},
@@ -762,6 +762,16 @@
           "where": "GHDI editorial introduction"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 2,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
