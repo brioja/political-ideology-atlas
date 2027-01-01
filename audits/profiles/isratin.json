@@ -171,7 +171,7 @@
     "democratic-peace": {"value":null,"sources":[],"rationale":""},
     "dense-cities": {"value":null,"sources":[],"rationale":""},
     "destroy-worshipped-objects": {"value":null,"sources":[],"rationale":""},
-    "diaspora-return-right": {"value":-2,"rationale":"Gaddafi rejects Jews settling in Palestine from abroad: \"It is an injustice that Jews who were not originally inhabitants of Palestine, nor were their ancestors, can move in from abroad while Palestinians who were displaced only a relatively short time ago should not be so permitted.\" The White Book says \"It is not admissible that Jews, who were not originally inhabitants of Palestine, and whose ancestors were not originally inhabitants of the country, can be brought in from abroad\".","sources":["s1","s2"]},
+    "diaspora-return-right": {"value":0,"sources":["s2","s1"],"rationale":"The White Book backs the return of Palestinian refugees and displaced persons wherever they are located, and the op-ed calls that return a prerequisite for peace. It denies that Jews from abroad, whose ancestors were not inhabitants, may be brought in, so the sources lean both ways on a diaspora's right to settle in the homeland."},
     "dictatorship-of-proletariat": {"value":null,"sources":[],"rationale":""},
     "direct-action": {"value":null,"sources":[],"rationale":""},
     "direct-election-head-of-state": {"value":null,"sources":[],"rationale":""},
@@ -266,7 +266,7 @@
     "head-of-state-dissolves-parliament": {"value":null,"sources":[],"rationale":""},
     "hereditarian-race": {"value":null,"sources":[],"rationale":""},
     "heritable-defect-limits": {"value":null,"sources":[],"rationale":""},
-    "historical-land-claim": {"value":-2,"rationale":"The White Book denies that history gives any party a claim: \"Therefore, from an historical perspective, no one has the right to claim ownership of it as their land. That would amount to no more than an unsubstantiated claim.\"","sources":["s2"]},
+    "historical-land-claim": {"value":0,"sources":["s2"],"rationale":"The White Book says that from an historical perspective no one has the right to claim the land, yet it also asks how a people can be deprived of the land of their forefathers, so the sources lean both ways on whether historical ties give a stronger claim."},
     "history-own-civilization": {"value":null,"sources":[],"rationale":""},
     "history-predictable": {"value":null,"sources":[],"rationale":""},
     "holocaust-denial": {"value":null,"sources":[],"rationale":""},
@@ -364,7 +364,7 @@
     "moral-incentives": {"value":null,"sources":[],"rationale":""},
     "morality-needs-religion": {"value":null,"sources":[],"rationale":""},
     "more-religion-public": {"value":null,"sources":[],"rationale":""},
-    "multinational-federation": {"value":-1,"rationale":"The White Book rejects dividing the two peoples into separate territories: \"These will not two neighboring states living side by side. They are intertwined, interlocking and cut across one another in terms of both demography and geography.\" It wants a single state where both may \"move and live wherever they will\", which leans against regions drawn along national lines.","sources":["s2"]},
+    "multinational-federation": {"value":-1,"sources":["s2"],"rationale":"The White Book says that partitioning the West Bank into Jewish and Arab areas with buffer zones between them won't work, so it rejects dividing the territory along national lines."},
     "multipolar-world": {"value":null,"sources":[],"rationale":""},
     "municipal-businesses-mixed-economy": {"value":null,"sources":[],"rationale":""},
     "municipal-property": {"value":null,"sources":[],"rationale":""},
@@ -434,7 +434,7 @@
     "political-borders-follow-ecosystems": {"value":null,"sources":[],"rationale":""},
     "political-decisions-consensus": {"value":null,"sources":[],"rationale":""},
     "political-elite-corrupt": {"value":null,"sources":[],"rationale":""},
-    "political-violence-legitimate": {"value":-1,"rationale":"The White Book's aim is \"to rid the region of the disastrous effects of violence, war and destruction\", and Gaddafi \"has jettisoned his commitment to armed struggle\" (Washington Institute); the statement is general, so -1.","sources":["s2","s3"]},
+    "political-violence-legitimate": {"value":0,"sources":["s2","s3"],"rationale":"The White Book states its aim is to rid the region of the disastrous effects of violence, war and destruction. The Washington Institute says Gaddafi has jettisoned his commitment to armed struggle, yet also reports his demand that Arab governments open the door for volunteers to fight alongside the Palestinians, so the record leans both ways."},
     "politics-spiritual-struggle": {"value":null,"sources":[],"rationale":""},
     "pollution-taxes": {"value":null,"sources":[],"rationale":""},
     "pollution-tort-liability": {"value":null,"sources":[],"rationale":""},
@@ -443,7 +443,7 @@
     "population-transfer": {"value":null,"sources":[],"rationale":""},
     "positive-liberty": {"value":null,"sources":[],"rationale":""},
     "power-shapes-accepted-knowledge": {"value":null,"sources":[],"rationale":""},
-    "power-sharing-divided-societies": {"value":1,"rationale":"The White Book's final notes propose \"A single state. Lebanon serves as a good example.\" and \"The new state would be like Lebanon.\" Lebanon's confessional power-sharing is the model cited, but the source does not spell out guaranteed executive shares, so +1.","sources":["s2"]},
+    "power-sharing-divided-societies": {"value":1,"sources":["s2"],"rationale":"The White Book lists proposals for a single state that include an executive council comprising Arabs and Jews and a mixed cabinet, and says all the compiled proposals support the solution it propounds. It does not spell out guaranteed shares, so the lean is moderate."},
     "precautionary-principle": {"value":null,"sources":[],"rationale":""},
     "premarital-sex": {"value":null,"sources":[],"rationale":""},
     "preserve-contested-monuments": {"value":null,"sources":[],"rationale":""},
@@ -829,5 +829,15 @@
       ]
     }
   ],
-  "notes": "Searched for the subject's positions across the White Book (s2), the 2009 op-ed (s1) and the secondary accounts (s3 to s5). Economic, ecological, technological and cultural statements were checked against the texts; the White Book and op-ed state no position on most of them, so they are left null. The Saif al-Islam Chatham House formulation is unverified and is excluded from scope; a web search snippet (not opened) reported Saif at the 2005 World Economic Forum describing the White Book's one-state federal system, which is unverified and not cited. Wikipedia-derived sections of the White Book copy (lines 289 on) are not cited."
+  "notes": "Searched for the subject's positions across the White Book (s2), the 2009 op-ed (s1) and the secondary accounts (s3 to s5). Economic, ecological, technological and cultural statements were checked against the texts; the White Book and op-ed state no position on most of them, so they are left null. The Saif al-Islam Chatham House formulation is unverified and is excluded from scope; a web search snippet (not opened) reported Saif at the 2005 World Economic Forum describing the White Book's one-state federal system, which is unverified and not cited. Wikipedia-derived sections of the White Book copy (lines 289 on) are not cited.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 10,
+      "changed": 5,
+      "nulled": 0
+    }
+  ]
 }
