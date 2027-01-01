@@ -167,7 +167,7 @@
     "customary-chiefs-lawmaking": {"value":null,"sources":[],"rationale":""},
     "cut-consumption-tax": {"value":null,"sources":[],"rationale":""},
     "death-penalty": {"value":null,"sources":[],"rationale":""},
-    "decent-living-guarantee": {"value":-1,"rationale":"A guarantee of a decent living for everyone is refused for able-bodied people who do not work: \"He who does not work, neither shall he eat\" (s3, Art. 12; s5). The state guarantees maintenance only for those who cannot work, \"in old age and also in the case of sickness or loss of capacity to work\" (s3, Art. 120). Mixed, so -1.","sources":["s3","s5"]},
+    "decent-living-guarantee": {"value":0,"sources":["s3"],"rationale":"Article 120 guarantees maintenance to citizens in old age and in sickness or incapacity, which leans toward a guaranteed living for those groups. Article 12 makes work a duty for able-bodied citizens under 'he who does not work, neither shall he eat', which leans against a guaranteed living for them. The two passages lean opposite ways, so the answer is 0."},
     "decide-locally": {"value":null,"sources":[],"rationale":""},
     "defeat-communism": {"value":null,"sources":[],"rationale":""},
     "defeat-own-government-war": {"value":null,"sources":[],"rationale":""},
@@ -220,7 +220,7 @@
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
     "equal-moral-worth": {"value":null,"rationale":"","sources":[]},
-    "equal-outcomes": {"value":-1,"rationale":"Goods are rewarded unequally by work: \"The goods produced are distributed according to labor performed\" (s9), and \"to each according to his work\" is the fundamental principle of the first phase (s4). Equal outcomes are not the aim in this phase, so -1.","sources":["s9","s4"]},
+    "equal-outcomes": {"value":0,"sources":["s6","s9"],"rationale":"Lenin says the state will introduce complete wage equality gradually, which leans toward equal pay as an aim. Stalin says goods are distributed according to labour performed, which leans against equal shares. The two passages lean opposite ways, so the answer is 0."},
     "equal-parenting": {"value":null,"sources":[],"rationale":""},
     "ethnic-nation": {"value":null,"sources":[],"rationale":""},
     "ethnicity-statistics": {"value":null,"sources":[],"rationale":""},
@@ -699,6 +699,16 @@
       "title": "On the Draft Constitution of the U.S.S.R. (1936)",
       "url": "https://www.marxists.org/reference/archive/stalin/works/1936/11/25.htm",
       "note": "Stalin's account of work as an obligation and the right to guaranteed employment"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 15,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
