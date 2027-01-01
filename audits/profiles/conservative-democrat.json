@@ -169,7 +169,7 @@
     "death-penalty": {"value":null,"sources":[],"rationale":""},
     "decent-living-guarantee": {"value":-1,"rationale":"The conservative coalition's 1937 manifesto \"attacked relief programs for fostering permanent dependency,\" opposing a state guarantee of living standards.","sources":["s1"]},
     "decide-locally": {"value":null,"sources":[],"rationale":""},
-    "defeat-communism": {"value":1,"rationale":"The source describes the conservative coalition as \"unified in support of states' rights, anticommunism, opposition to federal taxation and spending,\" and it led the Dies committee's anti-Communist hearings.","sources":["s1"]},
+    "defeat-communism": {"value":1,"sources":["s1"],"rationale":"The coalition account names anticommunism among the coalition's unifying commitments, and says Texas congressman Martin Dies led the House Un-American Activities Committee's hearings on alleged Communist influence in New Deal programs; the coalition itself is not named as leading them."},
     "defeat-own-government-war": {"value":null,"sources":[],"rationale":""},
     "defend-planned-state": {"value":null,"sources":[],"rationale":""},
     "defensive-jihad-duty": {"value":null,"sources":[],"rationale":""},
@@ -237,7 +237,7 @@
     "femininity-compatible-with-feminism": {"value":null,"sources":[],"rationale":""},
     "filial-duty": {"value":null,"sources":[],"rationale":""},
     "financial-transactions-tax": {"value":null,"sources":[],"rationale":""},
-    "fiscal-rules-binding": {"value":1,"rationale":"The 1937 manifesto \"demanded lower taxes and a balanced federal budget,\" and the Blue Dogs in 1995 \"called for a balanced federal budget\" (TIME). Neither names a legal limit on borrowing as such.","sources":["s1","s3"]},
+    "fiscal-rules-binding": {"value":null,"sources":[],"rationale":""},
     "flat-income-tax": {"value":null,"sources":[],"rationale":""},
     "force-to-prevent-secession": {"value":null,"sources":[],"rationale":""},
     "force-without-un": {"value":null,"sources":[],"rationale":""},
@@ -357,7 +357,7 @@
     "military-force-for-human-rights": {"value":null,"sources":[],"rationale":""},
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
     "military-organisation-revolutionary-party": {"value":null,"sources":[],"rationale":""},
-    "military-superiority": {"value":1,"rationale":"Blue Dogs describe their brand as \"pro-business, pro-defense, pro-growth,\" which favours a strong military, though no source speaks of superiority over rivals.","sources":["s4"]},
+    "military-superiority": {"value":null,"sources":[],"rationale":""},
     "minority-conspiracy": {"value":null,"sources":[],"rationale":""},
     "minority-language-support": {"value":null,"sources":[],"rationale":""},
     "minority-territorial-autonomy": {"value":null,"sources":[],"rationale":""},
@@ -607,7 +607,7 @@
     "students-direct-own-learning": {"value":null,"sources":[],"rationale":""},
     "subordinate-church-to-state": {"value":null,"sources":[],"rationale":""},
     "suppress-opposition": {"value":null,"sources":[],"rationale":""},
-    "surveillance-ok": {"value":1,"rationale":"TIME reports that Blue Dogs voted in favour of the Bush-era warrantless wiretapping program, a counter-terrorism surveillance measure.","sources":["s3"]},
+    "surveillance-ok": {"value":null,"sources":[],"rationale":""},
     "targeted-social-spending": {"value":null,"sources":[],"rationale":""},
     "tariffs-protect-industry": {"value":null,"sources":[],"rationale":""},
     "tax-holding-cash": {"value":null,"sources":[],"rationale":""},
@@ -633,7 +633,7 @@
     "uniform-civil-code": {"value":null,"sources":[],"rationale":""},
     "uniformed-youth": {"value":null,"sources":[],"rationale":""},
     "unions-good": {"value":-1,"rationale":"The coalition account says conservatives resisted organized labor and attacked sit-down strikes (s1), and TIME reports that the Blue Dogs blocked legislation that would benefit unions (s3).","sources":["s1","s3"]},
-    "unions-run-economy": {"value":-2,"rationale":"The conservative coalition showed \"resistance to organized labor,\" and Blue Dogs \"blocked legislation that would benefit unions\" (TIME), so the faction would reject unions running the economy.","sources":["s1","s3"]},
+    "unions-run-economy": {"value":-1,"sources":["s1","s3"],"rationale":"The coalition account describes resistance to organized labor as part of its unifying stance, and TIME reports Blue Dogs blocked legislation that would benefit unions; neither states opposition to unions running the economy, so the answer is -1 rather than -2."},
     "universal-healthcare": {"value":null,"sources":[],"rationale":""},
     "universal-morality": {"value":null,"sources":[],"rationale":""},
     "universal-suffrage": {"value":null,"sources":[],"rationale":""},
@@ -749,6 +749,16 @@
         }
       ],
       "addedAs": "fiscal-rules-binding"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 8,
+      "changed": 2,
+      "nulled": 3
     }
   ]
 }
