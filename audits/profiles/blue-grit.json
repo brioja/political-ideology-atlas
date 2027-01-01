@@ -66,7 +66,7 @@
     "assisted-dying": {"value":null,"sources":[],"rationale":""},
     "automate-paid-work": {"value":null,"sources":[],"rationale":""},
     "automation-leaves-most-without-work": {"value":null,"sources":[],"rationale":""},
-    "avoid-deficit-stimulus": {"value":1,"rationale":"Policy Options says the business Liberal agenda was \"deficit reduction, deregulation and privatization,\" and that business Liberals helped the finance minister \"tackle the deficit aggressively\" in the 1990s. The sources say nothing about stimulus spending specifically, so the value is +1.","sources":["s1"]},
+    "avoid-deficit-stimulus": {"value":null,"sources":[],"rationale":""},
     "ban-alcohol-sales": {"value":null,"sources":[],"rationale":""},
     "ban-cartels": {"value":null,"sources":[],"rationale":""},
     "ban-cattle-slaughter": {"value":null,"sources":[],"rationale":""},
@@ -219,7 +219,7 @@
     "free-basic-services-for-all": {"value":null,"sources":[],"rationale":""},
     "free-economic-experiment": {"value":null,"sources":[],"rationale":""},
     "free-public-college": {"value":null,"sources":[],"rationale":""},
-    "free-trade": {"value":1,"rationale":"The defining sources describe the wing as pro-trade: Hall Findlay says the Liberals should champion the \"pro-business, pro-development, pro-trade policies that past party heavyweights have supported,\" and the sources do not record any opposition to trade. The statement's claim that trade benefits everyone in the long run is not stated, so the value is +1 rather than +2.","sources":["s2"]},
+    "free-trade": {"value":1,"sources":["s2"],"rationale":"Hall Findlay, who places herself with the Martin, Manley, McKenna and MacLaren heavyweights, calls herself a business-oriented free-trader and says prosperity will depend on embracing global opportunities. Her words tie trade to prosperity, not to benefit for everyone, so the value stays +1."},
     "free-trade-promotes-peace": {"value":null,"sources":[],"rationale":""},
     "freedom-as-non-domination": {"value":null,"sources":[],"rationale":""},
     "freedom-is-self-government-of-desire": {"value":null,"sources":[],"rationale":""},
@@ -733,6 +733,16 @@
           "how": "searched for 'Blue Grit' and 'business Liberals' with Canadian Liberal Party terms: only Wikipedia mirrors and the Policy Options essay came up"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 3,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
