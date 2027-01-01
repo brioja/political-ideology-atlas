@@ -5,22 +5,7 @@
   "auditor": "claude-haiku-5-5",
   "rules": 8,
   "wikipedia": "https://en.wikipedia.org/wiki/Customary_law",
-  "sources": [
-    {
-      "id": "s1",
-      "kind": "reference",
-      "title": "Customary Legal Norms",
-      "author": "Gordon R. Woodman",
-      "url": "https://study.sagepub.com/system/files/Customary_Legal_Norms.pdf"
-    },
-    {
-      "id": "s4",
-      "kind": "primary",
-      "title": "Punjab Customary Law, Vol. II",
-      "author": "C. L. Tupper",
-      "url": "https://archive.org/details/PunjabCustomaryLawVolII"
-    }
-  ],
+  "sources": [],
   "answers": {
     "abolish-armed-forces": {"value":null,"sources":[],"rationale":""},
     "abolish-central-banks": {"value":null,"sources":[],"rationale":""},
@@ -228,7 +213,7 @@
     "government-encourage-intercultural-contact": {"value":null,"sources":[],"rationale":""},
     "government-nudges": {"value":null,"sources":[],"rationale":""},
     "government-production-fills-gaps": {"value":null,"sources":[],"rationale":""},
-    "gradual-change": {"value":1,"rationale":"Tupper, Punjab Customary Law Vol II (1881), pp. 67-68, on systematising the customary law of the province: \"It seems obvious that this could only be effected step by step. Complete uniformity may be an ideal towards which we may slowly work\" (the saved copy breaks the sentence after \"slowly work\"). This is about legal systematisation in one province, not social reform in general, so the fit is partial.","sources":["s4"]},
+    "gradual-change": {"value":null,"sources":[],"rationale":""},
     "harassment-claims-court-access": {"value":null,"sources":[],"rationale":""},
     "harm-principle": {"value":null,"sources":[],"rationale":""},
     "head-commands-forces": {"value":null,"sources":[],"rationale":""},
@@ -253,7 +238,7 @@
     "independence-needs-economic-change": {"value":null,"sources":[],"rationale":""},
     "independent-nuclear-deterrent": {"value":null,"sources":[],"rationale":""},
     "independent-unions": {"value":null,"sources":[],"rationale":""},
-    "indigenous-internal-justice": {"value":1,"rationale":"Woodman (Customary Legal Norms, pp. 380-383) describes the later-20th-century trend of state recognition of indigenous customary laws, which includes \"institutional recognition\" of nonstate institutions applying customary norms, and says: \"This recognition was based on obligations in morality, international law, and the underlying principles of state law.\" He reports the trend rather than prescribing it, so this is a modest +1.","sources":["s1"]},
+    "indigenous-internal-justice": {"value":null,"sources":[],"rationale":""},
     "indigenous-land-authority": {"value":null,"sources":[],"rationale":""},
     "indigenous-political-leadership": {"value":null,"sources":[],"rationale":""},
     "indirect-election": {"value":null,"sources":[],"rationale":""},
@@ -669,6 +654,16 @@
           "how": "searched for Hund and the title; no saved copy or citing passage found"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 0,
+      "changed": 0,
+      "nulled": 2
     }
   ]
 }
