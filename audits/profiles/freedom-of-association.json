@@ -112,7 +112,7 @@
     "clerical-rule": {"value":null,"sources":[],"rationale":""},
     "close-ties-china": {"value":null,"sources":[],"rationale":""},
     "co-ethnic-territorial-claim": {"value":null,"sources":[],"rationale":""},
-    "collective-bargaining": {"value":1,"rationale":"The guide lists as a FOA principle: \"Collective bargaining should be progressively extended to all\" matters including \"determining working conditions and terms of employment\" (s1). Pay is a term of employment, but the guide does not name wages specifically, so the answer is +1 rather than +2.","sources":["s1"]},
+    "collective-bargaining": {"value":1,"sources":["s1"],"rationale":"The guide says terms and conditions of employment are to be regulated by collective agreements, and it reports the CFA calling for free collective bargaining to be restored where wage indexation was legislated away and for a wage restraint law that went beyond normally acceptable limits on bargaining. The guide does name wages in these cases, so the answer's rationale that it does not is wrong; the value stays +1."},
     "collective-defense": {"value":null,"sources":[],"rationale":""},
     "collective-farming": {"value":null,"sources":[],"rationale":""},
     "colonial-reparations": {"value":null,"sources":[],"rationale":""},
@@ -717,5 +717,15 @@
       ]
     }
   ],
-  "notes": "Searched: C087 text (s2); the ILO user's guide (s1: dissolution, collective bargaining, union security, closed shop, political activity, strikes, political parties, opposition, foreign funding); the SEP entry (s3: group rights, closed shops, exit); the Springer entry (s4). Contested points: union security (s1 holds systems that prohibit or permit it compatible, but compulsory membership in a designated union contrary to FOA principles, so voluntary-union-payments-at-work is 0); the right to strike (s1: not absolute, restrictions allowed, but general prohibitions excessive, so restrict-strikes-picketing is 0); administrative dissolution (s2 Art. 4, s1 last resort). The defining sources state no position on political party bans or opposition suppression, so those statements are null. collective-bargaining is +1: the guide extends bargaining to terms of employment without naming wages. Not reached: McBride (2005), which Wikipedia names as a scholarly anchor; the UDHR (dropped, its copy does not name the subject); ICCPR Art. 22 and ECHR Art. 11 (not fetched); the OHCHR special rapporteur page (403)."
+  "notes": "Searched: C087 text (s2); the ILO user's guide (s1: dissolution, collective bargaining, union security, closed shop, political activity, strikes, political parties, opposition, foreign funding); the SEP entry (s3: group rights, closed shops, exit); the Springer entry (s4). Contested points: union security (s1 holds systems that prohibit or permit it compatible, but compulsory membership in a designated union contrary to FOA principles, so voluntary-union-payments-at-work is 0); the right to strike (s1: not absolute, restrictions allowed, but general prohibitions excessive, so restrict-strikes-picketing is 0); administrative dissolution (s2 Art. 4, s1 last resort). The defining sources state no position on political party bans or opposition suppression, so those statements are null. collective-bargaining is +1: the guide extends bargaining to terms of employment without naming wages. Not reached: McBride (2005), which Wikipedia names as a scholarly anchor; the UDHR (dropped, its copy does not name the subject); ICCPR Art. 22 and ECHR Art. 11 (not fetched); the OHCHR special rapporteur page (403).",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 1,
+      "nulled": 0
+    }
+  ]
 }
