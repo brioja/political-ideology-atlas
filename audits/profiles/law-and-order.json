@@ -34,7 +34,7 @@
     "abolish-ip": {"value":null,"sources":[],"rationale":""},
     "abolish-legal-marriage": {"value":null,"sources":[],"rationale":""},
     "abolish-money-wages": {"value":null,"sources":[],"rationale":""},
-    "abolish-police-prisons": {"value":-2,"rationale":"Wilson's account of the District's crime programme lists \"increased numbers of police\" as a central response to crime, the opposite of abolishing the police.","sources":["s5"]},
+    "abolish-police-prisons": {"value":-2,"sources":["s4","s5"],"rationale":"The Campbell and Sahid report states in its own voice that society's need for a police force is a plain fact many don't want to hear, and Wilson's account credits increased numbers of police among responses that contributed to a stable crime trend. Both oppose abolishing the police."},
     "abolish-rental-housing": {"value":null,"sources":[],"rationale":""},
     "abolish-wage-labour": {"value":null,"sources":[],"rationale":""},
     "abortion-legal": {"value":null,"sources":[],"rationale":""},
@@ -128,7 +128,7 @@
     "cultures-equal-different": {"value":null,"sources":[],"rationale":""},
     "customary-chiefs-lawmaking": {"value":null,"sources":[],"rationale":""},
     "cut-consumption-tax": {"value":null,"sources":[],"rationale":""},
-    "death-penalty": {"value":1,"rationale":"The 1969 Law and Order Reconsidered report describes \"Law and Order\" admirers as favouring \"greater use of the death penalty,\" a description of adherents rather than the report's own view.","sources":["s4"]},
+    "death-penalty": {"value":null,"sources":[],"rationale":""},
     "decent-living-guarantee": {"value":null,"sources":[],"rationale":""},
     "decide-locally": {"value":null,"sources":[],"rationale":""},
     "defeat-communism": {"value":null,"sources":[],"rationale":""},
@@ -306,7 +306,7 @@
     "majority-settlement": {"value":null,"sources":[],"rationale":""},
     "male-disadvantage-attention": {"value":null,"sources":[],"rationale":""},
     "mandatory-environmental-reporting": {"value":null,"sources":[],"rationale":""},
-    "mandatory-sentences": {"value":1,"rationale":"The After the War on Crime volume describes the war-on-crime era's \"punitive demands (such as California's three-strikes law)\" voiced through ballot initiatives, which is a description of what supporters pressed for.","sources":["s3"]},
+    "mandatory-sentences": {"value":-1,"sources":["s3"],"rationale":"The volume's chapter by Barry Krisberg calls the Three Strikes law 'pernicious' and 'reactionary', and the introduction lists mandatory prison sentences among war-on-crime debates with 'absurdly high rates of incarceration'. The volume is critical of mandatory sentencing, but it doesn't address serious repeat offenders specifically, so -1 rather than agreement."},
     "market-under-party-rule": {"value":null,"sources":[],"rationale":""},
     "markets-allocate-better": {"value":null,"sources":[],"rationale":""},
     "martyrs-honoured": {"value":null,"sources":[],"rationale":""},
@@ -674,6 +674,16 @@
           "quote": "Law and Order Reconsidered: Report of the Task Force"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 1,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
