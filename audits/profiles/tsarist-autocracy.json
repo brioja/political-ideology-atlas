@@ -70,7 +70,7 @@
     "ban-alcohol-sales": {"value":null,"sources":[],"rationale":""},
     "ban-cartels": {"value":null,"sources":[],"rationale":""},
     "ban-cattle-slaughter": {"value":null,"sources":[],"rationale":""},
-    "ban-extremist-parties": {"value":2,"rationale":"Alpha History: as \"the number of Marxist and anarchist groups expanded in the 1890s, so too did the number of Okhrana\" (s6, \"Enforcing Russian autocracy\"). The autocracy moved to suppress groups that sought to overturn it, which matches banning parties that seek to abolish the constitutional order.","sources":["s6"]},
+    "ban-extremist-parties": {"value":null,"sources":[],"rationale":""},
     "ban-interest": {"value":null,"sources":[],"rationale":""},
     "ban-patents-on-life": {"value":null,"sources":[],"rationale":""},
     "ban-spanking": {"value":null,"sources":[],"rationale":""},
@@ -162,7 +162,7 @@
     "distribute-by-need": {"value":null,"sources":[],"rationale":""},
     "distribution-by-process": {"value":null,"sources":[],"rationale":""},
     "diversity-weakens-cohesion": {"value":null,"sources":[],"rationale":""},
-    "divine-source-of-authority": {"value":2,"rationale":"Alpha History says the tsar claimed to rule by divine right: \"his political authority given to him by God rather than the consent of the people\" (s6, \"Enforcing Russian autocracy\"). Charbonneau describes Muscovite claims to \"divinely-cornmissioned autocratie sovereignty\" (s2, abstract).","sources":["s6","s2"]},
+    "divine-source-of-authority": {"value":2,"sources":["s6","s2"],"rationale":"Alpha History says the tsar claimed to rule by divine right, his authority given by God rather than the consent of the people; Charbonneau says the Grand Princes' legitimacy was derived from God and not from men."},
     "divinely-chosen-superior-people": {"value":null,"sources":[],"rationale":""},
     "divorce-illegal": {"value":null,"sources":[],"rationale":""},
     "domestic-violence-symmetry": {"value":null,"sources":[],"rationale":""},
@@ -170,7 +170,7 @@
     "domination-women-nature": {"value":null,"sources":[],"rationale":""},
     "drastic-climate-action": {"value":null,"sources":[],"rationale":""},
     "duties-before-rights": {"value":null,"sources":[],"rationale":""},
-    "dynastic-succession": {"value":2,"rationale":"Charbonneau quotes Ivan IV's testament of 1572 on the \"Russian tsardom, with which my father Grand Prince Vasili blessed me\" (s2, ch. 'Origins'); Alpha History names the Romanov family's \"divine right to the throne\" (s6).","sources":["s2","s6"]},
+    "dynastic-succession": {"value":1,"sources":["s2"],"rationale":"Charbonneau reports that Ivan IV's 1572 testament gave the tsardom to his eldest son Ivan, but that a son did not automatically inherit by primogeniture or any fundamental law; the heir received lands by the ruler's favour, so the support is practice rather than a stated principle."},
     "economic-freedom": {"value":null,"sources":[],"rationale":""},
     "economic-self-sufficiency": {"value":null,"sources":[],"rationale":""},
     "economy-in-majority-hands": {"value":null,"sources":[],"rationale":""},
@@ -240,7 +240,7 @@
     "government-production-fills-gaps": {"value":null,"sources":[],"rationale":""},
     "gradual-change": {"value":null,"sources":[],"rationale":""},
     "harassment-claims-court-access": {"value":null,"sources":[],"rationale":""},
-    "harm-principle": {"value":-2,"rationale":"Encyclopedia of Ukraine: \"For these reasons personal freedoms were sacrificed to autocracy\" (s4, \"Autocracy\"). The system put the state's power over personal freedom, the opposite of limiting the state to preventing harm to others.","sources":["s4"]},
+    "harm-principle": {"value":null,"sources":[],"rationale":""},
     "head-commands-forces": {"value":null,"sources":[],"rationale":""},
     "head-of-state-dissolves-parliament": {"value":null,"sources":[],"rationale":""},
     "hereditarian-race": {"value":null,"sources":[],"rationale":""},
@@ -296,7 +296,7 @@
     "land-value-tax": {"value":null,"sources":[],"rationale":""},
     "language-defines-nation": {"value":null,"sources":[],"rationale":""},
     "laws-from-scripture": {"value":null,"sources":[],"rationale":""},
-    "leader-cult": {"value":2,"rationale":"Alpha History: \"its catechisms taught worshippers that God’s will was that they should love and obey the tsar\" (s6, \"Enforcing Russian autocracy\"). The tsar was publicly honoured as the embodiment of the realm, backed by icons of the Romanov family.","sources":["s6"]},
+    "leader-cult": {"value":2,"sources":["s6"],"rationale":"The church's catechisms taught worshippers to love and obey the tsar, and an icon of the Romanov family reinforced their divine right to the throne; the sources don't describe the tsar as the embodiment of the nation."},
     "left-right-obsolete": {"value":null,"sources":[],"rationale":""},
     "legal-duty-to-work": {"value":null,"sources":[],"rationale":""},
     "legalize-drugs": {"value":null,"sources":[],"rationale":""},
@@ -493,7 +493,7 @@
     "representatives-worker-pay": {"value":null,"sources":[],"rationale":""},
     "reserved-seats-excluded-groups": {"value":null,"sources":[],"rationale":""},
     "residents-only-property": {"value":null,"sources":[],"rationale":""},
-    "resist-lawless-ruler": {"value":-2,"rationale":"Alpha History: \"For those who rejected tsarism and autocracy, there was the army, the secret police and a raft of punishments\" (s6). The autocracy denied any right to resist the tsar.","sources":["s6"]},
+    "resist-lawless-ruler": {"value":-2,"sources":["s6"],"rationale":"The Fundamental Laws of 1906 ordered Russians to obey the tsar, 'not only out of fear but also for the sake of conscience', as one ordained by God; the source presents this as a duty of obedience, not a right of resistance."},
     "resist-oppression-despite-death": {"value":null,"sources":[],"rationale":""},
     "resources-common-ownership": {"value":null,"sources":[],"rationale":""},
     "restore-past-order": {"value":null,"sources":[],"rationale":""},
@@ -662,6 +662,16 @@
     {
       "title": "The Origins of Muscovite Autocracy (Charbonneau, 1967)",
       "url": "https://web.archive.org/web/20240906101142/https://escholarship.mcgill.ca/downloads/bc386k843"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 14,
+      "changed": 4,
+      "nulled": 2
     }
   ]
 }
