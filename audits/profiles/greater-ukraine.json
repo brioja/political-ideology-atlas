@@ -271,7 +271,7 @@
     "keep-colonial-borders": {"value":null,"sources":[],"rationale":""},
     "keep-nuclear-weapons": {"value":null,"sources":[],"rationale":""},
     "keep-public-institutions-small": {"value":null,"sources":[],"rationale":""},
-    "kin-peoples-union": {"value":2,"rationale":"Horlo states that the concept shows \"прагнення до політичного об’єднання українських земель у єдиному державному організмі\" (a drive to political unity of the Ukrainian lands in one state), and that the core of the concept from the end of the nineteenth century was \"the idea of the unity of the Ukrainian lands. It was due to the division of the Ukrainian people and the presence of its ethnic territories in different states.\" The unit is one ethnic people's lands rather than several peoples, so this is the concept's core applied to Ukrainians.","sources":["s1"]},
+    "kin-peoples-union": {"value":null,"sources":[],"rationale":""},
     "labor-aristocracy": {"value":null,"sources":[],"rationale":""},
     "labour-priority-over-capital": {"value":null,"sources":[],"rationale":""},
     "labour-theory-of-value": {"value":null,"sources":[],"rationale":""},
@@ -332,7 +332,7 @@
     "national-cultural-autonomy": {"value":null,"sources":[],"rationale":""},
     "national-law-over-international": {"value":null,"sources":[],"rationale":""},
     "national-mission": {"value":null,"sources":[],"rationale":""},
-    "national-rebirth": {"value":2,"rationale":"Horlo, citing Zaitsev, describes Dontsov's myth as a three-part pattern: a golden age, then decline, then renewal of the golden age through an apocalyptic catastrophe (\"потім – занепад, за яким іде відродження «золотої доби» через апокаліптичну катастрофу\"). Horlo lists Dontsov's golden-age view among the nationalist appeals to the past that justify the concept's claims (\"уявлення Д. Донцова про «золотий вік»\").","sources":["s1"]},
+    "national-rebirth": {"value":1,"sources":["s1"],"rationale":"Horlo, citing Zaitsev, describes Dontsov's book as a classic myth of a golden age, then decline, then renewal through an apocalyptic catastrophe. It is a description of that myth, not a stated call for national rebirth, so +1 rather than +2."},
     "national-resource-control": {"value":null,"sources":[],"rationale":""},
     "national-self-determination": {"value":null,"rationale":"","sources":[]},
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
@@ -468,7 +468,7 @@
     "religious-nation": {"value":null,"sources":[],"rationale":""},
     "religious-offensive-war": {"value":null,"sources":[],"rationale":""},
     "remove-indigenous-peoples": {"value":null,"sources":[],"rationale":""},
-    "remove-other-ethnic-groups-from-country": {"value":-1,"rationale":"Horlo's account of Bachynsky, whose 1895 work first set out the independence and unification idea, says he was not a radical in the sense of an exclusive Ukraine: in the Ukrainian text, \"не «Україна для українців», а навпаки, так би мовити, «Україна для всіх»\". That rejects expelling other ethnic groups. Horlo adds that the concept leaves territories of non-ethnic population out of its scope, but states no call to remove people, so the value is -1 rather than -2.","sources":["s1"]},
+    "remove-other-ethnic-groups-from-country": {"value":-2,"sources":["s1"],"rationale":"Horlo says Bachynsky's 1895 independence struggle covered all residents of Ukraine, not only ethnic Ukrainians, and that the concept's present form should include representatives of all ethnic groups forming the political nation. That directly opposes removing other ethnic groups, so -2 rather than -1."},
     "rent-control": {"value":null,"sources":[],"rationale":""},
     "replace-appointed-officials": {"value":null,"sources":[],"rationale":""},
     "representatives-worker-pay": {"value":null,"sources":[],"rationale":""},
@@ -491,7 +491,7 @@
     "return-lost-territory": {"value":null,"sources":[],"rationale":""},
     "return-to-foraging": {"value":null,"sources":[],"rationale":""},
     "return-to-pre-conversion-religion": {"value":null,"sources":[],"rationale":""},
-    "reunify-divided-nation": {"value":1,"rationale":"Horlo finds that the concept's core from the end of the nineteenth century is the unity of Ukrainian lands, arising from the division of the Ukrainian people among several states (\"It was due to the division of the Ukrainian people and the presence of its ethnic territories in different states.\"), and that the concept aims at \"прагнення до політичного об’єднання українських земель у єдиному державному організмі\" (political unity of the Ukrainian lands in one state). Horlo does not state the \"outside power\" qualifier, so the value is +1 rather than +2.","sources":["s1"]},
+    "reunify-divided-nation": {"value":2,"sources":["s1"],"rationale":"Horlo states that the core of the concept is the unity of the Ukrainian lands, and that the division of the Ukrainian people came from the Versailles treaty placing ethnic Ukrainian lands in different states. The core of the concept is central to the source, so +2 rather than +1."},
     "revive-national-language": {"value":null,"sources":[],"rationale":""},
     "revolution-legitimate": {"value":null,"sources":[],"rationale":""},
     "rich-countries-aid-poor": {"value":null,"sources":[],"rationale":""},
@@ -654,6 +654,16 @@
       "title": "Ihor Stebelsky, Territory, national and ethnic, Encyclopedia of Ukraine",
       "url": "https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CT%5CE%5CTerritorynationalandethnic.htm",
       "note": "Background on the ethnic-territory calculations behind the idea of Ukraine's ethnographic borders."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 3,
+      "changed": 3,
+      "nulled": 1
     }
   ]
 }
