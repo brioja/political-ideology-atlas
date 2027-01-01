@@ -581,7 +581,7 @@
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
-    "right-to-secede": {"value":1,"rationale":"Kymlicka writes \"Perhaps we should be more willing to consider secession\" and that \"It is difficult to see why liberals should automatically oppose such peaceful, liberal secessions.\" This leans toward allowing secession but does not state a right.","sources":["s6"]},
+    "right-to-secede": {"value":0,"sources":["s6"],"rationale":"Kymlicka says we should be more willing to consider secession and that liberals should not automatically oppose peaceful liberal secessions, but also that secession is not always possible or desirable and that multination states must be kept together; he states no right to secede, so the sources lean both ways."},
     "rights-where-you-live": {"value":null,"rationale":"","sources":[]},
     "rule-by-example": {"value":null,"rationale":"","sources":[]},
     "ruling-class-consent": {"value":null,"rationale":"","sources":[]},
@@ -746,6 +746,14 @@
       "reviewer": "claude-sonnet-5-5",
       "reviewedAt": "2026-11-20",
       "nulled": 69
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 42,
+      "changed": 1,
+      "nulled": 0
     }
   ],
   "summary": "Multiculturalism is a normative ideal for Western liberal democracies. It rejects the 'melting pot' and holds that minority groups defined by ethnicity, nationality or religion should keep distinctive identities and practices, with recognition and positive accommodation, including group-differentiated rights. Its most influential liberal theory is Will Kymlicka's; Charles Taylor's politics of recognition and Bhikhu Parekh's work are also cited by the defining sources. Canada's Multiculturalism Act states it as federal policy.",
