@@ -71,7 +71,7 @@
     "ban-cattle-slaughter": {"value":null,"sources":[],"rationale":""},
     "ban-extremist-parties": {"value":null,"sources":[],"rationale":""},
     "ban-interest": {"value":null,"sources":[],"rationale":""},
-    "ban-interracial-marriage": {"value":2,"rationale":"s4: \"to ban miscegenation\"; s4: \"society must prevent miscegenation\".","sources":["s4"]},
+    "ban-interracial-marriage": {"value":2,"sources":["s4"],"rationale":"Spiro says Grant cooperated with southern white racists to ban miscegenation, an action by the key figure that settles the statement at +2. A general refrain among eugenicists, not attributed to Grant, is not what the rationale should rest on."},
     "ban-patents-on-life": {"value":null,"sources":[],"rationale":""},
     "ban-spanking": {"value":null,"sources":[],"rationale":""},
     "basic-income": {"value":null,"sources":[],"rationale":""},
@@ -186,10 +186,10 @@
     "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
-    "equal-moral-worth": {"value":-2,"rationale":"Mein Kampf (vol. 2, ch. III \"Subjects and Citizens\") says that \"the status of subject as such does not confer the right to hold public office\", and elsewhere (vol. 2) calls the belief in \"the equality of men\" a sin: \"millions of members of the highest culture-race must remain in entirely unworthy positions\".","sources":["s2"]},
+    "equal-moral-worth": {"value":-2,"sources":["s2"],"rationale":"The source says the present era 'shoots off its mouth about equal rights, but finds no basis for them', rejecting equal rights as a basis. The rationale's 'calls the belief in equality a sin' loosely paraphrases a passage about educating one man, so the rationale is reworded."},
     "equal-outcomes": {"value":null,"sources":[],"rationale":""},
     "equal-parenting": {"value":null,"sources":[],"rationale":""},
-    "ethnic-nation": {"value":1,"rationale":"Mein Kampf (vol. 2, ch. II \"The State\") prefers \"a community of physically and psychically homogeneous creatures\" and the \"racially unified\" over the \"racially divided\"; the book requires racial unity, which is stronger than the statement's ethnic majority, so the value is +1.","sources":["s2"]},
+    "ethnic-nation": {"value":2,"sources":["s2"],"rationale":"The source states the state's end is the preservation of a community of physically and psychically homogeneous creatures, a racially unified nation, which entails an ethnic majority; the answer is central and explicit, so +2."},
     "ethnicity-statistics": {"value":1,"rationale":"Mein Kampf states that \"the race and nationality of every subject must be determined.\" This is a determination of race for each subject, not a statistics programme, so the score is +1.","sources":["s2"]},
     "every-country-ready-for-democracy": {"value":null,"sources":[],"rationale":""},
     "evolved-behavioural-sex-differences": {"value":null,"sources":[],"rationale":""},
@@ -729,5 +729,15 @@
       "addedAs": "heritable-defect-limits"
     }
   ],
-  "notes": "Caveats. (1) Scope is the racial strand only. The statements in the economy, liberty, means and government themes, and the non-racial parts of culture, world, ecology and technology, fall outside the strand. I did not search each of them against the sources; they stay null by the scope rule. Race-scope and race-adjacent statements were searched across the four saved sources (Mein Kampf, USHMM, Spiro, Kyllingstad). (2) keyWorks is empty: the sources name The Passing of the Great Race as the bible of scientific racism, but I found no passage that names both the work and the master race, so no key-work evidence is given. (3) Heiden's introduction to Mein Kampf (lines 475-766 of the saved text) is not Hitler's writing and is excluded from every quote. (4) The Open Book Publishers copy of Kyllingstad returned 24 words (HTTP 429), so the cited copy is the archive.org full text. (5) Gutenberg search for Mein Kampf, Chamberlain and Rosenberg returned nothing in one place; a second place was not tried, so notFound is empty. (6) The Wikipedia article 'Master race' was opened only to confirm the ideology article; it is not a source. (7) No alias is listed: the sources do not equate 'Nordic master race' with the master race by name in a form the alias check accepts, and the user's listed names are excluded. (8) No colour entry was written: none of the saved sources states a colour or flag for the master race, and the colour bases (flag, party, symbol, known, inherited, guess) need a documented source."
+  "notes": "Caveats. (1) Scope is the racial strand only. The statements in the economy, liberty, means and government themes, and the non-racial parts of culture, world, ecology and technology, fall outside the strand. I did not search each of them against the sources; they stay null by the scope rule. Race-scope and race-adjacent statements were searched across the four saved sources (Mein Kampf, USHMM, Spiro, Kyllingstad). (2) keyWorks is empty: the sources name The Passing of the Great Race as the bible of scientific racism, but I found no passage that names both the work and the master race, so no key-work evidence is given. (3) Heiden's introduction to Mein Kampf (lines 475-766 of the saved text) is not Hitler's writing and is excluded from every quote. (4) The Open Book Publishers copy of Kyllingstad returned 24 words (HTTP 429), so the cited copy is the archive.org full text. (5) Gutenberg search for Mein Kampf, Chamberlain and Rosenberg returned nothing in one place; a second place was not tried, so notFound is empty. (6) The Wikipedia article 'Master race' was opened only to confirm the ideology article; it is not a source. (7) No alias is listed: the sources do not equate 'Nordic master race' with the master race by name in a form the alias check accepts, and the user's listed names are excluded. (8) No colour entry was written: none of the saved sources states a colour or flag for the master race, and the colour bases (flag, party, symbol, known, inherited, guess) need a documented source.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 28,
+      "changed": 3,
+      "nulled": 0
+    }
+  ]
 }
