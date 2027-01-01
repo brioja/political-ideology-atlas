@@ -75,7 +75,7 @@
     "alienated-labor": {"value":null,"sources":[],"rationale":""},
     "all-land-state-owned": {"value":null,"sources":[],"rationale":""},
     "allow-dual-citizenship": {"value":null,"sources":[],"rationale":""},
-    "animal-suffering-matters": {"value":2,"rationale":"The CVA booklet says \"modern factory farming is inherently cruel to animals\" and that God's creatures feel \"pain, and suffering\"; its mission presents animal welfare as a core ministry, with \"Vegetarian diets spare animals from misery on today's factory farms.\"","sources":["s1","s2"]},
+    "animal-suffering-matters": {"value":2,"sources":["s1","s2"],"rationale":"The CVA booklet says factory farming is inherently cruel to animals, that God's creatures feel pain and suffering, and that God's approval of cruelty would be contrary to faith; its Stewardship page says vegetarian diets spare animals from misery on factory farms. The previous rationale attributed the mission-page ministry claim to this answer, which cites neither the mission page nor a source stating it."},
     "animal-use-humane": {"value":-2,"rationale":"The CVA booklet rejects \"humane meat\": \"it is never humane to kill a young, healthy animal\", and it asks Christians to \"reduce or eliminate the consumption of animal products\".","sources":["s1"]},
     "annexed-territory-occupation": {"value":null,"sources":[],"rationale":""},
     "anonymous-payments": {"value":null,"sources":[],"rationale":""},
@@ -284,7 +284,7 @@
     "human-caused-global-warming": {"value":null,"sources":[],"rationale":""},
     "human-decline-since-golden-age": {"value":null,"sources":[],"rationale":""},
     "human-enhancement": {"value":null,"sources":[],"rationale":""},
-    "humans-entitled-to-use-animals": {"value":-1,"rationale":"The CVA says the Bible does not prohibit eating meat in all circumstances, but depicts a plant-based diet as God's ideal (s1: \"The Bible does not prohibit eating meat in all circumstances\"). Its co-chair Stephen Webb affirms human \"moral authority over animals\" while rejecting the idea that animals have the same rights as humans (s7: \"we have moral authority over animals\"). The sources qualify rather than endorse unrestricted use, and the RNS report quotes Stephen Kaufman: \"Whatever dominion means, it's not tyranny. It's not cruelty.\" (s5), so the position is a qualified entitlement, scored -1.","sources":["s1","s5","s7"]},
+    "humans-entitled-to-use-animals": {"value":0,"sources":["s1","s7"],"rationale":"The booklet says the Bible does not prohibit eating meat in all circumstances and that killing a young, healthy animal is never humane; it urges reducing animal product consumption. Webb, the CVA co-chair, says humans have moral authority over animals and that owning them is not wrong, but also that dominion could not mean eating them. The sources lean both ways on eating animals, so this is a documented middle, not disagreement."},
     "husband-greater-divorce-right": {"value":null,"sources":[],"rationale":""},
     "immigrants-learn-language": {"value":null,"sources":[],"rationale":""},
     "immigration-favours-shared-culture": {"value":null,"sources":[],"rationale":""},
@@ -739,6 +739,16 @@
           "how": "searched for a free full-text copy; the search found publisher, Open Library and Goodreads listings only, no readable copy"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 1,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
