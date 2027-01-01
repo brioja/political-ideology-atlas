@@ -97,7 +97,7 @@
     "civil-marriage": {"value":null,"sources":[],"rationale":""},
     "civilians-legitimate-targets": {"value":null,"sources":[],"rationale":""},
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
-    "civilizing-tutelage": {"value":1,"rationale":"The commission says the residential schools \"were intended to bring civilization and salvation to their children\", on an \"assumption that European civilization and Christian religions were superior to Aboriginal culture\"; the sources do not address whether such rule should be temporary.","sources":["s1"]},
+    "civilizing-tutelage": {"value":1,"sources":["s1"],"rationale":"The report says the residential schools rested on an assumption that European civilization was superior to Aboriginal culture and were intended to bring civilization to the children, and quotes Scott's aim to continue until no Indian was left unabsorbed into the body politic, which ties the tutelage to an end point."},
     "class-collaboration": {"value":null,"sources":[],"rationale":""},
     "class-struggle-history": {"value":null,"sources":[],"rationale":""},
     "class-struggle-under-socialism": {"value":null,"sources":[],"rationale":""},
@@ -265,7 +265,7 @@
     "independent-unions": {"value":null,"sources":[],"rationale":""},
     "indigenous-internal-justice": {"value":null,"sources":[],"rationale":""},
     "indigenous-land-authority": {"value":-2,"rationale":"The commission says \"Canada asserted control over Aboriginal land\", seizing or occupying it, and confined First Nations to reserves with a pass system, the reverse of Indigenous authority over traditional lands.","sources":["s1"]},
-    "indigenous-political-leadership": {"value":-1,"rationale":"The commission says Canada replaced Aboriginal government with councils it could override, and that the Indian Act \"gave the federal government the authority to veto decisions made by band councils\"; the sources do not address leadership over settlers' descendants.","sources":["s1"]},
+    "indigenous-political-leadership": {"value":null,"sources":[],"rationale":""},
     "indirect-election": {"value":null,"sources":[],"rationale":""},
     "individual-pension-accounts": {"value":null,"sources":[],"rationale":""},
     "individual-rights-only": {"value":null,"sources":[],"rationale":""},
@@ -497,7 +497,7 @@
     "resist-oppression-despite-death": {"value":null,"sources":[],"rationale":""},
     "resources-common-ownership": {"value":null,"sources":[],"rationale":""},
     "restore-past-order": {"value":null,"sources":[],"rationale":""},
-    "restrict-conversion": {"value":-1,"rationale":"The commission says the schools \"were part of the colonization and conversion\" of Aboriginal people, with children to \"come to know the Christian god\"; it does not address legal restriction on conversion.","sources":["s1"]},
+    "restrict-conversion": {"value":null,"sources":[],"rationale":""},
     "restrict-foreign-funding": {"value":null,"sources":[],"rationale":""},
     "restrict-freedoms-for-growth": {"value":null,"sources":[],"rationale":""},
     "restrict-hate-speech": {"value":null,"sources":[],"rationale":""},
@@ -597,7 +597,7 @@
     "trade-labor-env-standards": {"value":null,"sources":[],"rationale":""},
     "trade-surplus": {"value":null,"sources":[],"rationale":""},
     "traditional-family": {"value":null,"sources":[],"rationale":""},
-    "treaties-binding": {"value":1,"rationale":"The TRC treats the change of Treaty-based relations by the state alone as a breach: \"the unilateral imposition of the Indian Act, including the residential school system, represents a fundamental breach\" of the Crown's Treaty obligations. That supports the view that a treaty relation should not be changed without the nation's agreement, though the report does not state the consent rule in those words.","sources":["s1"]},
+    "treaties-binding": {"value":-1,"sources":["s1"],"rationale":"The report says the 1969 White Paper sought to end Indian status and terminate the Treaties, and calls the unilateral imposition of the Indian Act, including the residential school system, a fundamental breach of Treaty obligations."},
     "troops-home-from-abroad": {"value":null,"sources":[],"rationale":""},
     "turn-back-illegal-migrants": {"value":null,"sources":[],"rationale":""},
     "unbreakable-encryption": {"value":null,"sources":[],"rationale":""},
@@ -665,6 +665,16 @@
       "title": "Decolonizing Education: Nourishing the Learning Spirit (publisher preview, excerpt)",
       "url": "https://www.ubcpress.ca/asset/51511/1/9781895830972_excerpt.pdf",
       "note": "Marie Battiste's account of forced assimilative education for Indigenous peoples in Canada; the preview covers the introduction and chapter 2."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 7,
+      "changed": 2,
+      "nulled": 2
     }
   ]
 }
