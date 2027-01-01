@@ -38,7 +38,7 @@
     "abortion-legal": {"value":null,"sources":[],"rationale":""},
     "accelerate-technology": {"value":-2,"rationale":"Mueller says he disagrees with the view that a socialist movement should treat technological development as positive even when it harms workers, and that technology often plays a detrimental role in working life. He also says the Luddite revolt was \"not against machines in themselves, but against the industrial society that threatened their established ways of life\" (s3 for the historians' view that machine-breaking was aimed at the machine in the hands of the capitalist).","sources":["s1","s3"]},
     "ageing-research-funding": {"value":null,"sources":[],"rationale":""},
-    "algorithmic-government": {"value":-1,"rationale":"Mueller: \"Today, as state facilities respond to cost-cutting neoliberal austerity with algorithms and software packages, the results are nothing short of devastating.\" He criticises algorithmic public administration but does not state a position on AI final authority.","sources":["s1"]},
+    "algorithmic-government": {"value":-2,"sources":["s1"],"rationale":"Mueller says algorithms and software packages in state facilities have devastating results, and that the effacement of human judgement by algorithms would mean the end of the rule of law. That is an explicit rejection of algorithmic systems taking over government decisions."},
     "alienated-labor": {"value":null,"sources":[],"rationale":""},
     "all-land-state-owned": {"value":null,"sources":[],"rationale":""},
     "allow-dual-citizenship": {"value":null,"sources":[],"rationale":""},
@@ -425,7 +425,7 @@
     "pronatalist-incentives": {"value":null,"sources":[],"rationale":""},
     "property-franchise": {"value":null,"sources":[],"rationale":""},
     "property-fundamental": {"value":null,"sources":[],"rationale":""},
-    "property-sabotage-justified": {"value":1,"rationale":"Mueller: \"a flourishing class struggle will necessarily target the machines of the day\" (s1, introduction). Hobsbawm: \"the basis of power lay in machine-wrecking, rioting and the destruction of property in general\" (s3, p. 60 region), treating property destruction as the workers' basis of power.","sources":["s1","s3"]},
+    "property-sabotage-justified": {"value":2,"sources":["s1","s3"],"rationale":"Mueller says the Luddites' targeting of machines was a valid strategy and that the debate over work could benefit from that perspective. Hobsbawm says the basis of power of early machine-wrecking lay in the destruction of property in general."},
     "property-serves-common-good": {"value":null,"sources":[],"rationale":""},
     "proportional-representation": {"value":null,"sources":[],"rationale":""},
     "protect-kin-minorities": {"value":null,"sources":[],"rationale":""},
@@ -713,6 +713,16 @@
           "how": "found the publisher page and reviews; the one site hosting the full text is unauthorised and was not used"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 10,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
