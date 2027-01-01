@@ -295,7 +295,7 @@
     "keep-colonial-borders": {"value":null,"sources":[],"rationale":""},
     "keep-nuclear-weapons": {"value":null,"sources":[],"rationale":""},
     "keep-public-institutions-small": {"value":null,"sources":[],"rationale":""},
-    "kin-peoples-union": {"value":2,"rationale":"Clough records the first Netherlandish Language and Literary Congress at Ghent in 1849, whose aim was \"to unite the intellectual forces of Holland and Flanders\", and whose president Snellaert said the Great Powers lacked strength \"to divide asunder peoples who have sprung from the same race and are bound by the same language\". Clough also records that later post-war Flemish forces included those who wanted \"union with Holland\". The strand is explicit and early, so scored 2 as a documented position of the movement's Pan-Netherlandic wing; later autonomist and federal currents are not covered by this text.","sources":["s2"]},
+    "kin-peoples-union": {"value":1,"sources":["s2"],"rationale":"Clough records the 1849 congress aim of uniting the intellectual forces of Holland and Flanders. After the war some Flemish forces saw no adequate solution without union with Holland, while before 1914 no group had talked seriously of union with Holland."},
     "labor-aristocracy": {"value":null,"sources":[],"rationale":""},
     "labour-priority-over-capital": {"value":null,"sources":[],"rationale":""},
     "labour-theory-of-value": {"value":null,"sources":[],"rationale":""},
@@ -359,7 +359,7 @@
     "national-mission": {"value":null,"sources":[],"rationale":""},
     "national-rebirth": {"value":null,"sources":[],"rationale":""},
     "national-resource-control": {"value":null,"sources":[],"rationale":""},
-    "national-self-determination": {"value":1,"rationale":"Vermeylen (in the UCL pack) says a nation \"has the right to an independent existence\", and Clough records the 1917 Activists' demand for \"complete and absolute independence\". Dalle Mulle (2025) says Flemish radical nationalists framed their claims as \"a nation endowed with a right to self-determination\", but also that self-determination means \"the right to be able to decide about a community's political future\", with self-determination \"compatible with participation in wider political units\". Scored 1 because the sources agree on a right to self-government but differ on whether it requires a state of its own.","sources":["s3","s5","s2"]},
+    "national-self-determination": {"value":0,"sources":["s3","s5"],"rationale":"Vermeylen (in the UCL pack) says the resolutely pro-Flemish accept that a nation has the right to an independent existence. Dalle Mulle says nationalist movements mainly seek self-determination, not necessarily independent statehood, which is compatible with participation in wider political units, so the sources lean opposite ways on whether the right requires a state of its own."},
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
     "natural-rulers": {"value":null,"sources":[],"rationale":""},
     "nature-as-capital": {"value":null,"sources":[],"rationale":""},
@@ -518,13 +518,13 @@
     "return-lost-territory": {"value":null,"sources":[],"rationale":""},
     "return-to-foraging": {"value":null,"sources":[],"rationale":""},
     "return-to-pre-conversion-religion": {"value":null,"sources":[],"rationale":""},
-    "reunify-divided-nation": {"value":1,"rationale":"Clough quotes the Netherlandish Congress aim \"to prevent the perishing of parts of the now divided Netherlands\" and Snellaert's claim that the Great Powers cannot \"divide asunder peoples who have sprung from the same race and are bound by the same language\". The source states the aim of reunifying the divided Netherlands, not a general principle about outside-drawn borders, so the score is 1.","sources":["s2"]},
+    "reunify-divided-nation": {"value":1,"sources":["s2"],"rationale":"Clough records the 1849 congress aim to prevent the perishing of parts of the now divided Netherlands, and its president Snellaert's claim that the Great Powers lack the strength to divide asunder peoples of the same race and language."},
     "revive-national-language": {"value":null,"sources":[],"rationale":""},
     "revolution-legitimate": {"value":null,"sources":[],"rationale":""},
     "rich-countries-aid-poor": {"value":null,"sources":[],"rationale":""},
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
-    "right-to-secede": {"value":0,"rationale":"Clough records the Activists' 1917 demand for \"complete and absolute independence\" for Flanders, and Vermeylen (in the UCL pack) says the movement's demands lead to \"the replacement of the existing kingdom by a confederation of states\". Dalle Mulle (2025) says that \"nationalist movements mainly seek self-determination\" and that this is \"not necessarily independent statehood\". The sources point in different directions, so the score is the documented middle, 0.","sources":["s2","s3","s5"]},
+    "right-to-secede": {"value":1,"sources":["s2","s3"],"rationale":"Clough records the January 1917 meeting of Activist chiefs deciding to demand complete and absolute independence for Flanders. Vermeylen (in the UCL pack) says the resolutely pro-Flemish accept that a nation defines itself and has the right to an independent existence."},
     "rights-where-you-live": {"value":null,"sources":[],"rationale":""},
     "rule-by-example": {"value":null,"sources":[],"rationale":""},
     "ruling-class-consent": {"value":null,"sources":[],"rationale":""},
@@ -693,5 +693,15 @@
       "note": "Teaching materials with extracts from Vermeylen and others, with questions on the movement's language politics and nationalism."
     }
   ],
-  "aliases": []
+  "aliases": [],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 7,
+      "changed": 4,
+      "nulled": 0
+    }
+  ]
 }
