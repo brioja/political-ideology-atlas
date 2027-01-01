@@ -255,7 +255,7 @@
     "homeland-cultural-centre": {"value":null,"rationale":"","sources":[]},
     "homeland-spiritual-bond": {"value":null,"rationale":"","sources":[]},
     "homestead-ownership": {"value":1,"rationale":"Boston (s7) describes the individual's right to stake out a piece of territory or property under the provision that no one else has made such a claim, which is first-come ownership. Not a full statement of 'first use', so +1.","sources":["s7"]},
-    "human-caused-global-warming": {"value":-1,"rationale":"Dunlap and Brulle (s8) say one crucial strategy of the climate countermovement has been to cast doubt on the seriousness of human-caused climate change. The sources say doubt, not outright denial, so -1.","sources":["s8"]},
+    "human-caused-global-warming": {"value":-2,"sources":["s8"],"rationale":"Dunlap and Brulle (s8) say the climate countermovement's primary strategy is misinformation, aimed at doubting the existence and seriousness of human-caused climate change, and that the campaign has produced outright denial."},
     "human-decline-since-golden-age": {"value":null,"rationale":"","sources":[]},
     "human-enhancement": {"value":null,"rationale":"","sources":[]},
     "humans-entitled-to-use-animals": {"value":null,"rationale":"","sources":[]},
@@ -317,7 +317,7 @@
     "mandatory-environmental-reporting": {"value":null,"rationale":"","sources":[]},
     "mandatory-sentences": {"value":null,"rationale":"","sources":[]},
     "market-under-party-rule": {"value":null,"rationale":"","sources":[]},
-    "markets-allocate-better": {"value":2,"rationale":"Dunlap and Brulle (s8) describe the actors as holding a neoliberal, free-market ideology and as having universal adherence to free-market ideology; Boston (s7) says CFE, a resource-libertarian think tank, advocates strict deregulation of corporations as the solution to environmental problems.","sources":["s7","s8"]},
+    "markets-allocate-better": {"value":2,"sources":["s8","s7"],"rationale":"Dunlap and Brulle (s8) say the actors hold a staunch commitment to a neoliberal free-market ideology that abhors governmental regulation, and that contrarians show nearly universal adherence to it; Boston (s7) quotes Cato's stated aim of private incentives rather than a socialized approach to environmental concerns."},
     "martyrs-honoured": {"value":null,"rationale":"","sources":[]},
     "mass-culture-pacifies": {"value":null,"rationale":"","sources":[]},
     "material-conditions-drive-history": {"value":null,"rationale":"","sources":[]},
@@ -439,7 +439,7 @@
     "property-franchise": {"value":null,"rationale":"","sources":[]},
     "property-fundamental": {"value":2,"rationale":"Boston (s7) says the countermovement aims to undermine any green ideology that does not support private property rights, and describes wise-use groups' defence of individual property rights against government interference.","sources":["s7"]},
     "property-sabotage-justified": {"value":null,"rationale":"","sources":[]},
-    "property-serves-common-good": {"value":-1,"rationale":"Boston (s7) describes property rights as the individual's right to own or use property, with government not meant to interfere; the sources do not condition property on the common good. -1, not -2, because the common good is not addressed directly.","sources":["s7"]},
+    "property-serves-common-good": {"value":-1,"sources":["s7"],"rationale":"Boston (s7) says the wise-use property tradition implies individuals may exploit a private piece of nature at the expense of the commons; the source attaches no condition of common benefit to property."},
     "proportional-representation": {"value":null,"rationale":"","sources":[]},
     "protect-kin-minorities": {"value":null,"rationale":"","sources":[]},
     "public-access-to-information": {"value":null,"rationale":"","sources":[]},
@@ -679,6 +679,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 8,
+      "changed": 3,
+      "nulled": 0
     }
   ],
   "passes": [
