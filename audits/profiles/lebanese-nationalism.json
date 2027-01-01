@@ -146,7 +146,7 @@
     "distinct-gender-roles": {"value":null,"rationale":"","sources":[]},
     "distribute-by-need": {"value":null,"rationale":"","sources":[]},
     "distribution-by-process": {"value":null,"rationale":"","sources":[]},
-    "diversity-weakens-cohesion": {"value":-2,"rationale":"Firro (s5): Chiha said \"la diversite est notre destin\" and sought \"unity in diversity\", so he did not see diversity as weakening cohesion.","sources":["s5"]},
+    "diversity-weakens-cohesion": {"value":0,"sources":["s5"],"rationale":"Firro (s5) gives Chiha both 'unity in diversity' and 'diversity is our destiny' (against the statement) and names the traditional particularism of the minority groups as the main obstacle to Lebanese nationalism (for it), so the sources lean both ways and the answer is a documented middle."},
     "divine-source-of-authority": {"value":null,"rationale":"","sources":[]},
     "divinely-chosen-superior-people": {"value":null,"rationale":"","sources":[]},
     "domestic-violence-symmetry": {"value":null,"rationale":"","sources":[]},
@@ -266,7 +266,7 @@
     "keep-colonial-borders": {"value":null,"rationale":"","sources":[]},
     "keep-nuclear-weapons": {"value":null,"rationale":"","sources":[]},
     "keep-public-institutions-small": {"value":null,"rationale":"","sources":[]},
-    "kin-peoples-union": {"value":-1,"rationale":"Firro (s5): the ideology was defined against Arabism (\"Although both reject Arabism\"). The source does not address unions of ethnically related states directly.","sources":["s5"]},
+    "kin-peoples-union": {"value":null,"sources":[],"rationale":""},
     "labor-aristocracy": {"value":null,"rationale":"","sources":[]},
     "labour-priority-over-capital": {"value":null,"rationale":"","sources":[]},
     "labour-theory-of-value": {"value":null,"rationale":"","sources":[]},
@@ -308,7 +308,7 @@
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
     "military-superiority": {"value":null,"rationale":"","sources":[]},
     "minority-conspiracy": {"value":null,"rationale":"","sources":[]},
-    "minority-language-support": {"value":1,"rationale":"Firro (s5): Chiha's \"Lebanon-Phoenicia can only be polyglot\" favours several languages in public life; minority languages are not named.","sources":["s5"]},
+    "minority-language-support": {"value":null,"sources":[],"rationale":""},
     "minority-territorial-autonomy": {"value":null,"rationale":"","sources":[]},
     "minority-veto": {"value":null,"rationale":"","sources":[]},
     "mixed-constitution": {"value":null,"rationale":"","sources":[]},
@@ -394,7 +394,7 @@
     "population-transfer": {"value":null,"rationale":"","sources":[]},
     "positive-liberty": {"value":null,"rationale":"","sources":[]},
     "power-shapes-accepted-knowledge": {"value":null,"rationale":"","sources":[]},
-    "power-sharing-divided-societies": {"value":1,"rationale":"Firro (s5): the constitution \"was designed to create a basis for power sharing\" among the communities. Executive shares are not mentioned.","sources":["s5"]},
+    "power-sharing-divided-societies": {"value":null,"sources":[],"rationale":""},
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
     "preserve-contested-monuments": {"value":null,"rationale":"","sources":[]},
@@ -649,6 +649,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 1,
+      "nulled": 3
     }
   ],
   "passes": [
