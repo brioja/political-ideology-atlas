@@ -172,7 +172,7 @@
     "dynastic-succession": {"value":null,"sources":[],"rationale":""},
     "economic-freedom": {"value":null,"sources":[],"rationale":""},
     "economic-self-sufficiency": {"value":null,"sources":[],"rationale":""},
-    "economy-in-majority-hands": {"value":-1,"rationale":"EBSCO on the 1950 plan: \"Individual governments, he pointed out, would no longer have the ability to control these parts of their nations' economies.\" The plan covers coal and steel only; the statement is general.","sources":["s4"]},
+    "economy-in-majority-hands": {"value":null,"sources":[],"rationale":""},
     "educated-out-of-touch": {"value":null,"sources":[],"rationale":""},
     "elective-rulers": {"value":null,"sources":[],"rationale":""},
     "elite-replacement": {"value":null,"sources":[],"rationale":""},
@@ -325,11 +325,11 @@
     "military-force-for-human-rights": {"value":null,"sources":[],"rationale":""},
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
     "military-organisation-revolutionary-party": {"value":null,"sources":[],"rationale":""},
-    "military-superiority": {"value":-1,"rationale":"EBSCO says pooling coal and steel \"would deprive themselves of the independent power to arm against and strike at their neighbors\". The source concerns independent arming through coal and steel, not relative military strength in general.","sources":["s4"]},
+    "military-superiority": {"value":null,"sources":[],"rationale":""},
     "minority-conspiracy": {"value":null,"sources":[],"rationale":""},
     "minority-language-support": {"value":null,"sources":[],"rationale":""},
     "minority-territorial-autonomy": {"value":null,"sources":[],"rationale":""},
-    "minority-veto": {"value":-1,"rationale":"Weiler lists \"ability of an organisation to bind its member states by a majority or weighted majority vote\" among the elements of supranationalism, and says that majority voting made the Council's law-making \"so unique\"; the veto is treated as a departure from that, so the answer is -1 rather than -2, as the sources frame it as one element among several.","sources":["s1"]},
+    "minority-veto": {"value":-1,"sources":["s1"],"rationale":"The source lists the ability of an organisation to bind its member states by majority or weighted majority vote among the elements of supranationalism, and says the Council's law-making power made the prospect of majority voting 'so unique'. So -1, as one element among several."},
     "mixed-constitution": {"value":null,"sources":[],"rationale":""},
     "mixed-public-service-providers": {"value":null,"sources":[],"rationale":""},
     "monarchy-legitimate": {"value":null,"sources":[],"rationale":""},
@@ -347,7 +347,7 @@
     "national-law-over-international": {"value":null,"sources":[],"rationale":""},
     "national-mission": {"value":null,"sources":[],"rationale":""},
     "national-rebirth": {"value":null,"sources":[],"rationale":""},
-    "national-resource-control": {"value":-1,"rationale":"EBSCO on Monnet's 1950 plan: \"The member nations would have to agree to yield some of their sovereign authority over their most significant resources and industries.\" The plan covers coal and steel only; the statement is general.","sources":["s4"]},
+    "national-resource-control": {"value":null,"sources":[],"rationale":""},
     "national-self-determination": {"value":null,"sources":[],"rationale":""},
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
     "natural-rulers": {"value":null,"sources":[],"rationale":""},
@@ -402,7 +402,7 @@
     "personal-possessions-private": {"value":null,"sources":[],"rationale":""},
     "physical-labour-duty": {"value":null,"sources":[],"rationale":""},
     "political-borders-follow-ecosystems": {"value":null,"sources":[],"rationale":""},
-    "political-decisions-consensus": {"value":-1,"rationale":"Weiler lists, among the features that define supranationalism, the \"ability of an organisation to bind its member states by a majority or weighted majority vote\", and writes that \"the contribution of unanimity and consensus decision making to the decline of supranationalism\" is one of the factors in its diminution. The source speaks of the Community's decision rules, not of all political decisions.","sources":["s1"]},
+    "political-decisions-consensus": {"value":null,"sources":[],"rationale":""},
     "political-elite-corrupt": {"value":null,"sources":[],"rationale":""},
     "political-violence-legitimate": {"value":null,"sources":[],"rationale":""},
     "politics-spiritual-struggle": {"value":null,"sources":[],"rationale":""},
@@ -577,7 +577,7 @@
     "suppress-opposition": {"value":null,"sources":[],"rationale":""},
     "surveillance-ok": {"value":null,"sources":[],"rationale":""},
     "targeted-social-spending": {"value":null,"sources":[],"rationale":""},
-    "tariffs-protect-industry": {"value":-1,"rationale":"EBSCO says the Coal and Steel Community stripped away tariff restrictions and other regulations \"that had long strangled the heavy industry of the members in the name of protecting each from the competition of the others.\" The source addresses protection between member states, not protection against all foreign competition.","sources":["s4"]},
+    "tariffs-protect-industry": {"value":null,"sources":[],"rationale":""},
     "tax-holding-cash": {"value":null,"sources":[],"rationale":""},
     "tax-inheritance": {"value":null,"sources":[],"rationale":""},
     "tax-the-wealthy": {"value":null,"sources":[],"rationale":""},
@@ -719,6 +719,16 @@
         }
       ],
       "addedAs": "national-law-over-international"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 1,
+      "changed": 1,
+      "nulled": 5
     }
   ]
 }
