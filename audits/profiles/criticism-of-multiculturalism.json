@@ -55,7 +55,7 @@
     "armed-group-creates-revolution": {"value":null,"sources":[],"rationale":""},
     "armed-resistance-to-occupation": {"value":null,"sources":[],"rationale":""},
     "arms-reduction": {"value":null,"sources":[],"rationale":""},
-    "assimilate-immigrants": {"value":1,"rationale":"Grillo describes the backlash as \"a desire to return to a more traditional vision of the relationship between nation, culture, and identity\" (s2). This is a description of the critics' position on the national culture, not an explicit call for immigrants to replace their own culture, so the value is 1.","sources":["s2"]},
+    "assimilate-immigrants": {"value":1,"sources":["s2"],"rationale":"Grillo describes the backlash against diversity as a desire to return to an earlier model of assimilation, a model in which immigrants had to become assimilated (e.g. 'Americanized'). The earlier rationale's quote on a 'traditional vision' of nation and culture does not speak to immigrants."},
     "assisted-dying": {"value":null,"sources":[],"rationale":""},
     "automate-paid-work": {"value":null,"sources":[],"rationale":""},
     "automation-leaves-most-without-work": {"value":null,"sources":[],"rationale":""},
@@ -486,7 +486,7 @@
     "religions-one-truth": {"value":null,"sources":[],"rationale":""},
     "religious-dress-in-state": {"value":null,"sources":[],"rationale":""},
     "religious-equal-recognition": {"value":null,"sources":[],"rationale":""},
-    "religious-exemptions": {"value":-1,"rationale":"Cameron (2008), quoted by Vertovec and Wessendorf, said \"The reality is that the introduction of Sharia law for Muslims is actually the logical endpoint of the now discredited doctrine of state multiculturalism – instituting, quite literally, a legal apartheid to entrench what is the cultural apartheid\" (s1). This opposes recognising a separate religious legal system for one faith, a narrow instance of the statement's exemptions from general law; value -1.","sources":["s1"]},
+    "religious-exemptions": {"value":null,"sources":[],"rationale":""},
     "religious-nation": {"value":null,"sources":[],"rationale":""},
     "religious-offensive-war": {"value":null,"sources":[],"rationale":""},
     "remove-indigenous-peoples": {"value":null,"sources":[],"rationale":""},
@@ -672,6 +672,16 @@
       "title": "The Hispanic Challenge (Samuel P. Huntington, Foreign Policy, 2004)",
       "url": "https://foreignpolicy.com/articles/2004/03/01/the_hispanic_challenge",
       "note": "A leading American critic's argument that multiculturalism and mass immigration threaten a single national language and a core national culture."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 6,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
