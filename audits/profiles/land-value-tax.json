@@ -133,7 +133,7 @@
     "corporate-influence": {"value":1,"rationale":"George criticises private interests' lobbying: \"the great obstacle to the simplification of taxation is these private interests, whose representatives cluster in the lobby\". He speaks of private interests, not corporations as such.","sources":["s1"]},
     "corporatist-bargaining": {"value":null,"sources":[],"rationale":""},
     "correct-racial-injustice": {"value":null,"sources":[],"rationale":""},
-    "country-wealth-only-from-land": {"value":1,"rationale":"George treats land as the source of wealth: \"land, which is the source of all wealth and the field of all labor\". He does not say land is the only source.","sources":["s1"]},
+    "country-wealth-only-from-land": {"value":2,"sources":["s1"],"rationale":"George states that land is the source of all wealth, which is the statement's claim, so the answer is stronger agreement than the earlier +1."},
     "courts-bound-by-majority": {"value":null,"sources":[],"rationale":""},
     "creationism-in-schools": {"value":null,"sources":[],"rationale":""},
     "criminalize-genocide-denial": {"value":null,"sources":[],"rationale":""},
@@ -265,7 +265,7 @@
     "immigrants-learn-language": {"value":null,"sources":[],"rationale":""},
     "immigration-favours-shared-culture": {"value":null,"sources":[],"rationale":""},
     "in-work-tax-credits": {"value":null,"sources":[],"rationale":""},
-    "income-for-work-not-ownership": {"value":2,"rationale":"George holds that income from land ownership is unearned: \"all that the laborer produces should rather be held as his natural wages\" (s1). Connellan states the rationale of taxing land rent: \"that it is unearned income, brought into existence not by anything that the owner, as such, has done\" (s4).","sources":["s1","s4"]},
+    "income-for-work-not-ownership": {"value":1,"sources":["s1"],"rationale":"George calls income from land rent unearned, a mere fictitious right, but holds that capital has a natural return. So the source supports agreement only on land income, a partial match."},
     "independence-needs-economic-change": {"value":1,"rationale":"George says political equality exists while economic inequality persists: \"political and legal inequality there are in the United States no vestiges\" but \"the great cause of inequality remains\".","sources":["s1"]},
     "independent-nuclear-deterrent": {"value":null,"sources":[],"rationale":""},
     "independent-unions": {"value":null,"sources":[],"rationale":""},
@@ -310,7 +310,7 @@
     "limit-campaign-donations": {"value":null,"sources":[],"rationale":""},
     "limit-growth": {"value":null,"sources":[],"rationale":""},
     "limit-guns": {"value":null,"sources":[],"rationale":""},
-    "limit-population": {"value":-1,"rationale":"George says the Malthusian doctrine, the basis for population checks, is rejected: \"this doctrine has no real support either in fact or in analogy, and that when brought to a decisive test it is utterly disproved\".","sources":["s1"]},
+    "limit-population": {"value":-2,"sources":["s1"],"rationale":"George calls regarding the rearing of a new citizen as an injury to the state a gross injustice, and rejects the Malthusian doctrine as utterly disproved. That is explicit opposition to limiting population growth."},
     "local-essentials-public": {"value":null,"sources":[],"rationale":""},
     "local-production": {"value":null,"sources":[],"rationale":""},
     "local-veto-new-housing": {"value":null,"sources":[],"rationale":""},
@@ -570,7 +570,7 @@
     "state-arms-monopoly": {"value":null,"sources":[],"rationale":""},
     "state-as-business": {"value":null,"sources":[],"rationale":""},
     "state-class-instrument": {"value":null,"sources":[],"rationale":""},
-    "state-directs-investment": {"value":-1,"rationale":"George names \"the substitution of governmental direction for the play of individual action\" as a defect of socialistic measures; investment direction is not discussed.","sources":["s1"]},
+    "state-directs-investment": {"value":0,"sources":["s1"],"rationale":"George calls governmental direction in place of individual action a defect, yet would have government build and operate railroads and telegraphs. The passages lean both ways, so 0."},
     "state-finances-worker-businesses": {"value":null,"sources":[],"rationale":""},
     "state-harmful": {"value":-1,"rationale":"George would abolish government only as a directing and repressive power, not as a whole: \"the abolition of government. But of government only as a directing and repressive power.\" (s1). He expects government to keep and expand service functions.","sources":["s1"]},
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
@@ -588,7 +588,7 @@
     "tariffs-protect-industry": {"value":-2,"rationale":"George opposes protective tariffs: \"the robbery involved in the protective tariff\" (s1), and free trade \"cuts the last inch of ground from under the fallacies of protection\" (s1).","sources":["s1"]},
     "tax-holding-cash": {"value":null,"sources":[],"rationale":""},
     "tax-inheritance": {"value":null,"sources":[],"rationale":""},
-    "tax-the-wealthy": {"value":-1,"rationale":"George opposes a graduated tax on incomes, the usual means of taxing the wealthy more: \"a graduated tax on incomes\" is among the measures he criticises as \"in itself bad\" (\"whatever savors of regulation and restriction is in itself bad\").","sources":["s1"]},
+    "tax-the-wealthy": {"value":0,"sources":["s1"],"rationale":"George calls the aim of a graduated income tax, reducing immense concentrations of wealth, good, but rejects that tax as a means because it is regulation and restriction. The passages lean both ways on the question, so 0."},
     "taxation-theft": {"value":-2,"rationale":"George holds that taxing land values is just: \"The tax upon land values is, therefore, the most just and equal of all taxes.\" (s1). He does not treat taxation as theft.","sources":["s1"]},
     "tech-solves-problems": {"value":-1,"rationale":"George says material progress does not solve poverty: \"material progress does not merely fail to relieve poverty—it actually produces it\" (s1). He holds that progress becomes a remedy only with the common ownership of land, so this is a partial match.","sources":["s1"]},
     "tech-with-ancestral-values": {"value":null,"sources":[],"rationale":""},
@@ -688,6 +688,16 @@
       "title": "Land Value Taxation in Britain: Experience and Opportunities",
       "url": "https://archive.org/details/fe_Land_Value_Taxation_in_Britain-Experience_and_Opportunities",
       "note": "A Lincoln Institute study of the history and prospects of land value taxation in Britain."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 36,
+      "changed": 5,
+      "nulled": 0
     }
   ]
 }
