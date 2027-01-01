@@ -154,7 +154,7 @@
     "diaspora-return-right": {"value":null,"rationale":"","sources":[]},
     "dictatorship-of-proletariat": {"value":null,"rationale":"","sources":[]},
     "direct-action": {"value":null,"rationale":"","sources":[]},
-    "direct-election-head-of-state": {"value":-1,"rationale":"Muro and Quiroga show the renewed nationalism centred on the Crown as its unifying symbol; they do not address direct election of the head of state directly.","sources":["s5"]},
+    "direct-election-head-of-state": {"value":null,"sources":[],"rationale":""},
     "direct-votes": {"value":null,"rationale":"","sources":[]},
     "discourage-race-mixing": {"value":null,"rationale":"","sources":[]},
     "disparate-impact-discrimination": {"value":null,"rationale":"","sources":[]},
@@ -170,12 +170,12 @@
     "domination-women-nature": {"value":null,"rationale":"","sources":[]},
     "drastic-climate-action": {"value":null,"rationale":"","sources":[]},
     "duties-before-rights": {"value":null,"rationale":"","sources":[]},
-    "dynastic-succession": {"value":1,"rationale":"Muro and Quiroga describe the monarchy as the institution that historically created the political community; they do not address succession directly.","sources":["s5"]},
+    "dynastic-succession": {"value":null,"sources":[],"rationale":""},
     "economic-freedom": {"value":null,"rationale":"","sources":[]},
     "economic-self-sufficiency": {"value":null,"rationale":"","sources":[]},
     "economy-in-majority-hands": {"value":null,"rationale":"","sources":[]},
     "educated-out-of-touch": {"value":null,"rationale":"","sources":[]},
-    "elective-rulers": {"value":-1,"rationale":"Muro and Quiroga show the renewed nationalism centred on the Crown as its unifying symbol; they do not address an elected head of state directly.","sources":["s5"]},
+    "elective-rulers": {"value":null,"sources":[],"rationale":""},
     "elite-replacement": {"value":null,"rationale":"","sources":[]},
     "emergency-suspend-protections": {"value":null,"rationale":"","sources":[]},
     "empower-international-orgs": {"value":null,"rationale":"","sources":[]},
@@ -414,7 +414,7 @@
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
     "preserve-contested-monuments": {"value":null,"rationale":"","sources":[]},
-    "preserve-national-culture": {"value":2,"rationale":"Núñez Seixas says Castilian is kept as Spain's principal cultural marker and common pride, and calls for recovering common historical values the nation can be proud of.","sources":["s6"]},
+    "preserve-national-culture": {"value":1,"sources":["s6"],"rationale":"Núñez Seixas reports that voices across the renewed patriotic discourse, including on the left, point to the need to recover common historical values and to emphasise Spain's past and present culture, and that Castilian is kept as the principal cultural marker and a common pride. The voices are reported, not stated forcefully, so the value is agree."},
     "press-owned-by-wealth": {"value":null,"rationale":"","sources":[]},
     "price-controls-essentials": {"value":null,"rationale":"","sources":[]},
     "price-controls-fight-inflation": {"value":null,"rationale":"","sources":[]},
@@ -689,6 +689,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 7,
+      "changed": 1,
+      "nulled": 3
     }
   ],
   "passes": [
