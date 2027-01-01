@@ -24,22 +24,6 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Pan-Mongolism",
   "sources": [
     {
-      "id": "s2",
-      "kind": "scholarly",
-      "title": "Panmongolism from Ataman Semyonov and Baron Ungern to its collapse (Kadyrbaev, in Russian)",
-      "author": "A. Sh. Kadyrbaev, Mongolica-XI, St Petersburg 2013",
-      "url": "https://www.orientalstudies.ru/rus/images/pdf/mongolica_11_2013_04_kadyrbaev.pdf",
-      "usedFor": "Semyonov's Great Mongol state, Ungern's aims, the ban on Chinese colonisation after 1911"
-    },
-    {
-      "id": "s5",
-      "kind": "primary",
-      "title": "Baron Ungern's 1921 letters to the Kazakh leaders, as quoted in Kadyrbaev",
-      "author": "R. F. von Ungern-Sternberg (quoted in Memoirs 2004 via s2)",
-      "url": "https://www.orientalstudies.ru/rus/images/pdf/mongolica_11_2013_04_kadyrbaev.pdf",
-      "usedFor": "One independent state of all tribes of Mongol root, rebirth of the Middle Kingdom, hostility to revolution and communism"
-    },
-    {
       "id": "s6",
       "kind": "scholarly",
       "title": "The Historical Development of Buryat Pan-Mongolism (Quaderni del CERM, 2022), Wayback copy of the iris.uniroma1.it PDF",
@@ -93,7 +77,7 @@
     "arbitrator-settles-disputes": {"value":null,"sources":[],"rationale":""},
     "arm-foreign-insurgents": {"value":null,"sources":[],"rationale":""},
     "armed-group-creates-revolution": {"value":null,"sources":[],"rationale":""},
-    "armed-resistance-to-occupation": {"value":1,"rationale":"Kadyrbaev's abstract describes Ungern's 1919 campaign against Chinese forces in Mongolia: \"general Ungem — one leader of Russian contre-revolution in Western Siberia attacked Mongolian capital — Urga, where were Chinese troops\". The source presents this armed action as part of the pan-Mongolist project, but states no general principle on resisting occupation, so +1.","sources":["s5"]},
+    "armed-resistance-to-occupation": {"value":null,"sources":[],"rationale":""},
     "arms-reduction": {"value":null,"sources":[],"rationale":""},
     "assimilate-immigrants": {"value":null,"sources":[],"rationale":""},
     "assisted-dying": {"value":null,"sources":[],"rationale":""},
@@ -135,7 +119,7 @@
     "class-struggle-under-socialism": {"value":null,"sources":[],"rationale":""},
     "clerical-rule": {"value":null,"rationale":"","sources":[]},
     "close-ties-china": {"value":null,"sources":[],"rationale":""},
-    "co-ethnic-territorial-claim": {"value":1,"rationale":"The claim is made by the Mongol nation rather than a state, and the sources name Inner Mongolia and Buryatia as lands to be united. Zhamtsarano (quoted in Antonucci): \"Unification of Mongolia with Inner Mongolia, Buryatia, Kalmykia, and Mongol people of Xinjiang and Tuva will allow restoring historical region of inhabitance of Mongols\". Rated +1 because the sources do not frame it as a state's legal right.","sources":["s6"]},
+    "co-ethnic-territorial-claim": {"value":1,"sources":["s6"],"rationale":"Zhamtsarano's programme, quoted in Antonucci, calls for unifying Mongolia, a state, with Inner Mongolia, Buryatia, Kalmykia and other Mongol lands to restore the historical region of Mongol inhabitance and make Mongolia a sovereign state. The rationale's claim that the claim is made by the nation rather than a state is not what the passage says."},
     "collective-bargaining": {"value":null,"sources":[],"rationale":""},
     "collective-defense": {"value":null,"sources":[],"rationale":""},
     "collective-farming": {"value":null,"sources":[],"rationale":""},
@@ -675,6 +659,14 @@
       "kind": "nulling",
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-11",
+      "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 10,
+      "changed": 1,
       "nulled": 1
     }
   ],
