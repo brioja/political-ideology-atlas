@@ -66,7 +66,7 @@
     "alienated-labor": {"value":null,"sources":[],"rationale":""},
     "all-land-state-owned": {"value":null,"sources":[],"rationale":""},
     "allow-dual-citizenship": {"value":null,"sources":[],"rationale":""},
-    "animal-suffering-matters": {"value":1,"rationale":"Ferrando says \"Speciesism has turned into an integral aspect of the posthuman critical approach\", and Wolfe describes posthumanism as engaging \"the problem of anthropocentrism and speciesism\". The sources reject speciesism but do not spell out the suffering claim in their own words, so this is +1.","sources":["s5","s1"]},
+    "animal-suffering-matters": {"value":1,"sources":["s2","s1","s5"],"rationale":"Peterson states that the question to ask about animals is whether they can suffer, following Bentham, and Wolfe describes factory farming as an animal 'holocaust'. Ferrando says speciesism is an integral aspect of the posthuman critical approach. These support +1; they state concern for animal suffering, not a general moral principle in these words."},
     "animal-use-humane": {"value":null,"sources":[],"rationale":""},
     "annexed-territory-occupation": {"value":null,"sources":[],"rationale":""},
     "anonymous-payments": {"value":null,"sources":[],"rationale":""},
@@ -739,6 +739,16 @@
           "where": "saved text lines 1054-1055"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 5,
+      "changed": 1,
+      "nulled": 0
     }
   ]
 }
