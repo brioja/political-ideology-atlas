@@ -5,15 +5,7 @@
   "auditor": "claude-haiku-5-5",
   "rules": 8,
   "wikipedia": "https://en.wikipedia.org/wiki/English_independence",
-  "sources": [
-    {
-      "id": "s2",
-      "kind": "secondary",
-      "title": "Review of Simon Heffer, Nor Shall My Sword: The Reinvention of England (1999), World Socialist Web Site, May 1999",
-      "author": "World Socialist Web Site (review)",
-      "url": "https://www.wsws.org/en/articles/1999/05/eng-m12.html"
-    }
-  ],
+  "sources": [],
   "answers": {
     "abolish-armed-forces": {"value":null,"sources":[],"rationale":""},
     "abolish-caste": {"value":null,"sources":[],"rationale":""},
@@ -511,7 +503,7 @@
     "rich-countries-aid-poor": {"value":null,"sources":[],"rationale":""},
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
-    "right-to-secede": {"value":1,"rationale":"The review of Heffer's 1999 polemic reports that he \"welcomes the prospect that an SNP victory would lead to a referendum on independence\" and urges that \"Rather than resisting what Heffer suggests is the inevitable drive to Scottish independence\" England should accept Scottish secession; it speaks to Scotland's secession, not to a general right of regions.","sources":["s2"]},
+    "right-to-secede": {"value":null,"sources":[],"rationale":""},
     "rights-differ-by-race": {"value":null,"sources":[],"rationale":""},
     "rights-where-you-live": {"value":null,"sources":[],"rationale":""},
     "rule-by-example": {"value":null,"sources":[],"rationale":""},
@@ -700,5 +692,15 @@
       ]
     }
   ],
-  "notes": "Scope and sourcing are thin. Defining sources found: the Palgrave volume's contents page (scholarly; Part I is titled 'The Politics of English Independence'), a WSWS review of Simon Heffer's 1999 book Nor Shall My Sword (secondary; a hostile socialist review, so it reports Heffer's views through a critic), and two UK Parliament texts: EDM 296 (2006-07, proposed by Angus MacNeil; it welcomes an ICM poll showing a majority in Scotland and England for English independence) and e-petition 769555 (2026). The two Parliament texts are primary but persuasive, so they fix the scope and do not answer statements. Heffer's book and Andrew Mycock's chapter 'Understanding the Post-British English Nation State' were not available in full (see notFound). Michael Kenny's The Politics of English Nationhood (OUP 2014) appeared in search results only as reviews and was not opened, so nothing from it is used. Wikipedia was used only for the article's lead, its redirects (the aliases already counted) and the wikipedia field. The local hansard corpus was not searched for this subject: MPs' speeches are persuasive and would not answer statements. Statements answered: right-to-secede (value 1, from the WSWS review's account of Heffer welcoming a referendum on Scottish independence; the review speaks to Scotland, so this is an inference and thin). For the other statements, I searched the saved texts by keyword (secession, independence, sovereignty, devolution, union, tax, subsidy, Europe, resources) and found no position on them, so they are left null. Regional revenue retention and national self-determination were considered and left null because the sources speak to England's own taxes or to Scotland, not to the general claim. A missing statement was considered (a general nation-secession statement) and not added: it duplicates right-to-secede and rests on one hostile review."
+  "notes": "Scope and sourcing are thin. Defining sources found: the Palgrave volume's contents page (scholarly; Part I is titled 'The Politics of English Independence'), a WSWS review of Simon Heffer's 1999 book Nor Shall My Sword (secondary; a hostile socialist review, so it reports Heffer's views through a critic), and two UK Parliament texts: EDM 296 (2006-07, proposed by Angus MacNeil; it welcomes an ICM poll showing a majority in Scotland and England for English independence) and e-petition 769555 (2026). The two Parliament texts are primary but persuasive, so they fix the scope and do not answer statements. Heffer's book and Andrew Mycock's chapter 'Understanding the Post-British English Nation State' were not available in full (see notFound). Michael Kenny's The Politics of English Nationhood (OUP 2014) appeared in search results only as reviews and was not opened, so nothing from it is used. Wikipedia was used only for the article's lead, its redirects (the aliases already counted) and the wikipedia field. The local hansard corpus was not searched for this subject: MPs' speeches are persuasive and would not answer statements. Statements answered: right-to-secede (value 1, from the WSWS review's account of Heffer welcoming a referendum on Scottish independence; the review speaks to Scotland, so this is an inference and thin). For the other statements, I searched the saved texts by keyword (secession, independence, sovereignty, devolution, union, tax, subsidy, Europe, resources) and found no position on them, so they are left null. Regional revenue retention and national self-determination were considered and left null because the sources speak to England's own taxes or to Scotland, not to the general claim. A missing statement was considered (a general nation-secession statement) and not added: it duplicates right-to-secede and rests on one hostile review.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 0,
+      "changed": 0,
+      "nulled": 1
+    }
+  ]
 }
