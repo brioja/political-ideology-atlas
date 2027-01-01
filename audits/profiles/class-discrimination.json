@@ -23,12 +23,6 @@
       "kind": "scholarly",
       "title": "Steuwer & Lippert-Rasmussen (2024), The Poverty Discrimination Puzzle, Political Philosophy 1(2)",
       "url": "https://doi.org/10.16995/pp.16493"
-    },
-    {
-      "id": "s9",
-      "kind": "scholarly",
-      "title": "Lawford-Smith (2016), Offsetting Class Privilege, J. Practical Ethics 4(1)",
-      "url": "https://eprints.whiterose.ac.uk/id/eprint/102749/1/JPE0024-LawfordSmith.pdf"
     }
   ],
   "answers": {
@@ -36,7 +30,7 @@
     "abolish-caste": {"value":null,"sources":[],"rationale":""},
     "abolish-central-banks": {"value":null,"sources":[],"rationale":""},
     "abolish-division-of-labor": {"value":null,"sources":[],"rationale":""},
-    "abolish-hereditary-privilege": {"value":1,"rationale":"Benn argues that monarchy is classist because it hereditarily elevates one family: \"Ultimately, monarchy elevates one (already upper-class) family above the rest\", and that \"Monarchy can never plausibly claim to be anti-classist; it would have to abolish itself to be so.\" The source supports ending hereditary elevation at the head of state; it does not address hereditary rank generally, so the value is +1.","sources":["s6","s5"]},
+    "abolish-hereditary-privilege": {"value":null,"sources":[],"rationale":""},
     "abolish-income-tax": {"value":null,"sources":[],"rationale":""},
     "abolish-ip": {"value":null,"sources":[],"rationale":""},
     "abolish-legal-marriage": {"value":null,"sources":[],"rationale":""},
@@ -175,7 +169,7 @@
     "domination-women-nature": {"value":null,"sources":[],"rationale":""},
     "drastic-climate-action": {"value":null,"sources":[],"rationale":""},
     "duties-before-rights": {"value":null,"sources":[],"rationale":""},
-    "dynastic-succession": {"value":-1,"rationale":"Benn's objection is that monarchy \"elevates one (already upper-class) family above the rest\", which is the hereditary passing of headship of state. The source addresses monarchy specifically; the value is -1 because the source's argument is aimed at monarchy rather than at every ruler.","sources":["s6"]},
+    "dynastic-succession": {"value":-1,"sources":["s6"],"rationale":"Benn argues that monarchy elevates one (already upper-class) family above the rest and so cannot be compliant with anti-discriminatory values. The source addresses monarchy as an institution, not rulers in general, so the value is -1."},
     "economic-freedom": {"value":null,"sources":[],"rationale":""},
     "economic-self-sufficiency": {"value":null,"sources":[],"rationale":""},
     "economy-in-majority-hands": {"value":null,"sources":[],"rationale":""},
@@ -187,7 +181,7 @@
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
     "end-colonial-rule": {"value":null,"sources":[],"rationale":""},
     "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
-    "end-racial-preferences": {"value":-2,"rationale":"Steuwer & Lippert-Rasmussen state their position directly: \"We believe affirmative action is acceptable even though it distinguishes based on traits protected by discrimination law.\" They also note that \"Affirmative action measures for race or caste, too, redistribute opportunities in access to higher education and public employment.\" The source therefore rejects abolishing race-based affirmative action.","sources":["s7"]},
+    "end-racial-preferences": {"value":-1,"sources":["s7"],"rationale":"The authors state in one brief aside, in their case for progressive taxation, that they believe race- and caste-based affirmative action is acceptable; it is not central, and race is outside the subject's scope, so -1 rather than -2."},
     "entrenched-bill-of-rights": {"value":null,"sources":[],"rationale":""},
     "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
@@ -381,7 +375,7 @@
     "no-nuclear-weapons-on-territory": {"value":null,"sources":[],"rationale":""},
     "no-religion-state-schools": {"value":null,"sources":[],"rationale":""},
     "no-transition-to-communism": {"value":null,"sources":[],"rationale":""},
-    "noblesse-oblige": {"value":1,"rationale":"Lawford-Smith argues that \"the class-privileged ought to 'offset' their privilege by taking on cost to undermine the current failures of social mobility.\" The duty is narrower than general help for the less fortunate: it is a duty to undermine barriers to mobility, so the value is +1.","sources":["s9"]},
+    "noblesse-oblige": {"value":null,"sources":[],"rationale":""},
     "nonpartisan-head-of-state": {"value":null,"sources":[],"rationale":""},
     "occupational-licensing": {"value":null,"sources":[],"rationale":""},
     "office-by-exam": {"value":null,"sources":[],"rationale":""},
@@ -744,6 +738,16 @@
           "where": "section on the revisionary conclusion, (C1), file line 133"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 2,
+      "nulled": 2
     }
   ]
 }
