@@ -9,14 +9,6 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Moldovenism",
   "sources": [
     {
-      "id": "s2",
-      "kind": "reference",
-      "title": "Moldovenism",
-      "author": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Moldovenism",
-      "usedFor": "Translated names (aliases) and the article link only."
-    },
-    {
       "id": "s6",
       "kind": "scholarly",
       "title": "Divided National Identity in Moldova",
@@ -156,7 +148,7 @@
     "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
     "culture-before-state": {"value":null,"rationale":"","sources":[]},
-    "cultures-equal-different": {"value":1,"rationale":"The Concept asks for tolerance and respect for the languages and cultures of all communities; Baar and Jakubek say Moldovanism respects the cultural background of all ethnic groups. Neither says that no culture is superior.","sources":["s9","s6"]},
+    "cultures-equal-different": {"value":1,"sources":["s9"],"rationale":"The Concept asks for tolerance and respect for the languages, cultures and religions of all ethnic communities, and makes propagating ideas of national superiority a matter for legal liability; it does not state the statement's words."},
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
@@ -348,7 +340,7 @@
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
     "military-superiority": {"value":null,"rationale":"","sources":[]},
     "minority-conspiracy": {"value":null,"rationale":"","sources":[]},
-    "minority-language-support": {"value":1,"rationale":"The Concept commits the state to supporting the development of minority languages (Ukrainian, Gagauz, Bulgarian, Yiddish, Romani and others); Baar and Jakubek say Moldovanism advocates the position of Russian and minority rights. Public use is not stated as such.","sources":["s9","s6"]},
+    "minority-language-support": {"value":1,"sources":["s9","s6"],"rationale":"The Concept has the state support the development of Ukrainian, Gagauz, Bulgarian, Yiddish, Romani and other minority languages, gives Gagauz official status in Gagauzia, and has Ukrainian function in the eastern districts. Baar and Jakubek say Moldovanism's civic element advocates the rights of ethnic minorities."},
     "minority-territorial-autonomy": {"value":null,"rationale":"","sources":[]},
     "minority-veto": {"value":null,"rationale":"","sources":[]},
     "mixed-constitution": {"value":null,"rationale":"","sources":[]},
@@ -515,7 +507,7 @@
     "restrict-conversion": {"value":null,"rationale":"","sources":[]},
     "restrict-foreign-funding": {"value":null,"rationale":"","sources":[]},
     "restrict-freedoms-for-growth": {"value":null,"rationale":"","sources":[]},
-    "restrict-hate-speech": {"value":1,"rationale":"The Concept calls for real legal protection, with liability for incitement to interethnic hostility and propagation of national superiority; it does not address hate speech in general.","sources":["s9"]},
+    "restrict-hate-speech": {"value":null,"sources":[],"rationale":""},
     "restrict-indigenous-settlement": {"value":null,"rationale":"","sources":[]},
     "restrict-private-adult-pornography-access": {"value":null,"rationale":"","sources":[]},
     "restrict-strikes-picketing": {"value":null,"rationale":"","sources":[]},
@@ -531,7 +523,7 @@
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
-    "right-to-secede": {"value":-1,"rationale":"The Concept makes strengthening Moldova's territorial integrity a principal goal and priority, which points against regions' right to secede; it does not address secession directly.","sources":["s9"]},
+    "right-to-secede": {"value":null,"sources":[],"rationale":""},
     "rights-where-you-live": {"value":null,"rationale":"","sources":[]},
     "rule-by-example": {"value":null,"rationale":"","sources":[]},
     "ruling-class-consent": {"value":null,"rationale":"","sources":[]},
@@ -695,6 +687,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 10,
+      "changed": 2,
+      "nulled": 2
     }
   ],
   "passes": [
