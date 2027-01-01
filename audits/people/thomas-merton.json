@@ -177,7 +177,7 @@
     "constituent-assembly": {"value":null,"sources":[],"rationale":""},
     "constitution-recognises-indigenous-nations": {"value":null,"sources":[],"rationale":""},
     "constitutional-jury-trial": {"value":null,"sources":[],"rationale":""},
-    "consumerism-harmful": {"value":-1,"rationale":"Raboteau reports that Merton argued the roots of white racism were tied to a society bent on \"mindless, mass consumption,\" which he saw as producing alienation and violence.","sources":["s5"]},
+    "consumerism-harmful": {"value":1,"sources":["s5"],"rationale":"Raboteau reports that Merton tied the roots of white racism to a society bent on mindless, mass consumption, which he said produced alienation and violence."},
     "cooperative-communities": {"value":null,"sources":[],"rationale":""},
     "corporate-influence": {"value":2,"rationale":"Collins quotes Merton saying the interests of \"big business, the obsessions of the military, and the phobias of political extremists both dominate and dictate our national policy.\"","sources":["s6"]},
     "corporatist-bargaining": {"value":null,"sources":[],"rationale":""},
@@ -398,7 +398,7 @@
     "municipal-businesses-mixed-economy": {"value":null,"sources":[],"rationale":""},
     "municipal-property": {"value":null,"sources":[],"rationale":""},
     "mutual-intelligibility-defines-language": {"value":null,"sources":[],"rationale":""},
-    "nation-first": {"value":-1,"rationale":"Givey quotes Merton's 1962 Commonweal essay: \"the use of force does not become moral just because the government and the mass media have declared the cause to be patriotic,\" and calls \"My country right or wrong\" no satisfactory theological answer; Merton rejects national loyalty as a justification, though he does not address global cooperation directly.","sources":["s3"]},
+    "nation-first": {"value":-2,"sources":["s1","s3"],"rationale":"Merton's 1962 essay calls for a world government to be established, and Givey quotes Merton saying the use of force is not made moral by patriotic declaration, with 'My country right or wrong' no satisfactory theological answer."},
     "national-church-status": {"value":null,"sources":[],"rationale":""},
     "national-cultural-autonomy": {"value":null,"sources":[],"rationale":""},
     "national-law-over-international": {"value":null,"sources":[],"rationale":""},
@@ -409,7 +409,7 @@
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
     "natural-rulers": {"value":null,"sources":[],"rationale":""},
     "nature-as-capital": {"value":null,"sources":[],"rationale":""},
-    "nature-intrinsic-value": {"value":1,"rationale":"Weis quotes Merton's letter saying \"God manifests himself in his creation\" and \"The world in itself can never be evil,\" presenting nature as having worth as God's creation; the source does not address value apart from human use.","sources":["s10"]},
+    "nature-intrinsic-value": {"value":1,"sources":["s10"],"rationale":"Weis quotes Merton saying the world in itself can never be evil, and, from his notebook, that the very existence of nature was a song of praise to God."},
     "negative-income-tax": {"value":null,"sources":[],"rationale":""},
     "never-kill-self-defence": {"value":null,"sources":[],"rationale":""},
     "night-watchman-state": {"value":null,"sources":[],"rationale":""},
@@ -510,7 +510,7 @@
     "racial-oppression-before-sexism": {"value":null,"sources":[],"rationale":""},
     "racial-pride": {"value":null,"sources":[],"rationale":""},
     "racial-segregation-law": {"value":-2,"rationale":"Merton's extract describes nonviolent protest against \"unjust laws\" as the way to heal \"the sin of racism,\" and Raboteau reports that he found southern white resistance \"to desegregation\" intransigent.","sources":["s7","s5"]},
-    "racial-superiority": {"value":-1,"rationale":"Raboteau reports Merton calling white domination an injustice that imposed \"invented identities\" on other races, a rejection of racial hierarchy, though the source does not address inherent superiority directly.","sources":["s5"]},
+    "racial-superiority": {"value":-2,"sources":["s5"],"rationale":"Raboteau quotes Merton's statement that white and Black people are essentially equal in dignity and that races are correlative and complete one another, which rejects any ranking of races."},
     "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
     "raise-minimum-wage": {"value":null,"sources":[],"rationale":""},
     "reason-over-faith": {"value":null,"sources":[],"rationale":""},
@@ -702,5 +702,15 @@
   },
   "living": false,
   "role": "Trappist monk, writer and peace advocate (1915–1968)",
-  "summary": "Thomas Merton was a Trappist monk at Gethsemani Abbey in Kentucky and a prolific writer on contemplation, social questions and peace. In the 1960s he wrote against nuclear weapons, the arms race, the Vietnam War and racial injustice, and argued that Christians have a grave responsibility to protest against war and work for its abolition. His recorded views are mainly in his own essays and letters, read through scholarly studies of his writings."
+  "summary": "Thomas Merton was a Trappist monk at Gethsemani Abbey in Kentucky and a prolific writer on contemplation, social questions and peace. In the 1960s he wrote against nuclear weapons, the arms race, the Vietnam War and racial injustice, and argued that Christians have a grave responsibility to protest against war and work for its abolition. His recorded views are mainly in his own essays and letters, read through scholarly studies of his writings.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 27,
+      "changed": 4,
+      "nulled": 0
+    }
+  ]
 }
