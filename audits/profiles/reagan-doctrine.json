@@ -68,15 +68,6 @@
       "usedFor": "Announces support for freedom fighters."
     },
     {
-      "id": "s6",
-      "kind": "reference",
-      "evidence": "action",
-      "title": "The Reagan Doctrine (Encyclopedia of the New American Nation), record of aid",
-      "author": "americanforeignrelations.com",
-      "url": "https://americanforeignrelations.com/A-D/Doctrines-The-reagan-doctrine.html",
-      "usedFor": "Reports the aid given in Afghanistan, Nicaragua, Angola and Cambodia."
-    },
-    {
       "id": "s7",
       "kind": "scholarly",
       "title": "The Reagan Doctrine, Morocco, and the Conflict in the Western Sahara: An Appraisal of United States Policy (MA thesis, University of Utah, 1988; DTIC ADA196845)",
@@ -120,7 +111,7 @@
     "apologise-for-past-wrongs": {"value":null,"sources":[],"rationale":""},
     "apostasy-punishable": {"value":null,"sources":[],"rationale":""},
     "arbitrator-settles-disputes": {"value":null,"sources":[],"rationale":""},
-    "arm-foreign-insurgents": {"value":2,"rationale":"The Reagan administration armed or funded the Afghan mujahideen, the Nicaraguan contras, UNITA in Angola and the Cambodian resistance, all fighting governments it treated as hostile.","sources":["s6"]},
+    "arm-foreign-insurgents": {"value":2,"sources":["s4"],"rationale":"Shultz says the US has a moral obligation to support those struggling against the imposition of communist tyranny, and that material assistance to those opposing aggression can be a lawful form of self-defence."},
     "armed-group-creates-revolution": {"value":null,"sources":[],"rationale":""},
     "armed-resistance-to-occupation": {"value":2,"rationale":"Shultz holds that people have the right to seek freedom and independence and that the US has a legal right and moral obligation to help those resisting Soviet occupation in Afghanistan and Vietnamese occupation of Cambodia.","sources":["s4"]},
     "arms-reduction": {"value":null,"sources":[],"rationale":""},
@@ -206,7 +197,7 @@
     "deference-to-leading-power": {"value":null,"sources":[],"rationale":""},
     "delink-world-market": {"value":null,"sources":[],"rationale":""},
     "democracy-becomes-oligarchy": {"value":null,"sources":[],"rationale":""},
-    "democracy-best": {"value":1,"rationale":"Shultz says \"Democratic institutions are the best guarantor of stability and peace, as well as of human rights.\" The speech does not address whether democracy is best when voters choose badly.","sources":["s4"]},
+    "democracy-best": {"value":null,"sources":[],"rationale":""},
     "democracy-is-procedure": {"value":-1,"rationale":"Shultz describes the \"essence of democracy\" as \"means for peaceful change, legitimate political competition, and redress of grievances\", more than elections alone.","sources":["s4"]},
     "democracy-needs-political-clash": {"value":null,"sources":[],"rationale":""},
     "democratic-peace": {"value":2,"rationale":"Shultz states that democratic institutions are the best guarantor of stability and peace, and quotes Reagan that freedom is the world's only hope to preserve peace.","sources":["s4"]},
@@ -736,6 +727,16 @@
       "title": "February 6, 1985: State of the Union Address (Miller Center)",
       "url": "https://millercenter.org/the-presidency/presidential-speeches/february-6-1985-state-union-address",
       "note": "The 1985 address in which Reagan first set out the principle of support for 'freedom fighters'."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 21,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
