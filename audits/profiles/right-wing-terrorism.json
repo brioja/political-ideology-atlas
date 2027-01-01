@@ -202,7 +202,7 @@
     "elective-rulers": {"value":null,"sources":[],"rationale":""},
     "elite-replacement": {"value":1,"rationale":"Auger presents the perception that Western elites promote immigration and multiculturalism to bring about the extinction of the white race as the recent addition to the ideology behind the terrorism, referenced by several attackers' manifestos.","sources":["s2"]},
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
-    "empower-international-orgs": {"value":-1,"rationale":"Brister says the New World Order belief holds that a band of \"international communists, Jews, and/or bankers\" is plotting to take over the United States \"with the help of the evil armies of the United Nations\" (s5), a conspiracist belief of some groups rather than a stated position on UN enforcement powers.","sources":["s5"]},
+    "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
     "end-colonial-rule": {"value":null,"sources":[],"rationale":""},
     "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
@@ -326,7 +326,7 @@
     "legalize-sex-work": {"value":null,"sources":[],"rationale":""},
     "limit-campaign-donations": {"value":null,"sources":[],"rationale":""},
     "limit-growth": {"value":null,"sources":[],"rationale":""},
-    "limit-guns": {"value":-2,"rationale":"Ravndal and Bjørgo's definition of American extreme-rightists says they are \"reverent of individual liberty (especially their right to own guns, be free of taxes)\" (s1, p.40-41).","sources":["s1"]},
+    "limit-guns": {"value":-1,"sources":["s1"],"rationale":"Ravndal and Bjørgo describe American extreme-rightists as reverent of individual liberty, especially their right to own guns, as one trait in a list; it opposes strict gun limits but is not stated as a central or forceful position on gun policy."},
     "limit-population": {"value":null,"sources":[],"rationale":""},
     "local-essentials-public": {"value":null,"sources":[],"rationale":""},
     "local-production": {"value":null,"sources":[],"rationale":""},
@@ -351,7 +351,7 @@
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
     "military-organisation-revolutionary-party": {"value":null,"sources":[],"rationale":""},
     "military-superiority": {"value":null,"sources":[],"rationale":""},
-    "minority-conspiracy": {"value":2,"rationale":"Ravndal and Bjørgo say the far right believes \"conspiracy theories that involve a grave threat to national sovereignty\" (s1, p.40-41), and C-REX says the prevalent conspiracy theories of the extreme right \"identify Jews and Muslims\" as the key enemies (s4).","sources":["s1","s4"]},
+    "minority-conspiracy": {"value":2,"sources":["s5","s4"],"rationale":"Brister describes conspiracy theories commonly used by right-wing extremists, such as the Zionist Occupational Government, a Jewish cabal said to have taken over the federal government; C-REX says the prevalent extreme-right conspiracy theories identify Jews and Muslims as key enemies."},
     "minority-language-support": {"value":null,"sources":[],"rationale":""},
     "minority-territorial-autonomy": {"value":null,"sources":[],"rationale":""},
     "minority-veto": {"value":null,"sources":[],"rationale":""},
@@ -718,6 +718,16 @@
           "where": "Different conceptualizations, crex1.txt"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 18,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
