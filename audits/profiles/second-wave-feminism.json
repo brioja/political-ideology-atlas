@@ -186,7 +186,7 @@
     "discourage-race-mixing": {"value":null,"rationale":"","sources":[]},
     "disparate-impact-discrimination": {"value":null,"rationale":"","sources":[]},
     "disputed-territory-plebiscite": {"value":null,"rationale":"","sources":[]},
-    "distinct-gender-roles": {"value":-2,"rationale":"Firestone's goal is \"just the elimination of male privilege but of the sex distinction itself\" (s19), and Rosen says early writers \"sought to eliminate—or at least diminish—sexual difference\" (s18); both reject sex-differentiated roles.","sources":["s19","s18"]},
+    "distinct-gender-roles": {"value":-2,"sources":["s5","s19","s18"],"rationale":"NOW asks that law be enforced to remove patterns of sex discrimination, Firestone aims to eliminate the sex distinction itself, and Rosen says early writers sought to eliminate or diminish sexual difference."},
     "distribute-by-need": {"value":null,"rationale":"","sources":[]},
     "distribution-by-process": {"value":null,"rationale":"","sources":[]},
     "diversity-weakens-cohesion": {"value":null,"rationale":"","sources":[]},
@@ -566,7 +566,7 @@
     "separated-powers": {"value":null,"rationale":"","sources":[]},
     "settler-state-colonial": {"value":null,"rationale":"","sources":[]},
     "sex-ed-in-schools": {"value":null,"rationale":"","sources":[]},
-    "sex-socially-constructed": {"value":-1,"rationale":"Firestone locates the sex division in biology (\"this division itself grew out of a fundamental biological division\") but also holds that \"we can no longer justify the maintenance of a discriminatory sex class system on grounds of its origins in nature\". The split is within one source, so the value is mild.","sources":["s19"]},
+    "sex-socially-constructed": {"value":0,"sources":["s19"],"rationale":"Firestone says sex class sprang directly from a biological reality, but also says a physical difference between the sexes had been enlarged culturally until it appeared natural: the source leans both ways."},
     "shared-human-nature": {"value":null,"rationale":"","sources":[]},
     "shared-marital-authority": {"value":2,"rationale":"The Statement of Purpose rejects the idea that home and family are 'primarily woman's world ... hers, to dominate' and demands 'a true partnership between the sexes' with 'an equitable sharing of the responsibilities of home and children'.","sources":["s5"]},
     "shared-state-rival-peoples": {"value":null,"rationale":"","sources":[]},
@@ -659,7 +659,7 @@
     "women-equality-needs-economic-change": {"value":0,"rationale":"Rosen says NOW \"believed that legal reforms would substantively improve women's status\", while \"socialist feminists believed that radical change, not merely reform, was necessary to free women\": the sources split.","sources":["s18"]},
     "women-in-religious-leadership": {"value":1,"rationale":"The Statement of Purpose names 'the churches' and 'religion' among the fields where it will 'break through the silken curtain of prejudice and discrimination against women'.","sources":["s5"]},
     "women-must-cover": {"value":null,"rationale":"","sources":[]},
-    "women-organise-apart-from-men": {"value":0,"rationale":"NOW's founding statement is made by \"men and women who hereby constitute ourselves as the National Organization for Women\" (s5), while the women's liberation movement adopted \"the belief that women required some degree of separatism to assert their power\" (s18): the sources split.","sources":["s5","s18"]},
+    "women-organise-apart-from-men": {"value":0,"sources":["s5","s18"],"rationale":"NOW rejects sex-segregated auxiliaries in the political parties, while the women's liberation movement adopted a belief that women required some degree of separatism: the sources split."},
     "women-property-inheritance": {"value":null,"rationale":"","sources":[]},
     "women-suffrage": {"value":2,"rationale":"The Statement of Purpose calls for 'equality of civil and political rights and responsibilities on behalf of women' and for women to take full part in party committees, candidate selection and running for office.","sources":["s5"]},
     "work-centre-of-life": {"value":null,"rationale":"","sources":[]},
@@ -732,6 +732,14 @@
       "kept": 0,
       "changed": 1,
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 21,
+      "changed": 3,
+      "nulled": 0
     }
   ],
   "rules": 8,
