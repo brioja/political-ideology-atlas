@@ -17,14 +17,6 @@
       "usedFor": "Empirical study defining and describing fiscal populism: populist regimes, deficit monetization and central bank lending; expansionary policy of left-wing populist regimes"
     },
     {
-      "id": "s6",
-      "kind": "secondary",
-      "title": "Fiscal populism and monetary policy rules",
-      "author": "SUERF (policy note summarising Jácome et al.)",
-      "url": "https://www.suerf.org/publications/suerf-policy-notes-and-briefs/fiscal-populism-and-monetary-policy-rules/",
-      "usedFor": "Policy brief summarising s4: left-wing populist governments and expansionary policy, deficit monetization and central bank credit"
-    },
-    {
       "id": "s8",
       "kind": "scholarly",
       "title": "Rules and Institutions for Sound Fiscal Policy after the Crisis (Banca d'Italia public finance workshop volume)",
@@ -86,7 +78,7 @@
     "capitalism-causes-war": {"value":null,"rationale":"","sources":[]},
     "capitalism-progressive": {"value":null,"rationale":"","sources":[]},
     "censor-art-for-virtue": {"value":null,"rationale":"","sources":[]},
-    "central-bank-independence": {"value":-1,"rationale":"The IMF study concludes that deficit financing was popular among populist regimes, leaving the central bank and monetary policy overtaken by fiscal objectives (s4); the SUERF brief summarises the same study (s6). This is a description of practice, so -1.","sources":["s4","s6"]},
+    "central-bank-independence": {"value":-1,"sources":["s4"],"rationale":"The IMF paper's Annex A describes populist or populist-style governments using central bank financing for expansionary fiscal programmes, which it says weakened monetary-policy independence and fuelled inflation. The fiscal-populism scope includes deficit monetization by populist governments, so the practice runs against the statement; the sources do not call it popular, and the SUERF brief does not state this passage, so only s4 is cited."},
     "central-planning": {"value":null,"rationale":"","sources":[]},
     "change-traditions-that-no-longer-suit": {"value":null,"rationale":"","sources":[]},
     "character-from-environment": {"value":null,"rationale":"","sources":[]},
@@ -204,7 +196,7 @@
     "femininity-compatible-with-feminism": {"value":null,"rationale":"","sources":[]},
     "filial-duty": {"value":null,"rationale":"","sources":[]},
     "financial-transactions-tax": {"value":null,"rationale":"","sources":[]},
-    "fiscal-rules-binding": {"value":-1,"rationale":"The Banca d'Italia volume presents fiscal responsibility laws as a way to escape fiscal populism and to restrain the fiscal excesses that populists might want. Its account of what populists want, not a doctrine, so -1.","sources":["s8"]},
+    "fiscal-rules-binding": {"value":null,"sources":[],"rationale":""},
     "flat-income-tax": {"value":null,"rationale":"","sources":[]},
     "force-to-prevent-secession": {"value":null,"rationale":"","sources":[]},
     "force-without-un": {"value":null,"rationale":"","sources":[]},
@@ -664,6 +656,14 @@
       "kind": "nulling",
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-11",
+      "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 0,
+      "changed": 1,
       "nulled": 1
     }
   ],
