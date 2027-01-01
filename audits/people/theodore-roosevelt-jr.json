@@ -156,7 +156,7 @@
     "communal-electorates": {"value":null,"sources":[],"rationale":""},
     "competition-drives-progress": {"value":null,"sources":[],"rationale":""},
     "confederal-coordination": {"value":null,"sources":[],"rationale":""},
-    "conscription": {"value":2,"rationale":"He recounted his father's teaching, which he accepted, that defending one's country 'should not be a matter of choice, it should be a matter of law' and that the 'blood tax' should be levied on all alike, and he served in the draft army he praised.","sources":["aa"]},
+    "conscription": {"value":2,"sources":["aa"],"rationale":"In the author's own closing chapter he calls compulsory training the policy needed to remedy unpreparedness, and he praises the compulsory military service of the war and the draft, which took all alike."},
     "consent-of-governed": {"value":null,"sources":[],"rationale":""},
     "constituent-assembly": {"value":null,"sources":[],"rationale":""},
     "constitution-recognises-indigenous-nations": {"value":null,"sources":[],"rationale":""},
@@ -332,7 +332,7 @@
     "labor-aristocracy": {"value":null,"sources":[],"rationale":""},
     "labour-priority-over-capital": {"value":null,"sources":[],"rationale":""},
     "labour-theory-of-value": {"value":null,"sources":[],"rationale":""},
-    "land-redistribution": {"value":1,"rationale":"As governor-general he arranged \"the purchase by the government and the redistribution among the people of most of this property\" (Church lands), and in Puerto Rico he placed families on farms of their own through the Homestead Commission; these were purchases and settlements, not transfers against owners' wishes.","sources":["cp"]},
+    "land-redistribution": {"value":null,"sources":[],"rationale":""},
     "land-use-tenure": {"value":null,"sources":[],"rationale":""},
     "land-value-tax": {"value":null,"sources":[],"rationale":""},
     "language-defines-nation": {"value":null,"sources":[],"rationale":""},
@@ -369,7 +369,7 @@
     "military-force-for-human-rights": {"value":null,"sources":[],"rationale":""},
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
     "military-organisation-revolutionary-party": {"value":null,"sources":[],"rationale":""},
-    "military-superiority": {"value":1,"rationale":"He wrote that the American army had been unprepared in 1917, with ten months before a really appreciable number of troops could arrive, and that his father taught every boy military preparedness from childhood.","sources":["aa"]},
+    "military-superiority": {"value":null,"sources":[],"rationale":""},
     "minority-conspiracy": {"value":null,"sources":[],"rationale":""},
     "minority-language-support": {"value":null,"sources":[],"rationale":""},
     "minority-territorial-autonomy": {"value":null,"sources":[],"rationale":""},
@@ -392,7 +392,7 @@
     "national-mission": {"value":null,"sources":[],"rationale":""},
     "national-rebirth": {"value":null,"sources":[],"rationale":""},
     "national-resource-control": {"value":null,"sources":[],"rationale":""},
-    "national-self-determination": {"value":-1,"rationale":"He wrote that he did not believe in the Philippine independence bill, that it would 'hurt' the Filipinos whose best interests would be served by working toward dominion status, and that Philippine independence was largely pushed by Americans wanting to be rid of a responsibility.","sources":["cp"]},
+    "national-self-determination": {"value":0,"sources":["cp"],"rationale":"He states he does not believe in the Philippine independence bill, yet also writes that once civilised, colonised peoples begin to feel national consciousness, so the passages lean in opposite directions."},
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
     "natural-rulers": {"value":null,"sources":[],"rationale":""},
     "nature-as-capital": {"value":null,"sources":[],"rationale":""},
@@ -454,7 +454,7 @@
     "pollution-taxes": {"value":null,"sources":[],"rationale":""},
     "pollution-tort-liability": {"value":null,"sources":[],"rationale":""},
     "pool-sovereignty": {"value":null,"sources":[],"rationale":""},
-    "population-causes-poverty": {"value":2,"rationale":"He wrote that the chief factor in Puerto Rico's economic trouble was great overpopulation in an agricultural community, which could only be alleviated, not remedied, and that to his horror the birth rate rose after infant mortality was cut.","sources":["cp"]},
+    "population-causes-poverty": {"value":1,"sources":["cp"],"rationale":"He names overpopulation as the chief factor in Puerto Rico's economic trouble, and says the birth rate rose after infant mortality was cut. This is a diagnosis of one island, not a general ranking of factors for poverty, so it supports agreement only mildly."},
     "population-transfer": {"value":null,"sources":[],"rationale":""},
     "positive-liberty": {"value":null,"sources":[],"rationale":""},
     "power-shapes-accepted-knowledge": {"value":null,"sources":[],"rationale":""},
@@ -485,7 +485,7 @@
     "public-access-to-information": {"value":null,"sources":[],"rationale":""},
     "public-money-creation": {"value":null,"sources":[],"rationale":""},
     "public-natural-resources": {"value":null,"sources":[],"rationale":""},
-    "public-ownership": {"value":-2,"rationale":"He wrote that the Philippine government's series of ventures in government ownership and operation under Governor General Harrison 'almost universally resulted disastrously' and left the islands involved financially.","sources":["cp"]},
+    "public-ownership": {"value":-1,"sources":["cp"],"rationale":"He describes the Philippine government's ventures in government ownership and operation as almost universally resulting in disaster. This is a judgment on one episode, not a general position on major industries, so it leans against public ownership rather than strongly."},
     "public-service-media": {"value":null,"sources":[],"rationale":""},
     "publish-international-agreements": {"value":null,"sources":[],"rationale":""},
     "punish-blasphemy": {"value":null,"sources":[],"rationale":""},
@@ -698,5 +698,15 @@
       "auditedAt": "2026-12-19"
     }
   ],
-  "summary": "Theodore Roosevelt Jr. was a US Army officer, businessman and colonial governor of Puerto Rico and the Philippines. In his writings he argued that colonies rarely paid their governing country and that dependent peoples were best served by a path toward dominion status rather than immediate independence. He also supported universal military service and defence preparedness."
+  "summary": "Theodore Roosevelt Jr. was a US Army officer, businessman and colonial governor of Puerto Rico and the Philippines. In his writings he argued that colonies rarely paid their governing country and that dependent peoples were best served by a path toward dominion status rather than immediate independence. He also supported universal military service and defence preparedness.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 12,
+      "changed": 4,
+      "nulled": 2
+    }
+  ]
 }
