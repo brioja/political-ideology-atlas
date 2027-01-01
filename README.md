@@ -1,6 +1,6 @@
 # Political Ideology Atlas
 
-A political ideology test where the axes come from the data. You don't choose them in advance.
+A political ideology test that finds dividing lines by looking at where ideologies disagree.
 
 ## How it works
 
@@ -103,9 +103,6 @@ person's own words and record, and a statement with no reliable evidence is `nul
   It depends on which statements have a recorded position, not on the answers. Negative controls (`audits/controls/`, apolitical celebrities outside the catalog criteria, audited with
   the same instructions) must fail it; `node test.js` checks this. Excluded audits make the
   validator exit with code 2 so they aren't re-audited.
-- **Tie-break:** when two people are within 3 points of each other, the one with more English
-  Wikipedia page views (last 12 months, from `node scripts/pageviews.js`) ranks first. The counts
-  are stored in the catalog; the site never calls Wikipedia.
 - **Photos:** `node scripts/images.js` stores each person's freely licensed Wikipedia lead image
   (URL, author, license) in the catalog and saves a 330 px WebP copy in `img/` (needs ImageMagick);
   the site serves that copy itself, so a visit never contacts Wikimedia. It shows the photo with a

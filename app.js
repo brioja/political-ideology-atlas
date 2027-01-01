@@ -2159,10 +2159,10 @@ async function drawCard(canvas, result = null, site = `${location.host}${locatio
   } else {
     ctx.fillStyle = CARD.ink;
     ctx.font = `700 60px ${CARD_FONTS.display}`;
-    const y = wrapText(ctx, "Which ideology are you nearest?", 60, 170, 540, 68);
+    const y = wrapText(ctx, "How should society work?", 60, 170, 540, 68);
     ctx.fillStyle = CARD.muted;
     ctx.font = `400 26px ${CARD_FONTS.body}`;
-    wrapText(ctx, "Finds the real dividing lines between ideologies, then asks the statements that best place you on them.", 60, y + 20, 520, 38);
+    wrapText(ctx, "This test finds what divides political ideologies, then shows where you stand and which come closest to your views.", 60, y + 20, 520, 38);
   }
 
   ctx.fillStyle = CARD.ink;
