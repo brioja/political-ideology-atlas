@@ -307,7 +307,7 @@
     "language-defines-nation": {"value":null,"sources":[],"rationale":""},
     "laws-from-scripture": {"value":null,"sources":[],"rationale":""},
     "leader-cult": {"value":null,"sources":[],"rationale":""},
-    "left-right-obsolete": {"value":-1,"rationale":"Britannica presents the left/right axis as still the dominant way of describing political ideologies and still relevant to US politics, which runs against calling the division outdated; the same sources note it is too simple on its own and add axes, which is not the same as calling it obsolete.","sources":["s1"]},
+    "left-right-obsolete": {"value":-1,"sources":["s1"],"rationale":"Britannica says the left/right axis remains the dominant way of describing political ideologies, particularly in Western countries, and that the single-axis description remains relevant to US politics. Those statements lean against calling the division outdated; the value stays at -1 because they are reference-work descriptions rather than a forceful rejection."},
     "legal-duty-to-work": {"value":null,"sources":[],"rationale":""},
     "legalize-drugs": {"value":null,"sources":[],"rationale":""},
     "legalize-sex-work": {"value":null,"sources":[],"rationale":""},
@@ -685,6 +685,16 @@
       "title": "The Theory of the Political Spectrum (Mises Institute)",
       "url": "https://mises.org/journal-libertarian-studies/theory-political-spectrum",
       "note": "A survey of spectrum models, including the Nolan chart, from a libertarian journal."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 0,
+      "changed": 1,
+      "nulled": 0
     }
   ]
 }
