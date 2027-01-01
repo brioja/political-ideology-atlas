@@ -372,7 +372,7 @@
     "municipal-property": {"value":null,"sources":[],"rationale":""},
     "mutual-intelligibility-defines-language": {"value":null,"sources":[],"rationale":""},
     "nation-first": {"value":null,"sources":[],"rationale":""},
-    "national-church-status": {"value":-2,"rationale":"Kierkegaard attacks the privileged status of the Danish national church: \"the Established Church is, Christianly considered, an impudent indecency\".","sources":["s6"]},
+    "national-church-status": {"value":-2,"sources":["s6"],"rationale":"Kierkegaard holds that the established church's authority resting on a royal commission is unfaithful to Christianity, and that a royal commission is decisive for the ecclesiastical establishment, which he treats as a matter of worldly rather than Christian standing."},
     "national-cultural-autonomy": {"value":null,"sources":[],"rationale":""},
     "national-law-over-international": {"value":null,"sources":[],"rationale":""},
     "national-mission": {"value":null,"sources":[],"rationale":""},
@@ -398,7 +398,7 @@
     "no-nuclear-weapons-on-territory": {"value":null,"sources":[],"rationale":""},
     "no-religion-state-schools": {"value":null,"sources":[],"rationale":""},
     "no-transition-to-communism": {"value":null,"sources":[],"rationale":""},
-    "noblesse-oblige": {"value":1,"rationale":"Works of Love calls it a revolting sight when someone \"in a way is starving in abundance and who still has nothing at all left over for others\", so abundance is held to carry an obligation to others. This is an indirect rather than explicit statement of a duty of the wealthy to help the less fortunate.","sources":["s4"]},
+    "noblesse-oblige": {"value":1,"sources":["s4"],"rationale":"Kierkegaard says the rich must be merciful toward the poor and condemns the rich man in the Lazarus parable for not helping, though he frames this as Christian mercifulness rather than a general social duty, so +1 is kept."},
     "nonpartisan-head-of-state": {"value":null,"sources":[],"rationale":""},
     "occupational-licensing": {"value":null,"sources":[],"rationale":""},
     "office-by-exam": {"value":null,"sources":[],"rationale":""},
@@ -505,7 +505,7 @@
     "reification": {"value":null,"sources":[],"rationale":""},
     "reinterpret-religion": {"value":-2,"rationale":"Kierkegaard rejects altering Christianity to suit worldly comfort: \"or to wish to alter the definition of what it is to be a Christian, in order presumably that thou mayest more securely enjoy this life\".","sources":["s6"]},
     "religion-from-peoples-character": {"value":null,"sources":[],"rationale":""},
-    "religion-illusion": {"value":-1,"rationale":"Kierkegaard denies that Christianity is a comfort for suffering: \"Christianity did not come into the world as a showpiece of gentle comfort\". This disputes the claim that religion's essence is consolation, though he does not discuss the materialist explanation directly.","sources":["s5"]},
+    "religion-illusion": {"value":-1,"sources":["s5"],"rationale":"Kierkegaard presents the rest Christ offers to the suffering as real, and denies that Christianity is a gentle comfort as preachers present it. He does not address material suffering or call religious comfort illusory."},
     "religion-oppresses-women": {"value":null,"sources":[],"rationale":""},
     "religions-one-truth": {"value":-1,"rationale":"Kierkegaard sets Christianity apart from pagan religion: \"That the human race is or is supposed to be in kinship with God is ancient paganism; but that an individual human being is God is Christianity\". He treats Christianity as a distinct revelation, not one truth shared by all religions.","sources":["s5"]},
     "religious-dress-in-state": {"value":null,"sources":[],"rationale":""},
@@ -716,6 +716,16 @@
       "title": "Søren Kierkegaard (Stanford Encyclopedia of Philosophy)",
       "url": "https://plato.stanford.edu/entries/kierkegaard/",
       "note": "Scholarly overview of Kierkegaard's religious writings and their view of faith and reason."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 7,
+      "changed": 3,
+      "nulled": 0
     }
   ]
 }
