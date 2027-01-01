@@ -179,12 +179,12 @@
     "cooperative-communities": {"value":null,"rationale":"","sources":[]},
     "corporate-influence": {"value":null,"rationale":"","sources":[]},
     "corporatist-bargaining": {"value":null,"rationale":"","sources":[]},
-    "correct-racial-injustice": {"value":1,"rationale":"Korda says of Black Lives Matter: \"I’m not saying that Black Lives Matter doesn’t have a very valid cause\", and that the struggle against racial exclusion is ongoing.","sources":["s6"]},
+    "correct-racial-injustice": {"value":null,"sources":[],"rationale":""},
     "country-wealth-only-from-land": {"value":null,"rationale":"","sources":[]},
     "courts-bound-by-majority": {"value":null,"rationale":"","sources":[]},
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
     "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
-    "criminalize-homosexuality": {"value":-2,"rationale":"Korda says the state \"has no compelling interest in regulating private sexual conduct\" and that earlier regulation was \"the most terrible barbarism\" because of \"the intolerance of queerness\".","sources":["s6"]},
+    "criminalize-homosexuality": {"value":null,"sources":[],"rationale":""},
     "culture-before-state": {"value":null,"rationale":"","sources":[]},
     "cultures-equal-different": {"value":null,"rationale":"","sources":[]},
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
@@ -251,8 +251,8 @@
     "exclude-trans-women-women-only-spaces": {"value":null,"rationale":"","sources":[]},
     "existential-risk-priority": {"value":-2,"rationale":"Coates's chapter on Benatar ('Human extinction: the logic of anti-natalism') reports that for Benatar the sooner the human race ends the better, since it saves suffering, and that a planned phase-out is the humane route; Singh rejects the objection from extinction as not forceful. Making extinction risk a top policy priority contradicts this.","sources":["s2","s3"]},
     "exit-over-voice": {"value":null,"rationale":"","sources":[]},
-    "expand-fossil-fuels": {"value":-1,"rationale":"Korda: \"build out solar, or build nuclear power plants, or whatever it takes so that we don’t have to burn fossil carbon.\"","sources":["s6"]},
-    "expand-nuclear": {"value":1,"rationale":"Korda: \"build out solar, or build nuclear power plants, or whatever it takes so that we don’t have to burn fossil carbon. Those are all pragmatic possibilities that we could actually achieve\"","sources":["s6"]},
+    "expand-fossil-fuels": {"value":null,"sources":[],"rationale":""},
+    "expand-nuclear": {"value":null,"sources":[],"rationale":""},
     "experts-over-public": {"value":null,"rationale":"","sources":[]},
     "extrajudicial-killing": {"value":null,"rationale":"","sources":[]},
     "family-wage": {"value":null,"rationale":"","sources":[]},
@@ -355,7 +355,7 @@
     "limit-campaign-donations": {"value":null,"rationale":"","sources":[]},
     "limit-growth": {"value":2,"rationale":"Korda says the aim is \"stopping our commitment to unlimited growth while there’s still any wild nature left\" and that \"growth-ism is a big part of our problem\".","sources":["s6"]},
     "limit-guns": {"value":null,"rationale":"","sources":[]},
-    "limit-population": {"value":2,"rationale":"Global antinatalism opposes procreation in general (SEP section 2.2); Coates's Benatar chapter has him call for a voluntary duty not to procreate and a planned, gradual phase-out of the species, though he is not advocating a state ban. Singh argues overpopulation strengthens the case for regulating population size.","sources":["s1","s2","s3"]},
+    "limit-population": {"value":2,"sources":["s1","s2","s3"],"rationale":"The cited passages say that global antinatalism opposes procreation in general, that a phasing out of humans becomes possible if each individual refrains from procreating, and that the case for regulating population size is increasingly strong."},
     "local-essentials-public": {"value":null,"rationale":"","sources":[]},
     "local-production": {"value":null,"rationale":"","sources":[]},
     "local-veto-new-housing": {"value":null,"rationale":"","sources":[]},
@@ -483,7 +483,7 @@
     "promote-democracy-abroad": {"value":null,"rationale":"","sources":[]},
     "promote-ethnic-return-migration": {"value":null,"rationale":"","sources":[]},
     "promulgated-standing-laws": {"value":null,"rationale":"","sources":[]},
-    "pronatalist-incentives": {"value":-2,"rationale":"Antinatalism holds procreation wrong (SEP section 2.2; Coates's chapter on Benatar: 'thou shall not inflict pain and suffering on a sentient being by bringing it into existence'), so a state paying people to have additional children promotes what it holds wrong.","sources":["s1","s2"]},
+    "pronatalist-incentives": {"value":null,"sources":[],"rationale":""},
     "property-franchise": {"value":null,"rationale":"","sources":[]},
     "property-fundamental": {"value":null,"rationale":"","sources":[]},
     "property-sabotage-justified": {"value":null,"rationale":"","sources":[]},
@@ -634,7 +634,7 @@
     "tax-inheritance": {"value":null,"rationale":"","sources":[]},
     "tax-the-wealthy": {"value":null,"rationale":"","sources":[]},
     "taxation-theft": {"value":null,"rationale":"","sources":[]},
-    "tech-solves-problems": {"value":-1,"rationale":"Coates's chapter on von Hartmann says that for him material progress shows no moral progress, since technology enhances humans' destructive power and exposes existence's fundamental evil; Schopenhauer likewise finds suffering built into existence (Coates ch. 2). Neither expects progress to solve humanity's problems.","sources":["s2"]},
+    "tech-solves-problems": {"value":null,"sources":[],"rationale":""},
     "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
     "technology-design-reflects-political-interests": {"value":null,"rationale":"","sources":[]},
     "term-limits": {"value":null,"rationale":"","sources":[]},
@@ -763,6 +763,16 @@
           "where": "Coates 2014, Benatar sections, lines 4841–4870 and 5212–5270"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 11,
+      "changed": 1,
+      "nulled": 6
     }
   ]
 }
