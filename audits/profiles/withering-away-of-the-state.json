@@ -191,7 +191,7 @@
     "exit-over-voice": {"value":null,"sources":[],"rationale":""},
     "expand-fossil-fuels": {"value":null,"sources":[],"rationale":""},
     "expand-nuclear": {"value":null,"sources":[],"rationale":""},
-    "experts-over-public": {"value":-1,"rationale":"Lenin: the functions of state can be done directly by the majority: \"the majority itself can directly fulfil all these functions\". The sources do not address expert advice explicitly, so the value is -1.","sources":["s3"]},
+    "experts-over-public": {"value":-1,"sources":["s2","s3"],"rationale":"Lenin says the accounting and control of state functions are simple enough for anybody who can read and write, and that the majority itself can fulfil these functions; the sources argue against a need for special expertise, though they do not discuss expert advice on policy as such."},
     "extrajudicial-killing": {"value":null,"sources":[],"rationale":""},
     "family-wage": {"value":null,"sources":[],"rationale":""},
     "farm-price-support": {"value":null,"sources":[],"rationale":""},
@@ -290,7 +290,7 @@
     "laws-from-scripture": {"value":null,"sources":[],"rationale":""},
     "leader-cult": {"value":null,"sources":[],"rationale":""},
     "left-right-obsolete": {"value":null,"sources":[],"rationale":""},
-    "legal-duty-to-work": {"value":2,"rationale":"Lenin on the higher-level system of employees: \"All that is required is that they should work equally, should regularly do their share of work, and should receive equal pay.\" All citizens are workers of the state.","sources":["s2"]},
+    "legal-duty-to-work": {"value":2,"sources":["s2","s3"],"rationale":"Lenin describes the first phase of communist society, in which all citizens are state employees who must regularly do their share of work, and records 'He who does not work shall not eat' as an already realised socialist principle."},
     "legalize-drugs": {"value":null,"sources":[],"rationale":""},
     "legalize-sex-work": {"value":null,"sources":[],"rationale":""},
     "limit-campaign-donations": {"value":null,"sources":[],"rationale":""},
@@ -555,8 +555,8 @@
     "soviet-state-capitalist": {"value":null,"sources":[],"rationale":""},
     "space-expansion": {"value":null,"sources":[],"rationale":""},
     "spiritual-nature": {"value":null,"sources":[],"rationale":""},
-    "state-arms-monopoly": {"value":-1,"rationale":"Lenin sets the armed people against a standing army and a special apparatus of repression, and so against a state monopoly of force. He does not address private weapons directly, so the value is -1.","sources":["s3","s2"]},
-    "state-as-business": {"value":1,"rationale":"Lenin: \"The whole of society will have become one office and one factory with equal work and equal pay.\" The state is pictured as one enterprise, so the value is +1.","sources":["s2"]},
+    "state-arms-monopoly": {"value":null,"sources":[],"rationale":""},
+    "state-as-business": {"value":1,"sources":["s3"],"rationale":"Lenin calls the postal service a business organised on state-capitalist lines and says the mechanism of social management is already to hand, so he models state administration on a business organisation, to be run by the workers."},
     "state-class-instrument": {"value":2,"rationale":"Lenin on the state: \"under capitalism we have a state in the proper sense of the word, that is, special machinery for the suppression of one class by another\". He also records the Engels position that \"The state was the official representative of society as a whole\".","sources":["s2"]},
     "state-directs-investment": {"value":null,"sources":[],"rationale":""},
     "state-finances-worker-businesses": {"value":null,"sources":[],"rationale":""},
@@ -585,7 +585,7 @@
     "term-limits": {"value":null,"sources":[],"rationale":""},
     "territorial-expansion": {"value":null,"sources":[],"rationale":""},
     "torture-always-illegal": {"value":null,"sources":[],"rationale":""},
-    "total-state": {"value":-1,"rationale":"Lenin's account of Engels: \"the administration of things and the direction of the processes of production\" replaces governing over persons, and \"the need for any government begins to disappear\". The value is -1 because the sources speak of the future withering of state direction, not of present state direction.","sources":["s2"]},
+    "total-state": {"value":0,"sources":["s2"],"rationale":"Lenin describes the first phase as one in which all citizens are employees of one national state 'syndicate', but says governing over persons is to be replaced by the administration of things; the passages lean opposite ways on state direction."},
     "totalitarianisms-equivalent": {"value":null,"sources":[],"rationale":""},
     "trade-labor-env-standards": {"value":null,"sources":[],"rationale":""},
     "trade-surplus": {"value":null,"sources":[],"rationale":""},
@@ -636,7 +636,7 @@
     "workers-nation": {"value":null,"sources":[],"rationale":""},
     "workers-own-party": {"value":null,"sources":[],"rationale":""},
     "workers-parties-campaign-reforms": {"value":null,"sources":[],"rationale":""},
-    "workplace-democracy": {"value":1,"rationale":"Lenin: \"Accounting and control\" by the workers themselves are \"the chief things necessary\" for the first phase, and \"the establishment of workers’ control over the capitalists\" is the start of the expropriation. Workers' control of labour and products is endorsed, though not a vote on company management as such, so the value is +1.","sources":["s2","s3"]},
+    "workplace-democracy": {"value":2,"sources":["s3"],"rationale":"Lenin states that in socialist enterprises the workers' elected deputies will supervise the management of the enterprise, so workers vote on how enterprises are run, which is explicit support rather than only workers' control."},
     "world-economy-extracts-surplus": {"value":null,"sources":[],"rationale":""},
     "youth-equal-civil-rights": {"value":null,"sources":[],"rationale":""}
   },
@@ -727,5 +727,15 @@
       ]
     }
   ],
-  "notes": "Defining sources are Lenin's The State and Revolution (1917), in two saved copies (s2 Fordham sourcebook; s3 full scanned text), which expound Engels's 1878 formulation in Anti-Dühring. Engels's Anti-Dühring passage (Part III, ch. II) is in the archive.org copy (furtherReading) but its OCR is poor (e.g., 'awav'), and it is not a source for answers, since it is not a defining source here and no two passages name both the book and the subject. Key figure: Engels is left off because the corpus already lists him as key figure of primitive-communism (one entry per person); the evidence for an Engels claim would have to come from two different defining sources, and this profile has only Lenin's copies. Lenin is not a key figure (reserved for leninism). Marx is not a key figure (reserved for marxism). Scope excludes the anarchist demand for immediate abolition, which Engels and Lenin reject, and later Soviet, Chinese and Korean official uses, which the founding texts do not state. Statements checked: the economic, liberty, society, world, ecology, technology, means, government, culture and globalism lists were searched by keyword over s2 and s3; most statements have no statement in these texts and are left null. Lenin's text is a primary text that names the subject, and is cited here as a secondary account of the doctrine's tenets (audits/PROMPT_IDEAS.md section 1). Not used: Surin 1990 (JSTOR), Brincat 2014 and Sloan 1937 (reference-library copies, not opened as cited pages), Losurdo (reference-library passage at p.71 read, but not cited because the publisher page failed). Wikipedia was read only for leads."
+  "notes": "Defining sources are Lenin's The State and Revolution (1917), in two saved copies (s2 Fordham sourcebook; s3 full scanned text), which expound Engels's 1878 formulation in Anti-Dühring. Engels's Anti-Dühring passage (Part III, ch. II) is in the archive.org copy (furtherReading) but its OCR is poor (e.g., 'awav'), and it is not a source for answers, since it is not a defining source here and no two passages name both the book and the subject. Key figure: Engels is left off because the corpus already lists him as key figure of primitive-communism (one entry per person); the evidence for an Engels claim would have to come from two different defining sources, and this profile has only Lenin's copies. Lenin is not a key figure (reserved for leninism). Marx is not a key figure (reserved for marxism). Scope excludes the anarchist demand for immediate abolition, which Engels and Lenin reject, and later Soviet, Chinese and Korean official uses, which the founding texts do not state. Statements checked: the economic, liberty, society, world, ecology, technology, means, government, culture and globalism lists were searched by keyword over s2 and s3; most statements have no statement in these texts and are left null. Lenin's text is a primary text that names the subject, and is cited here as a secondary account of the doctrine's tenets (audits/PROMPT_IDEAS.md section 1). Not used: Surin 1990 (JSTOR), Brincat 2014 and Sloan 1937 (reference-library copies, not opened as cited pages), Losurdo (reference-library passage at p.71 read, but not cited because the publisher page failed). Wikipedia was read only for leads.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 34,
+      "changed": 5,
+      "nulled": 1
+    }
+  ]
 }
