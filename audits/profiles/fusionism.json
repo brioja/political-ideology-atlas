@@ -25,14 +25,6 @@
       "usedFor": "Names Meyer as an advocate of fusionism; his limited state functions; freedom as the central end of political society; In Defense of Freedom (1962); his views on religion."
     },
     {
-      "id": "s7",
-      "kind": "secondary",
-      "title": "Know Your Enemy: Frank Meyer, the Father of Fusionism",
-      "author": "Matthew Sitman and Sam Adler-Bell, Dissent",
-      "url": "https://www.dissentmagazine.org/blog/know-your-enemy-frank-meyer-the-father-of-fusionism",
-      "usedFor": "Scope: fusionism as Meyer's fusion of the traditional and libertarian strains; the 'dead consensus' framing; In Defense of Freedom as his most famous book."
-    },
-    {
       "id": "s8",
       "kind": "scholarly",
       "title": "The Conservative Consensus: Frank Meyer, Barry Goldwater, and the Politics of Fusionism",
@@ -74,7 +66,7 @@
     "abolish-ip": {"value":null,"rationale":"","sources":[]},
     "abolish-legal-marriage": {"value":null,"rationale":"","sources":[]},
     "abolish-money-wages": {"value":null,"rationale":"","sources":[]},
-    "abolish-police-prisons": {"value":-2,"rationale":"Preble says Meyer's state protects citizens against domestic violence, a function the statement would abolish.","sources":["s6"]},
+    "abolish-police-prisons": {"value":null,"sources":[],"rationale":""},
     "abolish-rental-housing": {"value":null,"rationale":"","sources":[]},
     "abolish-wage-labour": {"value":null,"rationale":"","sources":[]},
     "abortion-legal": {"value":null,"rationale":"","sources":[]},
@@ -203,7 +195,7 @@
     "drastic-climate-action": {"value":null,"rationale":"","sources":[]},
     "duties-before-rights": {"value":null,"rationale":"","sources":[]},
     "dynastic-succession": {"value":null,"rationale":"","sources":[]},
-    "economic-freedom": {"value":1,"rationale":"Mueller quotes the agreement between libertarians and conservatives that economic freedom is a matter of basic justice; only a partial match to the statement.","sources":["s9"]},
+    "economic-freedom": {"value":null,"sources":[],"rationale":""},
     "economic-self-sufficiency": {"value":null,"rationale":"","sources":[]},
     "economy-in-majority-hands": {"value":null,"rationale":"","sources":[]},
     "educated-out-of-touch": {"value":null,"rationale":"","sources":[]},
@@ -299,7 +291,7 @@
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
-    "initiating-nondefensive-force-unjustified": {"value":1,"rationale":"Slade describes the right to live uncoerced by force or fraud; a partial match, since fusionism also allows the state to act against theft and assault.","sources":["s10"]},
+    "initiating-nondefensive-force-unjustified": {"value":2,"sources":["s10"],"rationale":"Slade describes liberty as freedom from aggression, coercion and fraud, and says the right to be free from coercion yields only to the state's duty to stop theft or assault."},
     "institutions-fit-civilization": {"value":null,"rationale":"","sources":[]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":null,"rationale":"","sources":[]},
@@ -351,7 +343,7 @@
     "media-academia-power": {"value":null,"rationale":"","sources":[]},
     "member-state-blocks-federal-overreach": {"value":2,"rationale":"Slade says Meyer embraced Calhounian notions of interposition, under which a state may block federal action it judges unconstitutional.","sources":["s10"]},
     "military-force-beyond-defence": {"value":-2,"rationale":"Preble says Meyer limited state military power to defence of its citizens from foreign threats.","sources":["s6"]},
-    "military-force-for-human-rights": {"value":-1,"rationale":"Preble limits military power to defence from foreign threats; a human-rights purpose is not among them, so only a partial match.","sources":["s6"]},
+    "military-force-for-human-rights": {"value":-2,"sources":["s6"],"rationale":"Preble says Meyer limited the state's military power to defence of its citizens from foreign threats, which excludes using force abroad to protect human rights."},
     "military-guardian-role": {"value":null,"rationale":"","sources":[]},
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
     "military-superiority": {"value":null,"rationale":"","sources":[]},
@@ -501,7 +493,7 @@
     "reification": {"value":null,"rationale":"","sources":[]},
     "reinterpret-religion": {"value":null,"rationale":"","sources":[]},
     "religion-from-peoples-character": {"value":null,"rationale":"","sources":[]},
-    "religion-illusion": {"value":-2,"rationale":"Preble says Meyer's views on religion softened and he became far more sympathetic to organized Christianity, which opposes calling religion an illusion.","sources":["s6"]},
+    "religion-illusion": {"value":-1,"sources":["s6"],"rationale":"Preble says Meyer's views on religion softened and he became far more sympathetic to organized Christianity; that leans against calling religion an illusion, but the passage is not forceful."},
     "religion-oppresses-women": {"value":null,"rationale":"","sources":[]},
     "religions-one-truth": {"value":null,"rationale":"","sources":[]},
     "religious-dress-in-state": {"value":null,"rationale":"","sources":[]},
@@ -595,7 +587,7 @@
     "state-laws-apply-online": {"value":null,"rationale":"","sources":[]},
     "state-promotes-atheism": {"value":null,"rationale":"","sources":[]},
     "state-strengthens-encirclement": {"value":null,"rationale":"","sources":[]},
-    "state-supports-good-ways-of-life": {"value":-2,"rationale":"Adler quotes Meyer that good and truth cannot be enforced and must be freely chosen, which rules out the state supporting ways of life it judges good.","sources":["s11"]},
+    "state-supports-good-ways-of-life": {"value":-2,"sources":["s10"],"rationale":"Slade says the state should privilege protecting basic rights over promoting virtue, and that a state making virtue promotion its end is a fox set to guard the hen house."},
     "stay-neutral-between-blocs": {"value":null,"rationale":"","sources":[]},
     "strong-leader": {"value":-2,"rationale":"Slade says strict constitutional limits on federal power were essential and must be observed in even the most trying circumstances.","sources":["s10"]},
     "student-debt-relief": {"value":null,"rationale":"","sources":[]},
@@ -697,6 +689,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 32,
+      "changed": 4,
+      "nulled": 2
     }
   ],
   "passes": [
