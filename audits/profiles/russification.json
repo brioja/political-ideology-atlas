@@ -321,7 +321,7 @@
     "keep-colonial-borders": {"value":null,"sources":[],"rationale":""},
     "keep-nuclear-weapons": {"value":null,"sources":[],"rationale":""},
     "keep-public-institutions-small": {"value":null,"sources":[],"rationale":""},
-    "kin-peoples-union": {"value":1,"rationale":"Few Russians saw Ukrainians and Belarusians as separate nations; the imperial government counted them as sub-categories of the Russian nation, to be held within one state.","sources":["s2"]},
+    "kin-peoples-union": {"value":1,"sources":["s3","s2"],"rationale":"The imperial government treated Ukrainians and Belarusians as sub-categories of the Russian nation, and after the civil war Ukraine and Belarus were brought back under Moscow's control within one state."},
     "labor-aristocracy": {"value":null,"sources":[],"rationale":""},
     "labour-priority-over-capital": {"value":null,"sources":[],"rationale":""},
     "labour-theory-of-value": {"value":null,"sources":[],"rationale":""},
@@ -384,7 +384,7 @@
     "national-mission": {"value":null,"sources":[],"rationale":""},
     "national-rebirth": {"value":null,"sources":[],"rationale":""},
     "national-resource-control": {"value":null,"sources":[],"rationale":""},
-    "national-self-determination": {"value":-2,"rationale":"Imperial Russia did not treat Ukrainians and Belarusians as separate nations and the Bolsheviks, despite pledges of self-determination, did not tolerate secession in practice.","sources":["s2","s3"]},
+    "national-self-determination": {"value":-1,"sources":["s2","s7"],"rationale":"Bolshevik statements endorsed national self-determination, yet in practice political autonomy and secession were not tolerated, so the record leans against a general right to a state of one's own only moderately."},
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
     "natural-rulers": {"value":null,"sources":[],"rationale":""},
     "nature-as-capital": {"value":null,"sources":[],"rationale":""},
@@ -453,7 +453,7 @@
     "precautionary-principle": {"value":null,"sources":[],"rationale":""},
     "premarital-sex": {"value":null,"sources":[],"rationale":""},
     "preserve-contested-monuments": {"value":null,"sources":[],"rationale":""},
-    "preserve-national-culture": {"value":-1,"rationale":"Weeks says that under the policy Polish culture in Vilna or Kiev \"was to be actively opposed\".","sources":["s3"]},
+    "preserve-national-culture": {"value":-2,"sources":["s7","s3"],"rationale":"The Party organ Partiinaya Zhizn called for ruthless struggles against survivals of nationalism, against idealizing the national past, and for ending national traditions that run counter to the Soviet system. Imperial officials also made Polish culture in Vilna or Kiev a target of active opposition."},
     "press-owned-by-wealth": {"value":null,"sources":[],"rationale":""},
     "price-controls-essentials": {"value":null,"sources":[],"rationale":""},
     "price-controls-fight-inflation": {"value":null,"sources":[],"rationale":""},
@@ -548,7 +548,7 @@
     "rich-countries-aid-poor": {"value":null,"sources":[],"rationale":""},
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
-    "right-to-secede": {"value":-2,"rationale":"The Soviet republics' formal right to secede stayed a dead letter, and political autonomy or secession was not tolerated in the civil war years; the empire likewise treated separatism as a threat to be extirpated.","sources":["s2","s3"]},
+    "right-to-secede": {"value":-1,"sources":["s7","s2"],"rationale":"Soviet statements formally recognized the right of nations to secede, but the right remained a dead letter and political autonomy or secession was not tolerated in practice, so the record leans against the statement without the strong opposition a -2 would need."},
     "rights-where-you-live": {"value":null,"sources":[],"rationale":""},
     "rule-by-example": {"value":null,"sources":[],"rationale":""},
     "ruling-class-consent": {"value":null,"sources":[],"rationale":""},
@@ -740,6 +740,16 @@
           "where": "Weeks 2010, p. 26, lines 382-386"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 18,
+      "changed": 4,
+      "nulled": 0
     }
   ]
 }
