@@ -182,7 +182,7 @@
     "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
-    "equal-moral-worth": {"value":-2,"rationale":"\"The Arab inhabitants of the territories would be given a choice of either living there without national rights or leaving.\" The source explicitly denies the territories' Arab population equal rights before the law, offering only residence without national rights or departure.","sources":["s1"]},
+    "equal-moral-worth": {"value":-2,"sources":["s1"],"rationale":"The source says Kahane's state would give the territories' Arab inhabitants only a choice between living there without national rights and leaving, a status it would impose on them; it does not use the words equal rights before the law."},
     "equal-outcomes": {"value":null,"sources":[],"rationale":""},
     "equal-parenting": {"value":null,"sources":[],"rationale":""},
     "ethnic-nation": {"value":null,"sources":[],"rationale":""},
@@ -545,7 +545,7 @@
     "sex-socially-constructed": {"value":null,"sources":[],"rationale":""},
     "shared-human-nature": {"value":null,"sources":[],"rationale":""},
     "shared-marital-authority": {"value":null,"sources":[],"rationale":""},
-    "shared-state-rival-peoples": {"value":-1,"rationale":"\"We don't want one Palestinian state\" (s1): the source rejects a single Palestinian state, but does not directly address a state shared by two peoples, so the value is limited to -1.","sources":["s1"]},
+    "shared-state-rival-peoples": {"value":null,"sources":[],"rationale":""},
     "shut-down-tax-havens": {"value":null,"sources":[],"rationale":""},
     "simple-living": {"value":null,"sources":[],"rationale":""},
     "single-common-good": {"value":null,"sources":[],"rationale":""},
@@ -664,5 +664,15 @@
       "url": "https://www.jta.org/archive/stripped-of-a-political-role-kahane-campaigns-for-new-state"
     }
   ],
-  "aliases": []
+  "aliases": [],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 1,
+      "nulled": 1
+    }
+  ]
 }
