@@ -11,15 +11,6 @@
   "wikipedia": "https://en.wikipedia.org/wiki/R._K._Narayan",
   "sources": [
     {
-      "id": "s3",
-      "kind": "primary",
-      "title": "To a Hindi Enthusiast, excerpt from A Writer’s Nightmare",
-      "author": "R. K. Narayan; reproduced by Sumana Harihareswara",
-      "url": "https://harihareswara.net/posts/2010/some-preliminary-thoughts-on-my-adoration-of-the-week/",
-      "usedFor": "Quoted objection to Hindi-only forms, not the blogger’s political views.",
-      "evidence": "words"
-    },
-    {
       "id": "s4",
       "kind": "scholarly",
       "title": "A Study of Humour through Words and Ideas in the Select Works of R. K. Narayan, Language in India 13:7 (2013), pp. 349–368",
@@ -36,15 +27,6 @@
       "author": "R. K. Narayan",
       "url": "https://www.scribd.com/document/811743236/Narayan-R-K-a-Writer-s-Nightmare-Selected-Essays-1958-1988",
       "usedFor": "Original text of Narayan’s essays on public life."
-    },
-    {
-      "id": "s7",
-      "kind": "primary",
-      "evidence": "action",
-      "title": "The Ramayana, R. K. Narayan’s English retelling (Penguin publisher’s preview and author bibliography)",
-      "author": "Penguin Classics",
-      "url": "https://penguinrandomhouselibrary.com/book/?isbn=9780143039679",
-      "usedFor": "Publication of Narayan’s accessible English retellings of India’s classical epics."
     },
     {
       "id": "s8",
@@ -439,7 +421,7 @@
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
     "preserve-contested-monuments": {"value":null,"rationale":"","sources":[]},
-    "preserve-national-culture": {"value":1,"rationale":"Narayan published shortened English retellings of the Ramayana and the Mahabharata, making both classical Indian epics accessible to readers of English.","sources":["s7"]},
+    "preserve-national-culture": {"value":null,"sources":[],"rationale":""},
     "press-owned-by-wealth": {"value":null,"rationale":"","sources":[]},
     "price-controls-essentials": {"value":null,"rationale":"","sources":[]},
     "price-controls-fight-inflation": {"value":null,"rationale":"","sources":[]},
@@ -562,7 +544,7 @@
     "shut-down-tax-havens": {"value":null,"rationale":"","sources":[]},
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
-    "single-official-language": {"value":-2,"rationale":"His essays oppose imposing Hindi on non-Hindi speakers through government forms and national broadcasting.","sources":["s3","s4"]},
+    "single-official-language": {"value":-2,"sources":["s6"],"rationale":"The essay To a Hindi Enthusiast calls language compulsion through ration cards or salaries odious, says a language cannot be forced by government order, and hopes English will stay as a non-regional Indian language, so it opposes a single compulsory common language."},
     "single-unit-for-people": {"value":null,"rationale":"","sources":[]},
     "slavery-not-civil-war-cause": {"value":null,"rationale":"","sources":[]},
     "slavery-reparations": {"value":null,"rationale":"","sources":[]},
@@ -667,6 +649,14 @@
       "kind": "inference",
       "reviewer": "scripts/inference-to-null.js",
       "reviewedAt": "2026-10-30",
+      "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 1,
       "nulled": 1
     }
   ],
