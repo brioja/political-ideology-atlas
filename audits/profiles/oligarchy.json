@@ -177,7 +177,7 @@
     "defensive-jihad-duty": {"value":null,"rationale":"","sources":[]},
     "deference-to-leading-power": {"value":null,"rationale":"","sources":[]},
     "delink-world-market": {"value":null,"rationale":"","sources":[]},
-    "democracy-becomes-oligarchy": {"value":1,"rationale":"Winters (2011, Introduction): \"Democracy does not displace oligarchy but rather fuses with it.\" He also says oligarchs \"do not disappear just because they do not govern personally\" (political involvement section), so the wealthy keep real power inside democratic systems. Scored +1 rather than +2 because \"inevitably\" goes beyond what Winters claims.","sources":["s5"]},
+    "democracy-becomes-oligarchy": {"value":-1,"sources":["s5"],"rationale":"Winters says democratic struggle has significantly challenged elite minority influence, while oligarchic power, which he treats as wealth-based, has not been; he calls Michels's iron law 'not a theory of oligarchy at all'. Elite rule in democracy is thus not shown to be inevitable, so -1."},
     "democracy-best": {"value":-2,"rationale":"The oligarchic regime puts supreme power in the hands of the rich few, not the many, and the Athenian oligarchs of 411 BC abolished the democracy to do so (Athenian Constitution 29, Politics III).","sources":["s1","s3","s4"]},
     "democracy-is-procedure": {"value":null,"rationale":"","sources":[]},
     "democracy-needs-political-clash": {"value":null,"rationale":"","sources":[]},
@@ -459,10 +459,10 @@
     "prohibit-child-medical-transition": {"value":null,"rationale":"","sources":[]},
     "promote-democracy-abroad": {"value":null,"rationale":"","sources":[]},
     "promote-ethnic-return-migration": {"value":null,"rationale":"","sources":[]},
-    "promulgated-standing-laws": {"value":0,"rationale":"Aristotle distinguishes oligarchies where officers govern according to the law from the 'dynastic' kind where the rulers act outside it (Politics IV.5, IV.14), so the regime type divides on this.","sources":["s1"]},
+    "promulgated-standing-laws": {"value":null,"sources":[],"rationale":""},
     "pronatalist-incentives": {"value":null,"rationale":"","sources":[]},
     "property-franchise": {"value":2,"rationale":"Oligarchy is defined as rule where the right to office and a share in the assembly rests on a property census, so the poor have no share (Politics IV); the 411 BC Athenian oligarchs likewise confined power to the Five Thousand best able to serve with their persons and their money (Athenian Constitution 29).","sources":["s1","s3","s4"]},
-    "property-fundamental": {"value":2,"rationale":"Winters (2011, front matter and ch. 1 \"Wealth Defense\", p. 25) gives defence of wealth as the existential motive of all oligarchs: \"The existential motive of all oligarchs is the defense of wealth.\" Protecting property from confiscation is the core of the position.","sources":["s5"]},
+    "property-fundamental": {"value":1,"sources":["s5"],"rationale":"Winters describes the existential motive of all oligarchs as the defence of wealth, and their core concern as avoiding confiscation. This leans toward strong protection of property, but it describes motive rather than stating property as a fundamental right, so +1 rather than +2."},
     "property-sabotage-justified": {"value":null,"rationale":"","sources":[]},
     "property-serves-common-good": {"value":null,"rationale":"","sources":[]},
     "proportional-representation": {"value":null,"rationale":"","sources":[]},
@@ -543,7 +543,7 @@
     "right-to-secede": {"value":null,"rationale":"","sources":[]},
     "rights-where-you-live": {"value":null,"rationale":"","sources":[]},
     "rule-by-example": {"value":null,"rationale":"","sources":[]},
-    "ruling-class-consent": {"value":-1,"rationale":"Winters (2011, \"Wealth Defense\" and \"Coercive Power\" sections) grounds property in force: \"Property and violence are inseparable\" and \"property claims and rights can never be separated from coercion and violence\". He leaves ideological power out of his analysis (s5, note 17), so coercion, not public acceptance of ideas, is his account of what keeps oligarchs in place.","sources":["s5"]},
+    "ruling-class-consent": {"value":0,"sources":["s5"],"rationale":"Winters gives ideological hegemony an important role in keeping oligarchs secure without extreme violence, but also says all such ideologies are erected ultimately on coercive capacities. The passages lean in opposite directions on whether ideas or force keep them in power, so 0."},
     "rural-life-healthier": {"value":null,"rationale":"","sources":[]},
     "sacred-nation": {"value":null,"rationale":"","sources":[]},
     "sacred-ruler": {"value":null,"rationale":"","sources":[]},
@@ -660,7 +660,7 @@
     "worker-farmer-alliance": {"value":null,"rationale":"","sources":[]},
     "worker-ownership": {"value":null,"rationale":"","sources":[]},
     "workers-anti-imperialist-capitalist-alliance": {"value":null,"rationale":"","sources":[]},
-    "workers-councils": {"value":-2,"rationale":"Oligarchy places political power with the wealthy few (Politics III.8), so power based on councils of workers contradicts it.","sources":["s1","s3"]},
+    "workers-councils": {"value":-1,"sources":["s1"],"rationale":"Aristotle says that in an oligarchy hired servants are not admitted to citizenship because the right to bear office is regulated by fortune, while mechanics are admitted because many citizens are very rich. Power is allotted by wealth, which opposes worker councils as a basis of power, but councils are not discussed, so -1."},
     "workers-nation": {"value":null,"rationale":"","sources":[]},
     "workers-own-party": {"value":null,"rationale":"","sources":[]},
     "workers-parties-campaign-reforms": {"value":null,"rationale":"","sources":[]},
@@ -765,6 +765,16 @@
         }
       ],
       "addedAs": "property-franchise"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 4,
+      "nulled": 1
     }
   ]
 }
