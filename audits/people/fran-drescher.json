@@ -83,15 +83,6 @@
       "evidence": "words"
     },
     {
-      "id": "s5",
-      "kind": "reference",
-      "title": "Fran Drescher on capitalism, the shutdown, and making money",
-      "author": "Fox News",
-      "url": "https://www.foxnews.com/entertainment/fran-drescher-capitalism-general-strike-shutdown-coronavirus",
-      "usedFor": "Quotes from her 2020 posts and 2017 interview on capitalism",
-      "evidence": "words"
-    },
-    {
       "id": "s8",
       "kind": "primary",
       "evidence": "words",
@@ -248,7 +239,7 @@
     "capital-controls": {"value":null,"sources":[],"rationale":""},
     "capitalism-adapts": {"value":null,"sources":[],"rationale":""},
     "capitalism-causes-war": {"value":null,"sources":[],"rationale":""},
-    "capitalism-progressive": {"value":0,"rationale":"Her statements split: in March 2020 she wrote \"Capitalism has become another word for Ruling Class Elite!\" and in 2017 described herself to Vulture (as Fox News reported) as an \"anti-capitalist\"; but in a December 2023 Hollywood Reporter interview she said \"Companies that practice conscious capitalism are inspiring to me because that is without question what we should be doing in the 21st century.\" The sources address present-day capitalism, not its historical record.","sources":["s5","s20"]},
+    "capitalism-progressive": {"value":null,"sources":[],"rationale":""},
     "censor-art-for-virtue": {"value":null,"sources":[],"rationale":""},
     "central-bank-independence": {"value":null,"sources":[],"rationale":""},
     "central-planning": {"value":null,"sources":[],"rationale":""},
@@ -263,7 +254,7 @@
     "civilians-legitimate-targets": {"value":null,"sources":[],"rationale":""},
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
     "civilizing-tutelage": {"value":null,"sources":[],"rationale":""},
-    "class-collaboration": {"value":-1,"rationale":"In July 2023, in a livestream with Sen. Bernie Sanders, she quoted Frederick Douglass, \"Power concedes nothing without a demand\", and said of people in power \"There is a need for people that are in a position of power to belittle, demean, dishonor and disrespect the people down at the bottom. And I cannot tolerate that.\" This is a confrontational stance on the class conflict, from one reported interview.","sources":["s19"]},
+    "class-collaboration": {"value":0,"sources":["s19","s20"],"rationale":"In July 2023 she quoted Frederick Douglass that power concedes nothing without a demand and said people in power should not belittle those at the bottom. In a December 2023 interview she called companies that practise conscious capitalism inspiring and said that is what should be done, so the two remarks lean opposite ways."},
     "class-struggle-history": {"value":null,"sources":[],"rationale":""},
     "class-struggle-under-socialism": {"value":null,"sources":[],"rationale":""},
     "clerical-rule": {"value":null,"sources":[],"rationale":""},
@@ -771,7 +762,7 @@
     "uniformed-youth": {"value":null,"sources":[],"rationale":""},
     "unions-good": {"value":2,"rationale":"As SAG-AFTRA president she led the 2023 strike, saying 'We are labor and we stand tall and we demand respect', and described the union's stand as protecting members; she did not state a general claim about unions' benefit to society.","sources":["s1","s2","b1"],"auditor":["claude-sonnet-5-5","claude-haiku-5-5"]},
     "unions-run-economy": {"value":null,"sources":[],"rationale":""},
-    "universal-healthcare": {"value":0,"rationale":"Her views on government health provision split across interviews: in 2012 she defended Obamacare and wrote that \"if I get sick I want a doctor to cure me\" is a right of citizens (Metro Weekly); in 2015 she said \"I don't really look to the government to do whole lot\" and \"Don't look to them to help you\" on health (Fox News); and in a 2018 NBC op-ed, reported by The Hollywood Reporter, she wrote that \"the more a nation gets behind a socialized medicine program\" the more prevention-oriented it becomes.","sources":["s12","s14","s18"]},
+    "universal-healthcare": {"value":0,"sources":["s12","s14","s18"],"rationale":"In a 2012 magazine interview she said she was very happy the health law had passed and that a doctor curing her when sick is a citizen's right. In 2015 she told Fox News not to look to government to help on health. In a 2018 NBC op-ed, as reported by The Hollywood Reporter, she wrote that the more a nation backs socialized medicine the more prevention-oriented it becomes; the 2012 remarks were spoken, not written."},
     "universal-morality": {"value":null,"sources":[],"rationale":""},
     "universal-suffrage": {"value":null,"sources":[],"rationale":""},
     "unjust-law-not-binding": {"value":null,"sources":[],"rationale":""},
@@ -867,5 +858,15 @@
       ]
     }
   ],
-  "summary": "American actress best known for The Nanny, who led SAG-AFTRA through the 2023 strike. Her recorded statements concern labour and union bargaining, corporate greed and industry regulation, women's health and cancer-screening advocacy, and abortion rights; she has also described capitalism as serving a ruling-class elite, though she has never held elected office."
+  "summary": "American actress best known for The Nanny, who led SAG-AFTRA through the 2023 strike. Her recorded statements concern labour and union bargaining, corporate greed and industry regulation, women's health and cancer-screening advocacy, and abortion rights; she has also described capitalism as serving a ruling-class elite, though she has never held elected office.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 16,
+      "changed": 2,
+      "nulled": 1
+    }
+  ]
 }
