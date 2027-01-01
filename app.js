@@ -87,13 +87,22 @@ const drawnOn = (list, ...lines) => list.filter((r) => lines.every((i) => drawab
 // The share images have room for fewer: the card fits about 8 rows of line ends.
 const CARD_LINES = Math.min(8, REAL_LINES);
 
-// Where a score falls along a drawn line, 0-1: scaled to the line's own extremes (plus a small
-// margin) rather than centred on zero, so a lopsided line doesn't leave one end empty.
-// A place past them (one too uncertain to draw to scale) sits at the end.
+// Where a score falls along a drawn line, 0-1 from end to end: scaled to the line's own extremes (plus a small
+// margin) rather than centred on zero, so a lopsided line doesn't leave one end empty. Below 0 or over 1 is past an end.
 function lineScale(vals) {
   const lo = Math.min(...vals), hi = Math.max(...vals);
   const pad = (hi - lo) * 0.025 || 1;
-  return (v) => Math.max(0, Math.min(1, (v - lo + pad) / (hi - lo + 2 * pad)));
+  return (v) => (v - lo + pad) / (hi - lo + 2 * pad);
+}
+// Dividing line i's scale, the same on every page and card: the ideologies drawn on it set the ends, and the line
+// never stretches to hold anyone else. Whoever is past an end is an arrow there, since a mark at the edge would look
+// like an exact place (Brandon, 2027-01-01).
+const lineScales = [];
+const scaleOf = (i) => (lineScales[i] = lineScales[i] || lineScale(drawnOn(model.ideologies, i).map((d) => d.scores[i])));
+// Which end a range (or a place, without `sd`) is wholly past: -1, 1, or 0 for on the line.
+function pastEnd(i, x, sd = 0) {
+  const scale = scaleOf(i);
+  return scale(x + (sd || 0)) < 0 ? -1 : scale(x - (sd || 0)) > 1 ? 1 : 0;
 }
 
 // A place on a drawn line, as the range it is likely in (one standard deviation either side,
@@ -102,26 +111,43 @@ function lineScale(vals) {
 const MIN_BAND = 18;
 // A small band in a key, matching the strips' marks.
 const bandSwatch = (color) => `<svg width="22" height="12" viewBox="0 0 22 12" aria-hidden="true" style="vertical-align:-1px"><rect x="1" y="2" width="20" height="8" rx="4" fill="${color}" fill-opacity="0.6" stroke="${color}" stroke-width="1"></rect><line x1="1" x2="1" y1="0" y2="12" stroke="${color}" stroke-width="2"></line><line x1="21" x2="21" y1="0" y2="12" stroke="${color}" stroke-width="2"></line></svg>`;
-// The two ends of that range as drawn, each stopped at the track's own end (lo, hi), so a range cut off on one side
-// keeps its full length on the other.
+// That range as drawn between the track's ends (lo, hi): its two ends, and whether each was cut off there.
 function rangeEnds(pos, x, sd, lo, hi) {
-  let x1 = Math.max(lo, pos(x - (sd || 0))), x2 = Math.min(hi, pos(x + (sd || 0)));
+  const from = pos(x - (sd || 0)), to = pos(x + (sd || 0));
+  let x1 = Math.max(lo, from), x2 = Math.min(hi, to);
   if (x2 - x1 < MIN_BAND) { x1 = Math.max(lo, Math.min(hi - MIN_BAND, (x1 + x2 - MIN_BAND) / 2)); x2 = x1 + MIN_BAND; }
-  return [x1, x2];
+  return { x1, x2, cut1: from < lo, cut2: to > hi };
 }
-function rangeBand(pos, x, sd, color = "var(--accent)") {
-  const [x1, x2] = rangeEnds(pos, x, sd, 6, 594);
-  const f = (v) => v.toFixed(1);
+// A range on a page's strip: rounded with a cap where it ends, flat and open where the track cuts it off.
+const stripPos = (i) => (v) => 6 + scaleOf(i)(v) * 588;
+function rangeBand(i, x, sd, color = "var(--accent)") {
+  const { x1, x2, cut1, cut2 } = rangeEnds(stripPos(i), x, sd, 6, 594);
+  const f = (v) => v.toFixed(1), a = cut1 ? 0 : 8, b = cut2 ? 0 : 8;
+  const cap = (at) => `<line x1="${f(at)}" x2="${f(at)}" y1="5" y2="29" stroke="${color}" stroke-width="2.5" vector-effect="non-scaling-stroke"></line>`;
   return `<g><title>Likely somewhere in this range; it narrows as more positions are known</title>
-    <rect x="${f(x1)}" y="9" width="${f(x2 - x1)}" height="16" rx="8" fill="${color}" fill-opacity="0.6" stroke="${color}" stroke-width="1.5" vector-effect="non-scaling-stroke"></rect>
-    <line x1="${f(x1)}" x2="${f(x1)}" y1="5" y2="29" stroke="${color}" stroke-width="2.5" vector-effect="non-scaling-stroke"></line>
-    <line x1="${f(x2)}" x2="${f(x2)}" y1="5" y2="29" stroke="${color}" stroke-width="2.5" vector-effect="non-scaling-stroke"></line></g>`;
+    <path d="M${f(x1 + a)} 9 H${f(x2 - b)} a${b} 8 0 0 1 0 16 H${f(x1 + a)} a${a} 8 0 0 1 0 -16 Z" fill="${color}" fill-opacity="0.6" stroke="${color}" stroke-width="1.5" vector-effect="non-scaling-stroke"></path>
+    ${cut1 ? "" : cap(x1)}${cut2 ? "" : cap(x2)}</g>`;
+}
+// The ranges on a strip ({ x, sd, color, who }), and a line of text for each one past an end.
+function rangeMarks(i, ranges) {
+  const L = lineInfo(i), sides = ranges.map((r) => pastEnd(i, r.x, r.sd));
+  const both = sides.length === 2 && sides[0] && sides[0] === sides[1]; // two arrows at one end: one above the other
+  const marks = ranges.map((r, n) => {
+    if (!sides[n]) return rangeBand(i, r.x, r.sd, r.color);
+    const tip = sides[n] < 0 ? 2 : 598, back = tip - sides[n] * (both ? 11 : 16), cy = both ? 9 + n * 16 : 17, h = both ? 6 : 10;
+    return `<path d="M${back} ${cy - h} L${tip} ${cy} L${back} ${cy + h}" fill="none" stroke="${r.color || "var(--accent)"}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>`;
+  });
+  const notes = ranges.map((r, n) => (sides[n]
+    ? `<p class="muted small"><span aria-hidden="true">${sides[n] < 0 ? "←" : "→"}</span> ${esc(r.who)} is past the ${esc(sides[n] < 0 ? L.low : L.high)} end of this line.</p>` : ""));
+  return { marks: marks.reverse().join(""), notes: notes.join("") }; // the first range drawn on top
 }
 
-// The same range in words, for screen readers.
-function rangeText(L, pos, x, sd, whose) {
-  const [a, b] = rangeEnds(pos, x, sd, 6, 594).map((v) => pct((v - 6) / 588));
-  return `${whose} likely range: ${a} to ${b} of the way from ${esc(L.low)} to ${esc(L.high)}.`;
+// A range on the line in words, for screen readers; one past an end has its own text (rangeMarks).
+function rangeText(i, x, sd, whose) {
+  if (pastEnd(i, x, sd)) return "";
+  const L = lineInfo(i), from = scaleOf(i)(x - (sd || 0)), to = scaleOf(i)(x + (sd || 0));
+  const a = from < 0 ? `past the ${esc(L.low)} end` : pct(from), b = to > 1 ? `past the ${esc(L.high)} end` : pct(to);
+  return `<p class="visually-hidden">${whose} likely range: ${a} to ${b}, measured from ${esc(L.low)} to ${esc(L.high)}.</p>`;
 }
 
 // How much of the differences between ideologies line i covers, relative to the biggest line (0-1):
@@ -1065,17 +1091,16 @@ function showResults(shared = null) {
   const resultAxis = (i) => {
     const ax = describeAxis(model, i, QUESTIONS);
     const L = lineInfo(i);
-    const vals = drawnOn(model.ideologies, i).map((d) => d.scores[i]).concat(you[i]);
-    const scale = lineScale(vals);
-    const pos = (v) => 6 + scale(v) * 588;
+    const pos = stripPos(i);
+    const { marks, notes } = rangeMarks(i, [{ x: you[i], sd: youSpread[i], who: shared ? "Their range" : "Your range" }]);
     return `<div class="axis">
       <div class="axis-head"><h3>${lineTitle(L)}</h3>${weightBar(i)}</div>
       <svg viewBox="0 0 600 34" style="width:100%;height:auto;display:block" aria-hidden="true">
         <line x1="6" x2="594" y1="17" y2="17" stroke="var(--line)" stroke-width="2"></line>
         ${drawnOn(model.ideologies, i).map((d) => `<path d="${shapePath(styleOf(d).shape, pos(d.scores[i]), 17, 4)}" fill="${colorOf(d)}" opacity="0.45"><title>${esc(d.name)}</title></path>`).join("")}
-        ${rangeBand(pos, you[i], youSpread[i])}
+        ${marks}
       </svg>
-      <p class="visually-hidden">${rangeText(L, pos, you[i], youSpread[i], shared ? "Their" : "Your")}</p>
+      ${notes}${rangeText(i, you[i], youSpread[i], shared ? "Their" : "Your")}
       <details><summary>What divides the two sides?${L.unnamed ? "" : `<span class="visually-hidden"> ${esc(L.low)} and ${esc(L.high)}</span>`}</summary>
         ${lineSides(L, ax.cluster, !shared)}
       </details>
@@ -1515,15 +1540,42 @@ function shareCardAlt(result, shown = 3) {
   parts.push(`Also close: ${ranked.slice(1, 4).map((r) => `${r.name} ${pct(r.similarity)}`).join(", ")}.`);
   if (people.length > 1) parts.push(`Other similar people: ${people.slice(1).map((p) => `${p.name} ${pct(p.similarity)}`).join(", ")}.`);
   parts.push("Match percentages measure closeness on the dividing lines.");
-  parts.push(`Below that, the dividing lines, with ${result.subject ? `${result.subject.name}'s` : "your"} estimated range on each, and where ${top.name}${people.length ? ` and ${people[0].name} sit` : " sits"}.`);
+  parts.push(`Below that, the dividing lines, with ${result.subject ? `${result.subject.name}'s` : "your"} estimated range on each, and where ${top.name}${people.length ? ` and ${people[0].name} sit` : " sits"}.${cardPastAlt(result, CARD_LINES)}`);
   return parts.join(" ");
 }
 
 // The marks on a card's dividing lines, the same on both cards and in their keys: someone's range, the closest
 // ideology and the closest person.
-function cardRange(ctx, x1, x2, cy) {
-  ctx.fillStyle = CARD.accent; ctx.globalAlpha = 0.6; ctx.beginPath(); ctx.roundRect(x1, cy - 11, x2 - x1, 22, 11); ctx.fill();
+function cardRange(ctx, x1, x2, cy, cut1 = false, cut2 = false) {
+  const a = cut1 ? 0 : 11, b = cut2 ? 0 : 11; // flat where the track cuts the range off
+  ctx.fillStyle = CARD.accent; ctx.globalAlpha = 0.6; ctx.beginPath(); ctx.roundRect(x1, cy - 11, x2 - x1, 22, [a, b, b, a]); ctx.fill();
   ctx.globalAlpha = 1; ctx.strokeStyle = CARD.accent; ctx.lineWidth = 2.5; ctx.stroke();
+}
+// Marks past an end of the track, as arrows pointing off it, one above the other in the key's order (agreed with
+// Codex, 2027-01-01): an open one for the range, filled for the ideology, outlined for the person.
+function cardArrows(ctx, kinds, side, end, top, cy) {
+  kinds.forEach((kind, n) => {
+    const y = cy + (n - (kinds.length - 1) / 2) * 13, tip = end + side * 14, back = end + side * 3;
+    ctx.beginPath(); ctx.moveTo(back, y - 5); ctx.lineTo(tip, y); ctx.lineTo(back, y + 5);
+    ctx.lineJoin = ctx.lineCap = "round";
+    if (kind === "range") { ctx.strokeStyle = CARD.accent; ctx.lineWidth = 4; ctx.stroke(); }
+    else {
+      ctx.closePath(); ctx.fillStyle = kind === "top" ? cardColor(top) : CARD.surface; ctx.fill();
+      ctx.strokeStyle = kind === "top" ? cardColor(top) : CARD.point; ctx.lineWidth = 2; ctx.stroke();
+    }
+    ctx.lineJoin = "miter"; ctx.lineCap = "butt";
+  });
+}
+// The marks on line i in the key's order, each with the end it is past (pastEnd).
+const cardMarks = (i, { you, spread, ranked: [top] }, near) => [["range", pastEnd(i, you[i], spread[i])], ["top", pastEnd(i, top.scores[i])],
+  ...(near ? [["near", pastEnd(i, near[i])]] : [])];
+// Those past an end, in words, for the cards' alt text.
+function cardPastAlt(result, lines) {
+  const person = (result.people || [])[0], near = person && positions(model, person.profile);
+  const who = { range: result.subject ? `${result.subject.name}'s range` : "your range", top: result.ranked[0].name, near: person && person.name };
+  const parts = Array.from({ length: lines }, (_, i) => cardMarks(i, result, near).filter(([, side]) => side)
+    .map(([kind, side]) => `${who[kind]} (${lineInfo(i)[side < 0 ? "low" : "high"]})`)).flat();
+  return parts.length ? ` Arrows mark places past the end of a line: ${parts.join(", ")}.` : "";
 }
 // White-edged and smaller than the range is tall, so the range shows around it.
 function cardDot(ctx, top, x, cy) {
@@ -1537,10 +1589,9 @@ function cardDiamond(ctx, x, cy) {
 }
 
 // Dividing line i from x0 to x1, with its marks. `near`: the closest person's places, if any.
-function cardAxis(ctx, i, { you, spread, ranked: [top] }, near, x0, x1, cy) {
-  // The track reaches every ideology drawn, you and the closest person.
-  const scale = lineScale(drawnOn(model.ideologies, i).map((d) => d.scores[i]).concat(you[i], near ? near[i] : []));
-  const px = (v) => x0 + scale(v) * (x1 - x0);
+function cardAxis(ctx, i, result, near, x0, x1, cy) {
+  const { you, spread, ranked: [top] } = result, marks = cardMarks(i, result, near), past = Object.fromEntries(marks);
+  const px = (v) => x0 + scaleOf(i)(v) * (x1 - x0);
   // Bigger lines (more of the differences) get a thicker track; the biggest comes first.
   const track = 2 + 6 * lineWeight(i);
   ctx.strokeStyle = "rgba(23, 32, 43, 0.18)"; ctx.lineWidth = track; ctx.lineCap = "round";
@@ -1553,9 +1604,10 @@ function cardAxis(ctx, i, { you, spread, ranked: [top] }, near, x0, x1, cy) {
     const tx = x0 + f * (x1 - x0);
     ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(tx, cy - h); ctx.lineTo(tx, cy + h); ctx.stroke();
   });
-  cardRange(ctx, ...rangeEnds(px, you[i], spread[i], x0, x1), cy);
-  if (near) cardDiamond(ctx, px(near[i]), cy);
-  cardDot(ctx, top, px(top.scores[i]), cy);
+  if (!past.range) { const r = rangeEnds(px, you[i], spread[i], x0, x1); cardRange(ctx, r.x1, r.x2, cy, r.cut1, r.cut2); }
+  if (near && !past.near) cardDiamond(ctx, px(near[i]), cy);
+  if (!past.top) cardDot(ctx, top, px(top.scores[i]), cy);
+  for (const side of [-1, 1]) cardArrows(ctx, marks.filter(([, at]) => at === side).map(([kind]) => kind), side, side < 0 ? x0 : x1, top, cy);
 }
 
 // A white box for one section of a card.
@@ -1841,7 +1893,7 @@ function detailedCardAlt(result) {
   const { ranked } = result, oppositePerson = furthestPerson(result), far = ranked.at(-1), n = detailedApart(result).length;
   return `${shareCardAlt(result, 4).replace(/ Below that, .*$/, "")} ` +
     `Furthest away: ${far.name} ${pct(far.similarity)}${oppositePerson ? `, ${oppositePerson.name} ${pct(oppositePerson.similarity)}` : ""}. ` +
-    `Below that, your estimated range on ${REAL_LINES} dividing lines, and where ${ranked[0].name}${result.people.length ? ` and ${result.people[0].name} sit` : " sits"}${n ? `, and ${n} answers that set you apart` : ""}.`;
+    `Below that, your estimated range on ${REAL_LINES} dividing lines, and where ${ranked[0].name}${result.people.length ? ` and ${result.people[0].name} sit` : " sits"}${n ? `, and ${n} answers that set you apart` : ""}.${cardPastAlt(result, REAL_LINES)}`;
 }
 
 // The answers whose side under half of both ideologies and people are on, at most `n`, lowest total of the two shares
@@ -1990,8 +2042,8 @@ async function drawDetailedCard(canvas, result, site = `${location.host}${locati
   };
   Array.from({ length: REAL_LINES }, (_, i) => i).forEach((i, k) => {
     const x = PAD + IN + Math.floor(k / perCol) * (inner + 36), cy = linesY + 102 + (k % perCol) * LINE_H;
-    const x0 = x + END_W + 16, x1 = x + inner - END_W - 16, L = lineInfo(i);
-    endName(L.low, x0 - 16, cy, "right"); endName(L.high, x1 + 16, cy, "left");
+    const x0 = x + END_W + 22, x1 = x + inner - END_W - 22, L = lineInfo(i);
+    endName(L.low, x0 - 22, cy, "right"); endName(L.high, x1 + 22, cy, "left");
     cardAxis(ctx, i, result, near, x0, x1, cy);
   });
 
@@ -2400,31 +2452,17 @@ const onModel = (profile) => profile.slice(0, QUESTIONS.length);
 function lineStrips(scores, { selfId = null, other = null, spread = null, otherSpread = null, name = "", otherName = "" } = {}) {
   const strip = (i) => {
     const L = lineInfo(i);
-    const vals = drawnOn(model.ideologies, i).map((d) => d.scores[i]).concat([[scores, spread], [other, otherSpread]].flatMap(([s, bars]) => (s && (!bars || drawable(bars, i)) ? [s[i]] : [])));
-    const scale = lineScale(vals);
-    const pos = (v) => 6 + scale(v) * 588;
-    // A range wholly past the track's end is an arrow there: squeezed in, it would look like a precise place.
-    const past = (s, bars) => {
-      if (!bars) return 0;
-      const [a, b] = [scale(s[i] - bars[i]), scale(s[i] + bars[i])];
-      return a === b && a === 0 ? -1 : a === b && a === 1 ? 1 : 0;
-    };
-    const band = (s, bars, color = "var(--accent)") => {
-      const side = past(s, bars);
-      if (!side) return rangeBand(pos, s[i], bars ? bars[i] : 0, color);
-      const tip = side < 0 ? 1 : 599, back = tip - side * 20;
-      return `<path d="M${back} 5 L${tip} 17 L${back} 29" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>`;
-    };
-    const beyond = [[scores, spread, name], [other, otherSpread, otherName]].filter(([s]) => s).map(([s, bars, n]) => [past(s, bars), n]).filter(([side]) => side);
+    const pos = stripPos(i);
+    const { marks, notes } = rangeMarks(i, [[scores, spread, name, "var(--accent)"], [other, otherSpread, otherName, "var(--accent-2)"]]
+      .filter(([s]) => s).map(([s, bars, who, color]) => ({ x: s[i], sd: bars ? bars[i] : 0, who: who === "You" ? "Your range" : `${who}'s range`, color })));
     return `<div class="axis">
       <div class="axis-head"><h3>${lineTitle(L)}</h3>${weightBar(i)}</div>
       <svg viewBox="0 0 600 34" style="width:100%;height:auto;display:block" aria-hidden="true">
         <line x1="6" x2="594" y1="17" y2="17" stroke="var(--line)" stroke-width="2"></line>
         ${drawnOn(model.ideologies, i).filter((d) => d.id !== selfId).map((d) => `<path d="${shapePath(styleOf(d).shape, pos(d.scores[i]), 17, 4)}" fill="${colorOf(d)}" opacity="0.35"><title>${esc(d.name)}</title></path>`).join("")}
-        ${other ? band(other, otherSpread, "var(--accent-2)") : ""}
-        ${band(scores, spread)}
+        ${marks}
       </svg>
-      ${beyond.map(([side, n]) => `<p class="muted small">${side < 0 ? "←" : "→"} ${esc(n)}: past this end of the line, but too uncertain to say how far.</p>`).join("")}
+      ${notes}
       <details><summary>What divides the two sides?${L.unnamed ? "" : `<span class="visually-hidden"> ${esc(L.low)} and ${esc(L.high)}</span>`}</summary>${lineSides(L, describeAxis(model, i, QUESTIONS).cluster)}</details>
     </div>`;
   };
