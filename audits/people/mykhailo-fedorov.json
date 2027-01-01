@@ -23,14 +23,6 @@
       "url": "https://www.tectonicdefense.com/a-qa-with-mykhailo-fedorov-ukraines-fmr-defense-minister/"
     },
     {
-      "id": "s4",
-      "kind": "primary",
-      "evidence": "action",
-      "title": "Ministry of Defence of Ukraine: Starlink terminals on the whitelist remain operational, while russian terminals have already been blocked (5 February 2026)",
-      "author": "Ministry of Defence of Ukraine",
-      "url": "https://mod.gov.ua/en/news/starlink-terminals-on-the-whitelist-remain-operational-while-russian-terminals-have-already-been-blocked"
-    },
-    {
       "id": "s5",
       "kind": "primary",
       "evidence": "action",
@@ -127,7 +119,7 @@
     "communal-electorates": {"value":null,"sources":[],"rationale":""},
     "competition-drives-progress": {"value":null,"sources":[],"rationale":""},
     "confederal-coordination": {"value":null,"sources":[],"rationale":""},
-    "conscription": {"value":1,"rationale":"As defence minister he treated mobilisation as the means by which people enter the military: \"Mobilisation is just one stage in that funnel – it's simply a process by which people enter the military,\" and he sought to reform its conditions rather than end it.","sources":["s1"]},
+    "conscription": {"value":1,"sources":["s1"],"rationale":"As defence minister he described mobilisation as simply a process by which people enter the military, and said he was confident its reform will continue, backing its continuation as the means of manning the army."},
     "consent-of-governed": {"value":null,"sources":[],"rationale":""},
     "constituent-assembly": {"value":null,"sources":[],"rationale":""},
     "constitution-recognises-indigenous-nations": {"value":null,"sources":[],"rationale":""},
@@ -378,7 +370,7 @@
     "never-kill-self-defence": {"value":null,"sources":[],"rationale":""},
     "night-watchman-state": {"value":null,"sources":[],"rationale":""},
     "no-bailouts": {"value":null,"sources":[],"rationale":""},
-    "no-business-privileges": {"value":2,"rationale":"As defence minister he moved procurement to competitive tenders, and the ministry said \"the rules remain the same for all manufacturers\" while the competition saved 16% on the largest artillery-round contract.","sources":["s5"]},
+    "no-business-privileges": {"value":1,"sources":["s5"],"rationale":"The notice says procurement is being scaled up to competitive tenders so that the rules remain the same for all manufacturers, and that competition saved 16% on one large artillery-round contract. The wider switch to tenders is stated as a future phase, so the evidence is a procurement practice rather than a forceful general stance."},
     "no-central-bank": {"value":null,"sources":[],"rationale":""},
     "no-denominational-politics": {"value":null,"sources":[],"rationale":""},
     "no-duty-to-obey": {"value":null,"sources":[],"rationale":""},
@@ -524,7 +516,7 @@
     "restrict-indigenous-settlement": {"value":null,"sources":[],"rationale":""},
     "restrict-private-adult-pornography-access": {"value":null,"sources":[],"rationale":""},
     "restrict-strikes-picketing": {"value":null,"sources":[],"rationale":""},
-    "restrict-technology-exports-to-rivals": {"value":2,"rationale":"As minister he announced the Starlink whitelist verification, and the ministry's notice says \"russian terminals have been blocked\", restricting Russian use of a foreign technology service.","sources":["s4"]},
+    "restrict-technology-exports-to-rivals": {"value":null,"sources":[],"rationale":""},
     "restructure-world-economy": {"value":null,"sources":[],"rationale":""},
     "results-over-ideology": {"value":null,"sources":[],"rationale":""},
     "return-lost-territory": {"value":null,"sources":[],"rationale":""},
@@ -671,5 +663,15 @@
     "youth-equal-civil-rights": {"value":null,"sources":[],"rationale":""}
   },
   "summary": "Ukrainian technocrat who built the state digital-services system (Diia) as minister from 2019 and then served as defence minister from January to July 2026. In his own words he stresses technology, competitive procurement and transparency, and he has called for preparing elections during the war. His record is mostly on digital government, wartime technology and defence procurement; positions outside those areas are largely unrecorded.",
-  "role": "Ukrainian minister of digital transformation (2019–2025) and minister of defence (January–July 2026)"
+  "role": "Ukrainian minister of digital transformation (2019–2025) and minister of defence (January–July 2026)",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 2,
+      "nulled": 1
+    }
+  ]
 }
