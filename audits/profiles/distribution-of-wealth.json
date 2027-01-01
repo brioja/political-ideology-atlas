@@ -23,14 +23,6 @@
       "usedFor": "Ely's recommendation of inheritance taxation to pay compensation when property is expropriated for socially beneficial change."
     },
     {
-      "id": "s3",
-      "kind": "scholarly",
-      "title": "The distribution of wealth",
-      "author": "John R. Commons (1893)",
-      "url": "https://archive.org/details/distributionwea00commgoog",
-      "usedFor": "Commons's listing of taxes on land values, franchises and inheritances among the means by which permanent monopoly profits could be appropriated, and his description of public ownership of all goods."
-    },
-    {
       "id": "s4",
       "kind": "scholarly",
       "title": "The principles of wealth distribution",
@@ -262,7 +254,7 @@
     "immigrants-learn-language": {"value":null,"sources":[],"rationale":""},
     "immigration-favours-shared-culture": {"value":null,"sources":[],"rationale":""},
     "in-work-tax-credits": {"value":null,"sources":[],"rationale":""},
-    "income-for-work-not-ownership": {"value":1,"rationale":"Thompson holds that people who supplied land, tools or food, but did no work, should not take a share of the labourer's produce: they \"have pressed round him and demanded a share in the produce of his labor.\" This sets labour's product against income from ownership, though Thompson does not use the phrase \"useful work\".","sources":["s1"]},
+    "income-for-work-not-ownership": {"value":1,"sources":["s1"],"rationale":"Thompson says possessions are reconcilable with impartial security only where industry has acquired them. Those who supplied none of land, materials, tools or food, and so own without working, demand a share of the labourer's produce. Suppliers are not said to lack a right to compensation, so the old rationale's claim that suppliers should not share is wrong."},
     "independence-needs-economic-change": {"value":null,"sources":[],"rationale":""},
     "independent-nuclear-deterrent": {"value":null,"sources":[],"rationale":""},
     "independent-unions": {"value":null,"sources":[],"rationale":""},
@@ -430,7 +422,7 @@
     "priority-to-poor": {"value":null,"sources":[],"rationale":""},
     "private-courts-defense": {"value":null,"sources":[],"rationale":""},
     "production-for-use": {"value":null,"sources":[],"rationale":""},
-    "profit-exploitation": {"value":1,"rationale":"The same passage describes profit-type income from owners who supplied tools and materials as a claim on the produce of the worker's labour: \"have pressed round him and demanded a share in the produce of his labor.\" Thompson does not use the word \"exploitation\", so this is a moderate answer.","sources":["s1"]},
+    "profit-exploitation": {"value":0,"sources":["s1"],"rationale":"Thompson condemns taking part of a labourer's produce without an equivalent, but treats those who made the tools and supplied land or food as needing the same security, with capitalists' compensation to be considered later. The two passages lean opposite ways on whether profit from owning businesses is exploitation. The old rationale's claim about owners who supplied tools misreads the text."},
     "prohibit-child-medical-transition": {"value":null,"sources":[],"rationale":""},
     "promote-democracy-abroad": {"value":null,"sources":[],"rationale":""},
     "promote-ethnic-return-migration": {"value":null,"sources":[],"rationale":""},
@@ -439,12 +431,12 @@
     "property-franchise": {"value":null,"sources":[],"rationale":""},
     "property-fundamental": {"value":-1,"rationale":"Ely treats property as a social institution that can be changed for social benefit: \"if the change in the form of property is really beneficial\" there is no loss to society, and \"otherwise we have no valid ground for expropriation\" (pp. 505-506).","sources":["s2"]},
     "property-sabotage-justified": {"value":null,"sources":[],"rationale":""},
-    "property-serves-common-good": {"value":1,"rationale":"Ely holds that a change to property is justified only by its social benefit: \"otherwise we have no valid ground for expropriation\" (pp. 505-506, \"Transformation of Property\"); this is a justification for changing property, not a general claim that all property must serve the common good.","sources":["s2"]},
+    "property-serves-common-good": {"value":2,"sources":["s2"],"rationale":"Ely states that the essential purpose of all private property is the general welfare, and that the true test of rights is utilitarianism in the highest sense. That is a central, explicit claim of the text, so it supports a stronger agreement than the previous answer."},
     "proportional-representation": {"value":null,"sources":[],"rationale":""},
     "protect-kin-minorities": {"value":null,"sources":[],"rationale":""},
     "public-access-to-information": {"value":null,"sources":[],"rationale":""},
     "public-money-creation": {"value":null,"sources":[],"rationale":""},
-    "public-ownership": {"value":0,"rationale":"Documented split. Ely treats taking railways into public ownership as legitimate when it is socially beneficial: \"if the change in the form of property is really beneficial\" and \"it must be that it is socially beneficial\" (on whether to nationalise the railways). Commons argues against public ownership of all economic goods: all proprietors would become \"salaried employes of government.\"","sources":["s2","s3"]},
+    "public-ownership": {"value":0,"sources":["s2"],"rationale":"Ely accepts nationalising the railways if the change is socially beneficial, but doubts that a socialist regime would succeed, since governments have often failed in efficiency. Commons's passage on full public ownership describes its effects, and does not argue against it."},
     "public-service-media": {"value":null,"sources":[],"rationale":""},
     "publish-international-agreements": {"value":null,"sources":[],"rationale":""},
     "punish-blasphemy": {"value":null,"sources":[],"rationale":""},
@@ -712,6 +704,16 @@
           "where": "profit-sharing worked example (p. 75-76, line 3364)"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 10,
+      "changed": 4,
+      "nulled": 0
     }
   ]
 }
