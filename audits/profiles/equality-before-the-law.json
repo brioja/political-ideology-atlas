@@ -37,21 +37,13 @@
       "author": "Murphy, Larry George",
       "url": "https://archive.org/details/bim_early-english-books-1641-1700_larry-george-murphy_1973_ia40330112-55",
       "usedFor": "The struggle for equality before the law in California, including the opposition to legally enforced school segregation."
-    },
-    {
-      "id": "s5",
-      "kind": "primary",
-      "title": "Imperial democracy: a study of the relation of government by the people, equality before the law, and other tenets of democracy (1899)",
-      "author": "Jordan, David Starr",
-      "url": "https://archive.org/details/imperialdemocrac00jordrich",
-      "usedFor": "Equality before the law as a tenet of democracy; the aristocracy and imperial rule described as inequality before the law."
     }
   ],
   "answers": {
     "abolish-armed-forces": {"value":null,"sources":[],"rationale":""},
     "abolish-central-banks": {"value":null,"sources":[],"rationale":""},
     "abolish-division-of-labor": {"value":null,"sources":[],"rationale":""},
-    "abolish-hereditary-privilege": {"value":1,"rationale":"Jordan lists \"the rule of the aristocracy, inequality before the law\" among the ills the founders fled (s5), and says the British government \"rests on a foundation of inequality. Its rewards are titles of nobility\" (s5); he does not call for abolition in terms.","sources":["s5"]},
+    "abolish-hereditary-privilege": {"value":null,"sources":[],"rationale":""},
     "abolish-income-tax": {"value":null,"sources":[],"rationale":""},
     "abolish-ip": {"value":null,"sources":[],"rationale":""},
     "abolish-legal-marriage": {"value":null,"sources":[],"rationale":""},
@@ -472,7 +464,7 @@
     "racial-group-interests": {"value":null,"sources":[],"rationale":""},
     "racial-oppression-before-sexism": {"value":null,"sources":[],"rationale":""},
     "racial-pride": {"value":null,"sources":[],"rationale":""},
-    "racial-segregation-law": {"value":-1,"rationale":"Murphy's account of California's school law says it \"locked into law the Segregated school without even the stipulation of separate but equal\" (s4), a legal segregation the struggle for equality before the law opposed; the source speaks to schools only, not all public life.","sources":["s4"]},
+    "racial-segregation-law": {"value":-2,"sources":["s4"],"rationale":"Murphy reports the memorial of the National Civil Rights Convention asking Congress to guarantee equal accommodations in public transit, hotels and public places, so the opposition covers public life beyond schools; the book also says the law locked the segregated school into law without the separate-but-equal stipulation."},
     "racial-superiority": {"value":null,"sources":[],"rationale":""},
     "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
     "raise-minimum-wage": {"value":null,"sources":[],"rationale":""},
@@ -703,6 +695,16 @@
           "where": "conclusion, lines 162-163 of the saved text"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 6,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
