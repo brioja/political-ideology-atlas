@@ -184,7 +184,7 @@
     "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
     "end-racial-preferences": {"value":null,"sources":[],"rationale":""},
     "entrenched-bill-of-rights": {"value":-2,"rationale":"Dicey holds that \"a sovereign power cannot, while retaining its sovereign character, restrict its own powers by any particular enactment\" (Part I, pp. 79-80). The UK Parliament's account says \"no Parliament can pass laws that future Parliaments cannot change.\"","sources":["s2","s3"]},
-    "enumerated-powers-only": {"value":-2,"rationale":"Dicey describes a supreme legislature as \"a body which can make or unmake every law; and which, therefore, cannot be bound by any law\" (Part I, pp. 83-84), so the national legislature is not limited to powers a constitution enumerates.","sources":["s2"]},
+    "enumerated-powers-only": {"value":0,"sources":["s2"],"rationale":"Dicey says a supreme legislature cannot be bound by any law, but also that the rule of law excludes wide discretionary authority on the part of government and that Englishmen are ruled by law alone. The sources lean both ways on whether government is limited to what law grants it."},
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
     "equal-moral-worth": {"value":null,"sources":[],"rationale":""},
@@ -535,7 +535,7 @@
     "self-ownership": {"value":null,"sources":[],"rationale":""},
     "self-reliance-over-aid": {"value":null,"sources":[],"rationale":""},
     "separate-church-state": {"value":null,"sources":[],"rationale":""},
-    "separated-powers": {"value":-1,"rationale":"Dicey says Montesquieu \"misunderstood on this point the principles and practice of the English constitution\" in his account of separated powers (Part II, pp. 341-342). The UK Parliament describes Parliament as \"the supreme legal authority in the UK\" over the courts and government.","sources":["s2","s3"]},
+    "separated-powers": {"value":-1,"sources":["s2","s3"],"rationale":"Dicey says Montesquieu misunderstood the English constitution and that the separation-of-powers doctrine was exaggerated and misapplied. The UK Parliament says courts cannot overrule Parliament's legislation; it does not address separation of powers."},
     "settler-state-colonial": {"value":null,"sources":[],"rationale":""},
     "sex-ed-in-schools": {"value":null,"sources":[],"rationale":""},
     "sex-socially-constructed": {"value":null,"sources":[],"rationale":""},
@@ -687,6 +687,16 @@
       "title": "Parliamentary Sovereignty and the Commonwealth, by Geoffrey Marshall (1957, archive.org)",
       "url": "https://archive.org/details/dli.ernet.507383",
       "note": "A scholarly study of the doctrine's institutional and analytical features and its Commonwealth applications."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
