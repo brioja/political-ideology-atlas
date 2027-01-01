@@ -158,7 +158,7 @@
     "armed-group-creates-revolution": {"value":null,"rationale":"","sources":[]},
     "armed-resistance-to-occupation": {"value":null,"rationale":"","sources":[]},
     "arms-reduction": {"value":null,"rationale":"","sources":[]},
-    "assimilate-immigrants": {"value":-1,"rationale":"The source criticises pressure to assimilate: deficit narratives \"get used to justify inequality and forced assimilation of students of color into dominant, white, class-privileged culture.\" The statement concerns immigrants, so the answer is a milder -1.","sources":["s9"]},
+    "assimilate-immigrants": {"value":null,"sources":[],"rationale":""},
     "assisted-dying": {"value":null,"rationale":"","sources":[]},
     "automate-paid-work": {"value":null,"rationale":"","sources":[]},
     "automation-leaves-most-without-work": {"value":null,"rationale":"","sources":[]},
@@ -359,7 +359,7 @@
     "indigenous-political-leadership": {"value":null,"rationale":"","sources":[]},
     "indirect-election": {"value":null,"rationale":"","sources":[]},
     "individual-pension-accounts": {"value":null,"rationale":"","sources":[]},
-    "individual-rights-only": {"value":-1,"rationale":"A CRT library-studies source refers to Black and Indigenous people who protested \"against state infringement on their collective rights,\" which treats groups as holding rights.","sources":["s9"]},
+    "individual-rights-only": {"value":null,"sources":[],"rationale":""},
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
@@ -370,7 +370,7 @@
     "internal-colonialism": {"value":null,"rationale":"","sources":[]},
     "international-criminal-courts": {"value":null,"rationale":"","sources":[]},
     "internet-shutdowns": {"value":null,"rationale":"","sources":[]},
-    "intersecting-oppressions": {"value":2,"rationale":"Intersectionality and anti-essentialism are listed as defining CRT themes: people have overlapping identities and loyalties and oppressions can interact; Ladson-Billings & Tate say class and gender \"intersect race\" and must be analysed with it.","sources":["s2","s6"]},
+    "intersecting-oppressions": {"value":1,"sources":["s2","s6"],"rationale":"The sources list intersectionality as a CRT theme, describing overlapping identities and class and gender intersecting race; they do not state that overlapping oppressions must be addressed together, so 1 rather than 2."},
     "intervene-in-bloc": {"value":null,"rationale":"","sources":[]},
     "islam-incompatible": {"value":null,"rationale":"","sources":[]},
     "jewish-state-israel": {"value":null,"rationale":"","sources":[]},
@@ -544,9 +544,9 @@
     "racial-group-interests": {"value":null,"rationale":"","sources":[]},
     "racial-oppression-before-sexism": {"value":null,"rationale":"","sources":[]},
     "racial-pride": {"value":null,"rationale":"","sources":[]},
-    "racial-segregation-law": {"value":-2,"rationale":"CRT texts reject segregation: Hallmark notes \"Today more African Americans attend segregated schools than they did when Brown v. Board of Education was de-\" and a library-studies CRT source argues for \"the need for critical race frameworks as a deconstruction tool of White Supremacy and segregation.\"","sources":["s2","s9"]},
+    "racial-segregation-law": {"value":-2,"sources":["s9"],"rationale":"The source states that CRT is to be used to fight White Supremacy and contemporary segregation, which opposes segregation; the Hallmark passage cited before is a discussion question, not a statement of position."},
     "racial-superiority": {"value":-2,"rationale":"Britannica defines CRT on the premise that race is \"not a natural, biologically grounded feature of physically distinct subgroups of human beings but a socially constructed (culturally invented) category\". Knowledge Justice states that \"Race is a construction of our society, not one that exists biologically\", so inherent racial superiority is rejected.","sources":["s7","s9"]},
-    "racism-not-main-obstacle": {"value":-2,"rationale":"Racism is held to be ordinary, endemic and \"continues to blight lives\"; Ladson-Billings & Tate state their first proposition: \"Race continues to be a significant factor in determining inequity in the United States\", and explain school inequity by institutional and structural racism.","sources":["s2","s6"]},
+    "racism-not-main-obstacle": {"value":0,"sources":["s2"],"rationale":"Delgado and Stefancic set out material and cultural (racist) explanations of racial inequity and state a middle ground in which both operate together, so they do not say a non-racial barrier now outweighs racism."},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
     "reason-over-faith": {"value":null,"rationale":"","sources":[]},
     "recall-officials": {"value":null,"rationale":"","sources":[]},
@@ -798,6 +798,16 @@
           "how": "cite or review the book (s6 footnotes, s11 notes) without naming the movement, so it is not given as a key work"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 13,
+      "changed": 3,
+      "nulled": 2
     }
   ]
 }
