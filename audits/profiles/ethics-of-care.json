@@ -179,7 +179,7 @@
     "customary-chiefs-lawmaking": {"value":null,"sources":[],"rationale":""},
     "cut-consumption-tax": {"value":null,"sources":[],"rationale":""},
     "death-penalty": {"value":null,"sources":[],"rationale":""},
-    "decent-living-guarantee": {"value":1,"rationale":"The Springer review presents the welfare state as the framework for a caring democracy in which \"all citizens can live a decent, fulfilling, and included life\" (review, p. S12-S13, Urban and Ward volume). Stated as the framework rather than a guarantee, so +1.","sources":["s3"]},
+    "decent-living-guarantee": {"value":1,"sources":["s3"],"rationale":"The review says the welfare state is the framework for a caring democracy in which all citizens can live a decent, fulfilling and included life (p. S14), and reports Brugère recommending the welfare state as the most promising framework for a decent life. The stated value is kept; the page is S14, not S12-S13."},
     "decide-locally": {"value":null,"sources":[],"rationale":""},
     "defeat-communism": {"value":null,"sources":[],"rationale":""},
     "defeat-own-government-war": {"value":null,"sources":[],"rationale":""},
@@ -298,7 +298,7 @@
     "human-caused-global-warming": {"value":null,"sources":[],"rationale":""},
     "human-decline-since-golden-age": {"value":null,"sources":[],"rationale":""},
     "human-enhancement": {"value":null,"sources":[],"rationale":""},
-    "humans-entitled-to-use-animals": {"value":-1,"rationale":"IEP says care ethics gives a \"preferable foundation for grounding moral obligations to animals\" and that Kheel calls for \"a more stringent obligation to care for animals\"; Engster says \"the vast majority of animals live under atrocious conditions that care ethics renounces,\" though it does not require vegetarianism for humanely treated animals.","sources":["s1"]},
+    "humans-entitled-to-use-animals": {"value":0,"sources":["s1"],"rationale":"The IEP reports Engster and Noddings holding that neither veganism nor vegetarianism is required and that humans have no obligation to care for a stray rat, which lean toward permitted use, while Kheel develops a more stringent obligation to care for animals, which leans against it. The passages lean opposite ways, so the answer is 0."},
     "husband-greater-divorce-right": {"value":null,"sources":[],"rationale":""},
     "immigrants-learn-language": {"value":null,"sources":[],"rationale":""},
     "immigration-favours-shared-culture": {"value":null,"sources":[],"rationale":""},
@@ -323,7 +323,7 @@
     "internal-colonialism": {"value":null,"sources":[],"rationale":""},
     "international-criminal-courts": {"value":null,"sources":[],"rationale":""},
     "internet-shutdowns": {"value":null,"sources":[],"rationale":""},
-    "intersecting-oppressions": {"value":1,"rationale":"The Springer review says that \"there is a lot to learn from intersectional theory\" for a more caring democracy, and that care ethics must engage critical race studies and postcolonialism (review, p. S10). Supports addressing overlapping oppressions together, though the review calls this a lesson rather than a rule.","sources":["s3"]},
+    "intersecting-oppressions": {"value":1,"sources":["s3"],"rationale":"The review says there is a lot to learn from intersectional theory, critical race studies and postcolonialism for a more caring democracy (p. S10), and that none of the chapters deeply engage with critical race studies and postcolonial theory (p. S14). The stated value is kept; the rationale's 'must engage' overstated the first passage."},
     "intervene-in-bloc": {"value":null,"sources":[],"rationale":""},
     "islam-incompatible": {"value":null,"sources":[],"rationale":""},
     "jewish-state-israel": {"value":null,"sources":[],"rationale":""},
@@ -651,11 +651,11 @@
     "unions-good": {"value":null,"sources":[],"rationale":""},
     "unions-run-economy": {"value":null,"sources":[],"rationale":""},
     "universal-healthcare": {"value":1,"rationale":"Engster's political theory, which the IEP calls the most comprehensive in care ethics, holds governments responsible for providing health care, and the care movement it describes calls for universal health care.","sources":["s1"]},
-    "universal-morality": {"value":1,"rationale":"Britannica says that in suggesting \"caring is a universal human attribute\", Noddings asserted that caring relations are \"ethically basic to humans\" (Britannica, \"ethics of care\" entry, Noddings section). The IEP says care ethicists \"resist subjectivism and moral relativism\" (section 2). Weak, so +1.","sources":["s2","s1"]},
+    "universal-morality": {"value":1,"sources":["s2","s1"],"rationale":"Britannica says Noddings took caring to be a universal human attribute, making caring relations ethically basic to humans. The IEP says care ethicists resist subjectivism and moral relativism (section 3, on ambiguity). The stated value is kept; the IEP section is 3, not 2."},
     "universal-suffrage": {"value":null,"sources":[],"rationale":""},
     "unjust-law-not-binding": {"value":null,"sources":[],"rationale":""},
     "unlimited-reelection": {"value":null,"sources":[],"rationale":""},
-    "unpaid-domestic-work-exploitation": {"value":1,"rationale":"The IEP reports Bubeck adapting Marxist arguments to show the social necessity and current exploitation of the work of care, which Tronto and others describe as mostly done by women.","sources":["s1"]},
+    "unpaid-domestic-work-exploitation": {"value":1,"sources":["s1"],"rationale":"The IEP reports Bubeck adapting Marxist arguments to establish the social necessity and current exploitation of the work of care, and Tronto's account of women and other minorities performing care work in ways that benefit the social elite. The stated value is kept; the IEP does not say 'mostly done by women'."},
     "unreligious-rulers-fought": {"value":null,"sources":[],"rationale":""},
     "vanguard-party": {"value":null,"sources":[],"rationale":""},
     "voluntary-union-payments-at-work": {"value":null,"sources":[],"rationale":""},
@@ -726,6 +726,16 @@
           "quote": "the emergence of care ethics as a distinct moral theory is most often attributed to the works of psychologist Carol Gilligan and philosopher Nel Noddings in the mid-1980s"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 18,
+      "changed": 5,
+      "nulled": 0
     }
   ]
 }
