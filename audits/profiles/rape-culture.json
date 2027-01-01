@@ -199,8 +199,8 @@
     "ethnic-nation": {"value":null,"sources":[],"rationale":""},
     "ethnicity-statistics": {"value":null,"sources":[],"rationale":""},
     "every-country-ready-for-democracy": {"value":null,"sources":[],"rationale":""},
-    "evolved-behavioural-sex-differences": {"value":-1,"rationale":"Nicholls says gender differences are learned beliefs: \"We learn early to see gender identities as differences, and to believe that these differences are naturally occurring\". Evolution is not addressed directly.","sources":["s1"]},
-    "exclude-trans-women-women-only-spaces": {"value":-1,"rationale":"Nicholls quotes Ahmed with approval: \"antitrans stance is an antifeminist stance\". The statement concerns women-only spaces, which the source does not address directly.","sources":["s1"]},
+    "evolved-behavioural-sex-differences": {"value":null,"sources":[],"rationale":""},
+    "exclude-trans-women-women-only-spaces": {"value":null,"sources":[],"rationale":""},
     "existential-risk-priority": {"value":null,"sources":[],"rationale":""},
     "exit-over-voice": {"value":null,"sources":[],"rationale":""},
     "expand-fossil-fuels": {"value":null,"sources":[],"rationale":""},
@@ -454,7 +454,7 @@
     "racial-community-economic-control": {"value":null,"sources":[],"rationale":""},
     "racial-franchise": {"value":null,"sources":[],"rationale":""},
     "racial-group-interests": {"value":null,"sources":[],"rationale":""},
-    "racial-oppression-before-sexism": {"value":-1,"rationale":"Nicholls rejects ranking sexism as the root: \"The thesis that sexism is the foundation of violence has two implications we should reject out of hand\", and stresses \"it is the interlocking of all these forces\" for the harms to indigenous women.","sources":["s1"]},
+    "racial-oppression-before-sexism": {"value":null,"sources":[],"rationale":""},
     "racial-pride": {"value":null,"sources":[],"rationale":""},
     "racial-segregation-law": {"value":null,"sources":[],"rationale":""},
     "racial-superiority": {"value":null,"sources":[],"rationale":""},
@@ -538,7 +538,7 @@
     "separated-powers": {"value":null,"sources":[],"rationale":""},
     "settler-state-colonial": {"value":null,"sources":[],"rationale":""},
     "sex-ed-in-schools": {"value":null,"sources":[],"rationale":""},
-    "sex-socially-constructed": {"value":-1,"rationale":"Hayes uses \"male and female (which are biological terms)\" as the contrast to gender, which it calls \"a social construction\"; sex is thus treated as biological, not socially constructed. Stated only in a terminology note, so -1.","sources":["s3"]},
+    "sex-socially-constructed": {"value":0,"sources":["s3"],"rationale":"Hayes says how sex is socially constructed shapes and normalizes rape culture, yet elsewhere calls male and female biological terms; the two passages lean opposite ways, so 0."},
     "shared-human-nature": {"value":null,"sources":[],"rationale":""},
     "shared-marital-authority": {"value":null,"sources":[],"rationale":""},
     "shared-state-rival-peoples": {"value":null,"sources":[],"rationale":""},
@@ -625,7 +625,7 @@
     "widespread-small-property": {"value":null,"sources":[],"rationale":""},
     "wife-divorce-without-consent": {"value":null,"sources":[],"rationale":""},
     "withdraw-from-politics": {"value":null,"sources":[],"rationale":""},
-    "women-distinct-values": {"value":-1,"rationale":"Nicholls rejects a naturally peace-prone woman: \"Neither is it the case that women are any more naturally desirous of, or even necessarily more socio-culturally inclined to, peace than are men\". The statement is about compassion, so this is a near match, not the same claim.","sources":["s1"]},
+    "women-distinct-values": {"value":null,"sources":[],"rationale":""},
     "women-equality-needs-economic-change": {"value":null,"sources":[],"rationale":""},
     "women-in-religious-leadership": {"value":null,"sources":[],"rationale":""},
     "women-must-cover": {"value":null,"sources":[],"rationale":""},
@@ -794,6 +794,16 @@
           "where": "preview, Chapter 6 introduction (p.12-13)"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 5,
+      "changed": 1,
+      "nulled": 4
     }
   ]
 }
