@@ -179,7 +179,7 @@
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
     "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
-    "end-colonial-rule": {"value":1,"rationale":"Dunbar-Ortiz says \"There can be no separation between restitution of lands and self-determination for Indigenous Peoples.\" This supports self-determination for colonised Indigenous peoples but does not address colonised peoples in general, so +1.","sources":["s1"]},
+    "end-colonial-rule": {"value":1,"sources":["s2","s1"],"rationale":"Dunbar-Ortiz's introduction says that in the era of worldwide decolonization, neocolonialist methods signal victory for the colonized; in the interview she says there can be no separation between restitution of lands and self-determination for Indigenous Peoples."},
     "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
     "end-racial-preferences": {"value":null,"sources":[],"rationale":""},
     "entrenched-bill-of-rights": {"value":null,"sources":[],"rationale":""},
@@ -412,11 +412,11 @@
     "population-causes-poverty": {"value":null,"sources":[],"rationale":""},
     "population-transfer": {"value":null,"sources":[],"rationale":""},
     "positive-liberty": {"value":null,"sources":[],"rationale":""},
-    "power-shapes-accepted-knowledge": {"value":1,"rationale":"Dunbar-Ortiz writes: \"For this scheme to work-and affirm US historical progress-Indigenous nations and communities had to be left out of the picture.\" In the interview she says \"the standard narrative has avoided dealing with genocide,\" which she presents as an \"enforced silence.\" This supports the claim that dominant interests shape what is accepted as history, so +1.","sources":["s2","s1"]},
+    "power-shapes-accepted-knowledge": {"value":1,"sources":["s1","s2"],"rationale":"Dunbar-Ortiz says the fields of demography and archeology were highly politicized, presumably to lessen the charge of genocide, and that a US historical scheme affirming progress required leaving Indigenous nations out of the picture. Both passages show interests shaping what is accepted as history; the earlier quote about an 'enforced silence' was the interviewer's phrase, to which she answered yes."},
     "power-sharing-divided-societies": {"value":null,"sources":[],"rationale":""},
     "precautionary-principle": {"value":null,"sources":[],"rationale":""},
     "premarital-sex": {"value":null,"sources":[],"rationale":""},
-    "preserve-contested-monuments": {"value":-1,"rationale":"Ostler lists among the THC's stakes \"rename offensive landmarks\" (stated as a need). Dunbar-Ortiz criticises how \"monuments, and signage narrate the story of first settlement\" as if there had never been occupants. Both reject keeping monuments that celebrate the colonial record, so -1 rather than -2 because neither says outright that such monuments must be removed.","sources":["s3","s2"]},
+    "preserve-contested-monuments": {"value":null,"sources":[],"rationale":""},
     "preserve-national-culture": {"value":null,"sources":[],"rationale":""},
     "press-owned-by-wealth": {"value":null,"sources":[],"rationale":""},
     "price-controls-essentials": {"value":null,"sources":[],"rationale":""},
@@ -459,7 +459,7 @@
     "reason-over-faith": {"value":null,"sources":[],"rationale":""},
     "recall-officials": {"value":null,"sources":[],"rationale":""},
     "recallable-delegates": {"value":null,"sources":[],"rationale":""},
-    "recognise-genocide": {"value":1,"rationale":"Ostler writes that acknowledging genocide is important \"as a foundation for constructive action.\" He treats the THC's \"call for a public recognition of genocide\" as something that would be correct if Anderson were right, which he rejects. He does not state the government-recognition position directly, so +1.","sources":["s3"]},
+    "recognise-genocide": {"value":1,"sources":["s3"],"rationale":"Ostler argues that Anderson's denial of genocide in California fails, and says that if Anderson were correct, Newsom's framing of the state apology as genocide and the THC's call for public recognition of genocide would be erroneous. He calls acknowledging genocide a foundation for constructive action, but does not state the general principle that governments should recognise such killings."},
     "recognize-territorial-claims-from-conquest": {"value":null,"sources":[],"rationale":""},
     "reduce-immigration": {"value":null,"sources":[],"rationale":""},
     "refugee-return": {"value":null,"sources":[],"rationale":""},
@@ -684,6 +684,16 @@
           "where": "interview, opening answer"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 7,
+      "changed": 3,
+      "nulled": 1
     }
   ]
 }
