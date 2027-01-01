@@ -239,7 +239,7 @@
     "deference-to-leading-power": {"value":null,"sources":[],"rationale":""},
     "delink-world-market": {"value":null,"sources":[],"rationale":""},
     "democracy-becomes-oligarchy": {"value":null,"sources":[],"rationale":""},
-    "democracy-best": {"value":1,"rationale":"Mill argues the ideally best form of government is one where sovereignty is vested in \"the entire aggregate of the community\", and that good government cannot come to a people \"in spite of themselves\"; he does not address voters choosing badly directly.","sources":["s3"]},
+    "democracy-best": {"value":null,"sources":[],"rationale":""},
     "democracy-is-procedure": {"value":null,"sources":[],"rationale":""},
     "democracy-needs-political-clash": {"value":null,"sources":[],"rationale":""},
     "democratic-peace": {"value":null,"sources":[],"rationale":""},
@@ -724,7 +724,7 @@
     "women-must-cover": {"value":null,"sources":[],"rationale":""},
     "women-organise-apart-from-men": {"value":null,"sources":[],"rationale":""},
     "women-property-inheritance": {"value":null,"sources":[],"rationale":""},
-    "women-suffrage": {"value":1,"rationale":"Mill argues that sex is as irrelevant to a voice in government as height or hair colour and that women need it at least as much as men; Madison does not address it.","sources":["s3"]},
+    "women-suffrage": {"value":2,"sources":["s3"],"rationale":"Mill states that sex is as entirely irrelevant to political rights as height or hair colour, and that women require the vote more than men; the statement is a forceful, explicit position of the chapter. Madison does not address it."},
     "work-centre-of-life": {"value":null,"sources":[],"rationale":""},
     "work-for-welfare": {"value":null,"sources":[],"rationale":""},
     "worker-farmer-alliance": {"value":null,"sources":[],"rationale":""},
@@ -786,6 +786,14 @@
       "reviewer": "claude-sonnet-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 254
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 37,
+      "changed": 1,
+      "nulled": 1
     }
   ],
   "rules": 8,
