@@ -202,7 +202,7 @@
     "citizenship-by-descent": {"value":null,"sources":[],"rationale":""},
     "civil-disobedience-accept-penalty": {"value":null,"sources":[],"rationale":""},
     "civil-marriage": {"value":null,"sources":[],"rationale":""},
-    "civilians-legitimate-targets": {"value":-1,"rationale":"The 1980 platform rejects a strategy that depends on \"threatening the mass extermination of civilians\" and says such a strategy \"is simply not credible,\" aiming instead at \"Soviet military targets.\"","sources":["s6"]},
+    "civilians-legitimate-targets": {"value":null,"sources":[],"rationale":""},
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
     "civilizing-tutelage": {"value":null,"sources":[],"rationale":""},
     "class-collaboration": {"value":null,"sources":[],"rationale":""},
@@ -212,7 +212,7 @@
     "close-ties-china": {"value":null,"sources":[],"rationale":""},
     "co-ethnic-territorial-claim": {"value":null,"sources":[],"rationale":""},
     "collective-bargaining": {"value":null,"sources":[],"rationale":""},
-    "collective-defense": {"value":1,"rationale":"The platform names collective security a pillar of postwar policy and NATO's 'collective will of free nations to resist aggression'; Reagan pledges 'Europe's shores are our shores' and 'we will stand with you in defense'. None says an attack on one ally is an attack on all in so many words.","sources":["s6","s8"]},
+    "collective-defense": {"value":1,"sources":["s8","s6"],"rationale":"Reagan says the soil of Germany and of every other ally is of vital concern to each member of the Alliance, and the 1980 platform calls NATO the collective will of free nations to resist totalitarian aggression. Neither states in so many words that an attack on one ally is an attack on all."},
     "collective-farming": {"value":null,"sources":[],"rationale":""},
     "colonial-reparations": {"value":null,"sources":[],"rationale":""},
     "colonial-socialism-democratic-stage": {"value":null,"sources":[],"rationale":""},
@@ -244,7 +244,7 @@
     "death-penalty": {"value":null,"sources":[],"rationale":""},
     "decent-living-guarantee": {"value":null,"sources":[],"rationale":""},
     "decide-locally": {"value":null,"sources":[],"rationale":""},
-    "defeat-communism": {"value":1,"rationale":"The 1980 platform pledges \"positive non-military means to roll back the growth of communism,\" and the Reagan Library exhibit describes Reagan's policy as trying to \"contain communism but defeat it.\"","sources":["s6","s4"]},
+    "defeat-communism": {"value":1,"sources":["s4","s6"],"rationale":"The 1980 platform's principles call for positive non-military means to roll back the growth of communism, and the Reagan Library exhibit says Reagan hoped his military initiatives would not only contain communism but defeat it."},
     "defeat-own-government-war": {"value":null,"sources":[],"rationale":""},
     "defend-planned-state": {"value":null,"sources":[],"rationale":""},
     "defensive-jihad-duty": {"value":null,"sources":[],"rationale":""},
@@ -507,7 +507,7 @@
     "patriotism-virtue": {"value":null,"sources":[],"rationale":""},
     "pay-for-effort": {"value":null,"sources":[],"rationale":""},
     "pay-off-national-debt": {"value":null,"sources":[],"rationale":""},
-    "people-in-arms": {"value":-1,"rationale":"The doctrine's texts call for 'fully trained, equipped and ready' forces and defend the professional all-volunteer force, which a citizens' militia in place of the professional army would replace.","sources":["s5","s6"]},
+    "people-in-arms": {"value":null,"sources":[],"rationale":""},
     "person-over-state": {"value":null,"sources":[],"rationale":""},
     "personal-loyalty-rule": {"value":null,"sources":[],"rationale":""},
     "personal-possessions-private": {"value":null,"sources":[],"rationale":""},
@@ -538,7 +538,7 @@
     "production-for-use": {"value":null,"sources":[],"rationale":""},
     "profit-exploitation": {"value":null,"sources":[],"rationale":""},
     "prohibit-child-medical-transition": {"value":null,"sources":[],"rationale":""},
-    "promote-democracy-abroad": {"value":1,"rationale":"The Reagan Library exhibit on peace through strength calls \"the Reagan Doctrine\" \"the foundation of Reagan's foreign policy\" and says it \"was the support of freedom for all people around the world,\" which fits promoting free government abroad; this rests on one source and the exhibit does not use the word democracy.","sources":["s4"]},
+    "promote-democracy-abroad": {"value":1,"sources":["s6","s4"],"rationale":"The 1980 platform states the solemn purpose of US foreign policy as fortifying the love of freedom everywhere in the world and achieving a secure environment in which freedom, democracy, and justice may flourish. The Reagan Library exhibit calls the support of freedom for all people around the world the foundation of Reagan's foreign policy."},
     "promote-ethnic-return-migration": {"value":null,"sources":[],"rationale":""},
     "promulgated-standing-laws": {"value":null,"sources":[],"rationale":""},
     "pronatalist-incentives": {"value":null,"sources":[],"rationale":""},
@@ -705,7 +705,7 @@
     "trade-surplus": {"value":null,"sources":[],"rationale":""},
     "traditional-family": {"value":null,"sources":[],"rationale":""},
     "treaties-binding": {"value":null,"sources":[],"rationale":""},
-    "troops-home-from-abroad": {"value":-1,"rationale":"Reagan rejected unilateral reductions of US troops in Europe as ignoring 'the history and the reality' of deterrence, and the platform keeps US forces in South Korea and a permanent presence in Europe.","sources":["s8","s6"]},
+    "troops-home-from-abroad": {"value":-1,"sources":["s8","s6"],"rationale":"Reagan says some would unilaterally reduce American troops in Europe and that these arguments ignore the history and the reality of the transatlantic coalition. The 1980 platform commits to maintain US ground and air forces in South Korea and not reduce them further."},
     "turn-back-illegal-migrants": {"value":null,"sources":[],"rationale":""},
     "unbreakable-encryption": {"value":null,"sources":[],"rationale":""},
     "unbroken-national-continuity": {"value":null,"sources":[],"rationale":""},
@@ -874,6 +874,16 @@
           "where": "1980 Republican platform, HCR 306 section, line 1081"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 10,
+      "changed": 4,
+      "nulled": 2
     }
   ]
 }
