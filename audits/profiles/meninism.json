@@ -205,7 +205,7 @@
     "diversity-weakens-cohesion": {"value":null,"rationale":"","sources":[]},
     "divine-source-of-authority": {"value":null,"rationale":"","sources":[]},
     "divinely-chosen-superior-people": {"value":null,"rationale":"","sources":[]},
-    "domestic-violence-symmetry": {"value":1,"rationale":"The Orion column says domestic violence towards men is not given the same importance as violence towards women, and that violence should be taken equally seriously whatever the victim's gender; it does not address support services.","sources":["s6"]},
+    "domestic-violence-symmetry": {"value":null,"sources":[],"rationale":""},
     "dominated-front": {"value":null,"rationale":"","sources":[]},
     "domination-women-nature": {"value":null,"rationale":"","sources":[]},
     "drastic-climate-action": {"value":null,"rationale":"","sources":[]},
@@ -224,7 +224,7 @@
     "end-racial-preferences": {"value":null,"rationale":"","sources":[]},
     "entrenched-bill-of-rights": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
-    "equal-conscription": {"value":1,"rationale":"The Orion column says meninists argue the military draft shortchanges men, since only men must register, and the author says women should be required to fight if a draft returns.","sources":["s6"]},
+    "equal-conscription": {"value":null,"sources":[],"rationale":""},
     "equal-moral-worth": {"value":null,"rationale":"","sources":[]},
     "equal-outcomes": {"value":null,"rationale":"","sources":[]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
@@ -345,7 +345,7 @@
     "local-veto-new-housing": {"value":null,"rationale":"","sources":[]},
     "long-naturalization-wait": {"value":null,"rationale":"","sources":[]},
     "majority-settlement": {"value":null,"rationale":"","sources":[]},
-    "male-disadvantage-attention": {"value":2,"rationale":"Dictionary.com defines a meninist as someone who believes men are victimised by feminism and that attention needs to be called to men's struggles; the Orion column says male suicide and men's domestic-violence victimisation need more attention.","sources":["s9","s6"]},
+    "male-disadvantage-attention": {"value":1,"sources":["s6","s9"],"rationale":"The Orion column lists domestic violence against men among meninist points as not given the same importance as domestic violence against women, and Dictionary.com says attention needs to be called to what meninists see as men's struggles. Neither states equal public attention forcefully or centrally, so the value is agree (1), not strongly agree."},
     "mandatory-environmental-reporting": {"value":null,"rationale":"","sources":[]},
     "mandatory-sentences": {"value":null,"rationale":"","sources":[]},
     "market-under-party-rule": {"value":null,"rationale":"","sources":[]},
@@ -693,6 +693,14 @@
       "reviewer": "scripts/unsourced-to-null.js",
       "reviewedAt": "2026-11-02",
       "nulled": 16
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 0,
+      "changed": 1,
+      "nulled": 2
     }
   ],
   "passes": [
