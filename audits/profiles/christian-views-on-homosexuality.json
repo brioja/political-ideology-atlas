@@ -427,7 +427,7 @@
     "power-shapes-accepted-knowledge": {"value":null,"sources":[],"rationale":""},
     "power-sharing-divided-societies": {"value":null,"sources":[],"rationale":""},
     "precautionary-principle": {"value":null,"sources":[],"rationale":""},
-    "premarital-sex": {"value":-1,"rationale":"The Christianity.org.uk explainer states the traditional Christian view that \"sexuality properly expressed is only between a man and a woman within the confines of marriage\" (s4). The statement is about sex outside marriage for women, and that view is not gender-limited, so it sits against the statement. Only one source is tied on this point, so -1 rather than -2.","sources":["s4"]},
+    "premarital-sex": {"value":-2,"sources":["s4","s2"],"rationale":"The Christianity.org.uk explainer states the traditional Christian view that sexuality is properly expressed only within marriage, and Vines (God and the Gay Christian) describes the traditional interpretation as calling all Christians to abstinence before marriage. Both are explicit and cover women as well as men, so the disagreement is stated outright rather than at a mild -1."},
     "preserve-contested-monuments": {"value":null,"sources":[],"rationale":""},
     "preserve-national-culture": {"value":null,"sources":[],"rationale":""},
     "press-owned-by-wealth": {"value":null,"sources":[],"rationale":""},
@@ -532,7 +532,7 @@
     "sacred-nation": {"value":null,"sources":[],"rationale":""},
     "sacred-ruler": {"value":null,"sources":[],"rationale":""},
     "sacrifice-heritage": {"value":null,"sources":[],"rationale":""},
-    "same-sex-marriage": {"value":0,"rationale":"The tied sources split on same-sex marriage. Matthew Vines describes many Christians for whom \"the idea of granting marriage rights to samesex couples is a bridge too far\" (s2), and he argues that \"two men or two women can fulfill that purpose as well as a man and a woman can\" (s2), which is a church-marriage claim, not a claim about legal recognition. The encyclopedia entry says \"it is virtually impossible to articulate a single Christian position on homosexuality at any point in history\" (s1). The two passages lean opposite ways, so the answer is 0. The affirming passage concerns Christian marriage, so the legal reading rests on the one opposing passage plus the split.","sources":["s1","s2"]},
+    "same-sex-marriage": {"value":null,"sources":[],"rationale":""},
     "say-in-proportion-to-effect": {"value":null,"sources":[],"rationale":""},
     "school-vouchers": {"value":null,"sources":[],"rationale":""},
     "scripture-inerrant": {"value":null,"sources":[],"rationale":""},
@@ -678,6 +678,16 @@
       "title": "Homosexuality, Issues for Christians in America (The Pluralism Project, Harvard)",
       "url": "https://pluralism.org/homosexuality",
       "note": "Overview of how American Christians read the Bible on homosexuality and how churches differ on blessing and ordaining gay and lesbian people."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 0,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
