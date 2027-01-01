@@ -402,7 +402,7 @@
     "minority-conspiracy": {"value":null,"sources":[],"rationale":""},
     "minority-language-support": {"value":null,"sources":[],"rationale":""},
     "minority-territorial-autonomy": {"value":null,"sources":[],"rationale":""},
-    "minority-veto": {"value":-2,"rationale":"Jakobi accepts that lottocracy makes people accept \"decisions against their will as a result of a fair procedure, an advantage usually ascribed to majority rule in democracy\".","sources":["s3"]},
+    "minority-veto": {"value":-2,"sources":["s3"],"rationale":"Jakobi states that the democratic principle of majority rule, as opposed to minority or unanimity rule, is preserved in lottocracy, and treats binding outvoted people as an argument for political equality."},
     "mixed-constitution": {"value":null,"sources":[],"rationale":""},
     "mixed-public-service-providers": {"value":null,"sources":[],"rationale":""},
     "monarchy-legitimate": {"value":null,"sources":[],"rationale":""},
@@ -445,8 +445,8 @@
     "nonpartisan-head-of-state": {"value":null,"sources":[],"rationale":""},
     "occupational-licensing": {"value":null,"sources":[],"rationale":""},
     "office-by-exam": {"value":null,"sources":[],"rationale":""},
-    "offices-by-lottery": {"value":0,"rationale":"Lottocrats such as Guerrero and Landemore replace all elected legislators with lot-chosen ones, but Gastil and Wright say sortition need not replace elections and keep an elected chamber, and Bagg limits lots to oversight tasks.","sources":["s2","s3","s4"]},
-    "one-party-rule": {"value":-2,"rationale":"Under sortition every voter-eligible person is eligible for office and access to it is distributed equally by lot, which a party holding exclusive leadership of the state contradicts.","sources":["s3"]},
+    "offices-by-lottery": {"value":0,"sources":["s6","s2","s4"],"rationale":"Guerrero contends that political officials should be chosen by lottery rather than voting; Gastil and Wright keep an elected chamber as the complement to sortition; Bagg reports that advocates split between replacing all elected legislators and filling one house by lot, so the sources split."},
+    "one-party-rule": {"value":null,"sources":[],"rationale":""},
     "one-spouse-at-a-time": {"value":null,"sources":[],"rationale":""},
     "online-anonymity": {"value":null,"sources":[],"rationale":""},
     "online-participation": {"value":null,"sources":[],"rationale":""},
@@ -476,7 +476,7 @@
     "physical-labour-duty": {"value":null,"sources":[],"rationale":""},
     "political-borders-follow-ecosystems": {"value":null,"sources":[],"rationale":""},
     "political-decisions-consensus": {"value":-2,"rationale":"Jakobi says deliberation in a lottocracy \"does not require unanimous decisions\" and that \"majority rule, as opposed to minority or unanimity rule, is preserved in lottocracy\".","sources":["s3"]},
-    "political-elite-corrupt": {"value":1,"rationale":"Gastil and Wright say elections attract candidates with an excess of ambition and ego, and Jakobi reports lottocrats' view that elected politicians respond more to special influences than to their electorate.","sources":["s2","s3","s4"]},
+    "political-elite-corrupt": {"value":null,"sources":[],"rationale":""},
     "political-violence-legitimate": {"value":null,"sources":[],"rationale":""},
     "politics-spiritual-struggle": {"value":null,"sources":[],"rationale":""},
     "pollution-taxes": {"value":null,"sources":[],"rationale":""},
@@ -598,7 +598,7 @@
     "school-vouchers": {"value":null,"sources":[],"rationale":""},
     "scripture-inerrant": {"value":null,"sources":[],"rationale":""},
     "scripture-judged-by-women": {"value":null,"sources":[],"rationale":""},
-    "second-chamber": {"value":0,"rationale":"Gastil and Wright make a lot-chosen chamber the complement of an elected one, while Jakobi describes the lottocratic alternative that abolishes the elected parliament, so the proposals under the name split.","sources":["s2","s3"]},
+    "second-chamber": {"value":0,"sources":["s2","s4"],"rationale":"Gastil and Wright argue an optimal bicameral system combines a sortition body with an elected chamber; Bagg argues hybrid models with a lot-chosen legislature do not fix the problem of citizens' competence, so the sources split."},
     "security-forces-accountable": {"value":null,"sources":[],"rationale":""},
     "self-interest-moral": {"value":null,"sources":[],"rationale":""},
     "self-ownership": {"value":null,"sources":[],"rationale":""},
@@ -830,6 +830,16 @@
         }
       ],
       "addedAs": "offices-by-lottery"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 15,
+      "changed": 3,
+      "nulled": 2
     }
   ]
 }
