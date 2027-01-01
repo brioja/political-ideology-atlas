@@ -194,7 +194,7 @@
     "domination-women-nature": {"value":null,"sources":[],"rationale":""},
     "drastic-climate-action": {"value":null,"sources":[],"rationale":""},
     "duties-before-rights": {"value":null,"sources":[],"rationale":""},
-    "dynastic-succession": {"value":1,"rationale":"David tried to produce an heir of his own, divorcing Margaret Drummond when she failed to provide one, and Penman says he planned to \"sire a Bruce son\" to succeed him.","sources":["s6","s3"]},
+    "dynastic-succession": {"value":1,"sources":["s6","s3"],"rationale":"The Royal Household says David tried, unsuccessfully, to divorce Margaret Drummond when she failed to provide an heir, and Penman says David planned to sire a Bruce son of his own, who would help him assert his rule. The answer stays at +1."},
     "economic-freedom": {"value":null,"sources":[],"rationale":""},
     "economic-self-sufficiency": {"value":null,"sources":[],"rationale":""},
     "economy-in-majority-hands": {"value":null,"sources":[],"rationale":""},
@@ -265,7 +265,7 @@
     "gradual-change": {"value":null,"sources":[],"rationale":""},
     "harassment-claims-court-access": {"value":null,"sources":[],"rationale":""},
     "harm-principle": {"value":null,"sources":[],"rationale":""},
-    "head-commands-forces": {"value":1,"rationale":"David led the full host into England in 1346 in person and was captured at Neville's Cross, where he was \"defeated and captured\".","sources":["s3","s6"]},
+    "head-commands-forces": {"value":0,"sources":["s3"],"rationale":"Penman says David's full host, which he led in 1346, was abandoned by the magnates and routed at Neville's Cross, with the king captured. He also says his affinity served David well in facing down political dissent, so the record points both ways and the answer is 0."},
     "head-of-state-dissolves-parliament": {"value":null,"sources":[],"rationale":""},
     "hereditarian-race": {"value":null,"sources":[],"rationale":""},
     "heritable-defect-limits": {"value":null,"sources":[],"rationale":""},
@@ -454,7 +454,7 @@
     "prohibit-child-medical-transition": {"value":null,"sources":[],"rationale":""},
     "promote-democracy-abroad": {"value":null,"sources":[],"rationale":""},
     "promote-ethnic-return-migration": {"value":null,"sources":[],"rationale":""},
-    "promulgated-standing-laws": {"value":-2,"rationale":"Penman reports a \"growing habit of arrest without trial\" under David II (1357-71) and the 1342 starving of chamberlain William Bullock, which he calls a negation of due process.","sources":["s3"]},
+    "promulgated-standing-laws": {"value":-2,"sources":["s3"],"rationale":"Penman describes a growing habit of arrest without trial in David's later reign and says David had the chamberlain William Bullock starved to death in 1342. He calls David's use of Roman Law against the earl of Ross in 1368 a complete negation of due process; the negation is not about Bullock."},
     "pronatalist-incentives": {"value":null,"sources":[],"rationale":""},
     "property-franchise": {"value":null,"sources":[],"rationale":""},
     "property-fundamental": {"value":-1,"rationale":"Penman describes David's \"pattern of arbitrary interference in inheritance rights\" and the disinheritance of rebel earls.","sources":["s3"]},
@@ -674,6 +674,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-11",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 15,
+      "changed": 3,
+      "nulled": 0
     }
   ],
   "passes": [
