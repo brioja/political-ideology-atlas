@@ -316,7 +316,7 @@
     "freedom-as-non-domination": {"value":null,"sources":[],"rationale":""},
     "freedom-is-self-government-of-desire": {"value":null,"sources":[],"rationale":""},
     "freedom-of-the-seas": {"value":null,"sources":[],"rationale":""},
-    "freedom-to-discriminate": {"value":-2,"rationale":"The statutes compelled private owners to segregate on pain of fines or jail (railroads, streetcars, and Tennessee's 1901 law making it unlawful for any school or college to admit both races), so owners did not have unrestricted freedom to choose whom they served.","sources":["s3"]},
+    "freedom-to-discriminate": {"value":0,"sources":["s3"],"rationale":"Tennessee's 1875 statute gave hotel keepers and places of amusement the right to exclude persons as any private person has over his house, and its 1885 statute let proprietors create separate accommodations. Its 1881 railroad and 1905 streetcar statutes required separate cars and sections, so the record leans both ways."},
     "future-generations": {"value":null,"sources":[],"rationale":""},
     "gender-equality-agencies": {"value":null,"sources":[],"rationale":""},
     "gender-identity-recognition": {"value":null,"sources":[],"rationale":""},
@@ -541,9 +541,9 @@
     "punish-blasphemy": {"value":null,"sources":[],"rationale":""},
     "purge-loanwords": {"value":null,"sources":[],"rationale":""},
     "race-based-immigration-restrictions": {"value":null,"sources":[],"rationale":""},
-    "race-social-construct": {"value":-2,"rationale":"The Encyclopedia of Arkansas says Arkansas's 1921 law defined a Black person as \"any person with a single drop of African-American blood in his veins\", and Feller says Virginia's 1924 law was grounded in biological and genealogical facts and drew on eugenics, so the laws treated race as a fixed biological category.","sources":["s7","s4"]},
+    "race-social-construct": {"value":-2,"sources":["s7","s4"],"rationale":"The Encyclopedia of Arkansas says Arkansas's 1921 law defined a Black person as any person with a single drop of African-American blood in his veins, and that the laws' authors drew on religion and science to justify their prejudices. Feller says Virginia's 1924 law suggested that enforcement could be grounded in verifiable, quantifiable biological and genealogical facts, so the laws treated race as a biological category."},
     "racial-community-economic-control": {"value":null,"sources":[],"rationale":""},
-    "racial-franchise": {"value":2,"rationale":"Britannica says every former Confederate state \"moved to disfranchise African Americans\" through biased reading requirements, property qualifications and poll taxes, and History.com says the laws were meant to marginalize African Americans by \"denying them the right to vote\".","sources":["s1","s2"]},
+    "racial-franchise": {"value":2,"sources":["s9","s1"],"rationale":"The New Georgia Encyclopedia lists Georgia's white primary (1900) among the Democratic legislature's disenfranchisement measures, and a federal court invalidated it in 1946 after a Black citizen was denied the chance to vote. Britannica says every former Confederate state moved to disfranchise African Americans."},
     "racial-group-interests": {"value":null,"sources":[],"rationale":""},
     "racial-oppression-before-sexism": {"value":null,"sources":[],"rationale":""},
     "racial-pride": {"value":null,"sources":[],"rationale":""},
@@ -846,6 +846,16 @@
       ],
       "group": "intermarriage-illegal",
       "addedAs": "ban-interracial-marriage"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 6,
+      "changed": 3,
+      "nulled": 0
     }
   ]
 }
