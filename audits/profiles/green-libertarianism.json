@@ -470,7 +470,7 @@
     "residents-only-property": {"value":null,"rationale":"","sources":[]},
     "resist-lawless-ruler": {"value":null,"rationale":"","sources":[]},
     "resist-oppression-despite-death": {"value":null,"rationale":"","sources":[]},
-    "resources-common-ownership": {"value":1,"rationale":"The notes say an over-appropriator would owe compensation to all those deprived by her actions, and that someone who disrupts ecological equilibrium may be required to compensate those whose natural services are taken.","sources":["s1"]},
+    "resources-common-ownership": {"value":-1,"sources":["s1"],"rationale":"Walshe's endnotes tie compensation to over-appropriation: the over-appropriator owes those deprived by her actions. Taking that leaves enough and as good for others is permitted, and only interference with that use is a rights-violation, so the statement's unconditional duty on every taker is not what the source says."},
     "restore-past-order": {"value":null,"rationale":"","sources":[]},
     "restrict-conversion": {"value":null,"rationale":"","sources":[]},
     "restrict-foreign-funding": {"value":null,"rationale":"","sources":[]},
@@ -649,6 +649,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 1,
+      "changed": 1,
+      "nulled": 0
     }
   ],
   "passes": [
