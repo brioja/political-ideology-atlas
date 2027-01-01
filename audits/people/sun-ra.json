@@ -185,7 +185,7 @@
     "cooperative-communities": {"value":null,"rationale":"","sources":[]},
     "corporate-influence": {"value":null,"rationale":"","sources":[]},
     "corporatist-bargaining": {"value":null,"rationale":"","sources":[]},
-    "correct-racial-injustice": {"value":1,"rationale":"When he brought his Selective Service case before the draft authorities, he challenged the exclusion of Black people from the board that heard his appeal and called for Black participation in such decisions.","sources":["s7"]},
+    "correct-racial-injustice": {"value":null,"sources":[],"rationale":""},
     "country-wealth-only-from-land": {"value":null,"rationale":"","sources":[]},
     "courts-bound-by-majority": {"value":null,"rationale":"","sources":[]},
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
@@ -250,7 +250,7 @@
     "equal-moral-worth": {"value":null,"rationale":"","sources":[]},
     "equal-outcomes": {"value":-1,"rationale":"Szwed describes how Sun Ra rejected equality as a social goal and made hierarchy and the distinct contributions of individual people the basis of his analogy between music and government.","sources":["s9"]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
-    "ethnic-nation": {"value":-1,"rationale":"The archival study identifies his desired society as pan-racial, rather than racially separatist.","sources":["s3"]},
+    "ethnic-nation": {"value":null,"sources":[],"rationale":""},
     "ethnicity-statistics": {"value":null,"rationale":"","sources":[]},
     "every-country-ready-for-democracy": {"value":null,"rationale":"","sources":[]},
     "evolved-behavioural-sex-differences": {"value":null,"rationale":"","sources":[]},
@@ -395,8 +395,8 @@
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
     "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
-    "more-religion-public": {"value":1,"rationale":"He co-founded Ihnfinity and held a public concert dedicated to Nature and Nature’s God. The organization’s nonprofit charter later called for public places of worship and the spiritual advancement of society.","sources":["s7"]},
-    "multipolar-world": {"value":-1,"rationale":"His cosmic proposal asks existing governments to yield authority to one planetary representative; its institutional meaning is ambiguous.","sources":["s2"]},
+    "more-religion-public": {"value":-1,"sources":["s2","s5"],"rationale":"In 1988 he called for all churches to shut their doors, and in 1966 he said he was not the least bit religious. The Ihnfinity charter was drafted by a co-founder and is an organisation's document, not his own words, so it doesn't settle the statement."},
+    "multipolar-world": {"value":-2,"sources":["s2"],"rationale":"In a 1988 interview he calls for all governments to hand their authority to one planetary force and for the nations to be represented by a single leader, the opposite of several independent centres of power."},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
     "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
@@ -424,7 +424,7 @@
     "no-fixed-category-of-women": {"value":null,"rationale":"","sources":[]},
     "no-foreign-bases": {"value":null,"rationale":"","sources":[]},
     "no-land-for-peace": {"value":null,"rationale":"","sources":[]},
-    "no-nuclear-weapons-on-territory": {"value":1,"rationale":"In 1967 he assembled about a hundred musicians in Central Park for a concert he conceived as part of an effort to destroy atomic bombs worldwide. In 1982 he recorded and sought release for a protest single about nuclear war.","sources":["s7"]},
+    "no-nuclear-weapons-on-territory": {"value":1,"sources":["s7"],"rationale":"Szwed reports that Sun Ra's 1967 Central Park concert was meant to help 'melt all the atomic bombs' and create peace, and that he recorded 'Nuclear War' in 1982. The earlier claim that he sought the single's release isn't in the source."},
     "no-religion-state-schools": {"value":null,"rationale":"","sources":[]},
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
@@ -530,7 +530,7 @@
     "regulate-corporations": {"value":null,"rationale":"","sources":[]},
     "rehabilitation": {"value":null,"rationale":"","sources":[]},
     "reification": {"value":null,"rationale":"","sources":[]},
-    "reinterpret-religion": {"value":1,"rationale":"He distributed new readings of scripture through Thmei Research in Chicago and used his Berkeley lectures to reinterpret biblical passages in light of Egyptology and contemporary racial problems.","sources":["s7","s8"]},
+    "reinterpret-religion": {"value":1,"sources":["s7","s8"],"rationale":"Szwed says much of Sun Ra's work begins with the reinterpretation of biblical texts, and Kreiss says that in 1955 he handed out broadsides on biblical exegesis on Chicago's streets. Neither ties these readings to Thmei Research's distribution, so the earlier rationale overstated the source."},
     "religion-from-peoples-character": {"value":null,"rationale":"","sources":[]},
     "religion-illusion": {"value":null,"rationale":"","sources":[]},
     "religion-oppresses-women": {"value":null,"rationale":"","sources":[]},
@@ -615,7 +615,7 @@
     "sovereign-above-law": {"value":null,"rationale":"","sources":[]},
     "sovereign-debt-cancellation": {"value":null,"rationale":"","sources":[]},
     "soviet-state-capitalist": {"value":null,"rationale":"","sources":[]},
-    "space-expansion": {"value":1,"rationale":"He co-incorporated Ihnfinity, Inc. in 1967 with a charter that made research and equipment for interplanetary travel part of its work for the advancement of people on Earth.","sources":["s7"]},
+    "space-expansion": {"value":1,"sources":["s2"],"rationale":"In a 1988 interview he asks, in an address he proposes to the Creator, that the heavens be opened so people can go to other planets. The Ihnfinity charter is an organisation's document and is not his own words, so it doesn't settle the statement."},
     "spiritual-nature": {"value":2,"rationale":"He demands material support for spiritual work serving humanity, comparable to warfare funding.","sources":["s1"]},
     "state-arms-monopoly": {"value":null,"rationale":"","sources":[]},
     "state-as-business": {"value":null,"rationale":"","sources":[]},
@@ -771,6 +771,16 @@
           "how": "Searched the Alton Abraham Collection of Sun Ra finding aid for the draft and appeal papers."
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 20,
+      "changed": 5,
+      "nulled": 2
     }
   ]
 }
