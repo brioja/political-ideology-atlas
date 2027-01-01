@@ -269,7 +269,7 @@
     "deference-to-leading-power": {"value":null,"sources":[],"rationale":""},
     "delink-world-market": {"value":null,"sources":[],"rationale":""},
     "democracy-becomes-oligarchy": {"value":null,"sources":[],"rationale":""},
-    "democracy-best": {"value":1,"rationale":"He called the French people's rising a sublime spectacle and the great truth that in this enlightened age man is capable of governing himself, and said he enjoyed three-fourths of a century of well regulated self-government.","sources":["france48"]},
+    "democracy-best": {"value":null,"sources":[],"rationale":""},
     "democracy-is-procedure": {"value":null,"sources":[],"rationale":""},
     "democracy-needs-political-clash": {"value":null,"sources":[],"rationale":""},
     "democratic-peace": {"value":1,"rationale":"In his inaugural Polk argued that because the President and the House are \"elected for short terms by the suffrages of those millions who must in their own persons bear all the burdens and miseries of war, our government can not be otherwise than pacific,\" and that enlarging the Union \"is to extend the dominions of peace.\"","sources":["inaug"]},
@@ -483,7 +483,7 @@
     "night-watchman-state": {"value":null,"sources":[],"rationale":""},
     "no-bailouts": {"value":null,"sources":[],"rationale":""},
     "no-business-privileges": {"value":2,"rationale":"He said any policy favouring monopolies or the peculiar interests of sections or classes operates to the prejudice of fellow citizens and should be avoided, and opposed institutions that make the government the instrument of classes and individuals.","sources":["inaug"]},
-    "no-central-bank": {"value":2,"rationale":"He championed Jackson's fight against the Second Bank, voted in 1834 that the Bank of the United States not be rechartered, and as president created the Independent Treasury to replace it, according to the Miller Center and Voteview.","sources":["mclife","mcdom"]},
+    "no-central-bank": {"value":2,"sources":["mcdom"],"rationale":"The Miller Center says the Independent Treasury established by Polk was designed as a long-term replacement for the Second Bank of the United States, and that the Whigs had repealed the act as a step toward recreating an institution like the Second Bank."},
     "no-denominational-politics": {"value":null,"sources":[],"rationale":""},
     "no-duty-to-obey": {"value":null,"sources":[],"rationale":""},
     "no-fault-divorce": {"value":null,"sources":[],"rationale":""},
@@ -637,7 +637,7 @@
     "rich-countries-aid-poor": {"value":null,"sources":[],"rationale":""},
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
-    "right-to-secede": {"value":-2,"rationale":"He took a militant posture against South Carolina in the nullification crisis as Jackson's strongest House supporter, according to the Miller Center.","sources":["mclife"]},
+    "right-to-secede": {"value":-2,"sources":["inaug"],"rationale":"Polk's inaugural says every lover of the country must shudder at the possibility of the Union's dissolution and calls contemplating its destruction moral treason."},
     "rights-where-you-live": {"value":null,"sources":[],"rationale":""},
     "rule-by-example": {"value":null,"sources":[],"rationale":""},
     "ruling-class-consent": {"value":null,"sources":[],"rationale":""},
@@ -687,7 +687,7 @@
     "state-arms-monopoly": {"value":null,"sources":[],"rationale":""},
     "state-as-business": {"value":null,"sources":[],"rationale":""},
     "state-class-instrument": {"value":null,"sources":[],"rationale":""},
-    "state-directs-investment": {"value":-2,"rationale":"He vetoed the bill funding internal improvements in August 1846 and had opposed federal internal improvements throughout his career.","sources":["veto46"]},
+    "state-directs-investment": {"value":null,"sources":[],"rationale":""},
     "state-finances-worker-businesses": {"value":null,"sources":[],"rationale":""},
     "state-harmful": {"value":null,"sources":[],"rationale":""},
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
@@ -778,5 +778,15 @@
       "auditedAt": "2026-12-11"
     }
   ],
-  "summary": "James K. Polk was a Jacksonian Democrat who, as a congressman and president, favoured strict construction of the Constitution, limited federal spending, an independent treasury instead of a national bank, and a low tariff. As president he pursued territorial expansion (Texas, Oregon and the war with Mexico) and supported Indian removal, while on slavery he opposed the Wilmot Proviso and backed extending the 36°30' line to the Pacific as a compromise."
+  "summary": "James K. Polk was a Jacksonian Democrat who, as a congressman and president, favoured strict construction of the Constitution, limited federal spending, an independent treasury instead of a national bank, and a low tariff. As president he pursued territorial expansion (Texas, Oregon and the war with Mexico) and supported Indian removal, while on slavery he opposed the Wilmot Proviso and backed extending the 36°30' line to the Pacific as a compromise.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 33,
+      "changed": 2,
+      "nulled": 2
+    }
+  ]
 }
