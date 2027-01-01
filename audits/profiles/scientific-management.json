@@ -230,7 +230,7 @@
     "exit-over-voice": {"value":null,"sources":[],"rationale":""},
     "expand-fossil-fuels": {"value":null,"sources":[],"rationale":""},
     "expand-nuclear": {"value":null,"sources":[],"rationale":""},
-    "experts-over-public": {"value":1,"rationale":"Taylor: a question of pay and time standards \"can be much better determined by the expert time student than by either the union or a board of directors\" (s8). The claim applies to workplace rates and methods, not to public policy in general, so the value is hedged at +1.","sources":["s8","s7"]},
+    "experts-over-public": {"value":null,"sources":[],"rationale":""},
     "extrajudicial-killing": {"value":null,"sources":[],"rationale":""},
     "family-wage": {"value":null,"sources":[],"rationale":""},
     "farm-price-support": {"value":null,"sources":[],"rationale":""},
@@ -366,7 +366,7 @@
     "mixed-public-service-providers": {"value":null,"sources":[],"rationale":""},
     "monarchy-legitimate": {"value":null,"sources":[],"rationale":""},
     "money-backed-by-precious-metals": {"value":null,"sources":[],"rationale":""},
-    "moral-incentives": {"value":-1,"rationale":"Taylor names pay as the main motive: \"What the workmen want from their employers beyond anything else is high wages\" (s8). He does not discuss social duty as a motive, so the value is -1.","sources":["s8"]},
+    "moral-incentives": {"value":-2,"sources":["s1","s8"],"rationale":"Taylor states that personal ambition always has been and will remain a more powerful incentive to exertion than a desire for the general welfare, and he is explicit and forceful on this point."},
     "morality-needs-religion": {"value":null,"sources":[],"rationale":""},
     "more-religion-public": {"value":null,"sources":[],"rationale":""},
     "multipolar-world": {"value":null,"sources":[],"rationale":""},
@@ -778,6 +778,16 @@
           "how": "searched the Locke (1982) bibliography and related pages; the report is cited through Thompson and Drury but no full copy was opened"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 9,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
