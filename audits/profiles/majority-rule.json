@@ -134,7 +134,7 @@
     "corporatist-bargaining": {"value":null,"sources":[],"rationale":""},
     "correct-racial-injustice": {"value":null,"sources":[],"rationale":""},
     "country-wealth-only-from-land": {"value":null,"sources":[],"rationale":""},
-    "courts-bound-by-majority": {"value":1,"rationale":"Ransom argues the people should have \"the ultimate determination\" over state police-power legislation rather than strip the courts, but his subject is state courts and constitutional review, so the answer is only a partial match.","sources":["s6"]},
+    "courts-bound-by-majority": {"value":null,"sources":[],"rationale":""},
     "creationism-in-schools": {"value":null,"sources":[],"rationale":""},
     "criminalize-genocide-denial": {"value":null,"sources":[],"rationale":""},
     "criminalize-homosexuality": {"value":null,"sources":[],"rationale":""},
@@ -163,7 +163,7 @@
     "dictatorship-of-proletariat": {"value":null,"sources":[],"rationale":""},
     "direct-action": {"value":null,"sources":[],"rationale":""},
     "direct-election-head-of-state": {"value":null,"sources":[],"rationale":""},
-    "direct-votes": {"value":1,"rationale":"Elliott names \"the initiative, the referendum, and the recall\" among \"new institutions of democracy\" that he treats as expressions of the popular will.","sources":["s5"]},
+    "direct-votes": {"value":0,"sources":["s5"],"rationale":"Elliott calls the initiative and referendum new agencies for the popular will that make the rule of the majority easier, but he also says they put on the electorate an impossible task, so the passages lean opposite ways."},
     "discourage-race-mixing": {"value":null,"sources":[],"rationale":""},
     "disparate-impact-discrimination": {"value":null,"sources":[],"rationale":""},
     "disputed-territory-plebiscite": {"value":null,"sources":[],"rationale":""},
@@ -192,7 +192,7 @@
     "end-colonial-rule": {"value":null,"sources":[],"rationale":""},
     "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
     "end-racial-preferences": {"value":null,"sources":[],"rationale":""},
-    "entrenched-bill-of-rights": {"value":-1,"rationale":"Ransom says the people have been \"most reluctant to admit that either their constitutions or any instrumentality of government created by their constitutions should bar them permanently from any pathway of progress,\" a critique of constitutional limits on majorities rather than a general rejection of bills of rights.","sources":["s6"]},
+    "entrenched-bill-of-rights": {"value":0,"sources":["s6"],"rationale":"Ransom says the people give no sanction to making constitutions a fluid thing and places the right of the matter in a middle ground, but he also says the people are reluctant to let their constitutions permanently bar progress."},
     "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
@@ -344,7 +344,7 @@
     "minority-conspiracy": {"value":null,"sources":[],"rationale":""},
     "minority-language-support": {"value":null,"sources":[],"rationale":""},
     "minority-territorial-autonomy": {"value":null,"sources":[],"rationale":""},
-    "minority-veto": {"value":-2,"rationale":"Christiano & Bajaj present Locke's view that \"we must accept majority rule as the appropriate decision rule,\" and Colomer says majority rule was introduced because unanimity failed, so a decision binding only consenting members is the rejected alternative.","sources":["s1","s4"]},
+    "minority-veto": {"value":-1,"sources":["s4","s1"],"rationale":"Christiano & Bajaj report Locke's view that where members disagree majority rule must be accepted as the decision rule, and say unanimity favors the status quo; Colomer says majority rule arose from failures of unanimity. These passages reject unanimity but do not address binding only consenting members directly, so -1 rather than -2."},
     "mixed-constitution": {"value":null,"sources":[],"rationale":""},
     "mixed-public-service-providers": {"value":null,"sources":[],"rationale":""},
     "monarchy-legitimate": {"value":null,"sources":[],"rationale":""},
@@ -627,7 +627,7 @@
     "unions-run-economy": {"value":null,"sources":[],"rationale":""},
     "universal-healthcare": {"value":null,"sources":[],"rationale":""},
     "universal-morality": {"value":null,"sources":[],"rationale":""},
-    "universal-suffrage": {"value":1,"rationale":"Elliott writes that \"suffrage was restricted to the propertied classes\" and that the rule of the majority within those classes was \"very tightly hemmed in,\" treating the restriction as a departure from majority rule.","sources":["s5"]},
+    "universal-suffrage": {"value":0,"sources":["s5"],"rationale":"Elliott calls extending the vote to all men the logical result of equality before the law, but says admitting great numbers of untrained men greatly increased the evils of politics; the passages concern manhood suffrage, not adult citizens generally."},
     "unjust-law-not-binding": {"value":null,"sources":[],"rationale":""},
     "unlimited-reelection": {"value":null,"sources":[],"rationale":""},
     "unpaid-domestic-work-exploitation": {"value":null,"sources":[],"rationale":""},
@@ -692,6 +692,16 @@
     {
       "title": "Stéphanie Novak and Jon Elster (eds.), Majority Decisions: Principles and Practices",
       "url": "https://www.cambridge.org/core/books/majority-decisions/3118FA05B727DA0D6538699CF7802C16"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 4,
+      "nulled": 1
     }
   ]
 }
