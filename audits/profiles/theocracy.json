@@ -121,7 +121,7 @@
     "class-collaboration": {"value":null,"rationale":"","sources":[]},
     "class-struggle-history": {"value":null,"rationale":"","sources":[]},
     "class-struggle-under-socialism": {"value":null,"rationale":"","sources":[]},
-    "clerical-rule": {"value":0,"rationale":"The sources divide on this: the narrow Oxford sense is rule by a priestly order, but the Encyclopedia of Religion says the exact meaning is not clerical rule and lists royal and general theocracies where clergy do not hold the highest authority.","sources":["s2","s3","s4"]},
+    "clerical-rule": {"value":0,"sources":["s4","s3","s2"],"rationale":"The sources lean both ways. One defines theocracy as clergy exercising political power, and another gives a sense of it as a state ruled by ministers. Another says the older sense does not imply ministers took power, and that in Reformed theocracies the clergy were less likely to hold public office; so the answer is a documented middle."},
     "close-ties-china": {"value":null,"rationale":"","sources":[]},
     "co-ethnic-territorial-claim": {"value":null,"rationale":"","sources":[]},
     "collective-bargaining": {"value":null,"rationale":"","sources":[]},
@@ -486,13 +486,13 @@
     "regulate-corporations": {"value":null,"rationale":"","sources":[]},
     "rehabilitation": {"value":null,"rationale":"","sources":[]},
     "reification": {"value":null,"rationale":"","sources":[]},
-    "reinterpret-religion": {"value":-1,"rationale":"Gale: modern Islamic revival movements \"have tended toward the repristination of the theocratic elements in Islam\"; Megoran: Islamism is \"a return to authentic Islamic practice\". Restoration, not reinterpretation; -1.","sources":["s2","s4"]},
+    "reinterpret-religion": {"value":null,"sources":[],"rationale":""},
     "religion-from-peoples-character": {"value":null,"rationale":"","sources":[]},
     "religion-illusion": {"value":null,"sources":[],"rationale":""},
     "religion-oppresses-women": {"value":null,"rationale":"","sources":[]},
     "religions-one-truth": {"value":null,"rationale":"","sources":[]},
     "religious-dress-in-state": {"value":null,"rationale":"","sources":[]},
-    "religious-equal-recognition": {"value":-2,"rationale":"ISS: the purpose of such a fundamentalist regime is to organize society exclusively under Islamic religious law, the shari'a.","sources":["s3"]},
+    "religious-equal-recognition": {"value":null,"sources":[],"rationale":""},
     "religious-exemptions": {"value":null,"rationale":"","sources":[]},
     "religious-nation": {"value":null,"rationale":"","sources":[]},
     "religious-offensive-war": {"value":null,"rationale":"","sources":[]},
@@ -532,7 +532,7 @@
     "ruling-class-consent": {"value":null,"rationale":"","sources":[]},
     "rural-life-healthier": {"value":null,"rationale":"","sources":[]},
     "sacred-nation": {"value":null,"rationale":"","sources":[]},
-    "sacred-ruler": {"value":0,"rationale":"The Encyclopedia of Religion lists royal theocracy (a sacred king) as one type among several, and the other types and the Josephan sense have no sacred ruler, so the family is split on this.","sources":["s2","s4"]},
+    "sacred-ruler": {"value":0,"sources":["s2"],"rationale":"The article lists royal theocracy, rule by a king thought to possess divine status, as one kind of theocracy; but it says Islam, its general-type example, has traditions neither of sacred kings nor of a powerful priesthood. The passages lean opposite ways, so the answer is a split (0)."},
     "sacrifice-heritage": {"value":null,"rationale":"","sources":[]},
     "same-sex-marriage": {"value":null,"rationale":"","sources":[]},
     "say-in-proportion-to-effect": {"value":null,"rationale":"","sources":[]},
@@ -681,6 +681,16 @@
       "title": "Theocracy (International Encyclopedia of Human Geography)",
       "url": "https://www.staff.ncl.ac.uk/nick.megoran/pdf/theocracy.pdf",
       "note": "Defines theocracy as clerical political power and reviews the debate over wider definitions."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 8,
+      "changed": 2,
+      "nulled": 2
     }
   ]
 }
