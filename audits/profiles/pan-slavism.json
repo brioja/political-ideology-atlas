@@ -113,7 +113,7 @@
     "civil-disobedience-accept-penalty": {"value":null,"rationale":"","sources":[]},
     "civil-marriage": {"value":null,"rationale":"","sources":[]},
     "civilians-legitimate-targets": {"value":null,"rationale":"","sources":[]},
-    "civilizational-union": {"value":1,"rationale":"Pan-Slavism sought to unite the Slav peoples on the ground of a common ethnic background, and Danilevsky's Russia and Europe set out a Slavic union as the bearer of a distinct civilization.","sources":["s6","s8","s9"]},
+    "civilizational-union": {"value":null,"sources":[],"rationale":""},
     "civilizing-tutelage": {"value":0,"rationale":"The manifesto rejects the claim of any nation to authority and tutelage over others, while Russian Panslavism rested on Russian claims of tutelage over the Slavs of the Ottoman Empire.","sources":["s1","s8"]},
     "class-collaboration": {"value":null,"rationale":"","sources":[]},
     "class-struggle-history": {"value":null,"rationale":"","sources":[]},
@@ -715,6 +715,14 @@
       "reviewer": "claude-sonnet-5-5",
       "reviewedAt": "2026-11-23",
       "nulled": 180
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 32,
+      "changed": 0,
+      "nulled": 1
     }
   ],
   "aliases": [],
