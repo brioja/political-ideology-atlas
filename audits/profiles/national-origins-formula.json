@@ -459,7 +459,7 @@
     "publish-international-agreements": {"value":null,"sources":[],"rationale":""},
     "punish-blasphemy": {"value":null,"sources":[],"rationale":""},
     "purge-loanwords": {"value":null,"sources":[],"rationale":""},
-    "race-based-immigration-restrictions": {"value":2,"rationale":"Yuill and the State Department both describe the formula's restriction as racial, though the statute used national origin. s4: \"The 1924 Immigration Act divided the world between races that qualified for immigration and those that did not.\" s1: \"preserving the racial composition of the country was more important than promoting good ties with Japan.\" Reed denied that the amendment was about race (s4: \"Reed instead insisted that his amendment sought restriction based on national origins rather than race.\"), but that denial does not change the restriction's racial character the sources describe.","sources":["s4","s1"]},
+    "race-based-immigration-restrictions": {"value":0,"sources":["s4","s1"],"rationale":"Scholarship (Yuill) describes the 1924 Act as dividing the world by race and drawing racial lines around national origins, and the State Department says Congress preferred preserving the racial composition of the country. Its Senate author Reed insisted the amendment sought restriction based on national origins rather than race and rejected legislating on comparisons of races' merits, so the passages lean opposite ways: 0."},
     "race-social-construct": {"value":null,"sources":[],"rationale":""},
     "races-live-apart": {"value":null,"sources":[],"rationale":""},
     "racial-community-economic-control": {"value":null,"sources":[],"rationale":""},
@@ -739,5 +739,15 @@
       ]
     }
   ],
-  "notes": "Searched the statements file against the three saved defining sources (s1 Office of the Historian, s2 Migration Policy Institute, s4 Yuill 2021) and the one unsaved-as-source statute text (s3 not registered). Answered: reduce-immigration (+2), open-borders (-2), ethnic-nation (+2), race-based-immigration-restrictions (+2), racial-superiority (0). Left null, with no written answer: immigration-favours-shared-culture (sources speak of racial and ethnic mix, not culture), ethnicity-statistics (the formula needed origin counts, but no stated position on collecting them), rights-differ-by-race, equal-moral-worth, diversity-weakens-cohesion, assimilate-immigrants, citizenship-by-descent, hereditarian-race, and the other immigration, race and nation statements, none of which the sources address. Key figure not set: the defining sources name two architects (Johnson in the House, Reed in the Senate), and no two passages name either alongside the formula. Key work not set: no two passages name the 1924 Act and the formula together."
+  "notes": "Searched the statements file against the three saved defining sources (s1 Office of the Historian, s2 Migration Policy Institute, s4 Yuill 2021) and the one unsaved-as-source statute text (s3 not registered). Answered: reduce-immigration (+2), open-borders (-2), ethnic-nation (+2), race-based-immigration-restrictions (+2), racial-superiority (0). Left null, with no written answer: immigration-favours-shared-culture (sources speak of racial and ethnic mix, not culture), ethnicity-statistics (the formula needed origin counts, but no stated position on collecting them), rights-differ-by-race, equal-moral-worth, diversity-weakens-cohesion, assimilate-immigrants, citizenship-by-descent, hereditarian-race, and the other immigration, race and nation statements, none of which the sources address. Key figure not set: the defining sources name two architects (Johnson in the House, Reed in the Senate), and no two passages name either alongside the formula. Key work not set: no two passages name the 1924 Act and the formula together.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 1,
+      "nulled": 0
+    }
+  ]
 }
