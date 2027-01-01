@@ -61,24 +61,6 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Stratocracy",
   "sources": [
     {
-      "id": "s1",
-      "kind": "reference",
-      "evidence": "words",
-      "title": "Bouvier's Law Dictionary, 1856 edition, entry STRATOCRACY",
-      "author": "John Bouvier",
-      "url": "http://www.constitution.org/bouv/bouvier_s.htm",
-      "usedFor": "Defines stratocracy as a military government, government by military chiefs of an army."
-    },
-    {
-      "id": "s3",
-      "kind": "reference",
-      "evidence": "words",
-      "title": "stratocracy (American Heritage, Century and Collaborative International dictionaries)",
-      "author": "Wordnik",
-      "url": "https://www.wordnik.com/words/stratocracy",
-      "usedFor": "Government by the armed forces; government by military chiefs and an army."
-    },
-    {
       "id": "s5",
       "kind": "primary",
       "title": "Facing War (Solidarity's reprint of Cornelius Castoriadis's 1980 essay, translated from Telos 46)",
@@ -107,7 +89,7 @@
     }
   ],
   "answers": {
-    "abolish-armed-forces": {"value":-2,"rationale":"Government by the military and its chiefs presupposes an armed force to govern, so abolishing the armed forces contradicts it.","sources":["s1","s3"]},
+    "abolish-armed-forces": {"value":null,"sources":[],"rationale":""},
     "abolish-central-banks": {"value":null,"sources":[],"rationale":""},
     "abolish-division-of-labor": {"value":null,"sources":[],"rationale":""},
     "abolish-hereditary-privilege": {"value":null,"sources":[],"rationale":""},
@@ -176,7 +158,7 @@
     "class-collaboration": {"value":null,"sources":[],"rationale":""},
     "class-struggle-history": {"value":null,"sources":[],"rationale":""},
     "class-struggle-under-socialism": {"value":null,"sources":[],"rationale":""},
-    "clerical-rule": {"value":-2,"rationale":"A stratocracy is defined as government by military chiefs, so highest political authority resting with senior religious scholars contradicts it.","sources":["s1","s3"]},
+    "clerical-rule": {"value":null,"sources":[],"rationale":""},
     "close-ties-china": {"value":null,"sources":[],"rationale":""},
     "co-ethnic-territorial-claim": {"value":null,"sources":[],"rationale":""},
     "collective-bargaining": {"value":null,"sources":[],"rationale":""},
@@ -462,7 +444,7 @@
     "parliament-supreme": {"value":null,"sources":[],"rationale":""},
     "parliamentary-road-socialism": {"value":null,"sources":[],"rationale":""},
     "participatory-democracy": {"value":null,"sources":[],"rationale":""},
-    "party-commands-army": {"value":-2,"rationale":"The subject is a regime in which the army, not the party, holds the real power: Castoriadis writes that Russian society is becoming a stratocracy \"where the social body of the army is the ultimate instance of real\", and that the party is kept on \"as a mask and as an instrument\" while the army rules. A ruling party commanding the armed forces would make the party the real power, which contradicts this.","sources":["s5"]},
+    "party-commands-army": {"value":null,"sources":[],"rationale":""},
     "party-controls-media": {"value":null,"sources":[],"rationale":""},
     "party-discipline-binding": {"value":null,"sources":[],"rationale":""},
     "party-own-road": {"value":null,"sources":[],"rationale":""},
@@ -639,7 +621,7 @@
     "state-class-instrument": {"value":null,"sources":[],"rationale":""},
     "state-directs-investment": {"value":null,"sources":[],"rationale":""},
     "state-finances-worker-businesses": {"value":null,"sources":[],"rationale":""},
-    "state-harmful": {"value":-2,"rationale":"Stratocracy is a form of government, rule by military chiefs and an army, so abolishing the state contradicts it.","sources":["s1","s3"]},
+    "state-harmful": {"value":null,"sources":[],"rationale":""},
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
     "state-promotes-atheism": {"value":null,"sources":[],"rationale":""},
     "state-strengthens-encirclement": {"value":null,"sources":[],"rationale":""},
@@ -766,6 +748,16 @@
       "title": "TELOSscope: 'Facing the War' by Castoriadis (Telos Press)",
       "url": "https://telospress.com/?p=5986",
       "note": "A short Telos Press commentary on the 1980 essay and its stratocracy thesis"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 0,
+      "changed": 0,
+      "nulled": 4
     }
   ]
 }
