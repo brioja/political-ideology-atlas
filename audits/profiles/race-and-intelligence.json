@@ -225,13 +225,13 @@
     "encourage-eccentricity": {"value":null,"rationale":"","sources":[]},
     "end-colonial-rule": {"value":null,"rationale":"","sources":[]},
     "end-foreign-alliances": {"value":null,"rationale":"","sources":[]},
-    "end-racial-preferences": {"value":1,"rationale":"The authors say they want to \"expand on our reasons for our optimism that the United Stares can do without it very well\", and call \"ending affirmative action as now practiced\" a change whose main objection is that it \"will take us back to the bad old days\". Support for ending it is stated but hedged, so +1.","sources":["s5"]},
+    "end-racial-preferences": {"value":2,"sources":["s5"],"rationale":"The book calls getting rid of preferential affirmative action its fundamental recommendation for the workplace, and says the same recommendation applies to higher education."},
     "entrenched-bill-of-rights": {"value":null,"rationale":"","sources":[]},
     "enumerated-powers-only": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
     "equal-moral-worth": {"value":null,"rationale":"","sources":[]},
-    "equal-outcomes": {"value":-1,"rationale":"The book says \"To the extent that the government has a role to play, it is to ensure equality of opportunity, not of outcome.\" Rejection of equal outcomes as the aim is stated, so -1.","sources":["s5"]},
+    "equal-outcomes": {"value":-2,"sources":["s5"],"rationale":"The book states that it rejects equality of outcome as an appropriate goal, and that the government's role is to ensure equality of opportunity, not of outcome."},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
     "ethnic-nation": {"value":null,"rationale":"","sources":[]},
     "ethnicity-statistics": {"value":null,"rationale":"","sources":[]},
@@ -284,7 +284,7 @@
     "harm-principle": {"value":null,"rationale":"","sources":[]},
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
-    "hereditarian-race": {"value":1,"rationale":"Rushton and Jensen's hereditarian model puts about half of the mean Black-White IQ difference down to genes and finds some genetic component; the encyclopedias describe Jensen, Herrnstein and Murray as arguing for genetic explanations. The sources give about half, not 'largely', so the answer is moderate.","sources":["s1","s3"]},
+    "hereditarian-race": {"value":2,"sources":["s1","s3"],"rationale":"The review states the hereditarian program's core tenet that differences between groups in general intelligence are largely genetic, and the reference account gives Jensen's main conclusion as primarily hereditary. The review also gives a 50% genetic share as an illustrative estimate, which the rationale must not present as the position."},
     "heritable-defect-limits": {"value":null,"rationale":"","sources":[]},
     "historical-land-claim": {"value":null,"rationale":"","sources":[]},
     "history-own-civilization": {"value":null,"rationale":"","sources":[]},
@@ -740,6 +740,16 @@
       ],
       "nearestExisting": [],
       "otherSides": "Environmentalist and culture-only accounts of the IQ gap, and advocates of compensatory programmes such as Head Start, would answer this statement the other way."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 3,
+      "nulled": 0
     }
   ]
 }
