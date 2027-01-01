@@ -244,7 +244,7 @@
     "history-own-civilization": {"value":null,"rationale":"","sources":[]},
     "holocaust-denial": {"value":null,"rationale":"","sources":[]},
     "homeland-cultural-centre": {"value":null,"rationale":"","sources":[]},
-    "homeland-spiritual-bond": {"value":1,"rationale":"SNL says the movement was strongly interested in Norway's nature and folk culture and that its painting expressed love of the untouched Norwegian landscape; it does not describe a spiritual bond, so the value is 1 (s2, 215 and 250).","sources":["s2"]},
+    "homeland-spiritual-bond": {"value":1,"sources":["s2"],"rationale":"The SNL lists, among the national traits the folklorists found in folk poetry, the close and deeply felt contact between the Norwegian peasant and Norwegian nature, and Landstad held that the link between nature and the Norwegian folk character was typical of Norwegians. This is a bond with the land but is not described as spiritual or ancestral, so the value stays at agree (1)."},
     "homestead-ownership": {"value":null,"rationale":"","sources":[]},
     "human-caused-global-warming": {"value":null,"rationale":"","sources":[]},
     "human-decline-since-golden-age": {"value":null,"rationale":"","sources":[]},
@@ -591,7 +591,7 @@
     "troops-home-from-abroad": {"value":null,"rationale":"","sources":[]},
     "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
     "unbreakable-encryption": {"value":null,"rationale":"","sources":[]},
-    "unbroken-national-continuity": {"value":2,"rationale":"SNL says the national character was shaped from the Middle Ages on and that the peasant culture had these values all along, so its traditions run back to old origins (s2, 114 and 116).","sources":["s2"]},
+    "unbroken-national-continuity": {"value":0,"sources":["s2"],"rationale":"The SNL records a split within the movement: the Patriots held that the original Norwegian culture dated from the Middle Ages and survived among the peasants, while the Intelligensen held that Norwegian culture's deep roots lay in Danish culture, and both groups are placed within national romanticism. Two opposed passages make the answer 0, not the strong agreement the earlier rationale gave."},
     "uniform-civil-code": {"value":null,"rationale":"","sources":[]},
     "uniformed-youth": {"value":null,"rationale":"","sources":[]},
     "unions-good": {"value":null,"rationale":"","sources":[]},
@@ -741,6 +741,16 @@
           "where": "snl-no-nasjonalromantikk.txt, line 279"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 2,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
