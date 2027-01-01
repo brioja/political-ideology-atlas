@@ -504,7 +504,7 @@
     "protect-kin-minorities": {"value":null,"rationale":"","sources":[]},
     "public-access-to-information": {"value":null,"rationale":"","sources":[]},
     "public-money-creation": {"value":null,"rationale":"","sources":[]},
-    "public-ownership": {"value":-1,"rationale":"Prebisch held that state enterprise should be limited to strategic necessity (Nassif, section III(a)), and Fonseca says developmentalism does not attack private property as a precondition, unlike socialism (pp. 3-4).","sources":["s10","s8"]},
+    "public-ownership": {"value":0,"sources":["s10","s6"],"rationale":"Prebisch's recommendation limits State enterprise to cases of strategic necessity, while Fonseca lists the creation of state firms and development banks among developmentalism's interventions: the two passages lean opposite ways, a split."},
     "public-service-media": {"value":null,"rationale":"","sources":[]},
     "publish-international-agreements": {"value":null,"rationale":"","sources":[]},
     "punish-blasphemy": {"value":null,"rationale":"","sources":[]},
@@ -625,7 +625,7 @@
     "state-arms-monopoly": {"value":null,"rationale":"","sources":[]},
     "state-as-business": {"value":null,"rationale":"","sources":[]},
     "state-class-instrument": {"value":null,"rationale":"","sources":[]},
-    "state-directs-investment": {"value":2,"rationale":"Fonseca's hard core of developmentalism is pro-growth state intervention, from planning to state-owned firms and development banks (pp. 1-3), and Prebisch asked the State for an overall programme of investment, with state enterprise limited to strategic necessity (Nassif, section III(a), pp. 8-9).","sources":["s6","s10"]},
+    "state-directs-investment": {"value":1,"sources":["s10"],"rationale":"The sources back State-coordinated planning of strategic development, but Prebisch limits State intervention to creating favourable conditions and incentives for private enterprise, so the support is for planning rather than for the State directing investment itself."},
     "state-finances-worker-businesses": {"value":null,"rationale":"","sources":[]},
     "state-harmful": {"value":-2,"rationale":"Fonseca writes that for developmentalism development has to be built through action and planning, and that only the State, as the institution embodying bureaucratic and political rationality, can achieve it (pp. 4-5).","sources":["s6"]},
     "state-laws-apply-online": {"value":null,"rationale":"","sources":[]},
@@ -774,6 +774,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 14,
+      "changed": 2,
+      "nulled": 0
     }
   ],
   "passes": [
