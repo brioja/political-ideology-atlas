@@ -200,7 +200,7 @@
     "distribute-by-need": {"value":null,"rationale":"","sources":[]},
     "distribution-by-process": {"value":null,"rationale":"","sources":[]},
     "diversity-weakens-cohesion": {"value":null,"rationale":"","sources":[]},
-    "divine-source-of-authority": {"value":1,"rationale":"The Catholic Encyclopedia (Lollards, doctrines) and EB1911 give Wycliffe's doctrine of dominion, that dominion is founded on grace; Lollards took it in some form, though the 1395 Conclusions do not mention it.","sources":["s2","s1"]},
+    "divine-source-of-authority": {"value":1,"sources":["s4","s2"],"rationale":"Wycliffe's doctrine that dominion is founded on grace implied that there was no real dominion or authority without the grace of God. The rationale's claim that the Britannica gives the grace doctrine is not borne out by that text, so the rationale is replaced."},
     "divinely-chosen-superior-people": {"value":null,"rationale":"","sources":[]},
     "domestic-violence-symmetry": {"value":null,"rationale":"","sources":[]},
     "dominated-front": {"value":null,"rationale":"","sources":[]},
@@ -390,7 +390,7 @@
     "nature-as-capital": {"value":null,"rationale":"","sources":[]},
     "nature-intrinsic-value": {"value":null,"rationale":"","sources":[]},
     "negative-income-tax": {"value":null,"rationale":"","sources":[]},
-    "never-kill-self-defence": {"value":1,"rationale":"Pecock's account of the Lollards: \"for ai1 killing was unlawful, for whatever offences\"; a witness says a Christian \"ought rather to let himself be killed than kill one of the Bohemians\". Self-defence is not addressed directly, so +1.","sources":["s4"]},
+    "never-kill-self-defence": {"value":2,"sources":["s4"],"rationale":"Pecock reports that the clergy were reproved by some for not speaking against capital punishment and war, since all killing was unlawful for whatever offences."},
     "night-watchman-state": {"value":null,"rationale":"","sources":[]},
     "no-bailouts": {"value":null,"rationale":"","sources":[]},
     "no-business-privileges": {"value":null,"rationale":"","sources":[]},
@@ -440,7 +440,7 @@
     "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
     "political-decisions-consensus": {"value":null,"rationale":"","sources":[]},
     "political-elite-corrupt": {"value":null,"rationale":"","sources":[]},
-    "political-violence-legitimate": {"value":-2,"rationale":"Conclusion X of the Twelve Conclusions of 1395, as summarised in Gairdner vol. 1, Book I ch. 3 (the Early Lollards): killing in battle for a temporal cause is expressly contrary to the New Testament.","sources":["s4"]},
+    "political-violence-legitimate": {"value":0,"sources":["s4"],"rationale":"The Conclusions reject killing in battle for any temporal cause, while Gairdner says a king who did not study the Bible might rightly be supplanted even by a subject, and that Oldcastle aimed at nothing for which he could not find plausible warrant in that teaching."},
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
@@ -642,7 +642,7 @@
     "unjust-law-not-binding": {"value":1,"rationale":"Catholic Encyclopedia: Wyclif held that even the pope \"should not be obeyed unless his commands were warranted by Scripture\". Obedience is conditioned on scriptural warrant, so +1.","sources":["s2"]},
     "unlimited-reelection": {"value":null,"rationale":"","sources":[]},
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
-    "unreligious-rulers-fought": {"value":1,"rationale":"Gairdner: \"a king who did hOt pursue this course might be rightfully supplanted even by a subjeet who would\", the course being the grace-based doctrine of dominion; the 1414 rising under Oldcastle is treated as warranted by that teaching. Armed overthrow is not stated outright, so +1.","sources":["s4"]},
+    "unreligious-rulers-fought": {"value":1,"sources":["s4"],"rationale":"Gairdner says that, given Wycliffe's principle that rulers should study the Bible to discover the principles of government, a king who did not do so might rightfully be supplanted even by a subject. The text does not say the overthrow would be armed."},
     "vanguard-party": {"value":null,"rationale":"","sources":[]},
     "voluntary-union-payments-at-work": {"value":null,"rationale":"","sources":[]},
     "vote-at-sixteen": {"value":null,"rationale":"","sources":[]},
@@ -939,6 +939,16 @@
           "where": "Gairdner vol. 1, line 1480, list of Lollard errors"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 25,
+      "changed": 4,
+      "nulled": 0
     }
   ]
 }
