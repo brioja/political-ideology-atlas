@@ -170,7 +170,7 @@
     "capitalism-progressive": {"value":null,"sources":[],"rationale":""},
     "censor-art-for-virtue": {"value":null,"sources":[],"rationale":""},
     "central-bank-independence": {"value":null,"sources":[],"rationale":""},
-    "central-planning": {"value":-1,"rationale":"The subject rejects central planning as a system: \"held back by centralised management of production\" (s5, Tito 1957); \"they reject central planning and instead urge direct links between workers' associations\" (s7). The sources do not compare central planning with markets, and they also reject markets, so only -1.","sources":["s5","s7"]},
+    "central-planning": {"value":null,"sources":[],"rationale":""},
     "change-traditions-that-no-longer-suit": {"value":null,"sources":[],"rationale":""},
     "character-from-environment": {"value":null,"sources":[],"rationale":""},
     "charity-over-state-aid": {"value":null,"sources":[],"rationale":""},
@@ -190,7 +190,7 @@
     "co-ethnic-territorial-claim": {"value":null,"sources":[],"rationale":""},
     "collective-bargaining": {"value":null,"sources":[],"rationale":""},
     "collective-defense": {"value":null,"sources":[],"rationale":""},
-    "collective-farming": {"value":1,"rationale":"The subject's model includes farm collectives: workers' councils and \"agricultural syndicates\" run production (s7, I.3 intro). The Spanish collectives included highly \"communistic collectives\" in the villages (s6, Dolgoff introduction). The sources describe these as the model, but do not say individual farms should be replaced everywhere, so +1.","sources":["s7","s6"]},
+    "collective-farming": {"value":0,"sources":["s7","s6"],"rationale":"The FAQ says there is no forced collectivization and that individuals who do not join syndicates may work for themselves, while Dolgoff praises the rural collectives for functioning effectively under popular self-management; the passages lean opposite ways on replacing individual farms."},
     "colonial-reparations": {"value":null,"sources":[],"rationale":""},
     "colonial-socialism-democratic-stage": {"value":null,"sources":[],"rationale":""},
     "colonial-treaties-void": {"value":null,"sources":[],"rationale":""},
@@ -227,7 +227,7 @@
     "defensive-jihad-duty": {"value":null,"sources":[],"rationale":""},
     "deference-to-leading-power": {"value":null,"sources":[],"rationale":""},
     "delink-world-market": {"value":null,"sources":[],"rationale":""},
-    "democracy-becomes-oligarchy": {"value":-2,"rationale":"The FAQ says in the councils \"decision-making power remains with the workers' councils and does not become concentrated at the top of a bureaucratic hierarchy\" (s7). Malatesta, quoted by Dolgoff, warns that \"the official is to the working class a danger only comparable to that provided by the parliamentarian\" (s6). The subject denies that power must inevitably concentrate, so -2.","sources":["s7","s6"]},
+    "democracy-becomes-oligarchy": {"value":0,"sources":["s7","s6"],"rationale":"The FAQ says workers' councils are designed so that power does not concentrate at the top, while Dolgoff says the syndicalist structure is not immune to bureaucratic deformations and that workers' control had virtually disappeared in the Spanish cities; the passages lean opposite ways, and neither says such power is inevitable."},
     "democracy-best": {"value":null,"sources":[],"rationale":""},
     "democracy-is-procedure": {"value":null,"sources":[],"rationale":""},
     "democracy-needs-political-clash": {"value":null,"sources":[],"rationale":""},
@@ -689,7 +689,7 @@
     "uniform-civil-code": {"value":null,"sources":[],"rationale":""},
     "uniformed-youth": {"value":null,"sources":[],"rationale":""},
     "unions-good": {"value":1,"rationale":"Dolgoff says the Spanish syndicalist unions had aims \"not only to fight for immediate material gains but also to provide the infrastructure for a libertarian society\" (s6, chapter 1 area). The FAQ describes a union where \"Here libertarian democracy was practised\" (s7, I.3 area, on the CNT-style syndicate). Against that, Malatesta, quoted by Dolgoff, held that \"trade unions are, by their very nature, reformist and never revolutionary\" (s6). The sources back unions as workers' organs but are mixed on their benefit, so only +1.","sources":["s6","s7"]},
-    "unions-run-economy": {"value":1,"rationale":"The FAQ says \"syndicates are voluntary associations of workers who manage their workplace and their own work\" (s7, I.3). These are the union-like bodies that run production. The sources do not say that trade unions as such should run the whole economy, so only +1.","sources":["s7"]},
+    "unions-run-economy": {"value":0,"sources":["s6"],"rationale":"Dolgoff says the syndicalist CNT unions aimed to provide the infrastructure for a libertarian society, but he describes the union-controlled economy in Spain as a centralising process; the passages lean opposite ways."},
     "universal-healthcare": {"value":null,"sources":[],"rationale":""},
     "universal-morality": {"value":null,"sources":[],"rationale":""},
     "universal-suffrage": {"value":null,"sources":[],"rationale":""},
@@ -723,7 +723,7 @@
     "worker-farmer-alliance": {"value":null,"sources":[],"rationale":""},
     "worker-ownership": {"value":0,"rationale":"Documented middle. The FAQ says ownership of single firms by their workers has a virtue: \"Worker cooperatives of this type do have the virtue of preventing the exploitation of wage labor by capital\" (s7). But it also says such firms \"would act as syndicate capitalists and compete against each other in the market\" (s7), and proposes society-wide ownership instead.","sources":["s7"]},
     "workers-anti-imperialist-capitalist-alliance": {"value":null,"sources":[],"rationale":""},
-    "workers-councils": {"value":1,"rationale":"The FAQ says workers' councils \"would be the source of and final authority over policy for all higher levels of confederal coordination\" (s7, I.3), and that workplace councils are the focal point of the system (s7, I.3). The sources do not discuss replacing parliaments themselves, so only +1.","sources":["s7"]},
+    "workers-councils": {"value":-1,"sources":["s7"],"rationale":"The FAQ gives decisions on how the means of production are apportioned and how surpluses are distributed to community assemblies, 'not by the workers' councils'; its councils are the workplace bodies, not the basis of political power."},
     "workers-nation": {"value":null,"sources":[],"rationale":""},
     "workers-own-party": {"value":null,"sources":[],"rationale":""},
     "workers-parties-campaign-reforms": {"value":null,"sources":[],"rationale":""},
@@ -763,6 +763,16 @@
       "title": "Workers' Self-Management in Argentina (Marcelo Vieta, 2021)",
       "url": "https://next.haymarketbooks.org/books/1585-workers-self-management-in-argentina",
       "note": "Book on the worker-recuperated enterprises of Argentina, the strand of the subject in the present day."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 27,
+      "changed": 4,
+      "nulled": 1
     }
   ]
 }
