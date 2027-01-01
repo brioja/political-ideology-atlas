@@ -53,14 +53,6 @@
       "usedFor": "The Committee's Principles, leaders, and Lindbergh's Des Moines speech"
     },
     {
-      "id": "s2",
-      "kind": "reference",
-      "title": "America First Committee | Britannica",
-      "author": "Encyclopaedia Britannica",
-      "url": "https://www.britannica.com/topic/America-First-Committee",
-      "usedFor": "Defines the Committee and names its leaders"
-    },
-    {
       "id": "s3",
       "kind": "reference",
       "title": "America First Committee | EBSCO Research Starters",
@@ -256,7 +248,7 @@
     "force-without-un": {"value":null,"rationale":"","sources":[]},
     "foreign-land-ownership": {"value":null,"rationale":"","sources":[]},
     "foreign-partition-plot": {"value":null,"rationale":"","sources":[]},
-    "foreign-policy-non-interference": {"value":2,"rationale":"The Committee's whole purpose was non-intervention in Europe's war; its spokesmen said America could not solve Europe's problems nor police the world (Cole, 'The Genesis' and 'War or Peace?').","sources":["s1","s2","s4"]},
+    "foreign-policy-non-interference": {"value":null,"sources":[],"rationale":""},
     "foreign-residents-local-vote": {"value":null,"rationale":"","sources":[]},
     "foreign-takeover-block": {"value":null,"rationale":"","sources":[]},
     "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[]},
@@ -384,7 +376,7 @@
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
     "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
-    "nation-first": {"value":2,"rationale":"The Committee admitted only those who put America's interest first, excluding groups that place any other nation's interest above their own country's, and opposed aid to Britain beyond cash-and-carry that would draw the US into war (Cole, 'The Genesis').","sources":["s1","s4"]},
+    "nation-first": {"value":2,"sources":["s1"],"rationale":"Cole quotes the Committee's view that its policy should not be shaped by what other nations want and that American interests demand staying out of the European war. Its membership bar excluded groups placing another nation's interest above the country's; it did not admit only those who put America first."},
     "national-church-status": {"value":null,"rationale":"","sources":[]},
     "national-cultural-autonomy": {"value":null,"rationale":"","sources":[]},
     "national-law-over-international": {"value":null,"rationale":"","sources":[]},
@@ -657,7 +649,7 @@
     "voter-id": {"value":null,"rationale":"","sources":[]},
     "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
     "war-builds-character": {"value":null,"rationale":"","sources":[]},
-    "war-by-public-vote": {"value":-1,"rationale":"In June 1941 the Committee added a sixth principle proposing a purely advisory national referendum on peace or war. Cole states this \"was not to be a constitutional amendment nor was it to bind the hands of Congress or the President.\" The vote was meant to advise, not to decide, which contradicts \"should decide\".","sources":["s1"]},
+    "war-by-public-vote": {"value":0,"sources":["s4","s1"],"rationale":"The USHMM account says the Committee advocated that the American public should vote on whether to go to war. Cole says its referendum was purely advisory and not to bind Congress or the President. The passages lean opposite ways on whether the vote should decide, so the answer is a documented middle."},
     "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
     "welfare-for-citizens": {"value":null,"rationale":"","sources":[]},
     "widespread-small-property": {"value":null,"rationale":"","sources":[]},
@@ -736,6 +728,16 @@
       ],
       "group": "war-by-public-vote",
       "addedAs": "war-by-public-vote"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 2,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
