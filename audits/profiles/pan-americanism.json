@@ -114,7 +114,7 @@
     "antifascism-founding-value": {"value":null,"sources":[],"rationale":""},
     "apologise-for-past-wrongs": {"value":null,"sources":[],"rationale":""},
     "apostasy-punishable": {"value":null,"sources":[],"rationale":""},
-    "arbitrator-settles-disputes": {"value":2,"rationale":"The Declaration requires disputes between American nations to be settled \"by the methods of conciliation, or unrestricted arbitration, or through operation of international justice\"; the WPF volume credits the American republics with \"their traditional efforts for the success of international arbitration\".","sources":["s6","s21"]},
+    "arbitrator-settles-disputes": {"value":1,"sources":["s6","s21"],"rationale":"The 1936 Declaration names unrestricted arbitration as one of three methods for disputes between American nations, alongside conciliation and international justice. It speaks only to disputes among the American states, not to all countries' disputes, so +1."},
     "arm-foreign-insurgents": {"value":null,"sources":[],"rationale":""},
     "armed-group-creates-revolution": {"value":null,"sources":[],"rationale":""},
     "armed-resistance-to-occupation": {"value":null,"sources":[],"rationale":""},
@@ -169,7 +169,7 @@
     "colonies-serve-metropole": {"value":null,"sources":[],"rationale":""},
     "common-currency": {"value":null,"sources":[],"rationale":""},
     "communal-electorates": {"value":null,"sources":[],"rationale":""},
-    "competition-drives-progress": {"value":-1,"rationale":"The movement's statesmen (Lansing, Root, Blaine, Drago, as quoted by Lockey) frame it as cooperation and 'no victories but those of peace', rejecting profit from pulling others down.","sources":["s16","s18"]},
+    "competition-drives-progress": {"value":-1,"sources":["s18"],"rationale":"Root (quoted by Lockey) rejects pulling others down as the way to prosperity, and Wilson calls the American states not hostile rivals but cooperating friends. Both lean against rivalry as a source of gain, so -1."},
     "confederal-coordination": {"value":null,"sources":[],"rationale":""},
     "conscription": {"value":null,"sources":[],"rationale":""},
     "consent-of-governed": {"value":null,"rationale":"","sources":[]},
@@ -395,7 +395,7 @@
     "municipal-businesses-mixed-economy": {"value":null,"sources":[],"rationale":""},
     "municipal-property": {"value":null,"sources":[],"rationale":""},
     "mutual-intelligibility-defines-language": {"value":null,"sources":[],"rationale":""},
-    "nation-first": {"value":-1,"rationale":"Lansing calls Pan-Americanism internationalism, the antidote to the 'cardinal evils' of nationalism, and Root and Blaine, as quoted by Lockey, reject advancing by pulling others down; though hemispheric rather than global cooperation.","sources":["s16","s18"]},
+    "nation-first": {"value":-1,"sources":["s16","s18"],"rationale":"Lansing calls Pan-Americanism an expression of internationalism, and Root (quoted by Lockey) says the way to prosperity is not to pull others down but to help all friends to a common prosperity. The cooperation praised is hemispheric, so the lean is mild."},
     "national-church-status": {"value":null,"sources":[],"rationale":""},
     "national-cultural-autonomy": {"value":null,"sources":[],"rationale":""},
     "national-law-over-international": {"value":null,"sources":[],"rationale":""},
@@ -793,6 +793,16 @@
           "where": "WPF vol. VI no. 1, saved copy lines 4871-4892"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 11,
+      "changed": 3,
+      "nulled": 0
     }
   ]
 }
