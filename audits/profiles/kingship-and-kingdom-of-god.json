@@ -173,7 +173,7 @@
     "distribute-by-need": {"value":null,"sources":[],"rationale":""},
     "distribution-by-process": {"value":null,"sources":[],"rationale":""},
     "diversity-weakens-cohesion": {"value":null,"sources":[],"rationale":""},
-    "divine-source-of-authority": {"value":1,"rationale":"Sources split. Brown 1902: \"civil government is a necessity and is ordained of God\" (s3, section 10 on civil government). Bacon 1878 places \"rightful authority\" under God: \"rightful authority which He appoints and delegates to some of us over others\" (s4). Tolstoy rejects the claim that the existing order is divinely sanctioned: it is \"only propped up by the falsehood of hypocrisy\" (s1, conclusion). Two sources affirm and one rejects, so +1 (leans yes).","sources":["s1","s3","s4"]},
+    "divine-source-of-authority": {"value":0,"sources":["s3","s4","s1"],"rationale":"Brown 1902 and Bacon 1878 say human civil government is ordained of God, while Tolstoy's book quotes the nonresistance declaration rejecting the dogma that all governments are approvingly ordained of God; the subject's sources take opposite positions, a split (0)."},
     "divinely-chosen-superior-people": {"value":null,"sources":[],"rationale":""},
     "divorce-illegal": {"value":null,"sources":[],"rationale":""},
     "domestic-violence-symmetry": {"value":null,"sources":[],"rationale":""},
@@ -349,7 +349,7 @@
     "minority-veto": {"value":null,"sources":[],"rationale":""},
     "mixed-constitution": {"value":null,"sources":[],"rationale":""},
     "mixed-public-service-providers": {"value":null,"sources":[],"rationale":""},
-    "monarchy-legitimate": {"value":-1,"rationale":"Tolstoy quotes Helchitsky's Net of Faith (corpus lines 702-703): \"The greater fish who broke the net are the rulers, emperors, popes, kings, who have not renounced power\" and treats kings as unnecessary in a Christian order (lines 672-674); Tolstoy endorses this view (line 704, \"Helchitsky teaches precisely what has been and is taught in these days by the non-resistant\"). The objection is to kings who hold power rather than to a ceremonial head, so -1 rather than -2.","sources":["s1"]},
+    "monarchy-legitimate": {"value":-1,"sources":["s1"],"rationale":"Tolstoy asks why kings and presidents should be kept and maintained when nothing comes of their debates, and jokingly suggests a rubber queen, so the objection extends to ornamental monarchs, not only to kings who hold power; a lean against, -1."},
     "money-backed-by-precious-metals": {"value":null,"sources":[],"rationale":""},
     "moral-incentives": {"value":null,"sources":[],"rationale":""},
     "morality-needs-religion": {"value":null,"sources":[],"rationale":""},
@@ -379,7 +379,7 @@
     "no-business-privileges": {"value":null,"sources":[],"rationale":""},
     "no-central-bank": {"value":null,"sources":[],"rationale":""},
     "no-denominational-politics": {"value":null,"sources":[],"rationale":""},
-    "no-duty-to-obey": {"value":1,"rationale":"Tolstoy (corpus lines 759-761): \"Those who suppose that they are bound to obey the government, and that the responsibility for the misdeeds they commit is transferred from them to their rulers, deceive themselves.\" Legal authority is not treated as removing the individual's moral responsibility, which leans toward no duty to obey, so +1 (not a general statement about all laws).","sources":["s1"]},
+    "no-duty-to-obey": {"value":2,"sources":["s1"],"rationale":"Tolstoy states that those who think they are bound to obey the government and that responsibility passes to their rulers deceive themselves; the individual's own acts stay their own responsibility. Explicit and central, so +2."},
     "no-fault-divorce": {"value":null,"sources":[],"rationale":""},
     "no-fixed-category-of-women": {"value":null,"sources":[],"rationale":""},
     "no-foreign-bases": {"value":null,"sources":[],"rationale":""},
@@ -588,7 +588,7 @@
     "state-class-instrument": {"value":null,"sources":[],"rationale":""},
     "state-directs-investment": {"value":null,"sources":[],"rationale":""},
     "state-finances-worker-businesses": {"value":null,"sources":[],"rationale":""},
-    "state-harmful": {"value":1,"rationale":"Tolstoy calls for an end to the state: \"Christianity in its true sense puts an end to government.\" (s1, corpus line 6325) and \"Men have outlived the social, family, and state conceptions of life.\" (s1, line 3106). Brown 1902 treats civil government as \"a necessity\" (s3), so the sources split; +1 rather than +2.","sources":["s1","s3"]},
+    "state-harmful": {"value":0,"sources":["s1","s3"],"rationale":"Tolstoy says Christianity puts an end to government, while Brown 1902 says civil government is a necessity in the present state of the world; the subject's sources lean opposite ways, so 0."},
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
     "state-promotes-atheism": {"value":null,"sources":[],"rationale":""},
     "state-strengthens-encirclement": {"value":null,"sources":[],"rationale":""},
@@ -680,6 +680,16 @@
     {
       "title": "Geerhardus Vos, The Teaching of Jesus concerning the Kingdom of God and the Church (1903)",
       "url": "https://archive.org/details/theteachingofjes00vosuoft"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 11,
+      "changed": 4,
+      "nulled": 0
     }
   ]
 }
