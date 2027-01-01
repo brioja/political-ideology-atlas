@@ -121,7 +121,7 @@
     "bound-labor": {"value":null,"sources":[],"rationale":""},
     "boycott-minority-shops": {"value":null,"sources":[],"rationale":""},
     "budget-needs-parliament": {"value":null,"sources":[],"rationale":""},
-    "build-apartments-freely": {"value":1,"rationale":"Kotkin criticises \"regulating land use in ways that elevate the price of real estate beyond the reach of far too many people.\"","sources":["s3"]},
+    "build-apartments-freely": {"value":0,"sources":["s3"],"rationale":"Kotkin criticises land-use regulation that raises real estate prices, but also criticises a densification push that replaces houses and older apartments with expensive apartment complexes; the two passages lean opposite ways on apartment building."},
     "bypass-parties-groups": {"value":null,"sources":[],"rationale":""},
     "capital-controls": {"value":null,"sources":[],"rationale":""},
     "capitalism-adapts": {"value":null,"sources":[],"rationale":""},
@@ -178,7 +178,7 @@
     "customary-chiefs-lawmaking": {"value":null,"sources":[],"rationale":""},
     "cut-consumption-tax": {"value":null,"sources":[],"rationale":""},
     "death-penalty": {"value":null,"sources":[],"rationale":""},
-    "decent-living-guarantee": {"value":-1,"rationale":"Kotkin opposes a universal basic income as \"keeping the masses from destitution without assisting them to move up, start a business, or buy a home.\"","sources":["s2"]},
+    "decent-living-guarantee": {"value":-1,"sources":["s3"],"rationale":"Kotkin states that redistribution and subsidies, the emphasis of current social justice policy, do not increase upward mobility and instead foster dependency; he does not address a guaranteed decent living standard directly."},
     "decide-locally": {"value":null,"sources":[],"rationale":""},
     "defeat-communism": {"value":null,"sources":[],"rationale":""},
     "defeat-own-government-war": {"value":null,"sources":[],"rationale":""},
@@ -211,7 +211,7 @@
     "domestic-violence-symmetry": {"value":null,"sources":[],"rationale":""},
     "dominated-front": {"value":null,"sources":[],"rationale":""},
     "domination-women-nature": {"value":null,"sources":[],"rationale":""},
-    "drastic-climate-action": {"value":-1,"rationale":"Kotkin objects that \"Plans for a drastic reduction in the use of carbon-based energy by 2050 would force middle-class Americans to be more like North Koreans\".","sources":["s3"]},
+    "drastic-climate-action": {"value":0,"sources":["s3"],"rationale":"Kotkin says substantial change in how we live and produce energy will probably be necessary, but objects to drastic reduction plans as harmful to the middle class; the two passages lean opposite ways."},
     "duties-before-rights": {"value":null,"sources":[],"rationale":""},
     "dynastic-succession": {"value":null,"sources":[],"rationale":""},
     "economic-freedom": {"value":null,"sources":[],"rationale":""},
@@ -785,6 +785,16 @@
           "where": "introductory section on privatization of jurisprudence"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 33,
+      "changed": 3,
+      "nulled": 0
     }
   ]
 }
