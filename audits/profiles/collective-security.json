@@ -309,7 +309,7 @@
     "interest-free-mutual-credit": {"value":null,"sources":[],"rationale":""},
     "interfaith-marriage-restriction": {"value":null,"sources":[],"rationale":""},
     "internal-colonialism": {"value":null,"sources":[],"rationale":""},
-    "international-criminal-courts": {"value":1,"rationale":"Kelsen says that for a crime against international security the treaty \"must provide for punishment of the individuals who, in their capacity as organs of a state and in violation of the treaty, have ordered or authorized the armed forces of a state to take action against another state\"; this covers aggression by leaders, not atrocities in general.","sources":["s1"]},
+    "international-criminal-courts": {"value":null,"sources":[],"rationale":""},
     "internet-shutdowns": {"value":null,"sources":[],"rationale":""},
     "intersecting-oppressions": {"value":null,"sources":[],"rationale":""},
     "intervene-in-bloc": {"value":null,"sources":[],"rationale":""},
@@ -372,11 +372,11 @@
     "moral-incentives": {"value":null,"sources":[],"rationale":""},
     "morality-needs-religion": {"value":null,"sources":[],"rationale":""},
     "more-religion-public": {"value":null,"sources":[],"rationale":""},
-    "multipolar-world": {"value":-2,"rationale":"Park says the future security system in Northeast Asia \"should be changed from a balance of power structure to a collective security system\", and Kelsen says the universal organisation for collective security \"is directed against the policy of alliances in general and the so-called balance of power in particular\".","sources":["s3","s1"]},
+    "multipolar-world": {"value":0,"sources":["s6","s3","s1"],"rationale":"The dissertation says several great powers of roughly equal strength are essential for collective security, while the Park thesis and Kelsen reject the balance of power, so the sources lean both ways on several centres of power."},
     "municipal-businesses-mixed-economy": {"value":null,"sources":[],"rationale":""},
     "municipal-property": {"value":null,"sources":[],"rationale":""},
     "mutual-intelligibility-defines-language": {"value":null,"sources":[],"rationale":""},
-    "nation-first": {"value":-2,"rationale":"Kelsen says collective security \"demands that an individual nation forsake national policy which serves its own national interest\", so putting national interest ahead of international cooperation is opposed.","sources":["s1"]},
+    "nation-first": {"value":-1,"sources":["s6"],"rationale":"The dissertation says that collective security and non-alignment call for some adjustment of national interest to international interest. That is a milder rejection than the earlier -2, and the earlier quoted line (that collective security demands forsaking national interest) is a critics' argument the source calls fundamentally wrong."},
     "national-church-status": {"value":null,"sources":[],"rationale":""},
     "national-cultural-autonomy": {"value":null,"sources":[],"rationale":""},
     "national-law-over-international": {"value":null,"sources":[],"rationale":""},
@@ -444,7 +444,7 @@
     "politics-spiritual-struggle": {"value":null,"sources":[],"rationale":""},
     "pollution-taxes": {"value":null,"sources":[],"rationale":""},
     "pollution-tort-liability": {"value":null,"sources":[],"rationale":""},
-    "pool-sovereignty": {"value":1,"rationale":"Loeffel says \"the collective nature of alliances and of collective security systems limits the sovereignty of member states\", and a passage in the White anthology says that among those seeking a better international order \"a condition of the stabilization of peace is some limitation of the sovereignty of states\"; the sources accept limits on sovereignty but do not address a regional union such as the EU.","sources":["s5","s2"]},
+    "pool-sovereignty": {"value":null,"sources":[],"rationale":""},
     "population-causes-poverty": {"value":null,"sources":[],"rationale":""},
     "population-transfer": {"value":null,"sources":[],"rationale":""},
     "positive-liberty": {"value":null,"sources":[],"rationale":""},
@@ -605,7 +605,7 @@
     "state-promotes-atheism": {"value":null,"sources":[],"rationale":""},
     "state-strengthens-encirclement": {"value":null,"sources":[],"rationale":""},
     "state-supports-good-ways-of-life": {"value":null,"sources":[],"rationale":""},
-    "stay-neutral-between-blocs": {"value":1,"rationale":"The DLI thesis says non-alignment \"strengthens collective security by denouncing the policy of alliances\", but Loeffel says that in theory \"collective security is incompatible with neutrality\", so the support for staying out of blocs is partial.","sources":["s6","s5"]},
+    "stay-neutral-between-blocs": {"value":1,"sources":["s6"],"rationale":"The dissertation says non-alignment, which it distinguishes from the older concept of neutrality, strengthens collective security by denouncing the policy of alliances. The neutrality passage used earlier concerns neutrality, not staying out of blocs, so it doesn't count against this statement."},
     "strong-leader": {"value":null,"sources":[],"rationale":""},
     "student-debt-relief": {"value":null,"sources":[],"rationale":""},
     "students-direct-own-learning": {"value":null,"sources":[],"rationale":""},
@@ -762,6 +762,16 @@
           "where": "Park 1996, section on alliances and collective security (line 1683)"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 9,
+      "changed": 3,
+      "nulled": 2
     }
   ]
 }
