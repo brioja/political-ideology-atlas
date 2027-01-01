@@ -63,7 +63,7 @@
     "accelerate-technology": {"value":null,"sources":[],"rationale":""},
     "ageing-research-funding": {"value":null,"sources":[],"rationale":""},
     "algorithmic-government": {"value":null,"sources":[],"rationale":""},
-    "alienated-labor": {"value":1,"rationale":"s3 says \"Under capitalism, however, Marx believed the fundamental relationship between labor and human nature was disrupted, resulting in our alienation\", and that \"capitalism alienates workers from the process of creating, from the end product, from one another, and from their own potential\". This is Marx's view as presented by s3, so +1.","sources":["s3"]},
+    "alienated-labor": {"value":2,"sources":["s3"],"rationale":"The source states Marx's account of alienation under capitalism explicitly and calls the relationship between people and work central to his theory, so +2."},
     "all-land-state-owned": {"value":null,"sources":[],"rationale":""},
     "allow-dual-citizenship": {"value":null,"sources":[],"rationale":""},
     "animal-suffering-matters": {"value":null,"sources":[],"rationale":""},
@@ -162,7 +162,7 @@
     "democracy-becomes-oligarchy": {"value":null,"sources":[],"rationale":""},
     "democracy-best": {"value":null,"sources":[],"rationale":""},
     "democracy-is-procedure": {"value":null,"sources":[],"rationale":""},
-    "democracy-needs-political-clash": {"value":1,"rationale":"s4 says Coser's conflict \"is advantageous to the stability and growth of an open, pluralistic society\" and that \"Open societies can tolerate and benefit from conflict\". This supports the claim that conflict helps an open society, so +1 (the source names open societies, not democracy).","sources":["s4"]},
+    "democracy-needs-political-clash": {"value":null,"sources":[],"rationale":""},
     "democratic-peace": {"value":null,"sources":[],"rationale":""},
     "dense-cities": {"value":null,"sources":[],"rationale":""},
     "destroy-worshipped-objects": {"value":null,"sources":[],"rationale":""},
@@ -333,7 +333,7 @@
     "markets-allocate-better": {"value":null,"sources":[],"rationale":""},
     "martyrs-honoured": {"value":null,"sources":[],"rationale":""},
     "mass-culture-pacifies": {"value":null,"sources":[],"rationale":""},
-    "material-conditions-drive-history": {"value":0,"rationale":"s3 says \"Collins recognized that conflict permeated many different aspects of social life, beyond just economics\", while s1 says \"Conflict theory builds upon Marxist analysis of class conflicts\". The sources lean both ways, so 0.","sources":["s3","s1"]},
+    "material-conditions-drive-history": {"value":0,"sources":["s1","s3"],"rationale":"For Marx and Engels, conflicting interests derive from the division of property, but the Weberian extension says property is only one basis of power conflict, and Collins holds that conflict permeates social life beyond economics, so the sources lean both ways."},
     "material-over-identity": {"value":null,"sources":[],"rationale":""},
     "maximum-personal-income": {"value":null,"sources":[],"rationale":""},
     "means-match-ends": {"value":null,"sources":[],"rationale":""},
@@ -445,7 +445,7 @@
     "priority-to-poor": {"value":null,"sources":[],"rationale":""},
     "private-courts-defense": {"value":null,"sources":[],"rationale":""},
     "production-for-use": {"value":null,"sources":[],"rationale":""},
-    "profit-exploitation": {"value":1,"rationale":"s3 presents Marx's account as \"According to Marx, capitalism is an economic system that depends on the exploitation of workers\", and says \"capitalists pay workers less than they deserve, creating a surplus value\". This is Marx's view as the foundation of conflict theory, not a conflict-theory claim in its own right, so +1.","sources":["s3"]},
+    "profit-exploitation": {"value":2,"sources":["s3"],"rationale":"The source states Marx's surplus-value account explicitly and treats it as central to his analysis: capitalists pay workers less than they deserve, and capitalism depends on exploiting workers, so +2."},
     "prohibit-child-medical-transition": {"value":null,"sources":[],"rationale":""},
     "promote-democracy-abroad": {"value":null,"sources":[],"rationale":""},
     "promote-ethnic-return-migration": {"value":null,"sources":[],"rationale":""},
@@ -790,6 +790,16 @@
           "where": "EBSCO Research Starter, introductory paragraph"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 5,
+      "changed": 3,
+      "nulled": 1
     }
   ]
 }
