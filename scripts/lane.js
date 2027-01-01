@@ -4,6 +4,7 @@
 //   node scripts/lane.js --engine codex|claude [--kind people|ideologies|both] [--lane <name>] [--until HH:MM] [--resumes 6] [--dry]
 //                        [--model sonnet|opus|<codex model>] [--effort high] [--subjects id --compare <git rev>]
 //                        [--subjects id,id --gap-exception "<why> (<maintainer>, <date>)"]
+//                        [--then-check]
 //   node scripts/lane.js --check [--kind people|ideologies|both] [--lane <name>] [--until HH:MM] [--model haiku] [--subjects id,id]
 // Without --kind a lane takes both kinds (Brandon, 2026-12-09): an audit lane the subject next.js picks with no kind
 // given (the kind with fewer live on the site first), a check lane a person and an ideology in turn.
@@ -21,6 +22,9 @@
 // site shows, so they are cleaned first; Brandon, 2026-12-08), then newest pass, and passes over subjects recorded as not
 // ideas of what society should be. Without --kind it checks both kinds, a person and an ideology in turn, each kind in
 // that order, and the other kind only once one is out (Brandon, 2026-12-09). See "check lane" below.
+// --then-check (Claude lanes) checks each audit in the same lane right after integrating it, as a check lane would, so no
+// backlog of unchecked audits builds up (Brandon, 2027-01-01). One left unchecked (--until reached, answers without a
+// verdict) is due for the check lanes as usual.
 // --lane defaults to the tmux window number when the driver runs in tmux (one tmux, one lane per window), else to
 // <engine>-<kind> (Brandon, 2026-11-19 and 11-25); --until stops new subjects and resumes after that local time (default: run until
 // the queue is empty or the driver is stopped; a stop mid-subject keeps the draft, which the next start carries on).
@@ -74,7 +78,7 @@ const CLAUDE_MODEL = arg("--model", "haiku");
 // model_reasoning_effort ("low"): its Tom Homan session grepped the statement list for a few topics and was done in 3.5
 // minutes with 8 answers of 601 (Brandon, 2026-11-28), as Claude's medium-effort sessions did before.
 const EFFORT = arg("--effort", "high");
-const CHECK = process.argv.includes("--check");
+const CHECK = process.argv.includes("--check"), THEN_CHECK = process.argv.includes("--then-check");
 let MODEL = arg("--engine") === "codex"
   ? arg("--model") || ((() => { try { return /^model\s*=\s*"([^"]+)"/m.exec(fs.readFileSync(path.join(require("os").homedir(), ".codex", "config.toml"), "utf8"))[1]; } catch { return null; } })())
   : null;
@@ -89,13 +93,14 @@ const HELP = () => { const l = fs.readFileSync(__filename, "utf8").split("\n"); 
   const VALUED = ["--engine", "--kind", "--lane", "--until", "--resumes", "--subjects", "--gap-exception", "--model", "--effort", "--compare", "--messages"], a = process.argv.slice(2), bad = [];
   for (let i = 0; i < a.length; i++) {
     if (VALUED.includes(a[i])) { if (a[i + 1] === undefined || a[i + 1].startsWith("--")) bad.push(`${a[i]} needs a value`); else i++; }
-    else if (!["--dry", "--check", "--help", "-h"].includes(a[i])) bad.push(`unknown argument "${a[i]}"`);
+    else if (!["--dry", "--check", "--then-check", "--help", "-h"].includes(a[i])) bad.push(`unknown argument "${a[i]}"`);
   }
   if (a.includes("--help") || a.includes("-h")) { console.log(HELP()); process.exit(0); }
   if (bad.length) { console.error(`${bad.join("\n")}\n\n${HELP()}`); process.exit(1); }
 }
 if (GAP_EXCEPTION && GAP_EXCEPTION.trim().length < 10) { console.error("--gap-exception: say why, and who approved it"); process.exit(1); }
 if (CHECK && (ENGINE !== "claude" || COMPARE || GAP_EXCEPTION)) { console.error("--check runs Claude only, without --compare or --gap-exception"); process.exit(1); }
+if (THEN_CHECK && (CHECK || COMPARE || ENGINE !== "claude")) { console.error("--then-check is for Claude audit lanes, without --check or --compare"); process.exit(1); }
 if (!["codex", "claude"].includes(ENGINE) || !["people", "ideologies", "both"].includes(KIND) || (UNTIL && !/^\d\d:\d\d$/.test(UNTIL))) {
   console.error(HELP());
   process.exit(1);
@@ -1170,6 +1175,23 @@ function applyCheck(id) {
     return `${a.name || id}: ${counts}`;
   }));
 }
+// --then-check: the audit just integrated, checked in this lane. Its claim went with the audit, so it is claimed again;
+// unfinished, the claim goes, and any check lane carries on from the verdicts given.
+async function checkInPlace(id) {
+  if (!timeLeft() || !checkDue(id)) return;
+  const claim = path.join(OUT, `${id}.claim`);
+  const taken = locked(() => {
+    const other = fs.readdirSync(LANES, { withFileTypes: true }).some((d) => d.isDirectory() && d.name !== LANE && fs.existsSync(path.join(LANES, d.name, `${id}.claim`)));
+    if (!other) fs.writeFileSync(claim, `${new Date().toISOString()}\n`);
+    return other;
+  }, CLAIM_LOCK);
+  if (taken) { log(`${id}: already being checked by another lane`); return; }
+  log(`check ${id} (in place)`);
+  timed("prepare", () => { for (const r of require("./save-sources").saveSources(id, auditPath(id))) log(`${id}: ${r.source} had no saved copy: ${r.result}`); });
+  const done = (await runCheck(id)) && applyCheck(id);
+  if (done) log(`checked ${id} (${done}), ${placement(id)}`);
+  else fs.rmSync(claim, { force: true });
+}
 // The next subject, a kind in turn when the lane checks both: the kind after the last one's first, the other if it has none.
 let lastKind = -1;
 function nextCheckAnyKind() {
@@ -1324,6 +1346,7 @@ while (timeLeft()) {
   integrated.add(id);
   log(`done ${id} (${name}): ${result}${rounds ? ` [${rounds} fix round${rounds > 1 ? "s" : ""}]` : ""}`);
   count++;
+  if (THEN_CHECK) await checkInPlace(id);
   if (PEOPLE) people++;
   if (PEOPLE && people % TRIAGE_EVERY === 0) refitTriage();
   maybePush();
