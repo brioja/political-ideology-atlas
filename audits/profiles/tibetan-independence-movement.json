@@ -320,7 +320,7 @@
     "military-superiority": {"value":null,"sources":[],"rationale":""},
     "minority-conspiracy": {"value":null,"sources":[],"rationale":""},
     "minority-language-support": {"value":null,"sources":[],"rationale":""},
-    "minority-territorial-autonomy": {"value":-2,"rationale":"The TNC history quotes Taktser Rinpoche, the movement's founding figure, rejecting autonomy within China: \"‘Autonomy’ masks defeatism and accepts China’s swallowing of our country\". The sources present the autonomy policy as the other faction's goal, which this subject rejects.","sources":["s3"]},
+    "minority-territorial-autonomy": {"value":-2,"sources":["s3","s2"],"rationale":"Norbu's TNC history quotes Taktser Rinpoche's message rejecting autonomy: 'Autonomy' masks defeatism and accepts China's swallowing of the country. The Harvard International Review describes the autonomy option (remaining in the PRC with greater control over its own affairs) as the other faction's goal, against the complete-independence camp."},
     "minority-veto": {"value":null,"sources":[],"rationale":""},
     "mixed-constitution": {"value":null,"sources":[],"rationale":""},
     "mixed-public-service-providers": {"value":null,"sources":[],"rationale":""},
@@ -504,7 +504,7 @@
     "rich-countries-aid-poor": {"value":null,"sources":[],"rationale":""},
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
-    "right-to-secede": {"value":2,"rationale":"The Harvard International Review describes the Rangzen camp as pushing for \"complete independence from China\", and says Rangzen is claimed as a birth right. Jamyang Norbu's TNC history presents Tibetan independence as the only safeguard against China's rule.","sources":["s2","s3"]},
+    "right-to-secede": {"value":2,"sources":["s2","s3"],"rationale":"The Harvard International Review says the Rangzen camp, which pushes for complete independence from China, claims Rangzen as a birth right. Norbu's TNC history gives Taktser Rinpoche's message that only Tibetan independence can safeguard the nation's heritage and identity; it does not say 'against China's rule'."},
     "rights-where-you-live": {"value":null,"sources":[],"rationale":""},
     "rule-by-example": {"value":null,"sources":[],"rationale":""},
     "ruling-class-consent": {"value":null,"sources":[],"rationale":""},
@@ -733,6 +733,16 @@
           "how": "returned a maintenance page with unrelated embedded code; not cited"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 9,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
