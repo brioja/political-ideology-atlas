@@ -15,14 +15,6 @@
       "usedFor": "Defines liberal or new eugenics (reprogenetics) against old eugenics; the arguments for it (parental choice, individual liberty, value pluralism, permitting genetic selection and enhancement) and the critiques"
     },
     {
-      "id": "s4",
-      "kind": "secondary",
-      "title": "Our Posthuman Future: Consequences of the Biotechnology Revolution (Francis Fukuyama, 2002)",
-      "url": "https://lib.ecu.edu/catalog-preview/catalog/918552",
-      "author": "Francis Fukuyama",
-      "usedFor": "Describes the 'kinder, gentler eugenics' of parental individual choice, not a coercive state (critic's description)"
-    },
-    {
       "id": "s5",
       "kind": "primary",
       "title": "Liberal eugenics: in defence of human enhancement (Nicholas Agar), Internet Archive item page",
@@ -244,7 +236,7 @@
     "head-commands-forces": {"value":null,"sources":[],"rationale":""},
     "head-of-state-dissolves-parliament": {"value":null,"sources":[],"rationale":""},
     "hereditarian-race": {"value":null,"sources":[],"rationale":""},
-    "heritable-defect-limits": {"value":-2,"rationale":"Reprogenetic eugenics places the choice of embryos and children with prospective parents, not the state: the SEP says the technologies are \"individual in nature rather than state-sponsored\" and premised on \"the freedom of parents to choose according to their own values\" (s1); Fukuyama, describing the view, says the kinder, gentler eugenics is \"a matter of individual choice on the part of parents, and not something that a coercive state forces on its citizens\" (s4).","sources":["s1","s4"]},
+    "heritable-defect-limits": {"value":-1,"sources":["s1"],"rationale":"The SEP rejects state coercion of parental reproductive choices and says the state should not legally coerce parents to select or edit offspring, which disagrees with the state discouraging people with inherited disabilities from having children. It also says the state might encourage parents to take such action through education and public health campaigns, so the answer is -1 rather than -2."},
     "historical-land-claim": {"value":null,"sources":[],"rationale":""},
     "history-own-civilization": {"value":null,"sources":[],"rationale":""},
     "holocaust-denial": {"value":null,"sources":[],"rationale":""},
@@ -457,7 +449,7 @@
     "racial-oppression-before-sexism": {"value":null,"sources":[],"rationale":""},
     "racial-pride": {"value":null,"sources":[],"rationale":""},
     "racial-segregation-law": {"value":null,"sources":[],"rationale":""},
-    "racial-superiority": {"value":-1,"rationale":"Advocates say past eugenic programs \"relied on views of race, intelligence, and genetics that were, from our current perspective, 'hopelessly wrong' (Agar 2004: 7)\", a rejection of race-based views without an explicit statement on racial superiority.","sources":["s1"]},
+    "racial-superiority": {"value":null,"sources":[],"rationale":""},
     "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
     "raise-minimum-wage": {"value":null,"sources":[],"rationale":""},
     "reason-over-faith": {"value":null,"sources":[],"rationale":""},
@@ -738,6 +730,16 @@
           "quote": "Liberal eugenics : in defence of human enhancement"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 1,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
