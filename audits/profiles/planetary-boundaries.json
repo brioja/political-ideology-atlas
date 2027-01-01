@@ -368,7 +368,7 @@
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
     "natural-rulers": {"value":null,"sources":[],"rationale":""},
     "nature-as-capital": {"value":null,"sources":[],"rationale":""},
-    "nature-intrinsic-value": {"value":-1,"rationale":"Biermann and Kim describe planetary boundaries thinking as \"unapologetically anthropocentric,\" with boundaries set in relation to human development, though they also note the approach comes \"closer to ecocentric approaches that prioritize the protection of nature.\" The framework's own sources do not address whether nature has value apart from human use, so this is the scholarly characterisation of its human-centred orientation only.","sources":["s4"]},
+    "nature-intrinsic-value": {"value":0,"sources":["s4"],"rationale":"Biermann and Kim call planetary boundaries thinking unapologetically anthropocentric, with the processes and boundary levels chosen with human development in mind. In the same discussion they say the approach is closer to ecocentric approaches that prioritise protecting nature, so the source leans both ways and does not state whether nature has value apart from human use."},
     "negative-income-tax": {"value":null,"sources":[],"rationale":""},
     "never-kill-self-defence": {"value":null,"sources":[],"rationale":""},
     "night-watchman-state": {"value":null,"sources":[],"rationale":""},
@@ -430,7 +430,7 @@
     "positive-liberty": {"value":null,"sources":[],"rationale":""},
     "power-shapes-accepted-knowledge": {"value":null,"sources":[],"rationale":""},
     "power-sharing-divided-societies": {"value":null,"sources":[],"rationale":""},
-    "precautionary-principle": {"value":2,"rationale":"Steffen et al. apply the precautionary principle to set each boundary at the \"safe\" end of its zone of uncertainty, so the framework calls for action before harm is certain; the authors say human societies \"would be unwise to drive the Earth System substantially away from a Holocene-like condition.\" The passage addresses boundary-setting and societies in general, not governments specifically.","sources":["s2"]},
+    "precautionary-principle": {"value":1,"sources":["s2"],"rationale":"Steffen et al. say the precautionary principle suggests human societies would be unwise to drive the Earth System away from a Holocene-like condition, where harm is a high probability rather than certain. They apply the principle mainly to setting boundaries at the safe end of the uncertainty zone, and name societies rather than governments, so the support is moderate, not strong."},
     "premarital-sex": {"value":null,"sources":[],"rationale":""},
     "preserve-contested-monuments": {"value":null,"sources":[],"rationale":""},
     "preserve-national-culture": {"value":null,"sources":[],"rationale":""},
@@ -781,6 +781,16 @@
           "where": "Stockholm Resilience Centre summary, file line 139"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 1,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
