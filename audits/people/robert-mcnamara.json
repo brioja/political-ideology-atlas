@@ -181,7 +181,7 @@
     "close-ties-china": {"value":null,"sources":[],"rationale":""},
     "co-ethnic-territorial-claim": {"value":null,"sources":[],"rationale":""},
     "collective-bargaining": {"value":null,"sources":[],"rationale":""},
-    "collective-defense": {"value":2,"rationale":"As Secretary of Defense he upheld the US commitments to NATO and SEATO, and his account says SEATO conditionally pledged the United States to protect Indochina; he also pushed NATO toward the flexible-response strategy.","sources":["s2"]},
+    "collective-defense": {"value":1,"sources":["s2"],"rationale":"As Secretary of Defense he upheld US alliance commitments, and his account says the US feared weakening its NATO status by failing SEATO obligations. He also describes SEATO as binding members only to consult and act through their own constitutional processes, so the support is not strong enough for 2."},
     "collective-farming": {"value":null,"sources":[],"rationale":""},
     "colonial-reparations": {"value":null,"sources":[],"rationale":""},
     "colonial-socialism-democratic-stage": {"value":null,"sources":[],"rationale":""},
@@ -254,10 +254,10 @@
     "elective-rulers": {"value":null,"sources":[],"rationale":""},
     "elite-replacement": {"value":null,"sources":[],"rationale":""},
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
-    "empower-international-orgs": {"value":1,"rationale":"In Retrospect calls for a reorganized, strengthened United Nations as the framework for collective security and conflict resolution, in which the US must accept collective decision making; it does not spell out enforcement powers over members.","sources":["s1"]},
+    "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
     "end-colonial-rule": {"value":null,"sources":[],"rationale":""},
-    "end-foreign-alliances": {"value":-2,"rationale":"As Secretary of Defense he ran US commitments to NATO and SEATO (flexible-response strategy debated in NATO, Berlin reinforcement planning).","sources":["s2"]},
+    "end-foreign-alliances": {"value":-2,"sources":["s2"],"rationale":"As Secretary of Defense he ran US commitments to NATO and SEATO; his account says the US feared that failing its SEATO obligations would weaken its NATO status. The Berlin reinforcement planning named earlier is not in the text."},
     "end-racial-preferences": {"value":null,"sources":[],"rationale":""},
     "entrenched-bill-of-rights": {"value":null,"sources":[],"rationale":""},
     "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
@@ -507,7 +507,7 @@
     "production-for-use": {"value":null,"sources":[],"rationale":""},
     "profit-exploitation": {"value":null,"sources":[],"rationale":""},
     "prohibit-child-medical-transition": {"value":null,"sources":[],"rationale":""},
-    "promote-democracy-abroad": {"value":-1,"rationale":"In In Retrospect he writes that the US \"cannot and should not intervene in every conflict arising from a nation's attempt to move toward capitalist democracy,\" and that judgments about other peoples' interests should be tested in international forums.","sources":["s1"]},
+    "promote-democracy-abroad": {"value":null,"sources":[],"rationale":""},
     "promote-ethnic-return-migration": {"value":null,"sources":[],"rationale":""},
     "promulgated-standing-laws": {"value":null,"sources":[],"rationale":""},
     "pronatalist-incentives": {"value":null,"sources":[],"rationale":""},
@@ -697,7 +697,7 @@
     "wages-fall-to-bare-minimum": {"value":null,"sources":[],"rationale":""},
     "war-builds-character": {"value":null,"sources":[],"rationale":""},
     "war-by-public-vote": {"value":1,"rationale":"In Retrospect treats it as the central political question whether a president may take the nation to war without consent voiced by Congress, and McNamara writes \"I said no president should.\"","sources":["s1"]},
-    "war-morally-wrong": {"value":1,"rationale":"In Fog of War, on wartime morality, he says of the anti-war Quaker Norman Morrison's message: \"Human beings must stop killing other human beings.\" And that's a belief that I shared; the text does not address self-defence.","sources":["s8"]},
+    "war-morally-wrong": {"value":null,"sources":[],"rationale":""},
     "wealth-concentration-endangers-liberty": {"value":null,"sources":[],"rationale":""},
     "welfare-for-citizens": {"value":null,"sources":[],"rationale":""},
     "widespread-small-property": {"value":1,"rationale":"In 1973 he said the Bank would target smallholder productivity and criticised land concentrated in large holdings, urging tenancy security and access for small farmers.","sources":["s7"]},
@@ -733,5 +733,15 @@
       "auditedAt": "2026-12-30"
     }
   ],
-  "summary": "Robert McNamara was US Secretary of Defense from 1961 to 1968, where he oversaw the build-up of US strategic and conventional forces and the escalation of the Vietnam War; in his later memoir and interviews he called the Vietnam policy a tragic mistake and argued for limits on nuclear weapons and for international restraint. As president of the World Bank (1968-1981) he focused lending on poverty reduction, rural development, small farmers and population programmes, and he argued for aid and equity in the developing world."
+  "summary": "Robert McNamara was US Secretary of Defense from 1961 to 1968, where he oversaw the build-up of US strategic and conventional forces and the escalation of the Vietnam War; in his later memoir and interviews he called the Vietnam policy a tragic mistake and argued for limits on nuclear weapons and for international restraint. As president of the World Bank (1968-1981) he focused lending on poverty reduction, rural development, small farmers and population programmes, and he argued for aid and equity in the developing world.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 38,
+      "changed": 2,
+      "nulled": 3
+    }
+  ]
 }
