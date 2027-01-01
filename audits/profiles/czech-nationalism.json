@@ -107,7 +107,7 @@
     "civilians-legitimate-targets": {"value":null,"rationale":"","sources":[]},
     "civilizational-union": {"value":null,"rationale":"","sources":[]},
     "civilizing-tutelage": {"value":null,"rationale":"","sources":[]},
-    "class-collaboration": {"value":1,"rationale":"Encyclopedia.com says Palacký tactically allied with conservative great landowners to win autonomy for the Bohemian lands, a cross-class alliance in practice.","sources":["s6"]},
+    "class-collaboration": {"value":null,"sources":[],"rationale":""},
     "class-struggle-history": {"value":null,"rationale":"","sources":[]},
     "class-struggle-under-socialism": {"value":null,"rationale":"","sources":[]},
     "clerical-rule": {"value":null,"rationale":"","sources":[]},
@@ -139,8 +139,8 @@
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
     "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
-    "culture-before-state": {"value":1,"rationale":"Hroch says the movement's programme began with culture and language, with independence usually coming last, and Encyclopedia.com says the revival moved beyond language reform to cultural renewal; this describes the movement's sequence, not a stated norm.","sources":["s2","s6"]},
-    "cultures-equal-different": {"value":-2,"rationale":"Encyclopedia.com says Palacký, disillusioned, urged his countrymen to cultivate moral and cultural superiority over their enemies, which contradicts the claim that no culture is superior.","sources":["s6"]},
+    "culture-before-state": {"value":null,"sources":[],"rationale":""},
+    "cultures-equal-different": {"value":-1,"sources":["s6"],"rationale":"Encyclopedia.com states that Palacký, after his political setbacks, urged his countrymen to cultivate moral and cultural superiority over their enemies. That is a single passage about one figure's advice, so the answer is -1 rather than -2."},
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
@@ -520,7 +520,7 @@
     "rule-by-example": {"value":null,"rationale":"","sources":[]},
     "ruling-class-consent": {"value":null,"rationale":"","sources":[]},
     "rural-life-healthier": {"value":null,"rationale":"","sources":[]},
-    "sacred-nation": {"value":1,"rationale":"Suda says 19th-century nationalism in many respects replaced religion; this is a general claim about nationalism that Czech nationalists share, and the support is weak.","sources":["s1"]},
+    "sacred-nation": {"value":null,"sources":[],"rationale":""},
     "sacred-ruler": {"value":null,"rationale":"","sources":[]},
     "sacrifice-heritage": {"value":null,"rationale":"","sources":[]},
     "same-sex-marriage": {"value":null,"rationale":"","sources":[]},
@@ -685,6 +685,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 13,
+      "changed": 1,
+      "nulled": 3
     }
   ],
   "passes": [
