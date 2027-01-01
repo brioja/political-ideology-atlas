@@ -144,13 +144,13 @@
     "class-struggle-under-socialism": {"value":null,"rationale":"","sources":[]},
     "clerical-rule": {"value":null,"rationale":"","sources":[]},
     "close-ties-china": {"value":null,"rationale":"","sources":[]},
-    "co-ethnic-territorial-claim": {"value":2,"rationale":"Zoppi says the union project covers Somali-speaking people in Djibouti, Ethiopia and Kenya, and the LOC page says the Somali flag represents areas claimed as part of the Somali nation.","sources":["s6","s11"]},
+    "co-ethnic-territorial-claim": {"value":1,"sources":["s6","s11"],"rationale":"The 1961 constitution promoted union of the territories, and Zoppi describes Greater Somalia as the political union of Somali-speaking people in Djibouti, Ethiopia and Kenya. The LOC page says Somalis did not claim sovereignty over adjacent territories but sought self-determination for Somalis there, so support for a state's claim to land beyond its borders is only partial: agree, not strongly."},
     "collective-bargaining": {"value":null,"rationale":"","sources":[]},
     "collective-defense": {"value":null,"rationale":"","sources":[]},
     "collective-farming": {"value":null,"rationale":"","sources":[]},
     "colonial-reparations": {"value":null,"rationale":"","sources":[]},
     "colonial-socialism-democratic-stage": {"value":null,"rationale":"","sources":[]},
-    "colonial-treaties-void": {"value":2,"rationale":"The LOC page says Somalia refused to acknowledge the validity of the 1954 Anglo-Ethiopian treaty and of treaties fixing Somali-Ethiopian borders, because the Somalis were not consulted and self-determination was violated; Osman, as quoted by Zoppi, rejected the boundaries imposed by the colonialists.","sources":["s11","s6"]},
+    "colonial-treaties-void": {"value":0,"sources":["s11","s6"],"rationale":"The LOC page says Somalia refused to acknowledge the validity of the 1954 Anglo-Ethiopian treaty and of treaties fixing Somali-Ethiopian borders, because the Somalis were not consulted. Zoppi says the 1960 and 2012 constitutions officially recognised the existing treaties and borders, and locates the problem in their lack of material legitimacy, so the sources lean both ways on binding force."},
     "colonies-serve-metropole": {"value":null,"rationale":"","sources":[]},
     "common-currency": {"value":null,"rationale":"","sources":[]},
     "communal-electorates": {"value":null,"rationale":"","sources":[]},
@@ -173,7 +173,7 @@
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
     "culture-before-state": {"value":null,"rationale":"","sources":[]},
     "cultures-equal-different": {"value":null,"rationale":"","sources":[]},
-    "customary-chiefs-lawmaking": {"value":-1,"rationale":"The LOC page says SYL policy banned clannishness and Al Jazeera names reining in clannism as an overarching goal; the sources do not address chiefs' role in lawmaking, so the answer is partial.","sources":["s14","s7"]},
+    "customary-chiefs-lawmaking": {"value":null,"sources":[],"rationale":""},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
     "decent-living-guarantee": {"value":null,"rationale":"","sources":[]},
@@ -191,7 +191,7 @@
     "democratic-peace": {"value":null,"rationale":"","sources":[]},
     "dense-cities": {"value":null,"rationale":"","sources":[]},
     "destroy-worshipped-objects": {"value":null,"rationale":"","sources":[]},
-    "diaspora-return-right": {"value":1,"rationale":"The 1961 constitution made all ethnic Somalis citizens wherever they resided, which the LOC page presents as part of the union programme; the sources do not address a right to settle as such.","sources":["s11"]},
+    "diaspora-return-right": {"value":null,"sources":[],"rationale":""},
     "dictatorship-of-proletariat": {"value":null,"rationale":"","sources":[]},
     "direct-action": {"value":null,"rationale":"","sources":[]},
     "direct-election-head-of-state": {"value":null,"rationale":"","sources":[]},
@@ -705,6 +705,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-11",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 8,
+      "changed": 2,
+      "nulled": 2
     }
   ],
   "passes": [
