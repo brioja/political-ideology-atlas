@@ -96,7 +96,7 @@
     "central-bank-independence": {"value":null,"sources":[],"rationale":""},
     "central-planning": {"value":null,"sources":[],"rationale":""},
     "change-traditions-that-no-longer-suit": {"value":null,"sources":[],"rationale":""},
-    "character-from-environment": {"value":1,"rationale":"Hofbauer quotes Lacerda on differences between peoples: \"devendo ser attribuidas essas differenças ás condições do meio physico e social em que o homem evoluio\". The source addresses group differences, not individual character, so this is a loose fit.","sources":["s3"]},
+    "character-from-environment": {"value":null,"sources":[],"rationale":""},
     "charity-over-state-aid": {"value":null,"sources":[],"rationale":""},
     "church-by-bishops": {"value":null,"sources":[],"rationale":""},
     "citizens-assembly": {"value":null,"sources":[],"rationale":""},
@@ -105,7 +105,7 @@
     "civil-marriage": {"value":null,"sources":[],"rationale":""},
     "civilians-legitimate-targets": {"value":null,"sources":[],"rationale":""},
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
-    "civilizing-tutelage": {"value":1,"rationale":"Hofbauer reports Lacerda's view that civilizing less advanced peoples is a duty: \"como a única saída para salvar a humanidade\". The source frames it as a moral duty to civilize, not an explicit right to rule.","sources":["s3"]},
+    "civilizing-tutelage": {"value":null,"sources":[],"rationale":""},
     "class-collaboration": {"value":null,"sources":[],"rationale":""},
     "class-struggle-history": {"value":null,"sources":[],"rationale":""},
     "class-struggle-under-socialism": {"value":null,"sources":[],"rationale":""},
@@ -250,7 +250,7 @@
     "harm-principle": {"value":null,"sources":[],"rationale":""},
     "head-commands-forces": {"value":null,"sources":[],"rationale":""},
     "head-of-state-dissolves-parliament": {"value":null,"sources":[],"rationale":""},
-    "hereditarian-race": {"value":-1,"rationale":"Hofbauer, summarising Guimarães, says the Brazilian whitening theory \"questionava-se o caráter inato das diferenças raciais\". Hofbauer quotes Lacerda: differences \"devendo ser attribuidas essas differenças ás condições do meio physico e social em que o homem evoluio\".","sources":["s3"]},
+    "hereditarian-race": {"value":0,"sources":["s3","s4"],"rationale":"The sources split: the whitening theory questioned innate racial differences and Lacerda attributed group differences to the physical and social environment, while the ideology's account of national workers holds an innate incapacity to adapt to civilization."},
     "heritable-defect-limits": {"value":null,"sources":[],"rationale":""},
     "historical-land-claim": {"value":null,"sources":[],"rationale":""},
     "history-own-civilization": {"value":null,"sources":[],"rationale":""},
@@ -469,7 +469,7 @@
     "recallable-delegates": {"value":null,"sources":[],"rationale":""},
     "recognise-genocide": {"value":null,"sources":[],"rationale":""},
     "recognize-territorial-claims-from-conquest": {"value":null,"sources":[],"rationale":""},
-    "reduce-immigration": {"value":-1,"rationale":"Immigration was encouraged for Europeans and restricted by race for others. Hernández: laws \"designed, first, to encourage European immigration\". Hofbauer: \"a ideologia do “branqueamento” foi um elemento fundamental para justificar e levar a cabo a política imigracionista\".","sources":["s2","s3"]},
+    "reduce-immigration": {"value":0,"sources":["s2","s3"],"rationale":"The sources split on restricting immigration: racially restrictive laws that prohibited or discouraged African, Asian and Indigenous immigration, and a state that should encourage European immigration and proposals to ban Asian and African immigration."},
     "refugee-return": {"value":null,"sources":[],"rationale":""},
     "refuse-lender-austerity": {"value":null,"sources":[],"rationale":""},
     "refuse-to-join-illegitimate-government": {"value":null,"sources":[],"rationale":""},
@@ -722,6 +722,16 @@
           "where": "Hofbauer, on Soares Franco (1821), file lines 753-755"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 7,
+      "changed": 2,
+      "nulled": 2
     }
   ]
 }
