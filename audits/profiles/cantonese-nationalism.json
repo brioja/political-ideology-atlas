@@ -9,14 +9,6 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Cantonese_nationalism",
   "sources": [
     {
-      "id": "s1",
-      "kind": "reference",
-      "title": "Cantonese nationalism",
-      "author": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Cantonese_nationalism",
-      "usedFor": "Lead only: the article's redirects and the 'New Canton' title. Not cited for any answer or for the scope."
-    },
-    {
       "id": "s9",
       "kind": "program",
       "title": "Yue Nationalist Movement - Manifesto",
@@ -316,8 +308,8 @@
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
     "military-superiority": {"value":null,"rationale":"","sources":[]},
     "minority-conspiracy": {"value":null,"rationale":"","sources":[]},
-    "minority-language-support": {"value":1,"rationale":"The manifesto laments the decline of Cantonese use and treats it as part of the problem; this points to support for keeping the language in use, though it concerns Cantonese only.","sources":["s9"]},
-    "minority-territorial-autonomy": {"value":1,"rationale":"The manifesto cites Guangxi's Zhuang Autonomous Region as a precedent for the autonomy it wants for Cantonese people; it makes no general claim for minority regions.","sources":["s9"]},
+    "minority-language-support": {"value":null,"sources":[],"rationale":""},
+    "minority-territorial-autonomy": {"value":null,"sources":[],"rationale":""},
     "minority-veto": {"value":null,"rationale":"","sources":[]},
     "mixed-constitution": {"value":null,"rationale":"","sources":[]},
     "mixed-public-service-providers": {"value":null,"rationale":"","sources":[]},
@@ -337,7 +329,7 @@
     "national-mission": {"value":null,"rationale":"","sources":[]},
     "national-rebirth": {"value":null,"rationale":"","sources":[]},
     "national-resource-control": {"value":null,"rationale":"","sources":[]},
-    "national-self-determination": {"value":2,"rationale":"The manifesto says the Hong Kong and Canton independence movements 'pushed for Cantonese Recognition and Sovereignty' and that Cantonese people should be led by Cantonese leaders.","sources":["s9"]},
+    "national-self-determination": {"value":null,"sources":[],"rationale":""},
     "native-born-offices": {"value":null,"rationale":"","sources":[]},
     "natural-rulers": {"value":null,"rationale":"","sources":[]},
     "nature-as-capital": {"value":null,"rationale":"","sources":[]},
@@ -651,6 +643,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 0,
+      "changed": 0,
+      "nulled": 3
     }
   ],
   "passes": [
