@@ -360,7 +360,7 @@
     "minority-territorial-autonomy": {"value":null,"sources":[],"rationale":""},
     "minority-veto": {"value":null,"sources":[],"rationale":""},
     "mixed-constitution": {"value":null,"sources":[],"rationale":""},
-    "mixed-public-service-providers": {"value":-1,"rationale":"Davani writes that \"Public services, once seen as essential to the functioning of a fair and just society, have been privatized, commodified, and reduced to mere profit centers for multinational corporations.\" The passage opposes privatisation of public services, which is the statement's subject, so the value is -1.","sources":["s6"]},
+    "mixed-public-service-providers": {"value":-1,"sources":["s5","s6"],"rationale":"Perkins describes a private company given the franchise to run a city's water system, where prices rose until residents rebelled and the company was thrown out. Davani says public services have been privatised and reduced to profit centres for multinational corporations. Both oppose private delivery of public services, so the value is -1."},
     "monarchy-legitimate": {"value":null,"sources":[],"rationale":""},
     "money-backed-by-precious-metals": {"value":null,"sources":[],"rationale":""},
     "moral-incentives": {"value":null,"sources":[],"rationale":""},
@@ -647,7 +647,7 @@
     "war-builds-character": {"value":null,"sources":[],"rationale":""},
     "war-by-public-vote": {"value":null,"sources":[],"rationale":""},
     "war-morally-wrong": {"value":null,"sources":[],"rationale":""},
-    "wealth-concentration-endangers-liberty": {"value":1,"rationale":"Davani says corporatocracy \"captures the increasing intertwining of corporate power with governance, raising concerns about the erosion of democracy and the prioritization of profit over the common good.\" The sources name corporate power, not wealth as such, so the value is 1.","sources":["s6"]},
+    "wealth-concentration-endangers-liberty": {"value":null,"sources":[],"rationale":""},
     "welfare-for-citizens": {"value":null,"sources":[],"rationale":""},
     "widespread-small-property": {"value":null,"sources":[],"rationale":""},
     "wife-divorce-without-consent": {"value":null,"sources":[],"rationale":""},
@@ -669,7 +669,7 @@
     "workers-own-party": {"value":null,"sources":[],"rationale":""},
     "workers-parties-campaign-reforms": {"value":null,"sources":[],"rationale":""},
     "workplace-democracy": {"value":null,"sources":[],"rationale":""},
-    "world-economy-extracts-surplus": {"value":1,"rationale":"The Democracy Now introduction states Perkins's claim: \"John Perkins says he helped the U.S. cheat poor countries around the globe out of trillions of dollars by lending them more money than they could possibly repay and then taking over their economies.\" The claim is about deliberate lending by the US and corporations, not the world economy as a structure, so the value is 1.","sources":["s5"]},
+    "world-economy-extracts-surplus": {"value":null,"sources":[],"rationale":""},
     "youth-equal-civil-rights": {"value":null,"sources":[],"rationale":""}
   },
   "passes": [
@@ -716,6 +716,16 @@
           "quote": "John Perkins' 2007 book, The Secret History of the American Empire. The book exposes the collusion of large corporations and colonial powers to exert direct and indirect control over national resources, economies, politics, and social relations in Third World countries. \"Corporatocracy\" refers to the direct or indirect rule of large corporations over national resources, economies, politics, and social relations, especially in Third World countries."
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 1,
+      "nulled": 2
     }
   ]
 }
