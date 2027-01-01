@@ -237,7 +237,7 @@
     "free-basic-services-for-all": {"value":null,"sources":[],"rationale":""},
     "free-economic-experiment": {"value":null,"sources":[],"rationale":""},
     "free-public-college": {"value":null,"sources":[],"rationale":""},
-    "free-trade": {"value":2,"rationale":"Pollin describes the administration's \"virtually unqualified enthusiasm for free trade\" and says it was \"proclaiming the universal virtues of free trade\"; Frankel and Orszag say the U.S. \"has had a basic free trade orientation since World War II\".","sources":["s1","s3"]},
+    "free-trade": {"value":0,"sources":["s1"],"rationale":"Pollin describes the administration as proclaiming the universal virtues of free trade, and also writes that trade opening produces losers as well as gainers, so the passages lean opposite ways on whether free trade benefits everyone."},
     "free-trade-promotes-peace": {"value":null,"sources":[],"rationale":""},
     "freedom-as-non-domination": {"value":null,"sources":[],"rationale":""},
     "freedom-is-self-government-of-desire": {"value":null,"sources":[],"rationale":""},
@@ -496,7 +496,7 @@
     "regional-powers-revocable": {"value":null,"sources":[],"rationale":""},
     "regional-resource-ownership": {"value":null,"sources":[],"rationale":""},
     "regional-revenue-retention": {"value":null,"sources":[],"rationale":""},
-    "regulate-corporations": {"value":-1,"rationale":"Pollin cites \"deregulation of financial markets\" as a core feature of Clintonomics, Frankel and Orszag say the deregulation trend had an \"overall effect\" of making the economy \"more efficient in the long run\", and NPR lists \"reducing financial regulations\" among the administration's measures.","sources":["s1","s3","s4"]},
+    "regulate-corporations": {"value":0,"sources":["s3"],"rationale":"Frankel and Orszag count deregulation's overall effect as making the economy more efficient in the long run, and also count more active antitrust enforcement as a favourable development, so the passages lean opposite ways."},
     "rehabilitation": {"value":null,"sources":[],"rationale":""},
     "reification": {"value":null,"sources":[],"rationale":""},
     "reinterpret-religion": {"value":null,"sources":[],"rationale":""},
@@ -592,7 +592,7 @@
     "state-arms-monopoly": {"value":null,"sources":[],"rationale":""},
     "state-as-business": {"value":null,"sources":[],"rationale":""},
     "state-class-instrument": {"value":null,"sources":[],"rationale":""},
-    "state-directs-investment": {"value":0,"rationale":"The German analysis says Clinton \"wollte Clinton verstärkt in Zivil-und Mehrzweck-Technologieprojekte investieren\", but Frankel and Orszag describe a shift from \"government spending and public investment\" toward \"fiscal discipline and private investment\", so the sources point both ways.","sources":["s3","s6"]},
+    "state-directs-investment": {"value":0,"sources":["s6","s3"],"rationale":"The German analysis says Clinton wanted to invest more in civil and dual-use technology projects, but that the bureaucracy has not shown it can identify growth sectors better than private industry; Frankel and Orszag call the administration's technology initiatives sound policy."},
     "state-finances-worker-businesses": {"value":null,"sources":[],"rationale":""},
     "state-harmful": {"value":null,"sources":[],"rationale":""},
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
@@ -608,7 +608,7 @@
     "suppress-opposition": {"value":null,"sources":[],"rationale":""},
     "surveillance-ok": {"value":null,"sources":[],"rationale":""},
     "targeted-social-spending": {"value":null,"sources":[],"rationale":""},
-    "tariffs-protect-industry": {"value":-2,"rationale":"Pollin's description of the administration's \"virtually unqualified enthusiasm for free trade\" opposes protective tariffs, and the sources record no support for them.","sources":["s1"]},
+    "tariffs-protect-industry": {"value":-1,"sources":["s1"],"rationale":"Pollin describes the administration's free-trade stance as 'virtually unqualified enthusiasm for free trade' and 'proclaiming the universal virtues of free trade'; the passages do not name tariffs, so the disagreement with protective tariffs is indirect."},
     "tax-holding-cash": {"value":null,"sources":[],"rationale":""},
     "tax-inheritance": {"value":null,"sources":[],"rationale":""},
     "tax-the-wealthy": {"value":1,"rationale":"Frankel and Orszag say the 1993 package \"concentrated the tax increases on upper-income taxpayers\" (s3), and the German analysis reports the top rate was raised \"von 33 auf 40 Prozent\" (s6).","sources":["s3","s6"]},
@@ -622,7 +622,7 @@
     "total-state": {"value":null,"sources":[],"rationale":""},
     "totalitarianisms-equivalent": {"value":null,"sources":[],"rationale":""},
     "trade-labor-env-standards": {"value":null,"sources":[],"rationale":""},
-    "trade-surplus": {"value":-1,"rationale":"They defend the rise in imports and the trade deficit as \"a useful safety valve\" during the expansion, though \"politically unpopular\".","sources":["s3"]},
+    "trade-surplus": {"value":0,"sources":["s3","s6"],"rationale":"Frankel and Orszag call the trade deficit of the 1990s a useful safety valve during the expansion, while the German analysis calls the trade deficit the only shadow on the administration's macroeconomic record; the passages lean opposite ways."},
     "traditional-family": {"value":null,"sources":[],"rationale":""},
     "treaties-binding": {"value":null,"sources":[],"rationale":""},
     "troops-home-from-abroad": {"value":null,"sources":[],"rationale":""},
@@ -759,6 +759,16 @@
           "how": "returned the same issuu page; no other copy of the text found"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 10,
+      "changed": 5,
+      "nulled": 0
     }
   ]
 }
