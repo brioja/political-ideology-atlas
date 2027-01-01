@@ -453,13 +453,13 @@
     "purge-loanwords": {"value":null,"sources":[],"rationale":""},
     "race-based-immigration-restrictions": {"value":null,"sources":[],"rationale":""},
     "race-social-construct": {"value":null,"sources":[],"rationale":""},
-    "races-live-apart": {"value":2,"rationale":"Van Wyk says Totius's 1944 address was \"in favour of apartheid\" and that Stoker \"argued in favour of separate development\" (Potchefstroom Calvinists). Tamarkin says \"apartheid was the strategy of Christian-nationalism\".","sources":["s3","s4"]},
+    "races-live-apart": {"value":0,"sources":["s3","s4"],"rationale":"Van Wyk: Totius's 1944 address was 'in favour of apartheid' and Potchefstroom Calvinists 'endorsed a policy of segregation' before 1948. Tamarkin: in the 1980s Dopper intellectuals saw renouncing apartheid as 'natural and indispensable'; Van Wyk reports the GKSA accepting in 1991 that 'the ideology of apartheid is a sin'. The record is opposed on separate areas for races, so 0 (a split)."},
     "racial-community-economic-control": {"value":null,"sources":[],"rationale":""},
     "racial-franchise": {"value":null,"sources":[],"rationale":""},
-    "racial-group-interests": {"value":1,"rationale":"Tamarkin says that apartheid \"was purported to enable Afrikaners to maintain and protect the Afrikaner nationalist and neo-Calvinist island in the midst of a turbulent and threatening black sea,\" which is a group-defence aim rather than a general principle.","sources":["s4"]},
+    "racial-group-interests": {"value":0,"sources":["s4"],"rationale":"Tamarkin: apartheid was purported to protect an Afrikaner 'island' in a 'black sea', a group-defence aim; but the 1980s dissenters 'opted clearly for the unity of all South Africans, rejecting diversity'. The two passages lean opposite ways on group-based political organisation, so 0 (a split)."},
     "racial-oppression-before-sexism": {"value":null,"sources":[],"rationale":""},
     "racial-pride": {"value":null,"sources":[],"rationale":""},
-    "racial-segregation-law": {"value":2,"rationale":"Van Wyk states that prominent Calvinist theologians of the Afrikaans churches \"supported the ideology of apartheid in writings and speeches,\" and Tamarkin calls apartheid \"the strategy of Christian-nationalism.\"","sources":["s3","s4"]},
+    "racial-segregation-law": {"value":0,"sources":["s3","s4"],"rationale":"Van Wyk: prominent Calvinist theologians 'supported the ideology of apartheid in writings and speeches', and Potchefstroom Calvinists 'endorsed a policy of segregation' before 1948. Tamarkin: in the 1980s Dopper intellectuals saw renouncing apartheid as 'natural and indispensable'; Van Wyk reports the GKSA accepting in 1991 that 'the ideology of apartheid is a sin'. The record is opposed on legal segregation, so 0 (a split)."},
     "racial-superiority": {"value":null,"sources":[],"rationale":""},
     "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
     "raise-minimum-wage": {"value":null,"sources":[],"rationale":""},
@@ -677,6 +677,16 @@
       "title": "Mordechai Tamarkin, 'The rise and fall of Christian-Nationalism: The ideological evolution of Dopper intellectuals', In die Skriflig 54(2), 2020",
       "url": "https://indieskriflig.org.za/index.php/skriflig/article/download/2640/6527",
       "note": "Traces the Dopper intellectuals' Christian-nationalism, its apartheid-era application and the later dissent."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 9,
+      "changed": 3,
+      "nulled": 0
     }
   ]
 }
