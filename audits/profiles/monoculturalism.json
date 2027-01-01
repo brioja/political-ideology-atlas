@@ -9,30 +9,6 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Monoculturalism",
   "sources": [
     {
-      "id": "s2",
-      "kind": "reference",
-      "title": "Monoculturalism",
-      "author": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Monoculturalism",
-      "usedFor": "Definition, ethnocentric and exclusionary forms, and the belief in the superiority of the dominant culture."
-    },
-    {
-      "id": "s3",
-      "kind": "reference",
-      "title": "Criticism of multiculturalism",
-      "author": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Criticism_of_multiculturalism",
-      "usedFor": "Arguments and proponents (Putnam, Blainey, Scheffer, Merkel, Schlesinger, Cameron) on cohesion, language and integration."
-    },
-    {
-      "id": "s4",
-      "kind": "reference",
-      "title": "Leitkultur",
-      "author": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Leitkultur",
-      "usedFor": "German leading-culture debate: Merz's assimilation demand and immigration cap, Tibi's value-based version, and secular core values."
-    },
-    {
       "id": "s6",
       "kind": "reference",
       "title": "Monoculturalism (Cultural Conservatism)",
@@ -446,7 +422,7 @@
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
     "preserve-contested-monuments": {"value":null,"rationale":"","sources":[]},
-    "preserve-national-culture": {"value":2,"rationale":"EBSCO: proponents 'may argue that it is essential for preserving national identity' (attributed to proponents), and monoculturalism 'tends to be spearheaded by individuals who seek to protect national cultures or identities that are perceived to be threatened'. Protecting national culture is its stated central motive, so +2.","sources":["s6"]},
+    "preserve-national-culture": {"value":1,"sources":["s6"],"rationale":"EBSCO states that proponents may argue preserving national identity is essential, and that the movement tends to be spearheaded by people who seek to protect national cultures. The wording is hedged (may argue, tends to be), so it supports agreement but not the strongest value."},
     "press-owned-by-wealth": {"value":null,"rationale":"","sources":[]},
     "price-controls-essentials": {"value":null,"rationale":"","sources":[]},
     "price-controls-fight-inflation": {"value":null,"rationale":"","sources":[]},
@@ -679,6 +655,14 @@
       "reviewer": "scripts/inference-to-null.js",
       "reviewedAt": "2026-10-30",
       "nulled": 181
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 2,
+      "changed": 1,
+      "nulled": 0
     }
   ],
   "passes": [
