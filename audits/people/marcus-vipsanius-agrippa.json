@@ -53,7 +53,7 @@
     "abolish-caste": {"value":null,"sources":[],"rationale":""},
     "abolish-central-banks": {"value":null,"sources":[],"rationale":""},
     "abolish-division-of-labor": {"value":null,"sources":[],"rationale":""},
-    "abolish-hereditary-privilege": {"value":-1,"rationale":"Dio's speech attributed to Agrippa warns that rooting out noble families and forbidding anyone to be born to noble rank would cost the ruler the goodwill of his subjects, so it opposes abolishing hereditary rank.","sources":["s1"]},
+    "abolish-hereditary-privilege": {"value":0,"sources":["s1"],"rationale":"Dio's speech says it is best that distinctions come only from excellence and that equality of birth demands equality of privilege, but also that a ruler who forbade anyone to be born to noble rank would lose his subjects' goodwill. The two passages lean opposite ways, so 0."},
     "abolish-income-tax": {"value":null,"sources":[],"rationale":""},
     "abolish-ip": {"value":null,"sources":[],"rationale":""},
     "abolish-legal-marriage": {"value":null,"sources":[],"rationale":""},
@@ -348,7 +348,7 @@
     "media-academia-power": {"value":null,"sources":[],"rationale":""},
     "member-state-blocks-federal-overreach": {"value":null,"sources":[],"rationale":""},
     "men-more-spouses": {"value":null,"sources":[],"rationale":""},
-    "military-force-beyond-defence": {"value":1,"rationale":"Velleius records that the Pannonian war was begun by Agrippa, and Dio records his offensive campaigns against the Cantabri; these are wars of conquest rather than defence against attack.","sources":["s3","s5"]},
+    "military-force-beyond-defence": {"value":1,"sources":["s5","s3"],"rationale":"Velleius states that Agrippa began the Pannonian war. Dio has Agrippa lead an expedition against the Cantabri, who had risen in rebellion and were plotting against Roman garrisons, not against an invader."},
     "military-force-for-human-rights": {"value":null,"sources":[],"rationale":""},
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
     "military-organisation-revolutionary-party": {"value":null,"sources":[],"rationale":""},
@@ -398,7 +398,7 @@
     "no-nuclear-weapons-on-territory": {"value":null,"sources":[],"rationale":""},
     "no-religion-state-schools": {"value":null,"sources":[],"rationale":""},
     "no-transition-to-communism": {"value":null,"sources":[],"rationale":""},
-    "noblesse-oblige": {"value":1,"rationale":"Dio reports that Agrippa spent his fortune on benefactions to the people and left gardens and baths for free use, a record of voluntary duty-like giving to others.","sources":["s3"]},
+    "noblesse-oblige": {"value":1,"sources":["s3"],"rationale":"Dio says Agrippa lavished the honour and influence he received from Augustus upon benefactions to others, and left the people gardens and baths for free use. It reports giving to the people generally, not the spending of his fortune."},
     "nonpartisan-head-of-state": {"value":null,"sources":[],"rationale":""},
     "occupational-licensing": {"value":null,"sources":[],"rationale":""},
     "office-by-exam": {"value":null,"sources":[],"rationale":""},
@@ -622,7 +622,7 @@
     "tech-with-ancestral-values": {"value":null,"sources":[],"rationale":""},
     "technology-design-reflects-political-interests": {"value":null,"sources":[],"rationale":""},
     "term-limits": {"value":null,"sources":[],"rationale":""},
-    "territorial-expansion": {"value":2,"rationale":"Dio's narrative of Agrippa's career is largely of conquest: campaigns against the Germans in Gaul, the Cantabri in Spain, and his final command against Pannonia, a record of expanding Roman territory.","sources":["s3"]},
+    "territorial-expansion": {"value":1,"sources":["s5","s3"],"rationale":"Velleius states that Agrippa began the Pannonian war, and Dio sends him to Pannonia, which was eager for war, and against the Cantabri, who had risen in rebellion. Dio describes the Gaul and Spain campaigns as putting down troubles and rebels, and neither source states territorial gains, so the answer is +1 rather than +2."},
     "torture-always-illegal": {"value":null,"sources":[],"rationale":""},
     "total-state": {"value":null,"sources":[],"rationale":""},
     "totalitarianisms-equivalent": {"value":null,"sources":[],"rationale":""},
@@ -681,5 +681,15 @@
   },
   "role": "Roman general and statesman under Augustus (c. 63–12 BC)",
   "summary": "Marcus Vipsanius Agrippa (c. 63–12 BC) was a Roman general, admiral and statesman who served as Augustus's close lieutenant and co-holder of much of his power. He left no surviving writings of his own, so his outlook is known only from ancient accounts of his acts (campaigns, public works, bequests, and protection of Jewish customs) and from a speech Cassius Dio attributes to him that argues against sole rule.",
-  "living": false
+  "living": false,
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 12,
+      "changed": 4,
+      "nulled": 0
+    }
+  ]
 }
