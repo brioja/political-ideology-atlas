@@ -525,7 +525,7 @@
     "restore-past-order": {"value":null,"sources":[],"rationale":""},
     "restrict-conversion": {"value":null,"sources":[],"rationale":""},
     "restrict-foreign-funding": {"value":null,"sources":[],"rationale":""},
-    "restrict-freedoms-for-growth": {"value":1,"rationale":"The paper recommends the system because it can \"propel Nigeria to great economic wellness and progress\" in the short run, so it accepts restricted political freedom for growth; it lists \"Restricted freedoms and lack of open discourse can stifle creativity and entrepreneurship\" as a cost, so not 2. Gilson and Milhaupt, a scholarly account of the same idea, hold that \"a growth-favoring dictator may have an advantage in overcoming political economy obstacles\" and that \"The same incentive structures that have propelled Chinese economic growth are likely slow political liberalization.\" They justify no restriction themselves, so this stays +1.","sources":["s2","s3"]},
+    "restrict-freedoms-for-growth": {"value":1,"sources":["s2"],"rationale":"The paper recommends benevolent dictatorship as the platform that can, in the short run, propel Nigeria to economic progress, so it accepts restricted freedoms in return for short-term growth. The growth-under-autocracy passages from the other source describe outcomes and do not justify restrictions, so they are not cited."},
     "restrict-hate-speech": {"value":null,"sources":[],"rationale":""},
     "restrict-indigenous-settlement": {"value":null,"sources":[],"rationale":""},
     "restrict-private-adult-pornography-access": {"value":null,"sources":[],"rationale":""},
@@ -636,7 +636,7 @@
     "universal-morality": {"value":null,"sources":[],"rationale":""},
     "universal-suffrage": {"value":null,"sources":[],"rationale":""},
     "unjust-law-not-binding": {"value":null,"sources":[],"rationale":""},
-    "unlimited-reelection": {"value":1,"rationale":"The paper counts prolonged tenure as an advantage (\"Leaders with prolonged tenure can focus on long-term economic strategies without the pressure of electoral cycles.\") and says a benevolent dictator \"should be encouraged to stay on – like Kagame of Rwanda.\" It concerns a dictator, not an elected president, so +1.","sources":["s2"]},
+    "unlimited-reelection": {"value":1,"sources":["s2"],"rationale":"The paper says a government leader who fits its benevolent dictator description should be encouraged to stay on, and counts prolonged tenure as an advantage. Those passages cover leaders staying in office, not the terms of presidents as such."},
     "unpaid-domestic-work-exploitation": {"value":null,"sources":[],"rationale":""},
     "unreligious-rulers-fought": {"value":null,"sources":[],"rationale":""},
     "vanguard-party": {"value":null,"sources":[],"rationale":""},
@@ -720,6 +720,16 @@
           "quote": "Economically Benevolent Dictators: Lessons for Emerging Democracies, 59 Am. J. Comp. L. 227 (2011)."
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 11,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
