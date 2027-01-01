@@ -19,8 +19,6 @@ explicit decision from the maintainer.
   flip: the maintainer's own runs gave "Major industries like energy, rail and utilities should be
   publicly owned" +1 on 2026-10-31 and -1 the next day. Taken at face value the flip moves the result
   a little, as the doubt warrants; amplified, a coin-flip would swing it.
-- **Naming the smaller dividing lines that don't hold up when the ideologies are resampled** (lines past
-  STABLE_LINES in pca.js): each resample gives a different line there, so a name would describe noise.
 - **Rewording the 17 statements whose text bundles two claims** (found 2026-10-29: `unions-good`,
   `cut-welfare`, `abolish-money-wages`, `democracy-best`, `political-elite-corrupt`,
   `equal-moral-worth`, `head-commands-forces`, `end-foreign-alliances`, `abolish-rental-housing`,
@@ -98,6 +96,8 @@ military-alliances end drifted out of its strongest statements within days, and 
 left (Popular sovereignty / Third Position) was too hard to understand (Brandon).
 Since 2026-12-19 every smaller line is named from a bank, and since 2026-12-31 a line without a name fails `test.js`; the
 results and About pages say these names can change.
+Reversed on 2027-01-01 (Brandon): every build sorts all the lines by size and names them, so every line is drawn on the
+pages, with no collapsed section; the short share card keeps the biggest 8 for space.
 
 - **Rewording the active bank's "rather than" statements into priority form** (2026-11-04): 62
   active statements use "X rather than Y"; turning them into "X should matter more than Y" would

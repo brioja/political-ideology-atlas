@@ -6,15 +6,15 @@
 // TOP strongest statements. An end with no anchors is named only as the other end's opposite: it always holds,
 // for lines that load on one end only.
 //
-// `lines` names the drawn lines (1-8). `smaller` is the bank for the lines past them: they change from build to
-// build, so each build looks every one of them up in the bank (after any drawn name set left unused), and a name
-// comes back by itself when its line does (Brandon, 2026-12-19). Smaller lines still without a name then take a set
+// Each build sorts the lines by size and what goes into them shifts: every line looks its
+// name up in `lines` (tried first), then in the `smaller` bank, and a name comes back by itself when its line does
+// (Brandon, 2026-12-19). Lines still without a name then take a set
 // under a looser rule (`led`): an end also holds when its single strongest statement is one of its anchors, for a line
 // that is still about the same thing but lost a second anchor from the TOP. Counting anchors across both ends (3 of 4)
 // was tried instead: on 25 past builds it named 14 lines, all wrongly at one end; this named 2, both rightly
 // (2026-12-31). A line no set fits stays "Line N", which fails test.js.
 
-// The longest end name the page fits on phones and the share card (END_CHARS in app.js).
+// The longest end name the page fits on phones and the share card.
 const END_CHARS = 20;
 const TOP = 10;
 const MAX_WORDS = 3;

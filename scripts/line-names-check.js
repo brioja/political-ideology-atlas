@@ -14,7 +14,6 @@ const fs = require("fs");
 const path = require("path");
 const { ROOT, readJson, activeStatements } = require("./lib");
 const { fit, nameLines, nameProblems, endOrder } = require("./line-names");
-const { STABLE_LINES } = require("../pca.js");
 
 const args = process.argv.slice(2);
 const file = readJson(path.join(ROOT, "audits", "line-labels.json"));
@@ -23,7 +22,6 @@ const active = new Set(activeStatements().map((s) => s.id));
 const { MODEL, QUESTIONS } = require(path.join(ROOT, "data.js"));
 const qIndex = Object.fromEntries(QUESTIONS.map((q, j) => [q.id, j]));
 const real = Math.min(MODEL.realLines || MODEL.components.length, MODEL.components.length);
-const shown = Math.min(STABLE_LINES, real);
 const vectors = MODEL.components.map((c) => c.vector);
 const label = (s) => `${s.ends[0].name} / ${s.ends[1].name}`;
 
@@ -34,14 +32,10 @@ if (at >= 0) {
   proposals = Array.isArray(p) ? p : p.smaller || p.lines || [p];
 }
 
-// The names the build gives (build.js): drawn lines from `lines`, smaller ones from what is left of `lines`, then
-// the bank, then the proposals.
+// The names the build gives (build.js): `lines` first, then the bank, then the proposals.
 function names(extra) {
   const used = new Set(), all = [...drawnSets, ...bank, ...extra];
-  return [
-    ...nameLines(vectors, drawnSets, qIndex, 0, shown, used),
-    ...nameLines(vectors, all, qIndex, shown, real, used, (k) => k, true),
-  ].map((n) => n && all.findIndex((s) => s.ends[0].name === n.low && s.ends[1].name === n.high));
+  return nameLines(vectors, all, qIndex, 0, real, used, (k) => k, true).map((n) => n && all.findIndex((s) => s.ends[0].name === n.low && s.ends[1].name === n.high));
 }
 const before = names([]);
 const after = names(proposals);
@@ -73,7 +67,7 @@ if (proposals.length) {
 }
 
 if (!args.includes("--unnamed")) {
-  for (const [list, sets, off] of [["lines (drawn)", drawnSets, 0], ["smaller (bank)", bank, drawnSets.length]]) {
+  for (const [list, sets, off] of [["lines", drawnSets, 0], ["smaller", bank, drawnSets.length]]) {
     console.log(`${list}:`);
     for (const [k, set] of sets.entries()) {
       const p = problems(set);

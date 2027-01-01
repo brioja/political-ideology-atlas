@@ -12,12 +12,10 @@ A political ideology test that finds dividing lines by looking at where ideologi
    disagreement between ideologies that line captures. The build keeps the lines that stand out
    from noise (`meaningfulAxes`, compared against shuffled data).
 3. Every line that beats noise is varimax-rotated so each one is a single cluster of statements;
-   the leading ones (at most 8, `SHOWN` in `scripts/build.js`) are shown, named from
-   `audits/line-labels.json`. A name holds only
-   while its anchor statements stay among that end's strongest; otherwise the build warns and
-   `test.js` fails until the labels file is updated. The smaller lines past them
-   change from build to build, so each build looks them up in a bank of names in the same file; the lanes'
-   build has Opus name a line that fits none (`scripts/name-lines.js`).
+   all of them are shown, sorted by size on each build (the share images have room for the biggest 8), and named
+   from the bank in `audits/line-labels.json`. A name holds only while its anchor statements stay among that
+   end's strongest; the lanes' build has Opus name a line that fits none (`scripts/name-lines.js`), and `test.js`
+   fails while one has no name.
 4. Ideologies (and people) are ranked by distance on the real dividing lines, where your answers
    place you (the fit measure in `pca.js`). Each statement counts as strongly as its answers really move along
    the lines, measured on the ideologies that answered it (`answeredStrengths`): the analysis fills blanks with the

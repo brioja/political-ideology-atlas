@@ -496,8 +496,8 @@ function nearest(d) {
 const topMatch = (model, answers) => model.ideologies[nearest(fitTo(model, answers, model.ideologies))].id;
 
 // The dividing lines that are real (they beat shuffled noise, see meaningfulAxes): matching, placing
-// answers and the quiz's progress all use these, however many are stable enough to draw
-// (STABLE_LINES). Counted once per model (buildModel) and shipped with it (build.js).
+// answers, the quiz's progress and the pages all use these. Counted once per model (buildModel) and shipped with
+// it (build.js).
 function matchLines(model) {
   if (model.realLines == null) throw new Error("This model has no count of real lines (realLines): build it with buildModel or ship it from build.js.");
   return Math.min(model.components.length, model.realLines);
@@ -530,17 +530,6 @@ function nextQuestion(model, answers, asked, done = DONE) {
   }
   return best;
 }
-
-// How many dividing lines are stable enough to name and draw (build.js, app.js), however many beat noise: the
-// lines that come back the same when the ideologies are resampled (bootstrap of the rotated lines: congruence >= 0.85 with the
-// full-data line in at least 80% of resamples, at 17 and at 18 real lines). Lines past it are in a
-// collapsed section, named from a bank (audits/line-labels.json `smaller`), since each resample gives a different line there. Lines once counted stable can stop passing
-// as audits come in (gender roles and regional autonomy did), so the test is rerun when named lines lose their names.
-const STABLE_LINES = 8;
-
-// How many dividing lines the results draw and name (app.js; the About page's caption, stamped by pages.js):
-// the real ones (matchLines), at least 2 and at most the stable ones.
-const shownLines = (model) => Math.min(STABLE_LINES, model.components.length, Math.max(2, matchLines(model)));
 
 // Parallel analysis: how many axes reflect real structure rather than noise. Each run shuffles
 // every statement's answers independently across ideologies (keeping each statement's spread
@@ -843,13 +832,11 @@ function describeAxis(model, index, questions, count = 3) {
   return {
     positive: byLoading.slice(0, count),
     negative: byLoading.slice(-count).reverse(),
-    // The line's cluster: its strongest statements whichever end they point to, among those mostly
-    // about this line (over half their squared weight across the drawn lines is on it), so one shared
-    // with another line isn't shown as this line's. A rotated line usually loads on one end only.
-    cluster: byLoading.filter((p) => {
-      const lines = model.components.slice(0, model.labels ? Math.min(model.labels.length, STABLE_LINES) : index + 1);
-      return p.w * p.w > lines.reduce((s, l) => s + l.vector[p.q] ** 2, 0) / 2;
-    }).sort((x, y) => Math.abs(y.w) - Math.abs(x.w)).slice(0, count * 2),
+    // The line's cluster: its strongest statements whichever end they point to, among those that weigh more on
+    // this line than on any other real line, so one shared with another line isn't shown as this line's.
+    // A rotated line usually loads on one end only.
+    cluster: byLoading.filter((p) => model.components.slice(0, model.labels ? matchLines(model) : index + 1)
+      .every((l) => Math.abs(l.vector[p.q]) <= Math.abs(p.w))).sort((x, y) => Math.abs(y.w) - Math.abs(x.w)).slice(0, count * 2),
     lowEnd: byScore.slice(0, 2).map((i) => i.name),
     highEnd: byScore.slice(-2).reverse().map((i) => i.name),
   };
@@ -911,5 +898,5 @@ function decodeShare(s, ids, slots) {
 function distinctiveness(mean, profile, j) { return Math.abs(profile[j] - mean[j]); }
 
 if (typeof module !== "undefined") {
-  module.exports = { STABLE_LINES, shownLines, matchLines, place, locate, isPlaced, positions, posteriorCov, lineSpread, drawable, distance, fitTo, fitScale, similarity, topMatch, answeredIndexes, encodeShare, decodeShare, symmetricEigen, covariance, componentsOf, buildModel, modelFromParts, varimax, match, matchPeople, nextQuestion, meaningfulAxes, placementContext, answeredNoise, answeredStrengths, uncertainty, distanceSpread, lineBars, barVariances, MAX_MEAN_BAR, DONE, doneGap, placementFromParts, placementProgress, statementsToDone, seedStatementsToDone, quizOrder, quizMinutes, describeAxis, distinctiveness };
+  module.exports = { matchLines, place, locate, isPlaced, positions, posteriorCov, lineSpread, drawable, distance, fitTo, fitScale, similarity, topMatch, answeredIndexes, encodeShare, decodeShare, symmetricEigen, covariance, componentsOf, buildModel, modelFromParts, varimax, match, matchPeople, nextQuestion, meaningfulAxes, placementContext, answeredNoise, answeredStrengths, uncertainty, distanceSpread, lineBars, barVariances, MAX_MEAN_BAR, DONE, doneGap, placementFromParts, placementProgress, statementsToDone, seedStatementsToDone, quizOrder, quizMinutes, describeAxis, distinctiveness };
 }

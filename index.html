@@ -190,9 +190,7 @@ ul.plain { margin: 0; padding-left: 1.1rem; display: grid; grid-template-columns
 .line-sizes .ls-name { grid-area: name; font-size: 0.95rem; overflow-wrap: anywhere; }
 .line-sizes .ls-pct { grid-area: pct; font: 400 0.85rem var(--mono); color: var(--muted); text-align: right; }
 .line-sizes .bar { grid-area: bar; height: 10px; }
-.line-sizes .shown .bar > span { background: var(--accent); }
-.line-sizes .unshown .ls-name { color: var(--muted); }
-.ls-why { margin: 0 0 0.75rem; font-size: 0.9rem; color: var(--muted); }
+.line-sizes .bar > span { background: var(--accent); }
 @media (min-width: 640px) {
   .line-sizes li { grid-template-columns: minmax(0, 19rem) 1fr 3.5rem; grid-template-areas: "name bar pct"; }
 }
@@ -202,7 +200,6 @@ ul.plain { margin: 0; padding-left: 1.1rem; display: grid; grid-template-columns
 @media (max-width: 520px) { .axis .sides { grid-template-columns: minmax(0, 1fr); } }
 .axis .pull-head { margin: 0.75rem 0 0.35rem; color: var(--ink); font-weight: 600; }
 .axis ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
-.more-lines > summary { cursor: pointer; padding-block: 0.75rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.95rem; }
 
 figure { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.5rem; }
 figcaption { font-size: 0.9rem; color: var(--muted); }
@@ -723,7 +720,7 @@ a.btn.big { padding: 1rem 1.5rem; font-size: 1.05rem; }
         <p class="muted small" id="people-count" role="status"></p>
         <ul class="matches" id="people-list"></ul>
       </div>
-      <p class="muted small">Each person's answers come from their own words and record, with sources. Where there's no reliable evidence, the answer is left blank instead of guessed. Someone is only included if their record places them precisely enough to tell neighbouring ideologies apart, so people with only a few public stances are left out.</p>
+      <p class="muted small">Each person's answers come from their own words and record, with sources. Where there's no reliable evidence, the answer is left blank instead of guessed. Someone is only included if their record says enough to place them on every dividing line, so people with only a few public stances are left out.</p>
     </div>
   </section>
 
@@ -740,7 +737,7 @@ a.btn.big { padding: 1rem 1.5rem; font-size: 1.05rem; }
       <p><strong>The dividing lines.</strong> The test looks for patterns in how ideologies disagree, using a method called principal component analysis. To check which lines stand out from chance, it shuffles the answers to each statement many times and keeps only the lines that are stronger than almost all their shuffled counterparts.</p>
       <figure>
         <div id="line-sizes" aria-label="How much of the disagreement between ideologies each dividing line accounts for"></div>
-        <figcaption id="line-sizes-note">How much of the disagreement between ideologies each line accounts for. Lines 1-<span class="shown-lines">8</span> are the ones drawn in your results.</figcaption>
+        <figcaption id="line-sizes-note">How much of the disagreement between ideologies each line accounts for.</figcaption>
       </figure>
       <p><strong>The questions.</strong> Statements are picked one at a time. Each one is the statement that best narrows down where you sit on the dividing lines, given the ones you've already answered. Once your place on every line is clear enough, the test tells you it's done, and you can keep going to sharpen your result.</p>
       <p><strong>The match percentage.</strong> Your answers place you on the dividing lines, and the percentage is how close you sit to each ideology or person there. 100% means as close as the test can tell, and 0% means as far apart as the two most different ideologies we can place clearly.</p>

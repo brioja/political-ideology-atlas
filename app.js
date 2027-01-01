@@ -67,10 +67,15 @@ function load() {
 function clearSaved() {
   try { localStorage.removeItem(STORAGE_KEY); } catch {}
 }
-// The answers saved in this browser, once they place you (no line's bar infinite, as for "Results so far").
+// Whether a result is offered before Done: every line's bar is narrow enough to draw (drawable in pca.js), or no
+// statements are left and the answers place you at all. Once merely placed (about 27 answers) the top match still jumps
+// with nearly every answer (2027-01-01). A shared link needs only a place.
+const resultReady = (given, finished = false) =>
+  isPlaced(model, given) && (finished || lineSpread(model, given).every((_, i, bars) => drawable(bars, i)));
+// The answers saved in this browser, once they're ready for a result.
 function savedResult() {
   const s = load();
-  return s && isPlaced(model, s.answers) ? s.answers : null;
+  return s && resultReady(s.answers, s.position >= s.order.length) ? s.answers : null;
 }
 
 // People placed on the same lines (people.js, loaded only where people are included).
@@ -79,10 +84,8 @@ const REAL_LINES = matchLines(model);
 // Those of `list` (ideologies or people) placed precisely enough to draw on every line in `lines` (drawable in pca.js):
 // the maps and line strips only.
 const drawnOn = (list, ...lines) => list.filter((r) => lines.every((i) => drawable(r.bars, i)));
-// How many dividing lines to show (shownLines in pca.js).
-const SHOWN_LINES = shownLines(model);
 // The share images have room for fewer: the card fits about 8 rows of line ends.
-const CARD_LINES = Math.min(8, SHOWN_LINES);
+const CARD_LINES = Math.min(8, REAL_LINES);
 
 // Where a score falls along a drawn line, 0-1: scaled to the line's own extremes (plus a small
 // margin) rather than centred on zero, so a lopsided line doesn't leave one end empty.
@@ -121,38 +124,19 @@ function rangeText(L, pos, x, sd, whose) {
   return `${whose} likely range: ${a} to ${b} of the way from ${esc(L.low)} to ${esc(L.high)}.`;
 }
 
-// Dividing line i, named by the ideologies at its two ends (no hand-written names: the lines are
-// found from the data and mix many issues, so a fixed label would go stale). An end whose most extreme
-// ideology has a long name (over END_CHARS) is named by the next one in that fits, from the five
-// nearest that end, so labels stay short on phones and the share card; failing that, the most extreme.
 // How much of the differences between ideologies line i covers, relative to the biggest line (0-1):
 // shown as a bar, with the exact share only as a tooltip.
-// The biggest line's share: the drawn lines are rotated and ordered by their labels, so line 1 isn't always the biggest.
 const maxShare = () => Math.max(...model.components.slice(0, REAL_LINES).map((c) => c.share));
 const lineWeight = (i) => model.components[i].share / maxShare();
 const weightBar = (i) => `<span class="bar line-weight" role="img" title="${pct(model.components[i].share)} of the differences between ideologies" aria-label="${pct(model.components[i].share)} of the differences between ideologies"><span style="width:${pct(lineWeight(i))}"></span></span>`;
 
-const END_CHARS = 20;
+// Dividing line i and the names of its two ends.
 function lineInfo(i) {
   // A rotated line named in audits/line-labels.json (see build.js) is named by its theme.
   const named = model.labels && model.labels[i];
   if (named) return { name: `${named.low} ↔ ${named.high}`, low: named.low, high: named.high, lowId: null, highId: null };
-  // Past the drawn lines, a line no name in the bank fits is titled by its number; test.js keeps such a build off the site.
-  if (i >= SHOWN_LINES) return { name: `Line ${i + 1}`, low: "Left end", high: "Right end", lowId: null, highId: null, unnamed: true };
-  const sorted = drawnOn(model.ideologies, i).slice().sort((a, b) => a.scores[i] - b.scores[i]);
-  const pick = (ends) => ends.find((d) => d.name.length <= END_CHARS) || ends[0];
-  const low = pick(sorted.slice(0, 5)), high = pick(sorted.slice(-5).reverse());
-  return { name: `${low.name} ↔ ${high.name}`, low: low.name, high: high.name, lowId: low.id, highId: high.id };
-}
-// The real lines past the drawn ones (SHOWN_LINES..REAL_LINES), in a collapsed section; `strip(i)` draws
-// line i. They don't hold up when the ideologies are resampled (STABLE_LINES in pca.js), so each build looks
-// them up in a bank of names (audits/line-labels.json `smaller`), and
-// their statements say what they divide.
-function moreLines(strip) {
-  const n = REAL_LINES - SHOWN_LINES;
-  if (n <= 0) return "";
-  return `<details class="more-lines"><summary>${n} more dividing line${n === 1 ? "" : "s"}</summary>
-    ${Array.from({ length: n }, (_, k) => strip(SHOWN_LINES + k)).join("")}</details>`;
+  // A line no name in the bank fits is titled by its number; test.js keeps such a build off the site.
+  return { name: `Line ${i + 1}`, low: "Left end", high: "Right end", lowId: null, highId: null, unnamed: true };
 }
 // Three of the line's cluster statements per end. A rotated line often loads on one end only, so
 // an end short of its own is topped up with the other end's spare ones, in their disagree wording.
@@ -417,7 +401,7 @@ function mountMap(figure, opts, { extraNote = "" } = {}) {
       if (label) label.hidden = true;
     }
   }
-  const options = Array.from({ length: SHOWN_LINES }, (_, i) => `<option value="${i}">${esc(lineInfo(i).name)}</option>`).join("");
+  const options = Array.from({ length: REAL_LINES }, (_, i) => `<option value="${i}">${esc(lineInfo(i).name)}</option>`).join("");
   xs.innerHTML = options;
   ys.innerHTML = options;
   xs.value = "0";
@@ -526,7 +510,7 @@ function renderQuestion() {
     b.querySelector(".their-tag").textContent = names.join(" · ");
   }
   $("back").disabled = position === 0;
-  setHeaderAction(done ? "results" : early ? "early" : "none");
+  setHeaderAction(done ? "results" : resultReady(answers) ? "early" : "none");
   // "No opinion" shows as chosen when this statement was already shown and skipped.
   const buttons = [...SHOWN_CHOICES.map((c, i) => [$(`choice-${i}`), answers[q] === c.value]),
     [$("choice-none"), answers[q] === null && !opened.has(q) && position < order.length - 1]];
@@ -964,7 +948,7 @@ function showResults(shared = null) {
       <span class="eyebrow">${shared ? "Their" : "Your"} closest ideology${done ? "" : " so far"} · ${pct(top.similarity)} match · based on ${answered} answers</span>
       <h1 class="name">${esc(top.name)}</h1>
       ${tied.length > 1 ? `<p>${shared ? "They are" : "You're"} equally close to ${tied.length} ideologies: ${listNames(tied.slice(0, 5))}${tied.length > 5 ? ` and ${tied.length - 5} more` : ""}. ${shared ? "Their" : "Your"} views sit between them; ${esc(top.name)} is listed first only by a hair.${canContinue ? ` <a href="#/test">Answer more questions</a> to tell them apart.` : ""}</p>` : ""}
-      <p class="muted small">Match percentages measure how close ${your} views are on the dividing lines, not how many answers ${you_} share.</p>
+      <p class="muted small">Match percentages measure how close ${your} views are on the dividing lines, not how many answers ${you_} share. Even quite different views can get a high match, so look at where ${you_} agree and differ below.</p>
       <div class="row verdict-actions">
         <a class="more-link" href="${ideologyHref(top.id)}">Explore ${esc(top.name)} in detail →</a>
       </div>
@@ -998,7 +982,7 @@ function showResults(shared = null) {
 
     <section>
       <h2>Where ${you_} stand</h2>
-      <p>The Atlas finds dividing lines by looking at how the ideologies answer. The ${SHOWN_LINES} below account for about ${pct(model.components.slice(0, SHOWN_LINES).reduce((sum, c) => sum + c.share, 0))} of how ideologies differ.</p>
+      <p>The Atlas finds dividing lines by looking at how the ideologies answer. The ${REAL_LINES} below account for about ${pct(model.components.slice(0, REAL_LINES).reduce((sum, c) => sum + c.share, 0))} of how ideologies differ.</p>
       <p class="axis-key muted small"><span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="${POINT}" opacity="0.6"></circle></svg> an ideology</span><span>${bandSwatch("var(--accent)")} ${your} likely range</span><span><span class="bar line-weight" aria-hidden="true"><span style="width:60%"></span></span> how much the line divides ideologies</span></p>
       <div id="axes"></div>
     </section>
@@ -1097,7 +1081,7 @@ function showResults(shared = null) {
       </details>
     </div>`;
   };
-  axesBox.innerHTML = Array.from({ length: SHOWN_LINES }, (_, i) => resultAxis(i)).join("") + moreLines(resultAxis);
+  axesBox.innerHTML = Array.from({ length: REAL_LINES }, (_, i) => resultAxis(i)).join("");
 
   const near = new Set(ranked.slice(0, 8).map((r) => r.name));
   const simById = new Map(ranked.map((r) => [r.id, r.similarity]));
@@ -1137,32 +1121,19 @@ function showResults(shared = null) {
   setHeaderAction(shared ? "take" : moreLeft ? "more" : "none");
 }
 
-// About page: one row per real dividing line with its name, a bar scaled to the biggest line and its share;
-// the lines drawn in results are coloured, the smaller ones muted. HTML rather than a chart, so the
-// names and numbers stay readable on a phone.
+// About page: one row per real dividing line with its name, a bar scaled to the biggest line and its share.
+// HTML rather than a chart, so the names and numbers stay readable on a phone.
 function listLineSizes(box) {
   const max = maxShare();
   // One decimal under 10%, so the small lines don't all read "1%".
   const share = (x) => (x < 0.1 ? `${(x * 100).toFixed(1)}%` : pct(x));
-  const row = (c, i) => `<li class="${i < SHOWN_LINES ? "shown" : "unshown"}"><span class="ls-name">${i + 1}. ${esc(lineInfo(i).name)}</span>` +
+  box.innerHTML = `<ol class="line-sizes">${model.components.slice(0, REAL_LINES).map((c, i) => `<li><span class="ls-name">${i + 1}. ${esc(lineInfo(i).name)}</span>` +
     `<span class="bar" aria-hidden="true"><span style="width:${pct(c.share / max)}"></span></span>` +
-    `<span class="ls-pct">${share(c.share)}</span></li>`;
-  const lines = model.components.slice(0, REAL_LINES).map(row);
-  // The smaller lines in a collapsed section, as on the results page (moreLines).
-  const n = lines.length - SHOWN_LINES;
-  box.innerHTML = `<ol class="line-sizes">${lines.slice(0, SHOWN_LINES).join("")}</ol>` + (n > 0
-    ? `<details class="more-lines"><summary>${n} more dividing line${n === 1 ? "" : "s"}</summary>` +
-      // Why their names can change (STABLE_LINES in pca.js; backlog/decided-against.md), in plain words.
-      `<p class="ls-why">Each of these is small, and what goes into it shifts as ideologies are added or revised, ` +
-      `so its name can change. ` +
-      `They still count: your matches use all ${REAL_LINES} lines, and your results list the statements behind each one.</p>` +
-      `<ol class="line-sizes">${lines.slice(SHOWN_LINES).join("")}</ol></details>`
-    : "");
+    `<span class="ls-pct">${share(c.share)}</span></li>`).join("")}</ol>`;
   // What the percentages mean, in plain words; the total says why they don't add up to 100%.
   const total = model.components.slice(0, REAL_LINES).reduce((t, c) => t + c.share, 0);
-  $("line-sizes-note").textContent = `Each percentage is how much of the difference between the ideologies' answers that line explains: ` +
-    `the bigger it is, the more statements it separates them on. Together these lines explain about ${pct(total)}; the rest is ` +
-    `disagreement on single issues that doesn't follow any broader divide. Lines 1-${SHOWN_LINES} are the ones drawn in your results.`;
+  $("line-sizes-note").textContent = `Each percentage shows how much of the disagreement between ideologies that line explains. ` +
+    `Together these lines explain about ${pct(total)}.`;
 }
 
 // ---------- Sharing ----------
@@ -2426,26 +2397,38 @@ const onModel = (profile) => profile.slice(0, QUESTIONS.length);
 
 // Where `scores` sits on each shown dividing line, with every ideology as a faint marker. `other`
 // (a second set of scores) adds a filled marker, for comparing two sides.
-function lineStrips(scores, { selfId = null, other = null, spread = null, otherSpread = null, more = false } = {}) {
+function lineStrips(scores, { selfId = null, other = null, spread = null, otherSpread = null, name = "", otherName = "" } = {}) {
   const strip = (i) => {
     const L = lineInfo(i);
     const vals = drawnOn(model.ideologies, i).map((d) => d.scores[i]).concat([[scores, spread], [other, otherSpread]].flatMap(([s, bars]) => (s && (!bars || drawable(bars, i)) ? [s[i]] : [])));
     const scale = lineScale(vals);
     const pos = (v) => 6 + scale(v) * 588;
-    const otherBand = other ? rangeBand(pos, other[i], otherSpread ? otherSpread[i] : 0, "var(--accent-2)") : "";
-    const band = rangeBand(pos, scores[i], spread ? spread[i] : 0);
+    // A range wholly past the track's end is an arrow there: squeezed in, it would look like a precise place.
+    const past = (s, bars) => {
+      if (!bars) return 0;
+      const [a, b] = [scale(s[i] - bars[i]), scale(s[i] + bars[i])];
+      return a === b && a === 0 ? -1 : a === b && a === 1 ? 1 : 0;
+    };
+    const band = (s, bars, color = "var(--accent)") => {
+      const side = past(s, bars);
+      if (!side) return rangeBand(pos, s[i], bars ? bars[i] : 0, color);
+      const tip = side < 0 ? 1 : 599, back = tip - side * 20;
+      return `<path d="M${back} 5 L${tip} 17 L${back} 29" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></path>`;
+    };
+    const beyond = [[scores, spread, name], [other, otherSpread, otherName]].filter(([s]) => s).map(([s, bars, n]) => [past(s, bars), n]).filter(([side]) => side);
     return `<div class="axis">
       <div class="axis-head"><h3>${lineTitle(L)}</h3>${weightBar(i)}</div>
       <svg viewBox="0 0 600 34" style="width:100%;height:auto;display:block" aria-hidden="true">
         <line x1="6" x2="594" y1="17" y2="17" stroke="var(--line)" stroke-width="2"></line>
         ${drawnOn(model.ideologies, i).filter((d) => d.id !== selfId).map((d) => `<path d="${shapePath(styleOf(d).shape, pos(d.scores[i]), 17, 4)}" fill="${colorOf(d)}" opacity="0.35"><title>${esc(d.name)}</title></path>`).join("")}
-        ${other ? otherBand : ""}
-        ${band}
+        ${other ? band(other, otherSpread, "var(--accent-2)") : ""}
+        ${band(scores, spread)}
       </svg>
+      ${beyond.map(([side, n]) => `<p class="muted small">${side < 0 ? "←" : "→"} ${esc(n)}: past this end of the line, but too uncertain to say how far.</p>`).join("")}
       <details><summary>What divides the two sides?${L.unnamed ? "" : `<span class="visually-hidden"> ${esc(L.low)} and ${esc(L.high)}</span>`}</summary>${lineSides(L, describeAxis(model, i, QUESTIONS).cluster)}</details>
     </div>`;
   };
-  return Array.from({ length: SHOWN_LINES }, (_, i) => strip(i)).join("") + (more ? moreLines(strip) : "");
+  return Array.from({ length: REAL_LINES }, (_, i) => strip(i)).join("");
 }
 
 
@@ -2578,7 +2561,7 @@ function renderIdeologyPage(id) {
       </div>
       ${ideo.beliefs.length ? `<section class="stack">${beliefSection(ideo, 6, "h2")}</section>` : ""}
       ${keyFiguresAndWorks(ideo)}
-      <section class="stack"><h2>Where it sits</h2>${lineStrips(ideo.scores, { selfId: ideo.id, spread: lineSpread(model, ideo), more: true })}</section>
+      <section class="stack"><h2>Where it sits</h2>${lineStrips(ideo.scores, { selfId: ideo.id, name: ideo.name, spread: lineSpread(model, ideo) })}</section>
       <section class="stack"><h2>Closest ideologies</h2><ul class="matches">${neighbors.map(ideologyRow).join("")}</ul></section>
       ${people.length ? `<section class="stack"><h2>People closest to it</h2><ul class="matches">${people.map(personRow).join("")}</ul></section>` : ""}
       ${comparePicker(`i:${ideo.id}`)}
@@ -2622,7 +2605,7 @@ function renderPersonPage(id) {
       <section class="stack"><h2>Closest ideologies</h2>
         <p class="muted small">Based on the ${profile.filter((x) => x != null).length} statements where ${esc(p.name)} has a known position.</p>
         <ul class="matches">${closest.map(ideologyRow).join("")}</ul></section>
-      <section class="stack"><h2>Where they sit</h2>${lineStrips(positions(model, profile), { spread: lineSpread(model, { ...p, profile }), more: true })}</section>
+      <section class="stack"><h2>Where they sit</h2>${lineStrips(positions(model, profile), { name: p.name, spread: lineSpread(model, { ...p, profile }) })}</section>
       ${similar.length ? `<section class="stack"><h2>Similar people</h2><ul class="matches">${similar.map(personRow).join("")}</ul></section>` : ""}
       <section class="stack"><h2>Share card</h2>
         <canvas id="person-card" class="card-preview" width="1080" height="1350" aria-label="Shareable image of ${esc(p.name)}'s result"></canvas></section>
@@ -2832,7 +2815,7 @@ function renderComparePage(aKey, bKey) {
     ${lede}
     <section class="stack"><h2>Where ${they} sit</h2>
       <p class="read-more small">${bandSwatch("var(--accent)")} ${link(a)} · ${bandSwatch("var(--accent-2)")} ${link(b)}</p>
-      ${lineStrips(positions(model, a.profile), { other: positions(model, b.profile), spread: lineSpread(model, a), otherSpread: lineSpread(model, b), more: true })}</section>
+      ${lineStrips(positions(model, a.profile), { other: positions(model, b.profile), spread: lineSpread(model, a), otherSpread: lineSpread(model, b), name: a.name, otherName: b.name })}</section>
     <section class="stack"><h2>${They} agree on ${statements(agree.length)}</h2>
       ${list(agree, 8, (j) => `<li>${topicIcon(QUESTIONS[j])}<span>${statementLink(QUESTIONS[j], stance(QUESTIONS[j], a.profile[j]).text, otherKey)}</span></li>`, `No position ${they} hold on the same side.`)}</section>
     <section class="stack"><h2>${They} part ways on ${statements(apart.length)}</h2>
@@ -2943,13 +2926,13 @@ if (modelContext && modelContext.registerTool) {
       number: position + 1,
       placedOnEveryLine: progress >= 1,
       progress: pct(progress),
-      resultAvailable: isPlaced(model, answers),
+      resultAvailable: resultReady(answers),
       answers: ANSWER_WORDS,
     };
   };
   const result = () => {
-    const given = order.length ? answers : myAnswers();
-    if (!given || !isPlaced(model, given)) return { error: "Not enough answers for a result yet. Keep answering statements." };
+    const given = !order.length ? savedResult() : resultReady(answers, position >= order.length) ? answers : null;
+    if (!given) return { error: "Not enough answers for a result yet. Keep answering statements." };
     const { ranked } = match(model, given);
     const people = PEOPLE_LIST.length ? matchPeople(model, given, PEOPLE_LIST) : [];
     // The plain pages (built for each ideology and person) read without the script, unlike the #/ routes.

@@ -49,8 +49,8 @@ indentation so the diff shows only what changed.
   cutoff is missing, open an issue. Audits follow `audits/PROMPT_PEOPLE.md`; `node scripts/people-report.js` reports the
   roster's balance of gender, region and era.
 
-A person only appears in the test if their record places them on the test's dividing lines
-precisely enough to tell neighbouring ideologies apart. That's not a judgement about who is
+A person only appears in the test if their record says enough to place them on every one of the
+test's dividing lines. That's not a judgement about who is
 "political enough"; it's computed from the data (see the README). If a person you add is excluded,
 that usually means their public record covers too few kinds of issues for a meaningful match.
 
@@ -90,9 +90,8 @@ alongside it (WCAG 2.2 SC 1.4.1), and colors meet 3:1 contrast in light and dark
   none is documented, a best guess grounded in the ideology's imagery beats a grey card, marked
   `"basis": "guess"` with a note starting "guess: ". Entries filled from general knowledge rather
   than a looked-up source carry `"verified": false` so they can be revisited.
-- **Dividing-line names:** every real line needs a name, or `test.js` fails. If `node scripts/build.js` warns that a line's
-  name no longer holds, re-anchor or rename it in `audits/line-labels.json`. The smaller lines (past the drawn ones) change from build
-  to build, so they look themselves up in a bank of names (`smaller` in the same file); `node
+- **Dividing-line names:** every real line needs a name, or `test.js` fails. The lines change from build to
+  build, so they look themselves up in the bank of names in `audits/line-labels.json`; `node
   scripts/line-names-check.js` lists the lines no name fits, with their strongest statements, and checks a
-  proposed name against the naming rules (`--proposal <file>`); `node scripts/name-lines.js` has Opus name them, as the lanes' build does. Renaming a smaller line adds a set; old sets stay in the
+  proposed name against the naming rules (`--proposal <file>`); `node scripts/name-lines.js` has Opus name them, as the lanes' build does. Renaming a line adds a set; old sets stay in the
   bank, so their name comes back if their line does.
