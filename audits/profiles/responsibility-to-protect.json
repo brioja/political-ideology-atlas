@@ -186,7 +186,7 @@
     "elective-rulers": {"value":null,"sources":[],"rationale":""},
     "elite-replacement": {"value":null,"sources":[],"rationale":""},
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
-    "empower-international-orgs": {"value":1,"rationale":"The 2005 Outcome commits states to \"collective action\" \"through the Security Council\" when a state is manifestly failing to protect its population (s2), and the SG report says \"measures under Chapter VII must be authorized by the Security Council\" (s3); the enforcement power is limited to the four crimes.","sources":["s2","s3"]},
+    "empower-international-orgs": {"value":1,"sources":["s1"],"rationale":"The ICISS report describes the UN, with the Security Council at its heart, as the law-enforcement system's authority and says states should be willing to use force as directed by the UN. The 2005 Outcome and SG report cover UN enforcement only for the four crimes, so the ICISS passage is the one that speaks to the statement's general claim."},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
     "end-colonial-rule": {"value":null,"sources":[],"rationale":""},
     "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
@@ -220,7 +220,7 @@
     "force-without-un": {"value":-2,"rationale":"The ICISS report says \"There is no better or more appropriate body than the United Nations Security Council to authorize military intervention for human protection purposes\" (s1), and that Council authorization \"should in all cases be sought\" (s1); the SG report says \"measures under Chapter VII must be authorized by the Security Council\" (s3).","sources":["s1","s3"]},
     "foreign-land-ownership": {"value":null,"sources":[],"rationale":""},
     "foreign-partition-plot": {"value":null,"sources":[],"rationale":""},
-    "foreign-policy-non-interference": {"value":0,"rationale":"The ICISS report says that where a population is suffering serious harm \"the principle of non-intervention yields to the international responsibility to protect\" (s1), while also calling military intervention \"an exceptional and extraordinary measure\" (s1); the two passages lean opposite ways.","sources":["s1"]},
+    "foreign-policy-non-interference": {"value":2,"sources":["s1"],"rationale":"The ICISS report states that the starting point should be the principle of non-intervention, the norm from which any departure must be justified, and that in most situations states should abstain from interfering in other states' domestic affairs. Its exceptions for human protection are departures from that default, so the passages do not lean opposite ways."},
     "foreign-residents-local-vote": {"value":null,"sources":[],"rationale":""},
     "foreign-takeover-block": {"value":null,"sources":[],"rationale":""},
     "former-empire-equal-treatment": {"value":null,"sources":[],"rationale":""},
@@ -735,5 +735,15 @@
     }
   ],
   "notes": "Searched by statement theme. Every statement's title was screened against the defining sources. Topic searches covered sovereignty, non-intervention, the veto and Security Council, accountability and impunity, civilians in war, refugees and returns, regime change, arbitration and universal values, and the bank's world, liberty, government and culture statements. Answers were written only where the defining sources speak to the statement. Most of the 606 statements have no bearing on R2P and are left null without a per-statement search of their wording. Statements the sources do not address include intervention to preserve regimes, promotion of democracy abroad, civilians as legitimate targets, and national constitutions over international law.",
-  "aliases": []
+  "aliases": [],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 8,
+      "changed": 2,
+      "nulled": 0
+    }
+  ]
 }
