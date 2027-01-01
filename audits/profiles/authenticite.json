@@ -264,7 +264,7 @@
     "hereditarian-race": {"value":null,"sources":[],"rationale":""},
     "heritable-defect-limits": {"value":null,"sources":[],"rationale":""},
     "historical-land-claim": {"value":null,"sources":[],"rationale":""},
-    "history-own-civilization": {"value":1,"rationale":"Authenticité called for history \"firmly anchored in a situated genealogy\" and \"a common heritage\", and Vellut's handbook promoted \"nation-based historical narratives\"; these are university historiography, not school lessons, so the lean is weak.","sources":["s6"]},
+    "history-own-civilization": {"value":null,"sources":[],"rationale":""},
     "history-predictable": {"value":null,"sources":[],"rationale":""},
     "holocaust-denial": {"value":null,"sources":[],"rationale":""},
     "homeland-cultural-centre": {"value":null,"sources":[],"rationale":""},
@@ -316,7 +316,7 @@
     "land-value-tax": {"value":null,"sources":[],"rationale":""},
     "language-defines-nation": {"value":null,"sources":[],"rationale":""},
     "laws-from-scripture": {"value":null,"sources":[],"rationale":""},
-    "leader-cult": {"value":2,"rationale":"\"The Manifesto of N'Sele also anticipated the cult of the leader that grew through the 1970s\", and \"the party, which every citizen belonged to from birth, was the nation itself\".","sources":["s1"]},
+    "leader-cult": {"value":2,"sources":["s1","s2"],"rationale":"The sources record a cult of the leader that grew through the 1970s, in which the acts and sayings of the leader were glorified; the party was presented as the nation. The answer's value stands on both."},
     "left-right-obsolete": {"value":1,"rationale":"\"Neither right nor left\" became one of the regime's legitimizing slogans, which treats the left-right division as beside the point.","sources":["s1"]},
     "legal-duty-to-work": {"value":null,"sources":[],"rationale":""},
     "legalize-drugs": {"value":null,"sources":[],"rationale":""},
@@ -418,7 +418,7 @@
     "party-discipline-binding": {"value":null,"sources":[],"rationale":""},
     "party-own-road": {"value":null,"sources":[],"rationale":""},
     "patriarchy-structural": {"value":null,"sources":[],"rationale":""},
-    "patriotic-education": {"value":1,"rationale":"Religion classes in public schools were replaced by courses on the doctrine of Mobutism, which is patriotic instruction in the regime's own terms.","sources":["s4"]},
+    "patriotic-education": {"value":1,"sources":["s4","s1"],"rationale":"The sources record that in 1974 religion classes in public schools were replaced by courses on Mobutism, whose major themes were nationalism, revolution and authenticity. This is an action of the regime in its schools, not a stated principle about patriotic teaching."},
     "patriotism-serves-workers": {"value":null,"sources":[],"rationale":""},
     "patriotism-virtue": {"value":1,"rationale":"The doctrine identified \"Nationalism, revolution, and authenticity\" as its major themes, and Henriet describes Zaire as \"a single nation, gathered in a single movement\".","sources":["s1","s6"]},
     "pay-for-effort": {"value":null,"sources":[],"rationale":""},
@@ -560,7 +560,7 @@
     "self-help-before-state": {"value":null,"sources":[],"rationale":""},
     "self-interest-moral": {"value":null,"sources":[],"rationale":""},
     "self-ownership": {"value":null,"sources":[],"rationale":""},
-    "self-reliance-over-aid": {"value":0,"rationale":"The sources record both \"ideas of economic independence and self-sufficiency had become so highly valued\" and that \"foreign capital persisted throughout Congolese politics\", a split.","sources":["s3"]},
+    "self-reliance-over-aid": {"value":0,"sources":["s3"],"rationale":"The sources give two passages on the doctrine's stated economics: a persistent political argument for self-sufficiency, and a vision of inserting Congo into global finance. Both are statements of the vision, so the split is between passages, not between words and actions."},
     "separate-church-state": {"value":null,"sources":[],"rationale":""},
     "separated-powers": {"value":-2,"rationale":"\"executive powers be centralized in the president\", and \"party and administrative responsibilities were merged into a single framework\", leaving no division of power.","sources":["s1"]},
     "settler-state-colonial": {"value":null,"sources":[],"rationale":""},
@@ -629,9 +629,9 @@
     "troops-home-from-abroad": {"value":null,"sources":[],"rationale":""},
     "turn-back-illegal-migrants": {"value":null,"sources":[],"rationale":""},
     "unbreakable-encryption": {"value":null,"sources":[],"rationale":""},
-    "unbroken-national-continuity": {"value":1,"rationale":"Authenticité told Zairians to refer to their own ancestral values (s4 sets out this \"recours\" to precolonial values), though Henriet says the regime's \"(re)invention of precolonial political and cultural 'traditions'\" was needed because \"no clearly identifiable roots\" existed (s6), so the lean is weak.","sources":["s4","s6"]},
+    "unbroken-national-continuity": {"value":1,"sources":["s6","s4"],"rationale":"Mobutu argued that people were unconsciously authentic because their collective consciousness rested on an uninterrupted historical heritage, which colonisation had ruptured; the regime told Zairians to refer to their ancestral values. Henriet's account of invented traditions is a critic's view, not the doctrine's."},
     "uniform-civil-code": {"value":null,"sources":[],"rationale":""},
-    "uniformed-youth": {"value":1,"rationale":"The regime's volunteer body ran camps, survival courses and hikes, and the MPR's youth wing enrolled \"all students\" at university (s4 describes the practice, s6 the enrolment); the sources do not state a principle of drilled national service.","sources":["s4","s6"]},
+    "uniformed-youth": {"value":null,"sources":[],"rationale":""},
     "unions-good": {"value":null,"sources":[],"rationale":""},
     "unions-run-economy": {"value":null,"sources":[],"rationale":""},
     "universal-healthcare": {"value":null,"sources":[],"rationale":""},
@@ -698,6 +698,16 @@
       "title": "L'incroyable machine d'authenticité (Bob W. White, 2006)",
       "url": "https://web.archive.org/web/20221127204107/https://www.erudit.org/fr/revues/as/2006-v30-n2-as1445/014113ar.pdf",
       "note": "French-language scholarly article on authenticity as cultural policy and political animation."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 34,
+      "changed": 4,
+      "nulled": 2
     }
   ]
 }
