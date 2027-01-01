@@ -121,7 +121,7 @@
     "central-planning": {"value":null,"sources":[],"rationale":""},
     "change-traditions-that-no-longer-suit": {"value":null,"sources":[],"rationale":""},
     "character-from-environment": {"value":null,"sources":[],"rationale":""},
-    "charity-over-state-aid": {"value":1,"rationale":"The volume's chapter (p.53-56): \"reliance on the government for charity will be disdained\", with charity, zakah and good-Samaritan acts meant first for individuals. The state is a \"provider of last resort\", so +1 not +2.","sources":["s3"]},
+    "charity-over-state-aid": {"value":1,"sources":["s3"],"rationale":"The chapter says reliance on government for charity will be disdained, and that charity, zakah and good-Samaritan acts will be used only for the minimum necessities of those unable to meet their needs. It does not compare the effectiveness of the two, so +1 rather than +2."},
     "church-by-bishops": {"value":null,"sources":[],"rationale":""},
     "citizens-assembly": {"value":null,"sources":[],"rationale":""},
     "citizenship-by-descent": {"value":null,"sources":[],"rationale":""},
@@ -454,7 +454,7 @@
     "price-controls-essentials": {"value":0,"rationale":"Split. Kahf: \"The principle in the Islamic economic system is that pricing is not permitted\", with an exception where monopolistic power arises: \"Such situations call for government intervention which may take different forms; one of them is fixing the price\". Hassan & Lewis report that Ibn Taymiyya's \"price control\" was \"prescribed\" in response to Mamluk-era inflation.","sources":["s4","s7"]},
     "price-controls-fight-inflation": {"value":0,"rationale":"Split. Hassan & Lewis: during Mamluk-era hyperinflation \"price control, fair dealing and appropriate measures to revert back to the gold standard were prescribed in Ibn Taimiyyah's\" Al-Hisbah. Kahf: \"The principle in the Islamic economic system is that pricing is not permitted\", with government price-fixing only where monopolistic power arises. Documented split, so 0.","sources":["s4","s7"]},
     "price-stability-first": {"value":null,"sources":[],"rationale":""},
-    "priority-to-poor": {"value":1,"rationale":"Kahf, on zakah: \"The Poor and needy are the first deserving recipient of Zakah.\" This is a religious levy's priority, not a general public-policy priority, so +1 not +2.","sources":["s7"]},
+    "priority-to-poor": {"value":null,"sources":[],"rationale":""},
     "private-courts-defense": {"value":null,"sources":[],"rationale":""},
     "production-for-use": {"value":null,"sources":[],"rationale":""},
     "profit-exploitation": {"value":null,"sources":[],"rationale":""},
@@ -464,7 +464,7 @@
     "promulgated-standing-laws": {"value":null,"sources":[],"rationale":""},
     "pronatalist-incentives": {"value":null,"sources":[],"rationale":""},
     "property-franchise": {"value":null,"sources":[],"rationale":""},
-    "property-fundamental": {"value":0,"rationale":"Split. The keynote's summary of Vogel says Islamic law makes property sacrosanct and virtually transcendent (making property sacrosanct), while Iqbal & Mirakhor say that private ownership is subject to a trust, or a duty, in order to effect sharing, and that an intervention by the legitimate authority to take corrective measures would be deemed justified. The two strands pull in opposite directions, so 0.","sources":["s3","s5"]},
+    "property-fundamental": {"value":0,"sources":["s3","s5"],"rationale":"The Vogel summary is in the review essay by Imtiazuddin Ahmad (pp. 37-43 of the volume), not the keynote. The review reports Vogel's view that Islamic law makes property sacrosanct; Iqbal & Mirakhor say private ownership is subject to a trust or duty to effect sharing and that the legitimate authority may intervene. The two sources lean opposite ways, so 0."},
     "property-sabotage-justified": {"value":null,"sources":[],"rationale":""},
     "property-serves-common-good": {"value":2,"rationale":"Hassan & Lewis: \"private property is seen as a trust from God. Property has a social function in Islam, and must be used for the benefit of society.\" Iqbal & Mirakhor: private ownership is \"subject to a trust, or a duty, in order to effect sharing.\"","sources":["s4","s5"]},
     "proportional-representation": {"value":null,"sources":[],"rationale":""},
@@ -596,7 +596,7 @@
     "state-class-instrument": {"value":null,"sources":[],"rationale":""},
     "state-directs-investment": {"value":-1,"rationale":"The volume's chapter (p.53-56): \"The government will act only as a protector of the community, a facilitator of private enterprise, and a provider of last resort.\" The state is not to direct investment, but no strategic-industry statement is quoted, so -1.","sources":["s3"]},
     "state-finances-worker-businesses": {"value":null,"sources":[],"rationale":""},
-    "state-harmful": {"value":-2,"rationale":"Keynote by Khurshid Ahmad: \"Islamic state is neither a neutral police state of the Laissez-faire type nor a totalitarian state of the socialist order.\" The keynote assumes a state with a defined role, so the statement that the state should be abolished is rejected.","sources":["s3"]},
+    "state-harmful": {"value":-1,"sources":["s3"],"rationale":"The keynote describes an Islamic state with a defined, limited role, neither a police state nor a totalitarian one. It speaks against abolishing the state but does not state that forcefully, so -1 rather than -2."},
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
     "state-promotes-atheism": {"value":null,"sources":[],"rationale":""},
     "state-strengthens-encirclement": {"value":null,"sources":[],"rationale":""},
@@ -660,7 +660,7 @@
     "women-in-religious-leadership": {"value":null,"sources":[],"rationale":""},
     "women-must-cover": {"value":null,"sources":[],"rationale":""},
     "women-organise-apart-from-men": {"value":null,"sources":[],"rationale":""},
-    "women-property-inheritance": {"value":-1,"rationale":"Kahf, Q&A on inheritance: \"gift giving is on equal basis not like inheritance where a male takes two shares and a female takes one share.\" Inheritance shares are unequal under Sharia, which covers estate property including land, but the statement names land rights specifically, so -1.","sources":["s7"]},
+    "women-property-inheritance": {"value":-1,"sources":["s7"],"rationale":"Kahf states that gifts between children are made on an equal basis, unlike inheritance, where a male takes two shares and a female one. The passage concerns inheritance shares, not land rights as such, so -1 rather than -2."},
     "women-suffrage": {"value":null,"sources":[],"rationale":""},
     "work-centre-of-life": {"value":null,"sources":[],"rationale":""},
     "work-for-welfare": {"value":null,"sources":[],"rationale":""},
@@ -719,6 +719,16 @@
           "how": "no capture was available"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 25,
+      "changed": 4,
+      "nulled": 1
     }
   ]
 }
