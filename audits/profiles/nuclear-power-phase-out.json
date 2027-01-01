@@ -141,7 +141,7 @@
     "cut-consumption-tax": {"value":null,"sources":[],"rationale":""},
     "death-penalty": {"value":null,"sources":[],"rationale":""},
     "decent-living-guarantee": {"value":null,"sources":[],"rationale":""},
-    "decide-locally": {"value":1,"rationale":"The Böll explainer says that for many green-minded Germans, protesting nuclear power \"came to mean fighting against decision-making by the rich and powerful and for local, community-based decision-making.\" It describes the movement's stance, not a general rule that decisions be made as locally as possible.","sources":["s6"]},
+    "decide-locally": {"value":null,"sources":[],"rationale":""},
     "defeat-communism": {"value":null,"sources":[],"rationale":""},
     "defeat-own-government-war": {"value":null,"sources":[],"rationale":""},
     "defend-planned-state": {"value":null,"sources":[],"rationale":""},
@@ -267,7 +267,7 @@
     "in-work-tax-credits": {"value":null,"sources":[],"rationale":""},
     "income-for-work-not-ownership": {"value":null,"sources":[],"rationale":""},
     "independence-needs-economic-change": {"value":null,"sources":[],"rationale":""},
-    "independent-nuclear-deterrent": {"value":-1,"rationale":"The Böll explainer says the anti-nuclear campaign included \"fighting for peace, against nuclear proliferation and war.\" This shows opposition to nuclear proliferation, not a direct position on national nuclear weapons; hence -1 rather than -2.","sources":["s6"]},
+    "independent-nuclear-deterrent": {"value":null,"sources":[],"rationale":""},
     "independent-unions": {"value":null,"sources":[],"rationale":""},
     "indigenous-assimilation": {"value":null,"sources":[],"rationale":""},
     "indigenous-internal-justice": {"value":null,"sources":[],"rationale":""},
@@ -399,7 +399,7 @@
     "parents-choose-intersex-surgery": {"value":null,"sources":[],"rationale":""},
     "parliament-supreme": {"value":null,"sources":[],"rationale":""},
     "parliamentary-road-socialism": {"value":null,"sources":[],"rationale":""},
-    "participatory-democracy": {"value":1,"rationale":"The Ethics Commission says \"Discussions and forums with citizens are practical instruments for pushing forward decisions on the energy transition at all levels,\" and the Böll explainer describes the anti-nuclear campaign as \"the fight for transparency and participation in decision-making.\" Both concern energy decisions, not all daily life.","sources":["s2","s6"]},
+    "participatory-democracy": {"value":null,"sources":[],"rationale":""},
     "party-commands-army": {"value":null,"sources":[],"rationale":""},
     "party-controls-media": {"value":null,"sources":[],"rationale":""},
     "party-discipline-binding": {"value":null,"sources":[],"rationale":""},
@@ -428,7 +428,7 @@
     "positive-liberty": {"value":null,"sources":[],"rationale":""},
     "power-shapes-accepted-knowledge": {"value":null,"sources":[],"rationale":""},
     "power-sharing-divided-societies": {"value":null,"sources":[],"rationale":""},
-    "precautionary-principle": {"value":1,"rationale":"The Commission concludes that \"it is concluded that nuclear technology should no longer be used in order to rule out instances of damage,\" and the Böll explainer says the movement meant \"fighting against technologies involving uncertain risks.\" Both act against risks whose consequences are uncertain; neither names the precautionary principle.","sources":["s2","s6"]},
+    "precautionary-principle": {"value":2,"sources":["s6"],"rationale":"The Böll explainer names the precautionary principle as a core tenet of German environmental law and says that where harm is likely but not provable, one must err on the side of caution and put safeguards in place, which it applies to nuclear energy."},
     "premarital-sex": {"value":null,"sources":[],"rationale":""},
     "preserve-contested-monuments": {"value":null,"sources":[],"rationale":""},
     "preserve-national-culture": {"value":null,"sources":[],"rationale":""},
@@ -565,7 +565,7 @@
     "slavery-reparations": {"value":null,"sources":[],"rationale":""},
     "small-step-social-reform": {"value":null,"sources":[],"rationale":""},
     "smash-state-machine": {"value":null,"sources":[],"rationale":""},
-    "social-market-economy": {"value":1,"rationale":"The Ethics Commission says that a conflict of objectives \"cannot simply be dispensed with by state specifications, as this does not meet the rules of democracy and the social market economy.\" It invokes the social market economy as a standard and prefers market-based solutions to state specifications, but addresses only energy policy, so +1 rather than +2.","sources":["s2"]},
+    "social-market-economy": {"value":null,"sources":[],"rationale":""},
     "socialism-needs-revolutionary-war": {"value":null,"sources":[],"rationale":""},
     "socialism-needs-workers-power": {"value":null,"sources":[],"rationale":""},
     "socialism-one-country": {"value":null,"sources":[],"rationale":""},
@@ -688,6 +688,16 @@
     {
       "title": "From Brokdorf to Fukushima: The long journey to nuclear phase-out (Glaser, Bulletin of the Atomic Scientists, 2012)",
       "url": "https://web.archive.org/web/20250215153151/https://journals.sagepub.com/doi/full/10.1177/0096340212464357"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 1,
+      "nulled": 4
     }
   ]
 }
