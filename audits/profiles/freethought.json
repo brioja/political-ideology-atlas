@@ -443,7 +443,7 @@
     "public-ownership": {"value":null,"sources":[],"rationale":""},
     "public-service-media": {"value":null,"sources":[],"rationale":""},
     "publish-international-agreements": {"value":null,"sources":[],"rationale":""},
-    "punish-blasphemy": {"value":-2,"rationale":"Cohen, A Grammar of Freethought, p. 12: imprisonment for \"blasphemy\", \"once regarded as a duty, has now become ridiculous to all reasonable people.\" Cohen treats criminal punishment for blasphemy as past error, which is a position against making blasphemy a crime.","sources":["s4"]},
+    "punish-blasphemy": {"value":-2,"sources":["s4"],"rationale":"Cohen's Life and Mind chapter (p. 32, not p. 12) says imprisonment for blasphemy, once regarded as a duty, has become ridiculous to all reasonable people, treating the penalty as past error."},
     "purge-loanwords": {"value":null,"sources":[],"rationale":""},
     "race-based-immigration-restrictions": {"value":null,"sources":[],"rationale":""},
     "race-social-construct": {"value":null,"sources":[],"rationale":""},
@@ -453,7 +453,7 @@
     "racial-oppression-before-sexism": {"value":null,"sources":[],"rationale":""},
     "racial-pride": {"value":null,"sources":[],"rationale":""},
     "racial-segregation-law": {"value":null,"sources":[],"rationale":""},
-    "racial-superiority": {"value":-2,"rationale":"Putnam, Introduction, p. 14: \"The race is actually one.\" Freethought treats the human race as one, so the claim of inherent racial superiority is rejected.","sources":["s3"]},
+    "racial-superiority": {"value":-1,"sources":["s3"],"rationale":"The introduction says the human race is one, with the same life in every age and clime, and calls fraternity a fact. It leans against racial hierarchy without naming racial superiority, so -1."},
     "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
     "raise-minimum-wage": {"value":null,"sources":[],"rationale":""},
     "reason-over-faith": {"value":2,"rationale":"Putnam, Introduction, p. 12: \"It utterly abhors faith.\" \"Doubt is sanity\" and \"faith is insanity.\"","sources":["s3"]},
@@ -470,7 +470,7 @@
     "regional-resource-ownership": {"value":null,"sources":[],"rationale":""},
     "regional-revenue-retention": {"value":null,"sources":[],"rationale":""},
     "regulate-corporations": {"value":null,"sources":[],"rationale":""},
-    "rehabilitation": {"value":1,"rationale":"Cohen, A Grammar of Freethought, p. 11: society has moved from the Christian conception \"which brutalized the world\" toward treating crime as an outcome of ignorance, and \"exchanged the old, brutal, and ineffective methods for more humane and effective ones\". Cohen addresses the treatment of criminals, not prisons specifically, so +1.","sources":["s4"]},
+    "rehabilitation": {"value":1,"sources":["s4"],"rationale":"Cohen's Life and Mind chapter (p. 31) says the treatment of criminals has moved from brutal methods to more humane and effective ones, grounded in the causes of crime. It addresses criminal treatment generally, not prisons or rehabilitation by name, so +1."},
     "reification": {"value":null,"sources":[],"rationale":""},
     "reinterpret-religion": {"value":null,"sources":[],"rationale":""},
     "religion-from-peoples-character": {"value":null,"sources":[],"rationale":""},
@@ -523,7 +523,7 @@
     "same-sex-marriage": {"value":null,"sources":[],"rationale":""},
     "say-in-proportion-to-effect": {"value":null,"sources":[],"rationale":""},
     "school-vouchers": {"value":null,"sources":[],"rationale":""},
-    "scripture-inerrant": {"value":-2,"rationale":"Putnam, Introduction, p. 13: \"It therefore rejects all authority\" \"of a book, of a church, of a pope\". Putnam, \"Woman and the Bible\", p. 477: \"The Bible opens with the degradation of woman.\" Scripture is not treated as an error-free authority.","sources":["s3"]},
+    "scripture-inerrant": {"value":-2,"sources":["s3"],"rationale":"The introduction says freethought rejects revelations, rejects God as entirely outside attainable truth, and rejects all authority of a book. It does not address inerrancy by name, so -2 rests on the rejection of revelation."},
     "scripture-judged-by-women": {"value":null,"sources":[],"rationale":""},
     "second-chamber": {"value":null,"sources":[],"rationale":""},
     "security-forces-accountable": {"value":null,"sources":[],"rationale":""},
@@ -693,5 +693,15 @@
       ]
     }
   ],
-  "notes": "Page numbers for Cohen's chapter on the religious comfort passage (about pp. 111-112) and for the 'Life and Mind' passage (p. 23) are read from OCR page headers, which are partly garbled; check them against the scan. Putnam's 'Woman Herself' passage (p. 485) includes quoted writers; it is treated here as Putnam's own voice, which the chapter does not state explicitly. Statements on economy, government, war, and most of society and world are not addressed by the defining sources, and are left null. Collins's 1713 Discourse (s5) is saved but not cited by any answer; its title is OCR-garbled, so it is not tied as a key work."
+  "notes": "Page numbers for Cohen's chapter on the religious comfort passage (about pp. 111-112) and for the 'Life and Mind' passage (p. 23) are read from OCR page headers, which are partly garbled; check them against the scan. Putnam's 'Woman Herself' passage (p. 485) includes quoted writers; it is treated here as Putnam's own voice, which the chapter does not state explicitly. Statements on economy, government, war, and most of society and world are not addressed by the defining sources, and are left null. Collins's 1713 Discourse (s5) is saved but not cited by any answer; its title is OCR-garbled, so it is not tied as a key work.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 13,
+      "changed": 4,
+      "nulled": 0
+    }
+  ]
 }
