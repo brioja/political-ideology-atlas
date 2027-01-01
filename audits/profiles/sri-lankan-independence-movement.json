@@ -174,7 +174,7 @@
     "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
     "end-colonial-rule": {"value":2,"rationale":"Kumarasingham (Heidelberg Papers) says the ministers \"were adamant that full independence was their objective\"; the Daily Mirror has D. S. Senanayake saying \"the freedom I wanted was for the people of Ceylon\". The aim was self-government, though its form was dominion status within the Commonwealth.","sources":["s4","s6"]},
-    "end-foreign-alliances": {"value":-1,"rationale":"Senanayake signed a defence pact with Britain: \"D.S. Senanayake did enter into a Defense pact with the United Kingdom not because it was forced on him but because he wanted it as a safeguard from external aggression\" (Daily Mirror). This leans against staying out of military alliances, but the sources do not discuss permanent alliances as such.","sources":["s6"]},
+    "end-foreign-alliances": {"value":1,"sources":["s6"],"rationale":"The Daily Mirror piece says Senanayake never advocated a permanent defence pact with Britain and that the agreements were to stay in force only while necessary. Its only passage on permanence leans against permanent alliances, so +1 replaces -1; its remark that standing alone was foolhardy concerns alliances generally."},
     "end-racial-preferences": {"value":null,"sources":[],"rationale":""},
     "entrenched-bill-of-rights": {"value":null,"sources":[],"rationale":""},
     "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
@@ -183,7 +183,7 @@
     "equal-moral-worth": {"value":1,"rationale":"The minority-protection clause that Kumarasingham describes, banning legislation that discriminated against \"any ethnicity, language or religion\", \"largely corresponded to the wishes of D. S. Senanayake and the Board of Ministers\". This is a partial, not explicit, equal-rights position.","sources":["s4"]},
     "equal-outcomes": {"value":null,"sources":[],"rationale":""},
     "equal-parenting": {"value":null,"sources":[],"rationale":""},
-    "ethnic-nation": {"value":-1,"rationale":"The movement's leader stressed a Ceylonese identity over ethnic groups: \"I don’t care if they’re all Tamils, provided they are elected as Ceylonese\" (Kumarasingham). The sources do not address an ethnic majority directly.","sources":["s4"]},
+    "ethnic-nation": {"value":null,"sources":[],"rationale":""},
     "ethnicity-statistics": {"value":null,"sources":[],"rationale":""},
     "every-country-ready-for-democracy": {"value":null,"sources":[],"rationale":""},
     "evolved-behavioural-sex-differences": {"value":null,"sources":[],"rationale":""},
@@ -212,7 +212,7 @@
     "four-day-week": {"value":null,"sources":[],"rationale":""},
     "free-basic-services-for-all": {"value":null,"sources":[],"rationale":""},
     "free-economic-experiment": {"value":null,"sources":[],"rationale":""},
-    "free-public-college": {"value":1,"rationale":"Kumarasingham presents the wartime reform as an achievement of the Board of Ministers: \"the 1943 report of the Minister of Education, C. W. W. Kannangara, paved the way for universal and compulsory free education for all citizens from kindergarten to university level\". The sources describe it approvingly but do not state a view on tuition as such.","sources":["s4"]},
+    "free-public-college": {"value":null,"sources":[],"rationale":""},
     "free-trade": {"value":null,"sources":[],"rationale":""},
     "free-trade-promotes-peace": {"value":null,"sources":[],"rationale":""},
     "freedom-as-non-domination": {"value":null,"sources":[],"rationale":""},
@@ -696,6 +696,16 @@
           "how": "searched title and year; publisher and library catalogue pages, the De Gruyter ebook needs institutional login, no free full text"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 5,
+      "changed": 1,
+      "nulled": 2
     }
   ]
 }
