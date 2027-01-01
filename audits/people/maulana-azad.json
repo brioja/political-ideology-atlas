@@ -78,7 +78,7 @@
     "assisted-dying": {"value":null,"sources":[],"rationale":""},
     "automate-paid-work": {"value":null,"sources":[],"rationale":""},
     "automation-leaves-most-without-work": {"value":null,"sources":[],"rationale":""},
-    "avoid-deficit-stimulus": {"value":-1,"rationale":"In a parliamentary speech on the education budget he says we should \"to a certain extent be prepared to take the risk of\" deficit financing to meet the country's basic needs, while adding \"We cannot afford to race along this path\" and that the budget should normally be balanced; this is a qualified endorsement of deficit financing.","sources":["s4"]},
+    "avoid-deficit-stimulus": {"value":0,"sources":["s4"],"rationale":"Azad says budgets should normally be balanced, but that deficit financing should be taken on to a limited extent, under conditions, to meet basic needs. The two passages lean opposite ways."},
     "ban-alcohol-sales": {"value":null,"sources":[],"rationale":""},
     "ban-cartels": {"value":null,"sources":[],"rationale":""},
     "ban-cattle-slaughter": {"value":null,"sources":[],"rationale":""},
@@ -228,7 +228,7 @@
     "foreign-takeover-block": {"value":null,"sources":[],"rationale":""},
     "former-empire-equal-treatment": {"value":null,"sources":[],"rationale":""},
     "four-day-week": {"value":null,"sources":[],"rationale":""},
-    "free-basic-services-for-all": {"value":1,"rationale":"He describes the basic education scheme as aiming at free and compulsory training for citizens aged 6 to 14, and he urges that it be put into effect immediately; this is a partial endorsement of free public basic services.","sources":["s4"]},
+    "free-basic-services-for-all": {"value":null,"sources":[],"rationale":""},
     "free-economic-experiment": {"value":null,"sources":[],"rationale":""},
     "free-public-college": {"value":null,"sources":[],"rationale":""},
     "free-trade": {"value":null,"sources":[],"rationale":""},
@@ -341,7 +341,7 @@
     "minority-conspiracy": {"value":null,"sources":[],"rationale":""},
     "minority-language-support": {"value":1,"rationale":"Defending a Rs 60,000 government grant to the Urdu academy in Parliament, he says \"Urdu in no way comes into the picture\" of the Hindi programme, which implies public support for Urdu alongside Hindi.","sources":["s4"]},
     "minority-territorial-autonomy": {"value":null,"sources":[],"rationale":""},
-    "minority-veto": {"value":1,"rationale":"He argues that for minority rights \"the decision in this respect must depend upon the consent of the minorities and not on a majority vote,\" but says nothing about decisions in general.","sources":["s1"]},
+    "minority-veto": {"value":null,"sources":[],"rationale":""},
     "mixed-constitution": {"value":null,"sources":[],"rationale":""},
     "mixed-public-service-providers": {"value":null,"sources":[],"rationale":""},
     "monarchy-legitimate": {"value":null,"sources":[],"rationale":""},
@@ -456,7 +456,7 @@
     "public-service-media": {"value":null,"sources":[],"rationale":""},
     "publish-international-agreements": {"value":null,"sources":[],"rationale":""},
     "punish-blasphemy": {"value":null,"sources":[],"rationale":""},
-    "purge-loanwords": {"value":-1,"rationale":"He defends the Education Ministry's adoption of international scientific terms in Hindi and says there are international terms in science that the government intends to keep, which runs against purging foreign-origin words, though he does not address all loanwords.","sources":["s4"]},
+    "purge-loanwords": {"value":-1,"sources":["s4"],"rationale":"Azad rebuts a speaker who said the Ministry had decided to keep international scientific terms in Hindi, saying the Ministry did not make that decision, a commission had recommended it, and the Board had considered it; he defends keeping such terms. He says nothing on loanwords generally."},
     "race-based-immigration-restrictions": {"value":null,"sources":[],"rationale":""},
     "race-social-construct": {"value":null,"sources":[],"rationale":""},
     "racial-community-economic-control": {"value":null,"sources":[],"rationale":""},
@@ -518,7 +518,7 @@
     "return-lost-territory": {"value":null,"sources":[],"rationale":""},
     "return-to-foraging": {"value":null,"sources":[],"rationale":""},
     "return-to-pre-conversion-religion": {"value":null,"sources":[],"rationale":""},
-    "reunify-divided-nation": {"value":1,"rationale":"In the same 1947 speech he calls the partition of India \"a fundamental mistake,\" which opposes the division, but he does not say the divided territories should be reunified by the state.","sources":["s2"]},
+    "reunify-divided-nation": {"value":null,"sources":[],"rationale":""},
     "revive-national-language": {"value":null,"sources":[],"rationale":""},
     "revolution-legitimate": {"value":null,"sources":[],"rationale":""},
     "rich-countries-aid-poor": {"value":null,"sources":[],"rationale":""},
@@ -578,7 +578,7 @@
     "state-finances-worker-businesses": {"value":null,"sources":[],"rationale":""},
     "state-harmful": {"value":null,"sources":[],"rationale":""},
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
-    "state-promotes-atheism": {"value":-2,"rationale":"In the 1948 speech he argues that \"In India, we cannot have an intellectual mould without religion\" and that the National Government must take up religious education, which is opposed to state promotion of atheism.","sources":["s3"]},
+    "state-promotes-atheism": {"value":-1,"sources":["s3"],"rationale":"Azad opposes government-imparted purely secular education and calls for state-supervised religious instruction; the speech does not address atheism or its promotion as such."},
     "state-strengthens-encirclement": {"value":null,"sources":[],"rationale":""},
     "state-supports-good-ways-of-life": {"value":null,"sources":[],"rationale":""},
     "stay-neutral-between-blocs": {"value":null,"sources":[],"rationale":""},
@@ -657,5 +657,15 @@
   },
   "role": "Indian nationalist leader, Congress president (1923–24, 1940–46) and first Union Minister of Education (1888–1958)",
   "summary": "Azad was a Muslim scholar, journalist and senior leader of the Indian National Congress who opposed British rule and the Muslim League's two-nation theory, backing a united, secular India. He worked with Gandhi on non-cooperation, civil disobedience and the 1942 Quit India call, and was Congress president during much of the 1940s. After independence he served as the first education minister, promoting schools, universities and free, compulsory education.",
-  "living": false
+  "living": false,
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 20,
+      "changed": 3,
+      "nulled": 3
+    }
+  ]
 }
