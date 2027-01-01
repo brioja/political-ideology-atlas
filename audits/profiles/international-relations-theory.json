@@ -13,14 +13,6 @@
       "author": "Knud Erik Jørgensen",
       "url": "https://archive.org/details/international-relations-theory-a-new-introduction-jorgensen-knud-erik-2018",
       "usedFor": "The field's traditions and their positions on war, peace, trade and intervention, as surveyed in the textbook."
-    },
-    {
-      "id": "s5",
-      "kind": "scholarly",
-      "title": "Political Realism in International Relations (Stanford Encyclopedia of Philosophy)",
-      "author": "W. Julian Korab-Karpowicz",
-      "url": "https://plato.stanford.edu/entries/realism-intl-relations/",
-      "usedFor": "The realist tradition of IR theory, its assumptions and its critics."
     }
   ],
   "answers": {
@@ -211,8 +203,8 @@
     "free-basic-services-for-all": {"value":null,"sources":[],"rationale":""},
     "free-economic-experiment": {"value":null,"sources":[],"rationale":""},
     "free-public-college": {"value":null,"sources":[],"rationale":""},
-    "free-trade": {"value":0,"rationale":"Liberal sources hold that free trade benefits all: Jørgensen writes that \"liberals argue that free trade is preferable to mercantilism, because trade produces wealth without war\". The survey also records opposed views: Pogge \"is highly critical of liberal international policies and prescribes mercantilist/ protectionist strategies as a suitable alternative\" (s2). The SEP realism entry has Waltz on cooperation: \"the possible gains resulting from cooperation may favor other\" states more than oneself. Opposed traditions: 0.","sources":["s2","s5"]},
-    "free-trade-promotes-peace": {"value":0,"rationale":"Liberal sources hold that trade reduces war: Jørgensen writes that \"economic interdependence reduces the benefits of war and therefore the likelihood of war\". The realist SEP entry describes Waltz as trying to refute \"neoliberal ideas concerning the effects of interdependence\", arguing that anarchy limits cooperation through insecurity and unequal gains. Opposed traditions: 0.","sources":["s2","s5"]},
+    "free-trade": {"value":0,"sources":["s2"],"rationale":"The survey presents liberal theory as holding free trade preferable to mercantilism, and Kant's 'spirit of commerce' as the idea that trade is mutually beneficial. It presents realist IPE, which it links to mercantilism, with Gilpin's view that the age of multilateral liberalization is over, so the sources lean opposite ways. A passage on cooperation in general, not on free trade, is dropped."},
+    "free-trade-promotes-peace": {"value":0,"sources":["s2"],"rationale":"Liberal theory holds that economic interdependence reduces the likelihood of war, while the survey reports Waltz's argument that interdependence lacks the causal role interdependence theorists attribute to it. The two lean opposite ways, so the answer is 0; the passage on cooperation in general is replaced by the direct passage."},
     "freedom-as-non-domination": {"value":null,"sources":[],"rationale":""},
     "freedom-is-self-government-of-desire": {"value":null,"sources":[],"rationale":""},
     "freedom-of-the-seas": {"value":null,"sources":[],"rationale":""},
@@ -314,7 +306,7 @@
     "media-academia-power": {"value":null,"sources":[],"rationale":""},
     "member-state-blocks-federal-overreach": {"value":null,"sources":[],"rationale":""},
     "military-force-beyond-defence": {"value":null,"sources":[],"rationale":""},
-    "military-force-for-human-rights": {"value":0,"rationale":"Opposed English School currents: Jørgensen writes that \"The pluralists tend to say ‘no’, whereas the solidarists are inclined to respond affirmatively\", on whether human-rights intervention is legal. Solidarists hold that, \"and with certain provisos, humanitarian intervention should be considered\" legitimate, while pluralists see no general right and allow enforcement only with great-power authorisation. Split: 0.","sources":["s2"]},
+    "military-force-for-human-rights": {"value":0,"sources":["s2"],"rationale":"Solidarists hold that humanitarian intervention should be considered legitimate with provisos, while pluralists see no general right of enforcement and accept intervention only when an overwhelming majority of states supports it and it is implemented collectively. The split stays 0; the rationale's 'great-power authorisation' is replaced by the source's wording."},
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
     "military-organisation-revolutionary-party": {"value":null,"sources":[],"rationale":""},
     "military-superiority": {"value":null,"sources":[],"rationale":""},
@@ -569,7 +561,7 @@
     "suppress-opposition": {"value":null,"sources":[],"rationale":""},
     "surveillance-ok": {"value":null,"sources":[],"rationale":""},
     "targeted-social-spending": {"value":null,"sources":[],"rationale":""},
-    "tariffs-protect-industry": {"value":0,"rationale":"Opposed positions in the defining survey. Liberal theory opposes protection: Jørgensen writes that \"liberals argue that free trade is preferable to mercantilism\". The protectionist side is stated by Thomas Pogge, a figure in the survey's international political economy tradition, who \"is highly critical of liberal international policies and prescribes mercantilist/ protectionist strategies as a suitable alternative\". Split: 0.","sources":["s2"]},
+    "tariffs-protect-industry": {"value":0,"sources":["s2"],"rationale":"The survey describes mercantilist doctrines as characterised by their emphasis on protectionism, and liberal theory as preferring free trade to mercantilism. Pogge's protectionist prescription is placed by the survey in the international political theory tradition, not the IPE tradition as the rationale said, so the split stays 0 on these passages."},
     "tax-holding-cash": {"value":null,"sources":[],"rationale":""},
     "tax-inheritance": {"value":null,"sources":[],"rationale":""},
     "tax-the-wealthy": {"value":null,"sources":[],"rationale":""},
@@ -667,6 +659,16 @@
       "reason": "SUPPORTED",
       "source": "s2",
       "quote": "What is history of IR theory? Seven takeaways about the history of international theory"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 2,
+      "changed": 4,
+      "nulled": 0
     }
   ]
 }
