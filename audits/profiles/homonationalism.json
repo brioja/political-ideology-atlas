@@ -112,7 +112,7 @@
     "armed-group-creates-revolution": {"value":null,"sources":[],"rationale":""},
     "armed-resistance-to-occupation": {"value":null,"sources":[],"rationale":""},
     "arms-reduction": {"value":null,"sources":[],"rationale":""},
-    "assimilate-immigrants": {"value":1,"rationale":"The APSR article says Austria, Germany and the Netherlands \"have even included tolerance of homosexuality as part of their citizenship exams\". This is a partial match: it covers one required value, not replacing the whole original culture.","sources":["s2"]},
+    "assimilate-immigrants": {"value":null,"sources":[],"rationale":""},
     "assisted-dying": {"value":null,"sources":[],"rationale":""},
     "automate-paid-work": {"value":null,"sources":[],"rationale":""},
     "automation-leaves-most-without-work": {"value":null,"sources":[],"rationale":""},
@@ -179,9 +179,9 @@
     "courts-bound-by-majority": {"value":null,"sources":[],"rationale":""},
     "creationism-in-schools": {"value":null,"sources":[],"rationale":""},
     "criminalize-genocide-denial": {"value":null,"sources":[],"rationale":""},
-    "criminalize-homosexuality": {"value":-2,"rationale":"Homonationalism makes gay tolerance part of national identity and locates homophobia outside the nation, so it cannot hold that same-sex relations should be a crime.","sources":["s3","s2"]},
+    "criminalize-homosexuality": {"value":-2,"sources":["s2","s3"],"rationale":"The sources say homonationalist actors treat LGBT+ rights as a cornerstone of Western values and present protecting sexual minorities as their aim, which is a position for gay rights and so against criminalising same-sex relations. The sources do not mention criminal penalties directly."},
     "culture-before-state": {"value":null,"sources":[],"rationale":""},
-    "cultures-equal-different": {"value":-2,"rationale":"The APSR article says nativists treat LGBT+ rights as \"a cornerstone of Western values\" and a \"self-congratulatory sense of exceptionalism\", and that they \"caricature\" the out-group as \"inimically intolerant, misogynistic, and homophobic\". That ranks cultures, against the statement.","sources":["s2"]},
+    "cultures-equal-different": {"value":-2,"sources":["s3"],"rationale":"The scholarship says homonationalist discourse depicts the out-group as inherently inferior and ranks nations by gay-friendliness against homophobia, which contradicts the claim that no culture is superior."},
     "customary-chiefs-lawmaking": {"value":null,"sources":[],"rationale":""},
     "cut-consumption-tax": {"value":null,"sources":[],"rationale":""},
     "death-penalty": {"value":null,"sources":[],"rationale":""},
@@ -307,7 +307,7 @@
     "humans-entitled-to-use-animals": {"value":null,"sources":[],"rationale":""},
     "husband-greater-divorce-right": {"value":null,"sources":[],"rationale":""},
     "immigrants-learn-language": {"value":null,"sources":[],"rationale":""},
-    "immigration-favours-shared-culture": {"value":1,"rationale":"The APSR article says nativists \"see LGBT+ rights as part of the bundle of liberal positions viewed as a cornerstone of Western values\" and use this to draw a line against the ethnic out-group. Favouring immigrants who share the culture matches that line; the source does not state the policy in these words.","sources":["s2"]},
+    "immigration-favours-shared-culture": {"value":null,"sources":[],"rationale":""},
     "in-work-tax-credits": {"value":null,"sources":[],"rationale":""},
     "income-for-work-not-ownership": {"value":null,"sources":[],"rationale":""},
     "independence-needs-economic-change": {"value":null,"sources":[],"rationale":""},
@@ -331,7 +331,7 @@
     "internet-shutdowns": {"value":null,"sources":[],"rationale":""},
     "intersecting-oppressions": {"value":null,"sources":[],"rationale":""},
     "intervene-in-bloc": {"value":null,"sources":[],"rationale":""},
-    "islam-incompatible": {"value":1,"rationale":"Scholarship describes homonationalist discourse as casting Muslim out-groups as inimically homophobic against a tolerant Western culture, a milder claim than strict incompatibility.","sources":["s2","s4"]},
+    "islam-incompatible": {"value":null,"sources":[],"rationale":""},
     "jewish-state-israel": {"value":null,"sources":[],"rationale":""},
     "job-guarantee": {"value":null,"sources":[],"rationale":""},
     "keep-colonial-borders": {"value":null,"sources":[],"rationale":""},
@@ -743,6 +743,16 @@
           "quote": "Puar, J. K. (2007). Terrorist assemblages: Homonationalism in queer times"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 3,
+      "changed": 2,
+      "nulled": 3
     }
   ]
 }
