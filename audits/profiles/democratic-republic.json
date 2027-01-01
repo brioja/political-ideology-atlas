@@ -90,7 +90,7 @@
     "abolish-armed-forces": {"value":null,"sources":[],"rationale":""},
     "abolish-central-banks": {"value":null,"sources":[],"rationale":""},
     "abolish-division-of-labor": {"value":null,"sources":[],"rationale":""},
-    "abolish-hereditary-privilege": {"value":1,"rationale":"Annenberg: a republic is a form of government based on consent of the people, and \"Hereditary rule by a monarchy or an aristocratic class is prohibited\"; the statement is about hereditary rank rather than rule, so +1 not +2.","sources":["s4"]},
+    "abolish-hereditary-privilege": {"value":1,"sources":["s4"],"rationale":"Annenberg says the US Constitution emphatically disassociates the United States from any form of aristocracy or hereditary nobility, and that hereditary rule by a monarchy or aristocratic class is prohibited in republics. The source cited is s4 only."},
     "abolish-income-tax": {"value":null,"sources":[],"rationale":""},
     "abolish-ip": {"value":null,"sources":[],"rationale":""},
     "abolish-legal-marriage": {"value":null,"sources":[],"rationale":""},
@@ -390,10 +390,10 @@
     "minority-veto": {"value":null,"sources":[],"rationale":""},
     "mixed-constitution": {"value":-2,"rationale":"Tocqueville: \"The form of government which is usually termed mixed has always appeared to me to be a mere chimera. Accurately speaking there is no such thing as a mixed government\".","sources":["s3"]},
     "mixed-public-service-providers": {"value":null,"sources":[],"rationale":""},
-    "monarchy-legitimate": {"value":-1,"rationale":"EBSCO says republics arose as a response to absolute monarchies and are typically led by an elected head of state, though it does not rule on a purely ceremonial monarch in a parliamentary system.","sources":["s2"]},
+    "monarchy-legitimate": {"value":null,"sources":[],"rationale":""},
     "money-backed-by-precious-metals": {"value":null,"sources":[],"rationale":""},
     "moral-incentives": {"value":null,"sources":[],"rationale":""},
-    "morality-needs-religion": {"value":1,"rationale":"Tocqueville: \"The safeguard of morality is religion, and morality is the best security of law and the surest pledge of freedom\"; Americans \"must know that liberty cannot be established without morality, nor morality without faith\" (reported view). Not an absolute claim, so +1.","sources":["s3"]},
+    "morality-needs-religion": {"value":1,"sources":["s3"],"rationale":"Tocqueville says religion is the safeguard of morality and morality the surest pledge of freedom. The passage cited earlier as a view of Americans concerns the French friends of liberty, so it is dropped. The source cited is s3 only."},
     "more-religion-public": {"value":0,"rationale":"Both sides: Americans \"hold it to be indispensable to the maintenance of republican institutions\", yet Tocqueville says \"it becomes more and more dangerous to connect religion with political institutions\".","sources":["s3"]},
     "multipolar-world": {"value":null,"sources":[],"rationale":""},
     "municipal-businesses-mixed-economy": {"value":null,"sources":[],"rationale":""},
@@ -444,7 +444,7 @@
     "parents-choose-intersex-surgery": {"value":null,"sources":[],"rationale":""},
     "parliament-supreme": {"value":-1,"rationale":"EBSCO: the separated powers aim \"to prevent any one branch from exerting a dominant influence over the government\"; a supreme parliament is against that.","sources":["s2"]},
     "parliamentary-road-socialism": {"value":null,"sources":[],"rationale":""},
-    "participatory-democracy": {"value":1,"rationale":"Tocqueville calls local assemblies of citizens the strength of free nations and names municipal institutions among the three laws that maintain the democratic republic.","sources":["s3"]},
+    "participatory-democracy": {"value":1,"sources":["s3"],"rationale":"Tocqueville says local assemblies of citizens constitute the strength of free nations, and lists municipal institutions as one of the three principal causes of the democratic republic's maintenance. The source cited is s3 only."},
     "party-commands-army": {"value":null,"sources":[],"rationale":""},
     "party-controls-media": {"value":-2,"rationale":"Tocqueville calls censorship of the press absurd where the sovereignty of the people prevails, and treats popular sovereignty and liberty of the press as correlative institutions.","sources":["s3"]},
     "party-discipline-binding": {"value":null,"sources":[],"rationale":""},
@@ -613,7 +613,7 @@
     "socialized-care": {"value":null,"sources":[],"rationale":""},
     "socialized-markets": {"value":null,"sources":[],"rationale":""},
     "soldiers-refuse-war": {"value":null,"sources":[],"rationale":""},
-    "sovereign-above-law": {"value":-2,"rationale":"Tocqueville on the impeached president: such a case is tried by a jury, which may \"try great offenders, whatever may be their birth, their rank\"; no one is above the law.","sources":["s3"]},
+    "sovereign-above-law": {"value":-2,"sources":["s3"],"rationale":"Tocqueville says an impeached President must be tried by a jury, and that impeachment is meant to try great offenders whatever their birth, rank or power in the State; no one is placed above the law."},
     "sovereign-debt-cancellation": {"value":null,"sources":[],"rationale":""},
     "soviet-state-capitalist": {"value":null,"sources":[],"rationale":""},
     "space-expansion": {"value":null,"sources":[],"rationale":""},
@@ -623,7 +623,7 @@
     "state-class-instrument": {"value":null,"sources":[],"rationale":""},
     "state-directs-investment": {"value":null,"sources":[],"rationale":""},
     "state-finances-worker-businesses": {"value":null,"sources":[],"rationale":""},
-    "state-harmful": {"value":-2,"rationale":"The sources describe the democratic republic as a form of government with elected officials, laws and courts, so abolishing the state contradicts it.","sources":["s2","s3"]},
+    "state-harmful": {"value":-2,"sources":["s3"],"rationale":"Tocqueville says every community must submit to a certain dose of authority, without which it falls prey to anarchy, and that this authority must always exist somewhere; this contradicts abolishing the state. The source cited is s3 only."},
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
     "state-promotes-atheism": {"value":null,"sources":[],"rationale":""},
     "state-strengthens-encirclement": {"value":null,"sources":[],"rationale":""},
@@ -770,6 +770,16 @@
         }
       ],
       "addedAs": "courts-bound-by-majority"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 33,
+      "changed": 5,
+      "nulled": 1
     }
   ]
 }
