@@ -192,7 +192,7 @@
     "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
-    "equal-moral-worth": {"value":1,"rationale":"Belmont, the chapter on political equality (p. 5-6): \"Every citizen of the United States is entitled to political equality.\" Paley's definition quoted there: \"the right that every person has to enjoy the benefit of all the laws and of all the rights and of all the social privileges without regard to religion.\" Kept at +1: the source speaks of citizens and of religious equality, not of all people generally.","sources":["s2"]},
+    "equal-moral-worth": {"value":null,"sources":[],"rationale":""},
     "equal-outcomes": {"value":null,"sources":[],"rationale":""},
     "equal-parenting": {"value":null,"sources":[],"rationale":""},
     "ethnic-nation": {"value":null,"sources":[],"rationale":""},
@@ -548,7 +548,7 @@
     "self-interest-moral": {"value":null,"sources":[],"rationale":""},
     "self-ownership": {"value":null,"sources":[],"rationale":""},
     "self-reliance-over-aid": {"value":null,"sources":[],"rationale":""},
-    "separate-church-state": {"value":1,"rationale":"Belmont: \"The separation of Church and State penetrates to the heart and root of the Democratic principle of government\" (s2, ch. on political equality). Russell: \"the Church and the individual are entirely independent of the State, as to religious belief, practice and discipline\" (s5, introduction, c. p. 3-4). SEP: Locke \"distinguishes between state and church\" (s1, section on 17th-century theories). Kept at +1, not 2: Russell also says civil government should regard \"the natural truths and foundations of religion as the foundations of its own authority\" (s5), and SEP notes Locke's view that a stable order \"did require some common religious basis\".","sources":["s1","s2","s5"]},
+    "separate-church-state": {"value":0,"sources":["s2","s5"],"rationale":"Belmont calls the separation of church and state central to the democratic principle of government; Russell says the civil government should regard the natural truths and foundations of religion as the foundations of its own authority, so the subject's sources split on strict separation."},
     "separated-powers": {"value":null,"sources":[],"rationale":""},
     "settler-state-colonial": {"value":null,"sources":[],"rationale":""},
     "sex-ed-in-schools": {"value":null,"sources":[],"rationale":""},
@@ -738,6 +738,16 @@
           "where": "SEP 'Toleration', section on 17th-century theories, lines 501-502 (Locke)"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 9,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
