@@ -18,7 +18,7 @@
   "answers": {
     "abolish-armed-forces": {"value":null,"sources":[],"rationale":""},
     "abolish-central-banks": {"value":null,"sources":[],"rationale":""},
-    "abolish-division-of-labor": {"value":-2,"rationale":"Coulton reports More's account of the Utopians' work, in which \"the work being divided into so great a number of workmen, was with exceeding marvellotis speed dispatched\", and he presents the Utopian method as an example of efficient order. Dividing work among many workers is approved, so the statement to abolish the division of labour is opposed.","sources":["s1"]},
+    "abolish-division-of-labor": {"value":-1,"sources":["s1"],"rationale":"Coulton quotes More approving of work being divided among many workmen so that it was dispatched quickly, as part of a methodical Utopian order. The passage approves dividing work in passing and is not a forceful statement of principle on the division of labour, so the answer is -1 rather than -2."},
     "abolish-hereditary-privilege": {"value":null,"sources":[],"rationale":""},
     "abolish-income-tax": {"value":null,"sources":[],"rationale":""},
     "abolish-ip": {"value":null,"sources":[],"rationale":""},
@@ -674,6 +674,16 @@
           "how": "one general search for 'Merry England' as a political ideal returned only Wikipedia mirrors and a UEA paper on 'Merrie England'; no statement of the periodical's aims was found, and no search aimed at the periodical's programme was run"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 7,
+      "changed": 1,
+      "nulled": 0
     }
   ]
 }
