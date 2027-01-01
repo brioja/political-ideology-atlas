@@ -213,7 +213,7 @@
     "domination-women-nature": {"value":null,"sources":[],"rationale":""},
     "drastic-climate-action": {"value":null,"sources":[],"rationale":""},
     "duties-before-rights": {"value":null,"sources":[],"rationale":""},
-    "dynastic-succession": {"value":2,"rationale":"In a December 1783 draft instrument, which he later set aside, the King resolved to resign the crown \"to His Dearly Beloved Son and lawful Successor\", the Prince of Wales.","sources":["s9"]},
+    "dynastic-succession": {"value":2,"sources":["s9"],"rationale":"A draft message of March 1782 (not December 1783) resigns the crown to the Prince of Wales; the King drafted it but accepted a new ministry on 27 March, so he did not abdicate."},
     "economic-freedom": {"value":null,"sources":[],"rationale":""},
     "economic-self-sufficiency": {"value":null,"sources":[],"rationale":""},
     "economy-in-majority-hands": {"value":null,"sources":[],"rationale":""},
@@ -223,7 +223,7 @@
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
     "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
-    "end-colonial-rule": {"value":-2,"rationale":"His proclamation of 23 August 1775 rejected the colonists' petition and declared their resistance \"an open and avowed Rebellion\", directing its suppression rather than self-government for the American colonies.","sources":["s3"]},
+    "end-colonial-rule": {"value":-2,"sources":["s3"],"rationale":"The 1775 proclamation, issued in response to the Olive Branch Petition, rejects reconciliation with the colonies and calls their armed resistance an open rebellion to be suppressed."},
     "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
     "end-racial-preferences": {"value":null,"sources":[],"rationale":""},
     "entrenched-bill-of-rights": {"value":null,"sources":[],"rationale":""},
@@ -394,7 +394,7 @@
     "national-mission": {"value":null,"sources":[],"rationale":""},
     "national-rebirth": {"value":null,"sources":[],"rationale":""},
     "national-resource-control": {"value":null,"sources":[],"rationale":""},
-    "national-self-determination": {"value":-2,"rationale":"Issued the 1775 Proclamation declaring the American colonies, which saw themselves as a people entitled to self-government, in open rebellion to be suppressed, and fought to keep them until 1782-83.","sources":["s3"]},
+    "national-self-determination": {"value":null,"sources":[],"rationale":""},
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
     "natural-rulers": {"value":null,"sources":[],"rationale":""},
     "nature-as-capital": {"value":null,"sources":[],"rationale":""},
@@ -621,7 +621,7 @@
     "student-debt-relief": {"value":null,"sources":[],"rationale":""},
     "students-direct-own-learning": {"value":null,"sources":[],"rationale":""},
     "subordinate-church-to-state": {"value":null,"sources":[],"rationale":""},
-    "suppress-opposition": {"value":1,"rationale":"In a 1769 letter to Lord North, George III urged that a party aiming \"at the very vitals of all government\" be crushed and backed the expulsion of Wilkes from the Commons; the letters show a call to crush one opposition faction, not a general rule against opposition.","sources":["s7"]},
+    "suppress-opposition": {"value":null,"sources":[],"rationale":""},
     "surveillance-ok": {"value":null,"sources":[],"rationale":""},
     "targeted-social-spending": {"value":null,"sources":[],"rationale":""},
     "tariffs-protect-industry": {"value":null,"sources":[],"rationale":""},
@@ -708,6 +708,14 @@
       "reviewer": "claude-sonnet-5-5",
       "reviewedAt": "2026-11-14",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 9,
+      "changed": 2,
+      "nulled": 2
     }
   ],
   "notFound": [
