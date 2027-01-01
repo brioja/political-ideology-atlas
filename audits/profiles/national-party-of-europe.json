@@ -145,7 +145,7 @@
     "death-penalty": {"value":null,"sources":[],"rationale":""},
     "decent-living-guarantee": {"value":null,"sources":[],"rationale":""},
     "decide-locally": {"value":null,"sources":[],"rationale":""},
-    "defeat-communism": {"value":1,"rationale":"Point (5) of the Declaration calls on Europeans \"to combat the destruction of European life and values from without and from within by the overt and covert attack of communism.\"","sources":["s1"]},
+    "defeat-communism": {"value":0,"sources":["s1"],"rationale":"Two passages lean opposite ways: one calls on Europeans to combat the overt and covert attack of communism, while the other holds that peace is best kept by direct and continuous contact among the three great powers, the communist one included."},
     "defeat-own-government-war": {"value":null,"sources":[],"rationale":""},
     "defend-planned-state": {"value":null,"sources":[],"rationale":""},
     "defensive-jihad-duty": {"value":null,"sources":[],"rationale":""},
@@ -333,7 +333,7 @@
     "military-force-for-human-rights": {"value":null,"sources":[],"rationale":""},
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
     "military-organisation-revolutionary-party": {"value":null,"sources":[],"rationale":""},
-    "military-superiority": {"value":1,"rationale":"Point (7) of the Declaration: \"Europe must be as strongly armed as America or Russia until mutual disarmament can be secured\", so Europe is to match the two great powers' military strength, not to exceed them.","sources":["s1"]},
+    "military-superiority": {"value":-1,"sources":["s1"],"rationale":"The Declaration asks for parity: Europe must be as strongly armed as America or Russia until mutual disarmament, not stronger than its rivals. Parity excludes the statement's superiority, so the text disagrees with it, though only as a temporary measure."},
     "minority-conspiracy": {"value":null,"sources":[],"rationale":""},
     "minority-language-support": {"value":null,"sources":[],"rationale":""},
     "minority-territorial-autonomy": {"value":null,"sources":[],"rationale":""},
@@ -714,5 +714,15 @@
     }
   ],
   "missingStatements": [],
-  "notes": "Defining sources are the 1962 European Declaration (s1, the successor group's copy, cited as key work), European Action's own accounts (s1, s2), Macklin's Failed Führers chapter (s3) and his 2015 bpb conference summary (s4). The live europeanaction.com pages refused the scripted fetch, so Wayback copies are cited. Key figure: Mosley is the key figure of british-fascism; the defining sources name him 122 times against british-fascism's 1805, so no keyFigureClaim is possible and keyFigures is left empty. Answers come mostly from the ten-point Declaration (s1, a key work); the secondary sources add only context. Statements not in the answer set are left null: the Declaration says nothing on them, including the economic, social and cultural statements apart from those listed. Colour is a guess: no colour is documented for the National Party of Europe in the sources."
+  "notes": "Defining sources are the 1962 European Declaration (s1, the successor group's copy, cited as key work), European Action's own accounts (s1, s2), Macklin's Failed Führers chapter (s3) and his 2015 bpb conference summary (s4). The live europeanaction.com pages refused the scripted fetch, so Wayback copies are cited. Key figure: Mosley is the key figure of british-fascism; the defining sources name him 122 times against british-fascism's 1805, so no keyFigureClaim is possible and keyFigures is left empty. Answers come mostly from the ten-point Declaration (s1, a key work); the secondary sources add only context. Statements not in the answer set are left null: the Declaration says nothing on them, including the economic, social and cultural statements apart from those listed. Colour is a guess: no colour is documented for the National Party of Europe in the sources.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 26,
+      "changed": 2,
+      "nulled": 0
+    }
+  ]
 }
