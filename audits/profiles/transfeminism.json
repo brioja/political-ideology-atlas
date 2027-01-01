@@ -56,14 +56,6 @@
       "usedFor": "Gender as socially shaped but not just a construct."
     },
     {
-      "id": "s10",
-      "kind": "primary",
-      "title": "What is Holistic Feminism?",
-      "author": "Julia Serano",
-      "url": "http://juliaserano.blogspot.com/2014/03/what-is-holistic-feminism.html",
-      "usedFor": "Holistic view of gender beyond nature versus nurture."
-    },
-    {
       "id": "s11",
       "kind": "primary",
       "title": "What is subversivism?",
@@ -239,7 +231,7 @@
     "discourage-race-mixing": {"value":null,"sources":[],"rationale":""},
     "disparate-impact-discrimination": {"value":null,"sources":[],"rationale":""},
     "disputed-territory-plebiscite": {"value":null,"sources":[],"rationale":""},
-    "distinct-gender-roles": {"value":-2,"rationale":"The Manifesto holds that nobody should be coerced into or out of gender roles and confronts institutions that narrow women's choices, so a law prescribing distinct roles for men and women is what transfeminism is organised against.","sources":["s1"]},
+    "distinct-gender-roles": {"value":-2,"sources":["s1"],"rationale":"The Manifesto says it is not contradictory to fight against the institutional enforcement of rigid gender roles, which opposes a law prescribing different public roles for each sex."},
     "distribute-by-need": {"value":null,"sources":[],"rationale":""},
     "distribution-by-process": {"value":null,"sources":[],"rationale":""},
     "diversity-weakens-cohesion": {"value":null,"sources":[],"rationale":""},
@@ -260,7 +252,7 @@
     "elite-replacement": {"value":null,"sources":[],"rationale":""},
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
     "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
-    "encourage-eccentricity": {"value":0,"rationale":"Koyama rejects pressure to conform and purity tests in either direction, but Serano criticises subversivism, the praise of unconventional genders simply for being unconventional, so the encouragement of eccentricity is split.","sources":["s1","s11"]},
+    "encourage-eccentricity": {"value":0,"sources":["s11","s1"],"rationale":"Serano defines subversivism as extolling gender and sexual expressions simply because they are unconventional or nonconforming, and criticises it; Koyama writes that a society that honors cross-gender identities treats people of all genders fairly. The two lean opposite ways, so 0."},
     "end-colonial-rule": {"value":null,"sources":[],"rationale":""},
     "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
     "end-racial-preferences": {"value":null,"sources":[],"rationale":""},
@@ -275,7 +267,7 @@
     "ethnicity-statistics": {"value":null,"sources":[],"rationale":""},
     "every-country-ready-for-democracy": {"value":null,"sources":[],"rationale":""},
     "evolved-behavioural-sex-differences": {"value":null,"sources":[],"rationale":""},
-    "exclude-trans-women-women-only-spaces": {"value":-2,"rationale":"Koyama writes \"We may be hurt and disappointed that some women-only events refuse to let us in\", and the SEP entry says \"Koyama argues, the exclusion of trans women is\" inherently racist.","sources":["s1","s17"]},
+    "exclude-trans-women-women-only-spaces": {"value":-2,"sources":["s1","s17"],"rationale":"Koyama says trans women may be hurt and disappointed that some women-only events refuse to let them in; Bettcher's SEP entry reports Koyama's argument, about the Michigan festival's policy, that the exclusion of trans women is inherently racist."},
     "existential-risk-priority": {"value":null,"sources":[],"rationale":""},
     "exit-over-voice": {"value":null,"sources":[],"rationale":""},
     "expand-fossil-fuels": {"value":null,"sources":[],"rationale":""},
@@ -309,9 +301,9 @@
     "freedom-to-discriminate": {"value":null,"rationale":"","sources":[]},
     "future-generations": {"value":null,"sources":[],"rationale":""},
     "gender-equality-agencies": {"value":null,"sources":[],"rationale":""},
-    "gender-identity-recognition": {"value":2,"rationale":"The first principle of the Manifesto is that each person has the right to define their own identity and to expect society to respect it and to express gender without discrimination or violence; it also demands action against employment and service discrimination against trans people.","sources":["s1"]},
+    "gender-identity-recognition": {"value":2,"sources":["s1"],"rationale":"The Manifesto says trans liberation is about taking back the right to define ourselves from medical, religious and political authorities, and advocates a social arrangement in which one is free to assign her or his own sex."},
     "gender-parity-bodies": {"value":null,"sources":[],"rationale":""},
-    "gender-social-construct": {"value":0,"rationale":"Koyama's Manifesto treats gender as constructed, but Serano accepts social construction only as one part of a holistic account in which biology and its variation also shape gender and rejects gender being 'just a construct', so the two main strands differ on 'primarily'.","sources":["s1","s9","s10"]},
+    "gender-social-construct": {"value":0,"sources":["s1","s9"],"rationale":"Koyama writes that sex and gender are both socially constructed; Serano defines gender artifactualism as treating gender as primarily or entirely a cultural artifact and calls it flat-out incorrect as a theory. The two lean opposite ways, so 0."},
     "gendered-self-government": {"value":null,"sources":[],"rationale":""},
     "generational-constitutional-review": {"value":null,"sources":[],"rationale":""},
     "gm-crops": {"value":null,"sources":[],"rationale":""},
@@ -619,7 +611,7 @@
     "separated-powers": {"value":null,"sources":[],"rationale":""},
     "settler-state-colonial": {"value":null,"sources":[],"rationale":""},
     "sex-ed-in-schools": {"value":null,"sources":[],"rationale":""},
-    "sex-socially-constructed": {"value":2,"rationale":"The Manifesto states that transfeminism holds sex and gender are both socially constructed and treats the sex/gender split as artificial (the section on reverse essentialism); Serano, the other main voice, qualifies this with a role for biology, so the founding text is the stated position.","sources":["s1","s9"]},
+    "sex-socially-constructed": {"value":2,"sources":["s1"],"rationale":"The Manifesto states that sex and gender are both socially constructed and that the distinction between them is drawn artificially."},
     "shared-human-nature": {"value":null,"sources":[],"rationale":""},
     "shared-marital-authority": {"value":null,"sources":[],"rationale":""},
     "shared-state-rival-peoples": {"value":null,"sources":[],"rationale":""},
@@ -747,6 +739,14 @@
       "reviewedAt": "2026-12-18",
       "answered": 0,
       "nulls": 10
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 16,
+      "changed": 6,
+      "nulled": 0
     }
   ],
   "summary": "Transfeminism is a strand of feminism that its defining sources describe as primarily a movement by and for trans women, who see their liberation as intrinsically linked to the liberation of all women. Emi Koyama's Transfeminist Manifesto claims women's sole right to decide about their own bodies, rejects political, medical and religious control over them, and treats the exclusion of trans women from women-only spaces as violence. Later writers such as Julia Serano, Marquis Bey and Nat Raha extend it through intersectional analysis of race, class and ableism, and Raha and van der Drift tie it to abolitionist politics.",
