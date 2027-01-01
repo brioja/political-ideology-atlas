@@ -237,7 +237,7 @@
     "gender-equality-agencies": {"value":null,"sources":[],"rationale":""},
     "gender-identity-recognition": {"value":null,"sources":[],"rationale":""},
     "gender-parity-bodies": {"value":null,"sources":[],"rationale":""},
-    "gender-social-construct": {"value":1,"rationale":"Connell and Messerschmidt say masculinity is \"not a fixed entity embedded in the body or personality traits of individuals\" but \"configurations of practice that are accomplished in social action\" (s1). The EBSCO overview states that gender \"is not a fixed reality but a social construction\" (s3); the sources speak to masculinity and gender relations, not to gender as a whole, so the answer is +1.","sources":["s1","s3"]},
+    "gender-social-construct": {"value":1,"sources":["s1","s3"],"rationale":"The defining sources describe masculinity as configurations of social practice, not fixed in the body, and the EBSCO overview says gender is not a fixed reality but a social construction. The constructionist claim is explicit for gender in s3 but mostly made about masculinity in s1, so +1 stands."},
     "gendered-self-government": {"value":null,"sources":[],"rationale":""},
     "generational-constitutional-review": {"value":null,"sources":[],"rationale":""},
     "gm-crops": {"value":null,"sources":[],"rationale":""},
@@ -780,6 +780,16 @@
           "where": "Reformulation section, file line 1339"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 1,
+      "changed": 1,
+      "nulled": 0
     }
   ]
 }
