@@ -204,7 +204,7 @@
     "experts-over-public": {"value":null,"sources":[],"rationale":""},
     "extrajudicial-killing": {"value":null,"sources":[],"rationale":""},
     "family-wage": {"value":null,"sources":[],"rationale":""},
-    "farm-price-support": {"value":-2,"rationale":"Rep. Royce, in the 2000 House Budget Committee hearing, says \"The sugar program unfairly guarantees sugar producers a minimum price for their product.\" (s4), treating price floors as a corporate subsidy to be ended.","sources":["s4"]},
+    "farm-price-support": {"value":-2,"sources":["s1","s4"],"rationale":"Cato says farm subsidies, which it describes as including the price support program, have 'no defensible reasons to continue'; Royce opposes the sugar program's minimum price guarantee as one example."},
     "femininity-compatible-with-feminism": {"value":null,"sources":[],"rationale":""},
     "filial-duty": {"value":null,"sources":[],"rationale":""},
     "financial-transactions-tax": {"value":null,"sources":[],"rationale":""},
@@ -222,7 +222,7 @@
     "free-basic-services-for-all": {"value":null,"sources":[],"rationale":""},
     "free-economic-experiment": {"value":null,"sources":[],"rationale":""},
     "free-public-college": {"value":null,"sources":[],"rationale":""},
-    "free-trade": {"value":1,"rationale":"Cato argues that trade barriers have the effect of \"restricting the free flow of goods in the economy, leading to decreased supply, forgone economic production, and higher prices for consumers.\" (s1). This supports free trade by implication; it does not say free trade benefits everyone in the long run.","sources":["s1"]},
+    "free-trade": {"value":null,"sources":[],"rationale":""},
     "free-trade-promotes-peace": {"value":null,"sources":[],"rationale":""},
     "freedom-as-non-domination": {"value":null,"sources":[],"rationale":""},
     "freedom-is-self-government-of-desire": {"value":null,"sources":[],"rationale":""},
@@ -366,7 +366,7 @@
     "negative-income-tax": {"value":null,"sources":[],"rationale":""},
     "never-kill-self-defence": {"value":null,"sources":[],"rationale":""},
     "night-watchman-state": {"value":null,"sources":[],"rationale":""},
-    "no-bailouts": {"value":-1,"rationale":"Cato says \"There is also an implicit understanding that the federal government will bail out the GSEs if they ever collapse under the weight of their rapidly expanding debt\" and \"That has created unfair competition with private lenders.\" (s1). It treats expected bailouts as an unfair benefit but does not state that failing firms should be left to fail.","sources":["s1"]},
+    "no-bailouts": {"value":1,"sources":["s1"],"rationale":"Cato says that industries propped up by corporate welfare 'sometimes' should be allowed to fail, and criticises the implicit federal bailout of Fannie Mae and Freddie Mac and Congress's continued bailing out of Amtrak. The 'sometimes' qualifier and the lack of a universal statement make it agree, not strongly agree."},
     "no-business-privileges": {"value":2,"rationale":"Rep. Royce in the 2000 House Budget Committee hearing says \"government has no business favoring certain companies with tax breaks and with subsidies at the expense of others\" (s4). The 1996 Senate hearing calls \"corporate subsidies which undermine our efforts and which distort the free market\" a reason for reform (s3).","sources":["s4","s3"]},
     "no-central-bank": {"value":null,"sources":[],"rationale":""},
     "no-denominational-politics": {"value":null,"sources":[],"rationale":""},
@@ -481,7 +481,7 @@
     "regional-powers-revocable": {"value":null,"sources":[],"rationale":""},
     "regional-resource-ownership": {"value":null,"sources":[],"rationale":""},
     "regional-revenue-retention": {"value":null,"sources":[],"rationale":""},
-    "regulate-corporations": {"value":-1,"rationale":"Rep. Royce, the sponsor of the commission bill, says \"I have always worked to lessen the burden of regulation and taxation on American businesses.\" (s4). This is his stated view on regulation, not a position on all corporate regulation.","sources":["s4"]},
+    "regulate-corporations": {"value":null,"sources":[],"rationale":""},
     "rehabilitation": {"value":null,"sources":[],"rationale":""},
     "reification": {"value":null,"sources":[],"rationale":""},
     "reinterpret-religion": {"value":null,"sources":[],"rationale":""},
@@ -716,6 +716,16 @@
           "where": "Royce testimony, line 332"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 6,
+      "changed": 2,
+      "nulled": 2
     }
   ]
 }
