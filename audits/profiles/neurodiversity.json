@@ -219,7 +219,7 @@
     "entrenched-bill-of-rights": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
-    "equal-moral-worth": {"value":2,"rationale":"The scholarly account of the paradigm states that all people deserve dignity and respect however they diverge from a putative norm, and the movement seeks civil rights and equality for the neurodivergent.","sources":["s3","s1"]},
+    "equal-moral-worth": {"value":1,"sources":["s3","s1"],"rationale":"The sources state that all people deserve dignity and respect regardless of divergence, and that the movement seeks civil rights and equality for neurodivergent people. Neither states equal legal rights for all people, so the answer is a lean, +1."},
     "equal-outcomes": {"value":null,"rationale":"","sources":[]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
     "ethnic-nation": {"value":null,"rationale":"","sources":[]},
@@ -256,7 +256,7 @@
     "free-trade-promotes-peace": {"value":null,"rationale":"","sources":[]},
     "freedom-as-non-domination": {"value":null,"rationale":"","sources":[]},
     "freedom-is-self-government-of-desire": {"value":null,"rationale":"","sources":[]},
-    "freedom-to-discriminate": {"value":-2,"rationale":"The movement is a civil-rights movement that objects to discrimination against neurodivergent people, which cannot be squared with owners' freedom to refuse hiring or service on any grounds.","sources":["s1","s3"]},
+    "freedom-to-discriminate": {"value":-1,"sources":["s4"],"rationale":"The passage says it is illegal for employers to discriminate because of disability and that those laws should be enforced. It speaks to employment only, not to owners' choice of whom they deal with, so it leans against unrestricted freedom (-1)."},
     "future-generations": {"value":null,"rationale":"","sources":[]},
     "gender-equality-agencies": {"value":null,"rationale":"","sources":[]},
     "gender-identity-recognition": {"value":null,"rationale":"","sources":[]},
@@ -274,7 +274,7 @@
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
     "hereditarian-race": {"value":null,"rationale":"","sources":[]},
-    "heritable-defect-limits": {"value":-2,"rationale":"Hare condemns eugenics applied to disabled people, including forced sterilisation and state-backed population control, and calls no one's disability a reason to be subject to it; Kapp's book (Evans, ch. 9) says prenatal testing for autism 'would amount to eugenics on the largest scale in human history'.","sources":["s7","s5"]},
+    "heritable-defect-limits": {"value":-2,"sources":["s7","s5"],"rationale":"The author treats eugenics applied to disabled people, including forced sterilisation sanctioned by US law, as something no one deserves to be subjected to. A chapter in the volume, by Meg Evans, says prenatal testing for autism would amount to eugenics on the largest scale in human history. The passages condemn coercive limits on disabled people's reproduction, so -2."},
     "historical-land-claim": {"value":null,"rationale":"","sources":[]},
     "history-own-civilization": {"value":null,"rationale":"","sources":[]},
     "holocaust-denial": {"value":null,"rationale":"","sources":[]},
@@ -408,7 +408,7 @@
     "one-spouse-at-a-time": {"value":null,"rationale":"","sources":[]},
     "online-anonymity": {"value":null,"rationale":"","sources":[]},
     "online-participation": {"value":null,"rationale":"","sources":[]},
-    "open-borders": {"value":1,"rationale":"Chapman says neurodivergent praxis must be internationalist, \"aiming to destroy the eugenic borders that structure and limit movement globally\"; this is hedged to borders that limit movement, so +1 rather than a call for all borders to be open.","sources":["s6"]},
+    "open-borders": {"value":null,"sources":[],"rationale":""},
     "open-government-data": {"value":null,"rationale":"","sources":[]},
     "open-lgbt-military-service": {"value":null,"rationale":"","sources":[]},
     "opposition-only-legal-channels": {"value":null,"rationale":"","sources":[]},
@@ -550,12 +550,12 @@
     "sacred-ruler": {"value":null,"rationale":"","sources":[]},
     "sacrifice-heritage": {"value":null,"rationale":"","sources":[]},
     "same-sex-marriage": {"value":null,"rationale":"","sources":[]},
-    "say-in-proportion-to-effect": {"value":1,"rationale":"ASAN says \"Decisions about autism need to be made with autistic people\" and that non-autistic experts making such decisions without autistic input are usually bad; it applies the affected-people principle to autism policy only, so +1.","sources":["s4"]},
+    "say-in-proportion-to-effect": {"value":null,"sources":[],"rationale":""},
     "school-vouchers": {"value":null,"rationale":"","sources":[]},
     "scripture-inerrant": {"value":null,"rationale":"","sources":[]},
     "scripture-judged-by-women": {"value":null,"rationale":"","sources":[]},
     "second-chamber": {"value":null,"rationale":"","sources":[]},
-    "security-forces-accountable": {"value":1,"rationale":"ASAN says that when police violence happens the police \"need to be held accountable for their actions\" and that \"the solution to police violence isn't training, it is accountability\"; the statement's \"past abuses\" framing is not addressed, so +1.","sources":["s4"]},
+    "security-forces-accountable": {"value":null,"sources":[],"rationale":""},
     "self-interest-moral": {"value":null,"rationale":"","sources":[]},
     "self-ownership": {"value":null,"rationale":"","sources":[]},
     "self-reliance-over-aid": {"value":null,"rationale":"","sources":[]},
@@ -785,6 +785,16 @@
         }
       ],
       "declined": "Read literally, accepted almost everywhere."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 5,
+      "changed": 3,
+      "nulled": 3
     }
   ]
 }
