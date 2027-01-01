@@ -156,7 +156,7 @@
     "assisted-dying": {"value":null,"sources":[],"rationale":""},
     "automate-paid-work": {"value":null,"sources":[],"rationale":""},
     "automation-leaves-most-without-work": {"value":null,"sources":[],"rationale":""},
-    "avoid-deficit-stimulus": {"value":-1,"rationale":"The Green New Deal Group's second report argues that cutting spending in a recession worsens it and that now is the time for green public spending financed by quantitative easing and bonds.","sources":["s4"]},
+    "avoid-deficit-stimulus": {"value":-2,"sources":["s4"],"rationale":"The 2009 report argues that cutting spending in a recession would make it worse, that 'now is the time for spending, not cutting', and that only spending now can reduce public debt. It proposes £50 billion of extra quantitative easing to finance Green New Deal spending, so its position on avoiding deficit-financed stimulus is stated forcefully, not mildly."},
     "ban-alcohol-sales": {"value":null,"sources":[],"rationale":""},
     "ban-cartels": {"value":null,"sources":[],"rationale":""},
     "ban-cattle-slaughter": {"value":null,"sources":[],"rationale":""},
@@ -496,7 +496,7 @@
     "political-elite-corrupt": {"value":null,"sources":[],"rationale":""},
     "political-violence-legitimate": {"value":null,"sources":[],"rationale":""},
     "politics-spiritual-struggle": {"value":null,"sources":[],"rationale":""},
-    "pollution-taxes": {"value":1,"rationale":"The 2008 report relies on taxes as the main price signal: \"Such signals should include rising carbon taxes and a price for traded carbon that is high enough to cause a dramatic drop in carbon emissions.\" It does not explicitly contrast taxes with regulation, so the value is +1. Quote: \"Such signals should include rising carbon taxes and a price for traded carbon\".","sources":["s3"]},
+    "pollution-taxes": {"value":null,"sources":[],"rationale":""},
     "pollution-tort-liability": {"value":null,"sources":[],"rationale":""},
     "pool-sovereignty": {"value":null,"sources":[],"rationale":""},
     "population-causes-poverty": {"value":null,"sources":[],"rationale":""},
@@ -813,6 +813,16 @@
         }
       ],
       "addedAs": "drastic-climate-action"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 41,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
