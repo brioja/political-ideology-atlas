@@ -494,7 +494,7 @@
     "religion-oppresses-women": {"value":null,"sources":[],"rationale":""},
     "religions-one-truth": {"value":null,"sources":[],"rationale":""},
     "religious-dress-in-state": {"value":0,"rationale":"The sources document a split. Maclure and Taylor say that a headscarf worn by a teacher may be seen as compromising neutrality, but that \"preventing the teacher from wearing a headscarf constitutes an infringement on her freedom of religion\"; they call this a difficult case, and describe the French ban as conforming to republican logic without being typical of French practice.","sources":["s3"]},
-    "religious-equal-recognition": {"value":1,"rationale":"s2: \"The Union's law is committed to equal protection of religious\" and non-religious world views. s3 sets out \"equality of respect and freedom of conscience\" as a principle of secularism with neutrality toward religions. That supports equal treatment of religions, though the statement's specific claim about interpretations within a religion is not addressed, so +1.","sources":["s2","s3"]},
+    "religious-equal-recognition": {"value":1,"sources":["s2"],"rationale":"s2 names the ECtHR's endorsement of a state's interpretation of religion as one of two deficits in its doctrine, which bears on one interpretation gaining legal precedence; it also says EU law is committed to equal protection of religious and non-religious world views."},
     "religious-exemptions": {"value":1,"rationale":"Maclure and Taylor argue that \"the obligation for reasonable accommodation\" follows from indirect discrimination and the special protection of convictions of conscience; they hold accommodation is sometimes required, not that every minority should be exempt from every burdensome general law.","sources":["s3"]},
     "religious-nation": {"value":null,"sources":[],"rationale":""},
     "religious-offensive-war": {"value":null,"sources":[],"rationale":""},
@@ -589,7 +589,7 @@
     "strong-leader": {"value":null,"sources":[],"rationale":""},
     "student-debt-relief": {"value":null,"sources":[],"rationale":""},
     "students-direct-own-learning": {"value":null,"sources":[],"rationale":""},
-    "subordinate-church-to-state": {"value":-2,"rationale":"The book quotes ECtHR reasoning that \"the principle of religious autonomy prevents the State from obliging a religious community to admit or exclude an individual\", which conflicts with religious bodies operating under state authority.","sources":["s2"]},
+    "subordinate-church-to-state": {"value":-1,"sources":["s2"],"rationale":"s2 presents religious autonomy as a right that protects religious bodies from state obligations in their internal membership decisions, calls it 'allegedly strong' but 'not absolute', and says Nordic religious organisations are expected to follow the law of the land with limited autonomy; so it disagrees with subordination, but not at the strongest level."},
     "suppress-opposition": {"value":null,"sources":[],"rationale":""},
     "surveillance-ok": {"value":null,"sources":[],"rationale":""},
     "targeted-social-spending": {"value":null,"sources":[],"rationale":""},
@@ -735,5 +735,15 @@
       ]
     }
   ],
-  "notes": "Defining sources: s1 (Bills of Rights volume), s2 (European law volume), s3 (Maclure and Taylor on secularism and freedom of conscience), s4 (Birmingham CIFoRB), s5 (GOV.UK guidance). s4 and s5 define the right as human rights law; s1–s3 are scholarly and cover the apostasy, blasphemy, church-autonomy, neutrality and accommodation questions. Contested points: s1 chapter 8 (Wood) is hedged on whether temporal authorities may punish apostasy, so apostasy-punishable rests on s4 and s5. s3 leaves the strictness of separation open, so separate-church-state is +1. s3 documents a split on religious dress in state institutions, so religious-dress-in-state is 0. The s1 blasphemy passage at line 5195 is a quotation of a letter from Carl Esbeck, not the chapter author's own view, and was not used. Ritual slaughter (s2) concerns a ban on slaughter without stunning, not a general cattle-slaughter ban, so ban-cattle-slaughter is null. Aliases: the long names used by s4 and s5 ('freedom of religion or belief', 'religious liberty') are already Wikipedia redirects, so none is listed. The NDPR review (ndpr-nd-edu) was rejected as a source because it does not name the ideology. Saved but not used as defining sources: Participatory Methods (oapen 74695; a research-method book about Pakistan and Nigeria case studies), Securitization of Islam, DTIC ADA592763 and the Lines Crossed hearing (CHRG-112hhrg73614); they were not read in full. Statements on economics, ecology, technology, government and most culture and society questions were left null: no defining source addresses them."
+  "notes": "Defining sources: s1 (Bills of Rights volume), s2 (European law volume), s3 (Maclure and Taylor on secularism and freedom of conscience), s4 (Birmingham CIFoRB), s5 (GOV.UK guidance). s4 and s5 define the right as human rights law; s1–s3 are scholarly and cover the apostasy, blasphemy, church-autonomy, neutrality and accommodation questions. Contested points: s1 chapter 8 (Wood) is hedged on whether temporal authorities may punish apostasy, so apostasy-punishable rests on s4 and s5. s3 leaves the strictness of separation open, so separate-church-state is +1. s3 documents a split on religious dress in state institutions, so religious-dress-in-state is 0. The s1 blasphemy passage at line 5195 is a quotation of a letter from Carl Esbeck, not the chapter author's own view, and was not used. Ritual slaughter (s2) concerns a ban on slaughter without stunning, not a general cattle-slaughter ban, so ban-cattle-slaughter is null. Aliases: the long names used by s4 and s5 ('freedom of religion or belief', 'religious liberty') are already Wikipedia redirects, so none is listed. The NDPR review (ndpr-nd-edu) was rejected as a source because it does not name the ideology. Saved but not used as defining sources: Participatory Methods (oapen 74695; a research-method book about Pakistan and Nigeria case studies), Securitization of Islam, DTIC ADA592763 and the Lines Crossed hearing (CHRG-112hhrg73614); they were not read in full. Statements on economics, ecology, technology, government and most culture and society questions were left null: no defining source addresses them.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 13,
+      "changed": 2,
+      "nulled": 0
+    }
+  ]
 }
