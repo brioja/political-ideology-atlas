@@ -54,7 +54,7 @@
     "abolish-police-prisons": {"value":null,"sources":[],"rationale":""},
     "abolish-rental-housing": {"value":null,"sources":[],"rationale":""},
     "abolish-wage-labour": {"value":null,"sources":[],"rationale":""},
-    "abortion-legal": {"value":2,"rationale":"\"contraception and abortion freed women from being constrained by childbearing.\"","sources":["s3"]},
+    "abortion-legal": {"value":1,"sources":["s3"],"rationale":"The monograph credits contraception and abortion with freeing women from being constrained by childbearing: a favourable remark on abortion, without a statement on its legal status."},
     "accelerate-technology": {"value":1,"rationale":"\"biotechnologies, neurotechnologies and information technologies make it possible to complete the project of freeing ourselves from patriarchy and the constraints of binary gender\".","sources":["s3"]},
     "ageing-research-funding": {"value":null,"sources":[],"rationale":""},
     "algorithmic-government": {"value":null,"sources":[],"rationale":""},
@@ -168,7 +168,7 @@
     "discourage-race-mixing": {"value":null,"sources":[],"rationale":""},
     "disparate-impact-discrimination": {"value":null,"sources":[],"rationale":""},
     "disputed-territory-plebiscite": {"value":null,"sources":[],"rationale":""},
-    "distinct-gender-roles": {"value":-2,"rationale":"The abstract contends that dyadic gender roles are generally to the detriment of individuals and society, which contradicts law reflecting distinct roles for men and women.","sources":["s1"]},
+    "distinct-gender-roles": {"value":-1,"sources":["s1"],"rationale":"The abstract holds that dyadic gender roles are generally to the detriment of individuals and society; it speaks of gender roles in general, not of what the law should reflect, so -1 rather than -2."},
     "distribute-by-need": {"value":null,"sources":[],"rationale":""},
     "distribution-by-process": {"value":null,"sources":[],"rationale":""},
     "diversity-weakens-cohesion": {"value":null,"sources":[],"rationale":""},
@@ -537,7 +537,7 @@
     "self-interest-moral": {"value":null,"sources":[],"rationale":""},
     "self-ownership": {"value":1,"rationale":"Dvorsky: \"People deserve access to biotechnologies that will help them control their morphological, cognitive and reproductive characteristics.\" The monograph: \"allowing individuals to decide for themselves which biological and psychological gender traits they wish to keep or reject.\" Bodily control is asserted as a right, though \"ownership\" is not used.","sources":["s4","s3"]},
     "self-reliance-over-aid": {"value":null,"sources":[],"rationale":""},
-    "separate-church-state": {"value":1,"rationale":"Legal marriage should be an arbitrary contract \"rather than a religious, heterosexual, dyadic institution\"; laws against polygamy are \"clearly based in religious discrimination\".","sources":["s3"]},
+    "separate-church-state": {"value":null,"sources":[],"rationale":""},
     "separated-powers": {"value":null,"sources":[],"rationale":""},
     "settler-state-colonial": {"value":null,"sources":[],"rationale":""},
     "sex-ed-in-schools": {"value":null,"sources":[],"rationale":""},
@@ -735,6 +735,16 @@
           "where": "ieet-org-index-php-IEET2-more-dvorsky20080106.txt line 9"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 17,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
