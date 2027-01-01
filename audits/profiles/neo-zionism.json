@@ -377,7 +377,7 @@
     "no-fault-divorce": {"value":null,"sources":[],"rationale":""},
     "no-fixed-category-of-women": {"value":null,"sources":[],"rationale":""},
     "no-foreign-bases": {"value":null,"sources":[],"rationale":""},
-    "no-land-for-peace": {"value":1,"rationale":"Çakmak (p. 270) reports that neo-Zionism endorses irredentist policy, and (p. 268) that it treats Israel's peace moves as weakness and sees peace as an obstacle. The sources do not address trading land for a peace agreement directly, so the answer is +1.","sources":["s9"]},
+    "no-land-for-peace": {"value":1,"sources":["s9"],"rationale":"Çakmak, reporting Ram, says neo-Zionism endorses irredentist policies over lands it holds promised to Jews, and lists among its claims that Israel's pro-peace stance is read by Arabs as weakness. The peace-as-obstacle point is Ram's own evaluation, not a neo-Zionist view."},
     "no-nuclear-weapons-on-territory": {"value":null,"sources":[],"rationale":""},
     "no-religion-state-schools": {"value":null,"sources":[],"rationale":""},
     "no-transition-to-communism": {"value":null,"sources":[],"rationale":""},
@@ -681,6 +681,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 11,
+      "changed": 1,
+      "nulled": 0
     }
   ],
   "passes": [
