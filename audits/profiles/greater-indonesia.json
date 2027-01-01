@@ -38,7 +38,7 @@
     "abolish-armed-forces": {"value":null,"sources":[],"rationale":""},
     "abolish-central-banks": {"value":null,"sources":[],"rationale":""},
     "abolish-division-of-labor": {"value":null,"sources":[],"rationale":""},
-    "abolish-hereditary-privilege": {"value":-1,"rationale":"Krause records that the KMM was opposed to the British and \"but also to the traditional Malay aristocracy\", and that its \"attitude towards the aristocracy and the British\" led it away from the pro-British movement. Ramlah Adam records PKMM's \"penentangan mereka kepada golongan feudal\" (their opposition to the feudal class). The sources state opposition to the aristocracy's status, not to hereditary rank as such, so the value is -1.","sources":["s3","s1"]},
+    "abolish-hereditary-privilege": {"value":1,"sources":["s1","s3"],"rationale":"The sources record the KMM and PKMM opposing the feudal class and feudal status as an ideological principle, which they say divided the Malay rulers from the people, and the KMM's hostility to the traditional aristocracy. That agrees with abolishing hereditary privilege, so the value is +1, not -1; they do not speak of abolishing hereditary rank as such."},
     "abolish-income-tax": {"value":null,"sources":[],"rationale":""},
     "abolish-ip": {"value":null,"sources":[],"rationale":""},
     "abolish-legal-marriage": {"value":null,"sources":[],"rationale":""},
@@ -105,7 +105,7 @@
     "class-struggle-under-socialism": {"value":null,"sources":[],"rationale":""},
     "clerical-rule": {"value":null,"sources":[],"rationale":""},
     "close-ties-china": {"value":null,"sources":[],"rationale":""},
-    "co-ethnic-territorial-claim": {"value":2,"rationale":"Krause: Yamin and others in 1945 \"pleaded for frontiers based on the Negarakertagama\" that included the peninsula of Malaya; and \"The amalgamation with Indonesia as a historical necessity remained the most important objective of the party's program.\"","sources":["s3"]},
+    "co-ethnic-territorial-claim": {"value":2,"sources":["s3"],"rationale":"Krause states that the MNP's most important objective was amalgamation with Indonesia as a historical necessity, and that the KMM programme held the archipelago belonged together and should become one political unit. These are the party's own claims, grounded in racial and historical kinship. The Yamin 1945 passage concerns the Indonesian debate on frontiers, not the Malay strand, so it is not used."},
     "collective-bargaining": {"value":null,"sources":[],"rationale":""},
     "collective-defense": {"value":null,"sources":[],"rationale":""},
     "collective-farming": {"value":null,"sources":[],"rationale":""},
@@ -332,7 +332,7 @@
     "minority-veto": {"value":null,"sources":[],"rationale":""},
     "mixed-constitution": {"value":null,"sources":[],"rationale":""},
     "mixed-public-service-providers": {"value":null,"sources":[],"rationale":""},
-    "monarchy-legitimate": {"value":1,"rationale":"Krause lists republicanism in the KMM programme, then records that the MNP later \"rejection of the idea of a republican Malayan state so as to preserve the Sultans as constitutional monarchs.\" The later position accepts sultans as constitutional, not ruling, monarchs.","sources":["s3"]},
+    "monarchy-legitimate": {"value":0,"sources":["s3"],"rationale":"Krause describes the KMM programme as demanding a republic and the MNP as republican in nature, but also records the MNP's compromise of rejecting a republican Malayan state to preserve the Sultans as constitutional monarchs. The sources lean both ways on a monarch as ceremonial head, so the answer is a split (0)."},
     "money-backed-by-precious-metals": {"value":null,"sources":[],"rationale":""},
     "moral-incentives": {"value":null,"sources":[],"rationale":""},
     "morality-needs-religion": {"value":null,"sources":[],"rationale":""},
@@ -417,7 +417,7 @@
     "precautionary-principle": {"value":null,"sources":[],"rationale":""},
     "premarital-sex": {"value":null,"sources":[],"rationale":""},
     "preserve-contested-monuments": {"value":null,"sources":[],"rationale":""},
-    "preserve-national-culture": {"value":1,"rationale":"Burhanuddin drew on the heritage of Majapahit, Srivijaya, Melaka and Aceh to give the Malay world a common identity, and the Malay wing stressed Malay cultural distinctiveness.","sources":["s1"]},
+    "preserve-national-culture": {"value":1,"sources":["s1","s3"],"rationale":"Ramlah Adam records Burhanuddin using the history of Majapahit, Srivijaya, Melaka and Aceh as the strength of the Malay nation, and Ibrahim Yaacob's dedication calls that heritage holy and hopes it returns. They value the heritage as a national asset, so +1; the sources do not speak of preservation itself or of Malay cultural distinctiveness."},
     "press-owned-by-wealth": {"value":null,"sources":[],"rationale":""},
     "price-controls-essentials": {"value":null,"sources":[],"rationale":""},
     "price-controls-fight-inflation": {"value":null,"sources":[],"rationale":""},
@@ -647,6 +647,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-11",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 7,
+      "changed": 4,
+      "nulled": 0
     }
   ],
   "passes": [
