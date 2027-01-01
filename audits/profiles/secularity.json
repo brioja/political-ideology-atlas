@@ -285,7 +285,7 @@
     "land-use-tenure": {"value":null,"sources":[],"rationale":""},
     "land-value-tax": {"value":null,"sources":[],"rationale":""},
     "language-defines-nation": {"value":null,"sources":[],"rationale":""},
-    "laws-from-scripture": {"value":-1,"rationale":"Byrd lists a secular constitution, polity and state as the basis of a secular society, against governance by revelation: \"which have a secular constitution, secular polity, and a secular state.\"","sources":["s3"]},
+    "laws-from-scripture": {"value":-1,"sources":["s3"],"rationale":"Byrd defines theocracy as a government in which God's law, such as Shariah, is the governing law and is rooted in a sacred text, and he treats theocracy as a danger. This speaks to laws based on scripture more directly than the passage on legitimation."},
     "leader-cult": {"value":null,"sources":[],"rationale":""},
     "left-right-obsolete": {"value":null,"sources":[],"rationale":""},
     "legal-duty-to-work": {"value":null,"sources":[],"rationale":""},
@@ -464,7 +464,7 @@
     "regulate-corporations": {"value":null,"sources":[],"rationale":""},
     "rehabilitation": {"value":null,"sources":[],"rationale":""},
     "reification": {"value":null,"sources":[],"rationale":""},
-    "reinterpret-religion": {"value":1,"rationale":"Byrd warns that religions \"that fail to adequately development within themselves through history\" will become \"another dead religion\", and criticizes a fundamentalism that \"cares little about the nuances of theology or philosophy\". He calls for religious self-development, not reinterpretation specifically for modern conditions; scored +1.","sources":["s3"]},
+    "reinterpret-religion": {"value":1,"sources":["s3"],"rationale":"Byrd states that religious traditions must keep rethinking themselves and that a religion which fails to articulate itself in language adequate to the contemporary task will die. This supports reinterpretation for present conditions, which the earlier rationale's 'development within' passage did not state."},
     "religion-from-peoples-character": {"value":null,"sources":[],"rationale":""},
     "religion-illusion": {"value":null,"sources":[],"rationale":""},
     "religion-oppresses-women": {"value":null,"sources":[],"rationale":""},
@@ -485,7 +485,7 @@
     "resist-oppression-despite-death": {"value":null,"sources":[],"rationale":""},
     "resources-common-ownership": {"value":null,"sources":[],"rationale":""},
     "restore-past-order": {"value":null,"sources":[],"rationale":""},
-    "restrict-conversion": {"value":-1,"rationale":"Byrd: \"Historically, Muslims have respected the individual's autonomy when deciding whether or not they accept a certain matter of faith\"; he adds that faith should come by \"convincing the individual\" rather than force. He says nothing about legal restriction; scored -1 as a stated preference for free choice of faith.","sources":["s3"]},
+    "restrict-conversion": {"value":null,"sources":[],"rationale":""},
     "restrict-foreign-funding": {"value":null,"sources":[],"rationale":""},
     "restrict-freedoms-for-growth": {"value":null,"sources":[],"rationale":""},
     "restrict-hate-speech": {"value":null,"sources":[],"rationale":""},
@@ -661,6 +661,16 @@
       "title": "Raimon Panikkar, Sacred Secularity (Orbis Books, 2022, Opera Omnia vol. XI)",
       "url": "https://orbisbooks.com/collections/spring-2022/products/opera-omnia-volume-xi-sacred-secularity",
       "note": "Panikkar's philosophical work on secularity; its secular-state passages are the clearest political statement in it."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 10,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
