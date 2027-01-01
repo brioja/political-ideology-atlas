@@ -140,7 +140,7 @@
     "democracy-best": {"value":null,"sources":[],"rationale":""},
     "democracy-is-procedure": {"value":null,"sources":[],"rationale":""},
     "democracy-needs-political-clash": {"value":null,"sources":[],"rationale":""},
-    "democratic-peace": {"value":2,"rationale":"Mearsheimer: liberal hegemony, \"widely embraced in the American foreign policy establishment\", proponents \"believe it will make the world more peaceful.\"","sources":["s4"]},
+    "democratic-peace": {"value":0,"sources":["s4"],"rationale":"Mearsheimer reports that proponents in the US foreign policy establishment believe spreading liberal democracy makes the world more peaceful, but argues that liberal hegemony leads to more wars rather than fewer, so the source leans both ways."},
     "dense-cities": {"value":null,"sources":[],"rationale":""},
     "destroy-worshipped-objects": {"value":null,"sources":[],"rationale":""},
     "diaspora-return-right": {"value":null,"sources":[],"rationale":""},
@@ -201,10 +201,10 @@
     "fiscal-rules-binding": {"value":null,"sources":[],"rationale":""},
     "flat-income-tax": {"value":null,"sources":[],"rationale":""},
     "force-to-prevent-secession": {"value":null,"sources":[],"rationale":""},
-    "force-without-un": {"value":1,"rationale":"Leopold (1962): the US would reserve \"the right to go it alone when others failed to agree that their safety was threatened\"; under Eisenhower it \"favored independent action\" at times. Limited to hemispheric and crisis cases.","sources":["s1"]},
+    "force-without-un": {"value":0,"sources":["s1"],"rationale":"Leopold describes the Eisenhower administration relying on the UN Security Council even against allies, but also reserving the right to act alone and occasionally favouring independent action, so the source leans both ways."},
     "foreign-land-ownership": {"value":null,"sources":[],"rationale":""},
     "foreign-partition-plot": {"value":null,"sources":[],"rationale":""},
-    "foreign-policy-non-interference": {"value":-1,"rationale":"Leopold (1962): \"Today that negative approach would be suicidal\" (keeping out of trouble), though nonintervention is a principle that \"has usually been adhered to\". Mearsheimer: \"the United States has sought to remake the world in its own image.\" Mixed, leaning against default non-interference.","sources":["s1","s4"]},
+    "foreign-policy-non-interference": {"value":1,"sources":["s1","s4"],"rationale":"Leopold (1962) lists nonintervention among the principles still prominent in US foreign policy, usually adhered to; Mearsheimer argues for a more restrained policy in place of the post-1989 strategy of remaking the world. The earlier quotation 'Today that negative approach would be suicidal' does not appear in the saved copy."},
     "foreign-residents-local-vote": {"value":null,"sources":[],"rationale":""},
     "foreign-takeover-block": {"value":null,"sources":[],"rationale":""},
     "former-empire-equal-treatment": {"value":null,"sources":[],"rationale":""},
@@ -212,7 +212,7 @@
     "free-basic-services-for-all": {"value":null,"sources":[],"rationale":""},
     "free-economic-experiment": {"value":null,"sources":[],"rationale":""},
     "free-public-college": {"value":null,"sources":[],"rationale":""},
-    "free-trade": {"value":1,"rationale":"Mearsheimer: the US strategy since 1989 aims \"while also fostering an open international economy\" alongside liberal democracy; Leopold lists \"equal opportunity for trade and investment\" among the lesser long-standing principles, which \"collided with the trend toward expropriation\" by 1960. The claim that free trade benefits everyone is not stated, so the value is weak.","sources":["s4","s1"]},
+    "free-trade": {"value":null,"sources":[],"rationale":""},
     "free-trade-promotes-peace": {"value":null,"sources":[],"rationale":""},
     "freedom-as-non-domination": {"value":null,"sources":[],"rationale":""},
     "freedom-is-self-government-of-desire": {"value":null,"sources":[],"rationale":""},
@@ -315,7 +315,7 @@
     "media-academia-power": {"value":null,"sources":[],"rationale":""},
     "member-state-blocks-federal-overreach": {"value":null,"sources":[],"rationale":""},
     "military-force-beyond-defence": {"value":1,"rationale":"Leopold (1962) on the Truman Doctrine: commitment to support free peoples \"resisting attempted subjugation by armed\" groups or outside pressure. Eisenhower \"was willing to use American men, ships, and planes only upon\" a request from a government threatened with armed attack. Weighted low because the force is limited to defence of allies.","sources":["s1"]},
-    "military-force-for-human-rights": {"value":1,"rationale":"Mearsheimer describes US liberal hegemony after 1989 as the policy of a state that fights wars: \"Liberals with a formidable military at their disposal are strongly inclined to fight wars not only to protect individual rights in other countries\". He treats this as the practice of the US, which he criticises.","sources":["s4"]},
+    "military-force-for-human-rights": {"value":0,"sources":["s4"],"rationale":"Mearsheimer describes the US liberal-hegemony strategy as fighting wars to protect individual rights abroad, then argues that policymakers should abandon that strategy, so the source leans both ways."},
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
     "military-organisation-revolutionary-party": {"value":null,"sources":[],"rationale":""},
     "military-superiority": {"value":null,"sources":[],"rationale":""},
@@ -420,7 +420,7 @@
     "production-for-use": {"value":null,"sources":[],"rationale":""},
     "profit-exploitation": {"value":null,"sources":[],"rationale":""},
     "prohibit-child-medical-transition": {"value":null,"sources":[],"rationale":""},
-    "promote-democracy-abroad": {"value":2,"rationale":"Mearsheimer describes the US post-Cold War strategy of liberal hegemony, which aims \"to turn as many countries as possible into liberal democracies like itself\"; \"the United States has sought to remake the world in its own image.\"","sources":["s4"]},
+    "promote-democracy-abroad": {"value":0,"sources":["s4"],"rationale":"Mearsheimer describes the US strategy of turning countries into liberal democracies as its post-1989 grand strategy, and then argues that policymakers should abandon it, so the source leans both ways."},
     "promote-ethnic-return-migration": {"value":null,"sources":[],"rationale":""},
     "promulgated-standing-laws": {"value":null,"sources":[],"rationale":""},
     "pronatalist-incentives": {"value":null,"sources":[],"rationale":""},
@@ -649,6 +649,16 @@
       "title": "The Truman Doctrine, 1947",
       "url": "https://history.state.gov/milestones/1945-1952/truman-doctrine",
       "note": "Office of the Historian account of the Truman Doctrine, which committed the US to assist democratic nations under threat, reorienting it away from withdrawal from regional conflicts."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 11,
+      "changed": 5,
+      "nulled": 1
     }
   ]
 }
