@@ -165,7 +165,7 @@
     "citizenship-by-descent": {"value":null,"sources":[],"rationale":""},
     "civil-disobedience-accept-penalty": {"value":null,"sources":[],"rationale":""},
     "civil-marriage": {"value":null,"sources":[],"rationale":""},
-    "civilians-legitimate-targets": {"value":2,"rationale":"The Holocaust Encyclopedia records intensive planning for the mass starvation of over 30 million people in the East, and the guidelines that many tens of millions 'will become superfluous and will have to die or migrate to Siberia'.","sources":["s6"]},
+    "civilians-legitimate-targets": {"value":null,"sources":[],"rationale":""},
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
     "civilizing-tutelage": {"value":null,"sources":[],"rationale":""},
     "class-collaboration": {"value":null,"sources":[],"rationale":""},
@@ -256,7 +256,7 @@
     "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
-    "equal-moral-worth": {"value":-2,"rationale":"The plan treated the local peoples as 'racially undesirable' (DHM) and set aside Slavs for removal, killing or bare survival without independent culture or statehood (Connelly), so equal legal rights for all people was not its position.","sources":["s1","s4"]},
+    "equal-moral-worth": {"value":-2,"sources":["s1","s4"],"rationale":"s1 says the plan's propaganda portrayed Eastern Europeans as 'Untermenschen' without a right to independence, and s4 says the Slavs were to be denied independent culture or statehood. Neither source says the plan killed Slavs or that it addressed equal rights before the law, so the rationale's 'killing' and legal-equality wording is dropped."},
     "equal-outcomes": {"value":null,"sources":[],"rationale":""},
     "equal-parenting": {"value":null,"sources":[],"rationale":""},
     "ethnic-nation": {"value":2,"rationale":"The plans sought to remove or Germanize the non-German population of the settlement areas so that German or Germanic settlers replaced them (Gerlach, DHM), aiming at areas settled by one ethnic group.","sources":["s5","s1"]},
@@ -736,6 +736,16 @@
       "title": "Raumordnung im Nationalsozialismus: der \"Generalplan Ost\" (Nachrichten der ARL 1/2021)",
       "url": "https://www.uni-muenster.de/imperia/md/content/geschichte/fgfamilienwerteundwandel/nr_1-21_heinemann.pdf",
       "note": "A scholarly short article by Isabel Heinemann on the plan's aims, drafts and planners."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 13,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
