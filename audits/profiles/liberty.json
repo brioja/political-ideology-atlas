@@ -259,7 +259,7 @@
     "industrial-civilization-disaster": {"value":null,"sources":[],"rationale":""},
     "industrial-unions": {"value":null,"sources":[],"rationale":""},
     "informal-organisation": {"value":null,"sources":[],"rationale":""},
-    "initiating-nondefensive-force-unjustified": {"value":2,"rationale":"Mill names self-protection as the only justification for interfering with another's liberty of action: \"of any of their number, is self-protection\". He adds that a person's own good is no warrant for compulsion.","sources":["s1"]},
+    "initiating-nondefensive-force-unjustified": {"value":1,"sources":["s1"],"rationale":"Mill gives the principle that force over a member of society against his will is justified only to prevent harm to others, which is broader than defence against an attack. He lists compelled acts that are not defence against attack, such as giving evidence in court and bearing a fair share of the common defence, so he agrees with the principle but not with the statement's exception as worded."},
     "institutions-fit-civilization": {"value":null,"sources":[],"rationale":""},
     "interest-free-mutual-credit": {"value":null,"sources":[],"rationale":""},
     "interfaith-marriage-restriction": {"value":null,"sources":[],"rationale":""},
@@ -556,7 +556,7 @@
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
     "state-promotes-atheism": {"value":null,"sources":[],"rationale":""},
     "state-strengthens-encirclement": {"value":null,"sources":[],"rationale":""},
-    "state-supports-good-ways-of-life": {"value":-2,"rationale":"Mill rejects state compulsion toward a view of the good life: \"Mankind are greater gainers by suffering each other to live as seems good to themselves\" and \"The only freedom which deserves the name, is that of pursuing our own good in our own way\".","sources":["s1"]},
+    "state-supports-good-ways-of-life": {"value":-2,"sources":["s1"],"rationale":"Mill objects to the state itself directing education, because a state-run education moulds people to the pattern of whoever holds power. The passage that the earlier rationale quoted is about compelling people for their own good, not about the state supporting a way of life."},
     "stay-neutral-between-blocs": {"value":null,"sources":[],"rationale":""},
     "strong-leader": {"value":null,"sources":[],"rationale":""},
     "student-debt-relief": {"value":null,"sources":[],"rationale":""},
@@ -666,6 +666,16 @@
         }
       ],
       "addedAs": "positive-liberty"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 14,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
