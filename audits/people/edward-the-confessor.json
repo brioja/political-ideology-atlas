@@ -67,7 +67,7 @@
     "arm-foreign-insurgents": {"value":null,"sources":[],"rationale":""},
     "armed-group-creates-revolution": {"value":null,"sources":[],"rationale":""},
     "armed-resistance-to-occupation": {"value":null,"sources":[],"rationale":""},
-    "arms-reduction": {"value":1,"rationale":"The Chronicle records that in 1050 the king put nine ships out of pay and left only five, reducing the standing fleet; no statement of his own on arms is recorded.","sources":["s1"]},
+    "arms-reduction": {"value":0,"sources":["s1"],"rationale":"The Chronicle records that in 1049 the king put nine ships out of pay, keeping five, and in the same year kept a large naval armament at Sandwich to serve the emperor's campaign against Baldwin, so the record points both ways."},
     "assimilate-immigrants": {"value":null,"sources":[],"rationale":""},
     "assisted-dying": {"value":null,"sources":[],"rationale":""},
     "automate-paid-work": {"value":null,"sources":[],"rationale":""},
@@ -423,7 +423,7 @@
     "political-borders-follow-ecosystems": {"value":null,"sources":[],"rationale":""},
     "political-decisions-consensus": {"value":null,"sources":[],"rationale":""},
     "political-elite-corrupt": {"value":null,"sources":[],"rationale":""},
-    "political-violence-legitimate": {"value":1,"rationale":"The Chronicle records the king raising an army against the Godwin earls in 1051, and the Vita says the king wanted to put down the 1065 northern rebels by force, though his counsellors argued him out of it.","sources":["s1","s2"]},
+    "political-violence-legitimate": {"value":null,"sources":[],"rationale":""},
     "politics-spiritual-struggle": {"value":null,"sources":[],"rationale":""},
     "pollution-taxes": {"value":null,"sources":[],"rationale":""},
     "pollution-tort-liability": {"value":null,"sources":[],"rationale":""},
@@ -668,5 +668,15 @@
     "youth-equal-civil-rights": {"value":null,"sources":[],"rationale":""}
   },
   "role": "King of the English (1042–1066), last king of the House of Wessex",
-  "summary": "Anglo-Saxon king of the English from 1042 to 1066, later canonised. The Anglo-Saxon Chronicle and the Latin Vita show him as a pious patron of the church who gave bishoprics and abbacies by royal gift and writ, including to Norman favourites, reduced his standing fleet, abolished an unpopular tax, outlawed rival earls at councils, and dismissed his queen. Almost no written words of his survive, so the evidence on his views is inferred from his acts as recorded by others."
+  "summary": "Anglo-Saxon king of the English from 1042 to 1066, later canonised. The Anglo-Saxon Chronicle and the Latin Vita show him as a pious patron of the church who gave bishoprics and abbacies by royal gift and writ, including to Norman favourites, reduced his standing fleet, abolished an unpopular tax, outlawed rival earls at councils, and dismissed his queen. Almost no written words of his survive, so the evidence on his views is inferred from his acts as recorded by others.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 17,
+      "changed": 1,
+      "nulled": 1
+    }
+  ]
 }
