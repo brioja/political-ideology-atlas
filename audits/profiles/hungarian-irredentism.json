@@ -242,7 +242,7 @@
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
     "hereditarian-race": {"value":null,"rationale":"","sources":[]},
     "heritable-defect-limits": {"value":null,"rationale":"","sources":[]},
-    "historical-land-claim": {"value":1,"rationale":"The journal's restoration programme rested on historical arguments to justify restoring Hungary's historical borders, ahead of the ethnographic case (Caples, magyar-szemle.txt line 898).","sources":["s2"]},
+    "historical-land-claim": {"value":0,"sources":["s2"],"rationale":"Caples reports historical arguments used to justify restoring Hungary's historical borders, but Ottlik also holds that St Stephen's legacy belongs to all its peoples and gives the non-Magyar brothers the same right to it, so the sources lean both ways."},
     "history-own-civilization": {"value":null,"rationale":"","sources":[]},
     "holocaust-denial": {"value":null,"rationale":"","sources":[]},
     "homeland-cultural-centre": {"value":null,"rationale":"","sources":[]},
@@ -326,7 +326,7 @@
     "military-superiority": {"value":null,"rationale":"","sources":[]},
     "minority-conspiracy": {"value":null,"rationale":"","sources":[]},
     "minority-language-support": {"value":1,"rationale":"Ottlik proposed Slovak and Hungarian as co-official languages in a restored Slovakia (magyar-szemle.txt line 1137) and rejected Magyarization as the way to unite the peoples of the Holy Crown (lines 1698-1709).","sources":["s2"]},
-    "minority-territorial-autonomy": {"value":0,"rationale":"Ottlik's New Hungaria plan offered regional autonomy to non-Magyar peoples, but Pritz says it reflected only his own opinion, that public opinion favoured assimilation, and the nationalities refused it.","sources":["s2","s3"]},
+    "minority-territorial-autonomy": {"value":1,"sources":["s2"],"rationale":"Caples reports that Ottlik's New Hungaria granted regional autonomy to provinces based on ethnic composition, and that the journal hoped regional autonomy would win back the nationalities; no passage in the sources opposes regional autonomy for ethnic-majority regions."},
     "minority-veto": {"value":null,"rationale":"","sources":[]},
     "mixed-constitution": {"value":null,"rationale":"","sources":[]},
     "mixed-public-service-providers": {"value":null,"rationale":"","sources":[]},
@@ -341,7 +341,7 @@
     "mutual-intelligibility-defines-language": {"value":null,"rationale":"","sources":[]},
     "nation-first": {"value":null,"rationale":"","sources":[]},
     "national-church-status": {"value":null,"rationale":"","sources":[]},
-    "national-cultural-autonomy": {"value":1,"rationale":"Ottlik proposed granting varying degrees of autonomy to the former provinces, based on ethnic composition, within a restored Kingdom of St Stephen; autonomy was offered to win back the former national minorities (Caples, magyar-szemle.txt lines 20, 1116, 1162).","sources":["s2"]},
+    "national-cultural-autonomy": {"value":null,"sources":[],"rationale":""},
     "national-law-over-international": {"value":null,"rationale":"","sources":[]},
     "national-mission": {"value":null,"rationale":"","sources":[]},
     "national-rebirth": {"value":1,"rationale":"Trianon was cast as a 'Magyar Golgotha' that promised national resurrection, and irredentist art and the Credo spoke of Hungary's 'resurrection' (Beiner, historyireland-com-no-nay-never-once-more-the-resurrection-of-hungaria.txt line 106; Caples, magyar-szemle.txt lines 282-296).","sources":["s2","s4"]},
@@ -707,5 +707,15 @@
       ]
     }
   ],
-  "notes": "Defining sources: Caples 2005 (s2) and Pritz 2003 (s3) are scholarly and name the ideology as revisionism/irredentism; Beiner (s4, History Ireland, Wayback copy) is secondary and used for the irredentist cult and Magyar Golgotha. The Apponyi 1920 pamphlet was dropped: it does not name the ideology and is not a key work. No key figure met the evidence rule (Ottlik is presented as the journal's programme, but Pritz calls his views personal opinion; Klebelsberg's evidence does not name the ideology). No key work: Ottlik's 'Towards a New Hungaria' has one passage naming the title and 'Hungarian revisionism' and no second. All 596 statements answered. The sources speak to about 25 (cult, cultural superiority, St Stephen's State, autonomy and minorities, restoration, return of territory, historical argument, language). Split rows (0): co-ethnic claim and reunification, where ethnic revision and the journal's integral line disagree. Other silent rows are null, most of them on economy, ecology, technology, religion, gender and liberty, which the three texts do not address; these were set by topic after keyword searches over all three sources (plebiscite, return, autonomy, martyr/sacred, violence/military, language, monarchy, population transfer, alliances, Jews/race, democracy, economy, religion/women/school, settlement/historical borders). Peaceful revision through the League (Caples, magyar-szemle.txt lines 453-462) is official policy but not a statement in the bank, so it is not recorded as a missing statement."
+  "notes": "Defining sources: Caples 2005 (s2) and Pritz 2003 (s3) are scholarly and name the ideology as revisionism/irredentism; Beiner (s4, History Ireland, Wayback copy) is secondary and used for the irredentist cult and Magyar Golgotha. The Apponyi 1920 pamphlet was dropped: it does not name the ideology and is not a key work. No key figure met the evidence rule (Ottlik is presented as the journal's programme, but Pritz calls his views personal opinion; Klebelsberg's evidence does not name the ideology). No key work: Ottlik's 'Towards a New Hungaria' has one passage naming the title and 'Hungarian revisionism' and no second. All 596 statements answered. The sources speak to about 25 (cult, cultural superiority, St Stephen's State, autonomy and minorities, restoration, return of territory, historical argument, language). Split rows (0): co-ethnic claim and reunification, where ethnic revision and the journal's integral line disagree. Other silent rows are null, most of them on economy, ecology, technology, religion, gender and liberty, which the three texts do not address; these were set by topic after keyword searches over all three sources (plebiscite, return, autonomy, martyr/sacred, violence/military, language, monarchy, population transfer, alliances, Jews/race, democracy, economy, religion/women/school, settlement/historical borders). Peaceful revision through the League (Caples, magyar-szemle.txt lines 453-462) is official policy but not a statement in the bank, so it is not recorded as a missing statement.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 18,
+      "changed": 2,
+      "nulled": 1
+    }
+  ]
 }
