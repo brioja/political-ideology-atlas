@@ -275,7 +275,7 @@
     "land-value-tax": {"value":null,"rationale":"","sources":[]},
     "language-defines-nation": {"value":null,"rationale":"","sources":[]},
     "laws-from-scripture": {"value":null,"rationale":"","sources":[]},
-    "leader-cult": {"value":1,"rationale":"Vuving lists the doctrine's idealization of a father-figure as leader and the body-politic metaphor (chapter 5, p. 117); the text does not address public honours, so the answer is +1.","sources":["s5"]},
+    "leader-cult": {"value":null,"sources":[],"rationale":""},
     "left-right-obsolete": {"value":null,"rationale":"","sources":[]},
     "legal-duty-to-work": {"value":null,"rationale":"","sources":[]},
     "legalize-drugs": {"value":null,"rationale":"","sources":[]},
@@ -660,6 +660,14 @@
       "kind": "nulling",
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
+      "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 1,
+      "changed": 0,
       "nulled": 1
     }
   ],
