@@ -92,7 +92,7 @@
     "allow-dual-citizenship": {"value":null,"sources":[],"rationale":""},
     "animal-suffering-matters": {"value":null,"sources":[],"rationale":""},
     "animal-use-humane": {"value":null,"sources":[],"rationale":""},
-    "annexed-territory-occupation": {"value":1,"rationale":"Legge (1870), The Growth of the Temporal Power, pp. 255–256, reports the Holy See's position that \"the aggressive acts of its assailants are de jure null and void; and that the spoliation of the Roman territory by Victor Emanuel was nefarious and sacrilegious.\" This shows the Holy See treated the 1860–70 annexation of the Papal States as unlawful. The source does not connect that to lack of popular consent, so the value is +1, not +2. Legge is a critic of the papacy and attributes this to the Syllabus; that attribution is his.","sources":["s5"]},
+    "annexed-territory-occupation": {"value":null,"sources":[],"rationale":""},
     "anonymous-payments": {"value":null,"sources":[],"rationale":""},
     "antifascism-founding-value": {"value":null,"sources":[],"rationale":""},
     "apologise-for-past-wrongs": {"value":null,"sources":[],"rationale":""},
@@ -141,7 +141,7 @@
     "class-collaboration": {"value":null,"sources":[],"rationale":""},
     "class-struggle-history": {"value":null,"sources":[],"rationale":""},
     "class-struggle-under-socialism": {"value":null,"sources":[],"rationale":""},
-    "clerical-rule": {"value":1,"rationale":"The Holy See's temporal sovereignty placed civil rule of the Papal States in the pope, the head of the Church: the Catholic Encyclopedia's \"States of the Church\" says the civil territory \"acknowledged the pope as temporal ruler\" for 754–1870 and that the Romans \"conferred on him all temporal power.\" The Syllabus of Errors condemns as error the claim that \"The Church has not the power of using force, nor has she any temporal power, direct or indirect,\" so the Holy See affirmed that the Church holds temporal power. The statement is narrower than the sources, which show the ecclesiastical head holding civil sovereignty rather than scholars specifically; the value is +1.","sources":["s1","s2"]},
+    "clerical-rule": {"value":1,"sources":["s1","s2"],"rationale":"The reference account says the civil territory of 754-1870 acknowledged the pope as temporal ruler. The Syllabus lists as condemned error the claim that the sacred ministers of the Church and the Roman pontiff are to be absolutely excluded from dominion over temporal affairs, and the claim that the Church has no temporal power. The earlier quote that the Romans conferred all temporal power is about Alberic II, who restricted the pope to spiritual matters, so it is dropped. The value stays +1 because the sources speak of the pope and the Church, not of scholars as such."},
     "close-ties-china": {"value":null,"sources":[],"rationale":""},
     "co-ethnic-territorial-claim": {"value":null,"sources":[],"rationale":""},
     "collective-bargaining": {"value":null,"sources":[],"rationale":""},
@@ -735,5 +735,15 @@
       ]
     }
   ],
-  "notes": "Answered only where a source states the Holy See's position: subordinate-church-to-state (-2, Syllabus propositions 20 and 25), annexed-territory-occupation (+1, from Legge's account of the Holy See's position), clerical-rule (+1, Catholic Encyclopedia and Syllabus proposition 24). Statements were not all read one by one: after the defining texts were read, keyword sweeps ran over the saved sources for the themes plebiscite, consent, nationality, annexation, occupation, divine right, revolution, democracy, constitution, war, monarchy, secession and sacred rule, and the statements the hits did not bear on were left null. Chandler's 1855 speech (s6, s7) is a partisan speech in Congress and is not used as the Holy See's position. Legge (s5) is a critic: his attributions to the Syllabus are his own, and the EWTN Syllabus text (s2) does not contain his 'de jure null and void' wording. Legge's 'divinely commissioned' and 'ordained of God' phrases refer to the 1870 Vatican Council, not to the temporal power, and are not used. Keyword hits in Gosselin (s4, 1853, a defender of papal sovereignty) on God's providence were not used for divine-source-of-authority, since they concern the papal sovereignty and not political authority in general. The separation and state-religion propositions of the Syllabus (55, 77) are excluded by scope."
+  "notes": "Answered only where a source states the Holy See's position: subordinate-church-to-state (-2, Syllabus propositions 20 and 25), annexed-territory-occupation (+1, from Legge's account of the Holy See's position), clerical-rule (+1, Catholic Encyclopedia and Syllabus proposition 24). Statements were not all read one by one: after the defining texts were read, keyword sweeps ran over the saved sources for the themes plebiscite, consent, nationality, annexation, occupation, divine right, revolution, democracy, constitution, war, monarchy, secession and sacred rule, and the statements the hits did not bear on were left null. Chandler's 1855 speech (s6, s7) is a partisan speech in Congress and is not used as the Holy See's position. Legge (s5) is a critic: his attributions to the Syllabus are his own, and the EWTN Syllabus text (s2) does not contain his 'de jure null and void' wording. Legge's 'divinely commissioned' and 'ordained of God' phrases refer to the 1870 Vatican Council, not to the temporal power, and are not used. Keyword hits in Gosselin (s4, 1853, a defender of papal sovereignty) on God's providence were not used for divine-source-of-authority, since they concern the papal sovereignty and not political authority in general. The separation and state-religion propositions of the Syllabus (55, 77) are excluded by scope.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 1,
+      "changed": 1,
+      "nulled": 1
+    }
+  ]
 }
