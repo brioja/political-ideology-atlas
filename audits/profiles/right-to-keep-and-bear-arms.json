@@ -139,7 +139,7 @@
     "communal-electorates": {"value":null,"sources":[],"rationale":""},
     "competition-drives-progress": {"value":null,"sources":[],"rationale":""},
     "confederal-coordination": {"value":null,"sources":[],"rationale":""},
-    "conscription": {"value":-1,"rationale":"Heritage says that \"the unnecessary use of conscription is hard to square with liberal principles or with our traditions\" and that America \"neither will nor should attempt to restore\" the Cold War peacetime service obligations (Heritage section on the militia, line 283). Vieira holds that compulsory militia service is constitutional and not involuntary servitude (preface, local text lines 176–179; book p. vi, lines 281–285), but that concerns the militia, not the national conscription the statement is about, so the answer rests on Heritage.","sources":["s2","s4"]},
+    "conscription": {"value":0,"sources":["s4","s2"],"rationale":"Vieira says the Constitution already provides compulsory service in the Militia and that such service is not involuntary servitude, which leans toward the statement; Heritage says unnecessary conscription is hard to square with liberal principles, which leans against it. The two sources lean opposite ways on compelled military service, so the answer is a documented middle (0)."},
     "consent-of-governed": {"value":1,"rationale":"Heritage calls the Declaration's principles the \"philosophic basis\" of the right to arms, quoting that governments are instituted \"deriving their just Powers from the Consent of the Governed\".","sources":["s2"]},
     "constituent-assembly": {"value":null,"sources":[],"rationale":""},
     "constitution-recognises-indigenous-nations": {"value":null,"sources":[],"rationale":""},
@@ -200,7 +200,7 @@
     "educated-out-of-touch": {"value":null,"sources":[],"rationale":""},
     "elective-rulers": {"value":null,"sources":[],"rationale":""},
     "elite-replacement": {"value":null,"sources":[],"rationale":""},
-    "emergency-suspend-protections": {"value":-1,"rationale":"The Senate subcommittee report, in its account of the Civil War, says \"When the secession movement began, Lincoln suspended habeas corpus and enstated the disarming of citizens\" (book section on Reconstruction and the Civil War, local text near line 5578 of the scan), and that \"deprivation of one right is coupled with deprivation of others\". The criticism is of one wartime emergency, so the answer is -1 because the report states no general rule.","sources":["s6"]},
+    "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
     "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
     "end-colonial-rule": {"value":null,"sources":[],"rationale":""},
@@ -344,7 +344,7 @@
     "maximum-personal-income": {"value":null,"sources":[],"rationale":""},
     "means-match-ends": {"value":null,"sources":[],"rationale":""},
     "media-academia-power": {"value":null,"sources":[],"rationale":""},
-    "member-state-blocks-federal-overreach": {"value":1,"rationale":"Vieira argues that general federal gun-control legislation \"is subject to effective nullification by the\" States, relying on the Militia Clauses \"States on the basis of the Militia Clauses\" (book p. 25, local text lines 1616–1617 and 1632). Scope is federal gun control that Congress has no power to enact, not federal law in general.","sources":["s4"]},
+    "member-state-blocks-federal-overreach": {"value":null,"sources":[],"rationale":""},
     "military-force-beyond-defence": {"value":null,"sources":[],"rationale":""},
     "military-force-for-human-rights": {"value":null,"sources":[],"rationale":""},
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
@@ -453,7 +453,7 @@
     "prohibit-child-medical-transition": {"value":null,"sources":[],"rationale":""},
     "promote-democracy-abroad": {"value":null,"sources":[],"rationale":""},
     "promote-ethnic-return-migration": {"value":null,"sources":[],"rationale":""},
-    "promulgated-standing-laws": {"value":1,"rationale":"Vieira treats the rule of law as the limit on rulers: usurpation and tyranny \"attack, and threaten to overthrow, the very rule of law from the top down\" (book p. 37, local text lines 2226–2230), and he says the Militia should enforce \"whatever valid statutes were in existence\" (local text lines 2258–2262). That supports government under established laws, but the source does not mention judges, so the answer is +1.","sources":["s4"]},
+    "promulgated-standing-laws": {"value":null,"sources":[],"rationale":""},
     "pronatalist-incentives": {"value":null,"sources":[],"rationale":""},
     "property-franchise": {"value":null,"sources":[],"rationale":""},
     "property-fundamental": {"value":null,"sources":[],"rationale":""},
@@ -731,6 +731,16 @@
           "where": "preface and discussion of compulsory militia service, local text lines 281-285 (book p. vi)"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 12,
+      "changed": 1,
+      "nulled": 3
     }
   ]
 }
