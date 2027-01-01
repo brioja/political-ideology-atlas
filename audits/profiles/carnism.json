@@ -51,8 +51,8 @@
     "alienated-labor": {"value":null,"sources":[],"rationale":""},
     "all-land-state-owned": {"value":null,"sources":[],"rationale":""},
     "allow-dual-citizenship": {"value":null,"sources":[],"rationale":""},
-    "animal-suffering-matters": {"value":1,"rationale":"Carnistic defense is described as \"denying animal suffering in the context of meat production\", and Joy says \"Most people care about animals and don’t want them to suffer\" and that carnism must block awareness of that discrepancy, so the sources treat animal suffering as something the ideology works to hide; they do not state the moral claim outright, so the value is +1.","sources":["s2","s3"]},
-    "animal-use-humane": {"value":1,"rationale":"Monteiro et al. say carnistic domination beliefs \"justify the domination, subjugation, and killing of animals for food\", and Joy holds that eating animals is \"normal, natural, and necessary\", so the ideology accepts killing animals for food; the sources do not address the humane qualifier, so the value is weaker than a flat endorsement.","sources":["s2","s3"]},
+    "animal-suffering-matters": {"value":-1,"sources":["s2"],"rationale":"Carnistic defense is described as denying animal suffering in the context of meat production, and carnistic domination includes an item worded to derogate animals by minimising their intelligence. The sources lean against the statement, not for it."},
+    "animal-use-humane": {"value":2,"sources":["s2","s3"],"rationale":"Carnistic domination concerns the legitimacy of killing animals for their meat, and carnistic defense holds that animal agriculture is humane. Joy states that eating animals is normal, natural and necessary, so the sources explicitly and centrally accept killing for food under humane conditions."},
     "annexed-territory-occupation": {"value":null,"sources":[],"rationale":""},
     "anonymous-payments": {"value":null,"sources":[],"rationale":""},
     "antifascism-founding-value": {"value":null,"sources":[],"rationale":""},
@@ -260,7 +260,7 @@
     "human-caused-global-warming": {"value":null,"sources":[],"rationale":""},
     "human-decline-since-golden-age": {"value":null,"sources":[],"rationale":""},
     "human-enhancement": {"value":null,"sources":[],"rationale":""},
-    "humans-entitled-to-use-animals": {"value":2,"rationale":"Monteiro et al. describe carnistic beliefs as \"endorsing human superiority over them\" (animals), with killing for food justified by that superiority; Joy's \"eating animals is normal, natural, and necessary\" is the same entitlement stated as justification.","sources":["s2","s3"]},
+    "humans-entitled-to-use-animals": {"value":null,"sources":[],"rationale":""},
     "husband-greater-divorce-right": {"value":null,"sources":[],"rationale":""},
     "immigrants-learn-language": {"value":null,"sources":[],"rationale":""},
     "immigration-favours-shared-culture": {"value":null,"sources":[],"rationale":""},
@@ -739,6 +739,16 @@
           "where": "p.4-5, introduction to carnistic beliefs"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 0,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
