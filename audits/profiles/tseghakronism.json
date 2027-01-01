@@ -183,7 +183,7 @@
     "death-penalty": {"value":null,"sources":[],"rationale":""},
     "decent-living-guarantee": {"value":null,"sources":[],"rationale":""},
     "decide-locally": {"value":null,"sources":[],"rationale":""},
-    "defeat-communism": {"value":1,"rationale":"Nzhdeh (s4): \"The enemies of my race (roots) are the Turks, the Bolsheviks and their\" allies. Bolsheviks are named as enemies; the sources do not say explicitly that defeat should take priority over coexistence, so +1.","sources":["s4"]},
+    "defeat-communism": {"value":null,"sources":[],"rationale":""},
     "defeat-own-government-war": {"value":null,"sources":[],"rationale":""},
     "defend-planned-state": {"value":null,"sources":[],"rationale":""},
     "defensive-jihad-duty": {"value":null,"sources":[],"rationale":""},
@@ -214,7 +214,7 @@
     "dominated-front": {"value":null,"sources":[],"rationale":""},
     "domination-women-nature": {"value":null,"sources":[],"rationale":""},
     "drastic-climate-action": {"value":null,"sources":[],"rationale":""},
-    "duties-before-rights": {"value":1,"rationale":"Margaryan states that the nation's and state's interests stand above individual interests, and the Nzhdeh extract speaks of a duty to take part in the people's political fate and of individual happiness and freedom being determined by the race; neither addresses rights as such.","sources":["s4","s5"]},
+    "duties-before-rights": {"value":null,"sources":[],"rationale":""},
     "dynastic-succession": {"value":null,"sources":[],"rationale":""},
     "economic-freedom": {"value":null,"sources":[],"rationale":""},
     "economic-self-sufficiency": {"value":null,"sources":[],"rationale":""},
@@ -310,7 +310,7 @@
     "indigenous-political-leadership": {"value":null,"sources":[],"rationale":""},
     "indirect-election": {"value":null,"sources":[],"rationale":""},
     "individual-pension-accounts": {"value":null,"sources":[],"rationale":""},
-    "individual-rights-only": {"value":-1,"rationale":"The sources put the nation and state above individuals (\"For us, the interests of the nation and the state are beyond individual interests\", s5) and make the kind the bearer of the highest value (\"Tseghakron is a spiritual covenant to respect, defend and perfect our historical kind\", s5). They do not say that groups hold rights as such, so this is a mild disagreement, -1.","sources":["s5","s4"]},
+    "individual-rights-only": {"value":-2,"sources":["s4","s5"],"rationale":"The Nzhdeh extract (Armenian text) says there are only self-standing, sovereign nations, and the RPA interview puts the nation's and state's interests beyond individual interests. A sovereign nation holds standing of its own, so the statement that groups have no rights is disagreed with strongly."},
     "industrial-civilization-disaster": {"value":null,"sources":[],"rationale":""},
     "industrial-unions": {"value":null,"sources":[],"rationale":""},
     "informal-organisation": {"value":null,"sources":[],"rationale":""},
@@ -369,7 +369,7 @@
     "military-force-for-human-rights": {"value":null,"sources":[],"rationale":""},
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
     "military-organisation-revolutionary-party": {"value":null,"sources":[],"rationale":""},
-    "military-superiority": {"value":1,"rationale":"Nzhdeh (s4): \"Tseghakron's symbol is to be stronger.\" RFE/RL (s1) describes the ideology as one that \"puts the emphasis on armed self-defense and self-reliance\". Strength is stated as a goal, but the sources do not tie it to rivals specifically, so +1.","sources":["s4","s1"]},
+    "military-superiority": {"value":2,"sources":["s4","s1"],"rationale":"The Tseghakron extract says being a Tseghakron is an attempt at superiority over the race's external enemy and that its symbol is to be stronger. RFE/RL describes the ideology's emphasis on armed self-defence."},
     "minority-conspiracy": {"value":null,"sources":[],"rationale":""},
     "minority-language-support": {"value":null,"sources":[],"rationale":""},
     "minority-territorial-autonomy": {"value":null,"sources":[],"rationale":""},
@@ -461,7 +461,7 @@
     "precautionary-principle": {"value":null,"sources":[],"rationale":""},
     "premarital-sex": {"value":null,"sources":[],"rationale":""},
     "preserve-contested-monuments": {"value":null,"sources":[],"rationale":""},
-    "preserve-national-culture": {"value":2,"rationale":"Nzhdeh's text calls for devout love of the ancestors' memory, religion, mother tongue, literature and arts as the spiritual homeland (Annex 3, pp. 61-62), and the Tseghakron exposition says anyone who loves anything more than the Armenian name has no right to call himself Armenian (p. 33).","sources":["s4"]},
+    "preserve-national-culture": {"value":2,"sources":["s4"],"rationale":"The Nzhdeh extract (Armenian text, pp. 61-62) names reverent love and respect for the forefathers' memory, religion, the mother tongue, and the tribal literature and arts as constituents of the spiritual homeland."},
     "press-owned-by-wealth": {"value":null,"sources":[],"rationale":""},
     "price-controls-essentials": {"value":null,"sources":[],"rationale":""},
     "price-controls-fight-inflation": {"value":null,"sources":[],"rationale":""},
@@ -805,6 +805,16 @@
           "where": "icj.txt, English column, around line 1146 (Annex 3, Nzhdeh extract, p.35-36)"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 16,
+      "changed": 3,
+      "nulled": 2
     }
   ]
 }
