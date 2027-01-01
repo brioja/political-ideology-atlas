@@ -279,7 +279,7 @@
     "industrial-civilization-disaster": {"value":null,"sources":[],"rationale":""},
     "industrial-unions": {"value":null,"sources":[],"rationale":""},
     "informal-organisation": {"value":null,"sources":[],"rationale":""},
-    "initiating-nondefensive-force-unjustified": {"value":-1,"rationale":"The article describes white supremacists adopting \"vehicular attacks and even suicide bombings\" and says the milieu holds \"the legitimization of violence as the only solution\". Initiating force is therefore not condemned by these sources, but the principle is not stated directly, so -1.","sources":["s3"]},
+    "initiating-nondefensive-force-unjustified": {"value":-1,"sources":["s3"],"rationale":"The sources call for attacks on enemies ('Race war now! Kill the unbelievers!') while framing the race war as protection, so they endorse initiating force and disagree with the principle."},
     "institutions-fit-civilization": {"value":null,"sources":[],"rationale":""},
     "interest-free-mutual-credit": {"value":null,"sources":[],"rationale":""},
     "interfaith-marriage-restriction": {"value":null,"sources":[],"rationale":""},
@@ -289,7 +289,7 @@
     "intersecting-oppressions": {"value":null,"sources":[],"rationale":""},
     "intervene-in-bloc": {"value":null,"sources":[],"rationale":""},
     "islam-incompatible": {"value":null,"sources":[],"rationale":""},
-    "jewish-state-israel": {"value":-2,"rationale":"The sources list the Jewish state among the enemies: the white jihad milieu has \"perceptions of common enemies, including Jews, the West, the United States, Israel\", and a poster reads \"Inshalla we shall strike down the Zionist parasite\". Stated forcefully, so -2.","sources":["s3"]},
+    "jewish-state-israel": {"value":-2,"sources":["s3"],"rationale":"The milieu lists Israel and Jews among its common enemies and calls to strike down the Zionist parasite, which rejects a Jewish state in Israel."},
     "job-guarantee": {"value":null,"sources":[],"rationale":""},
     "keep-colonial-borders": {"value":null,"sources":[],"rationale":""},
     "keep-nuclear-weapons": {"value":null,"sources":[],"rationale":""},
@@ -367,7 +367,7 @@
     "nature-as-capital": {"value":null,"sources":[],"rationale":""},
     "nature-intrinsic-value": {"value":null,"sources":[],"rationale":""},
     "negative-income-tax": {"value":null,"sources":[],"rationale":""},
-    "never-kill-self-defence": {"value":-2,"rationale":"The article shows the milieu calling for killing outside self-defence: \"Race war now! Kill the unbelievers!\" The statement's principle is rejected in these sources, so -2.","sources":["s3"]},
+    "never-kill-self-defence": {"value":-2,"sources":["s3"],"rationale":"The sources call for killing enemies and frame the race war as protecting whites, so they endorse killing, including as defence."},
     "night-watchman-state": {"value":null,"sources":[],"rationale":""},
     "no-bailouts": {"value":null,"sources":[],"rationale":""},
     "no-business-privileges": {"value":null,"sources":[],"rationale":""},
@@ -577,7 +577,7 @@
     "soviet-state-capitalist": {"value":null,"sources":[],"rationale":""},
     "space-expansion": {"value":null,"sources":[],"rationale":""},
     "spiritual-nature": {"value":null,"sources":[],"rationale":""},
-    "state-arms-monopoly": {"value":-1,"rationale":"A poster in the article reads \"Start stockpiling weapons now. The time for battle is near\", a call to arm outside the state's control. A single poster, so -1.","sources":["s3"]},
+    "state-arms-monopoly": {"value":-1,"sources":["s3"],"rationale":"A Telegram channel message (Archtype X) calls on followers to start stockpiling weapons for a race war, arming outside the state's control. The rationale wrongly called it a poster."},
     "state-as-business": {"value":null,"sources":[],"rationale":""},
     "state-class-instrument": {"value":null,"sources":[],"rationale":""},
     "state-directs-investment": {"value":null,"sources":[],"rationale":""},
@@ -741,6 +741,16 @@
           "how": "passages search for the three names in the four saved defining sources: no match; an earlier search of the reference library for the English and French terms also gave no match."
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 20,
+      "changed": 4,
+      "nulled": 0
     }
   ]
 }
