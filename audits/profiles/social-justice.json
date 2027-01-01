@@ -144,7 +144,7 @@
     "alienated-labor": {"value":null,"sources":[],"rationale":""},
     "all-land-state-owned": {"value":null,"sources":[],"rationale":""},
     "allow-dual-citizenship": {"value":null,"sources":[],"rationale":""},
-    "animal-suffering-matters": {"value":1,"rationale":"Hobhouse writes \"I see no real objection to saying that an animal has rights\", a moral standing for animals that he links to their sentience only loosely.","sources":["s9"]},
+    "animal-suffering-matters": {"value":1,"sources":["s9"],"rationale":"Hobhouse says 'I see no real objection to saying that an animal has rights', and elsewhere grounds the rights a community protects in 'conditions of well-being'. He does not mention sentience or suffering, so the answer stays at agree on that basis."},
     "animal-use-humane": {"value":null,"sources":[],"rationale":""},
     "annexed-territory-occupation": {"value":null,"sources":[],"rationale":""},
     "anonymous-payments": {"value":null,"sources":[],"rationale":""},
@@ -238,7 +238,7 @@
     "deference-to-leading-power": {"value":null,"sources":[],"rationale":""},
     "delink-world-market": {"value":null,"sources":[],"rationale":""},
     "democracy-becomes-oligarchy": {"value":null,"sources":[],"rationale":""},
-    "democracy-best": {"value":1,"rationale":"Copenhagen calls democracy and accountable governance indispensable foundations of social development, and the UN report calls democracy a prerequisite of global social justice; neither addresses the case of bad voter choices.","sources":["s1","s6"]},
+    "democracy-best": {"value":null,"sources":[],"rationale":""},
     "democracy-is-procedure": {"value":null,"sources":[],"rationale":""},
     "democracy-needs-political-clash": {"value":null,"sources":[],"rationale":""},
     "democratic-peace": {"value":null,"sources":[],"rationale":""},
@@ -516,7 +516,7 @@
     "price-controls-essentials": {"value":null,"sources":[],"rationale":""},
     "price-controls-fight-inflation": {"value":null,"sources":[],"rationale":""},
     "price-stability-first": {"value":null,"sources":[],"rationale":""},
-    "priority-to-poor": {"value":2,"rationale":"Rawls's difference principle aims at the position of the worst-off group, and the Copenhagen text treats eradicating poverty as an ethical imperative with special priority for the disadvantaged.","sources":["s4","s6"]},
+    "priority-to-poor": {"value":2,"sources":["s4","s6"],"rationale":"Rawls's difference principle requires that inequalities be to the greatest benefit of the least-advantaged, and Copenhagen calls eradicating poverty an ethical, social, political and economic imperative and says the needs of the people must be made a priority. The earlier rationale's 'special priority for the disadvantaged' is not in the text; the special priority there is for women and children."},
     "private-courts-defense": {"value":null,"sources":[],"rationale":""},
     "production-for-use": {"value":null,"sources":[],"rationale":""},
     "profit-exploitation": {"value":null,"sources":[],"rationale":""},
@@ -632,7 +632,7 @@
     "shared-human-nature": {"value":null,"sources":[],"rationale":""},
     "shared-marital-authority": {"value":null,"sources":[],"rationale":""},
     "shared-state-rival-peoples": {"value":null,"sources":[],"rationale":""},
-    "shut-down-tax-havens": {"value":1,"rationale":"The UN report repeats the General Assembly call to \"explore ways to combat tax shelters and tax havens\", a weaker step than shutting them down.","sources":["s1"]},
+    "shut-down-tax-havens": {"value":1,"sources":["s1"],"rationale":"The UN report repeats a call to explore ways to combat the use of tax shelters and tax havens that undermine national tax systems. That is a call to act against them, short of shutting them down, so the answer stays at agree but is not a call to close them."},
     "simple-living": {"value":null,"sources":[],"rationale":""},
     "single-common-good": {"value":null,"sources":[],"rationale":""},
     "single-official-language": {"value":null,"sources":[],"rationale":""},
@@ -670,7 +670,7 @@
     "subordinate-church-to-state": {"value":null,"sources":[],"rationale":""},
     "suppress-opposition": {"value":null,"sources":[],"rationale":""},
     "surveillance-ok": {"value":null,"sources":[],"rationale":""},
-    "targeted-social-spending": {"value":-1,"rationale":"The UN report lists reductions in expenditure on universal social programmes among the factors that raise inequality, treating them as a loss for social justice.","sources":["s1"]},
+    "targeted-social-spending": {"value":-1,"sources":["s1"],"rationale":"The UN report links reduced support for universal social programmes to a trend that treats education as merchandise, so that quality schools would be open only to the privileged. It does not list this among factors raising inequality, as the earlier rationale said."},
     "tariffs-protect-industry": {"value":null,"sources":[],"rationale":""},
     "tax-holding-cash": {"value":null,"sources":[],"rationale":""},
     "tax-inheritance": {"value":1,"rationale":"Hobhouse takes \"accumulation by inheritance — the main source of grave inequalities — is taken as barred\" and says \"to live on inheritance is to enjoy functionless wealth\", but he names no tax rate.","sources":["s9"]},
@@ -835,6 +835,16 @@
           "where": "sep-rawls.txt, section 4.9"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 40,
+      "changed": 4,
+      "nulled": 1
     }
   ]
 }
