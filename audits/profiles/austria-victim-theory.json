@@ -50,7 +50,7 @@
     "annexed-territory-occupation": {"value":1,"rationale":"Nachbaur on the doctrine: \"Die Okkupationstheorie hingegen bestreitet, dass die Annexion völkerrechtlich wirksam wurde.\" The Moscow Declaration, which the doctrine rests on, states: \"They regard the annexation imposed on Austria by Germany on March 15, 1938, as null and void.\" Central to the doctrine, but the statement's consent test is not the doctrine's criterion (Nachbaur notes the question was legal effect, not whether the annexation was voluntary), so +1.","sources":["s4","s5"]},
     "anonymous-payments": {"value":null,"sources":[],"rationale":""},
     "antifascism-founding-value": {"value":1,"rationale":"The doctrine was the official antifascist narrative: Uhl speaks of the \"offiziell-antifaschistischer Opferthese\" and of the \"parteienübergreifende „antifaschistische“ Haltung der ersten Nachkriegszeit\", based on the 27 April 1945 Proclamation. The sources do not address the constitution itself, so +1.","sources":["s2"]},
-    "apologise-for-past-wrongs": {"value":-1,"rationale":"The official line denied state responsibility until 1991: Uhl says the official distancing from the Opferthese came in \"1991 erfolgte die offizielle Distanzierung von der Opferthese\", when Vranitzky acknowledged \"Mitverantwortung für das Leid, das zwar nicht Österreich als Staat, wohl aber Bürger\" (a statement of co-responsibility, not an apology). Until then the doctrine held that the state was not involved (\"war an beiden nicht beteiligt\"). The sources frame denial as a position, not an apology decision, so -1.","sources":["s2"]},
+    "apologise-for-past-wrongs": {"value":null,"sources":[],"rationale":""},
     "apostasy-punishable": {"value":null,"sources":[],"rationale":""},
     "arbitrator-settles-disputes": {"value":null,"sources":[],"rationale":""},
     "arm-foreign-insurgents": {"value":null,"sources":[],"rationale":""},
@@ -288,7 +288,7 @@
     "keep-colonial-borders": {"value":null,"sources":[],"rationale":""},
     "keep-nuclear-weapons": {"value":null,"sources":[],"rationale":""},
     "keep-public-institutions-small": {"value":null,"sources":[],"rationale":""},
-    "kin-peoples-union": {"value":-1,"rationale":"The doctrine rejects the 1938 union with Germany: \"They regard the annexation imposed on Austria by Germany on March 15, 1938, as null and void.\" Nachbaur adds that the advocates of an \"Österreichideologie\" \"bekämpften die Idee einer verbindenden deutschen Kulturnation energisch\". The sources do not state a general position on ethnic unions, so -1 only.","sources":["s5","s4"]},
+    "kin-peoples-union": {"value":null,"sources":[],"rationale":""},
     "labor-aristocracy": {"value":null,"sources":[],"rationale":""},
     "labour-priority-over-capital": {"value":null,"sources":[],"rationale":""},
     "labour-theory-of-value": {"value":null,"sources":[],"rationale":""},
@@ -399,7 +399,7 @@
     "party-discipline-binding": {"value":null,"sources":[],"rationale":""},
     "party-own-road": {"value":null,"sources":[],"rationale":""},
     "patriarchy-structural": {"value":null,"sources":[],"rationale":""},
-    "patriotic-education": {"value":1,"rationale":"Uhl says the state aimed to anchor the \"österreichischen Widerstand\" in historical consciousness and \"vor allem in die Schulbücher zu bringen\" (school textbooks), and that the 1978 Grundsatzerlass \"Politische Bildung\" reactivated the Opferthese. The sources show the national narrative taught in schools, not a stated view on patriotic education as such, so +1.","sources":["s2"]},
+    "patriotic-education": {"value":null,"sources":[],"rationale":""},
     "patriotism-serves-workers": {"value":null,"sources":[],"rationale":""},
     "patriotism-virtue": {"value":null,"sources":[],"rationale":""},
     "pay-for-effort": {"value":null,"sources":[],"rationale":""},
@@ -469,7 +469,7 @@
     "recall-officials": {"value":null,"sources":[],"rationale":""},
     "recallable-delegates": {"value":null,"sources":[],"rationale":""},
     "recognise-genocide": {"value":null,"sources":[],"rationale":""},
-    "recognize-territorial-claims-from-conquest": {"value":-1,"rationale":"The doctrine denies conquest-based union any legal effect: \"Die Okkupationstheorie hingegen bestreitet, dass die Annexion völkerrechtlich wirksam wurde.\" The Declaration calls the imposed annexation \"null and void.\" This is one case, not a general principle, so -1.","sources":["s4","s5"]},
+    "recognize-territorial-claims-from-conquest": {"value":-1,"sources":["s4","s5"],"rationale":"Verdross, as reported in the saved text, holds that effective control with intent to annex does not create territorial sovereignty without a legal title, and that this principle applies to forcible occupations with annexation intent. The Moscow Declaration calls the imposed annexation null and void. The sources state a general principle against conquest-based title, not only a single case."},
     "reduce-immigration": {"value":null,"sources":[],"rationale":""},
     "refugee-return": {"value":null,"sources":[],"rationale":""},
     "refuse-lender-austerity": {"value":null,"sources":[],"rationale":""},
@@ -537,7 +537,7 @@
     "scripture-inerrant": {"value":null,"sources":[],"rationale":""},
     "scripture-judged-by-women": {"value":null,"sources":[],"rationale":""},
     "second-chamber": {"value":null,"sources":[],"rationale":""},
-    "security-forces-accountable": {"value":-1,"rationale":"The doctrine denied the state responsibility for the Nazi period: Uhl says the state \"war an beiden nicht beteiligt\" (the Nazi period and the war), and Nachbaur says the \"Nur-Opferdoktrin\" was advanced because \"dass der Staat Österreich keinen Krieg erklärt oder geführt hatte\". The statement is about security forces specifically, which the sources do not address, so -1.","sources":["s2","s4"]},
+    "security-forces-accountable": {"value":null,"sources":[],"rationale":""},
     "self-help-before-state": {"value":null,"sources":[],"rationale":""},
     "self-interest-moral": {"value":null,"sources":[],"rationale":""},
     "self-ownership": {"value":null,"sources":[],"rationale":""},
@@ -702,6 +702,16 @@
     {
       "title": "Moscow Conference Declaration on Austria, 1 November 1943 (Avalon Project, Yale Law School)",
       "url": "https://avalon.law.yale.edu/wwii/moscow.asp"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 3,
+      "changed": 1,
+      "nulled": 4
     }
   ]
 }
