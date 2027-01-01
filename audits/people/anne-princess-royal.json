@@ -232,7 +232,7 @@
     "existential-risk-priority": {"value":null,"sources":[],"rationale":""},
     "exit-over-voice": {"value":null,"sources":[],"rationale":""},
     "expand-fossil-fuels": {"value":null,"sources":[],"rationale":""},
-    "expand-nuclear": {"value":1,"rationale":"In her 2020 Country Life editorial she says \"small nuclear reactors could have their place\", while noting that there may not be space to pursue them now.","sources":["country-life"]},
+    "expand-nuclear": {"value":0,"sources":["country-life"],"rationale":"The editorial says small nuclear reactors could have their place but perhaps there is not the space to pursue that now. It gives a hedge that leans both ways and no support for governments building nuclear plants."},
     "experts-over-public": {"value":null,"sources":[],"rationale":""},
     "extrajudicial-killing": {"value":null,"sources":[],"rationale":""},
     "family-wage": {"value":null,"sources":[],"rationale":""},
@@ -728,5 +728,15 @@
       ]
     }
   ],
-  "summary": "Anne, Princess Royal, is a member of the British royal family who holds no elected office. Her recorded public statements concern the constitutional monarchy, animal welfare, rural life and farming, and charity work, and she has spoken on these as a patron and a working farmer. Most political statements in the test have no record from her and are left unanswered."
+  "summary": "Anne, Princess Royal, is a member of the British royal family who holds no elected office. Her recorded public statements concern the constitutional monarchy, animal welfare, rural life and farming, and charity work, and she has spoken on these as a patron and a working farmer. Most political statements in the test have no record from her and are left unanswered.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 11,
+      "changed": 1,
+      "nulled": 0
+    }
+  ]
 }
