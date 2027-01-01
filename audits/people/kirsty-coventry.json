@@ -5,24 +5,7 @@
   "auditor": "claude-haiku-5-5",
   "rules": 8,
   "wikipedia": "https://en.wikipedia.org/wiki/Kirsty_Coventry",
-  "sources": [
-    {
-      "id": "s1",
-      "kind": "reference",
-      "evidence": "action",
-      "title": "AP: Olympic swimmer Coventry new minister of sport in Zimbabwe (via FOX Sports)",
-      "url": "https://foxsports.com/stories/olympics/olympic-swimmer-coventry-new-minister-of-sport-in-zimbabwe",
-      "usedFor": "Her appointment as Zimbabwe's minister of youth, sport, arts and recreation in September 2018 (record)."
-    },
-    {
-      "id": "s2",
-      "kind": "reference",
-      "evidence": "action",
-      "title": "AP: Zimbabwe military general replaces Kirsty Coventry as sports minister (via FOX Sports)",
-      "url": "https://www.foxsports.com/articles/soccer/zimbabwe-military-general-replaces-kirsty-coventry-as-sports-minister",
-      "usedFor": "Her ministerial office ending in March 2025 after her election as IOC president (record)."
-    }
-  ],
+  "sources": [],
   "answers": {
     "abolish-armed-forces": {"value":null,"sources":[],"rationale":""},
     "abolish-caste": {"value":null,"sources":[],"rationale":""},
@@ -633,7 +616,7 @@
     "welfare-for-citizens": {"value":null,"sources":[],"rationale":""},
     "widespread-small-property": {"value":null,"sources":[],"rationale":""},
     "wife-divorce-without-consent": {"value":null,"sources":[],"rationale":""},
-    "withdraw-from-politics": {"value":-1,"rationale":"Her record is of political engagement rather than withdrawal: she was appointed Zimbabwe's minister of youth, sport, arts and recreation in 2018 and held the post until March 2025, when she left it on becoming IOC president.","sources":["s1","s2"]},
+    "withdraw-from-politics": {"value":null,"sources":[],"rationale":""},
     "women-distinct-values": {"value":null,"sources":[],"rationale":""},
     "women-equality-needs-economic-change": {"value":null,"sources":[],"rationale":""},
     "women-in-religious-leadership": {"value":null,"sources":[],"rationale":""},
@@ -683,6 +666,16 @@
           "how": "searched for the quote and the 'African through and through' interview; only secondhand reprints found"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 0,
+      "changed": 0,
+      "nulled": 1
     }
   ]
 }
