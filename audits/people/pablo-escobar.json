@@ -129,7 +129,7 @@
     "citizenship-by-descent": {"value":null,"sources":[],"rationale":""},
     "civil-disobedience-accept-penalty": {"value":null,"sources":[],"rationale":""},
     "civil-marriage": {"value":null,"sources":[],"rationale":""},
-    "civilians-legitimate-targets": {"value":2,"rationale":"Record: the cartel's 1989 war strategy was \"mainly to target civilians\" (s5), and Escobar's hitmen murdered judges, police and several journalists (s6); the record governs over his later words repudiating massacres.","sources":["s5","s6"]},
+    "civilians-legitimate-targets": {"value":2,"sources":["s5","s6"],"rationale":"The cartel's 1989 'total war' strategy, in a war the cartel led under Escobar, was mainly to target civilians (s5). Escobar's hitmen murdered dozens of judges, police and several journalists in the late 1980s (s6)."},
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
     "civilizing-tutelage": {"value":null,"sources":[],"rationale":""},
     "class-collaboration": {"value":null,"sources":[],"rationale":""},
@@ -186,7 +186,7 @@
     "destroy-worshipped-objects": {"value":null,"sources":[],"rationale":""},
     "diaspora-return-right": {"value":null,"sources":[],"rationale":""},
     "dictatorship-of-proletariat": {"value":null,"sources":[],"rationale":""},
-    "direct-action": {"value":0,"rationale":"His record points both ways: he tried electoral politics (expelled from the Liberal Party and removed as a deputy, s6) and pushed the constitutional ban on extradition in the 1991 Constitutional Assembly (s6), while the cartel he led waged \"a widespread and total war\" with killings and bombings (s5, s6).","sources":["s5","s6"]},
+    "direct-action": {"value":1,"sources":["s6"],"rationale":"After he was expelled from the Liberal Party and removed as a deputy (s6), InSight Crime says extreme violence, 'these tactics', pushed the state to ban extradition (s6)."},
     "direct-election-head-of-state": {"value":null,"sources":[],"rationale":""},
     "direct-votes": {"value":null,"sources":[],"rationale":""},
     "discourage-race-mixing": {"value":null,"sources":[],"rationale":""},
@@ -417,7 +417,7 @@
     "open-borders": {"value":null,"sources":[],"rationale":""},
     "open-government-data": {"value":null,"sources":[],"rationale":""},
     "open-lgbt-military-service": {"value":null,"sources":[],"rationale":""},
-    "opposition-only-legal-channels": {"value":0,"rationale":"His record points both ways: he pushed for the extradition ban through the 1991 Constitutional Assembly (s6), while the cartel he led declared \"a widespread and total war\" on the state (s5).","sources":["s5","s6"]},
+    "opposition-only-legal-channels": {"value":-2,"sources":["s5"],"rationale":"When the state intensified its crackdown on the drug trade, the Medellín cartel Escobar led issued a communiqué declaring 'a widespread and total war' against the government (s5)."},
     "organic-representation": {"value":null,"sources":[],"rationale":""},
     "paid-care-work": {"value":null,"sources":[],"rationale":""},
     "parents-choose-intersex-surgery": {"value":null,"sources":[],"rationale":""},
@@ -471,7 +471,7 @@
     "pronatalist-incentives": {"value":null,"sources":[],"rationale":""},
     "property-franchise": {"value":null,"sources":[],"rationale":""},
     "property-fundamental": {"value":null,"sources":[],"rationale":""},
-    "property-sabotage-justified": {"value":1,"rationale":"Record: the cartel's bombing of El Espectador's building, which Escobar ordered as \"un atentado terrorista orquestado por Pablo Escobar y sus sicarios\" (s7), is a use of property destruction for political ends; it is a single mass-casualty campaign, so the answer is mild.","sources":["s7"]},
+    "property-sabotage-justified": {"value":1,"sources":["s7"],"rationale":"El Espectador describes the cartel's 1989 bombing of its building as a terrorist attack orchestrated by Escobar and his hitmen; it caused no deaths but 73 injuries (s7). The same paper reports that Escobar had a memorial sculpture in Medellín dynamited (s7)."},
     "property-serves-common-good": {"value":null,"sources":[],"rationale":""},
     "proportional-representation": {"value":null,"sources":[],"rationale":""},
     "protect-kin-minorities": {"value":null,"sources":[],"rationale":""},
@@ -687,6 +687,14 @@
       "reviewer": "claude-sonnet-5-5",
       "reviewedAt": "2026-11-14",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 7,
+      "changed": 4,
+      "nulled": 0
     }
   ],
   "notFound": [
