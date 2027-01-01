@@ -50,15 +50,6 @@
       "url": "https://www.gutenberg.org/ebooks/16287",
       "library": "16287 James - Talks To Teachers On Psychology; And To Students On Some Of.txt",
       "usedFor": "'Religion of democracy' passage."
-    },
-    {
-      "id": "s5",
-      "kind": "scholarly",
-      "evidence": "action",
-      "title": "William James (chronology)",
-      "author": "Stanford Encyclopedia of Philosophy",
-      "url": "https://plato.stanford.edu/entries/james/",
-      "usedFor": "Records his 1899 membership of the Anti-Imperialist League."
     }
   ],
   "booksNotUsed": [
@@ -187,7 +178,7 @@
     "civilians-legitimate-targets": {"value":null,"sources":[],"rationale":""},
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
     "civilizing-tutelage": {"value":-2,"rationale":"In his letters he wrote that \"Empire anyhow is half crime by necessity of Nature\" and called the McKinley administration's Philippine policy abominable, saying it \"railroaded the country into its policy of conquest\".","sources":["s2"]},
-    "class-collaboration": {"value":1,"rationale":"In \"On a Certain Blindness in Human Beings\" he calls the labour conflict \"unhealthy and regrettable\" and says it comes from \"one-half of our fellow-countrymen remain entirely blind to the internal significance of the lives of the other half\", so mutual understanding between classes, not class conflict, is his remedy.","sources":["s4"]},
+    "class-collaboration": {"value":1,"sources":["s4"],"rationale":"In 'What Makes a Life Significant' James says the labour conflict is unhealthy and regrettable only to a limited extent, and that the unhealthiness lies in each half of the nation being blind to the other's inner life. The passage is in the lecture of that title, not 'On a Certain Blindness'."},
     "class-struggle-history": {"value":null,"sources":[],"rationale":""},
     "class-struggle-under-socialism": {"value":null,"sources":[],"rationale":""},
     "clerical-rule": {"value":null,"sources":[],"rationale":""},
@@ -233,7 +224,7 @@
     "deference-to-leading-power": {"value":null,"sources":[],"rationale":""},
     "delink-world-market": {"value":null,"sources":[],"rationale":""},
     "democracy-becomes-oligarchy": {"value":null,"sources":[],"rationale":""},
-    "democracy-best": {"value":1,"rationale":"In 'The Social Value of the College-Bred' he admits democracy may fail by choosing the inferior, yet says it is a kind of religion whose failure we are bound not to admit, and speaks of 'the religion of democracy'.","sources":["s1","s4"]},
+    "democracy-best": {"value":1,"sources":["s1"],"rationale":"In 'The Social Value of the College-Bred' James concedes democracy may undergo self-poisoning, yet says democracy is a kind of religion whose failure we are bound not to admit. He does not say it chooses the inferior; that is what its critics affirm."},
     "democracy-is-procedure": {"value":null,"sources":[],"rationale":""},
     "democracy-needs-political-clash": {"value":null,"sources":[],"rationale":""},
     "democratic-peace": {"value":null,"sources":[],"rationale":""},
@@ -489,7 +480,7 @@
     "person-over-state": {"value":null,"sources":[],"rationale":""},
     "personal-loyalty-rule": {"value":null,"sources":[],"rationale":""},
     "personal-possessions-private": {"value":null,"sources":[],"rationale":""},
-    "physical-labour-duty": {"value":1,"rationale":"His 'moral equivalent of war' proposes that the whole youthful population serve for some years in hard physical work such as mines, fishing fleets and road-building.","sources":["s1"]},
+    "physical-labour-duty": {"value":null,"sources":[],"rationale":""},
     "political-borders-follow-ecosystems": {"value":null,"sources":[],"rationale":""},
     "political-decisions-consensus": {"value":null,"sources":[],"rationale":""},
     "political-elite-corrupt": {"value":null,"sources":[],"rationale":""},
@@ -675,7 +666,7 @@
     "tech-with-ancestral-values": {"value":null,"sources":[],"rationale":""},
     "technology-design-reflects-political-interests": {"value":null,"sources":[],"rationale":""},
     "term-limits": {"value":null,"sources":[],"rationale":""},
-    "territorial-expansion": {"value":-1,"rationale":"The Stanford Encyclopedia chronology records that in 1899 he became an active member of the Anti-Imperialist League, opposing US annexation of the Philippines; the record settles opposition to this expansion.","sources":["s5"]},
+    "territorial-expansion": {"value":-1,"sources":["s2"],"rationale":"In letters he calls empire half crime by necessity of nature and condemns the McKinley administration's policy of conquest as abominable. Membership of the Anti-Imperialist League, which the earlier source records, is an affiliation and not a statement on expansion."},
     "torture-always-illegal": {"value":null,"sources":[],"rationale":""},
     "total-state": {"value":null,"sources":[],"rationale":""},
     "totalitarianisms-equivalent": {"value":null,"sources":[],"rationale":""},
@@ -742,5 +733,15 @@
       "auditedAt": "2026-12-11"
     }
   ],
-  "summary": "William James was an American philosopher and psychologist whose public writings on politics were mostly essays and letters rather than a programme. He opposed the US annexation of the Philippines and imperial expansion, favoured democracy and a 'religion of democracy' in social life, and wrote on war and its possible substitutes. Most of the statements in this set are not addressed in his works, so they are left unanswered."
+  "summary": "William James was an American philosopher and psychologist whose public writings on politics were mostly essays and letters rather than a programme. He opposed the US annexation of the Philippines and imperial expansion, favoured democracy and a 'religion of democracy' in social life, and wrote on war and its possible substitutes. Most of the statements in this set are not addressed in his works, so they are left unanswered.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 15,
+      "changed": 3,
+      "nulled": 1
+    }
+  ]
 }
