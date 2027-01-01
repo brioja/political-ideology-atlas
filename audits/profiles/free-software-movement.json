@@ -13,12 +13,6 @@
       "url": "https://www.gnu.org/gnu/manifesto.html"
     },
     {
-      "id": "s3",
-      "kind": "primary",
-      "title": "Why \"Open Source\" Misses the Point of Free Software, by Richard Stallman",
-      "url": "https://www.gnu.org/philosophy/open-source-misses-the-point.html"
-    },
-    {
       "id": "s4",
       "kind": "scholarly",
       "title": "Gabriella Coleman, Coding Freedom: The Ethics and Aesthetics of Hacking (Princeton University Press, 2013)",
@@ -32,7 +26,7 @@
     "abolish-division-of-labor": {"value":null,"sources":[],"rationale":""},
     "abolish-hereditary-privilege": {"value":null,"sources":[],"rationale":""},
     "abolish-income-tax": {"value":null,"sources":[],"rationale":""},
-    "abolish-ip": {"value":-1,"rationale":"Stallman's manifesto says \"there is no intrinsic right to intellectual property\" and that \"All intellectual property rights are just licenses granted by society\", to be weighed case by case (\"we have to ask: are we really better off granting such license?\"); it stops short of calling for abolition and urges separate treatment of patents, copyrights and trademarks.","sources":["s2"]},
+    "abolish-ip": {"value":0,"sources":["s2"],"rationale":"The manifesto calls each intellectual property right a licence society grants, to be judged case by case, and says copyright did little harm for books while enforcing it on programs harms society; it never calls for abolition, so the answer is a documented middle, not disagreement."},
     "abolish-legal-marriage": {"value":null,"sources":[],"rationale":""},
     "abolish-money-wages": {"value":null,"sources":[],"rationale":""},
     "abolish-police-prisons": {"value":null,"sources":[],"rationale":""},
@@ -512,7 +506,7 @@
     "restrict-strikes-picketing": {"value":null,"sources":[],"rationale":""},
     "restrict-technology-exports-to-rivals": {"value":null,"sources":[],"rationale":""},
     "restructure-world-economy": {"value":null,"sources":[],"rationale":""},
-    "results-over-ideology": {"value":-1,"rationale":"The movement's texts reject judging on practical advantage alone: \"By contrast, the open source idea values mainly practical advantage and does not campaign for principles\", while \"For the free software movement, free software is an ethical imperative, essential respect for the users' freedom.\" It is about software rather than government policy, so the value is -1.","sources":["s3"]},
+    "results-over-ideology": {"value":null,"sources":[],"rationale":""},
     "return-lost-territory": {"value":null,"sources":[],"rationale":""},
     "return-to-foraging": {"value":null,"sources":[],"rationale":""},
     "return-to-pre-conversion-religion": {"value":null,"sources":[],"rationale":""},
@@ -597,7 +591,7 @@
     "taxation-theft": {"value":null,"sources":[],"rationale":""},
     "tech-solves-problems": {"value":null,"sources":[],"rationale":""},
     "tech-with-ancestral-values": {"value":null,"sources":[],"rationale":""},
-    "technology-design-reflects-political-interests": {"value":1,"rationale":"Stallman's manifesto says the design of software choices reflects the interests of those who own it: \"Software sellers want to divide the users and conquer them\", and \"Users will no longer be at the mercy of one programmer or company which owns the sources\"; the movement's answer is to build source access into the software so that users can change it (\"Complete system sources will be available to everyone\"). The claim is put as a description of proprietary software, so the value is +1.","sources":["s2"]},
+    "technology-design-reflects-political-interests": {"value":null,"sources":[],"rationale":""},
     "term-limits": {"value":null,"sources":[],"rationale":""},
     "territorial-expansion": {"value":null,"sources":[],"rationale":""},
     "torture-always-illegal": {"value":null,"sources":[],"rationale":""},
@@ -609,7 +603,7 @@
     "treaties-binding": {"value":null,"sources":[],"rationale":""},
     "troops-home-from-abroad": {"value":null,"sources":[],"rationale":""},
     "turn-back-illegal-migrants": {"value":null,"sources":[],"rationale":""},
-    "unbreakable-encryption": {"value":1,"rationale":"Coleman describes the mid-1990s \"encryption wars\" as waged \"over the right to freely publish and use software cryptography in the face of governmental restrictions that classified strong forms of encryption as munitions\", which the free software side opposed; the text supports people's right to use strong encryption against state restriction, though it does not state the \"cannot break\" wording.","sources":["s4"]},
+    "unbreakable-encryption": {"value":null,"sources":[],"rationale":""},
     "unbroken-national-continuity": {"value":null,"sources":[],"rationale":""},
     "uniform-civil-code": {"value":null,"sources":[],"rationale":""},
     "uniformed-youth": {"value":null,"sources":[],"rationale":""},
@@ -690,6 +684,16 @@
     {
       "title": "Why 'Open Source' Misses the Point of Free Software",
       "url": "https://www.gnu.org/philosophy/open-source-misses-the-point.html"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 2,
+      "changed": 1,
+      "nulled": 3
     }
   ]
 }
