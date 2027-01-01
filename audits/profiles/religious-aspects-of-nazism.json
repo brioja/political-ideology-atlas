@@ -460,7 +460,7 @@
     "racial-oppression-before-sexism": {"value":null,"sources":[],"rationale":""},
     "racial-pride": {"value":null,"sources":[],"rationale":""},
     "racial-segregation-law": {"value":null,"sources":[],"rationale":""},
-    "racial-superiority": {"value":1,"rationale":"The thesis reports that many Nazis believed Aryan German blood was \"a sign of divine right, an “inheritance given to us by Heaven.”\", giving Aryan Germans a sacred connection with the deities. It describes a claim of special divine status, not explicitly inherent superiority, so the value is +1.","sources":["s3"]},
+    "racial-superiority": {"value":2,"sources":["s3"],"rationale":"The thesis states that Nazi racial thinking was linked with the idea of a superior Aryan race, and that Aryans were innately connected with Heaven while non-Aryans were associated with Hell; racial hierarchy is central to the doctrine, so +2."},
     "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
     "raise-minimum-wage": {"value":null,"sources":[],"rationale":""},
     "reason-over-faith": {"value":null,"sources":[],"rationale":""},
@@ -707,6 +707,16 @@
           "how": "searched for a preview and the introduction; results gave catalog records and a journal review, but no text; the Journal for the Study of Radicalism review page was not readable"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 5,
+      "changed": 1,
+      "nulled": 0
     }
   ]
 }
