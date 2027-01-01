@@ -152,7 +152,7 @@
     "alienated-labor": {"value":null,"rationale":"","sources":[]},
     "all-land-state-owned": {"value":null,"rationale":"","sources":[]},
     "allow-dual-citizenship": {"value":null,"rationale":"","sources":[]},
-    "animal-suffering-matters": {"value":2,"rationale":"Fraser's account of the field puts animals' affective states, their suffering and pleasure, first among welfare's concerns, and the AVMA's welfare principles require that animals be cared for in ways that minimise fear, pain, stress and suffering.","sources":["s8","s11"]},
+    "animal-suffering-matters": {"value":2,"sources":["s11","s8"],"rationale":"The AVMA's welfare principles say animals should be cared for in ways that minimize fear, pain, stress and suffering. Fraser presents affective states (pain, distress, pleasure) as one of three independent welfare criteria, not as the first or primary one; the rationale's 'first among welfare's concerns' is not stated in the source."},
     "animal-use-humane": {"value":2,"rationale":"The AVMA principles count responsible use of animals for food as consistent with welfare and require a humane death when killing is necessary; Britannica says welfare supports human use of animals as long as their well-being is provided for.","sources":["s11","s5"]},
     "annexed-territory-occupation": {"value":null,"rationale":"","sources":[]},
     "anonymous-payments": {"value":null,"rationale":"","sources":[]},
@@ -769,6 +769,14 @@
       "reviewer": "claude-sonnet-5-5",
       "reviewedAt": "2026-11-25",
       "nulled": 97
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 3,
+      "changed": 1,
+      "nulled": 0
     }
   ],
   "notFound": [
