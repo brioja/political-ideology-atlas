@@ -59,7 +59,7 @@
     "assisted-dying": {"value":null,"sources":[],"rationale":""},
     "automate-paid-work": {"value":null,"sources":[],"rationale":""},
     "automation-leaves-most-without-work": {"value":null,"sources":[],"rationale":""},
-    "avoid-deficit-stimulus": {"value":-1,"rationale":"Soucek, a critic of austerity, writes that \"the 1980s neo-liberal offensive was purposefully aimed at replacing the Keynesian structures\" and reports progressives \"defending the Keynesian structures\", which he treats as a gain against the \"neo-liberal fiscal austerity program\".","sources":["s2"]},
+    "avoid-deficit-stimulus": {"value":-1,"sources":["s2"],"rationale":"Soucek criticises the neo-liberal fiscal austerity program and describes Keynesian policy as aimed at balancing the overall economy rather than solely balancing the budgets."},
     "ban-alcohol-sales": {"value":null,"sources":[],"rationale":""},
     "ban-cartels": {"value":null,"sources":[],"rationale":""},
     "ban-cattle-slaughter": {"value":null,"sources":[],"rationale":""},
@@ -133,7 +133,7 @@
     "cut-consumption-tax": {"value":null,"sources":[],"rationale":""},
     "death-penalty": {"value":null,"sources":[],"rationale":""},
     "decent-living-guarantee": {"value":1,"rationale":"Soucek regrets that \"the state itself has relinquished its capacity to provide for him/her basic social security\", which implies the state should guarantee basic security.","sources":["s2"]},
-    "decide-locally": {"value":1,"rationale":"Murray says full employment \"cannot be delivered from Westminster alone\" and that where operations are over-centralised \"production should be decentralised\".","sources":["s1"]},
+    "decide-locally": {"value":0,"sources":["s1"],"rationale":"Murray calls for decentralised production and local plans, but also says a National Enterprise Board is needed and that national company and sectoral plans are the most urgent task."},
     "defeat-communism": {"value":null,"sources":[],"rationale":""},
     "defeat-own-government-war": {"value":null,"sources":[],"rationale":""},
     "defend-planned-state": {"value":null,"sources":[],"rationale":""},
@@ -316,7 +316,7 @@
     "markets-allocate-better": {"value":null,"sources":[],"rationale":""},
     "martyrs-honoured": {"value":null,"sources":[],"rationale":""},
     "mass-culture-pacifies": {"value":null,"sources":[],"rationale":""},
-    "material-conditions-drive-history": {"value":1,"rationale":"Murray argues that the shift from Fordism to post-Fordism is \"a deeper change in the production process\" than the post-industrial explanation of growing services, so changes in production are the underlying cause.","sources":["s1"]},
+    "material-conditions-drive-history": {"value":0,"sources":["s1"],"rationale":"Murray calls the shift to post-Fordism a deeper change in the production process, but says some of its forms are rooted in popular opposition to Fordism and that 1968 was a cultural as much as an industrial revolt."},
     "material-over-identity": {"value":null,"sources":[],"rationale":""},
     "maximum-personal-income": {"value":null,"sources":[],"rationale":""},
     "means-match-ends": {"value":null,"sources":[],"rationale":""},
@@ -462,7 +462,7 @@
     "racial-segregation-law": {"value":null,"sources":[],"rationale":""},
     "racial-superiority": {"value":null,"sources":[],"rationale":""},
     "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
-    "raise-minimum-wage": {"value":1,"rationale":"Murray argues government should \"put a floor under the labour market, and remove the discriminations faced by the low paid\".","sources":["s1"]},
+    "raise-minimum-wage": {"value":null,"sources":[],"rationale":""},
     "reason-over-faith": {"value":null,"sources":[],"rationale":""},
     "recall-officials": {"value":null,"sources":[],"rationale":""},
     "recallable-delegates": {"value":null,"sources":[],"rationale":""},
@@ -665,6 +665,16 @@
     {
       "title": "Post-Fordism and Social Form: A Marxist Debate on the Post-Fordist State",
       "url": "https://archive.org/details/postfordismsocia0000unse"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 19,
+      "changed": 3,
+      "nulled": 1
     }
   ]
 }
