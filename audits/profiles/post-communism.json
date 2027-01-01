@@ -8,12 +8,6 @@
   ],
   "sources": [
     {
-      "id": "s1",
-      "kind": "reference",
-      "title": "Post-communism (Wikipedia)",
-      "url": "https://en.wikipedia.org/wiki/Post-communism"
-    },
-    {
       "id": "s6",
       "kind": "scholarly",
       "title": "Post-Communism",
@@ -87,7 +81,7 @@
     "capitalism-progressive": {"value":null,"rationale":"","sources":[]},
     "censor-art-for-virtue": {"value":null,"rationale":"","sources":[]},
     "central-bank-independence": {"value":null,"rationale":"","sources":[]},
-    "central-planning": {"value":-2,"rationale":"Holmes (s6, ch.8, file line ~13229): the danger of a return to a command economy was treated as a threat; ch.1 (line ~1954) names a marketized, largely privately owned economy as the end in place of a centrally planned, state-owned one.","sources":["s6"]},
+    "central-planning": {"value":-1,"sources":["s6"],"rationale":"Holmes reports that many post-communist politicians believed a predominantly privately owned economy would perform better than a state-owned one, and treated a return to a command economy as a danger. That leans against central planning, but he does not say planning cannot outperform markets, so -1 rather than -2."},
     "change-traditions-that-no-longer-suit": {"value":null,"rationale":"","sources":[]},
     "character-from-environment": {"value":null,"rationale":"","sources":[]},
     "charity-over-state-aid": {"value":null,"rationale":"","sources":[]},
@@ -657,5 +651,15 @@
       "note": "Argues ideology is one dimension of post-communism; the abstract is open access"
     }
   ],
-  "summary": "Post-communism names the period of transition after communist power ended in 1989-91. Holmes (s6) states there is no distinctive ideology of post-communism, but records what the post-communist states aimed for: a multiparty system, a marketized and largely privately owned economy, rejection of the communist power system and of external domination. The answers record only these stated aims and the premises Holmes draws from them."
+  "summary": "Post-communism names the period of transition after communist power ended in 1989-91. Holmes (s6) states there is no distinctive ideology of post-communism, but records what the post-communist states aimed for: a multiparty system, a marketized and largely privately owned economy, rejection of the communist power system and of external domination. The answers record only these stated aims and the premises Holmes draws from them.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 1,
+      "nulled": 0
+    }
+  ]
 }
