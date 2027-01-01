@@ -121,7 +121,7 @@
     "competition-drives-progress": {"value":null,"sources":[],"rationale":""},
     "confederal-coordination": {"value":null,"sources":[],"rationale":""},
     "conscription": {"value":null,"sources":[],"rationale":""},
-    "consent-of-governed": {"value":1,"rationale":"López says that in the 'republican' view the democratic will of Catalan citizens is the 'principal principio de legitimación' of self-determination, while the 'nationalist' view grounds it in national character, so the sources ground legitimacy in the people's will rather than rejecting consent.","sources":["s13"]},
+    "consent-of-governed": {"value":1,"sources":["s13"],"rationale":"The republican view makes democratic will the principal principle legitimating Catalonia's self-determination, and the derecho a decidir view, which much of the movement publicly held, says no major collective decision can lie outside democratic will. The nationalist view grounds self-determination in national character instead."},
     "constituent-assembly": {"value":null,"sources":[],"rationale":""},
     "constitution-recognises-indigenous-nations": {"value":null,"sources":[],"rationale":""},
     "constitutional-jury-trial": {"value":null,"sources":[],"rationale":""},
@@ -356,7 +356,7 @@
     "national-mission": {"value":null,"sources":[],"rationale":""},
     "national-rebirth": {"value":null,"sources":[],"rationale":""},
     "national-resource-control": {"value":null,"sources":[],"rationale":""},
-    "national-self-determination": {"value":1,"rationale":"The sources state the right to decide for Catalonia's own people, not as a general principle: López's nationalist view claims 'the right to self-determination' for Catalonia (s13), and Guibernau describes 'the right of Catalan citizens' to decide their future (s8); the universal wording is not stated.","sources":["s8","s13"]},
+    "national-self-determination": {"value":1,"sources":["s13","s8"],"rationale":"The movement's derecho a decidir view holds that a political community cannot be kept within a state against its will, and that independence may follow negotiation. The nationalist view claims the right to self-determination for the Catalan nation, which is the movement's own case."},
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
     "natural-rulers": {"value":null,"sources":[],"rationale":""},
     "nature-as-capital": {"value":null,"sources":[],"rationale":""},
@@ -694,6 +694,14 @@
       "reviewer": "claude-sonnet-5-5",
       "reviewedAt": "2026-11-20",
       "nulled": 112
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 2,
+      "nulled": 0
     }
   ],
   "aliases": [],
