@@ -88,7 +88,7 @@
     "central-bank-independence": {"value":null,"sources":[],"rationale":""},
     "central-planning": {"value":null,"sources":[],"rationale":""},
     "change-traditions-that-no-longer-suit": {"value":null,"sources":[],"rationale":""},
-    "character-from-environment": {"value":-2,"rationale":"The Nazi state treated character and capacity as hereditary. Rigg: the Nazis based their racial laws on \"the inherent superiority of the\" Aryans. Ferguson: \"Hereditary Health Courts could order the sterilization of those deemed unfit\".","sources":["s1","s3"]},
+    "character-from-environment": {"value":-2,"sources":["s2","s1"],"rationale":"Snyder has Hitler attribute peoples' capacities to their race ('Stronger races should have better guns, better radios, and better health'), and Rigg gives the racial laws' basis as the inherent superiority of the Aryans. Both put innate racial nature ahead of environment; neither speaks to character directly."},
     "charity-over-state-aid": {"value":null,"sources":[],"rationale":""},
     "church-by-bishops": {"value":null,"sources":[],"rationale":""},
     "citizens-assembly": {"value":null,"sources":[],"rationale":""},
@@ -124,14 +124,14 @@
     "cooperative-communities": {"value":null,"sources":[],"rationale":""},
     "corporate-influence": {"value":null,"sources":[],"rationale":""},
     "corporatist-bargaining": {"value":null,"sources":[],"rationale":""},
-    "correct-racial-injustice": {"value":-2,"rationale":"Ferguson: \"Segregation took myriad forms\" under Nazi rule, and the regime stripped Jews of citizenship (laws \"stripping Jews of their citizenship\"). The sources describe the regime creating and extending racial inequality, not correcting prior injustice.","sources":["s3"]},
+    "correct-racial-injustice": {"value":null,"sources":[],"rationale":""},
     "country-wealth-only-from-land": {"value":null,"sources":[],"rationale":""},
     "courts-bound-by-majority": {"value":null,"sources":[],"rationale":""},
     "creationism-in-schools": {"value":null,"sources":[],"rationale":""},
     "criminalize-genocide-denial": {"value":null,"sources":[],"rationale":""},
     "criminalize-homosexuality": {"value":null,"sources":[],"rationale":""},
     "culture-before-state": {"value":null,"sources":[],"rationale":""},
-    "cultures-equal-different": {"value":-2,"rationale":"Snyder says Hitler \"presented as racial inferiors the largest cultural group in Europe\", the Slavs; the Nazi program ranked peoples by race and did not treat them as equal.","sources":["s2"]},
+    "cultures-equal-different": {"value":-2,"sources":["s2"],"rationale":"Snyder quotes Hitler setting a 'higher people' against 'amorphous masses, which contribute nothing to civilization', and says he presented the Slavs, Europe's largest cultural group, as racial inferiors. The sources rank peoples unequally, not equal."},
     "customary-chiefs-lawmaking": {"value":null,"sources":[],"rationale":""},
     "cut-consumption-tax": {"value":null,"sources":[],"rationale":""},
     "death-penalty": {"value":null,"sources":[],"rationale":""},
@@ -446,7 +446,7 @@
     "punish-blasphemy": {"value":null,"sources":[],"rationale":""},
     "purge-loanwords": {"value":null,"sources":[],"rationale":""},
     "race-based-immigration-restrictions": {"value":null,"sources":[],"rationale":""},
-    "race-social-construct": {"value":-2,"rationale":"Racial categories treated as biologically real and hierarchical. Rigg: the Nazis based their racial laws on \"the inherent superiority of the\" Aryans. Ferguson: Hitler \"seems genuinely to have believed that Jews posed an insidious biological threat to the German Volk\".","sources":["s1","s3"]},
+    "race-social-construct": {"value":-2,"sources":["s2"],"rationale":"Snyder says Hitler's racial struggle was 'supposedly sanctioned by science' and treated as a law 'as certain as the law of gravity', so the regime presented its racial categories as scientific and natural, not as social constructs."},
     "racial-community-economic-control": {"value":1,"rationale":"Snyder describes the economy being reorganised by racial category. \"Some four-fifths of Jewish businesses in Austria were aryanized by the end of 1938.\" The sources document racial economic separation through expropriation, not an explicit principle of community control, so the answer is +1.","sources":["s2"]},
     "racial-franchise": {"value":2,"rationale":"Rigg says \"These laws provided civil rights to those belonging to the Volk\" and German blood, and Ferguson describes \"laws stripping Jews of their citizenship\", so political rights were limited to one ethnic group.","sources":["s1","s3"]},
     "racial-group-interests": {"value":null,"sources":[],"rationale":""},
@@ -678,5 +678,15 @@
       ]
     }
   ],
-  "notes": "No keyFigure: the sources present the racial policy as the Nazi state's programme, not as the thought of one person; Hitler's racial views are documented, but no two quotes from the defining sources name Hitler together with the policy or an alias. No keyWork: Mein Kampf is quoted in s3 (\"Ever since Mein Kampf, Hitler had conceived of the Nazi empire in terms of both murder and resettlement\") but the quotes do not name the racial policy or an alias, so the work is not tied. Statements are answered from s1-s3 only; many statements on economy, liberty, government and religion have no racial-policy content in these sources and are left null. Positions on Holocaust denial, racial-immigration restrictions, minority-language support and religious conversion were searched and not stated, so left null."
+  "notes": "No keyFigure: the sources present the racial policy as the Nazi state's programme, not as the thought of one person; Hitler's racial views are documented, but no two quotes from the defining sources name Hitler together with the policy or an alias. No keyWork: Mein Kampf is quoted in s3 (\"Ever since Mein Kampf, Hitler had conceived of the Nazi empire in terms of both murder and resettlement\") but the quotes do not name the racial policy or an alias, so the work is not tied. Statements are answered from s1-s3 only; many statements on economy, liberty, government and religion have no racial-policy content in these sources and are left null. Positions on Holocaust denial, racial-immigration restrictions, minority-language support and religious conversion were searched and not stated, so left null.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 40,
+      "changed": 3,
+      "nulled": 1
+    }
+  ]
 }
