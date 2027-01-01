@@ -142,11 +142,11 @@
     "discourage-race-mixing": {"value":null,"rationale":"","sources":[]},
     "disparate-impact-discrimination": {"value":null,"rationale":"","sources":[]},
     "disputed-territory-plebiscite": {"value":null,"rationale":"","sources":[]},
-    "distinct-gender-roles": {"value":-1,"rationale":"The Ekklesia wiki says egalitarians deny that any differences related to gender call for strictly prescribed roles, and that roles in the church and home are gift-based rather than gender-based. It also affirms that God made men and women to complement one another, and the law itself is not addressed, so this is -1.","sources":["s11"]},
+    "distinct-gender-roles": {"value":null,"sources":[],"rationale":""},
     "distribute-by-need": {"value":null,"rationale":"","sources":[]},
     "distribution-by-process": {"value":null,"rationale":"","sources":[]},
     "diversity-weakens-cohesion": {"value":null,"rationale":"","sources":[]},
-    "divine-source-of-authority": {"value":1,"rationale":"The Ekklesia wiki says God calls believers to roles and ministries in the church without regard to gender and that male headship is not biblically ordained in the home or the church; it does not address authority in general, so this is only +1.","sources":["s11"]},
+    "divine-source-of-authority": {"value":null,"sources":[],"rationale":""},
     "divinely-chosen-superior-people": {"value":null,"rationale":"","sources":[]},
     "domestic-violence-symmetry": {"value":null,"rationale":"","sources":[]},
     "dominated-front": {"value":null,"rationale":"","sources":[]},
@@ -570,7 +570,7 @@
     "totalitarianisms-equivalent": {"value":null,"rationale":"","sources":[]},
     "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
-    "traditional-family": {"value":-1,"rationale":"The Ekklesia wiki says egalitarians advocate mutual submission within marriage and reject male headship in the home, which rejects a hierarchical household pattern; it does not address family as the foundation of society, so this is -1.","sources":["s11"]},
+    "traditional-family": {"value":null,"sources":[],"rationale":""},
     "treaties-binding": {"value":null,"rationale":"","sources":[]},
     "troops-home-from-abroad": {"value":null,"rationale":"","sources":[]},
     "turn-back-illegal-migrants": {"value":null,"rationale":"","sources":[]},
@@ -642,6 +642,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 3,
+      "changed": 0,
+      "nulled": 3
     }
   ],
   "passes": [
