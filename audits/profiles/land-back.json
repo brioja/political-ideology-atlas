@@ -168,7 +168,7 @@
     "destroy-worshipped-objects": {"value":null,"sources":[],"rationale":""},
     "diaspora-return-right": {"value":1,"rationale":"NDN's position paper links the Right of Return to Palestinians: \"We recognize the Palestinians as an Indigenous People with an Indigenous connection and right to their ancestral land\" (s7). The manifesto says \"LANDBACK is the Right of Return.\" (s4). Value +1 because the sources state this as a tenet of the network rather than of the Red Paper.","sources":["s7","s4"]},
     "dictatorship-of-proletariat": {"value":null,"sources":[],"rationale":""},
-    "direct-action": {"value":1,"rationale":"The LANDBACK manifesto says \"We believe in the power of dissent and direct action\" (s4). It does not say direct action should replace electoral politics, so the value is +1.","sources":["s4"]},
+    "direct-action": {"value":null,"sources":[],"rationale":""},
     "direct-election-head-of-state": {"value":null,"sources":[],"rationale":""},
     "direct-votes": {"value":null,"sources":[],"rationale":""},
     "discourage-race-mixing": {"value":null,"sources":[],"rationale":""},
@@ -281,7 +281,7 @@
     "independent-unions": {"value":null,"sources":[],"rationale":""},
     "indigenous-internal-justice": {"value":1,"rationale":"The Red Paper argues that \"Indigenous legal orders embody critical knowledge\" and calls for the reconstitution of Indigenous law and governance (s1). It does not address internal dispute settlement specifically, so the value is +1.","sources":["s1"]},
     "indigenous-land-authority": {"value":2,"rationale":"The Red Paper says \"Each of these enactments performs a denial of Indigenous authority over their lands and waters\" (s1). The Yellowhead project says \"The project of land back is about reclaiming Indigenous jurisdiction\" (s2). LANDBACK's manifesto says it will \"advance the return of land to Indigenous stewardship and governance\" (s4).","sources":["s1","s2","s4"]},
-    "indigenous-political-leadership": {"value":1,"rationale":"The Red Paper defines reclamation as \"an assertion of jurisdiction beyond reserve boundaries\" (s1). The sources state jurisdiction over land and resources; they do not address political leadership over settlers' descendants directly, so the value is +1.","sources":["s1"]},
+    "indigenous-political-leadership": {"value":null,"sources":[],"rationale":""},
     "indirect-election": {"value":null,"sources":[],"rationale":""},
     "individual-pension-accounts": {"value":null,"sources":[],"rationale":""},
     "individual-rights-only": {"value":-2,"rationale":"LANDBACK says \"We are Indigenous Peoples asserting our inherent rights to self-determination, sovereignty, and survival\" (s4). The Red Paper defines consent as \"CONSENT – collective decision made by the rights holders\" (s1). Both treat collectives as rights-holders, which the statement denies.","sources":["s4","s1"]},
@@ -564,7 +564,7 @@
     "single-official-language": {"value":null,"sources":[],"rationale":""},
     "single-unit-for-people": {"value":null,"sources":[],"rationale":""},
     "slavery-not-civil-war-cause": {"value":null,"sources":[],"rationale":""},
-    "slavery-reparations": {"value":1,"rationale":"The LANDBACK manifesto says \"We believe in reparations for our Black relatives and communities harmed by imperialism and racial capitalism\" (s4). It does not specify government compensation of the descendants of enslaved people, so the value is +1.","sources":["s4"]},
+    "slavery-reparations": {"value":null,"sources":[],"rationale":""},
     "small-step-social-reform": {"value":null,"sources":[],"rationale":""},
     "smash-state-machine": {"value":null,"sources":[],"rationale":""},
     "social-market-economy": {"value":null,"sources":[],"rationale":""},
@@ -741,5 +741,15 @@
       ]
     }
   ],
-  "notes": "Method: all 614 statements were listed by theme, and the saved sources (s1-s7) were searched by keyword for the themes they speak to (Indigenous authority, consent, reparations, abolition, Right of Return, women, governance, property and resources, capitalism, direct action, culture, climate, treaties, apologies, genocide). Answers were written where a source states a position. Statements the sources do not address were left unanswered (null) without a per-statement search; the economy, tenure and most government and world statements fall in that group. Left null, with reasons: jewish-state-israel and no-land-for-peace (s7's Israel statements are a persuasive campaign piece, not LANDBACK's own tenets); national-self-determination (the sources speak of jurisdiction, not a state of its own); apologise-for-past-wrongs (no passage); colonial-treaties-void and treaties-binding (no passage on treaty change or consent to change); drastic-climate-action; restrict-indigenous-settlement; property-fundamental, homestead-ownership, land-use-tenure, cooperative-communities, resources-common-ownership, national-resource-control. missingStatements: none listed. Consent for development on Indigenous lands is captured loosely by minority-veto and consent-of-governed. The Puerto Rico self-published book (ideology-books/land-back, Anara Nitaino) was looked at and not used as a source: it is not a defining source for the movement. Scholarly leads (Pieratos et al. 2021; Scobie et al. 2024) could not be read in full; they are recorded in notFound. The Native Governance Center voluntary land tax (a lead from Wikipedia) was not retrieved and is not used."
+  "notes": "Method: all 614 statements were listed by theme, and the saved sources (s1-s7) were searched by keyword for the themes they speak to (Indigenous authority, consent, reparations, abolition, Right of Return, women, governance, property and resources, capitalism, direct action, culture, climate, treaties, apologies, genocide). Answers were written where a source states a position. Statements the sources do not address were left unanswered (null) without a per-statement search; the economy, tenure and most government and world statements fall in that group. Left null, with reasons: jewish-state-israel and no-land-for-peace (s7's Israel statements are a persuasive campaign piece, not LANDBACK's own tenets); national-self-determination (the sources speak of jurisdiction, not a state of its own); apologise-for-past-wrongs (no passage); colonial-treaties-void and treaties-binding (no passage on treaty change or consent to change); drastic-climate-action; restrict-indigenous-settlement; property-fundamental, homestead-ownership, land-use-tenure, cooperative-communities, resources-common-ownership, national-resource-control. missingStatements: none listed. Consent for development on Indigenous lands is captured loosely by minority-veto and consent-of-governed. The Puerto Rico self-published book (ideology-books/land-back, Anara Nitaino) was looked at and not used as a source: it is not a defining source for the movement. Scholarly leads (Pieratos et al. 2021; Scobie et al. 2024) could not be read in full; they are recorded in notFound. The Native Governance Center voluntary land tax (a lead from Wikipedia) was not retrieved and is not used.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 28,
+      "changed": 0,
+      "nulled": 3
+    }
+  ]
 }
