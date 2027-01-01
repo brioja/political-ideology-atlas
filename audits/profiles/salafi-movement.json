@@ -27,14 +27,6 @@
       "author": "Yasir Qadhi",
       "url": "https://muslimmatters.org/2014/04/22/on-salafi-islam-dr-yasir-qadhi/",
       "usedFor": "A scholar's account of Salafi tenets, points of contention among Salafi groups, and its figures"
-    },
-    {
-      "id": "s6",
-      "kind": "scholarly",
-      "title": "The Salafi Movement in Jordan (International Journal of Middle East Studies 32, 2000)",
-      "author": "Quintan Wiktorowicz",
-      "url": "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/C763F65FD7345CD969D3737F55087925/S0020743800021097a.pdf/the-salafi-movement-in-jordan.pdf",
-      "usedFor": "Jordanian Salafis: rejection of formal organizations, non-participation in the system, the jihadi trend"
     }
   ],
   "answers": {
@@ -92,7 +84,7 @@
     "censor-art-for-virtue": {"value":null,"sources":[],"rationale":""},
     "central-bank-independence": {"value":null,"sources":[],"rationale":""},
     "central-planning": {"value":null,"sources":[],"rationale":""},
-    "change-traditions-that-no-longer-suit": {"value":-1,"rationale":"Wiktorowicz says \"any belief or action not enjoined by the Qur’an or the Prophet is an innovation (bid‘a) that threatens tawhid\" and that \"the sources either sanction or prohibit particular beliefs, choices, and behavior\"; the sources, not present-day people, settle which practices stay.","sources":["s1"]},
+    "change-traditions-that-no-longer-suit": {"value":-2,"sources":["s1"],"rationale":"Wiktorowicz says any belief or action not enjoined by the Qur’an or the Prophet is an innovation that threatens tawhid, and that the sources either sanction or prohibit particular beliefs, choices and behaviour."},
     "character-from-environment": {"value":null,"sources":[],"rationale":""},
     "charity-over-state-aid": {"value":null,"sources":[],"rationale":""},
     "church-by-bishops": {"value":null,"sources":[],"rationale":""},
@@ -100,7 +92,7 @@
     "citizenship-by-descent": {"value":null,"sources":[],"rationale":""},
     "civil-disobedience-accept-penalty": {"value":null,"sources":[],"rationale":""},
     "civil-marriage": {"value":null,"sources":[],"rationale":""},
-    "civilians-legitimate-targets": {"value":-2,"rationale":"Wiktorowicz: \"all Salafi groups agree that Islam prohibits purposely targeting and killing noncombatants\" (within this scope; the jihadi strand is excluded).","sources":["s1"]},
+    "civilians-legitimate-targets": {"value":-2,"sources":["s1"],"rationale":"Wiktorowicz says all Salafi groups agree that Islam prohibits purposely targeting and killing noncombatants, and that the contextual dispute is over whether particular civilians count as noncombatants; he also says Muslims may respond in kind when the enemy purposely attacks Muslim civilians."},
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
     "civilizing-tutelage": {"value":null,"sources":[],"rationale":""},
     "class-collaboration": {"value":null,"sources":[],"rationale":""},
@@ -272,7 +264,7 @@
     "individual-rights-only": {"value":null,"sources":[],"rationale":""},
     "industrial-civilization-disaster": {"value":null,"sources":[],"rationale":""},
     "industrial-unions": {"value":null,"sources":[],"rationale":""},
-    "informal-organisation": {"value":1,"rationale":"Jordanian Salafis \"reject formal organizations as a mechanism of mobilization\" and \"turn to the social networks\" which \"ful˜ll the same functions as formal organizations\"; the source describes Jordan, not the whole movement.","sources":["s6"]},
+    "informal-organisation": {"value":null,"sources":[],"rationale":""},
     "initiating-nondefensive-force-unjustified": {"value":null,"sources":[],"rationale":""},
     "institutions-fit-civilization": {"value":null,"sources":[],"rationale":""},
     "interest-free-mutual-credit": {"value":null,"sources":[],"rationale":""},
@@ -609,7 +601,7 @@
     "unjust-law-not-binding": {"value":null,"sources":[],"rationale":""},
     "unlimited-reelection": {"value":null,"sources":[],"rationale":""},
     "unpaid-domestic-work-exploitation": {"value":null,"sources":[],"rationale":""},
-    "unreligious-rulers-fought": {"value":-2,"rationale":"Qadhi: Ibn Baz and Albani held a ruler judging by secular law is still a believer, and mainstream Saudi Salafis are loyal to rulers; Wiktorowicz: purists favour propagation, not rebellion, and the politicos \"stop short of declaring revolution\". Jihadi strand is outside this scope.","sources":["s1","s3"]},
+    "unreligious-rulers-fought": {"value":0,"sources":["s3","s1"],"rationale":"Qadhi says some Salafis regard rulers who do not rule by the Sharia as illegitimate, to be contested perhaps by force, and that militarists focus on removing secular rulers from Muslim lands, while Ibn Baz and Albani held that such a ruler is still a believer; Wiktorowicz says the purists never launched revolutions against rulers and the politicos stop short of declaring revolution."},
     "vanguard-party": {"value":null,"sources":[],"rationale":""},
     "voluntary-union-payments-at-work": {"value":null,"sources":[],"rationale":""},
     "vote-at-sixteen": {"value":null,"sources":[],"rationale":""},
@@ -709,6 +701,16 @@
         }
       ],
       "addedAs": "reason-over-faith"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 16,
+      "changed": 3,
+      "nulled": 1
     }
   ]
 }
