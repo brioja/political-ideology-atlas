@@ -40,14 +40,6 @@
       "usedFor": "Chapters 2, 4, 5 and 8, read in full text: the definition of Cypriotism, its treatment of Turkish Cypriots as a political community of equal stature, and its case for bi-communal federation with entrenched communal autonomy and rejection of majoritarianism, from Cypriotist magazines and a blog 1999-2020 (Greek Cypriot left and anti-authoritarian circles)."
     },
     {
-      "id": "s7",
-      "kind": "scholarly",
-      "title": "Book review of Moudouros, Claiming the Homeland: the Turkish Cypriot Opposition 1964-2004, The Cyprus Review 35(2)",
-      "author": "Virginia Balafouta, The Cyprus Review",
-      "url": "https://cyprusreview.org/index.php/cr/article/download/1003/780/1513",
-      "usedFor": "The Turkish Cypriot opposition's Cypriotness: independence from Turkey, opposition to the 1983 declaration, support for a federal solution as a guarantee of the Turkish Cypriot community's identity and autonomy."
-    },
-    {
       "id": "s8",
       "kind": "scholarly",
       "title": "On divisionism and cypriotism: The civic languages of the Cyprus Problem (GreeSE Paper 170)",
@@ -150,7 +142,7 @@
     "corporatist-bargaining": {"value":null,"sources":[],"rationale":""},
     "correct-racial-injustice": {"value":null,"sources":[],"rationale":""},
     "country-wealth-only-from-land": {"value":null,"sources":[],"rationale":""},
-    "courts-bound-by-majority": {"value":-1,"rationale":"The thesis reports that Cypriotist positions reject majoritarian rule: the federal model is presented as desirable in itself, \"a position founded upon a general rejection of majoritarian modes of governance\". The statement concerns liberal democracy in general, which the thesis does not address, so the value is -1.","sources":["s2"]},
+    "courts-bound-by-majority": {"value":-2,"sources":["s2"],"rationale":"The thesis states that Cypriotist discourse rejects majoritarianism absolutely and holds majoritarian rule to be inherently racist, with entrenched communal political equality as the alternative. That is a forceful rejection of the statement's claim that constraints on the majority should not exist, so the value is -2."},
     "creationism-in-schools": {"value":null,"sources":[],"rationale":""},
     "criminalize-genocide-denial": {"value":null,"sources":[],"rationale":""},
     "criminalize-homosexuality": {"value":null,"sources":[],"rationale":""},
@@ -314,7 +306,7 @@
     "land-redistribution": {"value":null,"sources":[],"rationale":""},
     "land-use-tenure": {"value":null,"sources":[],"rationale":""},
     "land-value-tax": {"value":null,"sources":[],"rationale":""},
-    "language-defines-nation": {"value":-2,"rationale":"Cypriotism holds that Greek- and Turkish-speaking Cypriots are one Cypriot people and that Cyprus is not culturally part of either motherland nation, which denies that a shared language makes a nation across borders.","sources":["s1","s2"]},
+    "language-defines-nation": {"value":-1,"sources":["s2"],"rationale":"The thesis ties Cypriot identity to the island's territory and uses linguistic difference, the distinct Cypriot Greek variety, to mark Cyprus as autonomous from Greece. It does not state whether a shared language is sufficient, so the value is -1 rather than -2."},
     "laws-from-scripture": {"value":null,"sources":[],"rationale":""},
     "leader-cult": {"value":null,"sources":[],"rationale":""},
     "left-right-obsolete": {"value":null,"sources":[],"rationale":""},
@@ -365,7 +357,7 @@
     "mutual-intelligibility-defines-language": {"value":null,"sources":[],"rationale":""},
     "nation-first": {"value":null,"sources":[],"rationale":""},
     "national-church-status": {"value":null,"sources":[],"rationale":""},
-    "national-cultural-autonomy": {"value":2,"rationale":"Cypriotist writers present federation as giving each community cultural autonomy inside one state, and the movement rejects partition into separate states, which is the arrangement the statement describes.","sources":["s2","s7"]},
+    "national-cultural-autonomy": {"value":2,"sources":["s2"],"rationale":"The thesis states that the federal model provides cultural autonomy for each community inside one state, and that Cypriotism opposes partition. The source previously cited for this answer, a review of a book on the Turkish Cypriot opposition, names Cypriotness and not Cypriotism, so the answer no longer cites it."},
     "national-law-over-international": {"value":null,"sources":[],"rationale":""},
     "national-mission": {"value":null,"sources":[],"rationale":""},
     "national-rebirth": {"value":null,"sources":[],"rationale":""},
@@ -618,7 +610,7 @@
     "troops-home-from-abroad": {"value":null,"sources":[],"rationale":""},
     "turn-back-illegal-migrants": {"value":null,"sources":[],"rationale":""},
     "unbreakable-encryption": {"value":null,"sources":[],"rationale":""},
-    "unbroken-national-continuity": {"value":-1,"rationale":"Cypriotist narration contests the claim of a trans-historical national identity of the island and sees Cyprus as a historically heterogeneous cultural space, though it does not rule out continuity for a Cypriot identity as such.","sources":["s1","s2"]},
+    "unbroken-national-continuity": {"value":0,"sources":["s2"],"rationale":"The thesis says Cypriotism disputes the Greek Cypriot claim of uninterrupted Hellenic continuity from antiquity, and also presents a 6000-year autochthonous Cypriot history preceding Greek colonisation, so the record leans both ways and the value is 0."},
     "uniform-civil-code": {"value":null,"sources":[],"rationale":""},
     "uniformed-youth": {"value":null,"sources":[],"rationale":""},
     "unions-good": {"value":null,"sources":[],"rationale":""},
@@ -720,6 +712,16 @@
           "where": "s1 Mavratsas 1998 passage, lines 422-424"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 6,
+      "changed": 4,
+      "nulled": 0
     }
   ]
 }
