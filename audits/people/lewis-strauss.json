@@ -197,7 +197,7 @@
     "existential-risk-priority": {"value":null,"sources":[],"rationale":""},
     "exit-over-voice": {"value":null,"sources":[],"rationale":""},
     "expand-fossil-fuels": {"value":null,"sources":[],"rationale":""},
-    "expand-nuclear": {"value":1,"rationale":"As AEC chairman Strauss pushed nuclear power plants, but through private industry: Hewlett and Holl write that in 1957 he set out \"to entice private industry into\" building and operating them, and that \"Strauss had in effect rejected all appeals for federal leadership and subsidy in building a nuclear power industry in the United States.\"","sources":["s1"]},
+    "expand-nuclear": {"value":0,"sources":["s1"],"rationale":"The record points both ways: government-funded demonstration reactor projects were authorized under the Commission, while Strauss rejected federal subsidy for building a commercial nuclear power industry and kept government out of commercial reactor development after Shippingport. A mixed record is 0."},
     "experts-over-public": {"value":null,"sources":[],"rationale":""},
     "extrajudicial-killing": {"value":null,"sources":[],"rationale":""},
     "family-wage": {"value":null,"sources":[],"rationale":""},
@@ -336,7 +336,7 @@
     "minority-territorial-autonomy": {"value":null,"sources":[],"rationale":""},
     "minority-veto": {"value":null,"sources":[],"rationale":""},
     "mixed-constitution": {"value":null,"sources":[],"rationale":""},
-    "mixed-public-service-providers": {"value":1,"rationale":"As AEC chairman Strauss backed the Dixon-Yates arrangement, a contract with a private utility group \"to supply 600,000 kilowatts of power in the Memphis, Tennessee, area\" to meet TVA requirements; Hewlett and Holl say Strauss alone among the commissioners saw TVA as a threat to private enterprise.","sources":["s1"]},
+    "mixed-public-service-providers": {"value":null,"sources":[],"rationale":""},
     "monarchy-legitimate": {"value":null,"sources":[],"rationale":""},
     "money-backed-by-precious-metals": {"value":null,"sources":[],"rationale":""},
     "moral-incentives": {"value":null,"sources":[],"rationale":""},
@@ -385,7 +385,7 @@
     "online-anonymity": {"value":null,"sources":[],"rationale":""},
     "online-participation": {"value":null,"sources":[],"rationale":""},
     "open-borders": {"value":null,"sources":[],"rationale":""},
-    "open-government-data": {"value":-1,"rationale":"On atomic-energy records only, Hewlett and Holl record Strauss's opposition to publishing: the Commission released an isotope report \"over Strauss's objection in 1949,\" and \"Strauss also opposed releasing an unclassified report on the Commission's reactor development program to the Joint\" Committee.","sources":["s1"]},
+    "open-government-data": {"value":null,"sources":[],"rationale":""},
     "open-lgbt-military-service": {"value":null,"sources":[],"rationale":""},
     "opposition-only-legal-channels": {"value":null,"sources":[],"rationale":""},
     "organic-representation": {"value":null,"sources":[],"rationale":""},
@@ -445,10 +445,10 @@
     "property-serves-common-good": {"value":null,"sources":[],"rationale":""},
     "proportional-representation": {"value":null,"sources":[],"rationale":""},
     "protect-kin-minorities": {"value":null,"sources":[],"rationale":""},
-    "public-access-to-information": {"value":-1,"rationale":"Mixed record, leaning against: Hewlett and Holl record Strauss's opposition to declassification (\"the unyielding opposition of Strauss\" to declassifying fusion work in 1956) and to releasing an unclassified reactor report; but he also \"insisted, the Commission simply had to be responsive to requests from the press for authoritative information on fallout hazards,\" \"within security limits.\"","sources":["s1"]},
+    "public-access-to-information": {"value":-1,"sources":["s1"],"rationale":"Hewlett and Holl record Strauss opposing public release of Commission information: he resisted declassifying fusion research in 1956 and an isotope report was released over his objection in 1949. The press-responsiveness passage concerns the Commission's duty to inform the press, not a legal right of access, so it is left out."},
     "public-money-creation": {"value":null,"sources":[],"rationale":""},
     "public-natural-resources": {"value":null,"sources":[],"rationale":""},
-    "public-ownership": {"value":-1,"rationale":"Hewlett and Holl say that in 1957 Strauss \"stood almost alone in his dogmatic fight for a private power industry\", against public ownership of electric power; the source concerns power only, not major industries generally.","sources":["s1"]},
+    "public-ownership": {"value":null,"sources":[],"rationale":""},
     "public-service-media": {"value":null,"sources":[],"rationale":""},
     "publish-international-agreements": {"value":null,"sources":[],"rationale":""},
     "punish-blasphemy": {"value":null,"sources":[],"rationale":""},
@@ -572,7 +572,7 @@
     "space-expansion": {"value":null,"sources":[],"rationale":""},
     "spiritual-nature": {"value":null,"sources":[],"rationale":""},
     "state-arms-monopoly": {"value":null,"sources":[],"rationale":""},
-    "state-as-business": {"value":1,"rationale":"Hewlett and Holl quote Strauss on running the agency: \"The Atomic Energy Commission was run like a business, Strauss insisted.\" This is about the AEC only.","sources":["s1"]},
+    "state-as-business": {"value":null,"sources":[],"rationale":""},
     "state-class-instrument": {"value":null,"sources":[],"rationale":""},
     "state-directs-investment": {"value":null,"sources":[],"rationale":""},
     "state-finances-worker-businesses": {"value":null,"sources":[],"rationale":""},
@@ -715,6 +715,16 @@
     {
       "file": "archive-org-details-mendecisions0000lewi.txt",
       "reason": "archive.org item page for Men and Decisions; catalog boilerplate only, no text."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 7,
+      "changed": 2,
+      "nulled": 4
     }
   ]
 }
