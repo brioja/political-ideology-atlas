@@ -89,7 +89,7 @@
     "anonymous-payments": {"value":null,"sources":[],"rationale":""},
     "antifascism-founding-value": {"value":null,"sources":[],"rationale":""},
     "apologise-for-past-wrongs": {"value":null,"sources":[],"rationale":""},
-    "apostasy-punishable": {"value":-1,"rationale":"Rousseau says \"Each man may have, over and above, what opinions he pleases\" and that these are not the sovereign's business; only public pretence of the civil dogmas is punished.","sources":["s2"]},
+    "apostasy-punishable": {"value":0,"sources":["s2"],"rationale":"Rousseau leaves opinions beyond the civil dogmas free, but banishes whoever does not believe the civil profession and puts to death whoever publicly behaves as if he does not believe it. The passages lean opposite ways on whether leaving a religion is punishable, so the answer is a middle."},
     "arbitrator-settles-disputes": {"value":null,"sources":[],"rationale":""},
     "arm-foreign-insurgents": {"value":null,"sources":[],"rationale":""},
     "armed-group-creates-revolution": {"value":null,"sources":[],"rationale":""},
@@ -463,7 +463,7 @@
     "precautionary-principle": {"value":null,"sources":[],"rationale":""},
     "premarital-sex": {"value":null,"sources":[],"rationale":""},
     "preserve-contested-monuments": {"value":null,"sources":[],"rationale":""},
-    "preserve-national-culture": {"value":1,"rationale":"Bellah says civil religion has \"its own sacred events and sacred places, its own solemn rituals and symbols\", and Moodie says \"This civil religion is grounded in the Afrikaner sacred history\".","sources":["s1","s8"]},
+    "preserve-national-culture": {"value":null,"sources":[],"rationale":""},
     "press-owned-by-wealth": {"value":null,"sources":[],"rationale":""},
     "price-controls-essentials": {"value":null,"sources":[],"rationale":""},
     "price-controls-fight-inflation": {"value":null,"sources":[],"rationale":""},
@@ -489,7 +489,7 @@
     "public-ownership": {"value":null,"sources":[],"rationale":""},
     "public-service-media": {"value":null,"sources":[],"rationale":""},
     "publish-international-agreements": {"value":null,"sources":[],"rationale":""},
-    "punish-blasphemy": {"value":1,"rationale":"Rousseau says that whoever, after publicly recognising the civil dogmas, behaves as if he does not believe them should be \"let him be punished by death\".","sources":["s2"]},
+    "punish-blasphemy": {"value":null,"sources":[],"rationale":""},
     "purge-loanwords": {"value":null,"sources":[],"rationale":""},
     "race-based-immigration-restrictions": {"value":null,"sources":[],"rationale":""},
     "race-social-construct": {"value":null,"sources":[],"rationale":""},
@@ -624,7 +624,7 @@
     "strong-leader": {"value":null,"sources":[],"rationale":""},
     "student-debt-relief": {"value":null,"sources":[],"rationale":""},
     "students-direct-own-learning": {"value":null,"sources":[],"rationale":""},
-    "subordinate-church-to-state": {"value":2,"rationale":"Rousseau's civil religion has \"no pontiff save the prince\", allows \"no priests save the magistrates\", and the sovereign fixes its profession of faith and can banish dissenters.","sources":["s2"]},
+    "subordinate-church-to-state": {"value":0,"sources":["s2","s1"],"rationale":"Rousseau places the priesthood under the magistrates and the sovereign's fixed profession of faith; Bellah describes the American accommodation as keeping churches neither controlling the state nor controlled by it. The two defining strands lean opposite ways, so the answer is a split."},
     "suppress-opposition": {"value":null,"sources":[],"rationale":""},
     "surveillance-ok": {"value":null,"sources":[],"rationale":""},
     "targeted-social-spending": {"value":null,"sources":[],"rationale":""},
@@ -768,6 +768,16 @@
           "where": "Bellah, Civil Religion in America, amacad.org page (saved copy), paragraph on the civil religion's own sacred events"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 13,
+      "changed": 2,
+      "nulled": 2
     }
   ]
 }
