@@ -60,7 +60,7 @@
     "allow-dual-citizenship": {"value":null,"sources":[],"rationale":""},
     "animal-suffering-matters": {"value":null,"sources":[],"rationale":""},
     "animal-use-humane": {"value":null,"sources":[],"rationale":""},
-    "annexed-territory-occupation": {"value":-1,"rationale":"Johnson states \"Conquest gives a title which the Courts of the conqueror cannot deny\", so the doctrine treats conquest as conferring title without consent. The sources do not address consent directly, so -1.","sources":["s2"]},
+    "annexed-territory-occupation": {"value":-1,"sources":["s2"],"rationale":"Johnson says conquest gives a title which the conqueror's courts cannot deny, whatever the original justice of the claim, so it treats conquest as conferring title rather than as unlawful occupation; the court's account is of US courts' treatment of title, not of international law, so -1."},
     "anonymous-payments": {"value":null,"sources":[],"rationale":""},
     "antifascism-founding-value": {"value":null,"sources":[],"rationale":""},
     "apologise-for-past-wrongs": {"value":null,"sources":[],"rationale":""},
@@ -465,7 +465,7 @@
     "racial-oppression-before-sexism": {"value":null,"sources":[],"rationale":""},
     "racial-pride": {"value":null,"sources":[],"rationale":""},
     "racial-segregation-law": {"value":null,"sources":[],"rationale":""},
-    "racial-superiority": {"value":1,"rationale":"Drake says the doctrine \"asserts the inferiority of some humans and the superiority of other humans\"; Johnson says the \"superior genius of Europe might claim an ascendency\". The doctrine grounds this in religion and character, not race, so +1 rather than +2.","sources":["s2","s3"]},
+    "racial-superiority": {"value":1,"sources":["s2","s3"],"rationale":"Johnson says the statutes that treat Indigenous people 'as an inferior race of people' define the nature of Indian title, and cites the superior genius of Europe as the ground for its ascendency; Drake says the doctrine asserts the inferiority of some humans. Grounds are given as both race and character or religion, so +1 rather than +2."},
     "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
     "raise-minimum-wage": {"value":null,"sources":[],"rationale":""},
     "reason-over-faith": {"value":null,"sources":[],"rationale":""},
@@ -764,6 +764,16 @@
           "how": "no matches"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 10,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
