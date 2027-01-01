@@ -339,7 +339,7 @@
     "money-backed-by-precious-metals": {"value":null,"sources":[],"rationale":""},
     "moral-incentives": {"value":null,"sources":[],"rationale":""},
     "morality-needs-religion": {"value":null,"sources":[],"rationale":""},
-    "more-religion-public": {"value":1,"rationale":"Long says the believers' case rests on the claim that \"excluding religion from public participation simply because it is religion discriminates against people of faith\", and that its advocates see the removal of Christmas displays as \"seeking to diminish and discredit the historic place of Christianity in American life and culture\".","sources":["s1"]},
+    "more-religion-public": {"value":1,"sources":["s1","s2"],"rationale":"Long reports the conservative Christian argument that excluding religion from public participation because it is religion discriminates against people of faith, and that believers see militant secularists as seeking to diminish the historic place of Christianity in American life. O'Reilly, a leading proponent, is quoted objecting to getting Christianity and spirituality out of the public square. The rationale's claim about removal of Christmas displays is not in the source; the value stays at agree, as the source supports a general position on religion's public role, not a strong one."},
     "multipolar-world": {"value":null,"sources":[],"rationale":""},
     "municipal-businesses-mixed-economy": {"value":null,"sources":[],"rationale":""},
     "municipal-property": {"value":null,"sources":[],"rationale":""},
@@ -421,7 +421,7 @@
     "precautionary-principle": {"value":null,"sources":[],"rationale":""},
     "premarital-sex": {"value":null,"sources":[],"rationale":""},
     "preserve-contested-monuments": {"value":null,"sources":[],"rationale":""},
-    "preserve-national-culture": {"value":1,"rationale":"Long describes the believers as fighting to \"preserve their way of life, which they often equated with 'traditional' American ways\", which is the nearest the source comes to preserving the national cultural heritage; the statement is broader, so this is a partial match.","sources":["s1"]},
+    "preserve-national-culture": {"value":null,"sources":[],"rationale":""},
     "press-owned-by-wealth": {"value":null,"sources":[],"rationale":""},
     "price-controls-essentials": {"value":null,"sources":[],"rationale":""},
     "price-controls-fight-inflation": {"value":null,"sources":[],"rationale":""},
@@ -484,7 +484,7 @@
     "religious-dress-in-state": {"value":null,"sources":[],"rationale":""},
     "religious-equal-recognition": {"value":null,"sources":[],"rationale":""},
     "religious-exemptions": {"value":null,"sources":[],"rationale":""},
-    "religious-nation": {"value":1,"rationale":"Long names \"a belief in the US as a Christian nation\" as one of the three roots of the War on Christmas claim in her abstract; this is the believers' own view of the national community, not a statement of their normative prescription.","sources":["s1"]},
+    "religious-nation": {"value":null,"sources":[],"rationale":""},
     "religious-offensive-war": {"value":null,"sources":[],"rationale":""},
     "remove-indigenous-peoples": {"value":null,"sources":[],"rationale":""},
     "remove-other-ethnic-groups-from-country": {"value":null,"sources":[],"rationale":""},
@@ -572,7 +572,7 @@
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
     "state-promotes-atheism": {"value":null,"sources":[],"rationale":""},
     "state-strengthens-encirclement": {"value":null,"sources":[],"rationale":""},
-    "state-supports-good-ways-of-life": {"value":1,"rationale":"Long says that conservatives \"see the absence of support as a denigration or exclusion of faith\", and describes liberals as seeing religious belief as \"not entitled to any state support or recognition\"; the believers want the state to give public recognition and support to religion.","sources":["s1"]},
+    "state-supports-good-ways-of-life": {"value":null,"sources":[],"rationale":""},
     "stay-neutral-between-blocs": {"value":null,"sources":[],"rationale":""},
     "strong-leader": {"value":null,"sources":[],"rationale":""},
     "student-debt-relief": {"value":null,"sources":[],"rationale":""},
@@ -720,5 +720,15 @@
     }
   ],
   "missingStatements": [],
-  "notes": "Sections 1 and 2 done: defining sources s1 (Long 2023, scholarly), s2 (TIME 2008), s3 (Johnson 2019, critic). Scope is limited to the US 'War on Christmas' claim as its advocates state it. No key figure is named: Long names Gibson only as author of the key book, and Brimelow's own texts would bring in unrelated anti-immigration views. Key work: Gibson's 2005 book, evidenced by quotes in s1 and s2 that name it. Statements: answered only where s1 speaks to the position (more-religion-public +1, separate-church-state -1); the rest are checked by theme against s1-s3. Colour is a guess from the Christmas imagery."
+  "notes": "Sections 1 and 2 done: defining sources s1 (Long 2023, scholarly), s2 (TIME 2008), s3 (Johnson 2019, critic). Scope is limited to the US 'War on Christmas' claim as its advocates state it. No key figure is named: Long names Gibson only as author of the key book, and Brimelow's own texts would bring in unrelated anti-immigration views. Key work: Gibson's 2005 book, evidenced by quotes in s1 and s2 that name it. Statements: answered only where s1 speaks to the position (more-religion-public +1, separate-church-state -1); the rest are checked by theme against s1-s3. Colour is a guess from the Christmas imagery.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 1,
+      "changed": 1,
+      "nulled": 3
+    }
+  ]
 }
