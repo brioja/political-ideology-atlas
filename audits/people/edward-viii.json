@@ -9,33 +9,7 @@
   "living": false,
   "role": "King of the United Kingdom and Emperor of India (1936); later Duke of Windsor",
   "wikipedia": "https://en.wikipedia.org/wiki/Edward_VIII",
-  "sources": [
-    {
-      "id": "hans",
-      "kind": "primary",
-      "evidence": "action",
-      "title": "Message from the King (Instrument of Abdication) and the Prime Minister's statement, HC Deb 10 December 1936 vol 318 cc2175-97, Historic Hansard",
-      "author": "UK Parliament",
-      "url": "https://api.parliament.uk/historic-hansard/commons/1936/dec/10/members-of-the-house-of-commons",
-      "usedFor": "The King's message and signed Instrument renouncing the Throne for himself and his descendants, and Baldwin's statement that the Government had no option but to reject his proposal of a morganatic marriage."
-    },
-    {
-      "id": "s1",
-      "kind": "scholarly",
-      "evidence": "words",
-      "title": "ABC documentary shows Edward VIII was a racist (British Heritage), quoting his 1920 letters to Freda Dudley Ward",
-      "url": "https://web.archive.org/web/20190918182951/https://britishheritage.com/abc-documentary-shows-edward-viii-was-a-racist",
-      "usedFor": "Press quotation of the Prince of Wales's 1920 letters to Freda Dudley Ward on Indigenous Australians."
-    },
-    {
-      "id": "s2",
-      "kind": "scholarly",
-      "evidence": "action",
-      "title": "\"The King in Wales: Tour of Depressed Areas\" (British Official Wireless report), Otago Daily Times, 21 November 1936, p. 13",
-      "url": "https://paperspast.natlib.govt.nz/newspapers/ODT19361121.2.80",
-      "usedFor": "The King's words at the close of his November 1936 tour of the depressed areas in South Wales, and his visits to unemployed men and to an unemployed-production society."
-    }
-  ],
+  "sources": [],
   "answers": {
     "abolish-armed-forces": {"value":null,"sources":[],"rationale":""},
     "abolish-central-banks": {"value":null,"sources":[],"rationale":""},
@@ -174,7 +148,7 @@
     "domination-women-nature": {"value":null,"sources":[],"rationale":""},
     "drastic-climate-action": {"value":null,"sources":[],"rationale":""},
     "duties-before-rights": {"value":null,"sources":[],"rationale":""},
-    "dynastic-succession": {"value":1,"rationale":"His Instrument of Abdication renounced the Throne for himself and for his descendants and passed it to his brother, as heir by descent.","sources":["hans"]},
+    "dynastic-succession": {"value":null,"sources":[],"rationale":""},
     "economic-freedom": {"value":null,"sources":[],"rationale":""},
     "economic-self-sufficiency": {"value":null,"sources":[],"rationale":""},
     "economy-in-majority-hands": {"value":null,"sources":[],"rationale":""},
@@ -373,7 +347,7 @@
     "no-nuclear-weapons-on-territory": {"value":null,"sources":[],"rationale":""},
     "no-religion-state-schools": {"value":null,"sources":[],"rationale":""},
     "no-transition-to-communism": {"value":null,"sources":[],"rationale":""},
-    "noblesse-oblige": {"value":1,"rationale":"As King in November 1936 he toured the South Wales distressed areas and said he hoped \"to do something to better the lot of these unfortunates\". This is an expressed wish to help the less fortunate, not an explicit statement of a duty.","sources":["s2"]},
+    "noblesse-oblige": {"value":null,"sources":[],"rationale":""},
     "nonpartisan-head-of-state": {"value":null,"sources":[],"rationale":""},
     "occupational-licensing": {"value":null,"sources":[],"rationale":""},
     "office-by-exam": {"value":null,"sources":[],"rationale":""},
@@ -389,7 +363,7 @@
     "organic-representation": {"value":null,"sources":[],"rationale":""},
     "paid-care-work": {"value":null,"sources":[],"rationale":""},
     "parents-choose-intersex-surgery": {"value":null,"sources":[],"rationale":""},
-    "parliament-supreme": {"value":1,"rationale":"On 10 December 1936 he signed the Instrument of Abdication and sent his message to Parliament, giving up the Throne after the Government, with Parliament and the Dominions, rejected his proposal of a morganatic marriage, which Baldwin told the Commons it had no option but to refuse.","sources":["hans"]},
+    "parliament-supreme": {"value":null,"sources":[],"rationale":""},
     "parliamentary-road-socialism": {"value":null,"sources":[],"rationale":""},
     "participatory-democracy": {"value":null,"sources":[],"rationale":""},
     "party-commands-army": {"value":null,"sources":[],"rationale":""},
@@ -458,7 +432,7 @@
     "racial-oppression-before-sexism": {"value":null,"sources":[],"rationale":""},
     "racial-pride": {"value":null,"sources":[],"rationale":""},
     "racial-segregation-law": {"value":null,"sources":[],"rationale":""},
-    "racial-superiority": {"value":1,"rationale":"In letters of 1920 to Freda Dudley Ward, as quoted in press coverage, he wrote of Indigenous Australians: \"They are the lowest known form of human beings and are the nearest thing to monkeys I've ever seen.\" These are words only; no policy record is cited.","sources":["s1"]},
+    "racial-superiority": {"value":null,"sources":[],"rationale":""},
     "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
     "raise-minimum-wage": {"value":null,"sources":[],"rationale":""},
     "reason-over-faith": {"value":null,"sources":[],"rationale":""},
@@ -660,6 +634,14 @@
       "reviewer": "claude-sonnet-5-5",
       "reviewedAt": "2026-11-13",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 0,
+      "changed": 0,
+      "nulled": 4
     }
   ],
   "rules": 8,
