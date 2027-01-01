@@ -222,7 +222,7 @@
     "distinct-gender-roles": {"value":null,"sources":[],"rationale":""},
     "distribute-by-need": {"value":null,"sources":[],"rationale":""},
     "distribution-by-process": {"value":null,"sources":[],"rationale":""},
-    "diversity-weakens-cohesion": {"value":1,"rationale":"Dutton concludes from genetic similarity theory and Putnam's findings that \"the presence of those of a different ethnicity reduces societal trust, as the community is no longer ethnically homogenous\". This is a claim from the book on ethnocentrism, stated as its own argument, and it is not restated in the other defining sources, so it is set at +1.","sources":["s2"]},
+    "diversity-weakens-cohesion": {"value":null,"sources":[],"rationale":""},
     "divine-source-of-authority": {"value":null,"sources":[],"rationale":""},
     "divinely-chosen-superior-people": {"value":-1,"rationale":"Sumner lists the Jews' claim to be \"chosen people\" among the in-group views he calls ethnocentric: \"The Jews divided all mankind into themselves and Gentiles.\" He holds that such claims of group superiority are unfounded: \"Wider knowledge always proves that they are not based on facts. That we are good and others are bad is never true.\"","sources":["s1"]},
     "domestic-violence-symmetry": {"value":null,"sources":[],"rationale":""},
@@ -303,7 +303,7 @@
     "harm-principle": {"value":null,"sources":[],"rationale":""},
     "head-commands-forces": {"value":null,"sources":[],"rationale":""},
     "head-of-state-dissolves-parliament": {"value":null,"sources":[],"rationale":""},
-    "hereditarian-race": {"value":1,"rationale":"Dutton holds that \"differences between humans are significantly genetic\", and on race differences in IQ he endorses Levin's view that it is \"extremely improbable\" that the gap \"would not be at least partly genetic\". He does not say the gap is largely genetic, so the answer is +1 rather than +2.","sources":["s2"]},
+    "hereditarian-race": {"value":null,"sources":[],"rationale":""},
     "heritable-defect-limits": {"value":null,"sources":[],"rationale":""},
     "historical-land-claim": {"value":null,"sources":[],"rationale":""},
     "history-own-civilization": {"value":null,"sources":[],"rationale":""},
@@ -664,7 +664,7 @@
     "unions-good": {"value":null,"sources":[],"rationale":""},
     "unions-run-economy": {"value":null,"sources":[],"rationale":""},
     "universal-healthcare": {"value":null,"sources":[],"rationale":""},
-    "universal-morality": {"value":-1,"rationale":"Sumner holds that \"The goodness or badness of mores consists entirely in their adjustment to the life conditions and the interests of the time and place\"; EBSCO adds that \"these ideas of what is right and wrong, good or bad, can change over time and over cultures\", so no moral standard is shown to hold across all cultures.","sources":["s1","s6"]},
+    "universal-morality": {"value":-2,"sources":["s1"],"rationale":"Sumner states that the goodness or badness of mores consists entirely in their adjustment to the time and place, and that the standards of good and right lie in the mores themselves, so no moral standard is shown to hold across all cultures."},
     "universal-suffrage": {"value":null,"sources":[],"rationale":""},
     "unjust-law-not-binding": {"value":null,"sources":[],"rationale":""},
     "unlimited-reelection": {"value":null,"sources":[],"rationale":""},
@@ -772,6 +772,16 @@
           "quote": "The term \"ethnocentrism\" was introduced in the first decade of the twentieth century by William Graham Sumner in his book, Folkways"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 5,
+      "changed": 1,
+      "nulled": 2
     }
   ]
 }
