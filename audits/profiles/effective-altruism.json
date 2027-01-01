@@ -309,7 +309,7 @@
     "every-country-ready-for-democracy": {"value":null,"sources":[],"rationale":""},
     "evolved-behavioural-sex-differences": {"value":null,"sources":[],"rationale":""},
     "exclude-trans-women-women-only-spaces": {"value":null,"sources":[],"rationale":""},
-    "existential-risk-priority": {"value":1,"rationale":"Longtermism ('improving the long-term future is a key moral priority') and the focus on pandemics and catastrophic AI risk make reducing existential risk a leading cause area, and effective-altruism-linked groups work on policy for it; but the movement is 'not united by any particular solution', and the sources do not call extinction risk the top priority of public policy as such.","sources":["s1","s2","s4","s5"]},
+    "existential-risk-priority": {"value":1,"sources":["s6","s5"],"rationale":"MacAskill's book says that preventing an extinction-level engineered pandemic should be a key priority of our time, and the definition notes that existential-risk organisations work on policy around new technology; 'key' rather than 'top', and not stated as public policy as such, so +1."},
     "exit-over-voice": {"value":null,"sources":[],"rationale":""},
     "expand-fossil-fuels": {"value":null,"sources":[],"rationale":""},
     "expand-nuclear": {"value":null,"sources":[],"rationale":""},
@@ -454,7 +454,7 @@
     "municipal-businesses-mixed-economy": {"value":null,"sources":[],"rationale":""},
     "municipal-property": {"value":null,"sources":[],"rationale":""},
     "mutual-intelligibility-defines-language": {"value":null,"sources":[],"rationale":""},
-    "nation-first": {"value":-1,"rationale":"Impartiality is a defining principle: assisting those who need it most 'without giving extra weight to people or issues solely because they are similar to us or geographically close'; the Stanford Encyclopedia states nationality is not a morally relevant factor. Put in terms of states' interests this goes against national priority, though the sources address individual giving rather than state policy.","sources":["s2","s4"]},
+    "nation-first": {"value":null,"sources":[],"rationale":""},
     "national-church-status": {"value":null,"sources":[],"rationale":""},
     "national-cultural-autonomy": {"value":null,"sources":[],"rationale":""},
     "national-law-over-international": {"value":null,"sources":[],"rationale":""},
@@ -832,6 +832,16 @@
           "where": "The Definition of Effective Altruism, p.3-4, point (3)"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 5,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
