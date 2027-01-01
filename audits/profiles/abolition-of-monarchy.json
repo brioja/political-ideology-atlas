@@ -170,7 +170,7 @@
     "distribute-by-need": {"value":null,"sources":[],"rationale":""},
     "distribution-by-process": {"value":null,"sources":[],"rationale":""},
     "diversity-weakens-cohesion": {"value":null,"sources":[],"rationale":""},
-    "divine-source-of-authority": {"value":-2,"rationale":"The thesis says Plaid's consent-based sovereignty would mean democratic legitimacy derives \"from the people and not from tradition, divine right or hereditary privilege\"; this is the thesis's reading of that party's proposal, and it rejects divine sanction as the source of authority.","sources":["s1"]},
+    "divine-source-of-authority": {"value":-1,"sources":["s1"],"rationale":"The thesis reads the party's consent-based sovereignty as implying legitimacy derives from the people and not from divine right: a conditional reading of one party's proposal, not a general statement on where authority comes from."},
     "divinely-chosen-superior-people": {"value":null,"sources":[],"rationale":""},
     "domestic-violence-symmetry": {"value":null,"sources":[],"rationale":""},
     "dominated-front": {"value":null,"sources":[],"rationale":""},
@@ -377,7 +377,7 @@
     "no-religion-state-schools": {"value":null,"sources":[],"rationale":""},
     "no-transition-to-communism": {"value":null,"sources":[],"rationale":""},
     "noblesse-oblige": {"value":null,"sources":[],"rationale":""},
-    "nonpartisan-head-of-state": {"value":1,"rationale":"The campaign's proposed post is non-partisan: \"these rules would stop them becoming party-political\" (s3), and the head of state would represent \"the nation independently of our politicians\" (s2). This is a design detail of the replacement, so +1 rather than +2.","sources":["s3","s2"]},
+    "nonpartisan-head-of-state": {"value":2,"sources":["s3","s1"],"rationale":"The campaign states it supports a non-partisan head of state who takes no part in political decisions, and the thesis says the office is designed to be impartial: an explicit requirement, not only a design detail."},
     "occupational-licensing": {"value":null,"sources":[],"rationale":""},
     "office-by-exam": {"value":null,"sources":[],"rationale":""},
     "offices-by-lottery": {"value":null,"sources":[],"rationale":""},
@@ -465,7 +465,7 @@
     "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
     "raise-minimum-wage": {"value":null,"sources":[],"rationale":""},
     "reason-over-faith": {"value":null,"sources":[],"rationale":""},
-    "recall-officials": {"value":1,"rationale":"The thesis describes the replacement head of state as one who \"can be removed from office should they fail to uphold expected standards of integrity\", and the campaign says a head of state who does wrong \"can be sacked\". This concerns an elected head of state only, not officials generally, so the value is +1.","sources":["s1","s3"]},
+    "recall-officials": {"value":null,"sources":[],"rationale":""},
     "recallable-delegates": {"value":null,"sources":[],"rationale":""},
     "recognise-genocide": {"value":null,"sources":[],"rationale":""},
     "recognize-territorial-claims-from-conquest": {"value":null,"sources":[],"rationale":""},
@@ -562,7 +562,7 @@
     "socialized-care": {"value":null,"sources":[],"rationale":""},
     "socialized-markets": {"value":null,"sources":[],"rationale":""},
     "soldiers-refuse-war": {"value":null,"sources":[],"rationale":""},
-    "sovereign-above-law": {"value":-2,"rationale":"The campaign says \"The rules that would govern politicians would also apply to the head of state\" and that a head of state who does something wrong \"can be sacked\", so the post-holder is not above the law.","sources":["s3"]},
+    "sovereign-above-law": {"value":-2,"sources":["s1","s3"],"rationale":"The thesis says the anti-monarchist groups challenge the monarchy for placing one individual above the law, and the campaign says the rules governing politicians would also apply to the head of state."},
     "sovereign-debt-cancellation": {"value":null,"sources":[],"rationale":""},
     "soviet-state-capitalist": {"value":null,"sources":[],"rationale":""},
     "space-expansion": {"value":null,"sources":[],"rationale":""},
@@ -686,6 +686,16 @@
           "how": "book page opened; blurb only, no text"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 6,
+      "changed": 3,
+      "nulled": 1
     }
   ]
 }
