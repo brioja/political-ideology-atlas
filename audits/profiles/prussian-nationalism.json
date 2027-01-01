@@ -100,7 +100,7 @@
     "communal-electorates": {"value":null,"rationale":"","sources":[]},
     "competition-drives-progress": {"value":null,"rationale":"","sources":[]},
     "confederal-coordination": {"value":null,"rationale":"","sources":[]},
-    "conscription": {"value":1,"rationale":"The 2017 article (s1) describes the 1813 Prussian army of 300,000 soldiers and militiamen as \"a truly national army, inspired by patriotism\". It presents mass military service as a patriotic duty of the nation.","sources":["s1"]},
+    "conscription": {"value":null,"sources":[],"rationale":""},
     "consent-of-governed": {"value":null,"rationale":"","sources":[]},
     "constituent-assembly": {"value":null,"rationale":"","sources":[]},
     "constitution-recognises-indigenous-nations": {"value":null,"rationale":"","sources":[]},
@@ -154,7 +154,7 @@
     "domination-women-nature": {"value":null,"rationale":"","sources":[]},
     "drastic-climate-action": {"value":null,"rationale":"","sources":[]},
     "duties-before-rights": {"value":1,"rationale":"The 2017 article (s1) describes the Prussian ethos as every class having a \"fundamental duty\", a \"homage towards the state\", and quotes Frederick II: \"a man should work hard for the benefit of the state he belongs to\". Duty to the state is put first.","sources":["s1"]},
-    "dynastic-succession": {"value":1,"rationale":"Bismarck, quoted by the defining 2017 article (s1, which names Prussian nationalism): \"German patriotism should manifest itself in subjection to the dynasties\". Loyalty to dynasties implies accepting rule passing within a dynasty; only mildly, since succession is not addressed directly.","sources":["s1"]},
+    "dynastic-succession": {"value":null,"sources":[],"rationale":""},
     "economic-freedom": {"value":null,"rationale":"","sources":[]},
     "economic-self-sufficiency": {"value":null,"rationale":"","sources":[]},
     "economy-in-majority-hands": {"value":null,"rationale":"","sources":[]},
@@ -336,7 +336,7 @@
     "nature-intrinsic-value": {"value":null,"rationale":"","sources":[]},
     "negative-income-tax": {"value":null,"rationale":"","sources":[]},
     "never-kill-self-defence": {"value":null,"rationale":"","sources":[]},
-    "night-watchman-state": {"value":-2,"rationale":"The 2017 article (s1) describes the Prussian state as an active shaper of society: maintaining \"the discipline of its subjects\" and fostering the civic loyalty of its people. The state is not limited to protecting against violence.","sources":["s1"]},
+    "night-watchman-state": {"value":-1,"sources":["s1"],"rationale":"The article describes the Prussian state as doing much more than protecting people from violence: it provides public education, pursues economic development and integrates the working class into the state system, and it praises this activity. It does not state a position on a minimal state explicitly, so the answer is -1 rather than -2."},
     "no-bailouts": {"value":null,"rationale":"","sources":[]},
     "no-business-privileges": {"value":null,"rationale":"","sources":[]},
     "no-central-bank": {"value":null,"rationale":"","sources":[]},
@@ -543,7 +543,7 @@
     "state-class-instrument": {"value":null,"rationale":"","sources":[]},
     "state-directs-investment": {"value":null,"rationale":"","sources":[]},
     "state-finances-worker-businesses": {"value":null,"rationale":"","sources":[]},
-    "state-harmful": {"value":-2,"rationale":"Prussian identity as the article describes it is built on loyalty and duty to the state (\"homage towards the state\", s1). Its Hohenzollern state-building is the core of the identity, so abolishing the state is opposed.","sources":["s1"]},
+    "state-harmful": {"value":null,"sources":[],"rationale":""},
     "state-laws-apply-online": {"value":null,"rationale":"","sources":[]},
     "state-promotes-atheism": {"value":null,"rationale":"","sources":[]},
     "state-strengthens-encirclement": {"value":null,"rationale":"","sources":[]},
@@ -655,6 +655,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 10,
+      "changed": 1,
+      "nulled": 3
     }
   ],
   "passes": [
