@@ -29,7 +29,7 @@
     "abolish-rental-housing": {"value":null,"sources":[],"rationale":""},
     "abolish-wage-labour": {"value":null,"sources":[],"rationale":""},
     "abortion-legal": {"value":null,"sources":[],"rationale":""},
-    "accelerate-technology": {"value":1,"rationale":"The thesis records that Zhukov pushed to incorporate newly applied military technologies, including nuclear weapons and missiles, and to reshape the armed forces, which fits speeding up technological change even where it disrupts existing institutions; the record is partial, so +1.","sources":["s4"]},
+    "accelerate-technology": {"value":null,"sources":[],"rationale":""},
     "ageing-research-funding": {"value":null,"sources":[],"rationale":""},
     "algorithmic-government": {"value":null,"sources":[],"rationale":""},
     "alienated-labor": {"value":null,"sources":[],"rationale":""},
@@ -46,7 +46,7 @@
     "arm-foreign-insurgents": {"value":null,"sources":[],"rationale":""},
     "armed-group-creates-revolution": {"value":null,"sources":[],"rationale":""},
     "armed-resistance-to-occupation": {"value":null,"sources":[],"rationale":""},
-    "arms-reduction": {"value":1,"rationale":"The thesis records that in 1955 Zhukov supported Khrushchev's call for cuts to conventional forces, though he also backed nuclear development, so the record is mixed and the value is only +1.","sources":["s4"]},
+    "arms-reduction": {"value":0,"sources":["s4"],"rationale":"The sources record Zhukov backing a leaner force and disarmament, but also overseeing the build-up of nuclear weapons and doctrine, so the record leans both ways and the answer is 0 rather than a mild agreement."},
     "assimilate-immigrants": {"value":null,"sources":[],"rationale":""},
     "assisted-dying": {"value":null,"sources":[],"rationale":""},
     "automate-paid-work": {"value":null,"sources":[],"rationale":""},
@@ -310,7 +310,7 @@
     "military-force-for-human-rights": {"value":null,"sources":[],"rationale":""},
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
     "military-organisation-revolutionary-party": {"value":null,"sources":[],"rationale":""},
-    "military-superiority": {"value":1,"rationale":"The thesis records that Zhukov set out to mould the Soviet military into an advanced, superior fighting force and to modernise it with new weapons, which is partial support for wanting one's military stronger than rivals; a modest +1.","sources":["s4"]},
+    "military-superiority": {"value":0,"sources":["s4"],"rationale":"The sources record Zhukov aiming to build an advanced, superior fighting force, and also backing a leaner force and disarmament with the West, so the record points both ways and the answer is 0."},
     "minority-conspiracy": {"value":null,"sources":[],"rationale":""},
     "minority-language-support": {"value":null,"sources":[],"rationale":""},
     "minority-territorial-autonomy": {"value":null,"sources":[],"rationale":""},
@@ -630,5 +630,15 @@
   },
   "living": false,
   "role": "Soviet military leader; Marshal of the Soviet Union; Minister of Defence (1955–57)",
-  "summary": "Georgy Zhukov (1896–1974) was the Soviet Union's best-known wartime marshal, who led major Red Army operations against Germany and served as Soviet Minister of Defence from 1955 to 1957 before Khrushchev removed him. The sources gathered here are a scholarly PhD thesis on Soviet civil-military relations that records his acts as Defence Minister: curtailing political-officer and secret-police work in the army, supporting nuclear and missile development and Geneva disarmament proposals, and ordering or planning the October 1956 troop moves into Hungary. They do not record his views on the economy, social policy, religion, culture or most other statements, which therefore remain unanswered."
+  "summary": "Georgy Zhukov (1896–1974) was the Soviet Union's best-known wartime marshal, who led major Red Army operations against Germany and served as Soviet Minister of Defence from 1955 to 1957 before Khrushchev removed him. The sources gathered here are a scholarly PhD thesis on Soviet civil-military relations that records his acts as Defence Minister: curtailing political-officer and secret-police work in the army, supporting nuclear and missile development and Geneva disarmament proposals, and ordering or planning the October 1956 troop moves into Hungary. They do not record his views on the economy, social policy, religion, culture or most other statements, which therefore remain unanswered.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 7,
+      "changed": 2,
+      "nulled": 1
+    }
+  ]
 }
