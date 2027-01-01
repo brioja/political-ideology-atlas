@@ -259,7 +259,7 @@
     "homeland-spiritual-bond": {"value":null,"sources":[],"rationale":""},
     "homestead-ownership": {"value":null,"sources":[],"rationale":""},
     "human-caused-global-warming": {"value":null,"sources":[],"rationale":""},
-    "human-decline-since-golden-age": {"value":-2,"rationale":"In the 1848 debate, the Universalist speaker Austin answers the orthodox case: \"Need I again remind my friend and the audience, that all God's works and providences are progressive?\" (file line 11718), and he holds that \"the existence of this law of progress\" applies to human beings (line 8296). This rejects a decline from a golden age.","sources":["s2"]},
+    "human-decline-since-golden-age": {"value":-2,"sources":["s2"],"rationale":"In the 1848 debate Austin rejects the orthodox speaker's golden-age argument for a race that has retrogressed. He calls the golden age a poet's fancy rather than history, and holds that the ignorance of nations and races is no evidence against their progressive nature."},
     "human-enhancement": {"value":null,"sources":[],"rationale":""},
     "humans-entitled-to-use-animals": {"value":null,"sources":[],"rationale":""},
     "immigrants-learn-language": {"value":null,"sources":[],"rationale":""},
@@ -478,7 +478,7 @@
     "regional-resource-ownership": {"value":null,"sources":[],"rationale":""},
     "regional-revenue-retention": {"value":null,"sources":[],"rationale":""},
     "regulate-corporations": {"value":null,"sources":[],"rationale":""},
-    "rehabilitation": {"value":1,"rationale":"Adams holds that \"punishment must have a meaning, or the distinctions of right and wrong are lost\", but also that Christians are bound to recall the fallen back to virtue and that the reform schools are \"working in this Christian direction\" (p.74-75).","sources":["s1"]},
+    "rehabilitation": {"value":0,"sources":["s1"],"rationale":"The same passage holds that punishment must have a meaning, so that right and wrong are not lost, and that prisons should apply righteous laws strictly to the criminal. It also welcomes the move from severity toward restoration, with reform schools working in a Christian direction. The two lean opposite ways, so the answer is 0."},
     "reification": {"value":null,"sources":[],"rationale":""},
     "reinterpret-religion": {"value":null,"sources":[],"rationale":""},
     "religion-from-peoples-character": {"value":null,"sources":[],"rationale":""},
@@ -625,7 +625,7 @@
     "wages-fall-to-bare-minimum": {"value":null,"sources":[],"rationale":""},
     "war-builds-character": {"value":null,"sources":[],"rationale":""},
     "war-by-public-vote": {"value":null,"sources":[],"rationale":""},
-    "war-morally-wrong": {"value":2,"rationale":"Adams records a Universalist reform circular holding that believers in God's universal Paternity \"cannot in any way countenance War\" (p.52-53), and calls the view that wars must always be expected \"a vagary of barbarism, and not a true Christian thought\" (p.72-73).","sources":["s1"]},
+    "war-morally-wrong": {"value":0,"sources":["s1"],"rationale":"The Universalist reform circular says believers in God's universal Paternity cannot in any way countenance war. The account of the Civil War says the Unionists deemed themselves justified in a defensive warfare to preserve the Union. The two lean opposite ways on war in self-defence, so the answer is 0."},
     "wealth-concentration-endangers-liberty": {"value":null,"sources":[],"rationale":""},
     "welfare-for-citizens": {"value":null,"sources":[],"rationale":""},
     "widespread-small-property": {"value":null,"sources":[],"rationale":""},
@@ -691,6 +691,16 @@
           "quote": "John Murray , a Universalist preacher in colonial America, faced opposition from orthodox Christians who feared it would encourage immorality."
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 7,
+      "changed": 3,
+      "nulled": 0
     }
   ]
 }
