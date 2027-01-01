@@ -241,7 +241,7 @@
     "free-basic-services-for-all": {"value":null,"sources":[],"rationale":""},
     "free-economic-experiment": {"value":null,"sources":[],"rationale":""},
     "free-public-college": {"value":null,"sources":[],"rationale":""},
-    "free-trade": {"value":-1,"rationale":"Schneider (s2) reports the protectionist case of Hamilton, who wrote \"let the government give encouragement to those forms of labor that most need it\", and of Madison's support for \"the protection of manufactures\". The tradition's major figures favoured protection over free trade, so -1.","sources":["s2"]},
+    "free-trade": {"value":0,"sources":["s2"],"rationale":"Schneider says Wayland argued for free trade in his Political Economy (1837), while Hamilton's Report on Manufactures and Madison's 1815 message favour government encouragement and protection. The source states opposite positions on free trade, so 0."},
     "free-trade-promotes-peace": {"value":null,"sources":[],"rationale":""},
     "freedom-as-non-domination": {"value":null,"sources":[],"rationale":""},
     "freedom-is-self-government-of-desire": {"value":null,"sources":[],"rationale":""},
@@ -316,7 +316,7 @@
     "labour-theory-of-value": {"value":null,"sources":[],"rationale":""},
     "land-redistribution": {"value":null,"sources":[],"rationale":""},
     "land-use-tenure": {"value":null,"sources":[],"rationale":""},
-    "land-value-tax": {"value":1,"rationale":"Schneider (s2) on Henry George: \"If the profits of the landlord were taken from him, equality would be restored and progress could again proceed\", and George \"achieved his basic aim\" philosophically. Schneider does not state the single-tax remedy in these lines and notes that farmers had \"no enthusiasm for his remedy\", so the answer is only +1.","sources":["s2"]},
+    "land-value-tax": {"value":null,"sources":[],"rationale":""},
     "language-defines-nation": {"value":null,"sources":[],"rationale":""},
     "laws-from-scripture": {"value":null,"sources":[],"rationale":""},
     "leader-cult": {"value":null,"sources":[],"rationale":""},
@@ -441,7 +441,7 @@
     "pool-sovereignty": {"value":null,"sources":[],"rationale":""},
     "population-causes-poverty": {"value":null,"sources":[],"rationale":""},
     "population-transfer": {"value":null,"sources":[],"rationale":""},
-    "positive-liberty": {"value":1,"rationale":"IEP (s1) on Dewey: he distinguished freedom of movement (\"freedom from\" constraints) from freedom of intelligence, the ability \"to frame purposes, plans and life goals\". This is the positive strand; IEP does not say material means specifically. Rationale names the gap.","sources":["s1"]},
+    "positive-liberty": {"value":1,"sources":["s4"],"rationale":"Cohen's essay reprinted in s4 says property law must guarantee subsistence and the necessary tools of freedom, and that without them people are compelled to part with their freedom, so freedom depends on material means. The IEP's account of Dewey's freedom of intelligence does not mention material means."},
     "power-shapes-accepted-knowledge": {"value":null,"sources":[],"rationale":""},
     "power-sharing-divided-societies": {"value":null,"sources":[],"rationale":""},
     "precautionary-principle": {"value":null,"sources":[],"rationale":""},
@@ -534,7 +534,7 @@
     "restrict-strikes-picketing": {"value":null,"sources":[],"rationale":""},
     "restrict-technology-exports-to-rivals": {"value":null,"sources":[],"rationale":""},
     "restructure-world-economy": {"value":null,"sources":[],"rationale":""},
-    "results-over-ideology": {"value":1,"rationale":"Frankel (s4) on pragmatism says \"The pragmatic method in such cases is to try to interpret each notion by tracing its respective practical consequences\". The statement concerns policy rather than ideas, so this is the analogous principle of judging by results, +1 with that limit.","sources":["s4"]},
+    "results-over-ideology": {"value":1,"sources":["s4"],"rationale":"William James's Pragmatism lecture, reprinted in s4, says pragmatism has no dogmas and stands for no particular results, and directs attention to consequences and facts. This is about the method, not policy, so +1 only by analogy."},
     "return-lost-territory": {"value":null,"sources":[],"rationale":""},
     "return-to-foraging": {"value":null,"sources":[],"rationale":""},
     "return-to-pre-conversion-religion": {"value":null,"sources":[],"rationale":""},
@@ -612,7 +612,7 @@
     "suppress-opposition": {"value":null,"sources":[],"rationale":""},
     "surveillance-ok": {"value":null,"sources":[],"rationale":""},
     "targeted-social-spending": {"value":null,"sources":[],"rationale":""},
-    "tariffs-protect-industry": {"value":1,"rationale":"Schneider (s2, \"Whig Nationalism\") on Hamilton's Report on Manufactures (1791): \"let the government give encouragement to those forms of labor that most need it\". Madison in 1815 turned to \"the protection of manufactures\". Schneider also says the Whigs used the American system to camouflage \"private profits from protective tariffs\", a critique of motive rather than of protection itself. Net: the tradition's Hamiltonian and Whig strand backs protection.","sources":["s2"]},
+    "tariffs-protect-industry": {"value":0,"sources":["s2"],"rationale":"Schneider reports Hamilton (1791) and Madison's 1815 message backing government encouragement and the protection of manufactures, but in his genetic social philosophy chapter he calls the protective tariff one of the devices for providing for our own people regardless of effect on others. The source states opposite positions on protection, so 0."},
     "tax-holding-cash": {"value":null,"sources":[],"rationale":""},
     "tax-inheritance": {"value":null,"sources":[],"rationale":""},
     "tax-the-wealthy": {"value":null,"sources":[],"rationale":""},
@@ -710,6 +710,16 @@
       "title": "Contemporary American Philosophy: Personal Statements, vol. II (1930), full text",
       "url": "https://archive.org/details/contemporaryamer032114mbp",
       "note": "Philosophers' own accounts of their work, including Dewey's reflections on his development."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 28,
+      "changed": 4,
+      "nulled": 1
     }
   ]
 }
