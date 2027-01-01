@@ -521,7 +521,7 @@
     "priority-to-poor": {"value":null,"rationale":"","sources":[]},
     "private-courts-defense": {"value":null,"rationale":"","sources":[]},
     "production-for-use": {"value":2,"rationale":"Mandel, Late Capitalism (NLB 1975), ch. 18: the root of late capitalism's evils is commodity production, which turns activities from means of satisfying rational human needs into ends in themselves; only socialization of production fixes it.","sources":["s1"]},
-    "profit-exploitation": {"value":2,"rationale":"Mandel, Late Capitalism (NLB 1975), ch. 1 (p. 40): the rate of surplus-value is the rate of exploitation of the working class, which is the source of profit; ch. 11 treats surplus-profit as value taken from labour.","sources":["s1"]},
+    "profit-exploitation": {"value":2,"sources":["s1"],"rationale":"Mandel (ch. 1, p. 40) ties the rate of surplus-value to the rate of exploitation of the working class, and elsewhere treats the total mass of profit as equal to the total mass of surplus-value."},
     "prohibit-child-medical-transition": {"value":null,"rationale":"","sources":[]},
     "promote-democracy-abroad": {"value":null,"rationale":"","sources":[]},
     "promote-ethnic-return-migration": {"value":null,"rationale":"","sources":[]},
@@ -644,14 +644,14 @@
     "smash-state-machine": {"value":null,"rationale":"","sources":[]},
     "social-market-economy": {"value":null,"rationale":"","sources":[]},
     "socialism-needs-revolutionary-war": {"value":null,"rationale":"","sources":[]},
-    "socialism-needs-workers-power": {"value":1,"rationale":"Mandel, Late Capitalism (NLB 1975), ch. 15 note 38 and ch. 16: socialist democracy rests on workers' councils; the 'bureaucratic degeneration' of the first socialist revolutions is called a source of disillusion.","sources":["s1"]},
+    "socialism-needs-workers-power": {"value":2,"sources":["s1"],"rationale":"Mandel (ch. 16) states that the precondition of the working class's emancipation is the conquest of political power by the associated producers, which the statement's claim matches."},
     "socialism-one-country": {"value":2,"rationale":"Mandel calls the theory of socialism in one country \"the negation of Lenin’s conception\" of the link between world revolution and socialist construction in isolated countries.","sources":["s1"]},
     "socialized-care": {"value":null,"rationale":"","sources":[]},
     "socialized-markets": {"value":null,"rationale":"","sources":[]},
     "soldiers-refuse-war": {"value":null,"rationale":"","sources":[]},
     "sovereign-above-law": {"value":null,"rationale":"","sources":[]},
     "sovereign-debt-cancellation": {"value":null,"rationale":"","sources":[]},
-    "soviet-state-capitalist": {"value":-2,"rationale":"Mandel, Late Capitalism (NLB 1975), ch. 9 and ch. 17 note 5: calls the USSR and China 'bureaucratized workers' states', a transitional society between capitalism and socialism, and rejects convergence charges.","sources":["s1"]},
+    "soviet-state-capitalist": {"value":-2,"sources":["s1"],"rationale":"Mandel (ch. 17 note 5, and ch. 10) says the late capitalist and Soviet or Eastern Bloc economies differ fundamentally in social character, and calls the Eastern states bureaucratized workers' states; he denies supporting the convergence theory."},
     "space-expansion": {"value":null,"rationale":"","sources":[]},
     "spiritual-nature": {"value":null,"rationale":"","sources":[]},
     "state-arms-monopoly": {"value":null,"rationale":"","sources":[]},
@@ -728,7 +728,7 @@
     "worker-farmer-alliance": {"value":null,"rationale":"","sources":[]},
     "worker-ownership": {"value":null,"rationale":"","sources":[]},
     "workers-anti-imperialist-capitalist-alliance": {"value":null,"rationale":"","sources":[]},
-    "workers-councils": {"value":1,"rationale":"Mandel, Late Capitalism (NLB 1975), ch. 15, note 38 (pp. 515-516): genuine democracy is possible only as a socialist democracy based on workers' councils, not within the bourgeois state. Stated in a note, so medium.","sources":["s1"]},
+    "workers-councils": {"value":1,"sources":["s1"],"rationale":"Mandel's note 38 (ch. 16, p. 515) says genuine democracy is impossible without abolishing capitalist relations and the bourgeois State, and can be achieved only within a socialist democracy based on workers' councils."},
     "workers-nation": {"value":null,"rationale":"","sources":[]},
     "workers-own-party": {"value":null,"rationale":"","sources":[]},
     "workers-parties-campaign-reforms": {"value":null,"rationale":"","sources":[]},
@@ -770,6 +770,16 @@
       "title": "Fredric Jameson, Postmodernism, or, the Cultural Logic of Late Capitalism (1991; archive.org scan)",
       "url": "https://archive.org/details/postmodernism-or-the-cultural-logic-of-l",
       "note": "Jameson's extension of the concept to culture"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 19,
+      "changed": 4,
+      "nulled": 0
     }
   ]
 }
