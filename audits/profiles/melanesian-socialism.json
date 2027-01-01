@@ -116,7 +116,7 @@
     "collective-bargaining": {"value":null,"rationale":"","sources":[]},
     "collective-defense": {"value":null,"rationale":"","sources":[]},
     "collective-farming": {"value":null,"rationale":"","sources":[]},
-    "colonial-reparations": {"value":0,"rationale":"Documented split: Lini says wealth was created in part by \"legalized slavery, colonialism and the theft of other people's natural resources\" (s3, para 160), yet says \"we must not dwell on the past\" when it comes to how wealth was created (s4).","sources":["s3","s4"]},
+    "colonial-reparations": {"value":null,"sources":[],"rationale":""},
     "colonial-socialism-democratic-stage": {"value":null,"rationale":"","sources":[]},
     "colonial-treaties-void": {"value":null,"rationale":"","sources":[]},
     "colonies-serve-metropole": {"value":-2,"rationale":"Lini denounced colonialism: \"Our people were exploited, undereducated and socially segregated in our own land\" (s4), and the doctrine arose as an anti-colonial stance (s1). Colonial rule for the metropole's economic benefit is rejected.","sources":["s1","s4"]},
@@ -672,6 +672,14 @@
       "kind": "nulling",
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-11",
+      "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 40,
+      "changed": 0,
       "nulled": 1
     }
   ],
