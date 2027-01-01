@@ -107,7 +107,7 @@
     "bypass-parties-groups": {"value":null,"sources":[],"rationale":""},
     "capital-controls": {"value":null,"sources":[],"rationale":""},
     "capitalism-adapts": {"value":-1,"rationale":"Stalin argues that the temporary stabilisation of capitalism \"cannot be durable, that this stabilisation signifies the creation of conditions that lead to the defeat of capitalism.\" That treats the stabilisation as temporary and leading to defeat, which runs against the statement's claim that collapse can be avoided. The text does not address collapse in general terms.","sources":["s6"]},
-    "capitalism-causes-war": {"value":1,"rationale":"Stalin attributes the imperialist war to capitalist contradictions: \"As is well known, it was from these contradictions that the recent imperialist war arose.\" He does not say war is inevitable, so the answer is weak.","sources":["s5"]},
+    "capitalism-causes-war": {"value":2,"sources":["s6"],"rationale":"Stalin says the uneven development of capitalism leads to conflicts and wars between capitalist countries over colonies, and that capitalism cannot develop without aggravating its contradictions."},
     "capitalism-progressive": {"value":null,"sources":[],"rationale":""},
     "censor-art-for-virtue": {"value":null,"sources":[],"rationale":""},
     "central-bank-independence": {"value":null,"sources":[],"rationale":""},
@@ -204,7 +204,7 @@
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
     "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
-    "end-colonial-rule": {"value":1,"rationale":"Stalin backs colonial liberation: the revolution's success depends on \"the oppressed peoples of the colonial and dependent countries rally around the revolutionary movement of the proletariat.\" He does not address self-government as such.","sources":["s6"]},
+    "end-colonial-rule": {"value":1,"sources":["s6"],"rationale":"Stalin says communists in the colonial countries should link with the revolutionary elements of the bourgeoisie to wage a genuinely revolutionary struggle for liberation from imperialism."},
     "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
     "end-racial-preferences": {"value":null,"sources":[],"rationale":""},
     "entrenched-bill-of-rights": {"value":null,"sources":[],"rationale":""},
@@ -450,7 +450,7 @@
     "priority-to-poor": {"value":null,"sources":[],"rationale":""},
     "private-courts-defense": {"value":null,"sources":[],"rationale":""},
     "production-for-use": {"value":null,"sources":[],"rationale":""},
-    "profit-exploitation": {"value":1,"rationale":"Stalin states that \"capitalism cannot develop without intensifying the exploitation of the working class.\" He ties exploitation to capitalism but does not discuss profit from business ownership as such.","sources":["s6"]},
+    "profit-exploitation": {"value":null,"sources":[],"rationale":""},
     "prohibit-child-medical-transition": {"value":null,"sources":[],"rationale":""},
     "promote-democracy-abroad": {"value":null,"sources":[],"rationale":""},
     "promote-ethnic-return-migration": {"value":null,"sources":[],"rationale":""},
@@ -625,7 +625,7 @@
     "unbroken-national-continuity": {"value":null,"sources":[],"rationale":""},
     "uniform-civil-code": {"value":null,"sources":[],"rationale":""},
     "uniformed-youth": {"value":null,"sources":[],"rationale":""},
-    "unions-good": {"value":1,"rationale":"Stalin describes trade unions as supports of the proletarian state: \"our powerful trade unions now constitute one of the chief supports of the dictatorship of the proletariat.\" This is praise for their role, not a claim about benefits to workers.","sources":["s6"]},
+    "unions-good": {"value":1,"sources":["s6"],"rationale":"Stalin says rank-and-file workers regard trade unions as fortresses that help them protect their wages and hours, and urges Communists to join and strengthen them."},
     "unions-run-economy": {"value":null,"sources":[],"rationale":""},
     "universal-healthcare": {"value":null,"sources":[],"rationale":""},
     "universal-morality": {"value":null,"sources":[],"rationale":""},
@@ -660,7 +660,7 @@
     "worker-farmer-alliance": {"value":2,"rationale":"The alliance of the proletariat with the labouring peasantry, under proletarian leadership, is the stated basis of the dictatorship and of the claim that internal contradictions can be solved by the country's own forces ('the supreme principle of the dictatorship').","sources":["s4","s5"]},
     "worker-ownership": {"value":null,"sources":[],"rationale":""},
     "workers-anti-imperialist-capitalist-alliance": {"value":1,"rationale":"Stalin writes: \"the task of the communist elements in the colonial countries is to link up with the revolutionary elements of the bourgeoisie, and above all with the peasantry, against the bloc of imperialism.\" This supports alliance with bourgeois elements opposed to imperialism.","sources":["s6"]},
-    "workers-councils": {"value":1,"rationale":"Stalin calls the Constituent Assembly \"a bourgeois parliament, fundamentally opposed to the principles of a Republic of Soviets,\" which supports Soviets over parliaments. He also says Soviets \"combine the advantages of parliamentarism with the advantages of immediate and direct democracy,\" so the answer is mixed.","sources":["s5"]},
+    "workers-councils": {"value":1,"sources":["s5"],"rationale":"Stalin, quoting Lenin, describes the Soviets as a new state apparatus that advances democracy beyond bourgeois parliamentarism, and calls the Constituent Assembly a bourgeois parliament fundamentally opposed to a Republic of Soviets."},
     "workers-nation": {"value":-1,"rationale":"Stalin stresses joint international action: \"To deny this indisputable thesis means departure from internationalism, departure from Leninism.\" That runs against putting national solidarity first, though he does not address the statement directly.","sources":["s4"]},
     "workers-own-party": {"value":null,"sources":[],"rationale":""},
     "workers-parties-campaign-reforms": {"value":null,"sources":[],"rationale":""},
@@ -741,6 +741,16 @@
           "where": "Results of the Work of the Fourteenth Conference, text line 391"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 21,
+      "changed": 4,
+      "nulled": 1
     }
   ]
 }
