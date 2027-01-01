@@ -193,13 +193,13 @@
     "distribute-by-need": {"value":null,"rationale":"","sources":[]},
     "distribution-by-process": {"value":null,"rationale":"","sources":[]},
     "diversity-weakens-cohesion": {"value":null,"rationale":"","sources":[]},
-    "divine-source-of-authority": {"value":1,"rationale":"Söderman says the kokutai doctrine has a \"religious dimension through links to a ruler\" and a ruler's divine right.","sources":["s10"]},
+    "divine-source-of-authority": {"value":null,"sources":[],"rationale":""},
     "divinely-chosen-superior-people": {"value":null,"rationale":"","sources":[]},
     "domestic-violence-symmetry": {"value":null,"rationale":"","sources":[]},
     "dominated-front": {"value":null,"rationale":"","sources":[]},
     "domination-women-nature": {"value":null,"rationale":"","sources":[]},
     "drastic-climate-action": {"value":null,"rationale":"","sources":[]},
-    "duties-before-rights": {"value":2,"rationale":"Hill says loyalty to the Imperial throne was established \"not just as a filial duty, but as the very purpose of life itself\", and Going says Japanism reasserted \"the old values of loyalty and obligation\".","sources":["s9","s8"]},
+    "duties-before-rights": {"value":1,"sources":["s10"],"rationale":"Söderman says the ethnonationalist reading of the constitutional rights was more focused on the nation than on the individual. Hill's loyalty-to-the-throne passage concerns loyalty, not rights, so it is not cited for the ranking."},
     "dynastic-succession": {"value":2,"rationale":"Going says the imperial line was \"destined to govern eternally\", and Söderman describes \"The unbroken line of Emperors\", so the ideology holds rule passes by imperial lineage.","sources":["s8","s10"]},
     "economic-freedom": {"value":null,"rationale":"","sources":[]},
     "economic-self-sufficiency": {"value":null,"rationale":"","sources":[]},
@@ -394,11 +394,11 @@
     "no-fixed-category-of-women": {"value":null,"rationale":"","sources":[]},
     "no-foreign-bases": {"value":0,"rationale":"The sources split: the left-leaning ethnic strand opposed \"American military bases on Japanese soil\", while the state nationalist position promoted the US-Japan security alliance that hosts them.","sources":["s10"]},
     "no-land-for-peace": {"value":null,"rationale":"","sources":[]},
-    "no-nuclear-weapons-on-territory": {"value":-1,"rationale":"Going says \"the more vocal realists\" hold that to refuse \"weapons into Japan is a direct violation of international\" common sense while relying on the US nuclear umbrella, so the realist faction rejects a ban on nuclear weapons on Japanese soil.","sources":["s8"]},
+    "no-nuclear-weapons-on-territory": {"value":0,"sources":["s8"],"rationale":"Going quotes a University of Tokyo writer who calls for a nuclear-free society as Japan's role, while the more vocal realists hold that refusing nuclear weapons in Japan violates common sense. The two passages lean opposite ways, so the answer is a split."},
     "no-religion-state-schools": {"value":null,"rationale":"","sources":[]},
     "no-transition-to-communism": {"value":null,"rationale":"","sources":[]},
     "noblesse-oblige": {"value":null,"rationale":"","sources":[]},
-    "nonpartisan-head-of-state": {"value":1,"rationale":"Söderman describes kokutai as linked to \"the Emperor as embodiment of Japanese unity\", which supports a head of state as a symbol of national unity; the sources do not address standing above party politics.","sources":["s10"]},
+    "nonpartisan-head-of-state": {"value":null,"sources":[],"rationale":""},
     "occupational-licensing": {"value":null,"rationale":"","sources":[]},
     "office-by-exam": {"value":null,"rationale":"","sources":[]},
     "offices-by-lottery": {"value":null,"rationale":"","sources":[]},
@@ -544,7 +544,7 @@
     "rights-where-you-live": {"value":null,"rationale":"","sources":[]},
     "rule-by-example": {"value":null,"rationale":"","sources":[]},
     "ruling-class-consent": {"value":null,"rationale":"","sources":[]},
-    "rural-life-healthier": {"value":1,"rationale":"Söderman describes a \"cultural elevation of rural communities\" that treated rural culture as \"romanticised expressions of national identity\", so rural life is held up as the model of Japaneseness; \"morally healthier\" is not stated.","sources":["s10"]},
+    "rural-life-healthier": {"value":null,"sources":[],"rationale":""},
     "sacred-nation": {"value":1,"rationale":"Söderman says nationalism \"lends an aspect of faith to the nation\", links kokutai to a \"distinct religious dimension\", and quotes the Rescript that \"This is our eternal and immutable national\" entity, which fits a nation that outlasts its members.","sources":["s10","s8"]},
     "sacred-ruler": {"value":2,"rationale":"Söderman places \"divine imperial descent at the heart of the\" kokutai, the national entity, at the core of the emperor-centred ideology.","sources":["s10"]},
     "sacrifice-heritage": {"value":null,"rationale":"","sources":[]},
@@ -597,7 +597,7 @@
     "state-promotes-atheism": {"value":null,"rationale":"","sources":[]},
     "state-strengthens-encirclement": {"value":null,"rationale":"","sources":[]},
     "state-supports-good-ways-of-life": {"value":null,"rationale":"","sources":[]},
-    "stay-neutral-between-blocs": {"value":-1,"rationale":"Going says the liberal-realist school, which opposed \"an unarmed and neutral Japan\", sees Japan's \"national interest in a cooperative defense relationship with the liberal democracies\", which is a stance against neutrality between blocs.","sources":["s8"]},
+    "stay-neutral-between-blocs": {"value":0,"sources":["s8","s7"],"rationale":"Going's liberal-realist school opposes an unarmed and neutral Japan, while Pyle's new nationalists do not stress the shared interests with Western democracies that would lead them to cooperate in an alliance framework. The sources lean opposite ways, so the answer is a split."},
     "strong-leader": {"value":null,"rationale":"","sources":[]},
     "student-debt-relief": {"value":null,"rationale":"","sources":[]},
     "students-direct-own-learning": {"value":null,"rationale":"","sources":[]},
@@ -725,6 +725,16 @@
         "s6"
       ],
       "addedAs": "apologise-for-past-wrongs"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 20,
+      "changed": 3,
+      "nulled": 3
     }
   ]
 }
