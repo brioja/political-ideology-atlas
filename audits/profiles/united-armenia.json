@@ -148,7 +148,7 @@
     "creationism-in-schools": {"value":null,"rationale":"","sources":[]},
     "criminalize-genocide-denial": {"value":null,"rationale":"","sources":[]},
     "criminalize-homosexuality": {"value":null,"rationale":"","sources":[]},
-    "culture-before-state": {"value":-1,"rationale":"The programme holds that \"The survival of every nation is guaranteed by an independent and legitimate statehood in its homeland\" (s4), which puts statehood first as the guarantee of a nation's survival. The statement's priority is therefore the reverse, so the value is -1.","sources":["s4"]},
+    "culture-before-state": {"value":null,"sources":[],"rationale":""},
     "cultures-equal-different": {"value":null,"rationale":"","sources":[]},
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
@@ -269,7 +269,7 @@
     "human-enhancement": {"value":null,"rationale":"","sources":[]},
     "humans-entitled-to-use-animals": {"value":null,"rationale":"","sources":[]},
     "immigrants-learn-language": {"value":null,"rationale":"","sources":[]},
-    "immigration-favours-shared-culture": {"value":1,"rationale":"Goal C seeks \"The gathering of worldwide expatriate Armenians on the lands of United Armenia\" (s4), which favours settlers who share the nation's language and culture. The programme says nothing about immigration in general, so the value is +1.","sources":["s4"]},
+    "immigration-favours-shared-culture": {"value":null,"sources":[],"rationale":""},
     "in-work-tax-credits": {"value":null,"rationale":"","sources":[]},
     "income-for-work-not-ownership": {"value":null,"rationale":"","sources":[]},
     "independence-needs-economic-change": {"value":null,"rationale":"","sources":[]},
@@ -299,7 +299,7 @@
     "keep-colonial-borders": {"value":null,"rationale":"","sources":[]},
     "keep-nuclear-weapons": {"value":null,"rationale":"","sources":[]},
     "keep-public-institutions-small": {"value":null,"rationale":"","sources":[]},
-    "kin-peoples-union": {"value":2,"rationale":"The programme's aim is \"A united homeland for the entire Armenian people\" (s4). Hovhannisyan describes the 1919–1920 Armenian press's \"principle of “one nation, one homeland”\" as the basis for an independent and united Armenia (s5).","sources":["s4","s5"]},
+    "kin-peoples-union": {"value":null,"sources":[],"rationale":""},
     "labor-aristocracy": {"value":null,"rationale":"","sources":[]},
     "labour-priority-over-capital": {"value":null,"rationale":"","sources":[]},
     "labour-theory-of-value": {"value":null,"rationale":"","sources":[]},
@@ -398,7 +398,7 @@
     "organic-representation": {"value":null,"rationale":"","sources":[]},
     "paid-care-work": {"value":null,"rationale":"","sources":[]},
     "parents-choose-intersex-surgery": {"value":null,"rationale":"","sources":[]},
-    "parliament-supreme": {"value":2,"rationale":"The 1919 declaration, as the teletype account gives it, says that \"parliament and government served as the supreme legislative and executive authorities\" (s6).","sources":["s6"]},
+    "parliament-supreme": {"value":1,"sources":["s6"],"rationale":"The 1919 declaration describes parliament as one of the supreme legislative and executive authorities of the united state. It states the form of the new state's government as a descriptive clause, not as a forceful principle, so the value is +1."},
     "parliamentary-road-socialism": {"value":null,"rationale":"","sources":[]},
     "participatory-democracy": {"value":null,"rationale":"","sources":[]},
     "party-commands-army": {"value":null,"rationale":"","sources":[]},
@@ -474,7 +474,7 @@
     "recognise-genocide": {"value":1,"rationale":"Goal B of the programme calls for \"International condemnation of the as yet unpunished Genocide committed by Turkey\" (s4), and point 4 says the Genocide \"has still not been recognized\" (s4). This is a Hai Tahd goal rather than a core tenet of the concept, so the value is +1.","sources":["s4"]},
     "recognize-territorial-claims-from-conquest": {"value":-2,"rationale":"The programme says that genocide is a crime and that \"any territorial gains resulting from it illegal\" (s4), and it claims the occupied lands by legal title, not by conquest (s4, point 8).","sources":["s4"]},
     "reduce-immigration": {"value":null,"rationale":"","sources":[]},
-    "refugee-return": {"value":1,"rationale":"Hovhannisyan describes the 1920 press's support for \"repatriation of the Armenian deportees to their homeland\" (s5). That is a return of displaced people, but the concept's claim is broader than conflict refugees, so the value is +1.","sources":["s5"]},
+    "refugee-return": {"value":1,"sources":["s5"],"rationale":"Hovhannisyan reports that the 1920 Djagadamart and Hairenik papers highlighted organising mass repatriation of Armenian deportees and stressed their right to return. The source concerns Armenian deportees, not refugees in general, so the value stays +1."},
     "refuse-lender-austerity": {"value":null,"rationale":"","sources":[]},
     "refuse-to-join-illegitimate-government": {"value":null,"rationale":"","sources":[]},
     "region-keeps-system": {"value":null,"rationale":"","sources":[]},
@@ -554,7 +554,7 @@
     "simple-living": {"value":null,"rationale":"","sources":[]},
     "single-common-good": {"value":null,"rationale":"","sources":[]},
     "single-official-language": {"value":null,"rationale":"","sources":[]},
-    "single-unit-for-people": {"value":1,"rationale":"The 1919 declaration combined \"the divided parts of Armenia\" into one state (s6, s3), a merger of one people's territories into a single unit. The statement speaks of administrative regions, not of historic lands, so the value is +1.","sources":["s6","s3"]},
+    "single-unit-for-people": {"value":null,"sources":[],"rationale":""},
     "slavery-not-civil-war-cause": {"value":null,"rationale":"","sources":[]},
     "slavery-reparations": {"value":null,"rationale":"","sources":[]},
     "small-step-social-reform": {"value":null,"rationale":"","sources":[]},
@@ -687,6 +687,16 @@
       "title": "Lilit Hovhannisyan, 2025 (Armenian Folia Anglistika)",
       "url": "https://journals.ysu.am/index.php/arm-fol-angl/article/download/12494/pdf/29425",
       "note": "How the Armenian press of 1919–1920 promoted an independent and united Armenia."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 15,
+      "changed": 2,
+      "nulled": 4
     }
   ]
 }
