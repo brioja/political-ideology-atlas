@@ -117,7 +117,7 @@
     "civilians-legitimate-targets": {"value":null,"sources":[],"rationale":""},
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
     "civilizing-tutelage": {"value":null,"sources":[],"rationale":""},
-    "class-collaboration": {"value":0,"rationale":"The 1982 study starts from \"The basic adversarial premise of American labor-management relations\" and treats cooperation as appropriate only \"in an adversarial context\" (s3, ch. on cooperation and the adversary principle). The 1976 proceedings say that \"labor and management cannot remain locked in an adversary relationship and must find ways of cooperating\" (s5, p. 2). The 1990 study says whether cooperation replaces adversarial relations is open: \"any definitive answer at this time would be premature\" (s4, introduction). Passages lean both ways, so the answer is 0.","sources":["s3","s4","s5"]},
+    "class-collaboration": {"value":0,"sources":["s3","s5","s4"],"rationale":"The 1982 study says labour and management have good reason to cling to the adversary system rather than cooperate more, and that cooperation should not replace their separate identities. The 1976 proceedings say labour and management cannot remain locked in an adversary relationship and must find ways of cooperating. The 1990 study says any definitive answer on whether partnerships replace adversarial relations is premature, so the passages lean both ways and the answer stays 0."},
     "class-struggle-history": {"value":null,"sources":[],"rationale":""},
     "class-struggle-under-socialism": {"value":null,"sources":[],"rationale":""},
     "classless-society": {"value":null,"sources":[],"rationale":""},
@@ -719,6 +719,16 @@
           "how": "opened the publisher page and searched it for corporat and class collab; it has catalogue text only, and the two hits are unrelated 'corporate' matches"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 0,
+      "changed": 1,
+      "nulled": 0
     }
   ]
 }
