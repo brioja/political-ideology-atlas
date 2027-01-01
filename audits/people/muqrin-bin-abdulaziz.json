@@ -5,17 +5,7 @@
   "auditor": "claude-haiku-5-5",
   "rules": 8,
   "wikipedia": "https://en.wikipedia.org/wiki/Muqrin_bin_Abdulaziz",
-  "sources": [
-    {
-      "id": "s1",
-      "kind": "primary",
-      "evidence": "words",
-      "title": "Head of Saudi Delegation to the Nuclear Security Summit Delivers Statement (full text of Prince Muqrin's statement, Washington, 13 April 2010)",
-      "author": "Prince Muqrin bin Abdulaziz",
-      "url": "https://prnewswire.com/news-releases/head-of-saudi-delegation-to-the-nuclear-security-summit-delivers-statement-90776684.html",
-      "usedFor": "his 2010 statement on nuclear weapons, WMD-free zones and the nuclear arms race"
-    }
-  ],
+  "sources": [],
   "answers": {
     "abolish-armed-forces": {"value":null,"sources":[],"rationale":""},
     "abolish-caste": {"value":null,"sources":[],"rationale":""},
@@ -252,7 +242,7 @@
     "in-work-tax-credits": {"value":null,"sources":[],"rationale":""},
     "income-for-work-not-ownership": {"value":null,"sources":[],"rationale":""},
     "independence-needs-economic-change": {"value":null,"sources":[],"rationale":""},
-    "independent-nuclear-deterrent": {"value":-2,"rationale":"In his April 2010 statement to the Nuclear Security Summit he called for the Middle East and Arabian Gulf to be a zone free of weapons of mass destruction, particularly nuclear weapons, and said engagement by any state of the region in a nuclear arms race would close any window of opportunity for regional peace.","sources":["s1"]},
+    "independent-nuclear-deterrent": {"value":null,"sources":[],"rationale":""},
     "independent-unions": {"value":null,"sources":[],"rationale":""},
     "indigenous-assimilation": {"value":null,"sources":[],"rationale":""},
     "indigenous-internal-justice": {"value":null,"sources":[],"rationale":""},
@@ -277,7 +267,7 @@
     "jewish-state-israel": {"value":null,"sources":[],"rationale":""},
     "job-guarantee": {"value":null,"sources":[],"rationale":""},
     "keep-colonial-borders": {"value":null,"sources":[],"rationale":""},
-    "keep-nuclear-weapons": {"value":-1,"rationale":"In his April 2010 statement he said regional security \"cannot be based on the possession of, or threat to use, nuclear weapons\" and urged states to renounce acquiring them, which speaks against retention, though he did not address states facing nuclear rivals as such.","sources":["s1"]},
+    "keep-nuclear-weapons": {"value":null,"sources":[],"rationale":""},
     "keep-public-institutions-small": {"value":null,"sources":[],"rationale":""},
     "kin-peoples-union": {"value":null,"sources":[],"rationale":""},
     "labor-aristocracy": {"value":null,"sources":[],"rationale":""},
@@ -649,5 +639,15 @@
   },
   "role": "Saudi prince; former crown prince (January–April 2015), deputy crown prince, and intelligence chief (2005–2012)",
   "summary": "Muqrin bin Abdulaziz is a Saudi royal who served as governor of Hail and Madinah, as head of the General Intelligence Presidency (2005–2012), and briefly as crown prince in 2015. His own recorded public statements are few; the one substantive text found is his 2010 statement to the Nuclear Security Summit, which calls for a Middle East and Gulf zone free of weapons of mass destruction. Most of his record is administrative, and his views on most policy questions are not documented.",
-  "living": true
+  "living": true,
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 0,
+      "changed": 0,
+      "nulled": 2
+    }
+  ]
 }
