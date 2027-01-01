@@ -422,7 +422,7 @@
     "precautionary-principle": {"value":null,"sources":[],"rationale":""},
     "premarital-sex": {"value":null,"sources":[],"rationale":""},
     "preserve-contested-monuments": {"value":null,"sources":[],"rationale":""},
-    "preserve-national-culture": {"value":1,"rationale":"Wraga says the emigration was \"Fighting on every front to defend the past\" and treats its historians as defending the Russian past.","sources":["s5"]},
+    "preserve-national-culture": {"value":null,"sources":[],"rationale":""},
     "press-owned-by-wealth": {"value":null,"sources":[],"rationale":""},
     "price-controls-essentials": {"value":null,"sources":[],"rationale":""},
     "price-controls-fight-inflation": {"value":null,"sources":[],"rationale":""},
@@ -496,7 +496,7 @@
     "resist-lawless-ruler": {"value":null,"sources":[],"rationale":""},
     "resist-oppression-despite-death": {"value":1,"rationale":"Seregin quotes Ilyin's white idea as patriotic service \"на жизнь и смерть\" (to life and death), and says the monarchists saw \"перспективу продолжения вооруженной борьбы с большевизмом\" (prospect of continuing armed struggle against Bolshevism).","sources":["s3"]},
     "resources-common-ownership": {"value":null,"sources":[],"rationale":""},
-    "restore-past-order": {"value":1,"rationale":"Wraga says the first group, the partisans of the old Tsarist régime, had \"the aim for the restoration of the monarchy\", and Lebourg describes \"monarchists hoping for a restoration of tsarism\"; the sources do not set this against progress directly.","sources":["s5","s2"]},
+    "restore-past-order": {"value":1,"sources":["s5","s2"],"rationale":"Wraga says the first group's restoration aim rested on an unqualified defence of the past, set against a revolution he calls the only progressive way of cutting the knot, and Lebourg describes monarchists hoping for a restoration of tsarism."},
     "restrict-conversion": {"value":null,"sources":[],"rationale":""},
     "restrict-foreign-funding": {"value":null,"sources":[],"rationale":""},
     "restrict-freedoms-for-growth": {"value":null,"sources":[],"rationale":""},
@@ -512,7 +512,7 @@
     "return-to-pre-conversion-religion": {"value":null,"sources":[],"rationale":""},
     "reunify-divided-nation": {"value":null,"sources":[],"rationale":""},
     "revive-national-language": {"value":null,"sources":[],"rationale":""},
-    "revolution-legitimate": {"value":0,"rationale":"Wraga describes the first group as \"adversaries of any kind of revolution\", but also writes that \"only revolutionary methods can bring positive results in the struggle against Bolshevism\", so the source takes both sides.","sources":["s5"]},
+    "revolution-legitimate": {"value":-2,"sources":["s5"],"rationale":"Wraga describes the old-regime partisans as adversaries of any kind of revolution, and says the white movement's aim included the destruction of any form of revolution. His later call for revolutionary methods is his own prescription for the emigration, not a description of the movement's position."},
     "rich-countries-aid-poor": {"value":null,"sources":[],"rationale":""},
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
@@ -707,6 +707,16 @@
         }
       ],
       "addedAs": "military-guardian-role"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 12,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
