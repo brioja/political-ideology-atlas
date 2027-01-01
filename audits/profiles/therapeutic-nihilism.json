@@ -313,7 +313,7 @@
     "mandatory-environmental-reporting": {"value":null,"sources":[],"rationale":""},
     "mandatory-sentences": {"value":null,"sources":[],"rationale":""},
     "market-under-party-rule": {"value":null,"sources":[],"rationale":""},
-    "markets-allocate-better": {"value":0,"rationale":"Split between two readings. The paper says \"Quite obviously, the central belief of the promoters of free market economics is that the market has its own intrinsic order and spontaneously obtains balance\" (leans toward markets), but also that \"It has also been upheld that the real parallel is not between therapeutic and administrative nihilism, but between therapeutic nihilism and statism.\" The paper does not state its own view on whether markets beat governments.","sources":["s1"]},
+    "markets-allocate-better": {"value":0,"sources":["s1"],"rationale":"The paper says the doctrines make intervention of the legislator in economic life pointless and even dangerous, but also that the political parallel at times corresponds to administrative nihilism and at other times to State intervention, so the record is split on economic intervention generally. It doesn't discuss the comparative efficiency of markets and governments."},
     "martyrs-honoured": {"value":null,"sources":[],"rationale":""},
     "mass-culture-pacifies": {"value":null,"sources":[],"rationale":""},
     "material-conditions-drive-history": {"value":null,"sources":[],"rationale":""},
@@ -476,7 +476,7 @@
     "regional-powers-revocable": {"value":null,"sources":[],"rationale":""},
     "regional-resource-ownership": {"value":null,"sources":[],"rationale":""},
     "regional-revenue-retention": {"value":null,"sources":[],"rationale":""},
-    "regulate-corporations": {"value":0,"rationale":"Split. The paper says the government is seen either as \"agents of the vis medicatrix\" or as \"obstacles to its exercise\", depending on the view; and the political parallel \"at times corresponds to the defense of administrative nihilism, and at other, to the defense of State intervention\". Neither reading is the subject's own stated position on corporate regulation.","sources":["s1"]},
+    "regulate-corporations": {"value":null,"sources":[],"rationale":""},
     "rehabilitation": {"value":null,"sources":[],"rationale":""},
     "reification": {"value":null,"sources":[],"rationale":""},
     "reinterpret-religion": {"value":null,"sources":[],"rationale":""},
@@ -536,7 +536,7 @@
     "scripture-judged-by-women": {"value":null,"sources":[],"rationale":""},
     "second-chamber": {"value":null,"sources":[],"rationale":""},
     "security-forces-accountable": {"value":null,"sources":[],"rationale":""},
-    "self-help-before-state": {"value":0,"rationale":"Split. Chalmers, quoted in the paper, argues that the vis medicatrix will work \"without any anxious guardianship on the part of politicians or statesmen, will, of itself, bring round a better and happier state of the commonwealth\" (leans toward self-help). The paper also holds that the parallel \"is not between therapeutic and administrative nihilism, but between therapeutic nihilism and statism\" (leans toward state action).","sources":["s1"]},
+    "self-help-before-state": {"value":1,"sources":["s1"],"rationale":"The paper presents Malthus and Chalmers as exponents of the vis medicatrix doctrine: Malthus holds that the desire of bettering one's own condition counteracts the disorders of relief, and Chalmers that removing compulsory relief lets the healing power work without guardianship by statesmen. No passage in the paper favours state support over individual effort."},
     "self-interest-moral": {"value":null,"sources":[],"rationale":""},
     "self-ownership": {"value":null,"sources":[],"rationale":""},
     "self-reliance-over-aid": {"value":null,"sources":[],"rationale":""},
@@ -613,7 +613,7 @@
     "uniformed-youth": {"value":null,"sources":[],"rationale":""},
     "unions-good": {"value":null,"sources":[],"rationale":""},
     "unions-run-economy": {"value":null,"sources":[],"rationale":""},
-    "universal-healthcare": {"value":-1,"rationale":"Weak lean against. The Farocki essay places Ivan Illich among the supporters of therapeutic or medical nihilism, and quotes him: \"Less access to the present health system would, contrary to political rhetoric, benefit the poor.\" This is one author's reported claim about access to the health system, not a statement of the subject's own position on government-provided healthcare, so only a slight lean is recorded.","sources":["s4"]},
+    "universal-healthcare": {"value":null,"sources":[],"rationale":""},
     "universal-morality": {"value":null,"sources":[],"rationale":""},
     "universal-suffrage": {"value":null,"sources":[],"rationale":""},
     "unjust-law-not-binding": {"value":null,"sources":[],"rationale":""},
@@ -722,6 +722,16 @@
           "how": "returned 403"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 0,
+      "changed": 2,
+      "nulled": 2
     }
   ]
 }
