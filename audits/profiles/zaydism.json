@@ -123,7 +123,7 @@
     "arbitrator-settles-disputes": {"value":null,"sources":[],"rationale":""},
     "arm-foreign-insurgents": {"value":null,"sources":[],"rationale":""},
     "armed-group-creates-revolution": {"value":null,"sources":[],"rationale":""},
-    "armed-resistance-to-occupation": {"value":1,"rationale":"Madelung says Imam al-Mansur \"fought a relentless war\" against \"the Ottoman Turkish occupiers of Yemen\". Gleave says Yahya Hamid al-Din \"fought against the Ottomans\". The sources report the practice, so the value is +1.","sources":["s2","s3"]},
+    "armed-resistance-to-occupation": {"value":1,"sources":["s2","s4"],"rationale":"Madelung reports Imam al-Mansur's relentless war against the Ottoman occupiers of Yemen, and says the Zaydiyya espoused revolt against illegitimate Sunni rule as a religious duty. St Andrews says most Zaydis were eager to see the Ottomans depart."},
     "arms-reduction": {"value":null,"sources":[],"rationale":""},
     "assimilate-immigrants": {"value":null,"sources":[],"rationale":""},
     "assisted-dying": {"value":null,"sources":[],"rationale":""},
@@ -224,7 +224,7 @@
     "distribute-by-need": {"value":null,"sources":[],"rationale":""},
     "distribution-by-process": {"value":null,"sources":[],"rationale":""},
     "diversity-weakens-cohesion": {"value":null,"sources":[],"rationale":""},
-    "divine-source-of-authority": {"value":-1,"rationale":"Britannica says \"Zaydīs believe that the imam receives religious knowledge (and therefore leadership) through learning rather than through divine designation\". Gleave says \"It is not essential that the imam be designated by the previous imam\". The rejection of designation is explicit, but the statement's wording covers authority ultimately from God, so the value is -1.","sources":["s1","s3"]},
+    "divine-source-of-authority": {"value":-1,"sources":["s1"],"rationale":"Britannica says Zaydi imams receive religious knowledge and leadership through learning rather than through divine designation, so the source rejects divine designation as the route to the imamate. The Gleave passage cited before concerns designation by the previous imam, not by God."},
     "divinely-chosen-superior-people": {"value":null,"sources":[],"rationale":""},
     "domestic-violence-symmetry": {"value":null,"sources":[],"rationale":""},
     "dominated-front": {"value":null,"sources":[],"rationale":""},
@@ -548,7 +548,7 @@
     "representatives-worker-pay": {"value":null,"sources":[],"rationale":""},
     "reserved-seats-excluded-groups": {"value":null,"sources":[],"rationale":""},
     "residents-only-property": {"value":null,"sources":[],"rationale":""},
-    "resist-lawless-ruler": {"value":1,"rationale":"Zaydis endorse rebellion against an unjust ruler when led by a qualified imam; the sources speak of injustice, not of constitutions, so this is a close but not exact fit.","sources":["s2","s4"]},
+    "resist-lawless-ruler": {"value":null,"sources":[],"rationale":""},
     "resist-oppression-despite-death": {"value":1,"rationale":"The model of Imams al-Husayn and Zayd, who died rising against unjust rulers, is the Zaydi ideal; al-Muayyadi defines Zaydis as those who uphold 'fighting against the oppressors of their time'.","sources":["s4","s3"]},
     "resources-common-ownership": {"value":null,"sources":[],"rationale":""},
     "restore-past-order": {"value":null,"sources":[],"rationale":""},
@@ -572,7 +572,7 @@
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
     "right-to-secede": {"value":null,"sources":[],"rationale":""},
-    "rights-where-you-live": {"value":-2,"rationale":"Madelung describes \"the doctrine of hijra\" as \"the obligation to emigrate from the land of injustice\", taught by Qasim b. Ibrahim and other Zaydi authorities. That directly endorses emigration over remaining where one lives.","sources":["s2"]},
+    "rights-where-you-live": {"value":-1,"sources":["s2"],"rationale":"Madelung presents the doctrine of hijra as an obligation to emigrate from the land of injustice, taught by Qasim b. Ibrahim and other Zaydi authorities. That favours leaving unjust lands over staying to seek rights, but the source does not address persecuted minorities or equal rights, so the value is -1."},
     "rule-by-example": {"value":null,"sources":[],"rationale":""},
     "ruling-class-consent": {"value":null,"sources":[],"rationale":""},
     "rural-life-healthier": {"value":null,"sources":[],"rationale":""},
@@ -666,7 +666,7 @@
     "unjust-law-not-binding": {"value":null,"sources":[],"rationale":""},
     "unlimited-reelection": {"value":null,"sources":[],"rationale":""},
     "unpaid-domestic-work-exploitation": {"value":null,"sources":[],"rationale":""},
-    "unreligious-rulers-fought": {"value":1,"rationale":"St Andrews says each Zaydī imām must make a claim involving \"an armed uprising against an unjust ruler\", and Madelung says the Zaydiyya espoused \"revolt against the illegitimate Sunni rule as a religious duty\". The sources name unjust or illegitimate rule, not failure to rule by religious law, so the value is +1.","sources":["s4","s2"]},
+    "unreligious-rulers-fought": {"value":null,"sources":[],"rationale":""},
     "vanguard-party": {"value":null,"sources":[],"rationale":""},
     "voluntary-union-payments-at-work": {"value":null,"sources":[],"rationale":""},
     "vote-at-sixteen": {"value":null,"sources":[],"rationale":""},
@@ -772,6 +772,16 @@
           "where": "Zaydiyyah entry, line 263"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 19,
+      "changed": 3,
+      "nulled": 2
     }
   ]
 }
