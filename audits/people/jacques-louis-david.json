@@ -24,15 +24,6 @@
       "author": "Encyclopedia.com reference entry (Gale)",
       "url": "https://www.encyclopedia.com/humanities/culture-magazines/david-jacques-louis",
       "usedFor": "David's Jacobin membership, his campaign for the Academy's abolition, his revolutionary spectacles, his imprisonment and his exile to Belgium after 1815"
-    },
-    {
-      "id": "s3",
-      "kind": "primary",
-      "evidence": "action",
-      "title": "Archives parlementaires, tome XCIV: Discussion concernant les griefs avancés contre le représentant David, séance du 13 thermidor an II (31 juillet 1794) (Persee digital edition)",
-      "author": "Convention nationale (Archives parlementaires de 1787 à 1860)",
-      "url": "https://iiif.persee.fr/b0e2cf11-597c-427d-8ac7-68bcc0acf13b/d24b9d8a-4185-4f2b-8834-a0ae7c1c2198/res/pdf",
-      "usedFor": "the Convention's proceedings on David after Robespierre's fall: the decree sending the complaints against him to the Committees of Public Safety and General Security, and his arrest-era hearing"
     }
   ],
   "answers": {
@@ -319,7 +310,7 @@
     "mandatory-sentences": {"value":null,"sources":[],"rationale":""},
     "market-under-party-rule": {"value":null,"sources":[],"rationale":""},
     "markets-allocate-better": {"value":null,"sources":[],"rationale":""},
-    "martyrs-honoured": {"value":2,"rationale":"Valentiner says David was planning a Convention festival for the fallen drummer boy Bara and that his revolutionary festivals were an appreciable part of his work; the Encyclopedia.com entry says he staged a number of revolutionary spectacles, which honoured the Republic's dead.","sources":["s1","s2"]},
+    "martyrs-honoured": {"value":2,"sources":["s1"],"rationale":"Valentiner says the Convention commissioned David to immortalize the death of the young hero of the Republic Bara, that he planned a Convention festival for the fallen drummer boy, and that he offered the Convention a painting of Le Pelletier, murdered for his vote; he calls the revolutionary festivals an appreciable part of his life work."},
     "mass-culture-pacifies": {"value":null,"sources":[],"rationale":""},
     "material-conditions-drive-history": {"value":null,"sources":[],"rationale":""},
     "material-over-identity": {"value":null,"sources":[],"rationale":""},
@@ -339,7 +330,7 @@
     "minority-veto": {"value":null,"sources":[],"rationale":""},
     "mixed-constitution": {"value":null,"sources":[],"rationale":""},
     "mixed-public-service-providers": {"value":null,"sources":[],"rationale":""},
-    "monarchy-legitimate": {"value":-1,"rationale":"Acts: David voted in the National Convention for the execution of Louis XVI, which ended the hereditary monarchy (Valentiner, s1: \"he concurred in the King's execution\"). The source records no statement by David on a ceremonial monarchy, so the value is -1 on his record, not -2.","sources":["s1"]},
+    "monarchy-legitimate": {"value":-1,"sources":["s1"],"rationale":"Valentiner says David concurred in the King's execution, and that in the condemnation of the King he followed his party; the act is against a monarch as head of state, with no statement of David's own on a ceremonial monarchy."},
     "money-backed-by-precious-metals": {"value":null,"sources":[],"rationale":""},
     "moral-incentives": {"value":null,"sources":[],"rationale":""},
     "morality-needs-religion": {"value":null,"sources":[],"rationale":""},
@@ -516,7 +507,7 @@
     "return-to-pre-conversion-religion": {"value":null,"sources":[],"rationale":""},
     "reunify-divided-nation": {"value":null,"sources":[],"rationale":""},
     "revive-national-language": {"value":null,"sources":[],"rationale":""},
-    "revolution-legitimate": {"value":1,"rationale":"Acts: David sat in the Convention with the Mountain, took part in overthrowing the monarchy, and was a devoted adherent of Robespierre (Valentiner, s1; Encyclopedia.com says he joined the radical Jacobin club by 1790, s2). Valentiner counts him among \"the great revolutionaries, among whom we must number David\". No words of his own on revolution as a means were found; in his 1794 hearing (s3) he says only that he now means to attach himself to principles rather than to men, which is not a statement on revolution, so the value is 1 not 2.","sources":["s1","s2","s3"]},
+    "revolution-legitimate": {"value":1,"sources":["s1","s2"],"rationale":"Valentiner says David turned to the Mountain after being elected to the National Assembly in 1792 and was to the last a devoted adherent of Robespierre; Encyclopedia.com says he joined the radical Jacobin club by 1790. These are acts of alignment with the revolutionary leadership, with no statement of his own on revolution as a means, so the value is 1."},
     "rich-countries-aid-poor": {"value":null,"sources":[],"rationale":""},
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
@@ -684,6 +675,16 @@
           "how": "fetch_page with Wayback fallback: no capture"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 2,
+      "changed": 3,
+      "nulled": 0
     }
   ]
 }
