@@ -32,15 +32,6 @@
       "author": "Zachary Groz",
       "url": "https://prospect.org/2026/10/22/as-lawmakers-scrutinize-pentagon-equity-deals-pentagon-keeps-making-them/",
       "usedFor": "report that Feinberg created the Economic Defense Unit by memo and that it operates as a venture-capital-type investment entity (secondhand report of the record)"
-    },
-    {
-      "id": "s4",
-      "kind": "scholarly",
-      "evidence": "action",
-      "title": "DoD memo pushes for more contractor pricing info, potential direct software link (Breaking Defense, 20 August 2026)",
-      "author": "Valerie Insinna",
-      "url": "https://breakingdefense.com/2026/08/dod-memo-pushes-for-more-contractor-pricing-info-potential-direct-software-link/",
-      "usedFor": "report of the memo Feinberg signed on supplier cost and pricing transparency, quoting its text (secondhand report of the record)"
     }
   ],
   "answers": {
@@ -254,7 +245,7 @@
     "god-not-male": {"value":null,"sources":[],"rationale":""},
     "government-encourage-intercultural-contact": {"value":null,"sources":[],"rationale":""},
     "government-nudges": {"value":null,"sources":[],"rationale":""},
-    "government-production-fills-gaps": {"value":-1,"rationale":"Semafor reports the Pentagon has negotiated equity or warrants in at least 10 companies since he was confirmed, and the Prospect reports the Economic Defense Unit he created is a \"venture capital firm-type entity.\" Government taking stakes in producers goes beyond the limited role this statement describes. Secondhand reports of the record.","sources":["s2","s3"]},
+    "government-production-fills-gaps": {"value":0,"sources":["s3"],"rationale":"The reports give two sides: the Pentagon's analysts identify supply-chain gaps to fill, and the Economic Defense Unit operates as a venture-capital-type entity deciding the government's stake in each deal. Neither settles whether involvement is limited to needs private businesses leave unmet, so it is a split."},
     "gradual-change": {"value":null,"sources":[],"rationale":""},
     "harassment-claims-court-access": {"value":null,"sources":[],"rationale":""},
     "harm-principle": {"value":null,"sources":[],"rationale":""},
@@ -347,7 +338,7 @@
     "military-force-for-human-rights": {"value":null,"sources":[],"rationale":""},
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
     "military-organisation-revolutionary-party": {"value":null,"sources":[],"rationale":""},
-    "military-superiority": {"value":2,"rationale":"At his confirmation hearing he said \"the United States military must be stronger and more lethal than it has ever been\" and that China must not be allowed to get ahead of the US.","sources":["s1"]},
+    "military-superiority": {"value":2,"sources":["s1"],"rationale":"At his hearing he said the US military must be stronger and more lethal than it has ever been, and that he was eager to ensure it remains the strongest and most lethal in the world. The earlier rationale's line about China getting ahead of the US is not in the hearing text."},
     "minority-assimilation": {"value":null,"sources":[],"rationale":""},
     "minority-conspiracy": {"value":null,"sources":[],"rationale":""},
     "minority-language-support": {"value":null,"sources":[],"rationale":""},
@@ -382,7 +373,7 @@
     "never-kill-self-defence": {"value":null,"sources":[],"rationale":""},
     "night-watchman-state": {"value":null,"sources":[],"rationale":""},
     "no-bailouts": {"value":-1,"rationale":"In written answers on Chrysler he wrote that \"Cerberus partnered with the U.S. Government to help save the company,\" and on Steward he said the investment \"rescued and restored critical community hospitals.\" He defends rescues of failing firms, which runs against leaving them to fail, though these were his firm's own rescues with government help.","sources":["s1"]},
-    "no-business-privileges": {"value":-1,"rationale":"Semafor reports, citing former Pentagon officials, that Feinberg's team \"prefers to rely on its own connections rather than a formal application\" in choosing firms for equity deals. Secondhand report of the record; the officials' account is not confirmed by the Pentagon.","sources":["s2"]},
+    "no-business-privileges": {"value":null,"sources":[],"rationale":""},
     "no-central-bank": {"value":null,"sources":[],"rationale":""},
     "no-denominational-politics": {"value":null,"sources":[],"rationale":""},
     "no-duty-to-obey": {"value":null,"sources":[],"rationale":""},
@@ -496,7 +487,7 @@
     "regional-powers-revocable": {"value":null,"sources":[],"rationale":""},
     "regional-resource-ownership": {"value":null,"sources":[],"rationale":""},
     "regional-revenue-retention": {"value":null,"sources":[],"rationale":""},
-    "regulate-corporations": {"value":1,"rationale":"Breaking Defense reports, quoting the memo he signed, that the Pentagon will require \"full transparency throughout all tiers of the supply chain\" from contractors and will \"establish fair and reasonable contract profit margins.\" The same memo also says it aims to \"reduce industry's regulatory burden,\" so this is a partial reading.","sources":["s4"]},
+    "regulate-corporations": {"value":null,"sources":[],"rationale":""},
     "rehabilitation": {"value":null,"sources":[],"rationale":""},
     "reification": {"value":null,"sources":[],"rationale":""},
     "reinterpret-religion": {"value":null,"sources":[],"rationale":""},
@@ -690,6 +681,16 @@
           "how": "searched the thesis title with the author's name for a digitised copy or abstract"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 14,
+      "changed": 2,
+      "nulled": 2
     }
   ]
 }
