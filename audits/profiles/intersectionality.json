@@ -192,7 +192,7 @@
     "customary-chiefs-lawmaking": {"value":null,"rationale":"","sources":[]},
     "cut-consumption-tax": {"value":null,"rationale":"","sources":[]},
     "death-penalty": {"value":null,"rationale":"","sources":[]},
-    "decent-living-guarantee": {"value":1,"rationale":"Crenshaw presents the claim that welfare is dysfunctional because it lets poor women leave men as resting on patriarchal assumptions, and asks for reorganization that supports single Black mothers.","sources":["s1"],"auditor":"claude-opus-5-5"},
+    "decent-living-guarantee": {"value":null,"sources":[],"rationale":""},
     "decide-locally": {"value":null,"rationale":"","sources":[]},
     "defeat-communism": {"value":null,"rationale":"","sources":[]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
@@ -212,7 +212,7 @@
     "direct-action": {"value":null,"rationale":"","sources":[]},
     "direct-election-head-of-state": {"value":null,"rationale":"","sources":[]},
     "direct-votes": {"value":null,"rationale":"","sources":[]},
-    "discourage-race-mixing": {"value":-2,"rationale":"Crenshaw's writing opposes racial subordination as a system; discouraging marriage across racial lines is a racial hierarchy the movement sets itself against.","sources":["s1","s5"]},
+    "discourage-race-mixing": {"value":null,"sources":[],"rationale":""},
     "disparate-impact-discrimination": {"value":null,"rationale":"","sources":[]},
     "disputed-territory-plebiscite": {"value":null,"rationale":"","sources":[]},
     "distinct-gender-roles": {"value":null,"rationale":"","sources":[]},
@@ -241,7 +241,7 @@
     "entrenched-bill-of-rights": {"value":null,"rationale":"","sources":[]},
     "environment-over-liberty": {"value":null,"rationale":"","sources":[]},
     "equal-conscription": {"value":null,"rationale":"","sources":[]},
-    "equal-moral-worth": {"value":1,"rationale":"Crenshaw says people should be cared about without regard to the source of their difficulties; she does not address equal rights before the law in general terms.","sources":["s1"]},
+    "equal-moral-worth": {"value":null,"sources":[],"rationale":""},
     "equal-outcomes": {"value":null,"rationale":"","sources":[]},
     "equal-parenting": {"value":null,"rationale":"","sources":[]},
     "ethnic-nation": {"value":null,"rationale":"","sources":[]},
@@ -415,7 +415,7 @@
     "no-denominational-politics": {"value":null,"rationale":"","sources":[]},
     "no-duty-to-obey": {"value":null,"rationale":"","sources":[]},
     "no-fault-divorce": {"value":null,"rationale":"","sources":[]},
-    "no-fixed-category-of-women": {"value":1,"rationale":"Crenshaw's 1991 essay criticises feminism's essentialising of the category 'woman' because the content of gender categories rests on the experience of white, middle-class women, while it rejects the view that socially constructed categories should be dropped altogether.","sources":["s2"]},
+    "no-fixed-category-of-women": {"value":1,"sources":["s2"],"rationale":"Crenshaw's 1991 article names feminism's essentializing of womanhood as part of the dilemma facing women of color, and rejects as a vulgarised constructionism the view that, since categories are constructed, organizing around 'women' makes no sense."},
     "no-foreign-bases": {"value":null,"rationale":"","sources":[]},
     "no-land-for-peace": {"value":null,"rationale":"","sources":[]},
     "no-nuclear-weapons-on-territory": {"value":null,"rationale":"","sources":[]},
@@ -500,12 +500,12 @@
     "race-based-immigration-restrictions": {"value":null,"rationale":"","sources":[]},
     "race-social-construct": {"value":1,"rationale":"Crenshaw accepts that a category such as race is socially constructed while insisting it still has real significance in the world.","sources":["s2"]},
     "racial-community-economic-control": {"value":null,"rationale":"","sources":[]},
-    "racial-franchise": {"value":-2,"rationale":"Crenshaw's founding article is a critique of law that excludes Black women from protection, ; a race-limited franchise would exclude people by race as the law there excluded Black women.","sources":["s1"]},
+    "racial-franchise": {"value":null,"sources":[],"rationale":""},
     "racial-group-interests": {"value":null,"rationale":"","sources":[]},
     "racial-oppression-before-sexism": {"value":-2,"rationale":"Crenshaw argues antiracist politics must include an analysis of sexism and patriarchy, and that struggles should not be sorted into single issues, which excludes ranking racial oppression ahead of sexism.","sources":["s1","s5"]},
     "racial-pride": {"value":1,"rationale":"Crenshaw's and the editors' texts treat racial self-naming as a source of empowerment: the editors write that \"The capitalisation of the word Black refers to the strategy of self-empowerment,\" and Crenshaw writes that \"there is nonetheless some agency that people can and do exert in the politics of naming,\" pointing to the reclaiming of \"Black\".","sources":["s5","s2"]},
-    "racial-segregation-law": {"value":-2,"rationale":"Crenshaw's work treats racial segregation of the workforce as discrimination in itself and the movement is built against racial subordination, which a law enforcing racial separation would embody.","sources":["s1","s5"]},
-    "racism-not-main-obstacle": {"value":-2,"rationale":"Crenshaw says racial disparities still plague the nation and that structures of power resist change on racial equality; the Black Girls Matter report documents racial gaps in school discipline.","sources":["s3","s5"]},
+    "racial-segregation-law": {"value":-2,"sources":["s2"],"rationale":"Crenshaw's 1991 article treats the segregation system as racial subordination of Black people, and presents the argument that segregation was injurious to Black children and oppressive to their communities as a challenge to it, the challenge that its analysis favours."},
+    "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
     "raise-minimum-wage": {"value":null,"rationale":"","sources":[]},
     "reason-over-faith": {"value":null,"rationale":"","sources":[]},
     "recall-officials": {"value":null,"rationale":"","sources":[]},
@@ -827,6 +827,16 @@
         }
       ],
       "addedAs": "ethnicity-statistics"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 13,
+      "changed": 2,
+      "nulled": 5
     }
   ]
 }
