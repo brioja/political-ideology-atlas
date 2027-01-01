@@ -302,7 +302,7 @@
     "limit-campaign-donations": {"value":null,"sources":[],"rationale":""},
     "limit-growth": {"value":null,"sources":[],"rationale":""},
     "limit-guns": {"value":null,"sources":[],"rationale":""},
-    "limit-population": {"value":-1,"rationale":"The 2024 reader judges that \"the problem of overpopulation has been somewhat neglected (rightly, for certain reasons, as will be seen)\" and that \"The best antidote to population growth, as we have seen, is economic growth and modernization\", without calling for limits on population.","sources":["s1"]},
+    "limit-population": {"value":0,"sources":["s1"],"rationale":"The 2024 reader says a restrictive demographic policy may have an important role and that such measures kept hundreds of millions of people off Earth, but it also calls economic growth the best antidote to population growth and says overpopulation has rightly been somewhat neglected: a mixed record, so 0."},
     "local-essentials-public": {"value":null,"sources":[],"rationale":""},
     "local-production": {"value":null,"sources":[],"rationale":""},
     "local-veto-new-housing": {"value":null,"sources":[],"rationale":""},
@@ -670,5 +670,15 @@
       "note": "Proceedings of the 8th International Congress of Ecology (Seoul, 2002) on ecological issues and responses."
     }
   ],
-  "notes": "Coverage is thin. The local corpus is mostly technical environmental impact statements, hearing transcripts and teaching guides; I searched it for 'should' and policy positions and found no statements of what society should do about environmental issues, so those texts are not used. The Wikipedia article is used only for the wikipedia link and furtherReading. The UNEP 2021 report appeared in web search but was not opened or used: it names the climate, biodiversity and pollution emergencies rather than this subject. The draft's furtherReading includes the Wikipedia article, which is not a source. Most statements are null."
+  "notes": "Coverage is thin. The local corpus is mostly technical environmental impact statements, hearing transcripts and teaching guides; I searched it for 'should' and policy positions and found no statements of what society should do about environmental issues, so those texts are not used. The Wikipedia article is used only for the wikipedia link and furtherReading. The UNEP 2021 report appeared in web search but was not opened or used: it names the climate, biodiversity and pollution emergencies rather than this subject. The draft's furtherReading includes the Wikipedia article, which is not a source. Most statements are null.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 3,
+      "changed": 1,
+      "nulled": 0
+    }
+  ]
 }
