@@ -143,7 +143,7 @@
     "destroy-worshipped-objects": {"value":null,"sources":[],"rationale":""},
     "diaspora-return-right": {"value":null,"sources":[],"rationale":""},
     "dictatorship-of-proletariat": {"value":null,"sources":[],"rationale":""},
-    "direct-action": {"value":1,"rationale":"Thoreau: \"A wise man will not leave the right to the mercy of chance, nor wish it to prevail through the power of the majority.\" But SEP treats civil disobedience as a supplement to legal channels, used as a last resort, so the support for replacing electoral politics is partial.","sources":["s2","s1"]},
+    "direct-action": {"value":0,"sources":["s2","s1"],"rationale":"Thoreau calls voting a form of gaming that does nothing even when it votes for the right, which leans toward direct action over electoral politics. SEP says civil disobedience is to be undertaken as a last resort, after legal channels, which leans against replacing them. The passages lean opposite ways."},
     "direct-election-head-of-state": {"value":null,"sources":[],"rationale":""},
     "direct-votes": {"value":null,"sources":[],"rationale":""},
     "discourage-race-mixing": {"value":null,"sources":[],"rationale":""},
@@ -369,7 +369,7 @@
     "open-borders": {"value":null,"sources":[],"rationale":""},
     "open-government-data": {"value":null,"sources":[],"rationale":""},
     "open-lgbt-military-service": {"value":null,"sources":[],"rationale":""},
-    "opposition-only-legal-channels": {"value":-2,"rationale":"SEP: civil disobedience is undertaken \"as a last resort\", since \"legal channels may be less than wholly effective\" when a minority's causes are opposed by those in power.","sources":["s1"]},
+    "opposition-only-legal-channels": {"value":-2,"sources":["s2","s1"],"rationale":"Thoreau says the State has provided no legal way to remedy the evil under which he lives, and that its Constitution is the evil. SEP says legal channels may be less than wholly effective for a minority, and that civil disobedience is a last resort."},
     "organic-representation": {"value":null,"sources":[],"rationale":""},
     "paid-care-work": {"value":null,"sources":[],"rationale":""},
     "parents-choose-intersex-surgery": {"value":null,"sources":[],"rationale":""},
@@ -393,7 +393,7 @@
     "political-borders-follow-ecosystems": {"value":null,"sources":[],"rationale":""},
     "political-decisions-consensus": {"value":null,"sources":[],"rationale":""},
     "political-elite-corrupt": {"value":null,"sources":[],"rationale":""},
-    "political-violence-legitimate": {"value":-1,"rationale":"SEP defines civil disobedience as \"a public, non-violent and conscientious breach of law\". Thoreau calls refusal to pay tax \"a peaceable revolution\": \"This is, in fact, the definition of a peaceable revolution, if any such is possible.\"","sources":["s1","s2"]},
+    "political-violence-legitimate": {"value":null,"sources":[],"rationale":""},
     "politics-spiritual-struggle": {"value":null,"sources":[],"rationale":""},
     "pollution-taxes": {"value":null,"sources":[],"rationale":""},
     "pollution-tort-liability": {"value":null,"sources":[],"rationale":""},
@@ -452,7 +452,7 @@
     "reduce-immigration": {"value":null,"sources":[],"rationale":""},
     "refugee-return": {"value":null,"sources":[],"rationale":""},
     "refuse-lender-austerity": {"value":null,"sources":[],"rationale":""},
-    "refuse-to-join-illegitimate-government": {"value":2,"rationale":"Thoreau, to the tax-gatherer: \"If you really wish to do any thing, resign your office.\" He adds: \"I cannot for an instant recognize that political organization as my government which is the slave's government also.\"","sources":["s2"]},
+    "refuse-to-join-illegitimate-government": {"value":1,"sources":["s2"],"rationale":"Thoreau tells a tax-gatherer, a public officer, that to act on his refusal he should resign his office. The passage addresses public officers in general and does not speak to elected officials specifically, so it supports only a weaker agreement."},
     "region-keeps-system": {"value":null,"sources":[],"rationale":""},
     "regional-powers-revocable": {"value":null,"sources":[],"rationale":""},
     "regional-resource-ownership": {"value":null,"sources":[],"rationale":""},
@@ -552,7 +552,7 @@
     "state-class-instrument": {"value":null,"sources":[],"rationale":""},
     "state-directs-investment": {"value":null,"sources":[],"rationale":""},
     "state-finances-worker-businesses": {"value":null,"sources":[],"rationale":""},
-    "state-harmful": {"value":1,"rationale":"Thoreau: \"I heartily accept the motto,—'That government is best which governs least'\" and wishes it \"acted up to more rapidly and systematically.\"","sources":["s2"]},
+    "state-harmful": {"value":0,"sources":["s2"],"rationale":"Thoreau accepts the motto that the best government 'governs not at all' as an ideal, but says he asks for 'not at once no government' and instead 'a better government'. The two passages lean in opposite directions on abolition."},
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
     "state-promotes-atheism": {"value":null,"sources":[],"rationale":""},
     "state-strengthens-encirclement": {"value":null,"sources":[],"rationale":""},
@@ -719,6 +719,16 @@
           "where": "plato-stanford-edu-entries-civil-disobedience.txt, lines 286-287"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 16,
+      "changed": 4,
+      "nulled": 1
     }
   ]
 }
