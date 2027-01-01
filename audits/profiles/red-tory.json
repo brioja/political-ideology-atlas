@@ -147,7 +147,7 @@
     "criminalize-genocide-denial": {"value":null,"sources":[],"rationale":""},
     "criminalize-homosexuality": {"value":null,"sources":[],"rationale":""},
     "culture-before-state": {"value":null,"sources":[],"rationale":""},
-    "cultures-equal-different": {"value":-1,"rationale":"Blond writes that \"the better is superior to the worse\" in culture, though this is said of high culture.","sources":["s3"]},
+    "cultures-equal-different": {"value":null,"sources":[],"rationale":""},
     "customary-chiefs-lawmaking": {"value":null,"sources":[],"rationale":""},
     "cut-consumption-tax": {"value":null,"sources":[],"rationale":""},
     "death-penalty": {"value":null,"sources":[],"rationale":""},
@@ -328,7 +328,7 @@
     "mandatory-environmental-reporting": {"value":null,"sources":[],"rationale":""},
     "mandatory-sentences": {"value":null,"sources":[],"rationale":""},
     "market-under-party-rule": {"value":null,"sources":[],"rationale":""},
-    "markets-allocate-better": {"value":-1,"rationale":"Dart says the Canadian \"Tory touch\" \"leaned more towards the commonweal and socialism than did the free enterprise system\" (s2); Blond calls Thatcherite policy \"too ideological a conversion to free market fundamentalism\" (s3). A lean against markets, not a full rejection.","sources":["s2","s3"]},
+    "markets-allocate-better": {"value":0,"sources":["s1","s3"],"rationale":"Blond says truly free markets extend ownership, prosperity and innovation (s1), and calls the Thatcherite conversion to free-market fundamentalism too ideological (s3): passages lean both ways, so 0."},
     "martyrs-honoured": {"value":null,"sources":[],"rationale":""},
     "mass-culture-pacifies": {"value":null,"sources":[],"rationale":""},
     "material-conditions-drive-history": {"value":null,"sources":[],"rationale":""},
@@ -355,7 +355,7 @@
     "more-religion-public": {"value":1,"rationale":"Blond points back to \"a Christian influenced model of joint cooperation around a common good\" as the better model for society.","sources":["s3"]},
     "multipolar-world": {"value":null,"sources":[],"rationale":""},
     "municipal-businesses-mixed-economy": {"value":null,"sources":[],"rationale":""},
-    "municipal-property": {"value":1,"rationale":"Blond wants assets given back to local communities: \"giving it back to communities\" (s1), rather than privatised or nationalised, which he calls a failure.","sources":["s1"]},
+    "municipal-property": {"value":0,"sources":["s1"],"rationale":"Blond wants assets given back to communities (s1), but also favours private employee share ownership and workers' buyouts (s1), which the statement excludes by 'neither by private owners'; the passages lean both ways, so 0."},
     "mutual-intelligibility-defines-language": {"value":null,"sources":[],"rationale":""},
     "nation-first": {"value":null,"sources":[],"rationale":""},
     "national-church-status": {"value":null,"sources":[],"rationale":""},
@@ -402,7 +402,7 @@
     "parents-choose-intersex-surgery": {"value":null,"sources":[],"rationale":""},
     "parliament-supreme": {"value":null,"sources":[],"rationale":""},
     "parliamentary-road-socialism": {"value":null,"sources":[],"rationale":""},
-    "participatory-democracy": {"value":2,"rationale":"Residents should \"participate in mass versions of Dragon's Den to decide on the investments to be made\" (s1); \"ordinary people were progressively denied a role in their own institutions\" (s3).","sources":["s1","s3"]},
+    "participatory-democracy": {"value":2,"sources":["s1","s3"],"rationale":"Blond says residents could even take part in mass versions of Dragon's Den to decide on investments (s1), and that ordinary people were progressively denied a role in their own institutions (s3)."},
     "party-commands-army": {"value":null,"sources":[],"rationale":""},
     "party-controls-media": {"value":null,"sources":[],"rationale":""},
     "party-discipline-binding": {"value":null,"sources":[],"rationale":""},
@@ -580,7 +580,7 @@
     "state-class-instrument": {"value":null,"sources":[],"rationale":""},
     "state-directs-investment": {"value":null,"sources":[],"rationale":""},
     "state-finances-worker-businesses": {"value":null,"sources":[],"rationale":""},
-    "state-harmful": {"value":-1,"rationale":"Blond attacks \"a disempowering, dysfunctional state\" but calls for state-backed structures, not abolition; a lean against the state, not the full statement.","sources":["s1"]},
+    "state-harmful": {"value":-2,"sources":["s3","s1"],"rationale":"Blond states that indisputably there is a proper and just role for the state (s3), and attacks the 'disempowering, dysfunctional state' of the 20th century (s1); the passage rejects abolition outright."},
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
     "state-promotes-atheism": {"value":null,"sources":[],"rationale":""},
     "state-strengthens-encirclement": {"value":null,"sources":[],"rationale":""},
@@ -616,7 +616,7 @@
     "unbroken-national-continuity": {"value":null,"sources":[],"rationale":""},
     "uniform-civil-code": {"value":null,"sources":[],"rationale":""},
     "uniformed-youth": {"value":null,"sources":[],"rationale":""},
-    "unions-good": {"value":-1,"rationale":"Blond would \"bypass the trade unions\" as institutions (s1) and blames \"restrictive practices and unwarranted wage demands of unionised workers\" (s3).","sources":["s1","s3"]},
+    "unions-good": {"value":0,"sources":["s1","s3"],"rationale":"Blond would bypass trade unions as institutions (s1), yet lists trade unions among the working-class associations the state rendered superfluous, a loss he laments (s3): the passages lean both ways, so 0."},
     "unions-run-economy": {"value":null,"sources":[],"rationale":""},
     "universal-healthcare": {"value":null,"sources":[],"rationale":""},
     "universal-morality": {"value":1,"rationale":"Blond rejects relativism: \"Modern liberalism is committed to the idea that no substantive objective norms exist\" (s3); \"A vision of the good life cannot come from liberal principles\" (s1).","sources":["s1","s3"]},
@@ -780,6 +780,16 @@
           "how": "no matching English title"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 34,
+      "changed": 5,
+      "nulled": 1
     }
   ]
 }
