@@ -9,14 +9,6 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Madurismo",
   "sources": [
     {
-      "id": "s5",
-      "kind": "secondary",
-      "title": "Yes, Evangelical Chavismo Is Happening",
-      "author": "Tony Frangie Mawad, Caracas Chronicles",
-      "url": "https://www.caracaschronicles.com/2023/09/11/yes-evangelical-chavismo-is-happening/",
-      "usedFor": "Social-conservative turn within madurismo: evangelical outreach, abortion, same-sex marriage, sex education, pornography blocking, LGBT in the military"
-    },
-    {
       "id": "s7",
       "kind": "scholarly",
       "title": "La Revolución Bolivariana: un proyecto refundacional paradigmático de la izquierda revolucionaria iberoamericana",
@@ -416,14 +408,14 @@
     "online-participation": {"value":null,"rationale":"","sources":[]},
     "open-borders": {"value":null,"rationale":"","sources":[]},
     "open-government-data": {"value":null,"rationale":"","sources":[]},
-    "open-lgbt-military-service": {"value":1,"rationale":"Caracas Chronicles reports that the government decriminalised homosexuality in the armed forces in 2023.","sources":["s5"]},
+    "open-lgbt-military-service": {"value":null,"sources":[],"rationale":""},
     "opposition-only-legal-channels": {"value":null,"rationale":"","sources":[]},
     "organic-representation": {"value":null,"rationale":"","sources":[]},
     "paid-care-work": {"value":null,"rationale":"","sources":[]},
     "parents-choose-intersex-surgery": {"value":null,"rationale":"","sources":[]},
     "parliament-supreme": {"value":null,"rationale":"","sources":[]},
     "parliamentary-road-socialism": {"value":null,"rationale":"","sources":[]},
-    "participatory-democracy": {"value":1,"rationale":"The Maduro-era constituent refoundation was meant to consolidate the participatory democracy of the 1999 constitution (s9); the same source says Maduro's centralisation of executive power departs from that legacy in practice, so the stated aim is kept at +1.","sources":["s9","s10"]},
+    "participatory-democracy": {"value":1,"sources":["s9"],"rationale":"s9 says the Maduro-era constituent refoundation aimed to consolidate the participatory democracy of the 1999 constitution, which it calls hard to accept in practice, and that Maduro's extreme centralisation of executive power departs from chavismo's participatory legacy."},
     "party-commands-army": {"value":null,"rationale":"","sources":[]},
     "party-controls-media": {"value":null,"rationale":"","sources":[]},
     "party-discipline-binding": {"value":null,"rationale":"","sources":[]},
@@ -533,7 +525,7 @@
     "restrict-freedoms-for-growth": {"value":null,"rationale":"","sources":[]},
     "restrict-hate-speech": {"value":null,"rationale":"","sources":[]},
     "restrict-indigenous-settlement": {"value":null,"rationale":"","sources":[]},
-    "restrict-private-adult-pornography-access": {"value":1,"rationale":"Caracas Chronicles reports that Conatel has blocked major porn sites for years.","sources":["s5"]},
+    "restrict-private-adult-pornography-access": {"value":null,"sources":[],"rationale":""},
     "restrict-strikes-picketing": {"value":null,"rationale":"","sources":[]},
     "restrict-technology-exports-to-rivals": {"value":null,"rationale":"","sources":[]},
     "restructure-world-economy": {"value":null,"rationale":"","sources":[]},
@@ -705,6 +697,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 1,
+      "changed": 1,
+      "nulled": 2
     }
   ],
   "keyFigures": [
