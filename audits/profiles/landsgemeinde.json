@@ -630,7 +630,7 @@
     "unions-run-economy": {"value":null,"sources":[],"rationale":""},
     "universal-healthcare": {"value":null,"sources":[],"rationale":""},
     "universal-morality": {"value":null,"sources":[],"rationale":""},
-    "universal-suffrage": {"value":1,"rationale":"Seytre (s3, lines 4261-4265) welcomes \"l'évolution qui, produite par l'avènement du suffrage universel, tend de plus en plus à rendre au simple citoyen la première place dans les régimes représentatifs\". Judgment call on a single passage, so +1.","sources":["s3"]},
+    "universal-suffrage": {"value":0,"sources":["s1","s5","s3"],"rationale":"HLS says eligibility to attend the Landsgemeinde was limited to male Landleute, and National Geographic says women gained the right to take part only in 1971 (Glarus); Seytre welcomes the spread of universal suffrage in representative regimes. The passages lean opposite ways, so 0."},
     "unjust-law-not-binding": {"value":null,"sources":[],"rationale":""},
     "unlimited-reelection": {"value":null,"sources":[],"rationale":""},
     "unpaid-domestic-work-exploitation": {"value":null,"sources":[],"rationale":""},
@@ -762,6 +762,16 @@
           "where": "journals-us-edu-pl-index-php-PP-article-download-5579-4287.txt, p.73-74 (Kużelewska)"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 10,
+      "changed": 1,
+      "nulled": 0
     }
   ]
 }
