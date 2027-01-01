@@ -344,7 +344,7 @@
     "money-backed-by-precious-metals": {"value":null,"sources":[],"rationale":""},
     "moral-incentives": {"value":null,"sources":[],"rationale":""},
     "morality-needs-religion": {"value":null,"sources":[],"rationale":""},
-    "more-religion-public": {"value":1,"rationale":"Ashraf says the Sunni Barelwi groups \"have, in particular, established the issue of blasphemy as the pivotal point of their political claims\", so religion is central to the movement's public politics; the source does not state a general view on religion's role in public life, so the value is 1.","sources":["s4"]},
+    "more-religion-public": {"value":1,"sources":["s4"],"rationale":"Ashraf reports that the Sunni Barelwi groups added to Pakistan's slogan the claim that the principle of the state should be that Muhammad is the Prophet of Allah, and that this is how the state should implement the idea of Pakistan. That makes religion a principle of the state's public order, a mild agreement with the statement. The earlier rationale said the source states no general view on religion in public life, which cannot support a value."},
     "multipolar-world": {"value":null,"sources":[],"rationale":""},
     "municipal-businesses-mixed-economy": {"value":null,"sources":[],"rationale":""},
     "municipal-property": {"value":null,"sources":[],"rationale":""},
@@ -538,7 +538,7 @@
     "self-interest-moral": {"value":null,"sources":[],"rationale":""},
     "self-ownership": {"value":null,"sources":[],"rationale":""},
     "self-reliance-over-aid": {"value":null,"sources":[],"rationale":""},
-    "separate-church-state": {"value":-1,"rationale":"Naeemi, principal of a Barelvi institution, says \"The punishment is only applicable in Islamic countries. And it needs to be exercised by the state, not individuals\"; The Diplomat adds that among Barelvi madrassas there is \"unflinching consensus among all on the punishment for blasphemy against Islam: death\". State enforcement of religious penal law is opposed to strict separation, but the sources do not address separation as such, so the value is -1.","sources":["s5"]},
+    "separate-church-state": {"value":-1,"sources":["s4","s5"],"rationale":"Ashraf reports that Sunni Barelwi groups claim the principle of the Pakistani state should be that Muhammad is the Prophet of Allah, and that the state should implement this; Naeemi says blasphemy punishment needs to be exercised by the state. A state whose principle is religious and which enforces religious penal law opposes strict separation, a mild disagreement."},
     "separated-powers": {"value":null,"sources":[],"rationale":""},
     "settler-state-colonial": {"value":null,"sources":[],"rationale":""},
     "sex-ed-in-schools": {"value":null,"sources":[],"rationale":""},
@@ -732,5 +732,15 @@
       ]
     }
   ],
-  "notes": "Searched: statements on blasphemy, the Prophet, saints and shrines, Sufism, apostasy, women, homosexuality, state and religion, Islamic law, politics, martyrdom and mob justice, using the saved sources (s1-s6), and web searches on apostasy and the death penalty, women's religious leadership, and Islamic law in the state. Answered: punish-blasphemy (+2). Left null: the rest, because the saved sources and the web leads state no position on them that meets the rules (the sharia claim found online comes from a Wikipedia user sandbox; the women's-leadership results concern other communities; the TLP reports concern a party). The key work list is empty: the Husam ul-Haramain has no pair of passages that both name it and the Barelvis with a matching title spelling. The Sanyal book is in notFound."
+  "notes": "Searched: statements on blasphemy, the Prophet, saints and shrines, Sufism, apostasy, women, homosexuality, state and religion, Islamic law, politics, martyrdom and mob justice, using the saved sources (s1-s6), and web searches on apostasy and the death penalty, women's religious leadership, and Islamic law in the state. Answered: punish-blasphemy (+2). Left null: the rest, because the saved sources and the web leads state no position on them that meets the rules (the sharia claim found online comes from a Wikipedia user sandbox; the women's-leadership results concern other communities; the TLP reports concern a party). The key work list is empty: the Husam ul-Haramain has no pair of passages that both name it and the Barelvis with a matching title spelling. The Sanyal book is in notFound.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 2,
+      "changed": 2,
+      "nulled": 0
+    }
+  ]
 }
