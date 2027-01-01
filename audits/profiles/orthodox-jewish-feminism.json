@@ -103,7 +103,7 @@
     "class-collaboration": {"value":null,"rationale":"","sources":[]},
     "class-struggle-history": {"value":null,"rationale":"","sources":[]},
     "class-struggle-under-socialism": {"value":null,"rationale":"","sources":[]},
-    "clerical-rule": {"value":-1,"rationale":"Haredi feminists seek to curtail the infinite authority of Da'as Torah and the power of the rabbis (s3); the source does not address political authority as such","sources":["s3"]},
+    "clerical-rule": {"value":-1,"sources":["s3"],"rationale":"Munro says Da'as Torah made rabbis authorities on all matters, including political ones, and that the feminist movement's activism curtails the power of the rabbis and the reach of Da'as Torah; the feminist aim opposes rabbinic authority over political life."},
     "close-ties-china": {"value":null,"rationale":"","sources":[]},
     "co-ethnic-territorial-claim": {"value":null,"rationale":"","sources":[]},
     "collective-bargaining": {"value":null,"rationale":"","sources":[]},
@@ -481,7 +481,7 @@
     "reinterpret-religion": {"value":2,"rationale":"Orthodox feminists are not so much challenging Jewish law as fighting for more liberal interpretations of it (s1); Hartman holds that creative adaptation within a rigorous legal system is what gives Judaism its vitality (s2)","sources":["s1","s2"]},
     "religion-from-peoples-character": {"value":null,"rationale":"","sources":[]},
     "religion-illusion": {"value":null,"rationale":"","sources":[]},
-    "religion-oppresses-women": {"value":-1,"rationale":"Orthodox feminists generally do not challenge Jewish law (s1); the review says Orthodoxy can be improved and made more holy through feminist critique rather than abandoned (s2)","sources":["s1","s2"]},
+    "religion-oppresses-women": {"value":1,"sources":["s2","s1"],"rationale":"Greenberg is described as acknowledging that Orthodoxy posed real problems of exclusion and silencing for women (s2), and the movement agitates over women denied a get under a Jewish law rule that gives husbands alone the power to grant divorce (s1). The sources do not say religion is the major cause, so the value is a lean, not a strong position."},
     "religions-one-truth": {"value":null,"rationale":"","sources":[]},
     "religious-dress-in-state": {"value":null,"rationale":"","sources":[]},
     "religious-equal-recognition": {"value":null,"rationale":"","sources":[]},
@@ -631,9 +631,9 @@
     "withdraw-from-politics": {"value":null,"rationale":"","sources":[]},
     "women-distinct-values": {"value":null,"rationale":"","sources":[]},
     "women-equality-needs-economic-change": {"value":null,"rationale":"","sources":[]},
-    "women-in-religious-leadership": {"value":0,"rationale":"Documented split: Modern Orthodox women push for ordination, which Greenberg expects to reach teaching, chaplaincy and organisational roles rather than pulpits (s1); Haredi feminists are not yet ready for women rabbis and are not interested in access to the beit midrash or Torah scroll (s3)","sources":["s1","s3"]},
+    "women-in-religious-leadership": {"value":1,"sources":["s1","s3"],"rationale":"Modern Orthodox feminists push for women's ordination and several organisations now grant women smicha (s1, s3); Greenberg's forecast that women will lead pulpits only after a long time is a prediction, not a stance against eligibility. The Haredi passages describe that strand's priorities and state no opposition to women's eligibility, so they are not a split."},
     "women-must-cover": {"value":null,"rationale":"","sources":[]},
-    "women-organise-apart-from-men": {"value":0,"rationale":"Documented split: women's prayer groups and classes (s1) against mixed partnership minyanim where men and women share the mechitza and the service (s2)","sources":["s1","s2"]},
+    "women-organise-apart-from-men": {"value":0,"sources":["s1","s2"],"rationale":"Women's prayer groups and advanced Torah classes are organised apart from men (s1), while the partnership minyan described by Ochs has women and men both reading from the Torah and giving sermons, with the mechitza dividing men and women equally (s2)."},
     "women-property-inheritance": {"value":null,"rationale":"","sources":[]},
     "women-suffrage": {"value":1,"rationale":"Haredi feminists seek straightforward equal rights and apply an egalitarian ethos to the political system; their No Representation, No Voting campaign protests women's exclusion from political voice","sources":["s3"]},
     "work-centre-of-life": {"value":null,"rationale":"","sources":[]},
@@ -682,6 +682,14 @@
       "kept": 1,
       "changed": 0,
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 9,
+      "changed": 4,
+      "nulled": 0
     }
   ],
   "passes": [
