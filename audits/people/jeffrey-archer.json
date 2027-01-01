@@ -16,15 +16,6 @@
       "usedFor": "Archer's Commons speech on Labour's wealth tax, VAT, pension funds and investment"
     },
     {
-      "id": "s2",
-      "kind": "primary",
-      "evidence": "words",
-      "title": "HC Deb 18 October 1972, 'Liberty to Charge for Admission' (Museums and Galleries Admission Charges Bill debate)",
-      "author": "Jeffrey Archer (MP for Louth)",
-      "url": "https://api.parliament.uk/historic-hansard/commons/1972/oct/18/liberty-to-charge-for-admission",
-      "usedFor": "Archer's opposition to museum admission charges for the young and old"
-    },
-    {
       "id": "s3",
       "kind": "primary",
       "evidence": "words",
@@ -47,13 +38,6 @@
       "id": "s5",
       "title": "Time: \"Brexit Vote: Jeffrey Archer Will Vote Remain on June 23\" (14 June 2016)",
       "url": "https://time.com/4366168/jeffrey-archer-brexit-eu-referendum-vote",
-      "kind": "primary",
-      "evidence": "words"
-    },
-    {
-      "id": "s6",
-      "title": "PoliticsHome: \"Ex-Tory grandee Jeffrey Archer: I'd vote for Jeremy Corbyn if I lived in the North\" (reporting his Sunday Telegraph interview, September 2018)",
-      "url": "https://www.politicshome.com/news/article/extory-grandee-jeffrey-archer-id-vote-for-jeremy-corbyn-if-i-lived-in-the-north",
       "kind": "primary",
       "evidence": "words"
     }
@@ -244,7 +228,7 @@
     "foreign-takeover-block": {"value":null,"sources":[],"rationale":""},
     "former-empire-equal-treatment": {"value":null,"sources":[],"rationale":""},
     "four-day-week": {"value":null,"sources":[],"rationale":""},
-    "free-basic-services-for-all": {"value":1,"rationale":"In the 1972 debate on museum admission charges Archer said \"I am against charging\", and argued the young and old should not pay to enter museums and galleries; the statement covers a wider set of basic public services than museums.","sources":["s2"]},
+    "free-basic-services-for-all": {"value":null,"sources":[],"rationale":""},
     "free-economic-experiment": {"value":null,"sources":[],"rationale":""},
     "free-public-college": {"value":null,"sources":[],"rationale":""},
     "free-trade": {"value":null,"sources":[],"rationale":""},
@@ -501,7 +485,7 @@
     "regional-resource-ownership": {"value":null,"sources":[],"rationale":""},
     "regional-revenue-retention": {"value":null,"sources":[],"rationale":""},
     "regulate-corporations": {"value":null,"sources":[],"rationale":""},
-    "rehabilitation": {"value":1,"rationale":"In his prison diary Archer wrote that cutting the open D-category prisons \"would never rehabilitate anyone\", and he criticised overcrowding and the jailing of first-time minor offenders; the diary does not set rehabilitation against punishment as a general priority.","sources":["s3"]},
+    "rehabilitation": {"value":0,"sources":["s3"],"rationale":"The diary argues that cutting the open D-category prisons would never rehabilitate anyone, and also says prisoners 'have to be punished'; the two passages lean opposite ways on the priority the statement asks about, so 0."},
     "reification": {"value":null,"sources":[],"rationale":""},
     "reinterpret-religion": {"value":null,"sources":[],"rationale":""},
     "religion-from-peoples-character": {"value":null,"sources":[],"rationale":""},
@@ -610,8 +594,8 @@
     "targeted-social-spending": {"value":null,"sources":[],"rationale":""},
     "tariffs-protect-industry": {"value":null,"sources":[],"rationale":""},
     "tax-holding-cash": {"value":null,"sources":[],"rationale":""},
-    "tax-inheritance": {"value":-1,"rationale":"In a 2018 Sunday Telegraph interview, as reported by PoliticsHome, he objected to Jeremy Corbyn's backing for a rise in inheritance tax.","sources":["s6"]},
-    "tax-the-wealthy": {"value":-1,"rationale":"In a 1973 Commons speech Archer opposed Labour's proposed wealth tax, saying a threshold of £25,000 would catch the vast middle section of the population, and called the budget a \"rich to poor\" budget.","sources":["s1"]},
+    "tax-inheritance": {"value":null,"sources":[],"rationale":""},
+    "tax-the-wealthy": {"value":-1,"sources":["s1"],"rationale":"In a 1973 Commons debate Archer opposed a wealth tax proposed by Dennis Skinner (Bolsover), saying a £25,000 threshold would catch the vast middle section of the population, and called Skinner's budget a 'rich to poor' budget."},
     "taxation-theft": {"value":null,"sources":[],"rationale":""},
     "tech-solves-problems": {"value":null,"sources":[],"rationale":""},
     "tech-with-ancestral-values": {"value":null,"sources":[],"rationale":""},
@@ -784,6 +768,16 @@
     {
       "file": "Jeffrey Archer - Twelve Red Herrings.txt",
       "reason": "Novel; no authorial position on any statement stated in the text"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 3,
+      "changed": 2,
+      "nulled": 2
     }
   ]
 }
