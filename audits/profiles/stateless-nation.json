@@ -76,7 +76,7 @@
     "charity-over-state-aid": {"value":null,"sources":[],"rationale":""},
     "church-by-bishops": {"value":null,"sources":[],"rationale":""},
     "citizens-assembly": {"value":null,"sources":[],"rationale":""},
-    "citizenship-by-descent": {"value":-1,"rationale":"Keating writes that nationalist movements \"are de-ethicising and increasingly stressing territorial criteria for membership\", which is the opposite of a descent-only rule for citizenship at birth.","sources":["s2"]},
+    "citizenship-by-descent": {"value":null,"sources":[],"rationale":""},
     "civil-disobedience-accept-penalty": {"value":null,"sources":[],"rationale":""},
     "civil-marriage": {"value":null,"sources":[],"rationale":""},
     "civilians-legitimate-targets": {"value":null,"sources":[],"rationale":""},
@@ -312,7 +312,7 @@
     "military-superiority": {"value":null,"sources":[],"rationale":""},
     "minority-conspiracy": {"value":null,"sources":[],"rationale":""},
     "minority-language-support": {"value":null,"sources":[],"rationale":""},
-    "minority-territorial-autonomy": {"value":1,"rationale":"Keating says trans-national integration can go without \"fatally damaging their own prime objective of self-determination and autonomy\", and that movements are \"more concerned with maximizing autonomy and influence for the nation than with the trappings of sovereignty\". The passages speak of movements' aims generally, not of regions specifically.","sources":["s2"]},
+    "minority-territorial-autonomy": {"value":1,"sources":["s2"],"rationale":"Keating says plurinational democracy recognises multiple demoi within the polity, that strengthening democratic spaces where they exist democratises the state, and that minorities seek self-government."},
     "minority-veto": {"value":null,"sources":[],"rationale":""},
     "mixed-constitution": {"value":null,"sources":[],"rationale":""},
     "mixed-public-service-providers": {"value":null,"sources":[],"rationale":""},
@@ -708,6 +708,16 @@
           "where": "p.364, lines 690-691"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 11,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
