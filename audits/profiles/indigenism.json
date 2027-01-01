@@ -241,7 +241,7 @@
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
     "hereditarian-race": {"value":null,"rationale":"","sources":[]},
     "heritable-defect-limits": {"value":null,"rationale":"","sources":[]},
-    "historical-land-claim": {"value":1,"rationale":"UNDRIP Art. 26(1) ties peoples' land rights to the lands they have traditionally owned, occupied or used. The sources do not compare such a claim with the claims of other present residents, so this is scored 1.","sources":["s1","s6"]},
+    "historical-land-claim": {"value":1,"sources":["s6"],"rationale":"Davidson and Henley describe the adat-based claim to preferential rights on the basis of historical precedence and territorial possession, which they say challenges principles of equality; they report it as a claim and do not endorse it, so 1."},
     "history-own-civilization": {"value":null,"rationale":"","sources":[]},
     "holocaust-denial": {"value":null,"rationale":"","sources":[]},
     "homeland-cultural-centre": {"value":null,"rationale":"","sources":[]},
@@ -683,6 +683,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 1,
+      "nulled": 0
     }
   ],
   "passes": [
