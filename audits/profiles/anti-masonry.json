@@ -152,10 +152,10 @@
     "competition-drives-progress": {"value":null,"sources":[],"rationale":""},
     "confederal-coordination": {"value":null,"sources":[],"rationale":""},
     "conscription": {"value":null,"sources":[],"rationale":""},
-    "consent-of-governed": {"value":1,"rationale":"Ward's review praises \"the reign of laws emanating from the will of the people\", which is popular rather than imposed authority, though consent is not named.","sources":["s6"]},
+    "consent-of-governed": {"value":1,"sources":["s6"],"rationale":"The Review says the fathers resisted any power's right to take their earnings without their consent, and praises the reign of laws emanating from the will of the people. Its consent principle is stated in the context of taxation."},
     "constituent-assembly": {"value":null,"sources":[],"rationale":""},
     "constitution-recognises-indigenous-nations": {"value":null,"sources":[],"rationale":""},
-    "constitutional-jury-trial": {"value":1,"rationale":"Ward's review says the patriots \"shed their blood to secure to their posterity the right of trial by jury\", a value for jury trial; it does not state a constitutional guarantee in terms.","sources":["s6"]},
+    "constitutional-jury-trial": {"value":1,"sources":["s6"],"rationale":"The Review calls trial by jury a constitutional right and says the patriots shed their blood to secure it to their posterity. It values the right but does not discuss how it should be entrenched."},
     "consumerism-harmful": {"value":null,"sources":[],"rationale":""},
     "cooperative-communities": {"value":null,"sources":[],"rationale":""},
     "corporate-influence": {"value":null,"sources":[],"rationale":""},
@@ -378,7 +378,7 @@
     "municipal-property": {"value":null,"sources":[],"rationale":""},
     "mutual-intelligibility-defines-language": {"value":null,"sources":[],"rationale":""},
     "nation-first": {"value":null,"sources":[],"rationale":""},
-    "national-church-status": {"value":-2,"rationale":"The 1830 report condemns the \"adulterous connexion between church and state\", the union that the report says was formed when establishments were built, and holds that \"no earthly power possesses a right to control the conscience of man\"; a special legal status for a national church is opposed.","sources":["s5"]},
+    "national-church-status": {"value":-2,"sources":["s5"],"rationale":"The report condemns the adulterous connexion between church and state, which civil rulers in league with clergy formed to prescribe creeds and punish dissent. It opposes establishment of a church by the state."},
     "national-cultural-autonomy": {"value":null,"sources":[],"rationale":""},
     "national-law-over-international": {"value":null,"sources":[],"rationale":""},
     "national-mission": {"value":null,"sources":[],"rationale":""},
@@ -440,7 +440,7 @@
     "political-borders-follow-ecosystems": {"value":null,"sources":[],"rationale":""},
     "political-decisions-consensus": {"value":null,"sources":[],"rationale":""},
     "political-elite-corrupt": {"value":null,"sources":[],"rationale":""},
-    "political-violence-legitimate": {"value":-1,"rationale":"The convention calls the ballot and free speech \"the peaceful and legitimate weapons of freemen\" (taken up the peaceful and legitimate weapons of freemen); violence is not named but is not presented as a legitimate means.","sources":["s4"]},
+    "political-violence-legitimate": {"value":0,"sources":["s4"],"rationale":"The proceedings say abuses must be lopped by the sword of revolution where peaceable remedies are unprovided, so armed force is accepted as a last resort; elsewhere they say the party has taken up peaceful and legitimate weapons and call an appeal to force the parent of despotism. The passages lean opposite ways, so the answer is a documented middle."},
     "politics-spiritual-struggle": {"value":null,"sources":[],"rationale":""},
     "pollution-taxes": {"value":null,"sources":[],"rationale":""},
     "pollution-tort-liability": {"value":null,"sources":[],"rationale":""},
@@ -544,7 +544,7 @@
     "return-to-pre-conversion-religion": {"value":null,"sources":[],"rationale":""},
     "reunify-divided-nation": {"value":null,"sources":[],"rationale":""},
     "revive-national-language": {"value":null,"sources":[],"rationale":""},
-    "revolution-legitimate": {"value":-1,"rationale":"The 1831 resolution sets revolution against \"an appeal to the ballot boxes\" as the two modes of redress and chooses the ballot; it rejects revolution as its remedy without calling it illegitimate outright.","sources":["s4"]},
+    "revolution-legitimate": {"value":0,"sources":["s4"],"rationale":"The proceedings list the sword of revolution as the corrective for abuses where peaceable remedies are unprovided, but also call an appeal to force the parent of despotism; they present revolution and the ballot as two modes of redress and choose the ballot. The passages lean opposite ways, so the answer is a documented middle."},
     "rich-countries-aid-poor": {"value":null,"sources":[],"rationale":""},
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
@@ -610,7 +610,7 @@
     "student-debt-relief": {"value":null,"sources":[],"rationale":""},
     "students-direct-own-learning": {"value":null,"sources":[],"rationale":""},
     "subordinate-church-to-state": {"value":-2,"rationale":"Maynard's report to the 1830 Philadelphia convention condemns the \"adulterous connexion between church and state\" and calls the \"abhorred union of church and state\" revolting to every freeman, so it opposes church and state tied together under state authority.","sources":["s5"]},
-    "suppress-opposition": {"value":-1,"rationale":"The 1831 resolutions demand that \"the liberty of the press, the liberty of speech, equal rights\" be achieved against masonic usurpations, which leans against suppressing opposition speech.","sources":["s4"]},
+    "suppress-opposition": {"value":-1,"sources":["s4"],"rationale":"The proceedings say that proscribing people who innocently think and act differently deserves reprehension, and demand liberty of speech and of the press. The convention's call to abolish Freemasonry is not a call to suppress political opposition, so the answer stays at -1."},
     "surveillance-ok": {"value":null,"sources":[],"rationale":""},
     "targeted-social-spending": {"value":null,"sources":[],"rationale":""},
     "tariffs-protect-industry": {"value":null,"sources":[],"rationale":""},
@@ -774,6 +774,16 @@
           "where": "Dictionary of American History entry, Anti-Masonic Movements (encyclopedia.com)"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 6,
+      "changed": 6,
+      "nulled": 0
     }
   ]
 }
