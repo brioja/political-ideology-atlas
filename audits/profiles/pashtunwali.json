@@ -119,7 +119,7 @@
     "arbitrator-settles-disputes": {"value":null,"sources":[],"rationale":""},
     "arm-foreign-insurgents": {"value":null,"sources":[],"rationale":""},
     "armed-group-creates-revolution": {"value":null,"sources":[],"rationale":""},
-    "armed-resistance-to-occupation": {"value":1,"rationale":"Cathell says the traditional Pashtun way of fighting outside invaders was armed, and the COI paper says that if the freedom and independence of the Pashtun tribes is violated, they are ready to sacrifice their lives to take it back; the sources describe a tradition and readiness rather than a stated principle of justification, so the answer is mild.","sources":["s4","s5","s1"]},
+    "armed-resistance-to-occupation": {"value":2,"sources":["s4","s5"],"rationale":"Cathell calls armed struggle against an outside invader a traditional Pashtun concept of legitimate self-defense; the COI paper says Pashtuns are ready to sacrifice their lives to take back violated freedom and independence. Both state the justification outright, so the mild +1 becomes +2."},
     "arms-reduction": {"value":null,"sources":[],"rationale":""},
     "assimilate-immigrants": {"value":null,"sources":[],"rationale":""},
     "assisted-dying": {"value":null,"sources":[],"rationale":""},
@@ -352,7 +352,7 @@
     "land-use-tenure": {"value":null,"sources":[],"rationale":""},
     "land-value-tax": {"value":null,"sources":[],"rationale":""},
     "language-defines-nation": {"value":null,"sources":[],"rationale":""},
-    "laws-from-scripture": {"value":0,"rationale":"Springer describes Pashtunwali as a code of honour superseding the Sharia moral code and Ginsburg notes rules (women's inheritance) in direct contradiction with sharia, while Karrer says devout Pashtuns try to make the code compatible with Islam and parties may choose sharia or pashtunwali in a jirga; the sources split.","sources":["s1","s2","s3"]},
+    "laws-from-scripture": {"value":0,"sources":["s1","s3","s2"],"rationale":"Ginsburg says parties in a jirga can choose sharia or pashtunwali as the governing law; Springer says Pashtunwali supersedes the Islamic moral code; Karrer says devout Pashtuns try to make the code compatible with Islam. The passages lean both ways, so 0 stands; the earlier rationale wrongly credited Karrer with the sharia choice, which is Ginsburg's."},
     "leader-cult": {"value":null,"sources":[],"rationale":""},
     "left-right-obsolete": {"value":null,"sources":[],"rationale":""},
     "legal-duty-to-work": {"value":null,"sources":[],"rationale":""},
@@ -654,7 +654,7 @@
     "traditional-family": {"value":null,"sources":[],"rationale":""},
     "treaties-binding": {"value":null,"sources":[],"rationale":""},
     "troops-home-from-abroad": {"value":null,"sources":[],"rationale":""},
-    "turn-back-illegal-migrants": {"value":-1,"rationale":"Ginsburg says the melmastia norm requires giving shelter and protection (panah) to those who ask for it, even if the person is a criminal; the source addresses tribal hospitality, not border policy, so the answer is mild.","sources":["s1"]},
+    "turn-back-illegal-migrants": {"value":null,"sources":[],"rationale":""},
     "unbreakable-encryption": {"value":null,"sources":[],"rationale":""},
     "unbroken-national-continuity": {"value":null,"sources":[],"rationale":""},
     "uniform-civil-code": {"value":null,"sources":[],"rationale":""},
@@ -726,6 +726,16 @@
     {
       "title": "Austrian COI-CMS, Afghanistan: Pashtuns and the Pashtunwali (10 April 2024)",
       "url": "https://www.ecoi.net/en/file/local/2106990/2024-04-10_COI_CMS_Research+Paper+Afghanistan_+Pashtuns+and+the+Pashtunwali.pdf"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 16,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
