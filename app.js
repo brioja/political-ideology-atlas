@@ -87,22 +87,22 @@ const drawnOn = (list, ...lines) => list.filter((r) => lines.every((i) => drawab
 // The share images have room for fewer: the card fits about 8 rows of line ends.
 const CARD_LINES = Math.min(8, REAL_LINES);
 
-// Where a score falls along a drawn line, 0-1 from end to end: scaled to the line's own extremes (plus a small
-// margin) rather than centred on zero, so a lopsided line doesn't leave one end empty. Below 0 or over 1 is past an end.
-function lineScale(vals) {
-  const lo = Math.min(...vals), hi = Math.max(...vals);
-  const pad = (hi - lo) * 0.025 || 1;
-  return (v) => (v - lo + pad) / (hi - lo + 2 * pad);
+// Where a score falls along dividing line i, 0-1 from end to end, the same on every page and card. The middle of the
+// drawn line is the line's own middle (0: the average answer to every statement), and both ends are the same distance
+// from it: as far as the inner edge of any drawn ideology's range gets. Set by the furthest place instead, one uncertain
+// ideology stretched its end and moved the middle off centre (Brandon, 2027-01-01). Whoever is past an end is an arrow
+// there, since a mark at the edge would look like an exact place.
+const lineEnds = [];
+function scaleOf(i) {
+  const end = (lineEnds[i] = lineEnds[i] || Math.max(...drawnOn(model.ideologies, i).map((d) => Math.abs(d.scores[i]) - d.bars[i])));
+  return (v) => (v + end) / (2 * end);
 }
-// Dividing line i's scale, the same on every page and card: the ideologies drawn on it set the ends, and the line
-// never stretches to hold anyone else. Whoever is past an end is an arrow there, since a mark at the edge would look
-// like an exact place (Brandon, 2027-01-01).
-const lineScales = [];
-const scaleOf = (i) => (lineScales[i] = lineScales[i] || lineScale(drawnOn(model.ideologies, i).map((d) => d.scores[i])));
+// The ideologies drawn as dots on line i: those placed well enough, and not past an end.
+const lineDots = (i) => drawnOn(model.ideologies, i).filter((d) => !pastEnd(i, d.scores[i]));
 // Which end a range (or a place, without `sd`) is wholly past: -1, 1, or 0 for on the line.
 function pastEnd(i, x, sd = 0) {
   const scale = scaleOf(i);
-  return scale(x + (sd || 0)) < 0 ? -1 : scale(x - (sd || 0)) > 1 ? 1 : 0;
+  return scale(x + (sd || 0)) <= 0 ? -1 : scale(x - (sd || 0)) >= 1 ? 1 : 0;
 }
 
 // A place on a drawn line, as the range it is likely in (one standard deviation either side,
@@ -120,6 +120,8 @@ function rangeEnds(pos, x, sd, lo, hi) {
 }
 // A range on a page's strip: rounded with a cap where it ends, flat and open where the track cuts it off.
 const stripPos = (i) => (v) => 6 + scaleOf(i)(v) * 588;
+// The strip itself, with a tick at its middle.
+const TRACK = `<line x1="6" x2="594" y1="17" y2="17" stroke="var(--line)" stroke-width="2"></line><line x1="300" x2="300" y1="4" y2="30" stroke="var(--muted)" stroke-width="1.5" opacity="0.6"></line>`;
 function rangeBand(i, x, sd, color = "var(--accent)") {
   const { x1, x2, cut1, cut2 } = rangeEnds(stripPos(i), x, sd, 6, 594);
   const f = (v) => v.toFixed(1), a = cut1 ? 0 : 8, b = cut2 ? 0 : 8;
@@ -1096,8 +1098,8 @@ function showResults(shared = null) {
     return `<div class="axis">
       <div class="axis-head"><h3>${lineTitle(L)}</h3>${weightBar(i)}</div>
       <svg viewBox="0 0 600 34" style="width:100%;height:auto;display:block" aria-hidden="true">
-        <line x1="6" x2="594" y1="17" y2="17" stroke="var(--line)" stroke-width="2"></line>
-        ${drawnOn(model.ideologies, i).map((d) => `<path d="${shapePath(styleOf(d).shape, pos(d.scores[i]), 17, 4)}" fill="${colorOf(d)}" opacity="0.45"><title>${esc(d.name)}</title></path>`).join("")}
+        ${TRACK}
+        ${lineDots(i).map((d) => `<path d="${shapePath(styleOf(d).shape, pos(d.scores[i]), 17, 4)}" fill="${colorOf(d)}" opacity="0.45"><title>${esc(d.name)}</title></path>`).join("")}
         ${marks}
       </svg>
       ${notes}${rangeText(i, you[i], youSpread[i], shared ? "Their" : "Your")}
@@ -2206,9 +2208,7 @@ async function drawCard(canvas, result = null, site = `${location.host}${locatio
     const L = lineInfo(i);
     const y0 = my + 64 + i * rowH;
     const x0 = mx + 36, x1 = mx + ms - 36;
-    const vals = drawnOn(model.ideologies, i).map((d) => d.scores[i]).concat(result ? [result.you[i]] : []);
-    const scale = lineScale(vals);
-    const px = (v) => x0 + scale(v) * (x1 - x0);
+    const px = (v) => x0 + scaleOf(i)(v) * (x1 - x0);
     const ty = y0 + rowH * 0.55;
 
     if (result) {
@@ -2229,7 +2229,7 @@ async function drawCard(canvas, result = null, site = `${location.host}${locatio
 
     if (!result) {
       // Generic preview: every ideology as a faint dot, spread a little vertically so clusters show.
-      for (const [k, d] of drawnOn(model.ideologies, i).entries()) {
+      for (const [k, d] of lineDots(i).entries()) {
         ctx.globalAlpha = 0.18;
         ctx.fillStyle = CARD.point;
         ctx.fill(new Path2D(shapePath(styleOf(d).shape, px(d.scores[i]), ty + ((k % 5) - 2) * 4, 4)));
@@ -2458,8 +2458,8 @@ function lineStrips(scores, { selfId = null, other = null, spread = null, otherS
     return `<div class="axis">
       <div class="axis-head"><h3>${lineTitle(L)}</h3>${weightBar(i)}</div>
       <svg viewBox="0 0 600 34" style="width:100%;height:auto;display:block" aria-hidden="true">
-        <line x1="6" x2="594" y1="17" y2="17" stroke="var(--line)" stroke-width="2"></line>
-        ${drawnOn(model.ideologies, i).filter((d) => d.id !== selfId).map((d) => `<path d="${shapePath(styleOf(d).shape, pos(d.scores[i]), 17, 4)}" fill="${colorOf(d)}" opacity="0.35"><title>${esc(d.name)}</title></path>`).join("")}
+        ${TRACK}
+        ${lineDots(i).filter((d) => d.id !== selfId).map((d) => `<path d="${shapePath(styleOf(d).shape, pos(d.scores[i]), 17, 4)}" fill="${colorOf(d)}" opacity="0.35"><title>${esc(d.name)}</title></path>`).join("")}
         ${marks}
       </svg>
       ${notes}
