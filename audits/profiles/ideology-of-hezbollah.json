@@ -44,7 +44,7 @@
     "arbitrator-settles-disputes": {"value":null,"sources":[],"rationale":""},
     "arm-foreign-insurgents": {"value":null,"sources":[],"rationale":""},
     "armed-group-creates-revolution": {"value":null,"sources":[],"rationale":""},
-    "armed-resistance-to-occupation": {"value":2,"rationale":"The letter's aim is \"especially ending Israel’s occupation of southern Lebanon,\" and Norton reports that \"aggression can be repelled only with the sacrifice of blood.\"","sources":["s7"]},
+    "armed-resistance-to-occupation": {"value":2,"sources":["s7"],"rationale":"Norton says the letter legitimized and commended violence against the enemies of Islam, and quotes it that aggression can be repelled only with the sacrifice of blood."},
     "arms-reduction": {"value":null,"sources":[],"rationale":""},
     "assimilate-immigrants": {"value":null,"sources":[],"rationale":""},
     "assisted-dying": {"value":null,"sources":[],"rationale":""},
@@ -124,7 +124,7 @@
     "defeat-communism": {"value":null,"sources":[],"rationale":""},
     "defeat-own-government-war": {"value":null,"sources":[],"rationale":""},
     "defend-planned-state": {"value":null,"sources":[],"rationale":""},
-    "defensive-jihad-duty": {"value":2,"rationale":"The letter says \"Each of us is a combat soldier when the call of jihad demands it,\" and Norton reports Fadlallah saying it is the responsibility of all Muslims to liberate Israeli-occupied Palestine.","sources":["s7"]},
+    "defensive-jihad-duty": {"value":2,"sources":["s7"],"rationale":"Norton quotes the 1985 letter that each believer is a combat soldier when the call of jihad demands it."},
     "deference-to-leading-power": {"value":null,"sources":[],"rationale":""},
     "delink-world-market": {"value":null,"sources":[],"rationale":""},
     "democracy-becomes-oligarchy": {"value":null,"sources":[],"rationale":""},
@@ -136,7 +136,7 @@
     "destroy-worshipped-objects": {"value":null,"sources":[],"rationale":""},
     "diaspora-return-right": {"value":null,"sources":[],"rationale":""},
     "dictatorship-of-proletariat": {"value":null,"sources":[],"rationale":""},
-    "direct-action": {"value":-1,"rationale":"Norton reports the movement chose to contest the 1992 parliamentary elections (\"The decision to participate in parliamentary elections in\"), so it did not replace electoral politics with direct action.","sources":["s7"]},
+    "direct-action": {"value":0,"sources":["s7"],"rationale":"Norton quotes the 1985 letter rejecting renovation of the government and calling self-help the only answer, and also quoting its call for free and direct selection by the people rather than forceful imposition: the two lean opposite ways."},
     "direct-election-head-of-state": {"value":null,"sources":[],"rationale":""},
     "direct-votes": {"value":null,"sources":[],"rationale":""},
     "discourage-race-mixing": {"value":null,"sources":[],"rationale":""},
@@ -726,6 +726,16 @@
           "how": "marked as requiring authentication"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 10,
+      "changed": 3,
+      "nulled": 0
     }
   ]
 }
