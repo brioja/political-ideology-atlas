@@ -528,7 +528,7 @@
     "restrict-technology-exports-to-rivals": {"value":null,"sources":[],"rationale":""},
     "restructure-world-economy": {"value":null,"sources":[],"rationale":""},
     "results-over-ideology": {"value":null,"sources":[],"rationale":""},
-    "return-lost-territory": {"value":1,"rationale":"The archival account says he supported Ostpolitik but opposed renouncing Germany’s eastern territories.","sources":["pod"]},
+    "return-lost-territory": {"value":null,"sources":[],"rationale":""},
     "return-to-foraging": {"value":null,"sources":[],"rationale":""},
     "return-to-pre-conversion-religion": {"value":null,"sources":[],"rationale":""},
     "reunify-divided-nation": {"value":null,"rationale":"","sources":[]},
@@ -594,7 +594,7 @@
     "state-promotes-atheism": {"value":null,"sources":[],"rationale":""},
     "state-strengthens-encirclement": {"value":null,"sources":[],"rationale":""},
     "state-supports-good-ways-of-life": {"value":null,"sources":[],"rationale":""},
-    "stay-neutral-between-blocs": {"value":-1,"rationale":"Podhraski says he championed Western integration (Westbindung) in the early Federal Republic; Sabrow notes he only occasionally backed future neutrality as a precondition for reunification.","sources":["s5","s4"]},
+    "stay-neutral-between-blocs": {"value":0,"sources":["s5","s4"],"rationale":"Podhraski describes him championing Western integration (Westbindung) in the early Federal Republic, while Sabrow reports that he occasionally advocated German bloc-freedom as a precondition for reunification. Two documented positions lean opposite ways on the question, so the answer is 0."},
     "strong-leader": {"value":null,"sources":[],"rationale":""},
     "student-debt-relief": {"value":null,"sources":[],"rationale":""},
     "students-direct-own-learning": {"value":null,"sources":[],"rationale":""},
@@ -679,5 +679,15 @@
     }
   ],
   "rules": 8,
-  "summary": "Louis Ferdinand was the grandson of Kaiser Wilhelm II and, from 1951 until his death, head of the House of Hohenzollern and claimant to the former German and Prussian thrones. He held no political office. The sources checked show him accepting the postwar democratic order, emphasising German reunification and Western integration, and calling a free press preferable to a state-muzzled one; most other positions remain unknown."
+  "summary": "Louis Ferdinand was the grandson of Kaiser Wilhelm II and, from 1951 until his death, head of the House of Hohenzollern and claimant to the former German and Prussian thrones. He held no political office. The sources checked show him accepting the postwar democratic order, emphasising German reunification and Western integration, and calling a free press preferable to a state-muzzled one; most other positions remain unknown.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 8,
+      "changed": 1,
+      "nulled": 1
+    }
+  ]
 }
