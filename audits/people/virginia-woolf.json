@@ -237,7 +237,7 @@
     "gender-equality-agencies": {"value":null,"sources":[],"rationale":""},
     "gender-identity-recognition": {"value":null,"sources":[],"rationale":""},
     "gender-parity-bodies": {"value":null,"sources":[],"rationale":""},
-    "gender-social-construct": {"value":0,"rationale":"Three Guineas and the air-raid essay say the fighting and maternal instincts were fostered by centuries of tradition and education, yet it also calls them sex characteristics she cannot share or judge, so the sources point both ways.","sources":["s1","s3"]},
+    "gender-social-construct": {"value":0,"sources":["s1","s3"],"rationale":"Three Guineas says law and practice developed the sex difference in fighting, whether innate or accidental, and later calls fighting a sex characteristic the woman cannot share; the air-raid essay calls the airman's instincts fostered and cherished by education and tradition. The passages lean opposite ways, so the answer stays at 0."},
     "gendered-self-government": {"value":null,"sources":[],"rationale":""},
     "generational-constitutional-review": {"value":null,"sources":[],"rationale":""},
     "gm-crops": {"value":null,"sources":[],"rationale":""},
@@ -400,7 +400,7 @@
     "party-discipline-binding": {"value":null,"sources":[],"rationale":""},
     "party-own-road": {"value":null,"sources":[],"rationale":""},
     "patriarchy-structural": {"value":2,"rationale":"Three Guineas describes \"the tyranny of the patriarchal state\", and A Room of One's Own says the law denied women the right to keep the money they earned, so institutions gave men the advantage.","sources":["s1","s2"]},
-    "patriotic-education": {"value":-2,"rationale":"Three Guineas tells its outsiders to rid themselves of pride of nationality and to take no part in patriotic demonstrations, and asks that a new college breed no such pride.","sources":["s1"]},
+    "patriotic-education": {"value":-2,"sources":["s1"],"rationale":"Three Guineas tells the reader to rid herself of pride of nationality, and says the new college must teach no arts of ruling or killing, since such arts bring the overheads of salaries, uniforms and ceremonies. It does not say a college should breed pride in the nation."},
     "patriotism-serves-workers": {"value":null,"sources":[],"rationale":""},
     "pay-for-effort": {"value":null,"sources":[],"rationale":""},
     "pay-off-national-debt": {"value":null,"sources":[],"rationale":""},
@@ -412,7 +412,7 @@
     "political-borders-follow-ecosystems": {"value":null,"sources":[],"rationale":""},
     "political-decisions-consensus": {"value":null,"sources":[],"rationale":""},
     "political-elite-corrupt": {"value":null,"sources":[],"rationale":""},
-    "political-violence-legitimate": {"value":-1,"rationale":"Woolf calls war \"an abomination; a barbarity\" (Three Guineas) and proposes fighting by thinking rather than with arms (Thoughts on Peace), a position against violence as a political means but not stated as a general rule.","sources":["s1","s3"]},
+    "political-violence-legitimate": {"value":0,"sources":["s1","s3"],"rationale":"Three Guineas calls war an abomination that must be stopped, but the air-raid essay says that if the fight is one by the English to protect freedom, she must fight on the English side, so the passages lean opposite ways and the answer is a documented middle."},
     "politics-spiritual-struggle": {"value":null,"sources":[],"rationale":""},
     "pollution-taxes": {"value":null,"sources":[],"rationale":""},
     "pollution-tort-liability": {"value":null,"sources":[],"rationale":""},
@@ -544,7 +544,7 @@
     "sex-ed-in-schools": {"value":null,"sources":[],"rationale":""},
     "sex-socially-constructed": {"value":null,"sources":[],"rationale":""},
     "shared-human-nature": {"value":null,"sources":[],"rationale":""},
-    "shared-marital-authority": {"value":1,"rationale":"Woolf says married women \"shall have a mind and a will of their own\" and should not be a husband's dependant (\"his woman\"). She does not state a rule of equal authority in marriage, so the value is modest.","sources":["s1"]},
+    "shared-marital-authority": {"value":1,"sources":["s1"],"rationale":"Three Guineas says married women should have a mind and a will of their own, to support the husband if his will is good and to resist him if bad, and should cease to be his woman. This is a wife's independent judgment within marriage, a mild agreement with equal authority rather than a stated rule of it."},
     "shared-state-rival-peoples": {"value":null,"sources":[],"rationale":""},
     "shut-down-tax-havens": {"value":null,"sources":[],"rationale":""},
     "simple-living": {"value":null,"sources":[],"rationale":""},
@@ -625,7 +625,7 @@
     "wages-fall-to-bare-minimum": {"value":null,"sources":[],"rationale":""},
     "war-builds-character": {"value":null,"sources":[],"rationale":""},
     "war-by-public-vote": {"value":null,"sources":[],"rationale":""},
-    "war-morally-wrong": {"value":1,"rationale":"Three Guineas calls war \"an abomination; a barbarity\" and says \"war must be stopped at whatever cost\", but does not address self-defence specifically, so the answer is mild.","sources":["s1"]},
+    "war-morally-wrong": {"value":0,"sources":["s1","s3"],"rationale":"Three Guineas calls war an abomination that must be stopped, but the air-raid essay says that if the English fight to protect freedom against the Germans, she must fight on their side. Defensive war is thus treated both ways, so the answer is 0."},
     "wealth-concentration-endangers-liberty": {"value":null,"sources":[],"rationale":""},
     "welfare-for-citizens": {"value":null,"sources":[],"rationale":""},
     "widespread-small-property": {"value":null,"sources":[],"rationale":""},
@@ -637,7 +637,7 @@
     "women-must-cover": {"value":null,"sources":[],"rationale":""},
     "women-organise-apart-from-men": {"value":null,"sources":[],"rationale":""},
     "women-property-inheritance": {"value":null,"sources":[],"rationale":""},
-    "women-suffrage": {"value":2,"rationale":"Three Guineas calls the right to vote \"in itself by no means negligible\" and recounts the campaign for the franchise as a cause of the daughters of educated men.","sources":["s1"]},
+    "women-suffrage": {"value":1,"sources":["s1"],"rationale":"Three Guineas calls the right to vote, in itself, by no means negligible, a mild endorsement of women's franchise, while it questions what the vote achieved for peace."},
     "work-centre-of-life": {"value":null,"sources":[],"rationale":""},
     "work-for-welfare": {"value":null,"sources":[],"rationale":""},
     "worker-farmer-alliance": {"value":null,"sources":[],"rationale":""},
@@ -764,6 +764,16 @@
     {
       "file": "71865 Woolf - Mrs. Dalloway.txt",
       "reason": "Novel; see the Gutenberg 71865 entry."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 14,
+      "changed": 6,
+      "nulled": 0
     }
   ]
 }
