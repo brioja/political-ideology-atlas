@@ -47,7 +47,7 @@
     "abolish-income-tax": {"value":null,"sources":[],"rationale":""},
     "abolish-ip": {"value":null,"sources":[],"rationale":""},
     "abolish-legal-marriage": {"value":null,"sources":[],"rationale":""},
-    "abolish-money-wages": {"value":1,"rationale":"Capital ch. I, sect. 3 (footnote): Owen's \"labour-money\" is \"no more 'money' than a ticket for the theatre,\" because \"Owen presupposes directly associated labour, a form of production that is entirely inconsistent with the production of commodities.\" Marx's implication is that money belongs only to commodity production and would not survive associated labour; the passage does not state that money should be abolished in terms.","sources":["s2"]},
+    "abolish-money-wages": {"value":null,"sources":[],"rationale":""},
     "abolish-police-prisons": {"value":null,"sources":[],"rationale":""},
     "abolish-rental-housing": {"value":null,"sources":[],"rationale":""},
     "abolish-wage-labour": {"value":null,"sources":[],"rationale":""},
@@ -297,7 +297,7 @@
     "keep-public-institutions-small": {"value":null,"sources":[],"rationale":""},
     "kin-peoples-union": {"value":null,"sources":[],"rationale":""},
     "labor-aristocracy": {"value":null,"sources":[],"rationale":""},
-    "labour-priority-over-capital": {"value":1,"rationale":"Capital ch. X (The Working-Day): \"Capital is dead labour, that, vampire-like, only lives by sucking living labour.\" Marx presents capital as dependent on living labour, but does not say labour should take priority in political terms.","sources":["s2"]},
+    "labour-priority-over-capital": {"value":1,"sources":["s2"],"rationale":"Marx calls capital dead labour that lives only by sucking living labour, and expects the mass of the people to expropriate the few usurpers who hold capital."},
     "labour-theory-of-value": {"value":2,"rationale":"Capital ch. I, sect. 1: \"the labour-time socially necessary is that required to produce an article under the normal conditions of production.\" Marx measures the magnitude of value by socially necessary labour time, so the value of goods is the labour that produces them.","sources":["s2"]},
     "land-redistribution": {"value":null,"sources":[],"rationale":""},
     "land-use-tenure": {"value":null,"sources":[],"rationale":""},
@@ -520,7 +520,7 @@
     "return-to-pre-conversion-religion": {"value":null,"sources":[],"rationale":""},
     "reunify-divided-nation": {"value":null,"sources":[],"rationale":""},
     "revive-national-language": {"value":null,"sources":[],"rationale":""},
-    "revolution-legitimate": {"value":1,"rationale":"Contribution, Preface (1859): \"Then comes the period of social revolution.\" Marx describes social revolution as the outcome when the productive forces conflict with the property relations; he does not argue for revolution as a means of political action, so the answer is weak.","sources":["s1"]},
+    "revolution-legitimate": {"value":1,"sources":["s2","s1"],"rationale":"Marx calls the capitalists usurpers whose expropriation by the mass of the people he expects, and describes social revolution as the point where productive forces outgrow property relations."},
     "rich-countries-aid-poor": {"value":null,"sources":[],"rationale":""},
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
@@ -596,7 +596,7 @@
     "taxation-theft": {"value":null,"sources":[],"rationale":""},
     "tech-solves-problems": {"value":null,"sources":[],"rationale":""},
     "tech-with-ancestral-values": {"value":null,"sources":[],"rationale":""},
-    "technology-design-reflects-political-interests": {"value":1,"rationale":"Capital ch. XV (Machinery and Modern Industry): machinery \"is the most powerful weapon for repressing strikes, those periodical revolts of the working class against the autocracy of capital.\" Marx treats machinery as used by capital against labour, which is one case of design serving political interests.","sources":["s2"]},
+    "technology-design-reflects-political-interests": {"value":1,"sources":["s2"],"rationale":"Marx says capitalist machinery is intended to cheapen commodities and serve as a means of producing surplus-value, so its purpose is set by capital's interest; the text speaks to purpose rather than design in general."},
     "term-limits": {"value":null,"sources":[],"rationale":""},
     "territorial-expansion": {"value":null,"sources":[],"rationale":""},
     "torture-always-illegal": {"value":null,"sources":[],"rationale":""},
@@ -626,7 +626,7 @@
     "vote-at-sixteen": {"value":null,"sources":[],"rationale":""},
     "vote-delegation": {"value":null,"sources":[],"rationale":""},
     "voter-id": {"value":null,"sources":[],"rationale":""},
-    "wages-fall-to-bare-minimum": {"value":1,"rationale":"Capital ch. XXV (The General Law of Capitalist Accumulation): \"Accumulation of wealth at one pole is, therefore, at the same time accumulation of misery, agony of toil, slavery.\" Marx predicts growing misery under accumulation; the passage does not state that wages are bound to fall to a bare subsistence minimum.","sources":["s2"]},
+    "wages-fall-to-bare-minimum": {"value":null,"sources":[],"rationale":""},
     "war-builds-character": {"value":null,"sources":[],"rationale":""},
     "war-by-public-vote": {"value":null,"sources":[],"rationale":""},
     "war-morally-wrong": {"value":null,"sources":[],"rationale":""},
@@ -718,6 +718,16 @@
           "how": "found catalogue and review records (Cambridge University Press listing, WorldCat, reviews by Feenberg and Zaretsky) but not the book text; not opened or quoted"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 16,
+      "changed": 3,
+      "nulled": 2
     }
   ]
 }
