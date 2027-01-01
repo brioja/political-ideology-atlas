@@ -52,7 +52,7 @@
     }
   ],
   "answers": {
-    "abolish-armed-forces": {"value":-1,"rationale":"The 1932 guidelines reject \"pacifism, internationalism, Freemasonry\" as destructive phenomena, which is a rejection of the pacifist case but not explicit on armed forces.","sources":["s5"]},
+    "abolish-armed-forces": {"value":null,"sources":[],"rationale":""},
     "abolish-caste": {"value":null,"sources":[],"rationale":""},
     "abolish-central-banks": {"value":null,"sources":[],"rationale":""},
     "abolish-division-of-labor": {"value":null,"sources":[],"rationale":""},
@@ -591,7 +591,7 @@
     "socialism-one-country": {"value":null,"sources":[],"rationale":""},
     "socialized-care": {"value":null,"sources":[],"rationale":""},
     "socialized-markets": {"value":null,"sources":[],"rationale":""},
-    "soldiers-refuse-war": {"value":-1,"rationale":"The 1932 guidelines reject \"pacifism, internationalism, Freemasonry\" as destructive phenomena, a general rejection of the anti-war stance; the guidelines do not address soldiers' refusal directly.","sources":["s5"]},
+    "soldiers-refuse-war": {"value":null,"sources":[],"rationale":""},
     "sovereign-above-law": {"value":null,"sources":[],"rationale":""},
     "sovereign-debt-cancellation": {"value":null,"sources":[],"rationale":""},
     "soviet-state-capitalist": {"value":null,"sources":[],"rationale":""},
@@ -609,7 +609,7 @@
     "state-supports-good-ways-of-life": {"value":null,"sources":[],"rationale":""},
     "state-withers-away": {"value":null,"sources":[],"rationale":""},
     "stay-neutral-between-blocs": {"value":null,"sources":[],"rationale":""},
-    "strong-leader": {"value":2,"rationale":"The 1938 tract says \"Nur Hitler, so die Weltanschauung der Deutschen Christen, konnte die Deutschen unter einem eindeutig deutschen Verständnis des Christentums zusammenführen\"; GHDI says the movement was organised strictly on the Führer principle; and the 1932 guidelines say \"The era of parliamentarianism is over, in the church as well.\"","sources":["s1","s2","s5"]},
+    "strong-leader": {"value":2,"sources":["s1","s2","s5"],"rationale":"The GHDI page's description of the tract says only Hitler could unite Germans under the movement's worldview; GHDI says the movement was organised in strict accordance with the Führer principle; the 1932 guidelines say the era of parliamentarianism is over, in the church as well. The 'Nur Hitler' sentence is GHDI's description, not the tract's own words, so it is not attributed to the tract."},
     "student-debt-relief": {"value":null,"sources":[],"rationale":""},
     "students-direct-own-learning": {"value":null,"sources":[],"rationale":""},
     "subordinate-church-to-state": {"value":1,"rationale":"GHDI says the movement \"tried to bring the church into doctrinal and institutional alignment with Nazi ideology\", placing the church under the aims of the Nazi state, though it does not state a legal subordination.","sources":["s2"]},
@@ -664,7 +664,7 @@
     "withdraw-from-politics": {"value":null,"sources":[],"rationale":""},
     "women-distinct-values": {"value":null,"sources":[],"rationale":""},
     "women-equality-needs-economic-change": {"value":null,"sources":[],"rationale":""},
-    "women-in-religious-leadership": {"value":-1,"rationale":"Bergen describes the movement's \"glorification of a 'manly' church\", which implies a male-led church rather than eligibility for every office on equal terms.","sources":["s4"]},
+    "women-in-religious-leadership": {"value":null,"sources":[],"rationale":""},
     "women-must-cover": {"value":null,"sources":[],"rationale":""},
     "women-organise-apart-from-men": {"value":null,"sources":[],"rationale":""},
     "women-property-inheritance": {"value":null,"sources":[],"rationale":""},
@@ -778,6 +778,16 @@
           "where": "uncpress-org-book-9780807845608-twisted-cross.txt, description paragraph"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 34,
+      "changed": 1,
+      "nulled": 3
     }
   ]
 }
