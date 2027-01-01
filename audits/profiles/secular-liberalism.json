@@ -220,7 +220,7 @@
     "government-nudges": {"value":null,"rationale":"","sources":[]},
     "gradual-change": {"value":null,"rationale":"","sources":[]},
     "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
-    "harm-principle": {"value":2,"rationale":"Dean says limits on freedom are set by the extent to which one's actions impinge on the interests of others, which is the harm principle the state is held to, and that the state may restrict only on that basis.","sources":["s1"]},
+    "harm-principle": {"value":2,"sources":["s1"],"rationale":"Dean states that the limits to freedom should be set by the extent to which one's actions impinge on the interests of others, and presents this as a central commitment of liberalism."},
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
     "hereditarian-race": {"value":null,"rationale":"","sources":[]},
@@ -679,6 +679,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 8,
+      "changed": 1,
+      "nulled": 0
     }
   ],
   "passes": [
