@@ -122,7 +122,7 @@
     "creationism-in-schools": {"value":null,"sources":[],"rationale":""},
     "criminalize-genocide-denial": {"value":null,"sources":[],"rationale":""},
     "criminalize-homosexuality": {"value":null,"sources":[],"rationale":""},
-    "culture-before-state": {"value":-1,"rationale":"Herzl puts the state first: \"The Jewish State is essential to the world, it will therefore be created.\" Halpern says a small group wanted culture first: \"Only under special circumstances did a small group develop who were ready for far-reaching compromises regarding land (including immigration) and sovereignty as national aims, if permitted to cultivate the national language and culture in Palestine.\" The majority put the state first, so -1.","sources":["s1","s2"]},
+    "culture-before-state": {"value":-1,"sources":["s1"],"rationale":"Herzl makes creating the Jewish state the aim of the pamphlet: it is essential to the world and will be created."},
     "cultures-equal-different": {"value":null,"sources":[],"rationale":""},
     "customary-chiefs-lawmaking": {"value":null,"sources":[],"rationale":""},
     "cut-consumption-tax": {"value":null,"sources":[],"rationale":""},
@@ -260,7 +260,7 @@
     "indigenous-political-leadership": {"value":null,"sources":[],"rationale":""},
     "indirect-election": {"value":null,"sources":[],"rationale":""},
     "individual-pension-accounts": {"value":null,"sources":[],"rationale":""},
-    "individual-rights-only": {"value":-1,"rationale":"Herzl treats the nation as a rights-holding collective: \"We are a people — One people.\" and \"Governments will take no action against the collective nation.\"","sources":["s1"]},
+    "individual-rights-only": {"value":-1,"sources":["s1"],"rationale":"The text asks that sovereignty be granted to the Jewish nation over a territory, which is a right held by a group, and says governments will take no action against the collective nation."},
     "industrial-civilization-disaster": {"value":null,"sources":[],"rationale":""},
     "industrial-unions": {"value":null,"sources":[],"rationale":""},
     "informal-organisation": {"value":null,"sources":[],"rationale":""},
@@ -274,7 +274,7 @@
     "intersecting-oppressions": {"value":null,"sources":[],"rationale":""},
     "intervene-in-bloc": {"value":null,"sources":[],"rationale":""},
     "islam-incompatible": {"value":null,"sources":[],"rationale":""},
-    "jewish-state-israel": {"value":2,"rationale":"Herzl's plan is a Jewish state that must be created: \"The Jewish State is essential to the world, it will therefore be created.\" He calls Palestine \"our ever-memorable historic home\", though he also weighed Argentina. Halpern: \"Israel, the Jewish state, is, of course, the child of Zionism.\"","sources":["s1","s2"]},
+    "jewish-state-israel": {"value":1,"sources":["s1"],"rationale":"Herzl calls Palestine the historic home of the Jews but leaves the territory open, saying the Society will take what is given and what Jewish opinion selects, so the text supports a Jewish state in Palestine only as a preference."},
     "job-guarantee": {"value":null,"sources":[],"rationale":""},
     "keep-colonial-borders": {"value":null,"sources":[],"rationale":""},
     "keep-nuclear-weapons": {"value":null,"sources":[],"rationale":""},
@@ -537,7 +537,7 @@
     "shut-down-tax-havens": {"value":null,"sources":[],"rationale":""},
     "simple-living": {"value":null,"sources":[],"rationale":""},
     "single-common-good": {"value":null,"sources":[],"rationale":""},
-    "single-official-language": {"value":-2,"rationale":"Herzl holds that several languages can coexist: \"Switzerland affords a conclusive proof of the possibility of a federation of tongues.\" He adds: \"Every man can preserve the language in which his thoughts are at home.\"","sources":["s1"]},
+    "single-official-language": {"value":-1,"sources":["s1"],"rationale":"The text adopts one national tongue for general intercourse, but says every man may keep his own language and cites Switzerland as a federation of tongues. It agrees with a common language and opposes restricting others, so -1."},
     "single-unit-for-people": {"value":null,"sources":[],"rationale":""},
     "slavery-not-civil-war-cause": {"value":null,"sources":[],"rationale":""},
     "slavery-reparations": {"value":null,"sources":[],"rationale":""},
@@ -670,5 +670,15 @@
       "note": "A scholarly history of the idea of Jewish sovereignty from Herzl to the state of Israel"
     }
   ],
-  "aliases": []
+  "aliases": [],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 33,
+      "changed": 4,
+      "nulled": 0
+    }
+  ]
 }
