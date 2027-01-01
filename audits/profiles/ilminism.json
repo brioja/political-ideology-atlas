@@ -9,14 +9,6 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Ilminism",
   "sources": [
     {
-      "id": "s1",
-      "kind": "reference",
-      "title": "Ilminism",
-      "author": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Ilminism",
-      "usedFor": "Overview of origins, four-point programme, anti-communism, one-party tendency, ethnic nationalism and reunification by force."
-    },
-    {
       "id": "s3",
       "kind": "scholarly",
       "title": "The Emergence and Transformation Process of Korean Ruling Ideology 'Ilminism (One-People Principle)'",
@@ -155,7 +147,7 @@
     "democracy-becomes-oligarchy": {"value":null},
     "democracy-best": {"value":null},
     "democracy-is-procedure": {"value":null},
-    "democracy-needs-political-clash": {"value":-1,"sources":["s4"],"rationale":"s4 line 171: Ahn 'understood the democracy as homogenization and identification'. The abstract does not discuss political clash, so -1."},
+    "democracy-needs-political-clash": {"value":-1,"sources":["s4"],"rationale":"The abstract says Ahn understood democracy as homogenization and identification of the people, a view opposed to a clash of political positions."},
     "democratic-peace": {"value":null},
     "dense-cities": {"value":null},
     "destroy-worshipped-objects": {"value":null},
@@ -244,7 +236,7 @@
     "government-nudges": {"value":null},
     "gradual-change": {"value":null},
     "harassment-claims-court-access": {"value":null},
-    "harm-principle": {"value":-1,"sources":["s4"],"rationale":"s4 line 170: 'individual characteristics and freedom of idea was worthless before country and nation'. The abstract does not address harm to others, so -1."},
+    "harm-principle": {"value":-1,"sources":["s4"],"rationale":"The abstract puts the country above individuals as the absolute high value, which disagrees with limiting state restriction of adults to preventing harm to others."},
     "head-commands-forces": {"value":null},
     "head-of-state-dissolves-parliament": {"value":null},
     "hereditarian-race": {"value":null},
@@ -299,7 +291,7 @@
     "land-value-tax": {"value":null},
     "language-defines-nation": {"value":null},
     "laws-from-scripture": {"value":null},
-    "leader-cult": {"value":1,"sources":["s4"],"rationale":"s4 line 170: Ahn's 'democratic national education theory' 'absolutized the leader's idea and the leader of this time was Seung-Man Lee'. Honouring the leader is close to that but not stated, so +1."},
+    "leader-cult": {"value":null,"sources":[],"rationale":""},
     "left-right-obsolete": {"value":null},
     "legal-duty-to-work": {"value":null},
     "legalize-drugs": {"value":null},
@@ -317,7 +309,7 @@
     "mandatory-environmental-reporting": {"value":null},
     "mandatory-sentences": {"value":null},
     "market-under-party-rule": {"value":null},
-    "markets-allocate-better": {"value":-1,"sources":["s3"],"rationale":"s3 line 204: Ilminism 'advocated development through the vehicle of a socialist controlled economy'. Market allocation is the opposite of a controlled economy, but the abstract does not discuss markets, so -1."},
+    "markets-allocate-better": {"value":-1,"sources":["s3"],"rationale":"The abstract says the ideology advocated development through a socialist controlled economy, which favours state control over free-market allocation."},
     "martyrs-honoured": {"value":null},
     "mass-culture-pacifies": {"value":null},
     "material-conditions-drive-history": {"value":null},
@@ -573,7 +565,7 @@
     "state-strengthens-encirclement": {"value":null},
     "state-supports-good-ways-of-life": {"value":null},
     "stay-neutral-between-blocs": {"value":null},
-    "strong-leader": {"value":1,"sources":["s4"],"rationale":"s4 line 170: the leader's idea was absolutized under Seung-Man Lee. The abstract does not discuss bypassing political gridlock, so +1."},
+    "strong-leader": {"value":null,"sources":[],"rationale":""},
     "student-debt-relief": {"value":null},
     "students-direct-own-learning": {"value":null},
     "subordinate-church-to-state": {"value":null},
@@ -679,6 +671,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 12,
+      "changed": 3,
+      "nulled": 2
     }
   ],
   "passes": [
