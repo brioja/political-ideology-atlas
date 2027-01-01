@@ -81,24 +81,6 @@
       "author": "Yolanda King",
       "url": "https://www.youtube.com/watch?v=nuNENEIDh78",
       "usedFor": "King’s speech on coalition building, affirmative action, elections and opposition to discrimination."
-    },
-    {
-      "id": "s13",
-      "kind": "reference",
-      "evidence": "action",
-      "title": "Yolanda King, The Guardian obituary (May 22, 2007)",
-      "author": "Godfrey Hodgson",
-      "url": "https://www.theguardian.com/news/2007/may/22/guardianobituaries.usa",
-      "usedFor": "Documents King’s arrests while opposing apartheid and protesting exclusion of gay and lesbian people by the church."
-    },
-    {
-      "id": "s14",
-      "kind": "reference",
-      "evidence": "action",
-      "title": "Nearly 200 Gay Rights Activists Arrested at Methodist Meeting (May 10, 2000)",
-      "author": "Religion News Service",
-      "url": "https://www.beliefnet.com/news/2000/05/nearly-200-gay-rights-activists-arrested-at-methodist-meeting.aspx",
-      "usedFor": "Contemporaneous report identifying King at the Soulforce protest and documenting the protest’s peaceful methods and prayer vigil."
     }
   ],
   "answers": {
@@ -385,7 +367,7 @@
     "material-conditions-drive-history": {"value":null,"rationale":"","sources":[]},
     "material-over-identity": {"value":null,"rationale":"","sources":[]},
     "maximum-personal-income": {"value":null,"rationale":"","sources":[]},
-    "means-match-ends": {"value":2,"rationale":"King used civil disobedience against apartheid and joined a peaceful prayer protest against the Methodist Church’s exclusion of gay and lesbian people. She pursued social equality through nonviolent action in both campaigns.","sources":["s9","s13","s14"]},
+    "means-match-ends": {"value":2,"sources":["s3"],"rationale":"King says love should be given a chance to change the world with patience, compassion and forgiveness, not with threats and overbearing power. The action reports in the earlier sources describe her protests but do not state this principle."},
     "media-academia-power": {"value":null,"rationale":"","sources":[]},
     "member-state-blocks-federal-overreach": {"value":null,"rationale":"","sources":[]},
     "military-force-beyond-defence": {"value":null,"rationale":"","sources":[]},
@@ -458,7 +440,7 @@
     "party-controls-media": {"value":null,"rationale":"","sources":[]},
     "party-discipline-binding": {"value":null,"rationale":"","sources":[]},
     "party-own-road": {"value":null,"rationale":"","sources":[]},
-    "patriarchy-structural": {"value":1,"rationale":"Describes men dominating public decisions while women’s voices and potential are suppressed.","sources":["s3"]},
+    "patriarchy-structural": {"value":1,"sources":["s3"],"rationale":"King says women's perspective goes missing from discussions where essential policies and significant decisions are made, and that men must help women avoid being second-class citizens. She also says women sometimes supply the bricks that wall them in."},
     "patriotic-education": {"value":null,"rationale":"","sources":[]},
     "patriotism-serves-workers": {"value":null,"rationale":"","sources":[]},
     "pay-for-effort": {"value":null,"rationale":"","sources":[]},
@@ -624,7 +606,7 @@
     "sovereign-debt-cancellation": {"value":null,"rationale":"","sources":[]},
     "soviet-state-capitalist": {"value":null,"rationale":"","sources":[]},
     "space-expansion": {"value":null,"rationale":"","sources":[]},
-    "spiritual-nature": {"value":2,"rationale":"Calls for integrating spiritual growth and political action.","sources":["s2"]},
+    "spiritual-nature": {"value":1,"sources":["s2"],"rationale":"King says the political and the spiritual should be melded in social change, and that this needs to happen today. She does not say politics should serve people's spiritual needs."},
     "state-arms-monopoly": {"value":null,"rationale":"","sources":[]},
     "state-as-business": {"value":null,"rationale":"","sources":[]},
     "state-class-instrument": {"value":null,"rationale":"","sources":[]},
@@ -693,7 +675,7 @@
     "women-must-cover": {"value":null,"rationale":"","sources":[]},
     "women-organise-apart-from-men": {"value":-1,"rationale":"King called for women and men to work together to advance women’s standing in society and described men as allies in that effort.","sources":["s3"]},
     "women-property-inheritance": {"value":null,"rationale":"","sources":[]},
-    "women-suffrage": {"value":2,"rationale":"King called for women to participate in public decisions as equals. At the Human Rights Campaign gala, she urged everyone in the audience to vote and to bring other voters to the polls.","sources":["s3","s12"]},
+    "women-suffrage": {"value":2,"sources":["s3"],"rationale":"King calls for women to take their rightful place in society and to offer leadership in human affairs, and says men must help women not to be second-class citizens. The Human Rights Campaign speech concerns voting in general, not women's political rights."},
     "work-centre-of-life": {"value":null,"rationale":"","sources":[]},
     "work-for-welfare": {"value":null,"rationale":"","sources":[]},
     "worker-farmer-alliance": {"value":null,"rationale":"","sources":[]},
@@ -713,6 +695,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-11",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 30,
+      "changed": 4,
+      "nulled": 0
     }
   ],
   "passes": [
