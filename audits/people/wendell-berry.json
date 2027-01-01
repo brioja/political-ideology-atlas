@@ -100,7 +100,7 @@
     "abolish-police-prisons": {"value":null,"sources":[],"rationale":""},
     "abolish-rental-housing": {"value":null,"sources":[],"rationale":""},
     "abolish-wage-labour": {"value":null,"sources":[],"rationale":""},
-    "abortion-legal": {"value":-1,"rationale":"Berry says \"I am opposed to abortion except when it is necessary to save the mother's life,\" but he concludes \"there should be no law either for or against abortion.\"","sources":["s8"]},
+    "abortion-legal": {"value":0,"sources":["s8"],"rationale":"Berry says he is opposed to abortion except to save the mother's life, but concludes there should be no law either for or against abortion, so the two passages lean opposite ways."},
     "accelerate-technology": {"value":-1,"rationale":"Berry says the desirability of any technological innovation must be weighed, and \"one may have to decide that the proposed innovation is undesirable.\"","sources":["s7"]},
     "ageing-research-funding": {"value":null,"sources":[],"rationale":""},
     "algorithmic-government": {"value":null,"sources":[],"rationale":""},
@@ -608,7 +608,7 @@
     "socialism-needs-revolutionary-war": {"value":null,"sources":[],"rationale":""},
     "socialism-needs-workers-power": {"value":null,"sources":[],"rationale":""},
     "socialism-one-country": {"value":null,"sources":[],"rationale":""},
-    "socialized-care": {"value":-1,"rationale":"Berry holds that a household should be an economy run by the couple or family, and that children need an ordinary daily association with both parents, which opposes public services replacing families in domestic work.","sources":["s7"]},
+    "socialized-care": {"value":-1,"sources":["s8"],"rationale":"A government cannot effectively exercise familial authority, so it should not take over what families do. The earlier citation of Berry's household-economy essay doesn't address public services replacing families."},
     "socialized-markets": {"value":null,"sources":[],"rationale":""},
     "soldiers-refuse-war": {"value":null,"sources":[],"rationale":""},
     "sovereign-above-law": {"value":null,"sources":[],"rationale":""},
@@ -630,7 +630,7 @@
     "strong-leader": {"value":null,"sources":[],"rationale":""},
     "student-debt-relief": {"value":null,"sources":[],"rationale":""},
     "students-direct-own-learning": {"value":null,"sources":[],"rationale":""},
-    "subordinate-church-to-state": {"value":-1,"rationale":"Berry opposes government officializing Christianity and says government is not in charge of our souls, which opposes religious bodies under government authority.","sources":["s3","s8"]},
+    "subordinate-church-to-state": {"value":-2,"sources":["s3","s8"],"rationale":"Berry calls the government officializing Christianity perhaps the most dangerous temptation to Christianity, and says government is not in charge of our souls."},
     "suppress-opposition": {"value":null,"sources":[],"rationale":""},
     "surveillance-ok": {"value":-1,"rationale":"Berry says a global police force \"will be effective precisely to the extent that it oversways the freedom and privacy of the citizens of every nation.\"","sources":["s9"]},
     "targeted-social-spending": {"value":null,"sources":[],"rationale":""},
@@ -702,5 +702,15 @@
   },
   "role": "American novelist, poet, essayist and farmer (1934–2026)",
   "summary": "Berry, a Kentucky farmer and writer, set out an agrarian outlook in his essays and fiction: local community, small farms, stewardship of land and care for neighbours. He criticised industrial agriculture, corporate and global economics, consumerism, war and much modern technology, and described himself as an agrarian, a pacifist and a Christian. Most of his positions come from essays and speeches, since he held no elected office.",
-  "living": true
+  "living": true,
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 42,
+      "changed": 3,
+      "nulled": 0
+    }
+  ]
 }
