@@ -166,7 +166,7 @@
     "constitutional-jury-trial": {"value":null,"sources":[],"rationale":""},
     "consumerism-harmful": {"value":1,"rationale":"Says \"To the ego, enough is never enough, and it demands that we possess and accumulate more and more,\" and that overconsumption drives climate change.","sources":["s6"]},
     "cooperative-communities": {"value":null,"sources":[],"rationale":""},
-    "corporate-influence": {"value":1,"rationale":"The book says governments do not act on climate change: \"our governments fear tackling it lest they offend big business and consumers.\" This implies business influence over government without stating a lobbying rule.","sources":["s6"]},
+    "corporate-influence": {"value":1,"sources":["s6"],"rationale":"The book says governments fear tackling climate change lest they offend big business and consumers, so it describes business interests as restraining government; it does not mention lobbying."},
     "corporatist-bargaining": {"value":null,"sources":[],"rationale":""},
     "correct-racial-injustice": {"value":null,"sources":[],"rationale":""},
     "country-wealth-only-from-land": {"value":null,"sources":[],"rationale":""},
@@ -433,12 +433,12 @@
     "parents-choose-intersex-surgery": {"value":null,"sources":[],"rationale":""},
     "parliament-supreme": {"value":null,"sources":[],"rationale":""},
     "parliamentary-road-socialism": {"value":null,"sources":[],"rationale":""},
-    "participatory-democracy": {"value":1,"rationale":"In a 2025 interview she says change comes from ordinary people: \"communities raising their voices to get change\" and \"people taking a stand.\" This supports people acting in public life; it does not address decision-making rules.","sources":["s8"]},
+    "participatory-democracy": {"value":null,"sources":[],"rationale":""},
     "party-commands-army": {"value":null,"sources":[],"rationale":""},
     "party-controls-media": {"value":null,"sources":[],"rationale":""},
     "party-discipline-binding": {"value":null,"sources":[],"rationale":""},
     "party-own-road": {"value":null,"sources":[],"rationale":""},
-    "patriarchy-structural": {"value":1,"rationale":"Said in 2015 that unequal pay for women in her industry is 'still alive and well', 'in a very, very big way', citing her own lower pay than her male co-star on The X-Files, and that film still lacks three-dimensional female characters.","sources":["s5"],"auditor":"claude-sonnet-5-5"},
+    "patriarchy-structural": {"value":1,"sources":["s6","s5"],"rationale":"The book says systems and institutions were designed around a workforce that didn't give birth and don't work for women; the interview says the pay gap in her industry is still a problem 'in a very, very big way'."},
     "patriotic-education": {"value":null,"sources":[],"rationale":""},
     "patriotism-serves-workers": {"value":null,"sources":[],"rationale":""},
     "patriotism-virtue": {"value":null,"sources":[],"rationale":""},
@@ -622,7 +622,7 @@
     "student-debt-relief": {"value":null,"sources":[],"rationale":""},
     "students-direct-own-learning": {"value":null,"sources":[],"rationale":""},
     "subordinate-church-to-state": {"value":null,"sources":[],"rationale":""},
-    "suppress-opposition": {"value":-2,"rationale":"In the same interview she criticises government response to protest and speech: \"the suppression of free speech in the name of free speech.\" She says people must not be \"controlled\" by it.","sources":["s8"]},
+    "suppress-opposition": {"value":-1,"sources":["s8"],"rationale":"In one informal interview she criticises the government sending the National Guard into cities, says people can't be cowed or controlled by it, and refuses 'the suppression of free speech in the name of free speech'; this is a single remark about protest, so -1 rather than -2."},
     "surveillance-ok": {"value":null,"sources":[],"rationale":""},
     "targeted-social-spending": {"value":null,"sources":[],"rationale":""},
     "tariffs-protect-industry": {"value":null,"sources":[],"rationale":""},
@@ -674,7 +674,7 @@
     "women-distinct-values": {"value":null,"sources":[],"rationale":""},
     "women-equality-needs-economic-change": {"value":1,"rationale":"Says \"We don't want an economic system that puts profits ahead of people and limitless growth ahead of what's sustainable,\" and that \"Economic reform has similarly failed to deliver women what it promised.\"","sources":["s6"]},
     "women-in-religious-leadership": {"value":null,"sources":[],"rationale":""},
-    "women-must-cover": {"value":-1,"rationale":"The book names veiling as one of two \"warring ideologies\" that \"seek to contain and define us\": \"One requires our bodies to be waxed, tucked, and sliced, the other that we be hidden behind veils.\" It opposes women being hidden behind veils but does not discuss any law on dress, so this is -1 rather than -2.","sources":["s6"]},
+    "women-must-cover": {"value":null,"sources":[],"rationale":""},
     "women-organise-apart-from-men": {"value":null,"sources":[],"rationale":""},
     "women-property-inheritance": {"value":null,"sources":[],"rationale":""},
     "women-suffrage": {"value":2,"rationale":"Says that women are still unable to vote in some countries and that \"The power to vote is only one step in our ongoing struggle for equal power, equal pay, and equal rights.\"","sources":["s6"]},
@@ -721,5 +721,15 @@
       ]
     }
   ],
-  "summary": "Actress best known for The X-Files and The Crown, and an activist on women's equality and pay. Her co-written book We (2017, with Jennifer Nadel) and her interviews stress equal pay and equal rights for women, compassion over contempt in activism, a spiritual rather than religious ethic of kindness, and a critique of consumerism and short-term profit. She has declined to give her own views on Margaret Thatcher's policies, and her public statements on most party-political questions are few."
+  "summary": "Actress best known for The X-Files and The Crown, and an activist on women's equality and pay. Her co-written book We (2017, with Jennifer Nadel) and her interviews stress equal pay and equal rights for women, compassion over contempt in activism, a spiritual rather than religious ethic of kindness, and a critique of consumerism and short-term profit. She has declined to give her own views on Margaret Thatcher's policies, and her public statements on most party-political questions are few.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 20,
+      "changed": 3,
+      "nulled": 2
+    }
+  ]
 }
