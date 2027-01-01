@@ -94,15 +94,6 @@
       "usedFor": "The theory's main proposition, its names, theorists, axioms and weaknesses."
     },
     {
-      "id": "s3",
-      "kind": "primary",
-      "evidence": "words",
-      "title": "A Structural Theory of Imperialism",
-      "author": "Johan Galtung, Journal of Peace Research 8(2), 1971 (Transcend copy)",
-      "url": "https://www.transcend.org/tms/wp-content/uploads/2020/11/A-Structural-Theory-of-Imperialism-Galtung-1971.pdf",
-      "usedFor": "Cultural imperialism as one of five types of imperialism; centre-periphery structure."
-    },
-    {
       "id": "s4",
       "url": "https://www.press.jhu.edu/books/title/1394/cultural-imperialism",
       "kind": "scholarly",
@@ -197,7 +188,7 @@
     "civil-marriage": {"value":null,"sources":[],"rationale":""},
     "civilians-legitimate-targets": {"value":null,"sources":[],"rationale":""},
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
-    "civilizing-tutelage": {"value":-2,"rationale":"Britannica describes colonizers' belief in the superiority of their own way of life, and their wish to purge 'allegedly barbaric' customs, as the motive of cultural imperialism, which the concept names as a wrong.","sources":["s1"]},
+    "civilizing-tutelage": {"value":-1,"sources":["s1"],"rationale":"Britannica describes colonisers' civilising aim as a motive and calls the barbarism it targets 'allegedly', treating the justification as alleged; the article does not state a position on a right to rule, so the lean is weaker than -2."},
     "class-collaboration": {"value":null,"sources":[],"rationale":""},
     "class-struggle-history": {"value":null,"sources":[],"rationale":""},
     "class-struggle-under-socialism": {"value":null,"sources":[],"rationale":""},
@@ -210,7 +201,7 @@
     "colonial-reparations": {"value":null,"sources":[],"rationale":""},
     "colonial-socialism-democratic-stage": {"value":null,"sources":[],"rationale":""},
     "colonial-treaties-void": {"value":null,"sources":[],"rationale":""},
-    "colonies-serve-metropole": {"value":-2,"rationale":"The sources define cultural and wider imperialism as one nation's domination of another for the dominating centre's benefit (Galtung's centre-periphery theory), so governing overseas territories for the ruling country's benefit is the practice they condemn.","sources":["s2","s3"]},
+    "colonies-serve-metropole": {"value":null,"sources":[],"rationale":""},
     "common-currency": {"value":null,"sources":[],"rationale":""},
     "communal-electorates": {"value":null,"sources":[],"rationale":""},
     "competition-drives-progress": {"value":null,"sources":[],"rationale":""},
@@ -241,7 +232,7 @@
     "defeat-own-government-war": {"value":null,"sources":[],"rationale":""},
     "defend-planned-state": {"value":null,"sources":[],"rationale":""},
     "defensive-jihad-duty": {"value":null,"sources":[],"rationale":""},
-    "deference-to-leading-power": {"value":-2,"rationale":"White finds the essence of the theory to be domination by one nation over another, and Galtung's theory treats a periphery made to defer to a centre as the problem; neither presents formal submission to a dominant power as acceptable.","sources":["s2","s3"]},
+    "deference-to-leading-power": {"value":-2,"sources":["s2"],"rationale":"White states the essence of cultural imperialism is domination by one nation over another, and Lee's definition describes that domination's effects as deleterious; neither addresses formal submission in so many words."},
     "delink-world-market": {"value":null,"sources":[],"rationale":""},
     "democracy-becomes-oligarchy": {"value":null,"sources":[],"rationale":""},
     "democracy-best": {"value":null,"sources":[],"rationale":""},
@@ -446,7 +437,7 @@
     "mutual-intelligibility-defines-language": {"value":null,"sources":[],"rationale":""},
     "nation-first": {"value":null,"sources":[],"rationale":""},
     "national-church-status": {"value":null,"sources":[],"rationale":""},
-    "national-cultural-autonomy": {"value":1,"rationale":"Tomlinson counts \"the nature of cultural autonomy\" among the central concerns of cultural imperialism, and Morris says that where outsiders set the terms \"insiders no longer control the destiny of their culture and arts\" (a regional community, not a national one).","sources":["s4","s6"]},
+    "national-cultural-autonomy": {"value":null,"sources":[],"rationale":""},
     "national-law-over-international": {"value":null,"sources":[],"rationale":""},
     "national-mission": {"value":null,"sources":[],"rationale":""},
     "national-rebirth": {"value":null,"sources":[],"rationale":""},
@@ -522,7 +513,7 @@
     "premarital-sex": {"value":null,"sources":[],"rationale":""},
     "preserve-contested-monuments": {"value":null,"sources":[],"rationale":""},
     "preserve-national-culture": {"value":null,"sources":[],"rationale":""},
-    "press-owned-by-wealth": {"value":1,"rationale":"Schiller argues that for penetration \"the media themselves must be captured by the dominating/penetrating power\", which \"occurs largely through the commercialization of broadcasting\".","sources":["s2"]},
+    "press-owned-by-wealth": {"value":null,"sources":[],"rationale":""},
     "price-controls-essentials": {"value":null,"sources":[],"rationale":""},
     "price-controls-fight-inflation": {"value":null,"sources":[],"rationale":""},
     "price-stability-first": {"value":null,"sources":[],"rationale":""},
@@ -744,7 +735,7 @@
     "workers-own-party": {"value":null,"sources":[],"rationale":""},
     "workers-parties-campaign-reforms": {"value":null,"sources":[],"rationale":""},
     "workplace-democracy": {"value":null,"sources":[],"rationale":""},
-    "world-economy-extracts-surplus": {"value":1,"rationale":"Galtung's structural theory has the centre nations gain from an exchange with the periphery in which the gap between them grows, which he presents as keeping the periphery dependent.","sources":["s3"]},
+    "world-economy-extracts-surplus": {"value":null,"sources":[],"rationale":""},
     "youth-equal-civil-rights": {"value":null,"sources":[],"rationale":""}
   },
   "passes": [
@@ -791,6 +782,16 @@
           "quote": "Tomlinson, J. (1991). Cultural imperialism: A critical introduction."
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 9,
+      "changed": 2,
+      "nulled": 4
     }
   ]
 }
