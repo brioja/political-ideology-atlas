@@ -144,7 +144,7 @@
     "courts-bound-by-majority": {"value":null,"sources":[],"rationale":""},
     "creationism-in-schools": {"value":null,"sources":[],"rationale":""},
     "criminalize-genocide-denial": {"value":null,"sources":[],"rationale":""},
-    "criminalize-homosexuality": {"value":-1,"rationale":"Connell & Messerschmidt list \"the criminalization of homosexual conduct\" among mechanisms of \"censure\" directed at subordinated groups, ranging from name calling to criminalization. They describe criminalization as a form of oppression of gay men rather than endorsing it.","sources":["s3"]},
+    "criminalize-homosexuality": {"value":null,"sources":[],"rationale":""},
     "culture-before-state": {"value":null,"sources":[],"rationale":""},
     "cultures-equal-different": {"value":null,"sources":[],"rationale":""},
     "customary-chiefs-lawmaking": {"value":null,"sources":[],"rationale":""},
@@ -243,7 +243,7 @@
     "gender-equality-agencies": {"value":null,"sources":[],"rationale":""},
     "gender-identity-recognition": {"value":-1,"rationale":"Tomassi objects to \"transgenderism and the social embrace of foisting genderloathing on boys becomes institutionalized,\" but does not address legal recognition directly.","sources":["s2"]},
     "gender-parity-bodies": {"value":null,"sources":[],"rationale":""},
-    "gender-social-construct": {"value":2,"rationale":"The encyclopedia entry states \"Sex is biological; gender is socially constructed.\" The EBSCO entry calls masculinity \"a construct shaped by historical and ideological processes,\" and hooks writes that patriarchal anger is \"deemed natural\", treating the naturalness as a construction.","sources":["s4","s5","s1"]},
+    "gender-social-construct": {"value":2,"sources":["s4","s5"],"rationale":"The encyclopedia entry states that sex is biological and gender is socially constructed. The EBSCO entry describes masculinity as a construct shaped by historical and ideological processes. The passage from hooks cited before does not bear on the statement, so it is dropped."},
     "gendered-self-government": {"value":null,"sources":[],"rationale":""},
     "generational-constitutional-review": {"value":null,"sources":[],"rationale":""},
     "gm-crops": {"value":null,"sources":[],"rationale":""},
@@ -439,7 +439,7 @@
     "private-courts-defense": {"value":null,"sources":[],"rationale":""},
     "production-for-use": {"value":null,"sources":[],"rationale":""},
     "profit-exploitation": {"value":null,"sources":[],"rationale":""},
-    "prohibit-child-medical-transition": {"value":-1,"rationale":"Tomassi criticises child gender transition: boys \"can decide their gender to the extent that doctors are chemically altering their physiologies to block hormones and transition them into (binary) girls.\" He opposes it in strong terms but does not explicitly call for a legal prohibition.","sources":["s2"]},
+    "prohibit-child-medical-transition": {"value":1,"sources":["s2"],"rationale":"Tomassi criticises child gender transition, describing doctors chemically altering boys' physiologies to block hormones as a practice that is accepted and that he opposes. He does not explicitly call for a legal prohibition, so the value is moderate agreement."},
     "promote-democracy-abroad": {"value":null,"sources":[],"rationale":""},
     "promote-ethnic-return-migration": {"value":null,"sources":[],"rationale":""},
     "promulgated-standing-laws": {"value":null,"sources":[],"rationale":""},
@@ -510,7 +510,7 @@
     "restrict-freedoms-for-growth": {"value":null,"sources":[],"rationale":""},
     "restrict-hate-speech": {"value":null,"sources":[],"rationale":""},
     "restrict-indigenous-settlement": {"value":null,"sources":[],"rationale":""},
-    "restrict-private-adult-pornography-access": {"value":-1,"rationale":"hooks condemns pornography as part of patriarchy: \"Patriarchal pornography is fundamentally a reenactment of dominator culture in the realm of the sexual.\" She does not state that the law should restrict private adult viewing, so the answer is a mild -1.","sources":["s1"]},
+    "restrict-private-adult-pornography-access": {"value":null,"sources":[],"rationale":""},
     "restrict-strikes-picketing": {"value":null,"sources":[],"rationale":""},
     "restrict-technology-exports-to-rivals": {"value":null,"sources":[],"rationale":""},
     "restructure-world-economy": {"value":null,"sources":[],"rationale":""},
@@ -626,7 +626,7 @@
     "vote-delegation": {"value":null,"sources":[],"rationale":""},
     "voter-id": {"value":null,"sources":[],"rationale":""},
     "wages-fall-to-bare-minimum": {"value":null,"sources":[],"rationale":""},
-    "war-builds-character": {"value":-1,"rationale":"hooks argues that war films \"glorify the patriarchal masculinity\" and \"make it appear heroic to die alone, away from home, fighting for a cause you may or may not understand\", and that opposing war placed young men \"at odds with imperialist white-supremacist capitalist patriarchy\". She treats war glorification as a patriarchal ideal, though she does not address character-building directly.","sources":["s1"]},
+    "war-builds-character": {"value":null,"sources":[],"rationale":""},
     "war-by-public-vote": {"value":null,"sources":[],"rationale":""},
     "wealth-concentration-endangers-liberty": {"value":null,"sources":[],"rationale":""},
     "welfare-for-citizens": {"value":null,"sources":[],"rationale":""},
@@ -725,6 +725,16 @@
           "where": "file m-archive-org-details-the-will-to-change-men-masculinity-and-love-by-bel.txt, line 1282"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 13,
+      "changed": 2,
+      "nulled": 3
     }
   ]
 }
