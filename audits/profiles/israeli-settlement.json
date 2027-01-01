@@ -166,7 +166,7 @@
     "deference-to-leading-power": {"value":null,"rationale":"","sources":[]},
     "delink-world-market": {"value":null,"rationale":"","sources":[]},
     "democracy-becomes-oligarchy": {"value":null,"rationale":"","sources":[]},
-    "democracy-best": {"value":-1,"rationale":"Quoting MK Haim Druckman, s4 reports that \"the unity of Eretz Israel is more important than the democracy of do-gooders\", ranking the land above democratic choice.","sources":["s4"]},
+    "democracy-best": {"value":-1,"sources":["s3"],"rationale":"The reference entry says the movement holds that the retention of Israeli control over the West Bank is not to be negated by democratic decision, even if the elected government of Israel decides otherwise."},
     "democracy-is-procedure": {"value":null,"rationale":"","sources":[]},
     "democracy-needs-political-clash": {"value":null,"rationale":"","sources":[]},
     "democratic-peace": {"value":null,"rationale":"","sources":[]},
@@ -290,7 +290,7 @@
     "industrial-civilization-disaster": {"value":null,"rationale":"","sources":[]},
     "industrial-unions": {"value":null,"rationale":"","sources":[]},
     "informal-organisation": {"value":null,"rationale":"","sources":[]},
-    "initiating-nondefensive-force-unjustified": {"value":-1,"rationale":"Of Kook's followers the thesis says: \"Religious radicalism and acts of violence and terror were now excused because of zeal for the land\".","sources":["s7"]},
+    "initiating-nondefensive-force-unjustified": {"value":0,"sources":["s3"],"rationale":"The reference entry says the movement's supporters split: one camp denounced the underground's actions as outside legitimate action and the other supported them as legitimate in the face of government inaction."},
     "institutions-fit-civilization": {"value":null,"rationale":"","sources":[]},
     "interest-free-mutual-credit": {"value":null,"rationale":"","sources":[]},
     "interfaith-marriage-restriction": {"value":null,"rationale":"","sources":[]},
@@ -313,7 +313,7 @@
     "land-use-tenure": {"value":null,"rationale":"","sources":[]},
     "land-value-tax": {"value":null,"rationale":"","sources":[]},
     "language-defines-nation": {"value":null,"rationale":"","sources":[]},
-    "laws-from-scripture": {"value":1,"rationale":"Describing a more extreme strand of religious Zionism: \"the imposition of Torah law is a mandate from God\".","sources":["s7"]},
+    "laws-from-scripture": {"value":1,"sources":["s7"],"rationale":"The thesis says the command to possess and settle the land supersedes other commands, because all other commands depend on Torah law extended over the whole Land of Israel."},
     "leader-cult": {"value":null,"rationale":"","sources":[]},
     "left-right-obsolete": {"value":null,"rationale":"","sources":[]},
     "legal-duty-to-work": {"value":null,"rationale":"","sources":[]},
@@ -356,7 +356,7 @@
     "money-backed-by-precious-metals": {"value":null,"rationale":"","sources":[]},
     "moral-incentives": {"value":null,"rationale":"","sources":[]},
     "morality-needs-religion": {"value":null,"rationale":"","sources":[]},
-    "more-religion-public": {"value":1,"rationale":"Describing a more extreme strand of religious Zionism: \"the imposition of Torah law is a mandate from God\".","sources":["s7"]},
+    "more-religion-public": {"value":1,"sources":["s7"],"rationale":"The thesis says the command to possess and settle the land supersedes other commands, because all other commands depend on Torah law extended over the whole Land of Israel."},
     "multipolar-world": {"value":null,"rationale":"","sources":[]},
     "municipal-businesses-mixed-economy": {"value":null,"rationale":"","sources":[]},
     "municipal-property": {"value":null,"rationale":"","sources":[]},
@@ -424,7 +424,7 @@
     "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
     "political-decisions-consensus": {"value":null,"rationale":"","sources":[]},
     "political-elite-corrupt": {"value":null,"rationale":"","sources":[]},
-    "political-violence-legitimate": {"value":1,"rationale":"Of Kook's followers the thesis says: \"Religious radicalism and acts of violence and terror were now excused because of zeal for the land\".","sources":["s7"]},
+    "political-violence-legitimate": {"value":0,"sources":["s3","s7"],"rationale":"The reference entry says the movement's supporters split: one camp denounced the underground's actions as outside legitimate action and the other called them legitimate. The thesis says violent actions were never intended, and also that violence was excused."},
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
@@ -532,7 +532,7 @@
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
     "right-to-secede": {"value":null,"rationale":"","sources":[]},
-    "rights-where-you-live": {"value":-2,"rationale":"\"Religious Zionism is founded on the belief that Jews have an obligation to return to Israel; such a return is considered a divine commandment.\"","sources":["s7"]},
+    "rights-where-you-live": {"value":-1,"sources":["s7"],"rationale":"The thesis states that Jews have an obligation to return to Israel, a divine commandment. It does not address persecution or equal rights, so the value is -1."},
     "rule-by-example": {"value":null,"rationale":"","sources":[]},
     "ruling-class-consent": {"value":null,"rationale":"","sources":[]},
     "rural-life-healthier": {"value":null,"rationale":"","sources":[]},
@@ -549,7 +549,7 @@
     "self-interest-moral": {"value":null,"rationale":"","sources":[]},
     "self-ownership": {"value":null,"rationale":"","sources":[]},
     "self-reliance-over-aid": {"value":null,"rationale":"","sources":[]},
-    "separate-church-state": {"value":-1,"rationale":"Describing a more extreme strand of religious Zionism: \"the imposition of Torah law is a mandate from God\".","sources":["s7"]},
+    "separate-church-state": {"value":-1,"sources":["s7"],"rationale":"The thesis says the command to possess and settle the land supersedes other commands, because all other commands depend on Torah law extended over the whole Land of Israel."},
     "separated-powers": {"value":null,"rationale":"","sources":[]},
     "settler-state-colonial": {"value":null,"rationale":"","sources":[]},
     "sex-ed-in-schools": {"value":null,"rationale":"","sources":[]},
@@ -688,6 +688,16 @@
       "title": "Religious Zionism and Israeli settlement policy",
       "url": "https://archive.org/details/religiouszionism1094542677",
       "note": "A scholarly thesis tracing religious Zionism's influence on settlement policy."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 17,
+      "changed": 7,
+      "nulled": 0
     }
   ]
 }
