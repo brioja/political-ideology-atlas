@@ -48,7 +48,7 @@
     "anonymous-payments": {"value":null,"sources":[],"rationale":""},
     "antifascism-founding-value": {"value":null,"sources":[],"rationale":""},
     "apologise-for-past-wrongs": {"value":null,"sources":[],"rationale":""},
-    "apostasy-punishable": {"value":-2,"rationale":"The chapter says the philosophes were \"particularly opposed to religious persecution\", which the statement that leaving one's religion should be punishable by law would require.","sources":["s3"]},
+    "apostasy-punishable": {"value":null,"sources":[],"rationale":""},
     "arbitrator-settles-disputes": {"value":null,"sources":[],"rationale":""},
     "arm-foreign-insurgents": {"value":null,"sources":[],"rationale":""},
     "armed-group-creates-revolution": {"value":null,"sources":[],"rationale":""},
@@ -537,7 +537,7 @@
     "single-unit-for-people": {"value":null,"sources":[],"rationale":""},
     "slavery-not-civil-war-cause": {"value":null,"sources":[],"rationale":""},
     "slavery-reparations": {"value":null,"sources":[],"rationale":""},
-    "small-step-social-reform": {"value":1,"rationale":"The chapter says the philosophes thought \"progress could come about within the existing social order by the spread of their ideas\", and were revolutionary only in their aim to change the way of thinking.","sources":["s3"]},
+    "small-step-social-reform": {"value":0,"sources":["s3"],"rationale":"The chapter says the philosophes mostly thought progress could come about within the existing social order, but also that their desire for legal and constitutional reform was translated into a critique of French absolutism. Two passages lean opposite ways on whether change should respect established institutions, so 0."},
     "smash-state-machine": {"value":null,"sources":[],"rationale":""},
     "social-market-economy": {"value":null,"sources":[],"rationale":""},
     "socialism-needs-revolutionary-war": {"value":null,"sources":[],"rationale":""},
@@ -674,6 +674,16 @@
           "how": "opened the journal page; only its English abstract is available, used as s4"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 3,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
