@@ -171,7 +171,7 @@
     "distribute-by-need": {"value":null,"rationale":"","sources":[]},
     "distribution-by-process": {"value":null,"rationale":"","sources":[]},
     "diversity-weakens-cohesion": {"value":null,"rationale":"","sources":[]},
-    "divine-source-of-authority": {"value":1,"rationale":"Zaheer 1994 (s10, chapter 2): the Objectives Resolution provides that the state will exercise authority within the limits prescribed by God. Paracha 2024 (s11): religious nationalism holds that the nation can only be kept together through a divine purpose. Scored +1: the sources put state authority within God's limits, not that it comes from God.","sources":["s10","s11"]},
+    "divine-source-of-authority": {"value":null,"sources":[],"rationale":""},
     "divinely-chosen-superior-people": {"value":null,"rationale":"","sources":[]},
     "domestic-violence-symmetry": {"value":null,"rationale":"","sources":[]},
     "dominated-front": {"value":null,"rationale":"","sources":[]},
@@ -533,7 +533,7 @@
     "self-interest-moral": {"value":null,"rationale":"","sources":[]},
     "self-ownership": {"value":null,"rationale":"","sources":[]},
     "self-reliance-over-aid": {"value":null,"rationale":"","sources":[]},
-    "separate-church-state": {"value":-2,"rationale":"Roy 2006 (s9): sharia should be the basis of the state. Paracha 2025 (s12): Islamic republicanism is a middle ground between a theocratic state and a secular republic, mixing secular and Islamic laws, so the state is not strictly separate from religion.","sources":["s9","s12"]},
+    "separate-church-state": {"value":-1,"sources":["s12","s9"],"rationale":"The sources place the subject against strict separation: Islamic republicanism is a mixture of secular and Islamic laws, and sharia remains the basis of the state. They state this as a middle position rather than forcefully, so the answer is -1, not -2."},
     "separated-powers": {"value":null,"rationale":"","sources":[]},
     "settler-state-colonial": {"value":null,"rationale":"","sources":[]},
     "sex-ed-in-schools": {"value":null,"rationale":"","sources":[]},
@@ -576,7 +576,7 @@
     "strong-leader": {"value":null,"rationale":"","sources":[]},
     "student-debt-relief": {"value":null,"rationale":"","sources":[]},
     "students-direct-own-learning": {"value":null,"rationale":"","sources":[]},
-    "subordinate-church-to-state": {"value":1,"rationale":"Paracha 2024 (s11): nation-states co-opted conventional religion so that it could be regulated and controlled according to nationalist needs, and the nation-state began to co-opt aspects of Political Islam. Scored +1: this describes state control of religion in the column's account of religious nationalism, not a stated principle.","sources":["s11"]},
+    "subordinate-church-to-state": {"value":null,"sources":[],"rationale":""},
     "suppress-opposition": {"value":null,"rationale":"","sources":[]},
     "surveillance-ok": {"value":null,"rationale":"","sources":[]},
     "targeted-social-spending": {"value":null,"rationale":"","sources":[]},
@@ -679,6 +679,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 3,
+      "changed": 1,
+      "nulled": 2
     }
   ],
   "passes": [
