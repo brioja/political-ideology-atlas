@@ -86,7 +86,7 @@
     "automate-paid-work": {"value":null,"rationale":"","sources":[]},
     "automation-leaves-most-without-work": {"value":null,"rationale":"","sources":[]},
     "avoid-deficit-stimulus": {"value":null,"rationale":"","sources":[]},
-    "ban-cartels": {"value":-1,"rationale":"Planning favoured mergers into bigger firms (steel, First Plan) and tolerated quasi-contracts and cartel-like understandings, the opposite of breaking up concentrations; foreign competition was valued as a check.","sources":["s2"]},
+    "ban-cartels": {"value":-1,"sources":["s2"],"rationale":"Kindleberger says the plan's need for confirmed forecasts encourages quasi-contracts or tolerance of the cartel, and that French policy favoured making bigger firms through mergers, the reverse of German anticartel policy. No passage addresses prohibiting cartels directly."},
     "ban-cattle-slaughter": {"value":null,"rationale":"","sources":[]},
     "ban-extremist-parties": {"value":null,"rationale":"","sources":[]},
     "ban-interest": {"value":null,"rationale":"","sources":[]},
@@ -576,7 +576,7 @@
     "state-class-instrument": {"value":null,"rationale":"","sources":[]},
     "state-directs-investment": {"value":2,"rationale":"Britannica and the SAGE entry both list directing investment among dirigiste policies, and Kindleberger reports that the French state represented about half of gross investment at its peaks, through the plan.","sources":["s4","s3","s2"]},
     "state-finances-worker-businesses": {"value":null,"rationale":"","sources":[]},
-    "state-harmful": {"value":-2,"rationale":"The doctrine makes the state the active agent of modernisation and expansion, which contradicts calling it unnecessary and harmful.","sources":["s1","s2"]},
+    "state-harmful": {"value":-2,"sources":["s4"],"rationale":"Britannica describes dirigisme as an approach emphasising the positive role of state intervention, which is opposed to abolishing the state. The rationale is that a doctrine of active state steering contradicts abolition, not that the state is unnecessary or harmful."},
     "state-laws-apply-online": {"value":null,"rationale":"","sources":[]},
     "state-promotes-atheism": {"value":null,"rationale":"","sources":[]},
     "state-strengthens-encirclement": {"value":null,"rationale":"","sources":[]},
@@ -589,7 +589,7 @@
     "suppress-opposition": {"value":null,"rationale":"","sources":[]},
     "surveillance-ok": {"value":null,"rationale":"","sources":[]},
     "targeted-social-spending": {"value":null,"rationale":"","sources":[]},
-    "tariffs-protect-industry": {"value":0,"rationale":"Britannica and the SAGE entry say dirigisme was introduced to protect against foreign competition, while Kindleberger quotes French planning officials treating foreign competition as an essential spur against cartels; the sources point both ways on protection from competition, and none names tariffs.","sources":["s4","s3","s2"]},
+    "tariffs-protect-industry": {"value":0,"sources":["s4","s3","s2"],"rationale":"Britannica and the SAGE entry say dirigisme was introduced in France to protect against foreign competition, while Kindleberger quotes Wickham and Sheahan that foreign competition is an essential spur against cartelisation and that a closed economy risked planning becoming an impediment. The passages lean opposite ways on shielding industry from foreign competition, and none states a view on tariffs as such."},
     "tax-holding-cash": {"value":null,"rationale":"","sources":[]},
     "tax-inheritance": {"value":null,"rationale":"","sources":[]},
     "tax-the-wealthy": {"value":null,"rationale":"","sources":[]},
@@ -754,6 +754,16 @@
         }
       ],
       "addedAs": "state-directs-investment"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 5,
+      "changed": 3,
+      "nulled": 0
     }
   ]
 }
