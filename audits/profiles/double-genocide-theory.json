@@ -63,8 +63,8 @@
     "animal-use-humane": {"value":null,"sources":[],"rationale":""},
     "annexed-territory-occupation": {"value":null,"sources":[],"rationale":""},
     "anonymous-payments": {"value":null,"sources":[],"rationale":""},
-    "antifascism-founding-value": {"value":-1,"rationale":"Katz says the \"Double Genocide\" initiatives \"promote the anti-Communist cultural memory of Soviet occupation over the anti-fascist memory of Nazi Germany's invasion\"; the sources do not address constitutions.","sources":["s2"]},
-    "apologise-for-past-wrongs": {"value":-1,"rationale":"Chan describes \"a general refusal to accept any guilt for the roles that some members of these titular populations played in Nazi atrocities\" in the post-Soviet Baltic states, while the sources do not address apologies for Soviet-era wrongs by the same governments.","sources":["s3"]},
+    "antifascism-founding-value": {"value":null,"sources":[],"rationale":""},
+    "apologise-for-past-wrongs": {"value":0,"sources":["s4","s3"],"rationale":"No cited source mentions apology. The Prague Declaration calls for accepting responsibility for Communist crimes and for national parliaments to acknowledge them; Chan describes the Baltic governments' general refusal to accept guilt for local roles in Nazi atrocities. The two lean opposite ways on governments owning their countries' past wrongs, so 0."},
     "apostasy-punishable": {"value":null,"sources":[],"rationale":""},
     "arbitrator-settles-disputes": {"value":null,"sources":[],"rationale":""},
     "arm-foreign-insurgents": {"value":null,"sources":[],"rationale":""},
@@ -426,7 +426,7 @@
     "political-borders-follow-ecosystems": {"value":null,"sources":[],"rationale":""},
     "political-decisions-consensus": {"value":null,"sources":[],"rationale":""},
     "political-elite-corrupt": {"value":null,"sources":[],"rationale":""},
-    "political-violence-legitimate": {"value":-1,"rationale":"The Prague Declaration condemns Communist crimes committed \"using terror as a method to preserve the dictatorship\" and \"exterminating and deporting whole nations\"; it does not address violence as a means in the abstract.","sources":["s4"]},
+    "political-violence-legitimate": {"value":null,"sources":[],"rationale":""},
     "politics-spiritual-struggle": {"value":null,"sources":[],"rationale":""},
     "pollution-taxes": {"value":null,"sources":[],"rationale":""},
     "pollution-tort-liability": {"value":null,"sources":[],"rationale":""},
@@ -704,6 +704,16 @@
       "title": "Paula Chan, 'Documents Accuse: The Post-Soviet Memory Politics of Genocide' (Journal of Illiberalism Studies, 2021)",
       "url": "https://www.illiberalism.org/wp-content/uploads/2021/12/Paula-Chan-Documents-Accuse-1.pdf",
       "note": "Scholarly account of how the Baltic states' governments and historians use 'genocide' framing for Soviet crimes."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 1,
+      "nulled": 2
     }
   ]
 }
