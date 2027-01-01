@@ -1068,10 +1068,10 @@ function showResults(shared = null) {
       <span class="muted" id="share-status" role="status"></span>
       <fieldset class="card-kind">
         <legend class="visually-hidden">Image</legend>
-        <label><input type="radio" name="card-kind" value="short" checked><span>Short card</span></label>
-        <label><input type="radio" name="card-kind" value="detailed"><span>Detailed card</span></label>
+        <label><input type="radio" name="card-kind" value="detailed" checked><span>Detailed card</span></label>
+        <label><input type="radio" name="card-kind" value="short"><span>Short card</span></label>
       </fieldset>
-      <p class="card-note" id="card-note">Contains none of ${your} answers. To share more, use the <button class="link" id="to-detailed">detailed card</button>.</p>
+      <p class="card-note" id="card-note">${CARD_ROWS ? `Shows ${CARD_ROWS} of ${your} answers. To share none of them, use the` : "For a simpler image, use the"} <button class="link" id="to-short">short card</button>.</p>
       <figure class="card-figure">
         <a id="card-open" target="_blank"><canvas id="card" class="card-preview" width="1080" height="1350" aria-label="Shareable image of ${your} result"></canvas></a>
         <figcaption class="card-actions">
@@ -1205,8 +1205,9 @@ function setUpSharing(given, ranked, you, shared, answered) {
     }
   });
 
-  // Two images: the short card, readable in a feed and without any answers, and the detailed one, which shows the few
-  // answers that set the taker apart. Only the short one has a note: the other's answers are plain to see (Brandon, 2026-12-31).
+  // Two images: the detailed card, which shows the few answers that set the taker apart, and the short one, readable in a
+  // feed and without any answers. The detailed one comes first, since people liked it more but didn't find it; its note
+  // says it shows answers and links to the short one (Brandon, 2027-01-01).
   const canvas = $("card"), shareBtn = $("share-image"), saveBtn = $("save-image"), open = $("card-open"), cardStatus = $("card-status");
   const cardResult = { ranked, you, spread: lineSpread(model, given), people: cardPeople(given), answered };
   const slug = ranked[0].name.toLowerCase().replace(/[^a-z]+/g, "-");
@@ -1234,11 +1235,11 @@ function setUpSharing(given, ranked, you, shared, answered) {
     if (url) cardUrls.push(url);
     return { canvas: c, blob, url, files: [new File([blob], KINDS[kind].file, { type: "image/png" })] };
   })());
-  let kind = "short", ready = null;
+  let kind = "detailed", ready = null;
   const show = async (k) => {
     kind = k; ready = null; shareBtn.disabled = saveBtn.disabled = true;
     open.style.visibility = "hidden"; // the other card never shows under this one's tab and note
-    $("card-note").hidden = k !== "short";
+    $("card-note").hidden = k !== "detailed";
     open.removeAttribute("href");
     const m = await make(k);
     if (kind !== k || !canvas.isConnected) return; // another tab, or the page now shows another result
@@ -1252,12 +1253,12 @@ function setUpSharing(given, ranked, you, shared, answered) {
     shareBtn.hidden = !(navigator.canShare && navigator.canShare({ files: m.files }));
   };
   document.querySelectorAll('input[name="card-kind"]').forEach((r) => r.addEventListener("change", () => { cardStatus.textContent = ""; show(r.value); }));
-  $("to-detailed").addEventListener("click", () => {
-    const tab = document.querySelector('input[name="card-kind"][value="detailed"]');
+  $("to-short").addEventListener("click", () => {
+    const tab = document.querySelector('input[name="card-kind"][value="short"]');
     tab.click();
     tab.focus({ preventScroll: true }); // the link is hidden with its note
   });
-  show("short");
+  show("detailed");
   // The phone's share sheet with the image and a line of text the app pre-fills (the site, not the answers).
   const text = `${shared ? "" : "I got "}${ranked[0].name} on ${location.origin}`; // the scheme makes chat apps link it
   shareBtn.addEventListener("click", () => { if (ready) navigator.share({ files: ready.files, text }).catch(() => {}); });
@@ -2317,7 +2318,7 @@ function drawExampleNow() {
   const { you, ranked } = match(model, sample);
   const past = PEOPLE_LIST.filter((p) => !p.living);
   const result = { you, spread: lineSpread(model, sample), ranked, people: cardPeople(sample, (p) => !p.living), answered, example: true };
-  // The same two cards as the results page, on tabs. The detailed one is drawn when first asked for, on its own canvas.
+  // The same two cards as the results page, on tabs. Each is drawn when first asked for, on its own canvas.
   const canvas = $("example-card"), made = {};
   const make = { short: async (c) => { await drawShareCard(c, result); return shareCardAlt(result); },
     detailed: async (c) => {
