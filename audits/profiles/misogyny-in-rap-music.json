@@ -278,7 +278,7 @@
     "internal-colonialism": {"value":null,"sources":[],"rationale":""},
     "international-criminal-courts": {"value":null,"sources":[],"rationale":""},
     "internet-shutdowns": {"value":null,"sources":[],"rationale":""},
-    "intersecting-oppressions": {"value":1,"rationale":"Mackey treats racism and misogyny as one combined problem, writing that \"The combination of racism and misogyny is profound\" and that Black women \"face intersectional hate from both white people and black men.\" The value is +1 because the source describes the overlap rather than prescribing joint action.","sources":["s6"]},
+    "intersecting-oppressions": {"value":1,"sources":["s6"],"rationale":"Mackey says racism and misogyny combine into one profound problem, and that white people and black men both share responsibility for altering the view of black women. This treats the overlapping oppressions as a joint task, so the value is +1."},
     "intervene-in-bloc": {"value":null,"sources":[],"rationale":""},
     "islam-incompatible": {"value":null,"sources":[],"rationale":""},
     "jewish-state-israel": {"value":null,"sources":[],"rationale":""},
@@ -396,7 +396,7 @@
     "party-controls-media": {"value":null,"sources":[],"rationale":""},
     "party-discipline-binding": {"value":null,"sources":[],"rationale":""},
     "party-own-road": {"value":null,"sources":[],"rationale":""},
-    "patriarchy-structural": {"value":1,"rationale":"Mackey says that \"white American patriarchy places black women at the bottom of their societal hierarchy,\" and Soydaş and Dirimeşe say that \"women are subjected to inequality and all kinds of violence in society.\" Both describe a society-wide male advantage, not a specific institution, so the value is +1.","sources":["s6","s5"]},
+    "patriarchy-structural": {"value":1,"sources":["s6","s5"],"rationale":"Mackey quotes Adams and Fuller that the burden of misogynistic ideology falls on the social structures of society and the dominant culture, which create and support it. Soydaş and Dirimeşe conclude that women are subjected to inequality and violence in society. Both describe a systematic disadvantage for women built into society, so the value is +1."},
     "patriotic-education": {"value":null,"sources":[],"rationale":""},
     "patriotism-serves-workers": {"value":null,"sources":[],"rationale":""},
     "patriotism-virtue": {"value":null,"sources":[],"rationale":""},
@@ -538,7 +538,7 @@
     "security-forces-accountable": {"value":null,"sources":[],"rationale":""},
     "self-help-before-state": {"value":null,"sources":[],"rationale":""},
     "self-interest-moral": {"value":null,"sources":[],"rationale":""},
-    "self-ownership": {"value":1,"rationale":"Mackey, quoting Adams and Fuller, defines misogyny as an attitude that \"reduces women to objects for men's ownership, use, or abuse,\" which rejects treating women as owned by men. This is an opposition to one person owning another's body rather than an explicit statement on self-ownership, so the value is +1.","sources":["s6"]},
+    "self-ownership": {"value":null,"sources":[],"rationale":""},
     "self-reliance-over-aid": {"value":null,"sources":[],"rationale":""},
     "separate-church-state": {"value":null,"sources":[],"rationale":""},
     "separated-powers": {"value":null,"sources":[],"rationale":""},
@@ -722,5 +722,15 @@
   ],
   "keyFigures": [],
   "keyWorks": [],
-  "missingStatements": []
+  "missingStatements": [],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 1,
+      "changed": 2,
+      "nulled": 1
+    }
+  ]
 }
