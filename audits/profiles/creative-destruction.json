@@ -421,7 +421,7 @@
     "price-stability-first": {"value":null,"sources":[],"rationale":""},
     "priority-to-poor": {"value":null,"sources":[],"rationale":""},
     "private-courts-defense": {"value":null,"sources":[],"rationale":""},
-    "production-for-use": {"value":-1,"rationale":"Dalton and Logan say that \"Without the ability to earn high profits, innovators would have fewer incentives to pursue risky innovations\", and the Econlib entry names \"the profit motive\" as what drives entrepreneurs to introduce new products; the sources do not address production organised around needs in general.","sources":["s1","s3"]},
+    "production-for-use": {"value":null,"sources":[],"rationale":""},
     "profit-exploitation": {"value":null,"rationale":"","sources":[]},
     "prohibit-child-medical-transition": {"value":null,"sources":[],"rationale":""},
     "promote-democracy-abroad": {"value":null,"sources":[],"rationale":""},
@@ -488,7 +488,7 @@
     "resist-lawless-ruler": {"value":null,"sources":[],"rationale":""},
     "resist-oppression-despite-death": {"value":null,"sources":[],"rationale":""},
     "resources-common-ownership": {"value":null,"sources":[],"rationale":""},
-    "restore-past-order": {"value":-1,"rationale":"The Econlib entry says that \"attempts to soften the harsher aspects of creative destruction by trying to preserve jobs or protect industries will lead to stagnation and decline, short-circuiting the march of progress\"; the sources speak of economic order, not social order.","sources":["s3","s1"]},
+    "restore-past-order": {"value":-1,"sources":["s1","s3"],"rationale":"Dalton and Logan say creative destruction disrupts the practices and norms of the status quo but is worthwhile in the long run, and the Econlib entry says preserving jobs or protecting industries leads to stagnation; the sources say nothing on restoring a lost order as such."},
     "restrict-conversion": {"value":null,"sources":[],"rationale":""},
     "restrict-foreign-funding": {"value":null,"sources":[],"rationale":""},
     "restrict-freedoms-for-growth": {"value":null,"sources":[],"rationale":""},
@@ -609,7 +609,7 @@
     "vote-at-sixteen": {"value":null,"sources":[],"rationale":""},
     "vote-delegation": {"value":null,"sources":[],"rationale":""},
     "voter-id": {"value":null,"sources":[],"rationale":""},
-    "wages-fall-to-bare-minimum": {"value":-1,"rationale":"Dalton and Logan write that \"Wealthier societies are more stable, offer better living standards\", and the Econlib entry says that \"societies that allow creative destruction to operate grow more productive and richer\"; the sources do not discuss wages directly.","sources":["s1","s3"]},
+    "wages-fall-to-bare-minimum": {"value":-2,"sources":["s2"],"rationale":"Rogge's account of Schumpeter's 1942 argument says the capitalist process progressively raises the standards of life of the masses, and that real wages improved in 1870-1914, which contradicts wages being bound to fall to subsistence."},
     "war-builds-character": {"value":null,"sources":[],"rationale":""},
     "war-by-public-vote": {"value":null,"sources":[],"rationale":""},
     "wealth-concentration-endangers-liberty": {"value":null,"sources":[],"rationale":""},
@@ -728,6 +728,16 @@
           "where": "Creative Destruction: An Introduction, saved archive.org text, around line 2666"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 11,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
