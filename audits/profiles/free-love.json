@@ -141,7 +141,7 @@
     "abolish-hereditary-privilege": {"value":null,"rationale":"","sources":[]},
     "abolish-income-tax": {"value":null,"rationale":"","sources":[]},
     "abolish-ip": {"value":null,"rationale":"","sources":[]},
-    "abolish-legal-marriage": {"value":2,"rationale":"Free lovers took aim at marriage as the institution that imposes law on love, and held love must not be regulated by law (Encyclopedia.com 'Free Love', s2; PBS/Buhle: free love 'meant an absence of legal ties', s3). Noyes argues the marriage system must be abolished and give place to communism (History of American Socialisms, Bible Communism chapter II, p. 627-628, s8). Not every strand sought the abolition of the legal form itself (Andrews wanted liberty to dissolve), hence medium.","sources":["s2","s3","s8"]},
+    "abolish-legal-marriage": {"value":1,"sources":["s3","s7"],"rationale":"PBS describes free love as an absence of legal ties, but Andrews welcomes any relaxation of civil-marriage rules rather than their abolition, so the sources split and the value is +1."},
     "abolish-money-wages": {"value":null,"rationale":"","sources":[]},
     "abolish-police-prisons": {"value":null,"rationale":"","sources":[]},
     "abolish-rental-housing": {"value":null,"rationale":"","sources":[]},
@@ -343,7 +343,7 @@
     "government-production-fills-gaps": {"value":1,"sources":["s9"],"rationale":"Harman's Lucifer essay 'Individualism-Communism-Socialism-Co-operation' blames the decline of past civilisations on too much state socialism and centralisation, and prefers co-operative individualism. The sources lean against state production generally; they do not address the gap test itself. The letter under the 'No government ownership' heading is a correspondent's piece, not the paper's own position, so it is no longer relied on."},
     "gradual-change": {"value":null,"rationale":"","sources":[]},
     "harassment-claims-court-access": {"value":null,"rationale":"","sources":[]},
-    "harm-principle": {"value":1,"rationale":"Andrews's 'sovereignty of the individual' is freedom 'only so long as he does not encroach upon the equal freedom of all other individuals' (s7, the reply to Greeley); Harman's anarchism rested on the law of equal freedom (s4); Encyclopedia.com calls free love 'an issue of civil liberty that questioned the state's authority to regulate the individual' (s2). The sources do not discuss other grounds for state restriction, so +1.","sources":["s2","s4","s7"]},
+    "harm-principle": {"value":2,"sources":["s7","s4"],"rationale":"Andrews states that individual freedom holds only so long as it does not encroach on the equal freedom of others, and Harman contended that where there is no victim there can be no crime: the harm principle itself, so +2."},
     "head-commands-forces": {"value":null,"rationale":"","sources":[]},
     "head-of-state-dissolves-parliament": {"value":null,"rationale":"","sources":[]},
     "hereditarian-race": {"value":null,"rationale":"","sources":[]},
@@ -635,7 +635,7 @@
     "second-chamber": {"value":null,"rationale":"","sources":[]},
     "security-forces-accountable": {"value":null,"rationale":"","sources":[]},
     "self-interest-moral": {"value":null,"rationale":"","sources":[]},
-    "self-ownership": {"value":2,"rationale":"Andrews's 'sovereignty of the individual' is the right of each to do as he pleases within equal freedom (s7); Mary Gove Nichols's reply there claims for the emancipated woman 'a heaven-conferred right to choose the father of her babe' (s7); Woodhull: 'I have an inalienable, constitutional, and natural right to love whom I may' (s2).","sources":["s2","s7"]},
+    "self-ownership": {"value":2,"sources":["s4"],"rationale":"Harman's journal states the aim of securing to mothers the right of self-ownership, naming the principle directly; the value stays strongly agree."},
     "self-reliance-over-aid": {"value":null,"rationale":"","sources":[]},
     "separate-church-state": {"value":1,"rationale":"Harman's Lucifer was a free-love paper that challenged religious orthodoxy: \"Ever the iconoclast, Harman used the pages of Lucifer to challenge all orthodoxies, social, political, and religious.\" Tied to the state-church separation only by the anti-clerical stance, so +1.","sources":["s4"]},
     "separated-powers": {"value":null,"rationale":"","sources":[]},
@@ -864,6 +864,14 @@
       "kept": 4,
       "changed": 2,
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 32,
+      "changed": 3,
+      "nulled": 0
     }
   ]
 }
