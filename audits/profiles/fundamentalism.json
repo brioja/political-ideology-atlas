@@ -448,7 +448,7 @@
     "racial-superiority": {"value":null,"sources":[],"rationale":""},
     "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
     "raise-minimum-wage": {"value":null,"sources":[],"rationale":""},
-    "reason-over-faith": {"value":-2,"rationale":"Vanderlaan's 1924 article \"What is a Fundamentalist?\" and the Fundamentalist account in \"Fundamentalism vs. Modernism\": \"But what religion needs is an infallible message from God, to which our human reason and conscience shall be subject, which may on occasion contradict human ideas\".","sources":["s3"]},
+    "reason-over-faith": {"value":-2,"sources":["s3"],"rationale":"The compiler's introduction to this source book states the Fundamentalist reply that what religion needs is an infallible message from God to which human reason and conscience must be subject, so reason ranks below revelation."},
     "recall-officials": {"value":null,"sources":[],"rationale":""},
     "recallable-delegates": {"value":null,"sources":[],"rationale":""},
     "recognise-genocide": {"value":null,"sources":[],"rationale":""},
@@ -464,11 +464,11 @@
     "regulate-corporations": {"value":null,"sources":[],"rationale":""},
     "rehabilitation": {"value":null,"sources":[],"rationale":""},
     "reification": {"value":null,"sources":[],"rationale":""},
-    "reinterpret-religion": {"value":-2,"rationale":"Britannica: \"Christian fundamentalists vigorously opposed theological modernism, which, as the 'higher criticism' of the Bible, involved the attempt to reconcile traditional Christian beliefs with modern science and historiography.\" Vanderlaan's \"What is a Fundamentalist?\" and the Fundamentalist account: the Bible \"must be supernaturally inspired and infallible\", and the Modernist view of the Bible as \"men's thoughts about God\" is rejected.","sources":["s1","s3"]},
+    "reinterpret-religion": {"value":-2,"sources":["s1","s3"],"rationale":"Britannica says Christian fundamentalists vigorously opposed theological modernism, which sought to reconcile traditional belief with modern science. The compiler's introduction to the source book says the Fundamentalist holds the Bible must be supernaturally inspired and infallible and rejects the modernist view of it as men's thoughts about God."},
     "religion-from-peoples-character": {"value":null,"sources":[],"rationale":""},
     "religion-illusion": {"value":null,"sources":[],"rationale":""},
     "religion-oppresses-women": {"value":null,"sources":[],"rationale":""},
-    "religions-one-truth": {"value":-2,"rationale":"Vanderlaan, \"What is a Fundamentalist?\": \"They hold that Christianity is a particular religion, specifically different from all other religions,\" and they see in Christianity \"the final and absolute religion\".","sources":["s3"]},
+    "religions-one-truth": {"value":-2,"sources":["s3"],"rationale":"A 1924 Presbyterian article, 'What is a Fundamentalist?', reprinted in the source book, says its adherents hold that Christianity is specifically different from all other religions and the final and absolute religion, not one of many expressions of a common truth."},
     "religious-dress-in-state": {"value":null,"sources":[],"rationale":""},
     "religious-equal-recognition": {"value":null,"sources":[],"rationale":""},
     "religious-exemptions": {"value":null,"sources":[],"rationale":""},
@@ -617,7 +617,7 @@
     "withdraw-from-politics": {"value":1,"rationale":"Britannica: \"most Christian fundamentalists avoided the political arena, which they viewed as a sinful domain controlled by non-Christians.\" The same article notes later political activism from the late 1970s, so the value is mild.","sources":["s1"]},
     "women-distinct-values": {"value":null,"sources":[],"rationale":""},
     "women-equality-needs-economic-change": {"value":null,"sources":[],"rationale":""},
-    "women-in-religious-leadership": {"value":-2,"rationale":"Britannica: \"Unlike fundamentalists, for example, many Evangelicals accept the idea of women ministers.\"","sources":["s1"]},
+    "women-in-religious-leadership": {"value":-1,"sources":["s1"],"rationale":"Britannica makes one comparison in passing: unlike many Evangelicals, fundamentalists do not accept women ministers. It says nothing more on women's eligibility for other offices, so the value is mild rather than strong."},
     "women-must-cover": {"value":null,"sources":[],"rationale":""},
     "women-organise-apart-from-men": {"value":null,"sources":[],"rationale":""},
     "women-property-inheritance": {"value":null,"sources":[],"rationale":""},
@@ -675,6 +675,16 @@
           "where": "Britannica, 'Christian fundamentalism in the United States' section"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 8,
+      "changed": 4,
+      "nulled": 0
     }
   ]
 }
