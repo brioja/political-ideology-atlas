@@ -102,7 +102,7 @@
     "character-from-environment": {"value":null,"sources":[],"rationale":""},
     "charity-over-state-aid": {"value":null,"sources":[],"rationale":""},
     "church-by-bishops": {"value":null,"sources":[],"rationale":""},
-    "citizens-assembly": {"value":1,"rationale":"Dekker names \"citizens’ assemblies\" as one form of direct participation: \"whether directly through, for example, citizens’ assemblies\". The source does not mention random selection, so the rationale does not claim it.","sources":["s2"]},
+    "citizens-assembly": {"value":null,"sources":[],"rationale":""},
     "citizenship-by-descent": {"value":null,"sources":[],"rationale":""},
     "civil-disobedience-accept-penalty": {"value":null,"sources":[],"rationale":""},
     "civil-marriage": {"value":null,"sources":[],"rationale":""},
@@ -407,7 +407,7 @@
     "parents-choose-intersex-surgery": {"value":null,"sources":[],"rationale":""},
     "parliament-supreme": {"value":null,"sources":[],"rationale":""},
     "parliamentary-road-socialism": {"value":null,"sources":[],"rationale":""},
-    "participatory-democracy": {"value":1,"rationale":"Dekker: universal participation \"whether directly through, for example, citizens’ assemblies, or indirectly, usually by voting in elections\". Not +2: \"one cannot involve an entire political community in every decision\".","sources":["s2"]},
+    "participatory-democracy": {"value":0,"sources":["s2"],"rationale":"Dekker says the people should play some role in governing, directly through citizens' assemblies or indirectly, usually by voting, and that an entire community cannot be involved in every decision. Direct participation is one option, not the rule, so the passages lean both ways on it and the answer is a middle."},
     "party-commands-army": {"value":null,"sources":[],"rationale":""},
     "party-controls-media": {"value":null,"sources":[],"rationale":""},
     "party-discipline-binding": {"value":null,"sources":[],"rationale":""},
@@ -649,7 +649,7 @@
     "welfare-for-citizens": {"value":null,"sources":[],"rationale":""},
     "widespread-small-property": {"value":null,"sources":[],"rationale":""},
     "wife-divorce-without-consent": {"value":null,"sources":[],"rationale":""},
-    "withdraw-from-politics": {"value":-2,"rationale":"Dekker: \"one should have at least some interest in social affairs as well as a willingness to participate in the democratic process\". Snow's chapter: \"a democratic society cannot thrive and grow during adverse conditions if citizens narrowly focus on their own self-interests and neglect the needs of others and what is good for the larger community\". The SAGE entry: \"Most discussions of civic virtue center on the obligation of citizens to participate in society by performing\".","sources":["s2","s3","s4"]},
+    "withdraw-from-politics": {"value":-2,"sources":["s1","s4"],"rationale":"The Stanford entry says the classical republicans were committed to the importance of active political participation and civic virtue. The SAGE entry says most discussions of civic virtue center on citizens' obligation to participate in society."},
     "women-distinct-values": {"value":null,"sources":[],"rationale":""},
     "women-equality-needs-economic-change": {"value":null,"sources":[],"rationale":""},
     "women-in-religious-leadership": {"value":null,"sources":[],"rationale":""},
@@ -748,6 +748,16 @@
           "where": "Republicanism, section 4.3 (saved copy, line 983)"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 7,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
