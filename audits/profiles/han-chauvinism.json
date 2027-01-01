@@ -109,7 +109,7 @@
     "colonies-serve-metropole": {"value":null,"sources":[],"rationale":""},
     "common-currency": {"value":null,"sources":[],"rationale":""},
     "communal-electorates": {"value":null,"sources":[],"rationale":""},
-    "competition-drives-progress": {"value":1,"rationale":"F&T: Han-centric nationalism \"places China within a Social Darwinian world\", where rivalry among peoples decides progress.","sources":["s1"]},
+    "competition-drives-progress": {"value":null,"sources":[],"rationale":""},
     "confederal-coordination": {"value":null,"sources":[],"rationale":""},
     "conscription": {"value":null,"sources":[],"rationale":""},
     "consent-of-governed": {"value":null,"sources":[],"rationale":""},
@@ -120,7 +120,7 @@
     "cooperative-communities": {"value":null,"sources":[],"rationale":""},
     "corporate-influence": {"value":null,"sources":[],"rationale":""},
     "corporatist-bargaining": {"value":null,"sources":[],"rationale":""},
-    "correct-racial-injustice": {"value":-1,"rationale":"F&T: the PRC \"refuses to accept such chauvinism and racism, as well as the overall aggressive nature of Han-centric nationalism, as a problem\", and leading officials argued that \"racism and ethnic discrimination have never existed in China\".","sources":["s1"]},
+    "correct-racial-injustice": {"value":null,"sources":[],"rationale":""},
     "country-wealth-only-from-land": {"value":null,"sources":[],"rationale":""},
     "courts-bound-by-majority": {"value":null,"sources":[],"rationale":""},
     "creationism-in-schools": {"value":null,"sources":[],"rationale":""},
@@ -205,7 +205,7 @@
     "financial-transactions-tax": {"value":null,"sources":[],"rationale":""},
     "fiscal-rules-binding": {"value":null,"sources":[],"rationale":""},
     "flat-income-tax": {"value":null,"sources":[],"rationale":""},
-    "force-to-prevent-secession": {"value":1,"rationale":"F&T: \"Greater China\" nationalism \"calls for, at any cost, the preservation of China’s territorial integrity\"; scholars treat this as a Han-centric position, though they do not explicitly endorse force.","sources":["s1"]},
+    "force-to-prevent-secession": {"value":null,"sources":[],"rationale":""},
     "force-without-un": {"value":null,"sources":[],"rationale":""},
     "foreign-land-ownership": {"value":null,"sources":[],"rationale":""},
     "foreign-partition-plot": {"value":null,"sources":[],"rationale":""},
@@ -242,8 +242,8 @@
     "head-of-state-dissolves-parliament": {"value":null,"sources":[],"rationale":""},
     "hereditarian-race": {"value":null,"sources":[],"rationale":""},
     "heritable-defect-limits": {"value":null,"sources":[],"rationale":""},
-    "historical-land-claim": {"value":1,"rationale":"F&T: Xi's claim that islands are China's \"since ancient times\" is \"effectively tapping into a deeply rooted historical memory\"; Han-centric youth demand that China \"regain its past regional dominance\". Claims rest on historical tie, not present inhabitation.","sources":["s1"]},
-    "history-own-civilization": {"value":1,"rationale":"F&T: the state requires \"that all school textbooks be revised to reflect this victimization theme\", i.e. school history centred on the nation's own narrative.","sources":["s1"]},
+    "historical-land-claim": {"value":1,"sources":["s1"],"rationale":"Friend and Thayer say Xi's claim that the South China Sea islands have been China's since ancient times taps a deeply rooted historical memory, and that young nationalists want to reclaim what outsiders have unfairly taken. They say nothing about the claims of present inhabitants."},
+    "history-own-civilization": {"value":null,"sources":[],"rationale":""},
     "history-predictable": {"value":null,"sources":[],"rationale":""},
     "holocaust-denial": {"value":null,"sources":[],"rationale":""},
     "homeland-cultural-centre": {"value":null,"sources":[],"rationale":""},
@@ -397,7 +397,7 @@
     "party-discipline-binding": {"value":null,"sources":[],"rationale":""},
     "party-own-road": {"value":null,"sources":[],"rationale":""},
     "patriarchy-structural": {"value":null,"sources":[],"rationale":""},
-    "patriotic-education": {"value":1,"rationale":"F&T: the CCP's patriotic education campaign is aimed \"to instil patriotism and xenophobia among the younger generations\", and this is how Han-centric nationalism is fostered.","sources":["s1"]},
+    "patriotic-education": {"value":null,"sources":[],"rationale":""},
     "patriotism-serves-workers": {"value":null,"sources":[],"rationale":""},
     "patriotism-virtue": {"value":1,"rationale":"F&T: Han culture is viewed as \"hardworking, disciplined, patriotic, and modest\"; the sentiment treats patriotism as a Han virtue.","sources":["s1"]},
     "pay-for-effort": {"value":null,"sources":[],"rationale":""},
@@ -723,6 +723,16 @@
           "how": "no matching item for Red Racisms; results were unrelated"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 25,
+      "changed": 1,
+      "nulled": 5
     }
   ]
 }
