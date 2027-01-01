@@ -163,10 +163,10 @@
     "direct-action": {"value":null,"sources":[],"rationale":""},
     "direct-election-head-of-state": {"value":null,"sources":[],"rationale":""},
     "direct-votes": {"value":null,"sources":[],"rationale":""},
-    "discourage-race-mixing": {"value":2,"rationale":"The Nazi Blood Protection Law banned marriage between Jews and non-Jewish Germans and criminalized sexual relations between them (\"banned marriage between Jews and non-Jewish Germans. It also criminalized sexual relations between them\" - USHMM, s3); Szobar says the regime \"forbade \"mixed marriages\" and extramarital relationships\" (s1), and quotes Hitler: \"The German Volk will survive only if it immediately undertakes measures to remain racially pure in spirit and body.\" The subject is the legal prohibition of such relationships, so this is the central element.","sources":["s3","s1"]},
+    "discourage-race-mixing": {"value":2,"sources":["s3","s1"],"rationale":"The 1935 Blood Protection Law banned marriage between Jews and non-Jewish Germans and criminalised sexual relations between them (USHMM, s3); Szobar says the regime forbade 'mixed marriages' and extramarital relationships across the same line (s1). The earlier rationale's attribution of a quotation to Hitler is not in s1: that passage is from a Nazi Party members' appeal to the regime."},
     "disparate-impact-discrimination": {"value":null,"sources":[],"rationale":""},
     "disputed-territory-plebiscite": {"value":null,"sources":[],"rationale":""},
-    "distinct-gender-roles": {"value":1,"rationale":"Gehmacher: \"Damit waren im Hinblick auf die Rechtsmündigkeit konventionelle Geschlechterkonzepte verbunden – das Gesetz kriminalisierte nur männliche Täter.\" Szobar: \"Women, both Aryan and Jewish, were not liable for criminal prosecution and could be charged only as witnesses in race-defilement proceedings.\" The law gave the sexes different legal roles, so +1; the sources do not address public roles more widely.","sources":["s2","s1"]},
+    "distinct-gender-roles": {"value":0,"sources":["s2"],"rationale":"Gehmacher ties the law's criminalisation of men alone to conventional gender concepts, but says the racial concept broke gender norms on social destiny by granting only certain women the right to have children. The two passages lean opposite ways on sex-based roles, so the sources show a split."},
     "distribute-by-need": {"value":null,"sources":[],"rationale":""},
     "distribution-by-process": {"value":null,"sources":[],"rationale":""},
     "diversity-weakens-cohesion": {"value":null,"sources":[],"rationale":""},
@@ -761,6 +761,16 @@
           "where": "Szobar 2002, opening section on the 1935 law"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
