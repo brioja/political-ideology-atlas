@@ -97,14 +97,14 @@
     "citizenship-by-descent": {"value":null,"sources":[],"rationale":""},
     "civil-disobedience-accept-penalty": {"value":null,"sources":[],"rationale":""},
     "civil-marriage": {"value":null,"sources":[],"rationale":""},
-    "civilians-legitimate-targets": {"value":1,"rationale":"Iranica says that after a rumour of his death, \"Nāder gave his soldiers permission to plunder Delhi and massacre its inhabitants\", a single retaliatory episode.","sources":["s1"]},
+    "civilians-legitimate-targets": {"value":1,"sources":["s1","s2"],"rationale":"Iranica records Nader's order to let his soldiers massacre Delhi's inhabitants as retaliation; Lockhart records that he put all the inhabitants of Sangan to the sword after it had feigned submission, so the record has more than one such episode."},
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
     "civilizing-tutelage": {"value":null,"sources":[],"rationale":""},
     "class-collaboration": {"value":null,"sources":[],"rationale":""},
     "class-struggle-history": {"value":null,"sources":[],"rationale":""},
     "class-struggle-under-socialism": {"value":null,"sources":[],"rationale":""},
     "classless-society": {"value":null,"sources":[],"rationale":""},
-    "clerical-rule": {"value":-1,"rationale":"Nadir strangled the Mulla-Bashi, the chief cleric, after spies reported his remark (\"the Mulla-Bashi was strangled in his presence on the following day\"), and Iranica says the Safavid pious-foundation framework that financed the ulama \"was suspended\", so religious scholars did not hold political authority under him.","sources":["s1","s2"]},
+    "clerical-rule": {"value":-1,"sources":["s2","s1"],"rationale":"The record shows Nadir having the chief cleric, the Mulla-Bashi, strangled after spies reported his remark that everyone backed the Safavids; this is an act against the head of the clergy's political standing."},
     "close-ties-china": {"value":null,"sources":[],"rationale":""},
     "co-ethnic-territorial-claim": {"value":null,"sources":[],"rationale":""},
     "collective-bargaining": {"value":null,"sources":[],"rationale":""},
@@ -417,7 +417,7 @@
     "political-borders-follow-ecosystems": {"value":null,"sources":[],"rationale":""},
     "political-decisions-consensus": {"value":null,"sources":[],"rationale":""},
     "political-elite-corrupt": {"value":null,"sources":[],"rationale":""},
-    "political-violence-legitimate": {"value":1,"rationale":"Iranica records political killings used to hold power: his son Reza Qoli had Tahmasp and his sons executed, and Nader had his own son blinded over a suspected plot.","sources":["s1"]},
+    "political-violence-legitimate": {"value":null,"sources":[],"rationale":""},
     "politics-spiritual-struggle": {"value":null,"sources":[],"rationale":""},
     "pollution-taxes": {"value":null,"sources":[],"rationale":""},
     "pollution-tort-liability": {"value":null,"sources":[],"rationale":""},
@@ -663,5 +663,15 @@
   },
   "living": false,
   "role": "Shah of Iran (1736–1747) and founder of the Afsharid dynasty",
-  "summary": "Nader Shah rose from a Khorasan tribal background to seize the Iranian throne in 1736 and ruled through a short-lived empire of conquest across West, Central and South Asia. Scholarly accounts describe a centralised, militarised state, campaigns of expansion against the Ottomans and Mughals, a reinterpretation of Shi'ism as a Ja'fari school, and a reign marked by ruthless suppression of rivals. Sources record no clear personal doctrine beyond expansion and power."
+  "summary": "Nader Shah rose from a Khorasan tribal background to seize the Iranian throne in 1736 and ruled through a short-lived empire of conquest across West, Central and South Asia. Scholarly accounts describe a centralised, militarised state, campaigns of expansion against the Ottomans and Mughals, a reinterpretation of Shi'ism as a Ja'fari school, and a reign marked by ruthless suppression of rivals. Sources record no clear personal doctrine beyond expansion and power.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 16,
+      "changed": 2,
+      "nulled": 1
+    }
+  ]
 }
