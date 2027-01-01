@@ -243,7 +243,7 @@
     "gender-equality-agencies": {"value":null,"sources":[],"rationale":""},
     "gender-identity-recognition": {"value":null,"sources":[],"rationale":""},
     "gender-parity-bodies": {"value":null,"sources":[],"rationale":""},
-    "gender-social-construct": {"value":0,"rationale":"Riley, Evans and Robson (2019) describe Butler's performative account of gender as one that \"they appear to refuse the essentialism of earlier feminisms\" and so understood as postfeminist (file lines 430-441), but also say postfeminist media constructed women's desires as \"driven by their biological femininity\" (file lines 502-506): two passages leaning opposite ways.","sources":["s3"]},
+    "gender-social-construct": {"value":-1,"sources":["s3"],"rationale":"Riley, Evans and Robson (2019) say postfeminist media constructed women's desires as driven by biological femininity, and describe a resurgence of biological essentialism as part of the postfeminist sensibility. Their passage on Butler's performative account is about poststructuralist theory, which the scope excludes, so it is not counted."},
     "gendered-self-government": {"value":null,"sources":[],"rationale":""},
     "generational-constitutional-review": {"value":null,"sources":[],"rationale":""},
     "gm-crops": {"value":null,"sources":[],"rationale":""},
@@ -325,7 +325,7 @@
     "local-veto-new-housing": {"value":null,"sources":[],"rationale":""},
     "long-naturalization-wait": {"value":null,"sources":[],"rationale":""},
     "majority-settlement": {"value":null,"sources":[],"rationale":""},
-    "male-disadvantage-attention": {"value":1,"rationale":"Anderson (2014) gives the postfeminist argument that \"it is now men who are victims of gender discrimination\" (Introduction, file line 207) and that \"the real victims of gender discrimination today are boys and men\" (file line 3404); the book's boy-crisis chapter takes this up.","sources":["s4"]},
+    "male-disadvantage-attention": {"value":null,"sources":[],"rationale":""},
     "mandatory-environmental-reporting": {"value":null,"sources":[],"rationale":""},
     "mandatory-sentences": {"value":null,"sources":[],"rationale":""},
     "market-under-party-rule": {"value":null,"sources":[],"rationale":""},
@@ -784,6 +784,16 @@
           "where": "Abstract, file line 117"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 5,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
