@@ -89,7 +89,7 @@
     "build-apartments-freely": {"value":null,"sources":[],"rationale":""},
     "bypass-parties-groups": {"value":null,"sources":[],"rationale":""},
     "capital-controls": {"value":null,"sources":[],"rationale":""},
-    "capitalism-adapts": {"value":-1,"rationale":"ADL: accelerationism rests on a \"perceived inevitable collapse of society\", which rejects the view that collapse is avoidable.","sources":["s5"]},
+    "capitalism-adapts": {"value":-1,"sources":["s1","s5"],"rationale":"ARC says militant accelerationists want to expedite the collapse of capitalist and liberal civilization, and ADL says they hold that collapse of society is inevitable; neither says a capitalist collapse is unavoidable in so many words, but both reject it being avoided."},
     "capitalism-causes-war": {"value":null,"sources":[],"rationale":""},
     "capitalism-progressive": {"value":-1,"rationale":"ARC: militant accelerationists \"believe they can and should expedite the collapse of capitalist and liberal civilization\".","sources":["s1"]},
     "censor-art-for-virtue": {"value":null,"sources":[],"rationale":""},
@@ -183,7 +183,7 @@
     "economy-in-majority-hands": {"value":null,"sources":[],"rationale":""},
     "educated-out-of-touch": {"value":null,"sources":[],"rationale":""},
     "elective-rulers": {"value":null,"sources":[],"rationale":""},
-    "elite-replacement": {"value":1,"rationale":"GNET: accelerationist mobilisation rests on \"adherence to concepts like the Great Replacement Theory\".","sources":["s2"]},
+    "elite-replacement": {"value":null,"sources":[],"rationale":""},
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
     "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
@@ -288,7 +288,7 @@
     "intersecting-oppressions": {"value":null,"sources":[],"rationale":""},
     "intervene-in-bloc": {"value":null,"sources":[],"rationale":""},
     "islam-incompatible": {"value":1,"rationale":"ADL: accelerationist adherents \"subscribe to a mix of racist, antisemitic, Islamophobic, anti-immigrant and anti-LGBTQ+ beliefs\".","sources":["s5"]},
-    "jewish-state-israel": {"value":-1,"rationale":"GNET: adherents \"struggle against the Zionist State and International Jewry\".","sources":["s2"]},
+    "jewish-state-israel": {"value":null,"sources":[],"rationale":""},
     "job-guarantee": {"value":null,"sources":[],"rationale":""},
     "keep-colonial-borders": {"value":null,"sources":[],"rationale":""},
     "keep-nuclear-weapons": {"value":null,"sources":[],"rationale":""},
@@ -362,7 +362,7 @@
     "nature-as-capital": {"value":null,"sources":[],"rationale":""},
     "nature-intrinsic-value": {"value":null,"sources":[],"rationale":""},
     "negative-income-tax": {"value":null,"sources":[],"rationale":""},
-    "never-kill-self-defence": {"value":-1,"rationale":"SPLC: violence by extremists is painted as defensive (\"paints violence on the part of extremists as defensive\").","sources":["s4"]},
+    "never-kill-self-defence": {"value":-1,"sources":["s4"],"rationale":"SPLC says the movement advocates murder of Jews and politicians and frames its violence as defensive, which contradicts the view that killing is wrong even in self-defence."},
     "night-watchman-state": {"value":null,"sources":[],"rationale":""},
     "no-bailouts": {"value":null,"sources":[],"rationale":""},
     "no-business-privileges": {"value":null,"sources":[],"rationale":""},
@@ -413,7 +413,7 @@
     "political-decisions-consensus": {"value":null,"sources":[],"rationale":""},
     "political-elite-corrupt": {"value":null,"sources":[],"rationale":""},
     "political-violence-legitimate": {"value":2,"rationale":"SPLC: \"What defines white supremacist accelerationists is their belief that violence is the only way to pursue their political goals\"; the group quoted advocates \"political terror and murder against jews and politicians among other things\".","sources":["s4"]},
-    "politics-spiritual-struggle": {"value":1,"rationale":"GNET: Evolian Traditionalist belief holds that \"the engagement of spiritual warfare is necessary for individual transcendence over the mundane\".","sources":["s2"]},
+    "politics-spiritual-struggle": {"value":1,"sources":["s1","s2"],"rationale":"ARC says Traditionalist fascists see a cosmic war between the forces of evil and Aryans, hastened by spiritual violence; GNET says Evolian doctrine holds spiritual warfare necessary for the accelerationist cause."},
     "pollution-taxes": {"value":null,"sources":[],"rationale":""},
     "pollution-tort-liability": {"value":null,"sources":[],"rationale":""},
     "pool-sovereignty": {"value":null,"sources":[],"rationale":""},
@@ -691,6 +691,16 @@
       "title": "Accelerationism",
       "url": "https://www.adl.org/resources/backgrounder/accelerationism",
       "note": "ADL backgrounder on white supremacist accelerationism, its tenets and its origins in James Mason's Siege."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 24,
+      "changed": 3,
+      "nulled": 2
     }
   ]
 }
