@@ -532,7 +532,7 @@
     "restrict-strikes-picketing": {"value":null,"sources":[],"rationale":""},
     "restrict-technology-exports-to-rivals": {"value":null,"sources":[],"rationale":""},
     "restructure-world-economy": {"value":null,"sources":[],"rationale":""},
-    "results-over-ideology": {"value":-2,"rationale":"Bialas's chapter abstract says \"Ideocratic rulers believe, at least generally, in the superiority of the ideologically deduced doctrines, rules, and maxims\" (chapter 18 abstract), so they reject judging policy regardless of ideological fit.","sources":["s3"]},
+    "results-over-ideology": {"value":-1,"sources":["s3"],"rationale":"The chapter abstract says ideocratic rulers believe, at least generally, in the superiority of ideologically deduced doctrines, rules and maxims, which disagrees with judging policy apart from its fit with the ideology. The hedge 'at least generally' supports a milder disagreement than -2."},
     "return-lost-territory": {"value":null,"sources":[],"rationale":""},
     "return-to-foraging": {"value":null,"sources":[],"rationale":""},
     "return-to-pre-conversion-religion": {"value":null,"sources":[],"rationale":""},
@@ -707,6 +707,16 @@
           "quote": "Politics of ideocracy : Jaroslaw Piekalkiewicz"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 6,
+      "changed": 1,
+      "nulled": 0
     }
   ]
 }
