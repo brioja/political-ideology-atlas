@@ -15,14 +15,6 @@
       "usedFor": "Natural rights theory as status theories; Locke and the Declaration; Bentham's objection"
     },
     {
-      "id": "s2",
-      "title": "Natural Law Theories (Stanford Encyclopedia of Philosophy)",
-      "author": "Stanford Encyclopedia of Philosophy",
-      "url": "https://plato.stanford.edu/entries/natural-law-theories/",
-      "kind": "reference",
-      "usedFor": "Natural-law thesis that legal rules presumptively create moral obligations, defeated by serious injustice"
-    },
-    {
       "id": "s5",
       "title": "Natural Law and Natural Rights (2nd ed., Oxford: Clarendon Law Series, 2011)",
       "author": "John Finnis",
@@ -168,7 +160,7 @@
     "dominated-front": {"value":null,"sources":[],"rationale":""},
     "domination-women-nature": {"value":null,"sources":[],"rationale":""},
     "drastic-climate-action": {"value":null,"sources":[],"rationale":""},
-    "duties-before-rights": {"value":1,"rationale":"Finnis (VIII.3, \"Are duties prior to rights?\") says that \"Still less is it appropriate to argue that\" duty is logically prior to right, yet that \"there is reason for treating the concept of duty, obligation, or requirement as having a more strategic explanatory role than the concept of rights\"; the value is +1 because the priority he grants is explanatory, not logical.","sources":["s5"]},
+    "duties-before-rights": {"value":0,"sources":["s5"],"rationale":"Finnis grants duty a more strategic explanatory role but denies that duty is logically prior to right and says rights are not of less importance or dignity, so the passages lean opposite ways."},
     "dynastic-succession": {"value":null,"sources":[],"rationale":""},
     "economic-freedom": {"value":null,"sources":[],"rationale":""},
     "economic-self-sufficiency": {"value":null,"sources":[],"rationale":""},
@@ -354,13 +346,13 @@
     "nature-as-capital": {"value":null,"sources":[],"rationale":""},
     "nature-intrinsic-value": {"value":null,"sources":[],"rationale":""},
     "negative-income-tax": {"value":null,"sources":[],"rationale":""},
-    "never-kill-self-defence": {"value":-2,"rationale":"Finnis states the directive \"not to intentionally kill (or attempt to kill) any human being, unless in self-defence\", so he holds that killing in self-defence is not forbidden. This is a natural-law reading of the right to life, not a rights-talk statement.","sources":["s5"]},
+    "never-kill-self-defence": {"value":-1,"sources":["s5"],"rationale":"Finnis states the requirement of practical reason as not deliberately killing the innocent and presents the lay directive with its self-defence exception, but he does not argue the self-defence point forcefully, so -1 not -2."},
     "night-watchman-state": {"value":null,"sources":[],"rationale":""},
     "no-bailouts": {"value":null,"sources":[],"rationale":""},
     "no-business-privileges": {"value":null,"sources":[],"rationale":""},
     "no-central-bank": {"value":null,"sources":[],"rationale":""},
     "no-denominational-politics": {"value":null,"sources":[],"rationale":""},
-    "no-duty-to-obey": {"value":-2,"rationale":"The SEP's natural-law theorists hold that legal rules \"presumptively (defeasibly) do create moral obligations that did not as\" such exist before the rules were posited, so legal status does create a presumptive duty to obey.","sources":["s2"]},
+    "no-duty-to-obey": {"value":-2,"sources":["s5"],"rationale":"Finnis's stated theorem is that rulers' laws are morally obligatory, so posited law creates a moral obligation to obey. The SEP natural-law entry is about natural law in general, a broader set, so it is not used here."},
     "no-fault-divorce": {"value":null,"sources":[],"rationale":""},
     "no-fixed-category-of-women": {"value":null,"sources":[],"rationale":""},
     "no-foreign-bases": {"value":null,"sources":[],"rationale":""},
@@ -605,7 +597,7 @@
     "universal-healthcare": {"value":null,"sources":[],"rationale":""},
     "universal-morality": {"value":null,"sources":[],"rationale":""},
     "universal-suffrage": {"value":null,"sources":[],"rationale":""},
-    "unjust-law-not-binding": {"value":1,"rationale":"Finnis: \"Such laws lack the moral authority that in other cases\" comes from their origin; unjust laws are not binding in conscience, though a collateral duty to avoid bringing the law into contempt remains. The SEP's natural-law thesis is that a posited rule's legal-moral obligation is defeated by serious immorality (injustice); hence +1, not +2.","sources":["s5","s2"]},
+    "unjust-law-not-binding": {"value":1,"sources":["s5"],"rationale":"Finnis holds that unjust laws lack the moral authority of just law and may be discounted, but grants a diminished collateral obligation to obey, so +1. The SEP natural-law entry is about natural law in general, a broader set, so it is not used here."},
     "unlimited-reelection": {"value":null,"sources":[],"rationale":""},
     "unpaid-domestic-work-exploitation": {"value":null,"sources":[],"rationale":""},
     "unreligious-rulers-fought": {"value":null,"sources":[],"rationale":""},
@@ -684,6 +676,16 @@
           "where": "Rights (SEP), section 6.1, lines 533-535"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 5,
+      "changed": 4,
+      "nulled": 0
     }
   ]
 }
