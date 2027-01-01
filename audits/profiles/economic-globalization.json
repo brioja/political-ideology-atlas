@@ -161,7 +161,7 @@
     "duties-before-rights": {"value":null,"sources":[],"rationale":""},
     "dynastic-succession": {"value":null,"sources":[],"rationale":""},
     "economic-freedom": {"value":null,"sources":[],"rationale":""},
-    "economic-self-sufficiency": {"value":-2,"rationale":"The brief opposes closing economies: \"No country, least of all the poorest, can afford to remain isolated from the world economy,\" and integrated economies have living standards \"higher than they would be in a closed economy.\" The statement is about a colonial bloc closed to trade, so it is read as opposing closure in general; -2.","sources":["s3"]},
+    "economic-self-sufficiency": {"value":-2,"sources":["s3"],"rationale":"The brief says no country can afford to remain isolated from the world economy and that living standards are higher than in a closed economy. It does not mention colonial empires, so the -2 rests on its opposition to closed economies in general."},
     "economy-in-majority-hands": {"value":null,"sources":[],"rationale":""},
     "educated-out-of-touch": {"value":null,"sources":[],"rationale":""},
     "elective-rulers": {"value":null,"sources":[],"rationale":""},
@@ -468,7 +468,7 @@
     "regional-powers-revocable": {"value":null,"sources":[],"rationale":""},
     "regional-resource-ownership": {"value":null,"sources":[],"rationale":""},
     "regional-revenue-retention": {"value":null,"sources":[],"rationale":""},
-    "regulate-corporations": {"value":1,"rationale":"The brief rejects the view that globalization removes controls: one key goal of the financial architecture work \"is to develop standards and codes that are based on internationally accepted principles.\" This concerns financial markets and not strict regulation of corporations in general, so +1.","sources":["s3"]},
+    "regulate-corporations": {"value":null,"sources":[],"rationale":""},
     "rehabilitation": {"value":null,"sources":[],"rationale":""},
     "reification": {"value":null,"sources":[],"rationale":""},
     "reinterpret-religion": {"value":null,"sources":[],"rationale":""},
@@ -531,7 +531,7 @@
     "self-help-before-state": {"value":null,"sources":[],"rationale":""},
     "self-interest-moral": {"value":null,"sources":[],"rationale":""},
     "self-ownership": {"value":null,"sources":[],"rationale":""},
-    "self-reliance-over-aid": {"value":-1,"rationale":"The brief says the international community should help the poorest countries integrate \"through trade, and through aid\" and that advanced countries can make \"a vital contribution\" through aid and debt relief. It also says countries \"must be prepared to embrace the policies needed,\" so the emphasis on own policies is shared; the brief leans against relying on aid alone, so -1 rather than -2.","sources":["s3"]},
+    "self-reliance-over-aid": {"value":0,"sources":["s3"],"rationale":"The brief ranks domestic economic policy at least as important as financial transfers, but also calls on rich countries to add new financial support and treats policies and assistance as one package, so it leans both ways and the answer is 0."},
     "separate-church-state": {"value":null,"sources":[],"rationale":""},
     "separated-powers": {"value":null,"sources":[],"rationale":""},
     "settler-state-colonial": {"value":null,"sources":[],"rationale":""},
@@ -676,6 +676,16 @@
           "how": "read the H-section of the listing; no Held title present"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 6,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
