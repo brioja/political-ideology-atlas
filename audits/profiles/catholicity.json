@@ -48,7 +48,7 @@
     "anonymous-payments": {"value":null,"sources":[],"rationale":""},
     "antifascism-founding-value": {"value":null,"sources":[],"rationale":""},
     "apologise-for-past-wrongs": {"value":null,"sources":[],"rationale":""},
-    "apostasy-punishable": {"value":1,"rationale":"Balmes: \"intolerance is in some measure the right of all public power\" (file lines 12453–12454), and \"heresy began to figure in the codes as a crime\" (file lines 12574–12575). Partial support, not a specific penalty for leaving a religion, so +1.","sources":["s1"]},
+    "apostasy-punishable": {"value":null,"sources":[],"rationale":""},
     "arbitrator-settles-disputes": {"value":null,"sources":[],"rationale":""},
     "arm-foreign-insurgents": {"value":null,"sources":[],"rationale":""},
     "armed-group-creates-revolution": {"value":null,"sources":[],"rationale":""},
@@ -108,7 +108,7 @@
     "competition-drives-progress": {"value":null,"sources":[],"rationale":""},
     "confederal-coordination": {"value":null,"sources":[],"rationale":""},
     "conscription": {"value":null,"sources":[],"rationale":""},
-    "consent-of-governed": {"value":0,"rationale":"Balmes leaves the source of legitimacy open: the Church \"does not prejudge either the forms of government\" (file lines 17727–17729), and on whether power is transmitted directly or through others, the supreme rights \"will not on this account be less sacred\" (file lines 18898–18900). Documented split, so 0.","sources":["s1"]},
+    "consent-of-governed": {"value":-1,"sources":["s1"],"rationale":"Balmes states that legitimacy has its origin in reason rather than in the will of man, and that power emanates from God as the source of all right, justice and legitimacy."},
     "constituent-assembly": {"value":null,"sources":[],"rationale":""},
     "constitution-recognises-indigenous-nations": {"value":null,"sources":[],"rationale":""},
     "constitutional-jury-trial": {"value":null,"sources":[],"rationale":""},
@@ -126,7 +126,7 @@
     "cultures-equal-different": {"value":null,"sources":[],"rationale":""},
     "customary-chiefs-lawmaking": {"value":null,"sources":[],"rationale":""},
     "cut-consumption-tax": {"value":null,"sources":[],"rationale":""},
-    "death-penalty": {"value":1,"rationale":"Balmes defends capital punishment as a just penalty: the judge \"is a minister of justice, and the culprit a criminal who undergoes a just penalty\" (file lines 18561–18562). He does not address terrorism or the \"gravest crimes\" specifically, so +1.","sources":["s1"]},
+    "death-penalty": {"value":2,"sources":["s1"],"rationale":"Balmes states that the right of inflicting capital punishment can only emanate from God, and calls the judge's execution of a criminal a just penalty."},
     "decent-living-guarantee": {"value":null,"sources":[],"rationale":""},
     "decide-locally": {"value":null,"sources":[],"rationale":""},
     "defeat-communism": {"value":null,"sources":[],"rationale":""},
@@ -161,7 +161,7 @@
     "domination-women-nature": {"value":null,"sources":[],"rationale":""},
     "drastic-climate-action": {"value":null,"sources":[],"rationale":""},
     "duties-before-rights": {"value":null,"sources":[],"rationale":""},
-    "dynastic-succession": {"value":1,"rationale":"Balmes, on the supreme rights of hereditary monarchies and other forms: they \"will not on this account be less sacred\" (file lines 18898–18900). Acceptance of hereditary monarchy as legitimate, not an endorsement of succession as a general principle, so +1.","sources":["s1"]},
+    "dynastic-succession": {"value":2,"sources":["s1"],"rationale":"Balmes calls hereditary monarchy, in the abstract, strikingly absurd, but states that in practice it is nothing more wise, prudent and provident."},
     "economic-freedom": {"value":null,"sources":[],"rationale":""},
     "economic-self-sufficiency": {"value":null,"sources":[],"rationale":""},
     "economy-in-majority-hands": {"value":null,"sources":[],"rationale":""},
@@ -467,7 +467,7 @@
     "reinterpret-religion": {"value":-2,"rationale":"Balmes: \"faith is a sacred deposit which we cannot alter\" and \"truth is immutable\" (s1, file lines 4083–4084). He treats doctrine as fixed, not open to reinterpretation for modern conditions.","sources":["s1"]},
     "religion-from-peoples-character": {"value":null,"sources":[],"rationale":""},
     "religion-illusion": {"value":null,"sources":[],"rationale":""},
-    "religion-oppresses-women": {"value":-1,"rationale":"Balmes credits Catholicity with raising women: \"Thus woman passed from a state of slavery to that of the companion of man\" (s1, file lines 9587–9588). He speaks of Catholicity, not religion in general, so -1.","sources":["s1"]},
+    "religion-oppresses-women": {"value":-2,"sources":["s1"],"rationale":"Balmes names the Christian religion's doctrine of equality before God as a principal cause of the improvement of women's condition, and places the oppression of women in pre-Christian manners."},
     "religions-one-truth": {"value":null,"rationale":"","sources":[]},
     "religious-dress-in-state": {"value":null,"sources":[],"rationale":""},
     "religious-equal-recognition": {"value":null,"sources":[],"rationale":""},
@@ -584,7 +584,7 @@
     "totalitarianisms-equivalent": {"value":null,"sources":[],"rationale":""},
     "trade-labor-env-standards": {"value":null,"sources":[],"rationale":""},
     "trade-surplus": {"value":null,"sources":[],"rationale":""},
-    "traditional-family": {"value":1,"rationale":"Balmes credits monogamy and indissolubility with the family's good order: they \"contributed the most to the good organization of the family\" (file lines 8539–8541). Support for the family form, not a general claim about the family as the basis of society, so +1.","sources":["s1"]},
+    "traditional-family": {"value":2,"sources":["s1"],"rationale":"Balmes calls the sanctity of marriage, which he treats as monogamous and indissoluble, the first pledge for the good of the family and the foundation-stone of true civilization."},
     "treaties-binding": {"value":null,"sources":[],"rationale":""},
     "troops-home-from-abroad": {"value":null,"sources":[],"rationale":""},
     "turn-back-illegal-migrants": {"value":null,"sources":[],"rationale":""},
@@ -655,6 +655,16 @@
       "title": "European civilization: Protestantism and Catholicity compared (Balmes, 1850)",
       "url": "https://archive.org/details/europeanciviliza00balmuoft",
       "note": "Balmes's comparison of Catholicity and Protestantism in their effects on liberty, religion and civilization."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 14,
+      "changed": 5,
+      "nulled": 1
     }
   ]
 }
