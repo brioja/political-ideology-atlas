@@ -228,16 +228,16 @@
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
     "end-colonial-rule": {"value":null,"sources":[],"rationale":""},
     "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
-    "end-racial-preferences": {"value":-2,"rationale":"The defining sources defend race-conscious measures and do not propose abolishing them. s1: \"race-conscious measures are essential tools in dismantling the continuing effects of discrimination against minorities.\" s2 conclusion: \"race-conscious civil rights policies were necessary in a number of areas of entrenched racial inequality\".","sources":["s1","s2"]},
+    "end-racial-preferences": {"value":-2,"sources":["s2"],"rationale":"The volume's admissions chapter rejects absolute prohibitions on considering race in the future, which opposes abolishing race-based measures; the historical passage reports earlier court and agency conclusions."},
     "entrenched-bill-of-rights": {"value":null,"sources":[],"rationale":""},
     "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
     "equal-moral-worth": {"value":null,"sources":[],"rationale":""},
-    "equal-outcomes": {"value":1,"rationale":"The CACSW brief (s5) states employment equity's corrective measures as aimed at equal results for designated groups: \"corrective measures, i.e., or measures which aim at achieving equal results\" and the goal of \"accelerating the representation of designated groups to redress past employment imbalances\". Diversity Challenged (s2) says the law \"required policies strong enough to actually change the outcomes\". Value +1 because the aim is equal results for designated groups, not equality of outcomes for society as a whole; the sources also reject quotas and mandated numerical outcomes.","sources":["s5","s2"]},
+    "equal-outcomes": {"value":null,"sources":[],"rationale":""},
     "equal-parenting": {"value":null,"sources":[],"rationale":""},
     "ethnic-nation": {"value":null,"sources":[],"rationale":""},
-    "ethnicity-statistics": {"value":1,"rationale":"The employment equity regime requires measuring group representation by designated group, and the affirmative action sources treat such measurement as part of the policy. Employment Equity Act review (s8): employers must \"survey their workforce, to carry out a workforce analysis to determine any under-representation of members of designated groups\". Diversity Challenged (s2): policies \"consider race when necessary to break segregation and exclusion, and to measure the results\". Value +1: the sources require measurement by employers, not statistics collected by governments on citizens' ethnicity as such.","sources":["s8","s2"]},
+    "ethnicity-statistics": {"value":null,"sources":[],"rationale":""},
     "every-country-ready-for-democracy": {"value":null,"sources":[],"rationale":""},
     "evolved-behavioural-sex-differences": {"value":null,"sources":[],"rationale":""},
     "exclude-trans-women-women-only-spaces": {"value":null,"sources":[],"rationale":""},
@@ -322,7 +322,7 @@
     "internal-colonialism": {"value":null,"sources":[],"rationale":""},
     "international-criminal-courts": {"value":null,"sources":[],"rationale":""},
     "internet-shutdowns": {"value":null,"sources":[],"rationale":""},
-    "intersecting-oppressions": {"value":1,"rationale":"The CACSW brief (s5) treats overlapping disadvantages as one interacting system, which the policy must address together. \"Aboriginal women, disabled women, and visible minority women face particular employment barriers which contribute to their double disadvantage in the labour market.\" And: \"the systemic nature of the discrimination resides in the dynamic interrelationships between the various factors whose effects disadvantage women, visible minorities, Aboriginal peoples, and disabled persons.\" Value +1 because the brief describes the interaction but does not state a general principle of addressing overlapping oppressions.","sources":["s5"]},
+    "intersecting-oppressions": {"value":null,"sources":[],"rationale":""},
     "intervene-in-bloc": {"value":null,"sources":[],"rationale":""},
     "islam-incompatible": {"value":null,"sources":[],"rationale":""},
     "jewish-state-israel": {"value":null,"sources":[],"rationale":""},
@@ -416,7 +416,7 @@
     "noblesse-oblige": {"value":null,"sources":[],"rationale":""},
     "nonpartisan-head-of-state": {"value":null,"sources":[],"rationale":""},
     "occupational-licensing": {"value":null,"sources":[],"rationale":""},
-    "office-by-exam": {"value":-1,"rationale":"The Bellagio essays say merit-only selection can be inadequate for distributive justice. Nigeria chapter (s3): \"the requirement of distributive justice may demand some attenuation or dilution of the merit or \\\"conventional selection criteria\\\" principle\" and, on education, places must be reserved \"based purely or exclusively on the merit principle\" because \"the educational gap cannot be bridged or narrowed in open competition\". Value -1 because the passages are hedged (\"may demand\") and concern admissions and appointments generally, not civil-service examinations specifically.","sources":["s3"]},
+    "office-by-exam": {"value":null,"sources":[],"rationale":""},
     "offices-by-lottery": {"value":null,"sources":[],"rationale":""},
     "one-party-rule": {"value":null,"sources":[],"rationale":""},
     "one-spouse-at-a-time": {"value":null,"sources":[],"rationale":""},
@@ -770,6 +770,16 @@
           "where": "The Employment Equity Act review, p.11-13"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 7,
+      "changed": 1,
+      "nulled": 4
     }
   ]
 }
