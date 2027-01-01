@@ -154,7 +154,7 @@
     "defeat-own-government-war": {"value":null,"sources":[],"rationale":""},
     "defend-planned-state": {"value":null,"sources":[],"rationale":""},
     "defensive-jihad-duty": {"value":null,"sources":[],"rationale":""},
-    "deference-to-leading-power": {"value":-2,"rationale":"Carty says that for several governments \"it is now a question of which superpower to obey, the United States or the will of their citizens\" (s3). The movement's reasons include \"Against political-military hegemony\" (s2, category list). The movement rejects submission to a dominant power.","sources":["s2","s3"]},
+    "deference-to-leading-power": {"value":-1,"sources":["s3","s2"],"rationale":"Carty describes governments deciding which superpower to obey, the United States or their citizens, and the protesters' reasons include opposition to political-military hegemony. The passages oppose hegemony but do not address formal submission by weaker states, so the strength is -1, not -2."},
     "delink-world-market": {"value":null,"sources":[],"rationale":""},
     "democracy-becomes-oligarchy": {"value":null,"sources":[],"rationale":""},
     "democracy-best": {"value":null,"sources":[],"rationale":""},
@@ -222,7 +222,7 @@
     "fiscal-rules-binding": {"value":null,"sources":[],"rationale":""},
     "flat-income-tax": {"value":null,"sources":[],"rationale":""},
     "force-to-prevent-secession": {"value":null,"sources":[],"rationale":""},
-    "force-without-un": {"value":-1,"rationale":"Protesters said a war of pre-emption is \"immoral and illegal under international law\" (s2), and the movement's unity statement calls for \"respect for national sovereignty, international law\" (s3). The sources do not address UN Security Council approval as such, so the answer is -1, not stronger.","sources":["s2","s3"]},
+    "force-without-un": {"value":null,"sources":[],"rationale":""},
     "foreign-land-ownership": {"value":null,"sources":[],"rationale":""},
     "foreign-partition-plot": {"value":null,"sources":[],"rationale":""},
     "foreign-policy-non-interference": {"value":1,"rationale":"The movement's unity statement calls for \"respect for national sovereignty, international law, and the Universal Declaration of Human Rights\" and opposed \"pre-emptive wars of aggression waged by the Bush Administration\". The sources show respect for sovereignty as a principle; they do not state non-interference as a general default, so +1.","sources":["s3"]},
@@ -644,7 +644,7 @@
     "wages-fall-to-bare-minimum": {"value":null,"sources":[],"rationale":""},
     "war-builds-character": {"value":null,"sources":[],"rationale":""},
     "war-by-public-vote": {"value":null,"sources":[],"rationale":""},
-    "war-morally-wrong": {"value":0,"rationale":"The sources record both positions: \"Quite a number of protesters categorically rejected war\", while \"Others rather rejected this particular war under the given circumstances\" (s2). The statement is a documented middle.","sources":["s2"]},
+    "war-morally-wrong": {"value":0,"sources":["s2"],"rationale":"Protesters are quoted both as 'I am a pacifist' and, from the other side, 'I am not a pacifist', and pacifism is recorded as a frequent reason to protest, so the record leans both ways on whether war is always wrong. The 'rejected this particular war' passage concerns this war, not the principle."},
     "wealth-concentration-endangers-liberty": {"value":null,"sources":[],"rationale":""},
     "welfare-for-citizens": {"value":null,"sources":[],"rationale":""},
     "widespread-small-property": {"value":null,"sources":[],"rationale":""},
@@ -738,5 +738,15 @@
       ]
     }
   ],
-  "notes": "EVENT check: the entry is a protest movement against a specific war (PROMPT_IDEAS lists 'a protest' under EVENT). The sources describe the movement's stated objections, which are ideas about what should happen (pre-emptive war illegal, war for oil or hegemony wrong, troops home), so the audit proceeded per 'when in doubt, audit it'. Maintainer should confirm the category. Scope: the Iraqi armed resistance is excluded; the sources record no single ideology. Walgrave and Rucht's conclusion (chapter 'Conclusion: Studying Protest in Context') was opened but names neither the war nor the movement, so it is not a defining source and is not cited. Cortright's full text and the Walgrave introduction were not available."
+  "notes": "EVENT check: the entry is a protest movement against a specific war (PROMPT_IDEAS lists 'a protest' under EVENT). The sources describe the movement's stated objections, which are ideas about what should happen (pre-emptive war illegal, war for oil or hegemony wrong, troops home), so the audit proceeded per 'when in doubt, audit it'. Maintainer should confirm the category. Scope: the Iraqi armed resistance is excluded; the sources record no single ideology. Walgrave and Rucht's conclusion (chapter 'Conclusion: Studying Protest in Context') was opened but names neither the war nor the movement, so it is not a defining source and is not cited. Cortright's full text and the Walgrave introduction were not available.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 2,
+      "nulled": 1
+    }
+  ]
 }
