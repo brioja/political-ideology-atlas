@@ -42,15 +42,6 @@
       "usedFor": "His letters grounding a lay ethic in common human experience."
     },
     {
-      "id": "s4",
-      "kind": "reference",
-      "evidence": "words",
-      "title": "Italian general election is 'moral referendum' for writer Umberto Eco",
-      "author": "Paddy Agnew, The Irish Times (2001)",
-      "url": "https://www.irishtimes.com/news/italian-general-election-is-moral-referendum-for-writer-umberto-eco-1.306874",
-      "usedFor": "A report of his 2001 warning about Berlusconi's control of television."
-    },
-    {
       "id": "s5",
       "kind": "primary",
       "evidence": "words",
@@ -430,7 +421,7 @@
     "land-value-tax": {"value":null,"sources":[],"rationale":""},
     "language-defines-nation": {"value":null,"sources":[],"rationale":""},
     "laws-from-scripture": {"value":null,"sources":[],"rationale":""},
-    "leader-cult": {"value":-1,"rationale":"Treats the leader who claims to interpret the common will, and the cult built on him, as a feature of Ur-Fascism and its 'qualitative populism'.","sources":["s1"]},
+    "leader-cult": {"value":-1,"sources":["s1"],"rationale":"Eco lists as a trait of Ur-Fascism that its leader claims to interpret a monolithic people's common will, which he warns against; he does not address honouring a leader."},
     "left-right-obsolete": {"value":null,"sources":[],"rationale":""},
     "legal-duty-to-work": {"value":null,"sources":[],"rationale":""},
     "legalize-drugs": {"value":null,"sources":[],"rationale":""},
@@ -462,7 +453,7 @@
     "military-guardian-role": {"value":null,"sources":[],"rationale":""},
     "military-organisation-revolutionary-party": {"value":null,"sources":[],"rationale":""},
     "military-superiority": {"value":null,"sources":[],"rationale":""},
-    "minority-conspiracy": {"value":-2,"rationale":"Lists the obsession with conspiracies, especially against Jews or foreigners, as a mark of Ur-Fascism and treats the Protocols as fascist and occult material.","sources":["s1"]},
+    "minority-conspiracy": {"value":-2,"sources":["s1"],"rationale":"Eco names an obsession with conspiracies, with Jews the usual target, as part of the Ur-Fascist psychology he warns against."},
     "minority-language-support": {"value":null,"sources":[],"rationale":""},
     "minority-territorial-autonomy": {"value":null,"sources":[],"rationale":""},
     "minority-veto": {"value":null,"sources":[],"rationale":""},
@@ -524,7 +515,7 @@
     "parliamentary-road-socialism": {"value":null,"sources":[],"rationale":""},
     "participatory-democracy": {"value":null,"sources":[],"rationale":""},
     "party-commands-army": {"value":null,"sources":[],"rationale":""},
-    "party-controls-media": {"value":-2,"rationale":"Calls the press the fourth estate that checks the others, celebrates freedom of the press, and warned that Berlusconi's control of television would make a de facto regime.","sources":["s1","s5","s4"]},
+    "party-controls-media": {"value":-2,"sources":["s1"],"rationale":"Eco says the traditional powers, including political parties and government, cannot control or criticize the media except through the media itself, and describes the press as the fourth estate that checks them."},
     "party-discipline-binding": {"value":null,"sources":[],"rationale":""},
     "party-own-road": {"value":null,"sources":[],"rationale":""},
     "patriarchy-structural": {"value":null,"sources":[],"rationale":""},
@@ -577,7 +568,7 @@
     "public-money-creation": {"value":null,"sources":[],"rationale":""},
     "public-natural-resources": {"value":null,"sources":[],"rationale":""},
     "public-ownership": {"value":null,"sources":[],"rationale":""},
-    "public-service-media": {"value":1,"rationale":"Eco judges 1960s Italian state television unreliable because it was \"considered to be under the control of the government, and therefore it was not considered (and largely was not) a reliable source\"; this implies a preference for broadcasting free of government control, but he states no funding model.","sources":["s1"]},
+    "public-service-media": {"value":null,"sources":[],"rationale":""},
     "publish-international-agreements": {"value":null,"sources":[],"rationale":""},
     "punish-blasphemy": {"value":null,"sources":[],"rationale":""},
     "purge-loanwords": {"value":null,"sources":[],"rationale":""},
@@ -751,7 +742,7 @@
     "vote-delegation": {"value":null,"sources":[],"rationale":""},
     "voter-id": {"value":null,"sources":[],"rationale":""},
     "wages-fall-to-bare-minimum": {"value":null,"sources":[],"rationale":""},
-    "war-builds-character": {"value":-1,"rationale":"Calls war a waste and Ur-Fascist 'life for struggle', with its cult of heroism and death, a pathology.","sources":["s1"]},
+    "war-builds-character": {"value":-1,"sources":["s1"],"rationale":"Eco calls war a waste that cannot be justified, and lists the Ur-Fascist 'life for struggle' and its cult of heroism among the traits he warns against."},
     "war-by-public-vote": {"value":null,"sources":[],"rationale":""},
     "war-morally-wrong": {"value":null,"sources":[],"rationale":""},
     "wealth-concentration-endangers-liberty": {"value":null,"sources":[],"rationale":""},
@@ -789,5 +780,15 @@
       "auditedAt": "2026-12-11"
     }
   ],
-  "summary": "Umberto Eco (1932-2016) was an Italian semiotician and novelist who wrote essays on politics, media and ethics alongside his academic work. His best-known political writing is his 1995 essay 'Ur-Fascism', which lists the traits he saw in fascist movements, and his 2001 warnings about media concentration under Berlusconi. In his later essays and his dialogue with Cardinal Martini he defended a lay ethic grounded in shared human experience and rejected cultural superiority."
+  "summary": "Umberto Eco (1932-2016) was an Italian semiotician and novelist who wrote essays on politics, media and ethics alongside his academic work. His best-known political writing is his 1995 essay 'Ur-Fascism', which lists the traits he saw in fascist movements, and his 2001 warnings about media concentration under Berlusconi. In his later essays and his dialogue with Cardinal Martini he defended a lay ethic grounded in shared human experience and rejected cultural superiority.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 21,
+      "changed": 4,
+      "nulled": 1
+    }
+  ]
 }
