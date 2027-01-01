@@ -189,8 +189,9 @@ function buildModel(ideologies, opts = {}) {
 
 // Varimax rotation of the first k components: turns them within the space they span so each one is
 // driven by a separate cluster of statements rather than a blend of everything, as factor analysis
-// does before naming factors. Placements in that space and all matching are unchanged. Returns
-// components in the same shape (unit vector, eigenvalue = variance along it, share), biggest first,
+// does before naming factors. The lines come out at an angle to each other (each is scaled to unit length after the
+// turn), not perpendicular, so which lines are used changes the distances matching takes. Returns
+// components in the same shape (unit vector, eigenvalue = the sum of its squared rotated loadings, share), biggest first,
 // followed by the untouched components after k.
 function varimax(model, k, { iters = 100 } = {}) {
   const total = model.components.reduce((s, c) => s + c.eigenvalue, 0);
@@ -547,8 +548,15 @@ const shownLines = (model) => Math.min(STABLE_LINES, model.components.length, Ma
 // counts as real if its eigenvalue beats the same-rank eigenvalue in `quantile` of the runs.
 // Deterministic (seeded), so the result is stable between builds.
 function meaningfulAxes(model, ideologies, { runs = 60, quantile = 0.95, seed = 12345 } = {}) {
+  // mulberry32: the earlier generator lost precision past 2^53 and repeated after about 10,000 numbers, fewer than one
+  // run needs.
   let state = seed;
-  const rand = () => ((state = (state * 1103515245 + 12345) % 2147483648) / 2147483648);
+  const rand = () => {
+    state = (state + 0x6d2b79f5) | 0;
+    let t = Math.imul(state ^ (state >>> 15), 1 | state);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
   const rows = ideologies.map((i) => i.profile);
   const m = rows.length, n = rows[0].length;
   const random = [];
