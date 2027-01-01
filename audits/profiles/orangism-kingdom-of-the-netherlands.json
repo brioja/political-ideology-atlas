@@ -175,7 +175,7 @@
     "domination-women-nature": {"value":null,"sources":[],"rationale":""},
     "drastic-climate-action": {"value":null,"sources":[],"rationale":""},
     "duties-before-rights": {"value":null,"sources":[],"rationale":""},
-    "dynastic-succession": {"value":2,"rationale":"Beyen dates the renewed bond between the people and the monarchy to \"It was only with the accession of Queen Wilhelmina in 1890\", a succession from parent to child, and Te Velde and Petterson describe \"a popular attachment to the later royal family\".","sources":["s10","s3"]},
+    "dynastic-succession": {"value":2,"sources":["s8"],"rationale":"King Willem III was succeeded by his ten-year-old daughter Wilhelmina, and her 1898 inauguration, nearly fifty years after her father's, was to be a celebration of national unity."},
     "economic-freedom": {"value":null,"sources":[],"rationale":""},
     "economic-self-sufficiency": {"value":null,"sources":[],"rationale":""},
     "economy-in-majority-hands": {"value":null,"sources":[],"rationale":""},
@@ -375,7 +375,7 @@
     "no-religion-state-schools": {"value":null,"sources":[],"rationale":""},
     "no-transition-to-communism": {"value":null,"sources":[],"rationale":""},
     "noblesse-oblige": {"value":null,"sources":[],"rationale":""},
-    "nonpartisan-head-of-state": {"value":2,"rationale":"Beyen says the Princes of Orange \"seemed ideally suited to fulfil this symbolic role\" once their power was cut in 1848, and that \"the political elites realised that they needed a unifying principle\"; Te Velde and Petterson say popular Orangism \"was used as a means to overcome socio-religious divisions\".","sources":["s10","s3"]},
+    "nonpartisan-head-of-state": {"value":2,"sources":["s8","s10"],"rationale":"The royal house developed into a symbol that could rise above the parties and served to bring the nation together; after 1848 the princes, with little political power, were seen as suited to a symbolic unifying role."},
     "occupational-licensing": {"value":null,"sources":[],"rationale":""},
     "office-by-exam": {"value":null,"sources":[],"rationale":""},
     "offices-by-lottery": {"value":null,"sources":[],"rationale":""},
@@ -603,7 +603,7 @@
     "troops-home-from-abroad": {"value":null,"sources":[],"rationale":""},
     "turn-back-illegal-migrants": {"value":null,"sources":[],"rationale":""},
     "unbreakable-encryption": {"value":null,"sources":[],"rationale":""},
-    "unbroken-national-continuity": {"value":1,"rationale":"Petterson's English summary describes popular Orangism as \"a historical bond which could be addressed time and again\", and Beyen says \"The myth of Orange was not troubled by the historical uncertainties surrounding him\"; the sources present the continuity as a myth the movement used, not as established history.","sources":["s8","s10"]},
+    "unbroken-national-continuity": {"value":null,"sources":[],"rationale":""},
     "uniform-civil-code": {"value":null,"sources":[],"rationale":""},
     "uniformed-youth": {"value":null,"sources":[],"rationale":""},
     "unions-good": {"value":null,"sources":[],"rationale":""},
@@ -642,7 +642,7 @@
     "worker-ownership": {"value":null,"sources":[],"rationale":""},
     "workers-anti-imperialist-capitalist-alliance": {"value":null,"sources":[],"rationale":""},
     "workers-councils": {"value":null,"sources":[],"rationale":""},
-    "workers-nation": {"value":1,"rationale":"Petterson's English summary says \"nationalist repertoires frequently clashed with the songs of the early socialists\" and credits \"the important role of labour organisations in creating the local Transvaal movement\", so nationalist mobilisation drew workers' organisations in as well as opposing socialism; the sources state no explicit ranking of national over class solidarity.","sources":["s8"]},
+    "workers-nation": {"value":1,"sources":["s8"],"rationale":"The thesis records that supporters of the royal house, many from a working-class Amsterdam neighbourhood, saw the socialists as traitors to the national cause. That is a statement of national loyalty set against socialism, not a ranking of national over class solidarity in doctrine."},
     "workers-own-party": {"value":null,"sources":[],"rationale":""},
     "workers-parties-campaign-reforms": {"value":null,"sources":[],"rationale":""},
     "workplace-democracy": {"value":null,"sources":[],"rationale":""},
@@ -709,6 +709,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 200
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 6,
+      "changed": 3,
+      "nulled": 1
     }
   ],
   "passes": [
