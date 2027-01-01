@@ -1206,7 +1206,7 @@ function setUpSharing(given, ranked, you, shared, answered) {
   // Two images: the short card, readable in a feed and without any answers, and the detailed one, which shows the few
   // answers that set the taker apart. Only the short one has a note: the other's answers are plain to see (Brandon, 2026-12-31).
   const canvas = $("card"), shareBtn = $("share-image"), saveBtn = $("save-image"), open = $("card-open"), cardStatus = $("card-status");
-  const cardResult = { ranked, you, spread: lineSpread(model, given), people: cardPeople(given), answered, early: placementProgress(model, given) < 1 };
+  const cardResult = { ranked, you, spread: lineSpread(model, given), people: cardPeople(given), answered };
   const slug = ranked[0].name.toLowerCase().replace(/[^a-z]+/g, "-");
   const KINDS = {
     short: { file: `political-ideology-${slug}.png`,
@@ -1483,11 +1483,12 @@ function tiedWith(ranked) {
   return ties.length ? `, tied with ${ties.length === 1 ? ties[0].name : `${ties.length} others`}` : "";
 }
 // The line over the ideology's name, fullest first; a card takes the first that fits. It says when the match is a tie
-// (the same percentage, as on the results page) or the quiz hasn't placed the taker precisely yet.
+// and with what (a bare "tied" left readers asking). Without room, the tie goes, never the number of answers: the next
+// closest ideologies below show the same percentage (Brandon, 2027-01-01).
 function cardKickers(result, withMatch) {
-  const { ranked, subject, early, answered } = result, match = pct(ranked[0].similarity);
-  const whose = `${subject ? `${subject.name}'s` : "Your"} closest ideology${early ? " so far" : ""}`;
-  const tied = tiedWith(ranked), tie = tied ? [tied, ", tied"] : [""];
+  const { ranked, subject, answered } = result, match = pct(ranked[0].similarity);
+  const whose = `${subject ? `${subject.name}'s` : "Your"} closest ideology`;
+  const tied = tiedWith(ranked), tie = tied ? [tied, ""] : [""];
   const count = !subject && answered != null ? [` · based on ${answered} answers`, ` · ${answered} answers`] : [""];
   return tie.flatMap((t) => count.map((c) => `${whose}${t}${withMatch ? ` · ${match} match` : ""}${c}`.toUpperCase()));
 }
@@ -1534,7 +1535,7 @@ function cardWash(ctx, top, W, H) {
 function shareCardAlt(result, shown = 3) {
   const { ranked } = result, [top] = ranked, people = (result.people || []).slice(0, shown);
   const parts = [`${result.example ? "Example result card" : "Political Ideology Atlas result card"}${result.subject ? ` for ${result.subject.name}` : ""}.`,
-    `Closest ideology${result.early ? " so far" : ""}: ${top.name}${tiedWith(ranked)}, ${pct(top.similarity)} match${result.answered != null ? `, based on ${result.answered} answers` : ""}.`];
+    `Closest ideology: ${top.name}${tiedWith(ranked)}, ${pct(top.similarity)} match${result.answered != null ? `, based on ${result.answered} answers` : ""}.`];
   if (people.length) parts.push(`Closest public figure: ${people[0].name}, ${pct(people[0].similarity)} match.`);
   parts.push(`Also close: ${ranked.slice(1, 4).map((r) => `${r.name} ${pct(r.similarity)}`).join(", ")}.`);
   if (people.length > 1) parts.push(`Other similar people: ${people.slice(1).map((p) => `${p.name} ${pct(p.similarity)}`).join(", ")}.`);
@@ -1604,7 +1605,7 @@ function towardWhite(color, f) {
   return `rgb(${rgb.map((v) => Math.round(v + (255 - v) * f)).join(", ")})`;
 }
 
-// `result`: { ranked, you, spread, people, answered, early }, with `subject` on a person's card.
+// `result`: { ranked, you, spread, people, answered }, with `subject` on a person's card.
 async function drawShareCard(canvas, result, site = `${location.host}${location.pathname.replace(/\/$/, "")}`) {
   canvas.setAttribute("role", "img");
   canvas.setAttribute("aria-label", shareCardAlt(result));
@@ -2288,7 +2289,7 @@ function drawExampleNow() {
   const sample = decodeAnswers(code);
   const { you, ranked } = match(model, sample);
   const past = PEOPLE_LIST.filter((p) => !p.living);
-  const result = { you, spread: lineSpread(model, sample), ranked, people: cardPeople(sample, (p) => !p.living), answered, example: true, early: placementProgress(model, sample) < 1 };
+  const result = { you, spread: lineSpread(model, sample), ranked, people: cardPeople(sample, (p) => !p.living), answered, example: true };
   // The same two cards as the results page, on tabs. The detailed one is drawn when first asked for, on its own canvas.
   const canvas = $("example-card"), made = {};
   const make = { short: async (c) => { await drawShareCard(c, result); return shareCardAlt(result); },
