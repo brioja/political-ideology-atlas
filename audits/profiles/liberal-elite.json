@@ -133,7 +133,7 @@
     "deference-to-leading-power": {"value":null,"sources":[],"rationale":""},
     "delink-world-market": {"value":null,"sources":[],"rationale":""},
     "democracy-becomes-oligarchy": {"value":null,"sources":[],"rationale":""},
-    "democracy-best": {"value":-1,"rationale":"Lind writes that the elite's \"preferred model of government is apolitical, anti-majoritarian, elitist, and technocratic\" (Introduction, on technocratic neoliberalism), which runs against majority rule even when voters choose badly.","sources":["s1"]},
+    "democracy-best": {"value":-1,"sources":["s1"],"rationale":"Lind says the elite's preferred model of government is apolitical, anti-majoritarian, elitist and technocratic, which runs against majority rule as the best form of government."},
     "democracy-is-procedure": {"value":null,"sources":[],"rationale":""},
     "democracy-needs-political-clash": {"value":null,"sources":[],"rationale":""},
     "democratic-peace": {"value":null,"sources":[],"rationale":""},
@@ -209,7 +209,7 @@
     "free-basic-services-for-all": {"value":null,"sources":[],"rationale":""},
     "free-economic-experiment": {"value":null,"sources":[],"rationale":""},
     "free-public-college": {"value":null,"sources":[],"rationale":""},
-    "free-trade": {"value":-1,"rationale":"Lind says the Western overclass will \"tout\" trade liberalization while \"much of the Western working class is no longer listening\" (s1), and that the benefits to consumers from imports from low-wage countries \"have been trivial, as even some defenders of\" offshoring admit. He treats free trade as benefiting elites and transnational firms at workers' expense, so the elite position is against the statement.","sources":["s1"]},
+    "free-trade": {"value":1,"sources":["s1"],"rationale":"Lind says the Western overclass touts the benefits of trade liberalization, and Pew data show Democratic (overclass-aligned) voters think free trade agreements have been good for the US; Lind disputes those benefits, but the elite's stated position leans toward the statement."},
     "free-trade-promotes-peace": {"value":null,"sources":[],"rationale":""},
     "freedom-as-non-domination": {"value":null,"sources":[],"rationale":""},
     "freedom-is-self-government-of-desire": {"value":null,"sources":[],"rationale":""},
@@ -312,7 +312,7 @@
     "material-over-identity": {"value":-1,"rationale":"Lind says the Democratic Party is \"a party of the affluent native white metropolitan elite, allied with immigrants and native minorities brought together by noneconomic identity politics rather than by class politics\" (ch. 3, section on the changing class composition of parties).","sources":["s1"]},
     "maximum-personal-income": {"value":null,"sources":[],"rationale":""},
     "means-match-ends": {"value":null,"sources":[],"rationale":""},
-    "media-academia-power": {"value":2,"rationale":"Lind writes that many powers of democratic legislatures \"have been usurped by, or delegated to, executive agencies, courts, or transnational bodies over which college-educated professionals have far more influence than the working-class majority\" (ch. 4, \"Government\").","sources":["s1"]},
+    "media-academia-power": {"value":1,"sources":["s1"],"rationale":"Lind says legislative powers have been usurped by or delegated to courts, agencies and transnational bodies where college-educated professionals have far more influence; he does not rank cultural elites above elected officials, so +1 rather than +2."},
     "member-state-blocks-federal-overreach": {"value":null,"sources":[],"rationale":""},
     "men-more-spouses": {"value":null,"sources":[],"rationale":""},
     "military-force-beyond-defence": {"value":null,"sources":[],"rationale":""},
@@ -664,6 +664,16 @@
       "title": "Thomas Frank, Listen, Liberal (archive.org)",
       "url": "https://archive.org/details/listenliberalorw0000fran",
       "note": "A critique of the Democratic Party's shift toward professional and affluent voters; the archive copy is metadata only."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 32,
+      "changed": 3,
+      "nulled": 0
     }
   ]
 }
