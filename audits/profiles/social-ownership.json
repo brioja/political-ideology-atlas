@@ -74,7 +74,7 @@
     "ban-interest": {"value":null,"sources":[],"rationale":""},
     "ban-patents-on-life": {"value":null,"sources":[],"rationale":""},
     "ban-spanking": {"value":null,"sources":[],"rationale":""},
-    "basic-income": {"value":0,"rationale":"Split: IEP says the basic income has \"attracted significant support from socialist quarters\", while \"from a socialist perspective, there are at least two potential problems\" with it.","sources":["s1"]},
+    "basic-income": {"value":0,"sources":["s1","s2"],"rationale":"Split. The IEP says an unconditional basic income has attracted significant support from socialist quarters but sets out two problems from a socialist perspective. The SEP says an unconditional basic income policy could avert the threats that automation poses to social peace and demand."},
     "bound-labor": {"value":null,"sources":[],"rationale":""},
     "boycott-minority-shops": {"value":null,"sources":[],"rationale":""},
     "budget-needs-parliament": {"value":null,"sources":[],"rationale":""},
@@ -300,7 +300,7 @@
     "legalize-drugs": {"value":null,"sources":[],"rationale":""},
     "legalize-sex-work": {"value":null,"sources":[],"rationale":""},
     "limit-campaign-donations": {"value":null,"sources":[],"rationale":""},
-    "limit-growth": {"value":1,"rationale":"IEP criticises capitalism's \"ecologically insane desire for never-ending economic growth\" (ecological devastation included among the pathologies of the market); SEP reports Mill's case for \"a steady-state rather than a growth-oriented economy\".","sources":["s1","s2"]},
+    "limit-growth": {"value":1,"sources":["s1","s2"],"rationale":"The IEP reports that under Schweickart's economic democracy society could democratically set the rate of growth and give environmental aims priority over output. The SEP reports Mill making the case for a steady-state rather than a growth-oriented economy."},
     "limit-guns": {"value":null,"sources":[],"rationale":""},
     "limit-population": {"value":null,"sources":[],"rationale":""},
     "local-essentials-public": {"value":null,"sources":[],"rationale":""},
@@ -394,7 +394,7 @@
     "patriarchy-structural": {"value":null,"sources":[],"rationale":""},
     "patriotic-education": {"value":null,"sources":[],"rationale":""},
     "patriotism-serves-workers": {"value":null,"sources":[],"rationale":""},
-    "pay-for-effort": {"value":0,"rationale":"Split: parecon remunerates by effort (\"What does bear on the distribution of income in a parecon is effort and sacrifice\"), while economic democracy \"links income to effort rather than contribution\" is the contrast IEP draws, with inequality set by market demand for skills.","sources":["s1"]},
+    "pay-for-effort": {"value":0,"sources":["s1"],"rationale":"Split. The IEP says parecon remunerates by effort and sacrifice, linking income to effort rather than contribution. In economic democracy, more productive workers, or those with skills in higher demand, almost certainly earn more than their fellows."},
     "pay-off-national-debt": {"value":null,"sources":[],"rationale":""},
     "people-in-arms": {"value":null,"sources":[],"rationale":""},
     "person-over-state": {"value":null,"sources":[],"rationale":""},
@@ -552,7 +552,7 @@
     "socialism-needs-workers-power": {"value":2,"rationale":"IEP: \"Workers must seize the state and use it to implement, deepen, and secure the socialist transformation of society.\"","sources":["s1"]},
     "socialism-one-country": {"value":null,"sources":[],"rationale":""},
     "socialized-care": {"value":null,"sources":[],"rationale":""},
-    "socialized-markets": {"value":1,"rationale":"IEP and SEP describe market socialism's economic democracy as a market of \"profit-seeking enterprises\" each run by its workers (\"Self-management market socialism\" in SEP), so the sources state the market-plus-worker-run-firms form.","sources":["s1","s2"]},
+    "socialized-markets": {"value":0,"sources":["s2"],"rationale":"Split. The SEP's economic democracy model gives worker enterprises only temporary control of means of production that the state leases out, while the same section defends self-management market socialism by pointing to cooperatives whose members are worker-owners (Mondragón)."},
     "soldiers-refuse-war": {"value":null,"sources":[],"rationale":""},
     "sovereign-above-law": {"value":null,"sources":[],"rationale":""},
     "sovereign-debt-cancellation": {"value":null,"sources":[],"rationale":""},
@@ -633,7 +633,7 @@
     "work-centre-of-life": {"value":1,"rationale":"IEP on Marx's communism: \"labor has become not only a means of life but also life’s prime want\".","sources":["s1"]},
     "work-for-welfare": {"value":1,"rationale":"IEP: from a socialist perspective a basic income is objectionable because \"a UBI enables people to live off the hard work of others—no reciprocation required\", and \"socialists complain when capitalists live off the work of others\".","sources":["s1"]},
     "worker-farmer-alliance": {"value":null,"sources":[],"rationale":""},
-    "worker-ownership": {"value":0,"rationale":"Split: SEP reports Mill arguing for \"workers' collective ownership and self-management of firms\", but IEP says in economic democracy \"the means of production belong to all members of society, not to the enterprises that happen to deploy them\", and SEP says worker enterprises would gain \"temporary control of some means of production (which would be leased out by the state)\".","sources":["s1","s2","s3"]},
+    "worker-ownership": {"value":0,"sources":["s2","s1"],"rationale":"Split. The SEP reports Mill arguing for workers' collective ownership and self-management of firms. The IEP's economic democracy model says the means of production belong to all of society, not the enterprises, and the SEP says its worker enterprises would have only temporary control of means leased out by the state. The earlier citation of the Robson book is dropped: it says the question of workers' control is outside its study."},
     "workers-anti-imperialist-capitalist-alliance": {"value":null,"sources":[],"rationale":""},
     "workers-councils": {"value":null,"sources":[],"rationale":""},
     "workers-nation": {"value":null,"sources":[],"rationale":""},
@@ -656,6 +656,16 @@
       "title": "Socialism",
       "url": "https://plato.stanford.edu/entries/socialism/",
       "note": "Stanford Encyclopedia of Philosophy entry on socialism, including the social property of means of production."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 40,
+      "changed": 5,
+      "nulled": 0
     }
   ]
 }
