@@ -86,7 +86,7 @@
     "capital-controls": {"value":null,"sources":[],"rationale":""},
     "capitalism-adapts": {"value":null,"sources":[],"rationale":""},
     "capitalism-causes-war": {"value":null,"sources":[],"rationale":""},
-    "capitalism-progressive": {"value":-1,"rationale":"Glossner: the honour code \"led southern elite writers to in turn view the North as increasingly materialistic\". Strawbridge: the popular theory held \"that a rising industrial, urban North was losing its religious soul in favor of raw materialism\".","sources":["s2","s3"]},
+    "capitalism-progressive": {"value":0,"sources":["s2"],"rationale":"Strawbridge reports southerners condemning the North's bald pursuit of power and profit, and in the same passage says many southerners argued for more factories, schools and railroads on a northern model, so the sources lean both ways."},
     "censor-art-for-virtue": {"value":null,"sources":[],"rationale":""},
     "central-bank-independence": {"value":null,"sources":[],"rationale":""},
     "central-planning": {"value":null,"sources":[],"rationale":""},
@@ -193,7 +193,7 @@
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
     "equal-moral-worth": {"value":-2,"rationale":"Glossner: \"Within the world of southern masculine culture only men of honor shared the privilege of freedom and equality\"; \"those denied honor were implicitly less than equal\".","sources":["s3"]},
-    "equal-outcomes": {"value":-1,"rationale":"Allgood says the Cavalier image \"helped to establish a highly structured, hierarchical society in which the aristocrats expected to hold the positions of power.\"","sources":["s1"]},
+    "equal-outcomes": {"value":null,"sources":[],"rationale":""},
     "equal-parenting": {"value":null,"sources":[],"rationale":""},
     "ethnic-nation": {"value":null,"sources":[],"rationale":""},
     "ethnicity-statistics": {"value":null,"sources":[],"rationale":""},
@@ -363,7 +363,7 @@
     "national-self-determination": {"value":null,"sources":[],"rationale":""},
     "national-transport-funding": {"value":null,"sources":[],"rationale":""},
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
-    "natural-rulers": {"value":1,"rationale":"Glossner quotes a Southern writer who \"firmly believes in the social hierarchy and the importance of good blood\", and describes the Southern gentleman as \"usually of aristocratic parentage\".","sources":["s3"]},
+    "natural-rulers": {"value":1,"sources":["s3"],"rationale":"Glossner describes the Southern gentleman as of good genetic stock and usually of aristocratic parentage, and quotes William Taylor on Tucker's character Balcombe, who firmly believes in the social hierarchy and the importance of good blood."},
     "nature-as-capital": {"value":null,"sources":[],"rationale":""},
     "nature-intrinsic-value": {"value":null,"sources":[],"rationale":""},
     "negative-income-tax": {"value":null,"sources":[],"rationale":""},
@@ -468,7 +468,7 @@
     "racial-oppression-before-sexism": {"value":null,"sources":[],"rationale":""},
     "racial-pride": {"value":null,"sources":[],"rationale":""},
     "racial-segregation-law": {"value":null,"sources":[],"rationale":""},
-    "racial-superiority": {"value":1,"rationale":"Glossner says the honour code's mythology \"implied a biological superiority among aristocratic southerners,\" and that elite slaveowners \"justified their dominance on the ideals of racial superiority.\" The sources describe the code's belief in superiority, not a stated doctrine that races differ in worth, so the value is 1.","sources":["s3"]},
+    "racial-superiority": {"value":2,"sources":["s3"],"rationale":"Glossner says elite slaveowners justified their dominance on the ideals of racial superiority, stated as the slaveholding elite's own ideal rather than a tentative view."},
     "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
     "raise-minimum-wage": {"value":null,"sources":[],"rationale":""},
     "reason-over-faith": {"value":null,"sources":[],"rationale":""},
@@ -545,7 +545,7 @@
     "second-chamber": {"value":null,"sources":[],"rationale":""},
     "security-forces-accountable": {"value":null,"sources":[],"rationale":""},
     "self-help-before-state": {"value":null,"sources":[],"rationale":""},
-    "self-interest-moral": {"value":-1,"rationale":"Strawbridge says Southerners used chivalry and honor \"to define themselves against the material, immoral Yankee civilization,\" and that \"southerners long argued northern brawn owed to its bald pursuit of power and profit.\" The code condemns profit-seeking as immoral, which cuts against the claim that pursuing one's own interest is morally good. The sources do not discuss self-interest as such.","sources":["s2"]},
+    "self-interest-moral": {"value":-1,"sources":["s2"],"rationale":"Strawbridge reports the Southern ideal of Lee as 'without self-seeking, without avarice', and says Lee never forfeited honour for personal gain, so the code sets self-seeking against honour."},
     "self-ownership": {"value":null,"sources":[],"rationale":""},
     "self-reliance-over-aid": {"value":null,"sources":[],"rationale":""},
     "separate-church-state": {"value":null,"sources":[],"rationale":""},
@@ -757,6 +757,16 @@
           "how": "searched for the book; only blog summaries and quotes, not the book"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 16,
+      "changed": 4,
+      "nulled": 1
     }
   ]
 }
