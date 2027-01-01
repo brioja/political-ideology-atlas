@@ -109,7 +109,7 @@
     "capitalism-progressive": {"value":null,"sources":[],"rationale":""},
     "censor-art-for-virtue": {"value":null,"sources":[],"rationale":""},
     "central-bank-independence": {"value":null,"sources":[],"rationale":""},
-    "central-planning": {"value":-1,"rationale":"Lenin: \"the attempt to supply the peasants with goods from large-scale industry, which had been placed under state control, was unsuccessful\". Britannica: NEP was \"a temporary retreat from its previous policy of extreme centralization\".","sources":["s1","s6"]},
+    "central-planning": {"value":null,"sources":[],"rationale":""},
     "change-traditions-that-no-longer-suit": {"value":null,"sources":[],"rationale":""},
     "character-from-environment": {"value":null,"sources":[],"rationale":""},
     "charity-over-state-aid": {"value":null,"sources":[],"rationale":""},
@@ -129,7 +129,7 @@
     "co-ethnic-territorial-claim": {"value":null,"sources":[],"rationale":""},
     "collective-bargaining": {"value":1,"rationale":"Lenin: factory management must fix and pay wages \"on the basis and within the limits of collective agreements concluded with the trade unions\".","sources":["s2"]},
     "collective-defense": {"value":null,"sources":[],"rationale":""},
-    "collective-farming": {"value":0,"rationale":"Documented split. Brown: \"The attempt to introduce cooperative and collective farming into the agricultural sector of the Soviet Union was an example of Bolshevik praxis during NEP.\" Britannica instead records NEP as letting \"The peasantry were allowed to own and cultivate their own land\", and it says that forced collectivisation \"marked the end of the NEP\". Lenin's stance on NEP was \"By adopting NEP we made a concession to the peasant as a trader, to the principal of private trade\" (s3).","sources":["s3","s5","s6"]},
+    "collective-farming": {"value":0,"sources":["s5","s6"],"rationale":"Brown describes the attempt to introduce cooperative and collective farming as an example of Bolshevik praxis during NEP; Britannica says the NEP let the peasantry own and cultivate their own land. The sources lean both ways, so 0. The earlier Lenin trade-concession quote concerns trade, not farm organisation, and is dropped."},
     "colonial-reparations": {"value":null,"sources":[],"rationale":""},
     "colonial-socialism-democratic-stage": {"value":null,"sources":[],"rationale":""},
     "colonial-treaties-void": {"value":null,"sources":[],"rationale":""},
@@ -650,7 +650,7 @@
     "women-suffrage": {"value":null,"sources":[],"rationale":""},
     "work-centre-of-life": {"value":null,"sources":[],"rationale":""},
     "work-for-welfare": {"value":null,"sources":[],"rationale":""},
-    "worker-farmer-alliance": {"value":2,"rationale":"Lenin: \"the foundation of our New Economic Policy lies in this alliance\" (s1), and \"the gradual development of a powerful alliance of the workers and peasants is possible only through trade\" (s4).","sources":["s1","s4"]},
+    "worker-farmer-alliance": {"value":2,"sources":["s1"],"rationale":"Lenin says the foundation of the New Economic Policy lies in the alliance of workers and peasants, and that a powerful alliance develops through trade."},
     "worker-ownership": {"value":null,"sources":[],"rationale":""},
     "workers-anti-imperialist-capitalist-alliance": {"value":null,"sources":[],"rationale":""},
     "workers-councils": {"value":null,"sources":[],"rationale":""},
@@ -745,5 +745,15 @@
       ]
     }
   ],
-  "notes": "Searched: all statements by theme in the statements file; 'mixed economy' has no close statement in the bank. Many statements answered null because NEP sources are silent on them; foreign-policy and culture statements are outside NEP's sources. Tax in Kind (Lenin, Apr 1921) names no NEP, so not tied; left out of sources."
+  "notes": "Searched: all statements by theme in the statements file; 'mixed economy' has no close statement in the bank. Many statements answered null because NEP sources are silent on them; foreign-policy and culture statements are outside NEP's sources. Tax in Kind (Lenin, Apr 1921) names no NEP, so not tied; left out of sources.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 22,
+      "changed": 2,
+      "nulled": 1
+    }
+  ]
 }
