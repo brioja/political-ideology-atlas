@@ -1206,7 +1206,7 @@ function setUpSharing(given, ranked, you, shared, answered) {
   // Two images: the short card, readable in a feed and without any answers, and the detailed one, which shows the few
   // answers that set the taker apart. Only the short one has a note: the other's answers are plain to see (Brandon, 2026-12-31).
   const canvas = $("card"), shareBtn = $("share-image"), saveBtn = $("save-image"), open = $("card-open"), cardStatus = $("card-status");
-  const cardResult = { ranked, you, people: cardPeople(given), answered, early: placementProgress(model, given) < 1 };
+  const cardResult = { ranked, you, spread: lineSpread(model, given), people: cardPeople(given), answered, early: placementProgress(model, given) < 1 };
   const slug = ranked[0].name.toLowerCase().replace(/[^a-z]+/g, "-");
   const KINDS = {
     short: { file: `political-ideology-${slug}.png`,
@@ -1215,7 +1215,7 @@ function setUpSharing(given, ranked, you, shared, answered) {
       draw: (c) => drawDetailedCard(c, detailedResult()), alt: () => detailedCardAlt(detailedResult()) },
   };
   let details = null;
-  const detailedResult = () => (details = details || { ...cardResult, given, spread: lineSpread(model, given),
+  const detailedResult = () => (details = details || { ...cardResult, given,
     oppositePerson: PEOPLE_LIST.length ? matchPeople(model, given, PEOPLE_LIST).at(-1) : null });
   // Each kind is drawn once, on its own canvas, then copied to the one on the page, so switching quickly can't mix them.
   // Text fields saying where the image came from (the site, not the answers); most platforms strip them on upload.
@@ -1539,10 +1539,72 @@ function shareCardAlt(result, shown = 3) {
   parts.push(`Also close: ${ranked.slice(1, 4).map((r) => `${r.name} ${pct(r.similarity)}`).join(", ")}.`);
   if (people.length > 1) parts.push(`Other similar people: ${people.slice(1).map((p) => `${p.name} ${pct(p.similarity)}`).join(", ")}.`);
   parts.push("Match percentages measure closeness on the dividing lines.");
-  parts.push(`Below that, the dividing lines, marking where ${result.subject ? result.subject.name : "you"}${people.length ? `, ${top.name} and ${people[0].name}` : ` and ${top.name}`} sit on each.`);
+  parts.push(`Below that, the dividing lines, with ${result.subject ? `${result.subject.name}'s` : "your"} estimated range on each, and where ${top.name}${people.length ? ` and ${people[0].name} sit` : " sits"}.`);
   return parts.join(" ");
 }
 
+// The marks on a card's dividing lines, the same on both cards and in their keys: someone's range, the closest
+// ideology and the closest person.
+function cardRange(ctx, x1, x2, cy) {
+  ctx.fillStyle = CARD.accent; ctx.globalAlpha = 0.6; ctx.beginPath(); ctx.roundRect(x1, cy - 11, x2 - x1, 22, 11); ctx.fill();
+  ctx.globalAlpha = 1; ctx.strokeStyle = CARD.accent; ctx.lineWidth = 2.5; ctx.stroke();
+}
+// White-edged and smaller than the range is tall, so the range shows around it.
+function cardDot(ctx, top, x, cy) {
+  const d = new Path2D(shapePath(styleOf(top).shape, x, cy, 8));
+  ctx.fillStyle = cardColor(top); ctx.fill(d); ctx.strokeStyle = CARD.surface; ctx.lineWidth = 2; ctx.stroke(d);
+}
+// Drawn under the dot and a little larger, so its points still show when both sit at the same place.
+function cardDiamond(ctx, x, cy) {
+  const d = new Path2D(shapePath("diamond", x, cy, 8.5));
+  ctx.fillStyle = CARD.surface; ctx.fill(d); ctx.strokeStyle = CARD.point; ctx.lineWidth = 3; ctx.stroke(d);
+}
+
+// Dividing line i from x0 to x1, with its marks. `near`: the closest person's places, if any.
+function cardAxis(ctx, i, { you, spread, ranked: [top] }, near, x0, x1, cy) {
+  // The track reaches every ideology drawn, you and the closest person.
+  const scale = lineScale(drawnOn(model.ideologies, i).map((d) => d.scores[i]).concat(you[i], near ? near[i] : []));
+  const px = (v) => x0 + scale(v) * (x1 - x0);
+  // Bigger lines (more of the differences) get a thicker track; the biggest comes first.
+  const track = 2 + 6 * lineWeight(i);
+  ctx.strokeStyle = "rgba(23, 32, 43, 0.18)"; ctx.lineWidth = track; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(x0, cy); ctx.lineTo(x1, cy); ctx.stroke(); ctx.lineCap = "butt";
+  // Ticks to read a place by: the middle of the track, and smaller ones halfway to each end
+  // (Brandon, 2026-11-10: without them it was hard to see who is nearer the middle). Only marks on
+  // the track as drawn.
+  ctx.strokeStyle = "rgba(23, 32, 43, 0.45)";
+  [[0.5, 2.5, track / 2 + 9], [0.25, 1.5, track / 2 + 5], [0.75, 1.5, track / 2 + 5]].forEach(([f, w, h]) => {
+    const tx = x0 + f * (x1 - x0);
+    ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(tx, cy - h); ctx.lineTo(tx, cy + h); ctx.stroke();
+  });
+  cardRange(ctx, ...rangeEnds(px, you[i], spread[i], x0, x1), cy);
+  if (near) cardDiamond(ctx, px(near[i]), cy);
+  cardDot(ctx, top, px(top.scores[i]), cy);
+}
+
+// A white box for one section of a card.
+function cardBox(ctx, x, y, w, h, radius) {
+  ctx.fillStyle = CARD.surface; ctx.strokeStyle = "rgba(23, 32, 43, 0.08)"; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(x, y, w, h, radius); ctx.fill(); ctx.stroke();
+}
+
+// The front page's sample card is marked, so a screenshot of it isn't taken for someone's result: a pill ending at
+// `right`, 46px tall.
+function examplePill(ctx, right, y, fill, ink) {
+  ctx.font = `600 26px ${CARD_FONTS.mono}`;
+  const w = ctx.measureText("EXAMPLE").width + 36;
+  ctx.fillStyle = fill; ctx.beginPath(); ctx.roundRect(right - w, y, w, 46, 23); ctx.fill();
+  ctx.fillStyle = ink; ctx.fillText("EXAMPLE", right - w + 18, y + 32);
+}
+
+// A color mixed `f` of the way to white, as one solid color, not white with alpha: an icon's paths are filled one by
+// one, and with alpha their overlaps would show darker.
+function towardWhite(color, f) {
+  const rgb = color.startsWith("#") ? [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16)) : color.match(/\d+/g).map(Number);
+  return `rgb(${rgb.map((v) => Math.round(v + (255 - v) * f)).join(", ")})`;
+}
+
+// `result`: { ranked, you, spread, people, answered, early }, with `subject` on a person's card.
 async function drawShareCard(canvas, result, site = `${location.host}${location.pathname.replace(/\/$/, "")}`) {
   canvas.setAttribute("role", "img");
   canvas.setAttribute("aria-label", shareCardAlt(result));
@@ -1553,7 +1615,7 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
   const W = 1080, H = people.length ? 1350 : 1040, PAD = 72; // without people, shorter by their box
   canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext("2d");
-  const { ranked, you } = result;
+  const { ranked } = result;
   const top = ranked[0];
   const markColor = cardColor;
   const photos = await Promise.all(people.map(loadPhoto));
@@ -1583,10 +1645,7 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
   ctx.beginPath(); ctx.roundRect(-20, bandY, bandW + 20, bandH, 20); ctx.fill();
   if (bandIcon) {
     ctx.save(); ctx.clip();
-    // Faint white as one solid color (30% of the way from the band's color to white), not white at 30%
-    // alpha: an icon's paths are filled one by one, and with alpha their overlaps would show darker.
-    const faint = markColor(top).match(/\d+/g).map((v) => Math.round(+v + (255 - v) * 0.3));
-    drawIcon(ctx, top, bandW - 138, bandY - 18, 144, `rgb(${faint.join(", ")})`);
+    drawIcon(ctx, top, bandW - 138, bandY - 18, 144, towardWhite(markColor(top), 0.3));
     ctx.restore();
   }
   ctx.fillStyle = "#ffffff";
@@ -1594,10 +1653,7 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
   title.lines.forEach((l, i) => ctx.fillText(l, PAD, bandY + (bandH + capH) / 2 + (i - (title.lines.length - 1) / 2) * title.size * 1.06));
   const subY = bandY + bandH;
 
-  const card = (x, y, w, h) => {
-    ctx.fillStyle = CARD.surface; ctx.strokeStyle = "rgba(23, 32, 43, 0.08)"; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.roundRect(x, y, w, h, 22); ctx.fill(); ctx.stroke();
-  };
+  const card = (x, y, w, h) => cardBox(ctx, x, y, w, h, 22);
 
   let y = subY + 22;
   // Hero: the person who thinks most like you.
@@ -1611,14 +1667,8 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
     ctx.restore();
     const tx = PAD + pw + 40;
     const tw = W - PAD - 36 - tx;
-    // The home page's sample card is marked, so a screenshot of it isn't taken for someone's result:
-    // a pill at this box's bottom right, beside the percentage, where the line has room to spare.
-    if (result.example) {
-      ctx.font = `600 26px ${CARD_FONTS.mono}`;
-      const label = "EXAMPLE", w = ctx.measureText(label).width + 36;
-      ctx.fillStyle = CARD.accent2; ctx.beginPath(); ctx.roundRect(W - PAD - 28 - w, y + hh - 74, w, 46, 23); ctx.fill();
-      ctx.fillStyle = CARD.surface; ctx.fillText(label, W - PAD - 28 - w + 18, y + hh - 42);
-    }
+    // At this box's bottom right, beside the percentage, where the line has room to spare.
+    if (result.example) examplePill(ctx, W - PAD - 28, y + hh - 74, CARD.accent2, CARD.surface);
     ctx.fillStyle = markColor(top); ctx.font = `600 24px ${CARD_FONTS.mono}`;
     ctx.fillText("CLOSEST PUBLIC FIGURE", tx, y + 42);
     ctx.fillStyle = CARD.ink; const nameLines = nameLines2(ctx, p.name, tw, 48);
@@ -1732,7 +1782,7 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
   y += ch + 12;
 
   // Where you stand on the real dividing lines: all of them, unless the card runs out of room. Each
-  // row is "low end  ──○──  high end", so rows can sit 36px apart. Key and rows sit in a white box like
+  // row is "low end  ──▬▬──  high end", so rows can sit 36px apart. Key and rows sit in a white box like
   // the sections above, so they read clearly over the colored wash (Brandon, 2026-12-17); the box
   // ends ~20px above where the footer rule was.
   const IN = 24, boxTop = y;
@@ -1741,30 +1791,12 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
   const lines = Math.max(1, Math.min(CARD_LINES, Math.floor(room / 36) + 1));
   const lh = lines > 1 ? Math.min(64, room / (lines - 1)) : 0;
   card(PAD, boxTop, W - PAD * 2, y + 68 + (lines - 1) * lh + IN + 4 - boxTop);
-  // The closest person, if any, gets a third marker: a faint diamond, so shape tells the three apart.
+  // The closest person, if any, gets a third marker: a white diamond, so shape tells the three apart.
   const near = people[0] || null;
   const nearScores = near ? positions(model, near.profile) : null;
-  // The ring is hollow, so a dot or diamond under it stays visible.
-  const ringMark = (x, yy, r, w) => {
-    ctx.strokeStyle = CARD.ink; ctx.lineWidth = w;
-    ctx.beginPath(); ctx.arc(x, yy, r, 0, Math.PI * 2); ctx.stroke();
-  };
-  // A thin, soft ink outline keeps the dot visible on a background washed in its own colors, without
-  // changing the ideology's color; soft, so it isn't mistaken for the black "You" ring.
-  const dotMark = (x, yy, r) => {
-    const d = new Path2D(shapePath(styleOf(top).shape, x, yy, r));
-    ctx.globalAlpha = 0.85; ctx.fillStyle = markColor(top); ctx.fill(d);
-    ctx.globalAlpha = 0.55; ctx.strokeStyle = CARD.ink; ctx.lineWidth = 1.5; ctx.stroke(d); ctx.globalAlpha = 1;
-  };
-  const diamondMark = (x, yy, r) => {
-    // Kept in the background: a faint outline, so you and your ideology stay the strongest marks.
-    const d = new Path2D(shapePath("diamond", x, yy, r));
-    ctx.globalAlpha = 0.2; ctx.fillStyle = CARD.surface; ctx.fill(d);
-    ctx.globalAlpha = 0.55;
-    ctx.strokeStyle = CARD.muted; ctx.lineWidth = 2.5; ctx.stroke(d); ctx.globalAlpha = 1;
-  };
+  const dotMark = (x, yy) => cardDot(ctx, top, x, yy), diamondMark = (x, yy) => cardDiamond(ctx, x, yy);
   {
-    // Key, left to right: the ring (you, or the person the card is about), your top ideology, the
+    // Key, left to right: the range (yours, or the person's the card is about), your top ideology, the
     // closest person. A name too long for the row shrinks to its surname (keeping a suffix like
     // "Jr." with it) or is shortened.
     const surname = (name) => {
@@ -1774,24 +1806,21 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
       return words.slice(/^(Jr|Sr)\.?$|^[IVX]+$/.test(words.at(-1)) && words.length > 2 ? -2 : -1).join(" ");
     };
     ctx.font = `400 26px ${CARD_FONTS.body}`; ctx.fillStyle = CARD.muted;
-    const items = [[ringMark, result.subject ? surname(result.subject.name) : "You"], [dotMark, top.name]];
+    const items = [[null, result.subject ? `${surname(result.subject.name)}'s range` : "Your range"], [dotMark, top.name]];
     if (near) items.push([diamondMark, surname(near.name)]);
-    const widths = () => items.reduce((t, [, t2]) => t + 30 + ctx.measureText(t2).width + 28, -28);
+    const lead = (mark) => (mark ? 30 : 44); // the range's sample is wider than a mark
+    const widths = () => items.reduce((t, [mark, t2]) => t + lead(mark) + ctx.measureText(t2).width + 28, -28);
     // Smaller type before anything is cut, then between words.
     const roomW = W - PAD * 2 - IN * 2;
     for (let size = 25; widths() > roomW && size >= 20; size--) ctx.font = `400 ${size}px ${CARD_FONTS.body}`;
     if (widths() > roomW) items[1][1] = wrapLines(ctx, top.name, roomW - (widths() - ctx.measureText(top.name).width), 1)[0];
     // Spread across the full width, like justified text: equal space between the items.
-    const sizes = items.map(([, text]) => 30 + ctx.measureText(text).width);
+    const sizes = items.map(([mark, text]) => lead(mark) + ctx.measureText(text).width);
     const gap = items.length > 1 ? (W - PAD * 2 - IN * 2 - sizes.reduce((t, w) => t + w, 0)) / (items.length - 1) : 0;
     let kx = PAD + IN;
     items.forEach(([mark, text], n) => {
-      if (mark === ringMark) {
-        // Same as the marker on the lines: a ring with a dot in the middle.
-        mark(kx + 10, y + 21, 10, 3);
-        ctx.fillStyle = CARD.ink; ctx.beginPath(); ctx.arc(kx + 10, y + 21, 3.5, 0, Math.PI * 2); ctx.fill();
-      } else mark(kx + 10, y + 21, mark === diamondMark ? 8.5 : 10);
-      ctx.fillStyle = CARD.muted; ctx.fillText(text, kx + 30, y + 30);
+      if (mark) mark(kx + 10, y + 21); else cardRange(ctx, kx, kx + 34, y + 21);
+      ctx.fillStyle = CARD.muted; ctx.fillText(text, kx + lead(mark), y + 30);
       kx += sizes[n] + gap;
     });
   }
@@ -1813,36 +1842,10 @@ async function drawShareCard(canvas, result, site = `${location.host}${location.
   for (let i = 0; i < lines; i++) {
     const ty = y + 68 + i * lh;
     const x0 = PAD + IN + END_W + 24, x1 = W - PAD - IN - END_W - 24;
-    const vals = drawnOn(model.ideologies, i).map((d) => d.scores[i]).concat(you[i], nearScores ? nearScores[i] : []);
-    const scale = lineScale(vals);
-    const px = (v) => x0 + scale(v) * (x1 - x0);
     const L = lineInfo(i);
     endLabel(L.low, x0 - 24, ty, "right");
     endLabel(L.high, x1 + 24, ty, "left");
-    // Bigger lines (more of the differences) get a thicker track; the biggest comes first.
-    const track = 2 + 6 * lineWeight(i);
-    ctx.strokeStyle = "rgba(23, 32, 43, 0.18)"; ctx.lineWidth = track; ctx.lineCap = "round";
-    ctx.beginPath(); ctx.moveTo(x0, ty); ctx.lineTo(x1, ty); ctx.stroke(); ctx.lineCap = "butt";
-    // The stretch from the middle to you, a little darker, so which side you're on and how far reads at a glance.
-    const ux = px(you[i]), mx = (x0 + x1) / 2;
-    ctx.strokeStyle = "rgba(23, 32, 43, 0.38)";
-    // It stops at the ring's outer edge (radius 11 + half its 4px stroke), so it doesn't show through the ring.
-    const rim = 13;
-    if (Math.abs(ux - mx) > rim) {
-      ctx.beginPath(); ctx.moveTo(mx, ty); ctx.lineTo(ux - Math.sign(ux - mx) * rim, ty); ctx.stroke();
-    }
-    // Ticks to read a place by: the middle of the track, and smaller ones halfway to each end
-    // (Brandon, 2026-11-10: without them it was hard to see who is nearer the middle). Only marks on
-    // the track as drawn; the track still runs between the two furthest ideologies.
-    ctx.strokeStyle = "rgba(23, 32, 43, 0.45)";
-    [[0.5, 2.5, track / 2 + 9], [0.25, 1.5, track / 2 + 5], [0.75, 1.5, track / 2 + 5]].forEach(([f, w, h]) => {
-      const tx = x0 + f * (x1 - x0);
-      ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(tx, ty - h); ctx.lineTo(tx, ty + h); ctx.stroke();
-    });
-    dotMark(px(top.scores[i]), ty, 9);
-    if (nearScores) diamondMark(px(nearScores[i]), ty, 7.5); // a diamond's points reach 1.2x: about the dot's size
-    ringMark(ux, ty, 11, 4);
-    ctx.fillStyle = CARD.ink; ctx.beginPath(); ctx.arc(ux, ty, 4, 0, Math.PI * 2); ctx.fill();
+    cardAxis(ctx, i, result, nearScores, x0, x1, ty);
   }
 
   // Footer: no rule above it; the box above already sets it apart.
@@ -1862,7 +1865,7 @@ function detailedCardAlt(result) {
   const { ranked } = result, oppositePerson = furthestPerson(result), far = ranked.at(-1), n = detailedApart(result).length;
   return `${shareCardAlt(result, 4).replace(/ Below that, .*$/, "")} ` +
     `Furthest away: ${far.name} ${pct(far.similarity)}${oppositePerson ? `, ${oppositePerson.name} ${pct(oppositePerson.similarity)}` : ""}. ` +
-    `Below that, your place on ${REAL_LINES} dividing lines${n ? `, and ${n} answers that set you apart` : ""}.`;
+    `Below that, your estimated range on ${REAL_LINES} dividing lines, and where ${ranked[0].name}${result.people.length ? ` and ${result.people[0].name} sit` : " sits"}${n ? `, and ${n} answers that set you apart` : ""}.`;
 }
 
 // The answers whose side under half of both ideologies and people are on, at most `n`, lowest total of the two shares
@@ -1881,10 +1884,10 @@ const isStrong = (a) => Math.abs(a) === 2;
 // The detailed share image (1500 wide, as tall as it needs), for places where people open the image: the closest
 // ideology and person, the next three of each, the furthest of each, every named dividing line, and the answers that
 // set the taker apart. Only the next three: ranks further down are too close together to mean much (Brandon, 2026-12-31).
-// `result` is the short card's, plus { given, spread, oppositePerson }.
+// `result` is the short card's, plus { given, oppositePerson }.
 async function drawDetailedCard(canvas, result, site = `${location.host}${location.pathname.replace(/\/$/, "")}`) {
   await cardFonts();
-  const { ranked, you, spread } = result, oppositePerson = furthestPerson(result), top = ranked[0], people = result.people.slice(0, 4);
+  const { ranked } = result, oppositePerson = furthestPerson(result), top = ranked[0], people = result.people.slice(0, 4);
   const photos = await Promise.all([...people, oppositePerson].map(loadPhoto));
   const W = 1500, PAD = 62, GAP = 24, COL = (W - PAD * 2 - GAP) / 2, IN = 30, BAND = 300, RIGHT = PAD + COL + GAP;
   const ctx = canvas.getContext("2d");
@@ -1915,8 +1918,7 @@ async function drawDetailedCard(canvas, result, site = `${location.host}${locati
 
   const right = (text, x, y) => { ctx.textAlign = "right"; ctx.fillText(text, x, y); ctx.textAlign = "left"; };
   const box = (x, y, w, h, title) => {
-    ctx.fillStyle = CARD.surface; ctx.strokeStyle = "rgba(23, 32, 43, 0.08)"; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.roundRect(x, y, w, h, 20); ctx.fill(); ctx.stroke();
+    cardBox(ctx, x, y, w, h, 20);
     if (title) { ctx.fillStyle = color; font(600, 23, "mono"); ctx.fillText(title.toUpperCase(), x + IN, y + 48); }
   };
   // Shortened to fit `w` at the current font.
@@ -1944,20 +1946,14 @@ async function drawDetailedCard(canvas, result, site = `${location.host}${locati
 
   // Header: a band in the ideology's color with its icon, faint, behind the name's end.
   ctx.fillStyle = color; ctx.fillRect(0, 0, W, BAND);
-  const faint = color.startsWith("#") ? [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16)) : color.match(/\d+/g).map(Number);
   if (ICONS[top.icon]) {
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, BAND); ctx.clip();
-    drawIcon(ctx, top, W - 400, -30, 370, `rgb(${faint.map((v) => Math.round(v + (255 - v) * 0.18)).join(", ")})`);
+    drawIcon(ctx, top, W - 400, -30, 370, towardWhite(color, 0.18));
     ctx.restore();
   }
   ctx.fillStyle = "#ffffff";
   drawKicker(ctx, result, false, PAD, 78, W - PAD * 2 - (result.example ? 170 : 0), 27);
-  if (result.example) { // marked as on the short card, so a screenshot isn't taken for someone's result
-    font(600, 26, "mono");
-    const w = ctx.measureText("EXAMPLE").width + 36;
-    ctx.beginPath(); ctx.roundRect(W - PAD - w, 46, w, 46, 23); ctx.fill();
-    ctx.fillStyle = color; ctx.fillText("EXAMPLE", W - PAD - w + 18, 78); ctx.fillStyle = "#ffffff";
-  }
+  if (result.example) { examplePill(ctx, W - PAD, 46, "#ffffff", color); ctx.fillStyle = "#ffffff"; }
   font(700, 88, "display");
   const matchW = ctx.measureText(pct(top.similarity)).width;
   right(pct(top.similarity), W - PAD, 222);
@@ -1995,24 +1991,21 @@ async function drawDetailedCard(canvas, result, site = `${location.host}${locati
     ...(oppositePerson ? [[oppositePerson.name, oppositePerson.similarity, (x, ty) => face(photos.at(-1), oppositePerson, x, ty, 64)]] : []),
   ]);
 
-  // Every named dividing line, in two columns read down: your range on it (as on the results page) and your ideology.
+  // Every named dividing line, in two columns read down.
   box(PAD, linesY, W - PAD * 2, linesH, "Where you stand");
-  const youMark = (x1, x2, cy) => {
-    ctx.fillStyle = CARD.accent; ctx.globalAlpha = 0.6; ctx.beginPath(); ctx.roundRect(x1, cy - 10, x2 - x1, 20, 10); ctx.fill();
-    ctx.globalAlpha = 1; ctx.strokeStyle = CARD.accent; ctx.lineWidth = 2.5; ctx.stroke();
-  };
-  // Smaller than the range is tall, so the range shows above and below it.
-  const topMark = (x, cy) => {
-    const d = new Path2D(shapePath(styleOf(top).shape, x, cy, 6.5));
-    ctx.fillStyle = color; ctx.fill(d); ctx.strokeStyle = CARD.surface; ctx.lineWidth = 2; ctx.stroke(d);
-  };
   {
+    // Key, from the right: the closest person, the ideology, your range.
     font(400, 25, "body");
-    const name = clip(top.name, 640), end = W - PAD - IN, nx = end - ctx.measureText(name).width;
-    ctx.fillStyle = CARD.muted; ctx.fillText(name, nx, linesY + 48); topMark(nx - 18, linesY + 40);
-    const key = "Your estimated range", yx = nx - 60 - ctx.measureText(key).width;
-    ctx.fillStyle = CARD.muted; ctx.fillText(key, yx, linesY + 48); youMark(yx - 46, yx - 12, linesY + 40);
+    let kx = W - PAD - IN;
+    const item = (text, room, mark) => {
+      kx -= ctx.measureText(text).width; ctx.fillStyle = CARD.muted; ctx.fillText(text, kx, linesY + 48);
+      kx -= room; mark(kx, linesY + 40); kx -= 36;
+    };
+    if (people.length) item(clip(people[0].name, 320), 30, (x, cy) => cardDiamond(ctx, x + 10, cy));
+    item(clip(top.name, 440), 30, (x, cy) => cardDot(ctx, top, x + 10, cy));
+    item("Your range", 44, (x, cy) => cardRange(ctx, x, x + 34, cy));
   }
+  const near = people.length ? positions(model, people[0].profile) : null;
   const inner = (W - PAD * 2 - IN * 2 - 36) / 2, END_W = 222;
   const endName = (text, x, cy, align) => {
     fitText(ctx, text, END_W, 27, 600, CARD_FONTS.display); // stops at 24
@@ -2022,14 +2015,8 @@ async function drawDetailedCard(canvas, result, site = `${location.host}${locati
   Array.from({ length: REAL_LINES }, (_, i) => i).forEach((i, k) => {
     const x = PAD + IN + Math.floor(k / perCol) * (inner + 36), cy = linesY + 102 + (k % perCol) * LINE_H;
     const x0 = x + END_W + 16, x1 = x + inner - END_W - 16, L = lineInfo(i);
-    const scale = lineScale(drawnOn(model.ideologies, i).map((d) => d.scores[i]).concat(you[i])), px = (v) => x0 + scale(v) * (x1 - x0);
     endName(L.low, x0 - 16, cy, "right"); endName(L.high, x1 + 16, cy, "left");
-    ctx.strokeStyle = "rgba(23, 32, 43, 0.22)"; ctx.lineWidth = 4; ctx.lineCap = "round";
-    ctx.beginPath(); ctx.moveTo(x0, cy); ctx.lineTo(x1, cy); ctx.stroke(); ctx.lineCap = "butt";
-    ctx.strokeStyle = "rgba(23, 32, 43, 0.45)"; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo((x0 + x1) / 2, cy - 16); ctx.lineTo((x0 + x1) / 2, cy + 16); ctx.stroke();
-    youMark(...rangeEnds(px, you[i], spread[i], x0, x1), cy);
-    topMark(px(top.scores[i]), cy);
+    cardAxis(ctx, i, result, near, x0, x1, cy);
   });
 
   // The answers that set the taker apart, with the share of ideologies and of people on the same side.
@@ -2301,12 +2288,12 @@ function drawExampleNow() {
   const sample = decodeAnswers(code);
   const { you, ranked } = match(model, sample);
   const past = PEOPLE_LIST.filter((p) => !p.living);
-  const result = { you, ranked, people: cardPeople(sample, (p) => !p.living), answered, example: true, early: placementProgress(model, sample) < 1 };
+  const result = { you, spread: lineSpread(model, sample), ranked, people: cardPeople(sample, (p) => !p.living), answered, example: true, early: placementProgress(model, sample) < 1 };
   // The same two cards as the results page, on tabs. The detailed one is drawn when first asked for, on its own canvas.
   const canvas = $("example-card"), made = {};
   const make = { short: async (c) => { await drawShareCard(c, result); return shareCardAlt(result); },
     detailed: async (c) => {
-      const detailed = { ...result, given: sample, spread: lineSpread(model, sample), oppositePerson: past.length ? matchPeople(model, sample, past).at(-1) : null };
+      const detailed = { ...result, given: sample, oppositePerson: past.length ? matchPeople(model, sample, past).at(-1) : null };
       await drawDetailedCard(c, detailed); return detailedCardAlt(detailed);
     } };
   const chosen = () => document.querySelector('input[name="example-kind"]:checked').value;
@@ -2639,7 +2626,7 @@ function renderPersonPage(id) {
       ${sourcesList(audit)}`;
     // The same card a visitor gets, with this person in the "you" spot.
     const ranked = match(model, profile).ranked;
-    drawShareCard($("person-card"), { ranked, you: positions(model, profile), subject: p, people: similar.slice(0, 4) });
+    drawShareCard($("person-card"), { ranked, you: positions(model, profile), spread: lineSpread(model, { ...p, profile }), subject: p, people: similar.slice(0, 4) });
   };
   draw(null);
   loadAudit(auditFolder(p), p.id).then((a) => { if (a && $("page-person").dataset.id === id) draw(a); });
