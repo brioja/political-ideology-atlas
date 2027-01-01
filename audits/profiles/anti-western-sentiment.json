@@ -149,7 +149,7 @@
     "criminalize-genocide-denial": {"value":null,"sources":[],"rationale":""},
     "criminalize-homosexuality": {"value":null,"sources":[],"rationale":""},
     "culture-before-state": {"value":null,"sources":[],"rationale":""},
-    "cultures-equal-different": {"value":1,"rationale":"Göksel quotes Adib-Moghaddam to criticise glorification of one's own culture: \"almost always entails the suppression of equal status for the race or culture that is represented as the other\" (s5, around line 510). This is a quoted position on equal status of cultures, not a direct statement that no culture is superior, so the value is 1.","sources":["s5"]},
+    "cultures-equal-different": {"value":null,"sources":[],"rationale":""},
     "customary-chiefs-lawmaking": {"value":null,"sources":[],"rationale":""},
     "cut-consumption-tax": {"value":null,"sources":[],"rationale":""},
     "death-penalty": {"value":null,"sources":[],"rationale":""},
@@ -366,7 +366,7 @@
     "national-mission": {"value":null,"sources":[],"rationale":""},
     "national-rebirth": {"value":null,"sources":[],"rationale":""},
     "national-resource-control": {"value":2,"rationale":"Göksel says Mosaddeq's nationalisation of oil was \"the last obstacle to full Iranian sovereignty over its resources\", and that Iran's mineral resources were \"being exploited by these foreign powers\".","sources":["s5"]},
-    "national-self-determination": {"value":1,"rationale":"Göksel describes Iranian intellectuals as shaped by Enlightenment thinkers who \"developed concepts such as national selfdetermination and universal human rights\", and treats Western violation of those principles as the source of disappointment (s5, around line 1217). The statement is broader than the source's claim, so the value is 1.","sources":["s5"]},
+    "national-self-determination": {"value":1,"sources":["s5"],"rationale":"Göksel names national self-determination as an Enlightenment principle that Western states violated by robbing peoples of selfdetermination; this supports a people's right to self-determination, though not the specific claim to a state of their own."},
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
     "natural-rulers": {"value":null,"sources":[],"rationale":""},
     "nature-as-capital": {"value":null,"sources":[],"rationale":""},
@@ -457,7 +457,7 @@
     "protect-kin-minorities": {"value":null,"sources":[],"rationale":""},
     "public-access-to-information": {"value":null,"sources":[],"rationale":""},
     "public-money-creation": {"value":null,"sources":[],"rationale":""},
-    "public-natural-resources": {"value":1,"rationale":"Göksel praises the nationalisation of oil as \"the last obstacle to full Iranian sovereignty over its resources\" (s5, around line 938). The source supports state control of resources as a matter of sovereignty but does not address whether they must stay public, so the value is 1.","sources":["s5"]},
+    "public-natural-resources": {"value":1,"sources":["s5"],"rationale":"Göksel praises Mosaddeq's nationalisation of the oil industry, that is, moving it into state ownership, as the last step to full Iranian sovereignty over its resources; this favours public ownership of resources, though the source does not discuss whether they must stay public."},
     "public-ownership": {"value":null,"sources":[],"rationale":""},
     "public-service-media": {"value":null,"sources":[],"rationale":""},
     "publish-international-agreements": {"value":null,"sources":[],"rationale":""},
@@ -471,7 +471,7 @@
     "racial-oppression-before-sexism": {"value":null,"sources":[],"rationale":""},
     "racial-pride": {"value":null,"sources":[],"rationale":""},
     "racial-segregation-law": {"value":null,"sources":[],"rationale":""},
-    "racial-superiority": {"value":-1,"rationale":"Göksel, adopting Aydın's argument, says \"racism and Orientalism demoted non-Western societies to a sub-human level\" to justify Western domination, and treats the \"double standards of the global Eurocentric political and economic order\" as the grievance; the sources do not address racial superiority doctrines directly.","sources":["s5"]},
+    "racial-superiority": {"value":null,"sources":[],"rationale":""},
     "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
     "raise-minimum-wage": {"value":null,"sources":[],"rationale":""},
     "reason-over-faith": {"value":null,"sources":[],"rationale":""},
@@ -621,7 +621,7 @@
     "unions-good": {"value":null,"sources":[],"rationale":""},
     "unions-run-economy": {"value":null,"sources":[],"rationale":""},
     "universal-healthcare": {"value":null,"sources":[],"rationale":""},
-    "universal-morality": {"value":1,"rationale":"Göksel presents universal human rights as the standard Western states violated: \"Western colonialists did not have to feel guilty about violating human rights\", and the \"double standards of the global Eurocentric political and economic order\" caused disillusion.","sources":["s5"]},
+    "universal-morality": {"value":null,"sources":[],"rationale":""},
     "universal-suffrage": {"value":null,"sources":[],"rationale":""},
     "unjust-law-not-binding": {"value":null,"sources":[],"rationale":""},
     "unlimited-reelection": {"value":null,"sources":[],"rationale":""},
@@ -707,6 +707,16 @@
           "where": "defying.txt, section 2"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 5,
+      "changed": 2,
+      "nulled": 3
     }
   ]
 }
