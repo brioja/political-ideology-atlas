@@ -353,7 +353,7 @@
     "national-mission": {"value":null,"rationale":"","sources":[]},
     "national-rebirth": {"value":null,"rationale":"","sources":[]},
     "national-resource-control": {"value":null,"rationale":"","sources":[]},
-    "national-self-determination": {"value":0,"rationale":"Split: Britannica says Hlinka sought Slovak independence, while Britannica (1922 memorandum) and Felak both describe the goal as autonomy within Czechoslovakia, not a state of its own. Sources split, so 0.","sources":["s10","s14"]},
+    "national-self-determination": {"value":0,"sources":["s10","s14"],"rationale":"Britannica says Hlinka sought Slovak independence, and also that by 1922 he reproached the Czechs for depriving the Slovaks of autonomy; Felak's summary says Slovak nationalists achieved autonomy for Slovakia. The sources lean both ways on whether the goal was a state of its own, so 0 stands. The earlier rationale's claim that Felak describes the goal as autonomy within Czechoslovakia, not a state of its own, is not in the summary."},
     "native-born-offices": {"value":null,"rationale":"","sources":[]},
     "natural-rulers": {"value":null,"rationale":"","sources":[]},
     "nature-as-capital": {"value":null,"rationale":"","sources":[]},
@@ -685,6 +685,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 2,
+      "changed": 1,
+      "nulled": 0
     }
   ],
   "passes": [
