@@ -129,7 +129,7 @@
     "civil-marriage": {"value":null,"sources":[],"rationale":""},
     "civilians-legitimate-targets": {"value":-1,"rationale":"Haddour describes French counter-insurgency that was \"targeting the civilian population\" as colonial violence; -1 because the source criticises this practice but does not state a general rule about war.","sources":["s7"]},
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
-    "civilizing-tutelage": {"value":-2,"rationale":"Haddour says colonial biopolitics was \"presented in biopolitical terms as an improvement in living conditions, while concealing its true aim: population control and cultural domination\", treating the claim to improve colonised people as a cover for control.","sources":["s7"]},
+    "civilizing-tutelage": {"value":-2,"sources":["s7"],"rationale":"Haddour says the French regroupment system (the resettlement of Algerians) was cynically presented as an improvement in living conditions while concealing population control and cultural domination. The answer stays at -2 because the source rejects the improvement justification outright, but the rationale should name the regroupment system, not colonial biopolitics in general."},
     "class-collaboration": {"value":null,"sources":[],"rationale":""},
     "class-struggle-history": {"value":null,"sources":[],"rationale":""},
     "class-struggle-under-socialism": {"value":null,"sources":[],"rationale":""},
@@ -232,7 +232,7 @@
     "expand-fossil-fuels": {"value":null,"sources":[],"rationale":""},
     "expand-nuclear": {"value":null,"sources":[],"rationale":""},
     "experts-over-public": {"value":null,"sources":[],"rationale":""},
-    "extrajudicial-killing": {"value":-1,"rationale":"Haddour criticises French forces who \"empowered the French army to arrest, torture and carry out summary executions\" in colonial Algeria; -1 because the source condemns summary killing in a war context and does not address suspected drug dealers.","sources":["s7"]},
+    "extrajudicial-killing": {"value":null,"sources":[],"rationale":""},
     "family-wage": {"value":null,"sources":[],"rationale":""},
     "farm-price-support": {"value":null,"sources":[],"rationale":""},
     "femininity-compatible-with-feminism": {"value":null,"sources":[],"rationale":""},
@@ -276,7 +276,7 @@
     "head-commands-forces": {"value":null,"sources":[],"rationale":""},
     "head-of-state-dissolves-parliament": {"value":null,"sources":[],"rationale":""},
     "hereditarian-race": {"value":null,"sources":[],"rationale":""},
-    "heritable-defect-limits": {"value":-2,"rationale":"Preciado criticises the 1930s US sterilisation laws, which treated people labelled \"insane\" or \"feeble-minded\" as \"incapable of regulating their own reproductive abilities\", and calls the resulting sterilisation of such groups exploitative.","sources":["s3"]},
+    "heritable-defect-limits": {"value":-1,"sources":["s3"],"rationale":"Preciado criticises the 1937 Puerto Rican Law 136 and similar laws in thirty states, which labelled the 'insane', 'feebleminded' and others incapable of regulating their own reproduction, and says that legitimising sterilisation for such groups led to exploitation. The passage addresses these labelled groups, not inherited conditions or discouragement of having children, so -1 rather than -2."},
     "historical-land-claim": {"value":null,"sources":[],"rationale":""},
     "history-own-civilization": {"value":null,"sources":[],"rationale":""},
     "holocaust-denial": {"value":null,"sources":[],"rationale":""},
@@ -285,7 +285,7 @@
     "homestead-ownership": {"value":null,"sources":[],"rationale":""},
     "human-caused-global-warming": {"value":null,"sources":[],"rationale":""},
     "human-decline-since-golden-age": {"value":null,"sources":[],"rationale":""},
-    "human-enhancement": {"value":-1,"rationale":"Tarizzo criticises the imperative to enhance life: \"A universal imperative thus resounds throughout society: Enhance your life. It is never said why people should comply.\"; -1 because the source objects to the compulsory imperative rather than to individual freedom to enhance.","sources":["s6"]},
+    "human-enhancement": {"value":null,"sources":[],"rationale":""},
     "humans-entitled-to-use-animals": {"value":null,"sources":[],"rationale":""},
     "husband-greater-divorce-right": {"value":null,"sources":[],"rationale":""},
     "immigrants-learn-language": {"value":null,"sources":[],"rationale":""},
@@ -489,7 +489,7 @@
     "racial-oppression-before-sexism": {"value":null,"sources":[],"rationale":""},
     "racial-pride": {"value":null,"sources":[],"rationale":""},
     "racial-segregation-law": {"value":null,"sources":[],"rationale":""},
-    "racial-superiority": {"value":-2,"rationale":"Haddour treats racism as a colonial instrument and criticises it: \"Racism functioned to sanitise space and was an integral component of colonial biopolitics\", and notes this \"exacerbated French notions of racial superiority in Algeria\".","sources":["s7"]},
+    "racial-superiority": {"value":-1,"sources":["s7"],"rationale":"Haddour presents Fanon's view of racism as a construct determined by economic conditions, and describes Thorez's rejection of races as a rebuttal of racist discourse. The book does not state outright that races are not inherently superior, so the answer is -1 rather than -2."},
     "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
     "raise-minimum-wage": {"value":null,"sources":[],"rationale":""},
     "reason-over-faith": {"value":null,"sources":[],"rationale":""},
@@ -753,6 +753,16 @@
       "title": "Beatriz Preciado, Testo Junkie: Sex, Drugs, and Biopolitics in the Pharmacopornographic Era",
       "url": "https://archive.org/details/PreciadoTestoJunkieSexDrugsAndBiopoliticsInThePharmacopornographicEra",
       "note": "A primary text that takes biopolitics into sex, hormones and drugs."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 11,
+      "changed": 3,
+      "nulled": 2
     }
   ]
 }
