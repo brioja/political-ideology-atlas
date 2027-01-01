@@ -157,7 +157,7 @@
     "cut-consumption-tax": {"value":null,"sources":[],"rationale":""},
     "death-penalty": {"value":null,"sources":[],"rationale":""},
     "decent-living-guarantee": {"value":null,"sources":[],"rationale":""},
-    "decide-locally": {"value":0,"rationale":"The association's members are split on decentralisation, and it takes no position on it: \"pour la décentralisation ou non.\" Its own demand is an administrative reunification and a consultation, not a general case for local decision-making, so this is scored 0.","sources":["s9"]},
+    "decide-locally": {"value":0,"sources":["s9","s2"],"rationale":"The association says its only demand is the reunification of Brittany and that it takes no position outside its field; its 2018 journal adds that its members differ on decentralisation. The source leans neither way on decentralisation, so the answer stays 0."},
     "defeat-communism": {"value":null,"sources":[],"rationale":""},
     "defeat-own-government-war": {"value":null,"sources":[],"rationale":""},
     "defend-planned-state": {"value":null,"sources":[],"rationale":""},
@@ -175,7 +175,7 @@
     "dictatorship-of-proletariat": {"value":null,"sources":[],"rationale":""},
     "direct-action": {"value":null,"sources":[],"rationale":""},
     "direct-election-head-of-state": {"value":null,"sources":[],"rationale":""},
-    "direct-votes": {"value":1,"rationale":"The association's journal seeks a binding referendum on the reunification question: its aim was to \"faire aboutir ce référendum décisionnel sur la réunification de la Bretagne\" by asking parliamentarians to act. The vote sought concerns a territorial boundary rather than ordinary major laws, so it is scored +1 only.","sources":["s4"]},
+    "direct-votes": {"value":null,"sources":[],"rationale":""},
     "discourage-race-mixing": {"value":null,"sources":[],"rationale":""},
     "disparate-impact-discrimination": {"value":null,"sources":[],"rationale":""},
     "disputed-territory-plebiscite": {"value":null,"sources":[],"rationale":""},
@@ -354,7 +354,7 @@
     "military-superiority": {"value":null,"sources":[],"rationale":""},
     "minority-assimilation": {"value":null,"sources":[],"rationale":""},
     "minority-conspiracy": {"value":null,"sources":[],"rationale":""},
-    "minority-language-support": {"value":1,"rationale":"The association's own petition in Saint-Nazaire (described in its journal) asked the city council for bilingual signs and a bilingual school stream, among other Breton-identity measures: \"panneaux bilingues aux entrée secondaires de la ville et dans la gare ; ouverture d’une filière bilingue dans une école de la ville\". This is a local demand rather than a general national policy, so it is scored +1.","sources":["s4"]},
+    "minority-language-support": {"value":null,"sources":[],"rationale":""},
     "minority-territorial-autonomy": {"value":null,"sources":[],"rationale":""},
     "minority-veto": {"value":null,"sources":[],"rationale":""},
     "mixed-constitution": {"value":null,"sources":[],"rationale":""},
@@ -376,7 +376,7 @@
     "national-mission": {"value":null,"sources":[],"rationale":""},
     "national-rebirth": {"value":null,"sources":[],"rationale":""},
     "national-resource-control": {"value":null,"sources":[],"rationale":""},
-    "national-self-determination": {"value":0,"rationale":"The association declines to join calls for \"réunification et auto détermination\", because adding self-determination \"nous sortons du cadre de notre association\" (its 2018 journal). It states neither a right of nations to a state nor a denial of it, so the documented middle is scored 0.","sources":["s9"]},
+    "national-self-determination": {"value":0,"sources":["s9","s2"],"rationale":"The association declines to join calls for reunification and self-determination because self-determination lies outside its field, and it takes no position outside that field. It states neither that nations have a right to a state nor that they do not, so the answer stays 0."},
     "national-transport-funding": {"value":null,"sources":[],"rationale":""},
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
     "natural-rulers": {"value":null,"sources":[],"rationale":""},
@@ -544,7 +544,7 @@
     "rich-countries-aid-poor": {"value":null,"sources":[],"rationale":""},
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
-    "right-to-secede": {"value":0,"rationale":"The association says its only demand is reunification and that its members differ on independence: \"pour l’indépendance ou non, pour l’autonomie ou non , pour la décentralisation ou non.\" It takes no position on secession, so the documented middle is scored 0.","sources":["s9"]},
+    "right-to-secede": {"value":0,"sources":["s9","s2"],"rationale":"The association takes no position outside its field of reunification, and its 2018 journal says its members differ on independence. The source leans neither way on secession, so the answer stays 0."},
     "rights-differ-by-race": {"value":null,"sources":[],"rationale":""},
     "rights-where-you-live": {"value":null,"sources":[],"rationale":""},
     "rule-by-example": {"value":null,"sources":[],"rationale":""},
@@ -554,7 +554,7 @@
     "sacred-ruler": {"value":null,"sources":[],"rationale":""},
     "sacrifice-heritage": {"value":null,"sources":[],"rationale":""},
     "same-sex-marriage": {"value":null,"sources":[],"rationale":""},
-    "say-in-proportion-to-effect": {"value":2,"rationale":"The association's own journal states the principle outright, rebutting councillors who called a consultation of Loire-Atlantique electors \"démagogique\": \"Il n’y a rien de démagogique à prendre l’avis des personnes avant de prendre une décision qui les concerne.\" The petition's whole case is that the people directly concerned (the electors of Loire-Atlantique) should be consulted before the department's region changes.","sources":["s4"]},
+    "say-in-proportion-to-effect": {"value":1,"sources":["s4"],"rationale":"The association's journal says people should be consulted before a decision that concerns them. It supports a say for those affected but says nothing on how much say should scale with how much a decision affects them, so +1 rather than +2."},
     "school-vouchers": {"value":null,"sources":[],"rationale":""},
     "scripture-inerrant": {"value":null,"sources":[],"rationale":""},
     "scripture-judged-by-women": {"value":null,"sources":[],"rationale":""},
@@ -763,6 +763,16 @@
           "where": "documentation brochure, lines 25"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 1,
+      "changed": 4,
+      "nulled": 2
     }
   ]
 }
