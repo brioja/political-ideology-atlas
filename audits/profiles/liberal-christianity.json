@@ -209,7 +209,7 @@
     "distribute-by-need": {"value":null,"rationale":"","sources":[]},
     "distribution-by-process": {"value":null,"rationale":"","sources":[]},
     "diversity-weakens-cohesion": {"value":null,"rationale":"","sources":[]},
-    "divine-source-of-authority": {"value":-2,"rationale":"Merrill says the age \"has done with the divine right of kings,\" rejecting the idea that political authority is derived from God.","sources":["s7"]},
+    "divine-source-of-authority": {"value":-1,"sources":["s7"],"rationale":"Merrill's only remark on kings is that the age has done with the divine right of kings, a passing rejection of that doctrine in a discussion of creeds; he does not address the source of political authority in general."},
     "divinely-chosen-superior-people": {"value":null,"rationale":"","sources":[]},
     "domestic-violence-symmetry": {"value":null,"rationale":"","sources":[]},
     "dominated-front": {"value":null,"rationale":"","sources":[]},
@@ -574,7 +574,7 @@
     "self-interest-moral": {"value":-2,"rationale":"Harnack lists selfishness among three enemies Jesus commands to be destroyed, saying \"These three enemies are mammon, care, and selfishness,\" and calls for self-denial.","sources":["s3"]},
     "self-ownership": {"value":null,"rationale":"","sources":[]},
     "self-reliance-over-aid": {"value":null,"rationale":"","sources":[]},
-    "separate-church-state": {"value":1,"rationale":"Harnack writes that Christ's words forbid all direct and formal interference of religion in worldly affairs and rule out a political theocracy, though he does not discuss state institutions.","sources":["s3"]},
+    "separate-church-state": {"value":0,"sources":["s3"],"rationale":"Harnack's text leans both ways on strict separation: Christ's words forbid direct and formal interference of religion in worldly affairs, yet the connexion with the State must not be violently severed."},
     "separated-powers": {"value":null,"rationale":"","sources":[]},
     "settler-state-colonial": {"value":null,"rationale":"","sources":[]},
     "sex-ed-in-schools": {"value":null,"rationale":"","sources":[]},
@@ -658,7 +658,7 @@
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
     "voter-id": {"value":null,"rationale":"","sources":[]},
     "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
-    "war-builds-character": {"value":-2,"rationale":"Merrill names \"the really terrible evils of our time — war, wage slavery\" and so treats war as an evil, not a source of national character.","sources":["s7"]},
+    "war-builds-character": {"value":-1,"sources":["s7"],"rationale":"Merrill lists war among the really terrible evils of the time, which rejects war as an evil; he says nothing on whether war strengthens national character."},
     "war-by-public-vote": {"value":null,"rationale":"","sources":[]},
     "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
     "welfare-for-citizens": {"value":null,"rationale":"","sources":[]},
@@ -729,6 +729,16 @@
       "title": "What is Christianity? (Adolf Harnack, Saunders translation)",
       "url": "https://archive.org/details/whatischristiani00harnuoft",
       "note": "The founding lectures of Harnack's account of the essence of Christianity."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 25,
+      "changed": 3,
+      "nulled": 0
     }
   ]
 }
