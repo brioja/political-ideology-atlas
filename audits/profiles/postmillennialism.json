@@ -15,14 +15,6 @@
       "usedFor": "Definition of postmillennialism as progressive, gradualist and activist, contrasted with premillennialism's apolitical stance"
     },
     {
-      "id": "s2",
-      "kind": "reference",
-      "title": "Eschatology: Later progressive millennialism",
-      "author": "Encyclopaedia Britannica",
-      "url": "https://www.britannica.com/topic/eschatology/Later-progressive-millennialism",
-      "usedFor": "Progressive millennialism identified with postmillennialism; Social Gospel; postmillennial activist movements (Prohibition, suffrage)"
-    },
-    {
       "id": "s3",
       "kind": "reference",
       "title": "Premillennialism (Encyclopedia of Religion and Society entry)",
@@ -91,7 +83,7 @@
     "automate-paid-work": {"value":null,"sources":[],"rationale":""},
     "automation-leaves-most-without-work": {"value":null,"sources":[],"rationale":""},
     "avoid-deficit-stimulus": {"value":null,"sources":[],"rationale":""},
-    "ban-alcohol-sales": {"value":1,"rationale":"Postmillennial optimism in \"the activist Christian movements of the early 20th century (e.g., Prohibition and suffrage)\" is recorded in s2. Finney, a postmillennialist, \"took part\" in \"the temperance movement\" (s6). The sources tie the postmillennial reform to Prohibition, the legal sales ban, but don't state the ban in their own words, so +1.","sources":["s2","s6"]},
+    "ban-alcohol-sales": {"value":null,"sources":[],"rationale":""},
     "ban-cartels": {"value":null,"sources":[],"rationale":""},
     "ban-cattle-slaughter": {"value":null,"sources":[],"rationale":""},
     "ban-extremist-parties": {"value":null,"sources":[],"rationale":""},
@@ -148,7 +140,7 @@
     "cooperative-communities": {"value":null,"sources":[],"rationale":""},
     "corporate-influence": {"value":null,"sources":[],"rationale":""},
     "corporatist-bargaining": {"value":null,"sources":[],"rationale":""},
-    "correct-racial-injustice": {"value":2,"rationale":"Finney, a postmillennialist, held that \"immediate abolition of all forms of slavery\" was \"the duty of the slaveholders, the church, and the government\" (s6). He hoped \"that slavery could be combatted not only by the Church, but by the civil government as well\" (s6). The statement asks for active correction of racial injustice; Finney's stated position is the strongest form of it in the sources.","sources":["s6"]},
+    "correct-racial-injustice": {"value":1,"sources":["s6"],"rationale":"Finney's stated view is that ending slavery immediately was the duty of slaveholders, the church and government, and that the civil government should combat it. The passages address slavery only, not redress for historical racial injustice in general, so +1 rather than +2."},
     "country-wealth-only-from-land": {"value":null,"sources":[],"rationale":""},
     "courts-bound-by-majority": {"value":null,"sources":[],"rationale":""},
     "creationism-in-schools": {"value":null,"sources":[],"rationale":""},
@@ -261,7 +253,7 @@
     "government-encourage-intercultural-contact": {"value":null,"sources":[],"rationale":""},
     "government-nudges": {"value":null,"sources":[],"rationale":""},
     "government-production-fills-gaps": {"value":null,"sources":[],"rationale":""},
-    "gradual-change": {"value":1,"rationale":"Postmillennialism \"tends to be progressive and gradualist\" (s1). Edwards, the view's first American articulator, held that \"this great work of God will be gradually wrought, though very swiftly, yet gradually\" (s5). Against this, Finney, a postmillennialist, demanded \"immediate abolition of all forms of slavery\" (s6), so the sources conflict on speed and the value is +1, not +2.","sources":["s1","s5","s6"]},
+    "gradual-change": {"value":0,"sources":["s1","s6"],"rationale":"One reference work describes postmillennialism as gradualist, while Finney, a postmillennialist, demanded immediate abolition of slavery. The sources lean opposite ways on pace of reform, so this is a documented middle, 0."},
     "harassment-claims-court-access": {"value":null,"sources":[],"rationale":""},
     "harm-principle": {"value":null,"sources":[],"rationale":""},
     "head-commands-forces": {"value":null,"sources":[],"rationale":""},
@@ -360,7 +352,7 @@
     "money-backed-by-precious-metals": {"value":null,"sources":[],"rationale":""},
     "moral-incentives": {"value":null,"sources":[],"rationale":""},
     "morality-needs-religion": {"value":null,"sources":[],"rationale":""},
-    "more-religion-public": {"value":1,"rationale":"The millennium \"will be ushered in by the divinely aided efforts of the church\" (s5). Postmillennialists \"are intent on social activism and see it as their Christian duty to work to\" bring in the Kingdom (s3). The sources show church-led activity shaping society, which bears on religion in public life; they don't state a view on the state's role in religion, so +1 only.","sources":["s5","s3"]},
+    "more-religion-public": {"value":2,"sources":["s5","s3"],"rationale":"The sources say the millennium comes through the church's own efforts, and that social activism to bring in the Kingdom is postmillennialists' Christian duty; religion is thus the driving force of public reform. The statement is central to the view and stated forcefully, so +2; the sources say nothing on the state's role, which the statement doesn't ask about."},
     "multipolar-world": {"value":null,"sources":[],"rationale":""},
     "municipal-businesses-mixed-economy": {"value":null,"sources":[],"rationale":""},
     "municipal-property": {"value":null,"sources":[],"rationale":""},
@@ -738,6 +730,16 @@
           "where": "entry Postmillennialism"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 1,
+      "changed": 3,
+      "nulled": 1
     }
   ]
 }
