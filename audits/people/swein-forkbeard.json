@@ -84,7 +84,7 @@
     }
   ],
   "answers": {
-    "abolish-armed-forces": {"value":-2,"rationale":"Sweyn raised and personally led fleets and armies for repeated campaigns, including the expedition that took England in 1013.","sources":["s1","s6"]},
+    "abolish-armed-forces": {"value":-2,"sources":["s6","s1"],"rationale":"The DBL has Sweyn leading expeditions in 994 and 1013, the latter aimed at England's conquest, and the Chronicle has him going south with all his forces. Its article treats whether he organised the Danish naval levy as an open question, so 'raised' is dropped."},
     "abolish-central-banks": {"value":null,"rationale":"","sources":[]},
     "abolish-division-of-labor": {"value":null,"rationale":"","sources":[]},
     "abolish-hereditary-privilege": {"value":-1,"rationale":"Sweyn placed his son Harald at the head of Denmark's government. The Encomium records Harald subsequently treating that authority as an inheritance his father had granted him.","sources":["s7","s8"]},
@@ -141,7 +141,7 @@
     "change-traditions-that-no-longer-suit": {"value":null,"rationale":"","sources":[]},
     "character-from-environment": {"value":null,"rationale":"","sources":[]},
     "charity-over-state-aid": {"value":null,"rationale":"","sources":[]},
-    "church-by-bishops": {"value":1,"rationale":"Sweyn removed bishops appointed by Hamburg–Bremen and brought in English missionary bishops to direct the work of the Danish church.","sources":["s5"]},
+    "church-by-bishops": {"value":1,"sources":["s5"],"rationale":"The museum says Sweyn threw out the bishops the German archbishopric had appointed and began recruiting new English bishops. It describes the mission bishops before his time as the ones who led the mission in Denmark."},
     "citizens-assembly": {"value":null,"rationale":"","sources":[]},
     "citizenship-by-descent": {"value":null,"rationale":"","sources":[]},
     "civil-disobedience-accept-penalty": {"value":null,"rationale":"","sources":[]},
@@ -220,7 +220,7 @@
     "domination-women-nature": {"value":null,"rationale":"","sources":[]},
     "drastic-climate-action": {"value":null,"rationale":"","sources":[]},
     "duties-before-rights": {"value":null,"rationale":"","sources":[]},
-    "dynastic-succession": {"value":1,"rationale":"Before leaving to conquer England, Sweyn entrusted the government of Denmark to his son Harald and assigned troops and senior advisers to support him.","sources":["s7"]},
+    "dynastic-succession": {"value":1,"sources":["s7"],"rationale":"The Encomium says that before leaving for England Sweyn placed his younger son over the whole kingdom's rule, with a military force and a few leading men to advise the boy. It does not name the son."},
     "economic-freedom": {"value":null,"rationale":"","sources":[]},
     "economic-self-sufficiency": {"value":null,"rationale":"","sources":[]},
     "economy-in-majority-hands": {"value":null,"rationale":"","sources":[]},
@@ -403,7 +403,7 @@
     "nature-as-capital": {"value":null,"rationale":"","sources":[]},
     "nature-intrinsic-value": {"value":null,"rationale":"","sources":[]},
     "negative-income-tax": {"value":null,"rationale":"","sources":[]},
-    "never-kill-self-defence": {"value":-1,"rationale":"John of Worcester records that Sweyn gave explicit orders for his troops to kill inhabitants of English villages during the 1013 invasion.","sources":["s9"]},
+    "never-kill-self-defence": {"value":-1,"sources":["s9"],"rationale":"John of Worcester records Sweyn's order to his troops in the 1013 invasion to slay without mercy all the men who fell into their hands, a killing ordered in a war of conquest."},
     "night-watchman-state": {"value":-1,"rationale":"Sweyn used the powers of the Danish crown to oversee missionary appointments and founded a monastery dedicated to the Holy Trinity.","sources":["s5","s8"]},
     "no-bailouts": {"value":null,"rationale":"","sources":[]},
     "no-business-privileges": {"value":null,"rationale":"","sources":[]},
@@ -553,7 +553,7 @@
     "results-over-ideology": {"value":null,"rationale":"","sources":[]},
     "return-lost-territory": {"value":1,"rationale":"Sweyn renewed the Danish claim to Norway after Danish control there was lost in the fighting that preceded Olaf Tryggvason's rule. His victory over Olaf at Svold restored Danish overlordship.","sources":["s6","s10"]},
     "return-to-foraging": {"value":null,"rationale":"","sources":[]},
-    "return-to-pre-conversion-religion": {"value":-1,"rationale":"After succeeding Denmark's first Christian king, Sweyn recruited bishops to continue the Christian mission and founded a monastery dedicated to the Holy Trinity.","sources":["s5","s8"]},
+    "return-to-pre-conversion-religion": {"value":null,"sources":[],"rationale":""},
     "reunify-divided-nation": {"value":null,"rationale":"","sources":[]},
     "revive-national-language": {"value":null,"rationale":"","sources":[]},
     "revolution-legitimate": {"value":null,"rationale":"","sources":[]},
@@ -601,7 +601,7 @@
     "socialism-one-country": {"value":null,"rationale":"","sources":[]},
     "socialized-care": {"value":null,"rationale":"","sources":[]},
     "socialized-markets": {"value":null,"rationale":"","sources":[]},
-    "soldiers-refuse-war": {"value":-1,"rationale":"Sweyn personally led his armed forces into England and gave orders for their service in his war of conquest, including placing his son in charge of the fleet and hostages.","sources":["s1","s6"]},
+    "soldiers-refuse-war": {"value":null,"sources":[],"rationale":""},
     "sovereign-above-law": {"value":null,"rationale":"","sources":[]},
     "sovereign-debt-cancellation": {"value":null,"rationale":"","sources":[]},
     "soviet-state-capitalist": {"value":null,"rationale":"","sources":[]},
@@ -695,6 +695,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-11",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 17,
+      "changed": 4,
+      "nulled": 2
     }
   ],
   "passes": [
