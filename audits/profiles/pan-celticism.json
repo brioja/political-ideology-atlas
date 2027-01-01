@@ -15,22 +15,6 @@
       "author": "Celtic Association, Dublin",
       "url": "https://archive.org/stream/celtiapancelticm01celtuoft/celtiapancelticm01celtuoft_djvu.txt",
       "usedFor": "The Celtic Association's magazine, 1901-1908: its statement of aims in Vol I No 1 (1 Jan 1901) and No 2 (1 Feb 1901), and its account of the movement's basis; the only source on the 1901-1908 Celtic Association phase."
-    },
-    {
-      "id": "s6",
-      "kind": "program",
-      "title": "Carn Issue Celebrates Fiftieth Anniversary of League",
-      "author": "Carn (Celtic League publication)",
-      "url": "https://abp.bzh/22892",
-      "usedFor": "The Celtic League's stated fundamental aim: to support, through peaceful means, the struggle of the Celtic Nations, for political, cultural, social and economic freedom."
-    },
-    {
-      "id": "s7",
-      "kind": "secondary",
-      "title": "Fifty Years Of Campaigning For The Rights Of The Celtic Nations",
-      "author": "General Secretary of the Celtic League (speech to the 50th AGM)",
-      "url": "https://abp.bzh/23837",
-      "usedFor": "The League's own account of its aims over fifty years, repeating the fundamental aim through peaceful means."
     }
   ],
   "answers": {
@@ -401,7 +385,7 @@
     "political-borders-follow-ecosystems": {"value":null,"rationale":"","sources":[]},
     "political-decisions-consensus": {"value":null,"rationale":"","sources":[]},
     "political-elite-corrupt": {"value":null,"rationale":"","sources":[]},
-    "political-violence-legitimate": {"value":-1,"rationale":"The Celtic League's stated fundamental aim is \"to support, through peaceful means, the struggle of the Celtic Nations\" (Carn editorial, abp.bzh/22892; repeated in the 50th-AGM speech, abp.bzh/23837). This fixes the League's own means only, not a view on violence in general, so -1 rather than -2.","sources":["s6","s7"]},
+    "political-violence-legitimate": {"value":null,"sources":[],"rationale":""},
     "politics-spiritual-struggle": {"value":null,"rationale":"","sources":[]},
     "pollution-taxes": {"value":null,"rationale":"","sources":[]},
     "pollution-tort-liability": {"value":null,"rationale":"","sources":[]},
@@ -664,6 +648,14 @@
       "kind": "nulling",
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
+      "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 1,
+      "changed": 0,
       "nulled": 1
     }
   ],
