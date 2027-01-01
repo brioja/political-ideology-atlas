@@ -221,7 +221,7 @@
     "gender-equality-agencies": {"value":null,"sources":[],"rationale":""},
     "gender-identity-recognition": {"value":null,"sources":[],"rationale":""},
     "gender-parity-bodies": {"value":null,"sources":[],"rationale":""},
-    "gender-social-construct": {"value":0,"rationale":"A documented split. Oxford's entry equates gender with sex: \"This involves an equation of gender and sex.\", which leans against gender being a social construct. Witt calls gender \"a pervasive and fundamental social position that unifies and determines all our other social positions\", which leans toward it. The two sources point opposite ways, so 0.","sources":["s1","s3"]},
+    "gender-social-construct": {"value":0,"sources":["s1","s3"],"rationale":"The dictionary definition says males' and females' natures are determined biologically rather than culturally, leaning against gender being primarily a social construct. Witt calls gender a pervasive and fundamental social position, leaning the other way. The two sources split, so 0."},
     "gendered-self-government": {"value":null,"sources":[],"rationale":""},
     "generational-constitutional-review": {"value":null,"sources":[],"rationale":""},
     "gm-crops": {"value":null,"sources":[],"rationale":""},
@@ -354,7 +354,7 @@
     "no-denominational-politics": {"value":null,"sources":[],"rationale":""},
     "no-duty-to-obey": {"value":null,"sources":[],"rationale":""},
     "no-fault-divorce": {"value":null,"sources":[],"rationale":""},
-    "no-fixed-category-of-women": {"value":-1,"rationale":"Witt says \"Kind essentialism expresses the powerful political idea that I share something in common with all other women, and provides a basis for political solidarity.\" Her defended form is the individual one, but she presents the fixed-kind idea of commonality among women as politically valuable, which leans against dropping a single fixed definition of women. The sources do not address feminist politics directly, so this is a lean, not a strong position.","sources":["s3"]},
+    "no-fixed-category-of-women": {"value":-1,"sources":["s3"],"rationale":"Witt calls the fixed kind idea of commonality among women a powerful political idea that provides a basis for political solidarity. She also says the exclusion argument against kind essentialism does not establish its conclusion. Both lean against the statement, though neither addresses feminist politics as such."},
     "no-foreign-bases": {"value":null,"sources":[],"rationale":""},
     "no-land-for-peace": {"value":null,"sources":[],"rationale":""},
     "no-nuclear-weapons-on-territory": {"value":null,"sources":[],"rationale":""},
@@ -692,6 +692,16 @@
           "how": "read; lists an archive.org lending copy (metaphysicsofgen0000witt), not opened, so no text was read"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 1,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
