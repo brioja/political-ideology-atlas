@@ -460,7 +460,7 @@
     "price-stability-first": {"value":null,"sources":[],"rationale":""},
     "priority-to-poor": {"value":null,"sources":[],"rationale":""},
     "private-courts-defense": {"value":null,"sources":[],"rationale":""},
-    "production-for-use": {"value":1,"rationale":"The SEP says capitalist production is \"as driven by a remorseless pursuit of profit\", and the Gotha Critique's higher phase is \"From each according to his ability, to each according to his needs!\", so the sources set need against profit, though they do not state the production rule in these words.","sources":["s2","s5"]},
+    "production-for-use": {"value":null,"sources":[],"rationale":""},
     "profit-exploitation": {"value":2,"rationale":"The SEP reports Marx's account of capitalism as based on \"the extraction of surplus value from the exploited proletariat\", and the Manifesto says \"It creates capital, i.e., that kind of property which exploits\" wage-labour.","sources":["s5","s7"]},
     "prohibit-child-medical-transition": {"value":null,"sources":[],"rationale":""},
     "promote-democracy-abroad": {"value":null,"sources":[],"rationale":""},
@@ -639,7 +639,7 @@
     "unions-good": {"value":2,"rationale":"The Manifesto says \"The real fruit of their battles lies, not in the immediate result, but in the ever expanding union of the workers.\", so it treats workers' unions as beneficial to them.","sources":["s4"]},
     "unions-run-economy": {"value":null,"sources":[],"rationale":""},
     "universal-healthcare": {"value":null,"sources":[],"rationale":""},
-    "universal-morality": {"value":-2,"rationale":"The Manifesto says \"The Communist revolution is the most radical rupture with traditional property relations; no wonder that its development involved the most radical rupture with traditional ideas.\"","sources":["s7"]},
+    "universal-morality": {"value":-2,"sources":["s7"],"rationale":"The Manifesto says that moral and other ideas are the outgrowth of bourgeois conditions of production, and that the common general ideas of past ages cannot vanish until class antagonisms disappear, so it treats moral ideas as class-bound and not permanent."},
     "universal-suffrage": {"value":null,"sources":[],"rationale":""},
     "unjust-law-not-binding": {"value":null,"sources":[],"rationale":""},
     "unlimited-reelection": {"value":null,"sources":[],"rationale":""},
@@ -669,7 +669,7 @@
     "work-centre-of-life": {"value":null,"sources":[],"rationale":""},
     "work-for-welfare": {"value":null,"sources":[],"rationale":""},
     "worker-farmer-alliance": {"value":null,"sources":[],"rationale":""},
-    "worker-ownership": {"value":1,"rationale":"The Manifesto says \"When, therefore, capital is converted into common property, into the property of all members of society\", which is collective ownership, though not specifically by the workers of each business.","sources":["s7"]},
+    "worker-ownership": {"value":1,"sources":["s2"],"rationale":"The Critique of the Gotha Programme describes a co-operative society based on common ownership of the means of production, and says that if the conditions of production are the co-operative property of the workers themselves, the distribution of consumption goods follows from that. This supports worker collective ownership of the means of production, not only common property of society at large."},
     "workers-anti-imperialist-capitalist-alliance": {"value":null,"sources":[],"rationale":""},
     "workers-councils": {"value":null,"sources":[],"rationale":""},
     "workers-nation": {"value":-2,"rationale":"The Manifesto says \"The working men have no country.\", so it does not put national solidarity ahead of international class solidarity.","sources":["s7"]},
@@ -740,5 +740,15 @@
       ]
     }
   ],
-  "notes": "Marx and Engels's concept is analytical as well as normative: the communist mode (lower and higher phases, abolition of classes, wage labour and private property) is the part that answers statements about what society should be. Answers draw on the Manifesto, Gotha Critique and German Ideology, which name the mode of production; the SEP and Tőkei supply the scholarly account. Karl Marx is not listed as key figure because the marxism entry reserves him (audits/namesakes.json); keyWorks lists Capital, tied by Tőkei's quotes. Many statements are about later movements, other doctrines or unrelated policy, and are left null. Searched: marxists.org pages of the Manifesto (ch01, ch02), Gotha Critique (ch01, ch04), German Ideology (ch01d), 1859 Preface; SEP 'Karl Marx'; Tőkei Essays (archive.org). Not opened: Engels's Anti-Dühring and Socialism: Utopian and Scientific as sources (not cited), Capital's text."
+  "notes": "Marx and Engels's concept is analytical as well as normative: the communist mode (lower and higher phases, abolition of classes, wage labour and private property) is the part that answers statements about what society should be. Answers draw on the Manifesto, Gotha Critique and German Ideology, which name the mode of production; the SEP and Tőkei supply the scholarly account. Karl Marx is not listed as key figure because the marxism entry reserves him (audits/namesakes.json); keyWorks lists Capital, tied by Tőkei's quotes. Many statements are about later movements, other doctrines or unrelated policy, and are left null. Searched: marxists.org pages of the Manifesto (ch01, ch02), Gotha Critique (ch01, ch04), German Ideology (ch01d), 1859 Preface; SEP 'Karl Marx'; Tőkei Essays (archive.org). Not opened: Engels's Anti-Dühring and Socialism: Utopian and Scientific as sources (not cited), Capital's text.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 43,
+      "changed": 2,
+      "nulled": 1
+    }
+  ]
 }
