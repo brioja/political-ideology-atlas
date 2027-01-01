@@ -62,7 +62,7 @@
     "armed-group-creates-revolution": {"value":null,"sources":[],"rationale":""},
     "armed-resistance-to-occupation": {"value":null,"sources":[],"rationale":""},
     "arms-reduction": {"value":null,"sources":[],"rationale":""},
-    "assimilate-immigrants": {"value":-1,"rationale":"The Sue essay in the anthology (s2) says “the melting pot is a myth that promises unconditional acceptance once full assimilation and acculturation occur,” which rejects the assimilation ideal as a promise of acceptance but does not state a position on mandatory replacement of immigrants' cultures, so the answer is -1.","sources":["s2"]},
+    "assimilate-immigrants": {"value":-1,"sources":["s2"],"rationale":"The anthology's definition of cultural racism names the imposition of one group's cultural heritage on racial and ethnic minority groups as part of that racism, which leans against requiring immigrants to give up their culture. The melting-pot passage says assimilation's promise of acceptance is a myth, which is not a view on whether immigrants should assimilate."},
     "assisted-dying": {"value":null,"sources":[],"rationale":""},
     "automate-paid-work": {"value":null,"sources":[],"rationale":""},
     "automation-leaves-most-without-work": {"value":null,"sources":[],"rationale":""},
@@ -242,7 +242,7 @@
     "harm-principle": {"value":null,"sources":[],"rationale":""},
     "head-commands-forces": {"value":null,"sources":[],"rationale":""},
     "head-of-state-dissolves-parliament": {"value":null,"sources":[],"rationale":""},
-    "hereditarian-race": {"value":-1,"rationale":"The book's epigraph says “Race is a social concept, not a scientific one.” Wander, Martin and Nakayama (s2, pp.52–53) describe a claim of “biological inferiority” as one that “Defenders of slavery and colonialism” made to justify domination. The book does not address average ability differences directly, so the answer is -1.","sources":["s2"]},
+    "hereditarian-race": {"value":null,"sources":[],"rationale":""},
     "heritable-defect-limits": {"value":null,"sources":[],"rationale":""},
     "historical-land-claim": {"value":null,"sources":[],"rationale":""},
     "history-own-civilization": {"value":null,"sources":[],"rationale":""},
@@ -266,7 +266,7 @@
     "indigenous-political-leadership": {"value":null,"sources":[],"rationale":""},
     "indirect-election": {"value":null,"sources":[],"rationale":""},
     "individual-pension-accounts": {"value":null,"sources":[],"rationale":""},
-    "individual-rights-only": {"value":-1,"rationale":"Lipsitz's essay (s2, p.108 onward) refers to “The group rights of not-wealthy people or of people older than their classmates” and says that liberal individualism “serves as a cover for coordinated collective group interests.” The book treats group interests as real, but it does not directly address whether groups hold rights, so the answer is -1.","sources":["s2"]},
+    "individual-rights-only": {"value":null,"sources":[],"rationale":""},
     "industrial-civilization-disaster": {"value":null,"sources":[],"rationale":""},
     "industrial-unions": {"value":null,"sources":[],"rationale":""},
     "informal-organisation": {"value":null,"sources":[],"rationale":""},
@@ -391,7 +391,7 @@
     "party-controls-media": {"value":null,"sources":[],"rationale":""},
     "party-discipline-binding": {"value":null,"sources":[],"rationale":""},
     "party-own-road": {"value":null,"sources":[],"rationale":""},
-    "patriarchy-structural": {"value":1,"rationale":"McIntosh, drawing the parallel that organises her essay, refers to \"systemic, unearned male advantage and conferred dominance,\" a premise she treats as established rather than as the concept's main claim.","sources":["s1"]},
+    "patriarchy-structural": {"value":null,"sources":[],"rationale":""},
     "patriotic-education": {"value":null,"sources":[],"rationale":""},
     "patriotism-serves-workers": {"value":null,"sources":[],"rationale":""},
     "pay-for-effort": {"value":null,"sources":[],"rationale":""},
@@ -412,7 +412,7 @@
     "population-causes-poverty": {"value":null,"sources":[],"rationale":""},
     "population-transfer": {"value":null,"sources":[],"rationale":""},
     "positive-liberty": {"value":null,"sources":[],"rationale":""},
-    "power-shapes-accepted-knowledge": {"value":1,"rationale":"Wander, Martin and Nakayama (s2, pp.52–53) write that “search on racial categories supported these efforts,” meaning European expansion and the subjugation of nonwhite peoples, and describe racial research as shaped by those aims. The passage is about one case, so the answer is +1.","sources":["s2"]},
+    "power-shapes-accepted-knowledge": {"value":1,"sources":["s1","s2"],"rationale":"McIntosh says the silences and denials surrounding privilege are the key political tool, and that keeping people unaware props up those in power, which is a general claim that dominant interests shape what is accepted. Wander, Martin and Nakayama add one case in which research on racial categories supported colonial expansion."},
     "power-sharing-divided-societies": {"value":null,"sources":[],"rationale":""},
     "precautionary-principle": {"value":null,"sources":[],"rationale":""},
     "premarital-sex": {"value":null,"sources":[],"rationale":""},
@@ -779,6 +779,16 @@
           "where": "file line 462"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 11,
+      "changed": 2,
+      "nulled": 3
     }
   ]
 }
