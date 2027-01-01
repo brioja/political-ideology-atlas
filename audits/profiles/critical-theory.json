@@ -410,7 +410,7 @@
     "in-work-tax-credits": {"value":null,"rationale":"","sources":[]},
     "income-for-work-not-ownership": {"value":null,"rationale":"","sources":[]},
     "independence-needs-economic-change": {"value":null,"rationale":"","sources":[]},
-    "independent-nuclear-deterrent": {"value":-1,"rationale":"Marcuse writes that \"the deterrent also serves to deter efforts to eliminate the need for the deterrent\", and warns that preparation for total nuclear war \"may turn into its realization\".","sources":["s7"]},
+    "independent-nuclear-deterrent": {"value":null,"sources":[],"rationale":""},
     "independent-unions": {"value":null,"rationale":"","sources":[]},
     "indigenous-internal-justice": {"value":null,"rationale":"","sources":[]},
     "indigenous-land-authority": {"value":null,"rationale":"","sources":[]},
@@ -563,7 +563,7 @@
     "population-causes-poverty": {"value":null,"rationale":"","sources":[]},
     "population-transfer": {"value":null,"rationale":"","sources":[]},
     "positive-liberty": {"value":1,"rationale":"Marcuse writes that \"all existence that spends itself in procuring the prerequisites of existence is thus an 'untrue' and unfree existence\", and that \"If truth presupposes freedom from toil\", so freedom is tied to the material conditions that free people from procuring necessities.","sources":["s7"]},
-    "power-shapes-accepted-knowledge": {"value":1,"rationale":"Critical theory rejects naive impartiality of knowledge: Horkheimer holds that facts are socially preformed and knowledge is embedded in social process, and ideology critique holds that beliefs are shaped by the social conditions they emerge under and stabilise relations of domination. The sources speak of social conditions and domination rather than naming the interests of those in power for all knowledge, so the agreement is moderate.","sources":["s1","s2"]},
+    "power-shapes-accepted-knowledge": {"value":1,"sources":["s9","s2"],"rationale":"Horkheimer says bourgeois thought's science and religious and secular ideologies serve industry and social domination, and the IEP says the facts we perceive are socially preformed by history and society. These support agreement that dominant social interests shape what counts as knowledge."},
     "power-sharing-divided-societies": {"value":null,"rationale":"","sources":[]},
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
@@ -667,7 +667,7 @@
     "rule-by-example": {"value":null,"rationale":"","sources":[]},
     "ruling-class-consent": {"value":1,"rationale":"Marcuse writes that advanced industrial society \"tends to be totalitarian\" through \"a non-terroristic economic-technical coordination which operates through the manipulation of needs by vested interests\", so domination works through manipulation rather than force.","sources":["s7"]},
     "rural-life-healthier": {"value":null,"rationale":"","sources":[]},
-    "sacred-nation": {"value":-2,"rationale":"Eclipse of Reason calls nationalism a substitute religion and rejects the nation as an object of faith: \"At the end of the modern age the nation has set itself up as the universal idol in place of the Most High.\"","sources":["s11"]},
+    "sacred-nation": {"value":-2,"sources":["s11"],"rationale":"The Critique of Instrumental Reason text says that at the end of the modern age the nation has set itself up as the universal idol in place of the Most High, and calls nationalism a superstition proper to the nation."},
     "sacred-ruler": {"value":null,"rationale":"","sources":[]},
     "sacrifice-heritage": {"value":null,"rationale":"","sources":[]},
     "same-sex-marriage": {"value":null,"rationale":"","sources":[]},
@@ -732,7 +732,7 @@
     "tax-inheritance": {"value":null,"rationale":"","sources":[]},
     "tax-the-wealthy": {"value":null,"rationale":"","sources":[]},
     "taxation-theft": {"value":null,"rationale":"","sources":[]},
-    "tech-solves-problems": {"value":-1,"rationale":"Horkheimer's postscript describes Marcuse's thesis \"that technological rationality has been transformed into a kind of domination\", which does not support the claim that technology will solve most of humanity's problems.","sources":["s9"]},
+    "tech-solves-problems": {"value":0,"sources":["s7","s9"],"rationale":"Marcuse says technical progress would transcend the realm of necessity once automation meets vital needs, but that present technology serves domination; the two passages lean opposite ways on whether technology will solve humanity's problems."},
     "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
     "technology-design-reflects-political-interests": {"value":1,"rationale":"Marcuse treats technology as a social process, 'a mode of organization and perpetuating (or changing) social relationships ... an instrument for control and domination', directed by social groups; Habermas's critique of technocratic ideology is in the same vein. The sources speak of use and organisation more than of design as such.","sources":["s5","s1"]},
     "term-limits": {"value":null,"rationale":"","sources":[]},
@@ -753,7 +753,7 @@
     "unions-good": {"value":null,"rationale":"","sources":[]},
     "unions-run-economy": {"value":null,"rationale":"","sources":[]},
     "universal-healthcare": {"value":null,"rationale":"","sources":[]},
-    "universal-morality": {"value":-1,"rationale":"Horkheimer dismisses doctrines that profess an absolute morality as resting on a \"simplistic psychology\", and says materialism holds instead that \"all men strive for happiness\", so no morality is held to be universal in an absolute sense.","sources":["s9"]},
+    "universal-morality": {"value":null,"sources":[],"rationale":""},
     "unjust-law-not-binding": {"value":null,"rationale":"","sources":[]},
     "unlimited-reelection": {"value":null,"rationale":"","sources":[]},
     "unpaid-domestic-work-exploitation": {"value":null,"rationale":"","sources":[]},
@@ -819,6 +819,16 @@
       "title": "Critical theory, Encyclopaedia Britannica",
       "url": "https://www.britannica.com/topic/critical-theory",
       "note": "A short reference definition of critical theory and its influence."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 32,
+      "changed": 3,
+      "nulled": 2
     }
   ]
 }
