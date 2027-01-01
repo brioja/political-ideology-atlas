@@ -155,7 +155,7 @@
     "courts-bound-by-majority": {"value":null,"sources":[],"rationale":""},
     "creationism-in-schools": {"value":null,"sources":[],"rationale":""},
     "criminalize-genocide-denial": {"value":null,"sources":[],"rationale":""},
-    "criminalize-homosexuality": {"value":-2,"rationale":"Verso says NOW embraced \"the rights of lesbians\", and that lesbians still face \"cultural and legal efforts to isolate and discredit their lives\", so the sources oppose legal persecution of same-sex relations.","sources":["s1"]},
+    "criminalize-homosexuality": {"value":null,"sources":[],"rationale":""},
     "culture-before-state": {"value":null,"sources":[],"rationale":""},
     "cultures-equal-different": {"value":null,"sources":[],"rationale":""},
     "customary-chiefs-lawmaking": {"value":null,"sources":[],"rationale":""},
@@ -429,7 +429,7 @@
     "personal-possessions-private": {"value":null,"sources":[],"rationale":""},
     "physical-labour-duty": {"value":null,"sources":[],"rationale":""},
     "political-borders-follow-ecosystems": {"value":null,"sources":[],"rationale":""},
-    "political-decisions-consensus": {"value":1,"rationale":"The scholarly account says the movement romanticised participatory democracy and the need for consensus, and Freeman reports that no body had power over group decisions or ideas.","sources":["s1","s2"]},
+    "political-decisions-consensus": {"value":1,"sources":["s1"],"rationale":"The scholarly account says the movement inherited from the late New Left a romanticised view of the need for consensus. Freeman's passage on coordinating committees concerns their lack of power over group activities, not consensus, so it is dropped."},
     "political-elite-corrupt": {"value":null,"sources":[],"rationale":""},
     "political-violence-legitimate": {"value":null,"sources":[],"rationale":""},
     "politics-spiritual-struggle": {"value":null,"sources":[],"rationale":""},
@@ -442,7 +442,7 @@
     "power-shapes-accepted-knowledge": {"value":1,"rationale":"Redstockings says \"We cannot rely on existing ideologies as they are all products of male supremacist culture\", so accepted ideas are shaped by those who hold power.","sources":["s3"]},
     "power-sharing-divided-societies": {"value":null,"sources":[],"rationale":""},
     "precautionary-principle": {"value":null,"sources":[],"rationale":""},
-    "premarital-sex": {"value":1,"rationale":"Verso says the movement rejected the \"constrained chastity\" of the 1950s and that \"New contraceptives increased women\" sexual freedom, though it also warns of sexual exploitation.","sources":["s1"]},
+    "premarital-sex": {"value":0,"sources":["s1"],"rationale":"The scholarly account says new contraceptives increased women's sexual freedom, but that the sexual revolution also created new opportunities for sexual exploitation and that some women saw it as male-defined. The passages lean both ways on the statement."},
     "preserve-contested-monuments": {"value":null,"sources":[],"rationale":""},
     "preserve-national-culture": {"value":null,"sources":[],"rationale":""},
     "press-owned-by-wealth": {"value":null,"sources":[],"rationale":""},
@@ -619,7 +619,7 @@
     "totalitarianisms-equivalent": {"value":null,"sources":[],"rationale":""},
     "trade-labor-env-standards": {"value":null,"sources":[],"rationale":""},
     "trade-surplus": {"value":null,"sources":[],"rationale":""},
-    "traditional-family": {"value":-1,"rationale":"Freeman's egalitarian ethic ends the sex roles on which the traditional family rests, and the scholarship reports the movement's critiques of marriage, motherhood and the nuclear family.","sources":["s2","s1"]},
+    "traditional-family": {"value":-1,"sources":["s1","s2"],"rationale":"The scholarly account reports the movement's critiques of marriage and motherhood as institutions, and Freeman says marriage as the joining of two halves will no longer be the norm. Both disagree with the statement, though without the explicit, forceful rejection that would justify -2."},
     "treaties-binding": {"value":null,"sources":[],"rationale":""},
     "troops-home-from-abroad": {"value":null,"sources":[],"rationale":""},
     "turn-back-illegal-migrants": {"value":null,"sources":[],"rationale":""},
@@ -650,13 +650,13 @@
     "widespread-small-property": {"value":null,"sources":[],"rationale":""},
     "wife-divorce-without-consent": {"value":null,"sources":[],"rationale":""},
     "withdraw-from-politics": {"value":null,"sources":[],"rationale":""},
-    "women-distinct-values": {"value":0,"rationale":"Verso records a split: early writers \"emphasized the fundamental similarity of the sexes\", while later Carol Gilligan \"argued that women possess a distinct morality\".","sources":["s1"]},
-    "women-equality-needs-economic-change": {"value":0,"rationale":"Verso records that \"others argued that patriarchy and capitalism both oppressed women\", while Redstockings says \"All other forms of exploitation and oppression (racism, capitalism, imperialism, etc.) are extensions of male supremacy\", so the sources split on whether economic change is needed.","sources":["s1","s3"]},
+    "women-distinct-values": {"value":null,"sources":[],"rationale":""},
+    "women-equality-needs-economic-change": {"value":0,"sources":["s1"],"rationale":"The scholarly account records socialist feminists who held that women's liberation would follow the overthrow of capitalism, and early radical feminists who held that women's oppression was the root of all systems of oppression. The two passages lean opposite ways on the statement."},
     "women-in-religious-leadership": {"value":null,"sources":[],"rationale":""},
     "women-must-cover": {"value":null,"sources":[],"rationale":""},
     "women-organise-apart-from-men": {"value":1,"rationale":"Women's liberation groups largely excluded men, a practice the scholarship ties to Black Power separatism and to men's dominance of mixed groups, while the Manifesto still calls on men to support the cause.","sources":["s2","s1","s3"]},
     "women-property-inheritance": {"value":null,"sources":[],"rationale":""},
-    "women-suffrage": {"value":2,"rationale":"The movement's premise is that women and men are constitutionally equal with the same capabilities, and it describes women's exclusion from lawmaking as part of their oppression.","sources":["s2","s3"]},
+    "women-suffrage": {"value":1,"sources":["s3","s2"],"rationale":"Redstockings says men have controlled political institutions and used that control to keep women in an inferior position, and Freeman says feminists won the vote hoping to make an equal place for women. Neither states that women should hold the same political rights as men, so the value is agreement, not strong agreement."},
     "work-centre-of-life": {"value":null,"sources":[],"rationale":""},
     "work-for-welfare": {"value":null,"sources":[],"rationale":""},
     "worker-farmer-alliance": {"value":null,"sources":[],"rationale":""},
@@ -791,6 +791,16 @@
           "where": "Redstockings Manifesto, section IV"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 22,
+      "changed": 5,
+      "nulled": 2
     }
   ]
 }
