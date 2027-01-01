@@ -245,7 +245,7 @@
     "government-production-fills-gaps": {"value":null,"sources":[],"rationale":""},
     "gradual-change": {"value":null,"sources":[],"rationale":""},
     "harassment-claims-court-access": {"value":null,"sources":[],"rationale":""},
-    "harm-principle": {"value":-2,"rationale":"Sabbath-breaking is punished as an offence against God's law, not only for harm to others. Benporat quotes Bownd: \"though not every breach of this commandement is to bee punished with death, yet the open and contemptuous breaking of it, doth deserve it\". Bownd's book calls such breaking a sin against the Commandments, and the sources record civil punishment for it.","sources":["s3"]},
+    "harm-principle": {"value":-1,"sources":["s3"],"rationale":"Bownd presents open Sabbath-breaking as a breach of the Commandments that deserves civil punishment, as other sins of that kind do. The sources speak to penalties for this one offence and do not state the harm principle itself, so the answer is -1, not -2."},
     "head-commands-forces": {"value":null,"sources":[],"rationale":""},
     "head-of-state-dissolves-parliament": {"value":null,"sources":[],"rationale":""},
     "hereditarian-race": {"value":null,"sources":[],"rationale":""},
@@ -586,7 +586,7 @@
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
     "state-promotes-atheism": {"value":null,"sources":[],"rationale":""},
     "state-strengthens-encirclement": {"value":null,"sources":[],"rationale":""},
-    "state-supports-good-ways-of-life": {"value":2,"rationale":"The sources describe the state enforcing a religious way of life, the weekly rest: \"Puritans sought to enforce Sunday observance through civil punishment instead of church discipline.\" Bownd asks magistrates to enact laws for \"the preservation of this rest\" with civil punishments.","sources":["s3"]},
+    "state-supports-good-ways-of-life": {"value":1,"sources":["s3"],"rationale":"Bownd asks magistrates to legislate to preserve the Sunday rest, with civil punishments, and Benporat says Puritans enforced Sunday observance through civil punishment. That is one religious observance, not a general principle about ways of life, so the answer is 1, not 2."},
     "state-withers-away": {"value":null,"sources":[],"rationale":""},
     "stay-neutral-between-blocs": {"value":null,"sources":[],"rationale":""},
     "strong-leader": {"value":null,"sources":[],"rationale":""},
@@ -727,5 +727,15 @@
       ]
     }
   ],
-  "notes": "Searched: defining sources s1-s5 and the Bownde full text (s5, OCR, old spelling, rough). Statements mostly outside the sources' scope are null. Bownd's OCR text is noisy; only quotes that check against the saved copy are used. Earle (Gutenberg 8659) does not use the term Sabbatarianism, so it is not a defining source and is listed only as further reading. The Westminster Confession (bpc.org) is not tied to the subject."
+  "notes": "Searched: defining sources s1-s5 and the Bownde full text (s5, OCR, old spelling, rough). Statements mostly outside the sources' scope are null. Bownd's OCR text is noisy; only quotes that check against the saved copy are used. Earle (Gutenberg 8659) does not use the term Sabbatarianism, so it is not a defining source and is listed only as further reading. The Westminster Confession (bpc.org) is not tied to the subject.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 3,
+      "changed": 2,
+      "nulled": 0
+    }
+  ]
 }
