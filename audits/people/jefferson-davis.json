@@ -32,15 +32,6 @@
       "library": "5205 Davis - Speeches of the Hon. Jefferson Davis, of Mississippi; delive.txt"
     },
     {
-      "id": "s3",
-      "kind": "primary",
-      "evidence": "action",
-      "title": "Voteview roll-call record of Jefferson Davis (US House and Senate, 1845-1861)",
-      "author": "Voteview, UCLA",
-      "url": "https://voteview.com/person/2393/jefferson-davis",
-      "usedFor": "His votes on bringing up the bill to acquire Cuba by negotiation"
-    },
-    {
       "id": "s4",
       "kind": "primary",
       "evidence": "words",
@@ -266,7 +257,7 @@
     "free-basic-services-for-all": {"value":null,"sources":[],"rationale":""},
     "free-economic-experiment": {"value":null,"sources":[],"rationale":""},
     "free-public-college": {"value":null,"sources":[],"rationale":""},
-    "free-trade": {"value":1,"rationale":"In the Rise and Fall Davis says the free trade established among the States \"has now become more valuable to the people\", a statement about trade within the Union rather than free trade in general.","sources":["s1"]},
+    "free-trade": {"value":1,"sources":["s2","s1"],"rationale":"Davis wrote that the closest commercial connexion with other countries 'can only bring to us benefits', and that the free trade among the States had become more valuable to the people."},
     "free-trade-promotes-peace": {"value":null,"sources":[],"rationale":""},
     "freedom-as-non-domination": {"value":null,"sources":[],"rationale":""},
     "freedom-is-self-government-of-desire": {"value":null,"sources":[],"rationale":""},
@@ -287,7 +278,7 @@
     "gradual-change": {"value":null,"sources":[],"rationale":""},
     "harassment-claims-court-access": {"value":null,"sources":[],"rationale":""},
     "harm-principle": {"value":null,"sources":[],"rationale":""},
-    "head-commands-forces": {"value":1,"rationale":"World History Encyclopedia reports that Davis, as Confederate president, was \"accused of interfering in military matters\", so his record shows him directing the army; the +1 is modest because the source reports critics' accusations rather than his stated view.","sources":["s6"]},
+    "head-commands-forces": {"value":1,"sources":["s6"],"rationale":"Davis appointed Robert E. Lee to lead the Army of Northern Virginia, and the two devised an offensive-defensive strategy; critics accused him of interfering in military matters."},
     "head-of-state-dissolves-parliament": {"value":null,"sources":[],"rationale":""},
     "hereditarian-race": {"value":1,"rationale":"Davis credited the nation's \"high civilization\" to keeping \"pure the Caucasian blood which flowed in their veins\", treating inherited blood as the cause of group capacity.","sources":["s2"]},
     "heritable-defect-limits": {"value":null,"sources":[],"rationale":""},
@@ -507,8 +498,8 @@
     "recall-officials": {"value":null,"sources":[],"rationale":""},
     "recallable-delegates": {"value":null,"sources":[],"rationale":""},
     "recognise-genocide": {"value":null,"sources":[],"rationale":""},
-    "recognize-territorial-claims-from-conquest": {"value":-1,"rationale":"Davis said the United States had \"conquered territory, but have asserted no title as the right of conquest,\" and that it obtained territory only fairly and peaceably.","sources":["s2"]},
-    "reduce-immigration": {"value":-1,"rationale":"In his 1858 speech Davis opposed proposals to exclude \"paupers and criminals\" from abroad and praised \"the blood of the foreign born\" in the nation's wars and public works, a position against tight restriction, though it addresses suffrage and naturalisation rather than immigration levels.","sources":["s2"]},
+    "recognize-territorial-claims-from-conquest": {"value":null,"sources":[],"rationale":""},
+    "reduce-immigration": {"value":-1,"sources":["s2"],"rationale":"Davis answered a demand to exclude paupers and criminals from abroad by asking who counts as a pauper, and praised the foreign born for their service in the nation's wars and public works; the passage is mainly about suffrage."},
     "refugee-return": {"value":null,"sources":[],"rationale":""},
     "refuse-lender-austerity": {"value":null,"sources":[],"rationale":""},
     "refuse-to-join-illegitimate-government": {"value":null,"sources":[],"rationale":""},
@@ -621,7 +612,7 @@
     "student-debt-relief": {"value":null,"sources":[],"rationale":""},
     "students-direct-own-learning": {"value":null,"sources":[],"rationale":""},
     "subordinate-church-to-state": {"value":null,"sources":[],"rationale":""},
-    "suppress-opposition": {"value":1,"rationale":"In February 1864 Davis asked the Confederate Congress to suspend habeas corpus, arguing this was necessary to combat \"Confederate dissidents\" and to suppress draft opposition, a record that points toward suppressing dissent.","sources":["s5"]},
+    "suppress-opposition": {"value":1,"sources":["s5"],"rationale":"Davis's February 1864 message asked Congress to suspend habeas corpus, which he said was necessary to combat Federal occupiers and Confederate dissidents; Congress passed a limited power that was not exercised."},
     "surveillance-ok": {"value":null,"sources":[],"rationale":""},
     "targeted-social-spending": {"value":null,"sources":[],"rationale":""},
     "tariffs-protect-industry": {"value":-2,"rationale":"In the Rise and Fall Davis calls the protective tariff \"unjust and unequal\" in its operation; the only tariff votes in his Voteview record are procedural, so the answer rests on his words.","sources":["s1"]},
@@ -633,7 +624,7 @@
     "tech-with-ancestral-values": {"value":null,"sources":[],"rationale":""},
     "technology-design-reflects-political-interests": {"value":null,"sources":[],"rationale":""},
     "term-limits": {"value":null,"sources":[],"rationale":""},
-    "territorial-expansion": {"value":1,"rationale":"Davis voted repeatedly to take up the bill to facilitate acquiring Cuba by negotiation, and supported Polk's expansion into Oregon and the war with Mexico.","sources":["s3","s6"]},
+    "territorial-expansion": {"value":1,"sources":["s6"],"rationale":"The World History Encyclopedia reports that Davis supported Polk's expansionist agenda, including the annexation of Oregon, and voted for war with Mexico in 1846."},
     "torture-always-illegal": {"value":null,"sources":[],"rationale":""},
     "total-state": {"value":null,"sources":[],"rationale":""},
     "totalitarianisms-equivalent": {"value":null,"sources":[],"rationale":""},
@@ -705,6 +696,16 @@
     {
       "corpus": "voteview",
       "reason": "Voteview roll calls for Davis (1845-1861) are procedural or tariff votes, and the Cuba votes do not settle a substantive statement, so no answer cites them."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 38,
+      "changed": 5,
+      "nulled": 1
     }
   ]
 }
