@@ -110,7 +110,7 @@
     "colonial-reparations": {"value":null,"sources":[],"rationale":""},
     "colonial-socialism-democratic-stage": {"value":null,"sources":[],"rationale":""},
     "colonial-treaties-void": {"value":null,"sources":[],"rationale":""},
-    "colonies-serve-metropole": {"value":-1,"rationale":"Bieber says that through the Venice declaration the movement \"rejected colonialism on the basis that it would lead to\" multi-racial government, so it opposes colonial rule as such, not only for its economic benefit.","sources":["s11"]},
+    "colonies-serve-metropole": {"value":-1,"sources":["s11"],"rationale":"Bieber says the Venice declaration rejected colonialism, on the basis that it would lead to multi-racial government; the source gives no economic rationale either way."},
     "common-currency": {"value":null,"rationale":"","sources":[]},
     "communal-electorates": {"value":null,"sources":[],"rationale":""},
     "competition-drives-progress": {"value":null,"rationale":"","sources":[]},
@@ -442,7 +442,7 @@
     "publish-international-agreements": {"value":null,"sources":[],"rationale":""},
     "punish-blasphemy": {"value":null,"sources":[],"rationale":""},
     "purge-loanwords": {"value":null,"sources":[],"rationale":""},
-    "race-based-immigration-restrictions": {"value":1,"rationale":"Bieber says the ideological core of this movement's Europe \"necessarily excludes those who are not European by ancestry\", so membership of the European community is defined by ancestry (a narrower claim than immigration policy as such).","sources":["s11"]},
+    "race-based-immigration-restrictions": {"value":null,"sources":[],"rationale":""},
     "race-social-construct": {"value":null,"rationale":"","sources":[]},
     "racial-community-economic-control": {"value":null,"sources":[],"rationale":""},
     "racial-franchise": {"value":null,"rationale":"","sources":[]},
@@ -643,6 +643,14 @@
       "kind": "nulling",
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-10",
+      "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 1,
       "nulled": 1
     }
   ],
