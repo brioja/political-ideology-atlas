@@ -145,7 +145,7 @@
     "constitutional-jury-trial": {"value":null,"sources":[],"rationale":""},
     "consumerism-harmful": {"value":null,"sources":[],"rationale":""},
     "cooperative-communities": {"value":null,"sources":[],"rationale":""},
-    "corporate-influence": {"value":1,"rationale":"UBS says \"Sometimes an industry gains so much sway over the agency meant to watch it that the agency ends up serving the industry instead of the public.\" The DSSM volume defines rent-seeking as \"Rent-seeking occurs when large private organisations use their market power in political processes to gain advantageous public policy settings that reinforce their economic interests\". Märtz, by contrast, calls interest-group activity in part \"aus ökonomischer Perspektive durchaus positiv zu bewerten\", so the lean is +1, not +2.","sources":["s3","s4","s5"]},
+    "corporate-influence": {"value":1,"sources":["s3","s5","s4"],"rationale":"UBS describes regulatory capture, where an industry's sway makes an agency serve it. The DSSM volume defines rent-seeking as large private organisations using market power in political processes to gain advantageous settings. Märtz says the rise of state intervention results from successful influence by single interest groups, and calls the existence of interest groups economically positive for their information function; so the lean is +1."},
     "corporatist-bargaining": {"value":null,"sources":[],"rationale":""},
     "correct-racial-injustice": {"value":null,"sources":[],"rationale":""},
     "country-wealth-only-from-land": {"value":null,"sources":[],"rationale":""},
@@ -378,7 +378,7 @@
     "never-kill-self-defence": {"value":null,"sources":[],"rationale":""},
     "night-watchman-state": {"value":null,"sources":[],"rationale":""},
     "no-bailouts": {"value":null,"sources":[],"rationale":""},
-    "no-business-privileges": {"value":2,"rationale":"Rent-seeking is the pursuit of government-granted privileges. Henderson says lobbying for them is \"a pure loss to the economy as a whole\", and UBS says \"the effort spent winning government favors is effort not spent creating anything new\". Märtz treats the growing number of favouring state measures as a central problem, since they lead not only to allocative welfare losses and distributive injustices (Diese Maßnahmen führen nicht nur zu allokativen Wohlfahrtsverlusten und distributiven Ungerechtigkeiten, p.29-30).","sources":["s1","s3","s4"]},
+    "no-business-privileges": {"value":2,"sources":["s4","s1","s3"],"rationale":"Märtz's own reform discussion calls the dismantling of group-specific special regulations a source of high allocation gains. Henderson describes lobbying government for special privileges as a pure loss to the economy, and UBS says the effort spent winning government favours is effort not spent creating anything new. The earlier rationale attributed a foreword by another author (Folkers) to Märtz, so it is replaced."},
     "no-central-bank": {"value":null,"sources":[],"rationale":""},
     "no-denominational-politics": {"value":null,"sources":[],"rationale":""},
     "no-duty-to-obey": {"value":null,"sources":[],"rationale":""},
@@ -597,7 +597,7 @@
     "suppress-opposition": {"value":null,"sources":[],"rationale":""},
     "surveillance-ok": {"value":null,"sources":[],"rationale":""},
     "targeted-social-spending": {"value":null,"sources":[],"rationale":""},
-    "tariffs-protect-industry": {"value":-1,"rationale":"Henderson lists \"by getting a tariff on a good they produce\" among the ways people seek rents and says \"steel producers often seek restrictions on imports of steel\"; Krueger treats import licences under trade restrictions as rents. The sources treat protection as a rent-seeking channel, not a benefit, but they don't assess protection's merits in general, so the lean is -1.","sources":["s1","s2"]},
+    "tariffs-protect-industry": {"value":-1,"sources":["s3","s1"],"rationale":"UBS says that persuading government to keep out foreign competitors, and taxes on imports, move wealth from consumers and taxpayers to one favoured industry without creating anything new. Henderson gives steel producers seeking import restrictions as an example of rent-seeking, a pure loss to the economy. Neither passage weighs protection's merits in general, so the lean against protection is -1."},
     "tax-holding-cash": {"value":null,"sources":[],"rationale":""},
     "tax-inheritance": {"value":null,"sources":[],"rationale":""},
     "tax-the-wealthy": {"value":null,"sources":[],"rationale":""},
@@ -817,5 +817,15 @@
       "addedAs": "corporate-influence"
     }
   ],
-  "notes": "A concept from economics more than a programme, so most statements get null: the sources record what rent-seeking is and what it costs, not a view on most policy questions. Answers rest on the sources' treatment of privileges, lobbying, tariffs and deficits. fiscal-rules-binding (+1) and corporate-influence (+1) lean on single scholarly books (Märtz 1990; DSSM 2022) and are not as firm as the no-business-privileges answer. Märtz's reform chapter is one author's proposals. The Makovi (2015) MPRA paper was fetched earlier as a critic of Tullock's welfare claim and is not cited for any answer. The Tullock 1967 full text was not opened."
+  "notes": "A concept from economics more than a programme, so most statements get null: the sources record what rent-seeking is and what it costs, not a view on most policy questions. Answers rest on the sources' treatment of privileges, lobbying, tariffs and deficits. fiscal-rules-binding (+1) and corporate-influence (+1) lean on single scholarly books (Märtz 1990; DSSM 2022) and are not as firm as the no-business-privileges answer. Märtz's reform chapter is one author's proposals. The Makovi (2015) MPRA paper was fetched earlier as a critic of Tullock's welfare claim and is not cited for any answer. The Tullock 1967 full text was not opened.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 1,
+      "changed": 3,
+      "nulled": 0
+    }
+  ]
 }
