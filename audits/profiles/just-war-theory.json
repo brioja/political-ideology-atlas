@@ -361,7 +361,7 @@
     "force-without-un": {"value":null,"rationale":"","sources":[]},
     "foreign-land-ownership": {"value":null,"rationale":"","sources":[]},
     "foreign-partition-plot": {"value":null,"rationale":"","sources":[]},
-    "foreign-policy-non-interference": {"value":1,"rationale":"The SEP entry says \"humanitarian intervention is permissible only to avert the very gravest of tragedies\"; and \"In Walzer’s view, humanitarian interventions, in which one typically defends people against their own state, necessarily undermine political sovereignty\". Non-intervention is the default, with exceptions, so +1.","sources":["s1","s6"]},
+    "foreign-policy-non-interference": {"value":1,"sources":["s1"],"rationale":"The SEP states that humanitarian intervention is permissible only to avert the very gravest tragedies, and that such interventions undermine sovereignty so must meet a higher burden of justification: a presumption of non-intervention, with exceptions."},
     "foreign-residents-local-vote": {"value":null,"rationale":"","sources":[]},
     "foreign-takeover-block": {"value":null,"rationale":"","sources":[]},
     "former-empire-equal-treatment": {"value":null,"rationale":"","sources":[]},
@@ -628,7 +628,7 @@
     "religious-equal-recognition": {"value":null,"rationale":"","sources":[]},
     "religious-exemptions": {"value":null,"rationale":"","sources":[]},
     "religious-nation": {"value":null,"rationale":"","sources":[]},
-    "religious-offensive-war": {"value":-2,"rationale":"Jones (1998) quotes Augustine: \"We usually describe a just war as one that avenges wrongs\" (Persian Gulf War thesis, Augustine section); Britannica lists as the second requirement that \"the war must have a just cause (e.g., defense of the common good or a response to grave injustice)\". A war to bring peoples under a religion's rule meets neither.","sources":["s5","s2"]},
+    "religious-offensive-war": {"value":-2,"sources":["s4"],"rationale":"The volume says canonical writers from the thirteenth century removed the right to authorise war on behalf of the Church or Christian religion, except to defend the faith against aggression."},
     "remove-indigenous-peoples": {"value":null,"rationale":"","sources":[]},
     "remove-other-ethnic-groups-from-country": {"value":null,"rationale":"","sources":[]},
     "rent-control": {"value":null,"rationale":"","sources":[]},
@@ -700,7 +700,7 @@
     "socialism-one-country": {"value":null,"rationale":"","sources":[]},
     "socialized-care": {"value":null,"rationale":"","sources":[]},
     "socialized-markets": {"value":null,"rationale":"","sources":[]},
-    "soldiers-refuse-war": {"value":-1,"rationale":"Just war theory holds that some wars between states are just and that combatants may fight them (SEP, traditionalist view); it limits and judges wars rather than telling soldiers to refuse all of them.","sources":["s1","s3"]},
+    "soldiers-refuse-war": {"value":0,"sources":["s1"],"rationale":"The SEP presents the institutionalist argument that soldiers should obey their state's commands without second-guessing each deployment, then states that obligations to obey orders are not weighty enough to override unjust combatants' duty not to kill innocents. The two lean opposite ways on refusing orders."},
     "sovereign-above-law": {"value":null,"rationale":"","sources":[]},
     "sovereign-debt-cancellation": {"value":null,"rationale":"","sources":[]},
     "soviet-state-capitalist": {"value":null,"rationale":"","sources":[]},
@@ -733,7 +733,7 @@
     "tech-with-ancestral-values": {"value":null,"rationale":"","sources":[]},
     "technology-design-reflects-political-interests": {"value":null,"rationale":"","sources":[]},
     "term-limits": {"value":null,"rationale":"","sources":[]},
-    "territorial-expansion": {"value":-1,"rationale":"The IEP entry on Grotius says \"his position could be used as a pretext for expansionist wars\" and that Grotius \"cautions\" against it. Grotius's just-war norms are set against expansion, but he is not stated to reject all territorial gain, so -1.","sources":["s8"]},
+    "territorial-expansion": {"value":null,"sources":[],"rationale":""},
     "torture-always-illegal": {"value":1,"rationale":"Lango, on the human rights approach to armed conflict, says \"such acts of grievously harming are expressly prohibited\" and quotes the UDHR: \"No one shall be subjected to torture\" (Article 5). A prohibition in human rights law, not a statement on domestic legislation, so +1.","sources":["s10"]},
     "total-state": {"value":null,"rationale":"","sources":[]},
     "totalitarianisms-equivalent": {"value":null,"rationale":"","sources":[]},
@@ -761,7 +761,7 @@
     "vote-delegation": {"value":null,"rationale":"","sources":[]},
     "voter-id": {"value":null,"rationale":"","sources":[]},
     "wages-fall-to-bare-minimum": {"value":null,"rationale":"","sources":[]},
-    "war-builds-character": {"value":-1,"rationale":"Augustine, as Syse discusses him (Ethics, Nationalism and Just War), lists the internal evils of war: \"The desire for harming, the cruelty of revenge, the restless and implacable mind, the savageness of revolting, the lust for dominating, and similar things—these are what are justly blamed in wars\" (Contra Faustum 22.74). War is treated as something to be blamed, not as building character, so -1.","sources":["s4"]},
+    "war-builds-character": {"value":null,"sources":[],"rationale":""},
     "war-by-public-vote": {"value":null,"rationale":"","sources":[]},
     "wealth-concentration-endangers-liberty": {"value":null,"rationale":"","sources":[]},
     "welfare-for-citizens": {"value":null,"rationale":"","sources":[]},
@@ -816,6 +816,16 @@
       "title": "Just war",
       "url": "https://www.britannica.com/topic/just-war",
       "note": "Britannica overview of the just war concept, its requirements and its main thinkers."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 7,
+      "changed": 3,
+      "nulled": 2
     }
   ]
 }
