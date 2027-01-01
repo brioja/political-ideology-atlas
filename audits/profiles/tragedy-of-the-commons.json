@@ -181,7 +181,7 @@
     "constitution-recognises-indigenous-nations": {"value":null,"sources":[],"rationale":""},
     "constitutional-jury-trial": {"value":null,"sources":[],"rationale":""},
     "consumerism-harmful": {"value":null,"sources":[],"rationale":""},
-    "cooperative-communities": {"value":-1,"rationale":"Hardin treats shared property as a commons whose workability falls with size: \"A scale effect, based on human psychology, limits the workability of commonistic systems.\"","sources":["s4"]},
+    "cooperative-communities": {"value":0,"sources":["s4"],"rationale":"Hardin says small communities holding property in common can be managed below about 150 people, but that scale limits the workability of commonistic systems generally. The sources lean both ways, so 0."},
     "corporate-influence": {"value":null,"sources":[],"rationale":""},
     "corporatist-bargaining": {"value":null,"sources":[],"rationale":""},
     "correct-racial-injustice": {"value":null,"sources":[],"rationale":""},
@@ -370,7 +370,7 @@
     "mandatory-environmental-reporting": {"value":null,"sources":[],"rationale":""},
     "mandatory-sentences": {"value":null,"sources":[],"rationale":""},
     "market-under-party-rule": {"value":null,"sources":[],"rationale":""},
-    "markets-allocate-better": {"value":1,"rationale":"Hardin's examples favour private ownership over government management: \"If roads were privately owned, owners would charge tolls\" and \"If each government allowed ownership of fish within a given area, so that an owner could sue those who encroach on his fish, owners would have an incentive to refrain from overfishing.\" This is a narrower claim than free markets in general.","sources":["s4"]},
+    "markets-allocate-better": {"value":0,"sources":["s4","s1"],"rationale":"The sources split on this. Roads and fishing rights are presented as better handled by private owners than by government, but private property is said to favour pollution, which needs coercive laws or taxes. Neither side settles the general claim, so 0."},
     "martyrs-honoured": {"value":null,"sources":[],"rationale":""},
     "mass-culture-pacifies": {"value":null,"sources":[],"rationale":""},
     "material-conditions-drive-history": {"value":null,"sources":[],"rationale":""},
@@ -392,7 +392,7 @@
     "mixed-public-service-providers": {"value":null,"sources":[],"rationale":""},
     "monarchy-legitimate": {"value":null,"sources":[],"rationale":""},
     "money-backed-by-precious-metals": {"value":null,"sources":[],"rationale":""},
-    "moral-incentives": {"value":-1,"rationale":"Hardin holds that voluntary restraint cannot sustain a commons: \"it takes only one less than everyone to ruin a system of voluntary restraint.\" He adds that \"The considerate herdsman who refrains from overloading the commons suffers more than a selfish one who says his needs are greater.\"","sources":["s5"]},
+    "moral-incentives": {"value":null,"sources":[],"rationale":""},
     "morality-needs-religion": {"value":null,"sources":[],"rationale":""},
     "more-religion-public": {"value":null,"sources":[],"rationale":""},
     "multipolar-world": {"value":null,"sources":[],"rationale":""},
@@ -571,7 +571,7 @@
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
     "right-to-secede": {"value":null,"sources":[],"rationale":""},
     "rights-where-you-live": {"value":null,"sources":[],"rationale":""},
-    "rule-by-example": {"value":-2,"rationale":"Hardin rejects relying on appeals to conscience and example, saying responsibility is \"the product of definite social arrangements\" that create coercion, and that appeals to conscience select against conscience.","sources":["s1"]},
+    "rule-by-example": {"value":-2,"sources":["s1"],"rationale":"Hardin rejects moral appeals and propaganda aimed at restraining people, including by leaders, in favour of coercive social arrangements. The passages do not mention moral example as such."},
     "ruling-class-consent": {"value":null,"sources":[],"rationale":""},
     "rural-life-healthier": {"value":null,"sources":[],"rationale":""},
     "sacred-nation": {"value":null,"sources":[],"rationale":""},
@@ -586,7 +586,7 @@
     "security-forces-accountable": {"value":null,"sources":[],"rationale":""},
     "self-interest-moral": {"value":null,"sources":[],"rationale":""},
     "self-ownership": {"value":null,"sources":[],"rationale":""},
-    "self-reliance-over-aid": {"value":1,"rationale":"Hardin argues that food transfers weaken poor countries' motivation to act for themselves: \"The license to make such withdrawals diminishes whatever motivation poor countries might otherwise have to control their populations.\" He calls such a transfer \"is really, then, not a true bank but a disguised one-way transfer device for moving wealth from rich countries to poor.\"","sources":["s5"]},
+    "self-reliance-over-aid": {"value":1,"sources":["s5"],"rationale":"Hardin argues that food transfers from rich countries diminish poor countries' motivation to control their populations, and that a wise government should save its own surplus against shortfalls. The passages concern food aid and population rather than development finance in general, so the agreement is moderate."},
     "separate-church-state": {"value":null,"sources":[],"rationale":""},
     "separated-powers": {"value":null,"sources":[],"rationale":""},
     "settler-state-colonial": {"value":null,"sources":[],"rationale":""},
@@ -695,7 +695,7 @@
     "workers-own-party": {"value":null,"sources":[],"rationale":""},
     "workers-parties-campaign-reforms": {"value":null,"sources":[],"rationale":""},
     "workplace-democracy": {"value":null,"sources":[],"rationale":""},
-    "world-economy-extracts-surplus": {"value":-2,"rationale":"Hardin describes the flow of food and wealth in the opposite direction: an international food bank is \"really, then, not a true bank but a disguised one-way transfer device for moving wealth from rich countries to poor,\" and wealth can be \"steadily moved in one direction only, from the slowly-breeding rich to the rapidly-breeding poor\".","sources":["s5"]},
+    "world-economy-extracts-surplus": {"value":null,"sources":[],"rationale":""},
     "youth-equal-civil-rights": {"value":null,"sources":[],"rationale":""}
   },
   "passes": [
@@ -759,6 +759,16 @@
           "where": "econlib Tragedy of the Commons, paragraph on herdsmen, line 149"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 11,
+      "changed": 4,
+      "nulled": 2
     }
   ]
 }
