@@ -796,7 +796,7 @@ function locked(fn, lock = LOCK) {
   for (;;) {
     try { fs.mkdirSync(lock); break; } catch {
       if (leftBehind(lock)) { breakIfLeft(lock); continue; }
-      execFileSync("sleep", ["5"], { detached: true });
+      execFileSync("sleep", ["0.5"], { detached: true });
     }
   }
   fs.writeFileSync(path.join(lock, "owner"), `${process.pid}\n`);
@@ -1090,19 +1090,21 @@ function nextCheck() {
   nextCheckQueue();
   const dirty = new Set(git("status", "--porcelain", "--", "audits/people", "audits/profiles").stdout
     .split("\n").map((l) => (l.slice(3).match(/([^/]+)\.json$/) || [])[1]).filter(Boolean));
-  while (checkQueue.length) {
-    const id = checkQueue.shift();
-    if (tried.has(id) || dirty.has(id) || !checkDue(id)) continue;
-    // Passed over while any lane (audit or check) has a draft or claim on it, as next.js --lane does.
-    const taken = locked(() => {
-      const other = fs.readdirSync(LANES, { withFileTypes: true }).some((d) => d.isDirectory() && d.name !== LANE
-        && [".claim", ".json"].some((x) => fs.existsSync(path.join(LANES, d.name, id + x))));
-      if (!other) fs.writeFileSync(path.join(OUT, `${id}.claim`), `${new Date().toISOString()}\n`);
-      return other;
-    }, CLAIM_LOCK);
-    if (!taken) return id;
-  }
-  return null;
+  // Passed over while any lane (audit or check) has a draft or claim on it, as next.js --lane does. Every lane's claims
+  // are read once and the whole queue tried against them under one lock: with a lock per subject tried, 60 lanes
+  // started together, all wanting the same subjects, queued for it again and again.
+  return locked(() => {
+    const taken = new Set(fs.readdirSync(LANES, { withFileTypes: true }).filter((d) => d.isDirectory() && d.name !== LANE)
+      .flatMap((d) => { try { return fs.readdirSync(path.join(LANES, d.name)); } catch { return []; } })
+      .map((f) => (/^(.+)\.(?:claim|json)$/.exec(f) || [])[1]).filter(Boolean));
+    while (checkQueue.length) {
+      const id = checkQueue.shift();
+      if (tried.has(id) || dirty.has(id) || taken.has(id) || !checkDue(id)) continue;
+      fs.writeFileSync(path.join(OUT, `${id}.claim`), `${new Date().toISOString()}\n`);
+      return id;
+    }
+    return null;
+  }, CLAIM_LOCK);
 }
 // Runs the check; true when every answer has a verdict. A usage limit is waited out as in session().
 async function runCheck(id) {
