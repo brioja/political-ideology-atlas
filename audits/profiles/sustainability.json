@@ -487,7 +487,7 @@
     "long-naturalization-wait": {"value":null,"rationale":"","sources":[]},
     "majority-settlement": {"value":null,"rationale":"","sources":[]},
     "male-disadvantage-attention": {"value":null,"rationale":"","sources":[]},
-    "mandatory-environmental-reporting": {"value":1,"rationale":"Target 12.6 of the 2030 Agenda: “Encourage companies, especially large and transnational companies, to adopt sustainable practices and to integrate sustainability information into their reporting cycle”. Encouragement rather than a legal requirement; +1.","sources":["s7"]},
+    "mandatory-environmental-reporting": {"value":null,"sources":[],"rationale":""},
     "mandatory-sentences": {"value":null,"rationale":"","sources":[]},
     "market-under-party-rule": {"value":null,"rationale":"","sources":[]},
     "markets-allocate-better": {"value":null,"rationale":"","sources":[]},
@@ -564,7 +564,7 @@
     "parents-choose-intersex-surgery": {"value":null,"rationale":"","sources":[]},
     "parliament-supreme": {"value":null,"rationale":"","sources":[]},
     "parliamentary-road-socialism": {"value":null,"rationale":"","sources":[]},
-    "participatory-democracy": {"value":1,"rationale":"Rio Declaration principle 10: “Environmental issues are best handled with the participation of all concerned citizens, at the relevant level.” Brundtland chapter 2 on large projects: “the decision should be subject to prior public approval, perhaps by referendum”. Limited to environmental decisions; +1.","sources":["s6","s10"]},
+    "participatory-democracy": {"value":null,"sources":[],"rationale":""},
     "party-commands-army": {"value":null,"rationale":"","sources":[]},
     "party-controls-media": {"value":null,"rationale":"","sources":[]},
     "party-discipline-binding": {"value":null,"rationale":"","sources":[]},
@@ -754,7 +754,7 @@
     "suppress-opposition": {"value":null,"rationale":"","sources":[]},
     "surveillance-ok": {"value":null,"rationale":"","sources":[]},
     "targeted-social-spending": {"value":null,"rationale":"","sources":[]},
-    "tariffs-protect-industry": {"value":-1,"rationale":"Rio Declaration principle 12: “Trade policy measures for environmental purposes should not constitute a means of arbitrary or unjustifiable discrimination or a disguised restriction on international trade”, within “a supportive and open international economic system”. Applies to environmental trade measures; -1.","sources":["s6"]},
+    "tariffs-protect-industry": {"value":-1,"sources":["s11"],"rationale":"Agenda 21 chapter 2 calls on the international community to halt and reverse protectionism in order to expand world trade, which is against protective tariffs. Rio Principle 12 concerns trade measures for environmental purposes only, so it no longer carries this answer."},
     "tax-holding-cash": {"value":null,"rationale":"","sources":[]},
     "tax-inheritance": {"value":null,"rationale":"","sources":[]},
     "tax-the-wealthy": {"value":null,"rationale":"","sources":[]},
@@ -877,5 +877,15 @@
       "addedAs": "future-generations"
     }
   ],
-  "notes": "Most of the 594 statements are null: the defining sources (Brundtland, Rio, Agenda 21 chapters 2 and 4, the 2030 Agenda, Limits to Growth, Theis and Tomkin, Purvis et al., Britannica, Beckerman) are silent on them. free-trade is 0: a documented split between Agenda 21 and Daly and Farley (s8), which is also the only source of the monetary and land-tax views, not answered from because they are economics rather than sustainability. Ecology-type statements (fossil fuels, GM crops, dense cities, intrinsic value of nature) are null: the sources state no position on them."
+  "notes": "Most of the 594 statements are null: the defining sources (Brundtland, Rio, Agenda 21 chapters 2 and 4, the 2030 Agenda, Limits to Growth, Theis and Tomkin, Purvis et al., Britannica, Beckerman) are silent on them. free-trade is 0: a documented split between Agenda 21 and Daly and Farley (s8), which is also the only source of the monetary and land-tax views, not answered from because they are economics rather than sustainability. Ecology-type statements (fossil fuels, GM crops, dense cities, intrinsic value of nature) are null: the sources state no position on them.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 25,
+      "changed": 1,
+      "nulled": 2
+    }
+  ]
 }
