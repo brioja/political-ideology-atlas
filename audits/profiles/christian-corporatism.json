@@ -109,7 +109,7 @@
     "consumerism-harmful": {"value":null,"sources":[],"rationale":""},
     "cooperative-communities": {"value":null,"rationale":"","sources":[]},
     "corporate-influence": {"value":null,"rationale":"","sources":[]},
-    "corporatist-bargaining": {"value":1,"rationale":"s7 says the professional organisations should be integrated into national law (\"integrate this supreme authority in the statutes of the nation\") and defends \"collective bargaining agreements\" between employers and employees; this partly supports bargaining bodies recognised by the state, though not that they set wages.","sources":["s7"]},
+    "corporatist-bargaining": {"value":0,"sources":["s7"],"rationale":"The source says the professional bodies' supreme authority is to be integrated in the nation's statutes, and also says the corporatist organisation is not in itself linked in any way to the government or a specific state, so its position on state recognition leans both ways. Wages appear only among the associations' aims, not as a task of state-recognised bodies."},
     "correct-racial-injustice": {"value":null,"sources":[],"rationale":""},
     "country-wealth-only-from-land": {"value":null,"sources":[],"rationale":""},
     "courts-bound-by-majority": {"value":null,"sources":[],"rationale":""},
@@ -423,7 +423,7 @@
     "protect-kin-minorities": {"value":null,"sources":[],"rationale":""},
     "public-access-to-information": {"value":null,"sources":[],"rationale":""},
     "public-money-creation": {"value":null,"sources":[],"rationale":""},
-    "public-ownership": {"value":1,"rationale":"s7 lists among what the Catholics defended \"the nationalization of companies\", which supports public ownership of major enterprises; it does not say all major industries should be public.","sources":["s7"]},
+    "public-ownership": {"value":0,"sources":["s7"],"rationale":"The source lists the nationalization of companies among the Catholic demands, and in the same list says they defended the principle of private property, so its record on public ownership of companies leans both ways."},
     "public-service-media": {"value":null,"sources":[],"rationale":""},
     "publish-international-agreements": {"value":null,"sources":[],"rationale":""},
     "punish-blasphemy": {"value":null,"sources":[],"rationale":""},
@@ -562,7 +562,7 @@
     "targeted-social-spending": {"value":null,"sources":[],"rationale":""},
     "tariffs-protect-industry": {"value":null,"sources":[],"rationale":""},
     "tax-holding-cash": {"value":null,"sources":[],"rationale":""},
-    "tax-inheritance": {"value":-1,"rationale":"s7 says the Catholic positions defended \"the right to inheritance strictly related to the right to property\", which weighs against heavy taxation of large inheritances.","sources":["s7"]},
+    "tax-inheritance": {"value":null,"sources":[],"rationale":""},
     "tax-the-wealthy": {"value":null,"sources":[],"rationale":""},
     "taxation-theft": {"value":null,"rationale":"","sources":[]},
     "tech-solves-problems": {"value":null,"sources":[],"rationale":""},
@@ -620,7 +620,7 @@
     "workers-nation": {"value":null,"sources":[],"rationale":""},
     "workers-own-party": {"value":null,"sources":[],"rationale":""},
     "workers-parties-campaign-reforms": {"value":null,"sources":[],"rationale":""},
-    "workplace-democracy": {"value":1,"rationale":"s7 lists among the Catholic demands \"the co-management of companies\" with a right of each party to decide separately; co-management is worker participation rather than a democratic vote, so the answer is weak.","sources":["s7"]},
+    "workplace-democracy": {"value":null,"sources":[],"rationale":""},
     "world-economy-extracts-surplus": {"value":null,"sources":[],"rationale":""},
     "youth-equal-civil-rights": {"value":null,"sources":[],"rationale":""}
   },
@@ -672,6 +672,14 @@
       "reviewer": "claude-sonnet-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 154
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 7,
+      "changed": 2,
+      "nulled": 2
     }
   ],
   "rules": 8,
