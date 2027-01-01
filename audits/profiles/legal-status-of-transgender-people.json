@@ -194,7 +194,7 @@
     "ethnicity-statistics": {"value":null,"sources":[],"rationale":""},
     "every-country-ready-for-democracy": {"value":null,"sources":[],"rationale":""},
     "evolved-behavioural-sex-differences": {"value":null,"sources":[],"rationale":""},
-    "exclude-trans-women-women-only-spaces": {"value":-1,"rationale":"ILGA's section on judicial victories reports that \"the court held that a transgender woman use of the woman’s bathroom was not a criminal act\" (s4, section 4). The UNDP review finds that \"There are no legal provisions that protect the rights of transgender people to access public facilities\" and recommends \"Introduce gender-neutral bathrooms\" (s1, executive summary). Neither speaks to women-only spaces generally, so the answer is moderate.","sources":["s1","s4"]},
+    "exclude-trans-women-women-only-spaces": {"value":null,"sources":[],"rationale":""},
     "existential-risk-priority": {"value":null,"sources":[],"rationale":""},
     "exit-over-voice": {"value":null,"sources":[],"rationale":""},
     "expand-fossil-fuels": {"value":null,"sources":[],"rationale":""},
@@ -430,7 +430,7 @@
     "private-courts-defense": {"value":null,"sources":[],"rationale":""},
     "production-for-use": {"value":null,"sources":[],"rationale":""},
     "profit-exploitation": {"value":null,"sources":[],"rationale":""},
-    "prohibit-child-medical-transition": {"value":-2,"rationale":"The UNDP review (section 4.2.2, on the age-20 requirement for gender-affirming surgery) states that \"The age of consent for GAS candidates should be reconsidered and be changed to 18 years,\" and that for minors who urgently press for transition \"the minor should only need the guardian’s consent before receiving the right to undergo gender-affirming health services, including puberty-suppressing hormone treatment, sex hormone treatment\". This opposes a ban on medical transition for children.","sources":["s1"]},
+    "prohibit-child-medical-transition": {"value":-1,"sources":["s1"],"rationale":"The review recommends that where minors urgently press for gender transition, guardian consent alone should suffice for gender-affirming health services, including puberty-suppressing hormones. It opposes a ban, but the recommendation is conditional and sits in a sub-section on age thresholds, so it supports disagreement rather than strong disagreement."},
     "promote-democracy-abroad": {"value":null,"sources":[],"rationale":""},
     "promote-ethnic-return-migration": {"value":null,"sources":[],"rationale":""},
     "promulgated-standing-laws": {"value":null,"sources":[],"rationale":""},
@@ -685,6 +685,16 @@
           "how": "Searched for the title; found catalog records and an Internet Archive item (archive.org/details/transgenderright0000unse) with metadata only. The item is access-restricted and no readable text was available, so its contents could not be quoted or used as a source."
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 3,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
