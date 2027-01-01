@@ -376,7 +376,7 @@
     "national-mission": {"value":null,"sources":[],"rationale":""},
     "national-rebirth": {"value":null,"sources":[],"rationale":""},
     "national-resource-control": {"value":null,"sources":[],"rationale":""},
-    "national-self-determination": {"value":-1,"rationale":"Máiz and Pereira: \"Bauer rejects self-determination\" as a universal principle, while accepting it only in critical cases (s8, p.12–13). Czerwińska-Schupp: \"Itwasassumedthatstateswouldnotstriveforindependentnational statehoodiftheyweregrantednationalgainswithinamultinationalstructure.\" (s7, p.157). Rated -1 because Bauer accepts it in some cases.","sources":["s8","s7"]},
+    "national-self-determination": {"value":-1,"sources":["s8","s7"],"rationale":"Bauer rejects self-determination as a universal political principle and accepts it only in critical circumstances (Maiz and Pereira, pp.12-13). The 1907 concept assumed that nations granted national gains within a multinational structure would not seek independent statehood (Czerwinska-Schupp, pp.157-158)."},
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
     "natural-rulers": {"value":null,"sources":[],"rationale":""},
     "nature-as-capital": {"value":null,"sources":[],"rationale":""},
@@ -570,7 +570,7 @@
     "shut-down-tax-havens": {"value":null,"sources":[],"rationale":""},
     "simple-living": {"value":null,"sources":[],"rationale":""},
     "single-common-good": {"value":null,"sources":[],"rationale":""},
-    "single-official-language": {"value":0,"rationale":"The sources pull in opposite directions, so 0. Bauer's programme rejects a state language: \"Wir erkennen kein nationales Vorrecht an, verwerfen daher die Forderung einer Staatssprache\" (s2, § 31), and it calls a common lingua franca a state need to be decided by parliament, not a proletarian demand (s2, § 31). Czerwińska-Schupp, describing the federal structure of Bauer's concept, says \"Their official language would be German.\" (s7, pp.157–158). That is a language for each federal unit, not one sole language for public life.","sources":["s2","s7"]},
+    "single-official-language": {"value":-1,"sources":["s2"],"rationale":"The programme rejects the demand for a state language and leaves any mediating language to parliament, calling this principle less important."},
     "single-unit-for-people": {"value":1,"rationale":"Bauer's programme puts all self-governing areas of one nation into one unit: \"Sämtliche Selbstverwaltungsgebiete einer und derselben Nation bilden zusammen einen national einheitlichen Verband\" (s2, § 31). The unit is national, not territorial, so only +1.","sources":["s2"]},
     "slavery-not-civil-war-cause": {"value":null,"sources":[],"rationale":""},
     "slavery-reparations": {"value":null,"sources":[],"rationale":""},
@@ -729,6 +729,16 @@
       ],
       "group": "multinational-federation",
       "addedAs": "multinational-federation"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 8,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
