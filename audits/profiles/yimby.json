@@ -47,14 +47,6 @@
       "usedFor": "Organisation's own account of what YIMBY means (scope only)"
     },
     {
-      "id": "s6",
-      "kind": "secondary",
-      "title": "What is YIMBYism? Disputing Misconceptions About YIMBYs",
-      "author": "Abundant Housing LA (organisation)",
-      "url": "https://web.archive.org/web/20260615145924/https://abundanthousingla.org/what-is-yimbyism/",
-      "usedFor": "Organisation's account of YIMBYism's tenets; rebuts Tapp (scope only)"
-    },
-    {
       "id": "s8",
       "kind": "secondary",
       "title": "Pro-Housing Urban Millennials Say \"Yes In My Backyard\"",
@@ -156,7 +148,7 @@
     "cooperative-communities": {"value":null,"sources":[],"rationale":""},
     "corporate-influence": {"value":null,"sources":[],"rationale":""},
     "corporatist-bargaining": {"value":null,"sources":[],"rationale":""},
-    "correct-racial-injustice": {"value":1,"rationale":"AHLA says it advocates \"the elimination of exclusionary barriers to housing production, which are extensively documented as being created and perpetuated for racist, classist, and segregationist purposes\".","sources":["s6"]},
+    "correct-racial-injustice": {"value":null,"sources":[],"rationale":""},
     "country-wealth-only-from-land": {"value":null,"sources":[],"rationale":""},
     "courts-bound-by-majority": {"value":null,"sources":[],"rationale":""},
     "creationism-in-schools": {"value":null,"sources":[],"rationale":""},
@@ -237,7 +229,7 @@
     "femininity-compatible-with-feminism": {"value":null,"sources":[],"rationale":""},
     "filial-duty": {"value":null,"sources":[],"rationale":""},
     "financial-transactions-tax": {"value":null,"sources":[],"rationale":""},
-    "fiscal-rules-binding": {"value":-1,"rationale":"Roosevelt says the federal government should not be bound by deficit limits: \"The federal government has enormous fiscal capacity and the ability to maintain long-term deficits\". It then says local and state governments face balanced-budget limits, so the value is moderate.","sources":["s3"]},
+    "fiscal-rules-binding": {"value":null,"sources":[],"rationale":""},
     "flat-income-tax": {"value":null,"sources":[],"rationale":""},
     "force-to-prevent-secession": {"value":null,"sources":[],"rationale":""},
     "force-without-un": {"value":null,"sources":[],"rationale":""},
@@ -332,7 +324,7 @@
     "legalize-drugs": {"value":null,"sources":[],"rationale":""},
     "legalize-sex-work": {"value":null,"sources":[],"rationale":""},
     "limit-campaign-donations": {"value":null,"sources":[],"rationale":""},
-    "limit-growth": {"value":-1,"rationale":"YIMBY groups oppose limits on growth in housing: Tapp says they seek to \"transform the regulations they see as exacerbating housing costs and limiting growth\", and Sierra Club presents denser housing as \"a climate solution\". The statement's environmental limit on growth is not addressed directly.","sources":["s2","s8"]},
+    "limit-growth": {"value":null,"sources":[],"rationale":""},
     "limit-guns": {"value":null,"sources":[],"rationale":""},
     "limit-population": {"value":null,"sources":[],"rationale":""},
     "local-essentials-public": {"value":null,"sources":[],"rationale":""},
@@ -363,7 +355,7 @@
     "minority-territorial-autonomy": {"value":null,"sources":[],"rationale":""},
     "minority-veto": {"value":null,"sources":[],"rationale":""},
     "mixed-constitution": {"value":null,"sources":[],"rationale":""},
-    "mixed-public-service-providers": {"value":-1,"rationale":"Roosevelt prefers public delivery to private delivery of publicly funded housing: \"Sometimes having the state directly pay for (or even develop) a particular good is more effective than imposing a mandate and expecting the private sector to shoulder the cost.\"","sources":["s3"]},
+    "mixed-public-service-providers": {"value":0,"sources":["s3"],"rationale":"Two passages lean opposite ways. The essay says direct public payment or development is sometimes more effective than a mandate on private builders, and also that public subsidy can offset the cost so private builders keep delivering subsidised units."},
     "monarchy-legitimate": {"value":null,"sources":[],"rationale":""},
     "money-backed-by-precious-metals": {"value":null,"sources":[],"rationale":""},
     "moral-incentives": {"value":null,"sources":[],"rationale":""},
@@ -516,7 +508,7 @@
     "religious-offensive-war": {"value":null,"sources":[],"rationale":""},
     "remove-indigenous-peoples": {"value":null,"sources":[],"rationale":""},
     "remove-other-ethnic-groups-from-country": {"value":null,"sources":[],"rationale":""},
-    "rent-control": {"value":1,"rationale":"Roosevelt endorses a rent-capping model with limits: it says \"The California rent stabilization law sidesteps this problem while still protecting the vast majority of the state's renters from price gouging\", while opposing rent control that applies to newer buildings because it can \"suppress homebuilding\".","sources":["s3"]},
+    "rent-control": {"value":0,"sources":["s3"],"rationale":"Two passages lean opposite ways. The essay endorses California's statewide rent stabilisation as protecting renters from price gouging, and opposes rent control on newer buildings because it suppresses homebuilding."},
     "replace-appointed-officials": {"value":null,"sources":[],"rationale":""},
     "representatives-worker-pay": {"value":null,"sources":[],"rationale":""},
     "reserved-seats-excluded-groups": {"value":null,"sources":[],"rationale":""},
@@ -745,6 +737,16 @@
           "where": "Introduction, paragraph on supply-side housing advocates, line 298"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 13,
+      "changed": 2,
+      "nulled": 3
     }
   ]
 }
