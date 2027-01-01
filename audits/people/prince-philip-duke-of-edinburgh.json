@@ -327,7 +327,7 @@
     "limit-campaign-donations": {"value":null,"sources":[],"rationale":""},
     "limit-growth": {"value":null,"sources":[],"rationale":""},
     "limit-guns": {"value":-1,"rationale":"Told BBC Radio Five Live in December 1996 that the planned post-Dunblane handgun ban would not prevent weapons reaching criminals and asked: 'if a cricketer... suddenly decided to go into a school and batter a lot of people to death with a cricket bat... are you going to ban cricket bats?'","sources":["n1"],"auditor":"claude-sonnet-5-5"},
-    "limit-population": {"value":1,"rationale":"Asked what should be done about the growing human population, he answered \"voluntary family limitation\", listing mass sterilization and contraception as the range of options he was asked about without rejecting either.","sources":["s5"]},
+    "limit-population": {"value":1,"sources":["s5"],"rationale":"Asked what should be done about the growing human population, the answer given is that it 'might be described as voluntary family limitation'; the spectrum from mass sterilization to contraception is in the exchange but not stated as a range he accepts or rejects."},
     "local-essentials-public": {"value":null,"sources":[],"rationale":""},
     "local-production": {"value":null,"sources":[],"rationale":""},
     "local-veto-new-housing": {"value":null,"sources":[],"rationale":""},
@@ -431,7 +431,7 @@
     "political-borders-follow-ecosystems": {"value":null,"sources":[],"rationale":""},
     "political-decisions-consensus": {"value":null,"sources":[],"rationale":""},
     "political-elite-corrupt": {"value":null,"sources":[],"rationale":""},
-    "political-violence-legitimate": {"value":-2,"rationale":"In the same 1969 address he calls 'senseless violence' and 'blind destruction' 'primitive and ignorant reactions' and says he is defeated by the logic that demands violence as a way of achieving peace.","sources":["n2"]},
+    "political-violence-legitimate": {"value":-2,"sources":["n2"],"rationale":"In his 1969 address he calls 'senseless violence or blind destruction' 'primitive and ignorant reactions' and says he is confused by the logic that demands violence as a way of achieving peace."},
     "politics-spiritual-struggle": {"value":null,"sources":[],"rationale":""},
     "pollution-taxes": {"value":null,"sources":[],"rationale":""},
     "pollution-tort-liability": {"value":null,"sources":[],"rationale":""},
@@ -535,7 +535,7 @@
     "return-to-pre-conversion-religion": {"value":null,"sources":[],"rationale":""},
     "reunify-divided-nation": {"value":null,"sources":[],"rationale":""},
     "revive-national-language": {"value":null,"sources":[],"rationale":""},
-    "revolution-legitimate": {"value":-1,"rationale":"In his 1969 General Assembly address he rejects the option of sweeping everything away and starting again as 'totally unacceptable', preferring reform at a generally acceptable pace.","sources":["n2"]},
+    "revolution-legitimate": {"value":-2,"sources":["n2"],"rationale":"In his 1969 address he calls the option to sweep everything away, wipe the slate clean and start again 'totally unacceptable', an explicit and forceful rejection of revolutionary change, in favour of reform at a generally acceptable pace."},
     "rich-countries-aid-poor": {"value":null,"sources":[],"rationale":""},
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
@@ -682,6 +682,14 @@
       "reviewer": "claude-sonnet-5-5",
       "reviewedAt": "2026-11-14",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 12,
+      "changed": 3,
+      "nulled": 0
     }
   ],
   "rules": 8,
