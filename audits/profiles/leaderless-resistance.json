@@ -75,7 +75,7 @@
     "apologise-for-past-wrongs": {"value":null,"sources":[],"rationale":""},
     "apostasy-punishable": {"value":null,"sources":[],"rationale":""},
     "arbitrator-settles-disputes": {"value":null,"sources":[],"rationale":""},
-    "arm-foreign-insurgents": {"value":1,"rationale":"Mareš writes that the movement \"should be supported by Western intelligence services\" and that the concept's original character \"should be supported by US intelligence\" (s4). The sources do not say that arms are supplied, so the value is +1 for intelligence support of foreign resistance rather than +2 for arming.","sources":["s4"]},
+    "arm-foreign-insurgents": {"value":null,"sources":[],"rationale":""},
     "armed-group-creates-revolution": {"value":null,"sources":[],"rationale":""},
     "armed-resistance-to-occupation": {"value":null,"sources":[],"rationale":""},
     "arms-reduction": {"value":null,"sources":[],"rationale":""},
@@ -158,7 +158,7 @@
     "death-penalty": {"value":null,"sources":[],"rationale":""},
     "decent-living-guarantee": {"value":null,"sources":[],"rationale":""},
     "decide-locally": {"value":null,"sources":[],"rationale":""},
-    "defeat-communism": {"value":2,"rationale":"Mareš says Amoss's essay was an \"unsatisfaction with the Western approach towards anti-communist resistance movements in Eastern Europe\" and that \"He stated the West was losing the Cold War\" (s4). Berlet describes the concept as \"developed by anticommunist theoretician Ulius Louis Amoss\" (s5). The statement is about priority over coexistence, which the sources do not discuss, so the value rests on the anticommunist aim of the original essay.","sources":["s4","s5"]},
+    "defeat-communism": {"value":1,"sources":["s4","s5"],"rationale":"Mareš says Amoss declared the concept a way of sweeping the Soviet orbit and that he held the West was losing the Cold War; Berlet says it was meant to encourage resistance to Soviet repression. No passage addresses coexistence, so the strength is +1, not +2."},
     "defeat-own-government-war": {"value":null,"sources":[],"rationale":""},
     "defend-planned-state": {"value":null,"sources":[],"rationale":""},
     "defensive-jihad-duty": {"value":null,"sources":[],"rationale":""},
@@ -534,7 +534,7 @@
     "restrict-strikes-picketing": {"value":null,"sources":[],"rationale":""},
     "restrict-technology-exports-to-rivals": {"value":null,"sources":[],"rationale":""},
     "restructure-world-economy": {"value":null,"sources":[],"rationale":""},
-    "results-over-ideology": {"value":1,"rationale":"Beam says that resistance \"Methods must be objectively measured as to their effectiveness, as well as to whether they make the government's intention of repression more possible or more difficult\" (s1). The value is +1 because he judges methods by results, but the essay does not address policy or set results against ideology.","sources":["s1"]},
+    "results-over-ideology": {"value":null,"sources":[],"rationale":""},
     "return-lost-territory": {"value":null,"sources":[],"rationale":""},
     "return-to-foraging": {"value":null,"sources":[],"rationale":""},
     "return-to-pre-conversion-religion": {"value":null,"sources":[],"rationale":""},
@@ -811,6 +811,16 @@
           "source": "s4"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 12,
+      "changed": 1,
+      "nulled": 2
     }
   ]
 }
