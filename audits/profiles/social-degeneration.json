@@ -68,7 +68,7 @@
     "automate-paid-work": {"value":null,"sources":[],"rationale":""},
     "automation-leaves-most-without-work": {"value":null,"sources":[],"rationale":""},
     "avoid-deficit-stimulus": {"value":null,"sources":[],"rationale":""},
-    "ban-alcohol-sales": {"value":1,"rationale":"In the passage on the criminal-anthropology school's aims, Lombroso's book lists \"legislation of an anti-alcoholistic tendency to prevent crimes of violence\" among measures the school emphasised. It supports anti-alcohol legislation in general, not specifically a ban on sales, so +1 rather than +2.","sources":["s4"]},
+    "ban-alcohol-sales": {"value":null,"sources":[],"rationale":""},
     "ban-cartels": {"value":null,"sources":[],"rationale":""},
     "ban-cattle-slaughter": {"value":null,"sources":[],"rationale":""},
     "ban-extremist-parties": {"value":null,"sources":[],"rationale":""},
@@ -135,7 +135,7 @@
     "criminalize-genocide-denial": {"value":null,"sources":[],"rationale":""},
     "criminalize-homosexuality": {"value":null,"sources":[],"rationale":""},
     "culture-before-state": {"value":null,"sources":[],"rationale":""},
-    "cultures-equal-different": {"value":-1,"rationale":"Lombroso ranks peoples by evolutionary level (\"some of the existing inferior races of mankind\") and Nordau contrasts a naturally healthy Anglo-Saxon race with degenerate groups. Neither text states that cultures are equal, so -1.","sources":["s1","s4"]},
+    "cultures-equal-different": {"value":-1,"sources":["s4","s1"],"rationale":"Lombroso ranks some peoples as barbarous or primitive, lacking the penitentiaries and asylums of civilised communities, and Nordau says Eastern peoples play no part in the intellectual development of the white races; both rank peoples' development, so they disagree with equal worth of cultures, though the ranking is incidental."},
     "customary-chiefs-lawmaking": {"value":null,"sources":[],"rationale":""},
     "customs-union": {"value":null,"sources":[],"rationale":""},
     "cut-consumption-tax": {"value":null,"sources":[],"rationale":""},
@@ -243,7 +243,7 @@
     "government-encourage-intercultural-contact": {"value":null,"sources":[],"rationale":""},
     "government-nudges": {"value":null,"sources":[],"rationale":""},
     "government-production-fills-gaps": {"value":null,"sources":[],"rationale":""},
-    "gradual-change": {"value":1,"rationale":"Lombroso's book (on the criminal-anthropology school he belongs to) says \"Nature does not proceed by leaps, and the Modern School aims at effecting a revolution, not a revolt, in Penal Jurisprudence\", and that \"instead of a radical change in the penal code, their aim was to effect a few slight alterations\". The claim is limited to penal reform, so +1.","sources":["s4"]},
+    "gradual-change": {"value":null,"sources":[],"rationale":""},
     "harassment-claims-court-access": {"value":null,"sources":[],"rationale":""},
     "harm-principle": {"value":null,"sources":[],"rationale":""},
     "head-commands-forces": {"value":null,"sources":[],"rationale":""},
@@ -524,7 +524,7 @@
     "return-to-pre-conversion-religion": {"value":null,"sources":[],"rationale":""},
     "reunify-divided-nation": {"value":null,"sources":[],"rationale":""},
     "revive-national-language": {"value":null,"sources":[],"rationale":""},
-    "revolution-legitimate": {"value":-1,"rationale":"Nordau writes that \"the writings and acts of revolutionists and anarchists are also attributable to degeneracy\", and calls the revolutionary of the destructive kind a force that \"blindly destroys\". He also separates \"the true revolutionary, who is a reformer\", and says \"There is an impassable gulf between the sane revolutionary and the ego-maniac Jacobin\". Revolution as such is therefore not endorsed; the sane reformer is praised and the destructive revolutionist pathologised, so -1.","sources":["s1"]},
+    "revolution-legitimate": {"value":0,"sources":["s1"],"rationale":"Nordau attributes the writings and acts of revolutionists and anarchists to degeneracy, yet praises the true revolutionary who leads humanity into a new Canaan; passages lean both ways, so the answer is a split."},
     "rich-countries-aid-poor": {"value":null,"sources":[],"rationale":""},
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
@@ -563,7 +563,7 @@
     "single-unit-for-people": {"value":null,"sources":[],"rationale":""},
     "slavery-not-civil-war-cause": {"value":null,"sources":[],"rationale":""},
     "slavery-reparations": {"value":null,"sources":[],"rationale":""},
-    "small-step-social-reform": {"value":1,"rationale":"Lombroso writes that \"laws cannot be changed before there is a corresponding change in public opinion\" and that \"even equitable modifications in the laws, if too sudden, are always fraught with dangerous consequences\". The position is about penal reform only, and it concerns respect for established opinion, so +1.","sources":["s4"]},
+    "small-step-social-reform": {"value":1,"sources":["s1","s4"],"rationale":"Nordau treats contempt for and rejection of established institutions as a mark of the degenerate Jacobin, and Lombroso's penal passages say laws must follow a change in public opinion; the first is a general statement, the second concerns penal law, so +1 rather than +2."},
     "smash-state-machine": {"value":null,"sources":[],"rationale":""},
     "social-market-economy": {"value":null,"sources":[],"rationale":""},
     "socialism-needs-revolutionary-war": {"value":null,"sources":[],"rationale":""},
@@ -687,6 +687,16 @@
       "title": "Daniel Pick, Faces of Degeneration, ch. 5 'Lombroso's criminal science' (Cambridge Core)",
       "url": "https://www.cambridge.org/core/books/faces-of-degeneration/lombrosos-criminal-science/36CB8B38FAA4D1F9B6F554D2475CAD98",
       "note": "Chapter page from the standard study of the European degeneration discourse; the full text is behind access."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 8,
+      "changed": 3,
+      "nulled": 2
     }
   ]
 }
