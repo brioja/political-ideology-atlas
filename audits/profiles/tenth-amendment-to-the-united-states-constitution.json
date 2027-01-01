@@ -231,7 +231,7 @@
     "corporatist-bargaining": {"value":null,"sources":[],"rationale":""},
     "correct-racial-injustice": {"value":null,"sources":[],"rationale":""},
     "country-wealth-only-from-land": {"value":null,"sources":[],"rationale":""},
-    "courts-bound-by-majority": {"value":-1,"rationale":"Lund's testimony at the Senate hearing (s10) says Congress must restrain itself from overstepping its constitutional bounds and that the Supreme Court has decided to abdicate its role in enforcing the Constitution, so the ideology wants constitutional limits enforced against federal majorities; the statement is answered in federal matters only.","sources":["s10"]},
+    "courts-bound-by-majority": {"value":-1,"sources":["s9","s1"],"rationale":"The Court's Printz opinion reaffirms, as a categorical rule, that the Federal Government may not compel the States, so it enforces a limit on federal legislation. Britannica reports that since the mid-1980s the Supreme Court has often used the Amendment to limit federal authority. Both passages are the Court enforcing constraints on the national government, not the senate testimony."},
     "creationism-in-schools": {"value":null,"sources":[],"rationale":""},
     "criminalize-genocide-denial": {"value":null,"sources":[],"rationale":""},
     "criminalize-homosexuality": {"value":null,"sources":[],"rationale":""},
@@ -288,7 +288,7 @@
     "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
     "end-racial-preferences": {"value":null,"sources":[],"rationale":""},
     "entrenched-bill-of-rights": {"value":null,"sources":[],"rationale":""},
-    "enumerated-powers-only": {"value":0,"rationale":"The bill's findings say federal laws should be restricted to powers delegated to the Federal Government by the Constitution (bill §2(b), s10), and Lund's testimony says Congress should not exercise powers the Constitution does not authorize. CRS records that both houses refused to insert \"expressly\" before \"delegated\" (s2) and that McCulloch rejected the notion that the amendment denied implied powers (s3), so the sources point both ways on an express-only grant.","sources":["s2","s3","s10"]},
+    "enumerated-powers-only": {"value":-1,"sources":["s1","s2","s3"],"rationale":"Britannica reports McCulloch holding that the federal government was not prohibited from exercising only the powers specifically granted to it, since the Amendment omits 'expressly'. The CRS overview quotes the Court that the Amendment does not limit powers, express or implied, delegated to the national government, and the CRS historical background records that both houses of Congress refused to insert 'expressly'. The sources reject an express-only limit."},
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
     "equal-moral-worth": {"value":null,"sources":[],"rationale":""},
@@ -841,6 +841,16 @@
           "where": "modern Tenth Amendment jurisprudence page, paragraph introducing the three lines of case law"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 2,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
