@@ -25,15 +25,6 @@
       "usedFor": "Flynt's own answers on the 2003 California recall campaign: prisons and drug offenders, immigration, the budget, Iraq"
     },
     {
-      "id": "s4",
-      "kind": "primary",
-      "evidence": "words",
-      "title": "Special Election Candidate Statement: Larry Flynt (California Secretary of State, 2003)",
-      "author": "California Secretary of State",
-      "url": "https://vigarchive.sos.ca.gov/2003/special/recall/1-3-1-flyntl.html",
-      "usedFor": "Flynt's candidate statement: civil libertarian, free speech, health care, budget"
-    },
-    {
       "id": "s5",
       "kind": "primary",
       "evidence": "words",
@@ -275,7 +266,7 @@
     "government-production-fills-gaps": {"value":null,"sources":[],"rationale":""},
     "gradual-change": {"value":null,"sources":[],"rationale":""},
     "harassment-claims-court-access": {"value":null,"sources":[],"rationale":""},
-    "harm-principle": {"value":1,"rationale":"Flynt's 2003 candidate statement calls him \"a staunch civil libertarian\" who has fought \"to expand the perimeters of Free Speech\" and whose \"primary concern is basic personal freedoms for all of us\"; it does not discuss adult conduct as such, so the answer is +1 rather than +2.","sources":["s4"]},
+    "harm-principle": {"value":null,"sources":[],"rationale":""},
     "head-commands-forces": {"value":null,"sources":[],"rationale":""},
     "head-of-state-dissolves-parliament": {"value":null,"sources":[],"rationale":""},
     "hereditarian-race": {"value":null,"sources":[],"rationale":""},
@@ -431,7 +422,7 @@
     "parliamentary-road-socialism": {"value":null,"sources":[],"rationale":""},
     "participatory-democracy": {"value":null,"sources":[],"rationale":""},
     "party-commands-army": {"value":null,"sources":[],"rationale":""},
-    "party-controls-media": {"value":-1,"rationale":"In the 2004 interview Flynt says he sued the Defense Department for press access to Grenada and Afghanistan and asserts \"a First Amendment right to cover the war\"; this opposes government limits on war coverage but does not address control of the news media generally.","sources":["s5"]},
+    "party-controls-media": {"value":null,"sources":[],"rationale":""},
     "party-discipline-binding": {"value":null,"sources":[],"rationale":""},
     "party-own-road": {"value":null,"sources":[],"rationale":""},
     "patriarchy-structural": {"value":null,"sources":[],"rationale":""},
@@ -506,7 +497,7 @@
     "recallable-delegates": {"value":null,"sources":[],"rationale":""},
     "recognise-genocide": {"value":null,"sources":[],"rationale":""},
     "recognize-territorial-claims-from-conquest": {"value":null,"sources":[],"rationale":""},
-    "reduce-immigration": {"value":0,"rationale":"Flynt says \"We need to close down these borders once and for all,\" but also that \"There's nothing wrong with immigration\" and \"we still need them\" if done in an orderly way; the two passages lean opposite ways.","sources":["s3"]},
+    "reduce-immigration": {"value":0,"sources":["s3"],"rationale":"Flynt says there is nothing wrong with immigration and the country still needs immigrants, but asks that it be orderly and selective, so the passage leans both ways on restricting immigration. His remark about closing the borders concerns unauthorized crossing, not immigration levels, and is left out."},
     "refugee-return": {"value":null,"sources":[],"rationale":""},
     "refuse-lender-austerity": {"value":null,"sources":[],"rationale":""},
     "refuse-to-join-illegitimate-government": {"value":null,"sources":[],"rationale":""},
@@ -712,6 +703,16 @@
           "how": "no full-text copy of the book saved"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 9,
+      "changed": 1,
+      "nulled": 2
     }
   ]
 }
