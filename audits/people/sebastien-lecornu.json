@@ -70,15 +70,6 @@
       "usedFor": "article 2: French defence policy rests on the nuclear deterrence, renewed"
     },
     {
-      "id": "s8",
-      "kind": "primary",
-      "evidence": "action",
-      "title": "National Military Service: A New Direction for the French Armed Forces (Ministère des Armées, 31 Mar 2026)",
-      "author": "Ministère des Armées",
-      "url": "https://www.defense.gouv.fr/en/news/national-military-service-new-direction-french-armed-forces",
-      "usedFor": "the national military service programme (selected volunteers, military training) set up by the government Lecornu leads; quotes the prime minister on civic rearmament"
-    },
-    {
       "id": "s9",
       "kind": "reference",
       "evidence": "action",
@@ -333,7 +324,7 @@
     "in-work-tax-credits": {"value":1,"rationale":"The adopted 2026 budget raised the top-up payment for low-paid workers, per Al Jazeera; this is an in-work benefit rather than a tax credit, so the answer is +1 with that caveat.","sources":["s2"]},
     "income-for-work-not-ownership": {"value":null,"sources":[],"rationale":""},
     "independence-needs-economic-change": {"value":null,"sources":[],"rationale":""},
-    "independent-nuclear-deterrent": {"value":1,"rationale":"As armed forces minister Lecornu filed the military programming bill (texte n° 1033, 4 April 2023, s6), which became LOI 2023-703; its article 2 states that French defence policy \"est fondée sur le socle de la dissuasion nucléaire, renouvelée dans la logique de la juste suffisance et de la crédibilité\" (s7). The law does not use the word \"independent\", so this is a support-for-deterrence reading of the enacted record.","sources":["s6","s7"]},
+    "independent-nuclear-deterrent": {"value":1,"sources":["s7"],"rationale":"The enacted law's annex (LOI 2023-703, s7) describes France as 'puissance indépendante' and says the nuclear deterrence 'reste le cœur de notre défense' and of its sovereignty, with the deterrent's components to be modernised; article 2 bases defence policy on the renewed nuclear deterrence. The earlier rationale said the law never uses the word 'independent', which the annex contradicts."},
     "independent-unions": {"value":null,"sources":[],"rationale":""},
     "indigenous-assimilation": {"value":null,"sources":[],"rationale":""},
     "indigenous-internal-justice": {"value":null,"sources":[],"rationale":""},
@@ -684,7 +675,7 @@
     "unbreakable-encryption": {"value":null,"sources":[],"rationale":""},
     "unbroken-national-continuity": {"value":null,"sources":[],"rationale":""},
     "uniform-civil-code": {"value":null,"sources":[],"rationale":""},
-    "uniformed-youth": {"value":1,"rationale":"As prime minister's government, the ministry's March 2026 page describes a new national military service in which selected young volunteers receive military training (\"giving them training and knowledge\") to prepare them for national service; the programme is voluntary and military rather than a uniformed youth movement, so this is a partial match.","sources":["s8"]},
+    "uniformed-youth": {"value":null,"sources":[],"rationale":""},
     "unions-good": {"value":null,"sources":[],"rationale":""},
     "unions-run-economy": {"value":null,"sources":[],"rationale":""},
     "universal-healthcare": {"value":null,"sources":[],"rationale":""},
@@ -729,5 +720,15 @@
     "youth-equal-civil-rights": {"value":null,"sources":[],"rationale":""}
   },
   "role": "French prime minister (since September 2025); former armed forces minister (2022-2025)",
-  "summary": "Sébastien Lecornu is a French centre-right politician, formerly of Les Républicains and associated with Renaissance, who has been prime minister since September 2025. As armed forces minister and prime minister he has backed a defence build-up and a continued nuclear programme. His budgets, adopted through article 49.3, raised taxes on some large companies and high incomes while aiming to reduce the deficit. His record on most social and bioethical questions is limited to a few public remarks, and he has defended state medical aid for undocumented migrants while tightening its administration."
+  "summary": "Sébastien Lecornu is a French centre-right politician, formerly of Les Républicains and associated with Renaissance, who has been prime minister since September 2025. As armed forces minister and prime minister he has backed a defence build-up and a continued nuclear programme. His budgets, adopted through article 49.3, raised taxes on some large companies and high incomes while aiming to reduce the deficit. His record on most social and bioethical questions is limited to a few public remarks, and he has defended state medical aid for undocumented migrants while tightening its administration.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 9,
+      "changed": 1,
+      "nulled": 1
+    }
+  ]
 }
