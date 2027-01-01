@@ -120,7 +120,7 @@
     "citizenship-by-descent": {"value":null,"sources":[],"rationale":""},
     "civil-disobedience-accept-penalty": {"value":null,"sources":[],"rationale":""},
     "civil-marriage": {"value":null,"sources":[],"rationale":""},
-    "civilians-legitimate-targets": {"value":1,"rationale":"The Chronicle reports a \"great slaughter\" of the people of Thetford ordered in revenge for a killing, and a ravaging of Northumberland; the sources describe it as reprisal rather than war, so the answer is weak.","sources":["s1"]},
+    "civilians-legitimate-targets": {"value":null,"sources":[],"rationale":""},
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
     "civilizing-tutelage": {"value":null,"sources":[],"rationale":""},
     "class-collaboration": {"value":null,"sources":[],"rationale":""},
@@ -265,7 +265,7 @@
     "gradual-change": {"value":null,"sources":[],"rationale":""},
     "harassment-claims-court-access": {"value":null,"sources":[],"rationale":""},
     "harm-principle": {"value":null,"sources":[],"rationale":""},
-    "head-commands-forces": {"value":2,"rationale":"The Chronicle has Eadred leading the army in person: \"as the king went homewards\" the York army overtook him, and a Cambridge chapter summary calls him \"The active military leader found in the Chronicle\".","sources":["s1","s5"]},
+    "head-commands-forces": {"value":1,"sources":["s1","s5"],"rationale":"The Chronicle shows the king leading forces in person in 948 and ordering the Thetford slaughter in 952, so the command record is for the king. The chapter summary says that this active military leader does not fit his chronic ill health and his absence from charters of 953–955, so the support is weaker than strongly agree."},
     "head-of-state-dissolves-parliament": {"value":null,"sources":[],"rationale":""},
     "hereditarian-race": {"value":null,"sources":[],"rationale":""},
     "heritable-defect-limits": {"value":null,"sources":[],"rationale":""},
@@ -673,6 +673,14 @@
       "kind": "inference",
       "reviewer": "scripts/inference-to-null.js",
       "reviewedAt": "2026-10-30",
+      "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 10,
+      "changed": 1,
       "nulled": 1
     }
   ],
