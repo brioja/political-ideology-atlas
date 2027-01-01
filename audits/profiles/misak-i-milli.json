@@ -182,7 +182,7 @@
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
     "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
-    "end-colonial-rule": {"value":1,"rationale":"The declaration gives the Arab people the right to determine the future of Arab-majority lands: \"Arap çoğunluğun yaşadığı toprakların geleceğinin tayini hakkının Arap halkına ait bulunduğu\" (s1). It also demands full independence: \"tam bağımsızlığa ve serbestliğe sahip olmamız\" (s1). This supports self-government for peoples under occupation, but the text does not speak of colonial rule as such, so the value is 1.","sources":["s1"]},
+    "end-colonial-rule": {"value":1,"sources":["s3","s1"],"rationale":"The declaration's first article, as the Budak paper reads it, says the Arabs will determine their own fate, and the adopted text puts the fate of the occupied Arab-majority lands to the free votes of their inhabitants. Its demand for full independence and freedom is for the state's own development, not for colonised peoples as such, so the value stays at 1 and the text does not speak of colonial rule directly."},
     "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
     "end-racial-preferences": {"value":null,"sources":[],"rationale":""},
     "entrenched-bill-of-rights": {"value":null,"sources":[],"rationale":""},
@@ -357,7 +357,7 @@
     "national-mission": {"value":null,"sources":[],"rationale":""},
     "national-rebirth": {"value":null,"sources":[],"rationale":""},
     "national-resource-control": {"value":null,"sources":[],"rationale":""},
-    "national-self-determination": {"value":0,"rationale":"Documented split. The Misak invokes self-determination only for Arab-majority lands: \"Arap çoğunluğun yaşadığı toprakların geleceğinin tayini hakkının Arap halkına ait bulunduğu\" (s1). Budak says the first three articles rest on Wilson's self-determination principle but: \"Ancak adı geçen maddenin ikinci kısmı, bir sınır kriteri olarak\" the Mondros armistice line was the border criterion (s3). The new nation was defined as Ottoman-Islamic (s3), not by each people's nationhood.","sources":["s1","s3"]},
+    "national-self-determination": {"value":0,"sources":["s3","s1"],"rationale":"The declaration's first three articles rest on Wilson's self-determination principle. Its first article gives the Arabs the right to determine their own fate, but makes the armistice line the border, with the Ottoman-Islamic lands inside it an indivisible whole, and defines the new state's people as Ottoman-Islamic rather than by each people's nationhood. So it is a split (0), and the earlier claim that self-determination applies only to Arab-majority lands is dropped, since the plebiscite articles also rest on it."},
     "national-transport-funding": {"value":null,"sources":[],"rationale":""},
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
     "natural-rulers": {"value":null,"sources":[],"rationale":""},
@@ -374,7 +374,7 @@
     "no-fault-divorce": {"value":null,"sources":[],"rationale":""},
     "no-fixed-category-of-women": {"value":null,"sources":[],"rationale":""},
     "no-foreign-bases": {"value":null,"sources":[],"rationale":""},
-    "no-land-for-peace": {"value":1,"rationale":"The Misak's peace terms hold the lands inside the armistice line to be \"hiçbir sebeple ayrılma ve bölünme kabul etmez bir bütün\" (s1), so they are not to be ceded for peace. The basis is the Ottoman-Muslim majority and the armistice line rather than a historic homeland, so the value is 1.","sources":["s1"]},
+    "no-land-for-peace": {"value":2,"sources":["s1","s3"],"rationale":"The declaration's peace terms say the lands inside the armistice line are an indivisible whole that in no way accepts separation, and the volume's foreword calls its borders the minimum accepted for homeland lands. The position is its core and stated explicitly, so it is a strong agreement, not a mild one."},
     "no-nuclear-weapons-on-territory": {"value":null,"sources":[],"rationale":""},
     "no-religion-state-schools": {"value":null,"sources":[],"rationale":""},
     "no-transition-to-communism": {"value":null,"sources":[],"rationale":""},
@@ -691,6 +691,16 @@
     {
       "title": "Bir Asrı Geçen Birikimle Misak-ı Millî'ye Yeniden Bakmak (TBMM, 2021)",
       "url": "https://core.ac.uk/download/481574051.pdf"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 3,
+      "nulled": 0
     }
   ]
 }
