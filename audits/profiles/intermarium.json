@@ -56,7 +56,7 @@
     }
   ],
   "answers": {
-    "abolish-armed-forces": {"value":-2,"rationale":"The 1947 bulletin describes the Intermarium as needing \"wspólne wojsko pod bezpośrednim kierownictwem jednego rządu\", a common army under one government, which is the opposite of abolishing armed forces.","sources":["s5"]},
+    "abolish-armed-forces": {"value":-2,"sources":["s3","s5"],"rationale":"The 1947 bulletin regrets that the disarmament of the whole Intermarium, Poland, Hungary and Romania first, was decided by French and British stinginess, and describes the Intermarium as needing a common army under one government."},
     "abolish-central-banks": {"value":null,"sources":[],"rationale":""},
     "abolish-division-of-labor": {"value":null,"sources":[],"rationale":""},
     "abolish-hereditary-privilege": {"value":null,"sources":[],"rationale":""},
@@ -201,13 +201,13 @@
     "elective-rulers": {"value":null,"sources":[],"rationale":""},
     "elite-replacement": {"value":null,"sources":[],"rationale":""},
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
-    "empower-international-orgs": {"value":-1,"rationale":"The club judges the League and the UN weak: \"słabych nie był ani prawdziwie wolny ani z uwagą\" (s3, on the League and the UN General Assembly), and it does not want sovereignty handed to world power: \"dobrowolnego ograniczania tejże suwerenności na rzecz władzy światowej\" (s4).","sources":["s3","s4"]},
+    "empower-international-orgs": {"value":1,"sources":["s4"],"rationale":"The 1948 bulletin argues that a world order needs a sovereign authority with executive power backed by force, and calls the UN a new palliative rather than such an authority."},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
     "end-colonial-rule": {"value":null,"sources":[],"rationale":""},
     "end-foreign-alliances": {"value":-2,"rationale":"The club wants a permanent union with common defence (s3) and calls for cooperation with a Western bloc (\"Blok taki może\", s2), so it rejects staying out of permanent military alliances.","sources":["s2","s3"]},
     "end-racial-preferences": {"value":null,"sources":[],"rationale":""},
     "entrenched-bill-of-rights": {"value":null,"sources":[],"rationale":""},
-    "enumerated-powers-only": {"value":1,"rationale":"The 1948 bulletin endorses the federal principle that \"uczestnikom związku pozostają wszystkie kompetencje nie przekazane explicite\" to the members, and that \"przekazuje się do góry tylko kompetencje niezbędne\" to the centre, and it asks for a clear division of competences in the constitution. It applies this to a federation of nations, not to a national government alone.","sources":["s4"]},
+    "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
     "equal-moral-worth": {"value":null,"sources":[],"rationale":""},
@@ -361,11 +361,11 @@
     "moral-incentives": {"value":null,"sources":[],"rationale":""},
     "morality-needs-religion": {"value":null,"sources":[],"rationale":""},
     "more-religion-public": {"value":null,"sources":[],"rationale":""},
-    "multipolar-world": {"value":1,"rationale":"Laruelle and Rivera describe the Intermarium as a union that \"would serve as a third power bloc between\" Germany and Russia, so it aims at an extra centre of power between the two. Value +1 because the sources describe the concept's aim, not the statement's general claim about the world.","sources":["s1"]},
+    "multipolar-world": {"value":1,"sources":["s1","s2"],"rationale":"The concept is a third power bloc between Germany and Russia (s1), and the club holds that a tyranny of two would be worse than one of five, with all nations having an equal right to take part in directing world affairs (s2)."},
     "municipal-businesses-mixed-economy": {"value":null,"sources":[],"rationale":""},
     "municipal-property": {"value":null,"sources":[],"rationale":""},
     "mutual-intelligibility-defines-language": {"value":null,"sources":[],"rationale":""},
-    "nation-first": {"value":-1,"rationale":"The 1945–46 bulletin says the peoples of Międzymorze should join in \"do współdziałania w kierowaniu losami świata\", placing cooperation over own-interest alone.","sources":["s2"]},
+    "nation-first": {"value":null,"sources":[],"rationale":""},
     "national-church-status": {"value":null,"sources":[],"rationale":""},
     "national-cultural-autonomy": {"value":-1,"rationale":"The 1947 bulletin says that \"w przyszłości w ramach Intermarium nie może być miejsca na niemieckie czy rosyjskie grupy narodowościowe, korzystające ze statusu mniejszościowego\", so the club rejects minority status for German and Russian groups inside the Intermarium.","sources":["s5"]},
     "national-law-over-international": {"value":null,"sources":[],"rationale":""},
@@ -715,6 +715,16 @@
           "quote": "Launched by Polish state leader Józef Piłsudski in the 1920s, the idea of a Międzymorze (the Land between the Seas, latinized as Intermarium) has since been regularly revived"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 25,
+      "changed": 3,
+      "nulled": 2
     }
   ]
 }
