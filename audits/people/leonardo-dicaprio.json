@@ -20,15 +20,6 @@
       "evidence": "words"
     },
     {
-      "id": "s2",
-      "kind": "reference",
-      "title": "7 Key Scenes in Leonardo DiCaprio's Climate Film 'Before the Flood'",
-      "author": "EcoWatch",
-      "url": "https://www.ecowatch.com/leonardo-dicaprio-before-the-flood-2057070140-2057070140.html",
-      "usedFor": "His quoted remarks on carbon tax and oil subsidies",
-      "evidence": "words"
-    },
-    {
       "id": "s4",
       "kind": "reference",
       "title": "Leonardo DiCaprio: 'Vote For Leaders Who Understand the Science and Urgency of Climate Change'",
@@ -38,15 +29,6 @@
       "evidence": "words"
     },
     {
-      "id": "cnn16",
-      "kind": "primary",
-      "evidence": "words",
-      "title": "DiCaprio's Crystal Award speech at the World Economic Forum, Quest Means Business, 19 January 2016 (CNN-274315, via the MediaSum corpus)",
-      "author": "Leonardo DiCaprio",
-      "url": "http://transcripts.cnn.com/TRANSCRIPTS/1601/19/qmb.01.html",
-      "usedFor": "His Davos remarks on the coal, oil and gas industries."
-    },
-    {
       "id": "s5",
       "kind": "primary",
       "evidence": "words",
@@ -54,15 +36,6 @@
       "author": "Leonardo DiCaprio",
       "url": "https://www.youtube.com/watch?v=m-FM845giaI",
       "usedFor": "Paris Agreement signing speech: human activity as direct cause of climate change, leave fossil fuels in the ground, putting a price on carbon, fossil-fuel companies' influence on policy"
-    },
-    {
-      "id": "s6",
-      "kind": "primary",
-      "evidence": "words",
-      "title": "Best Actor acceptance speech, 88th Academy Awards, 28 February 2016 (Oscars channel, English captions)",
-      "author": "Leonardo DiCaprio",
-      "url": "https://www.youtube.com/watch?v=xpyrefzvTpI",
-      "usedFor": "Oscar speech: climate change urgency; support for leaders who do not speak for the big polluters or big corporations"
     },
     {
       "id": "s7",
@@ -172,9 +145,9 @@
     "constituent-assembly": {"value":null,"sources":[],"rationale":""},
     "constitution-recognises-indigenous-nations": {"value":null,"sources":[],"rationale":""},
     "constitutional-jury-trial": {"value":null,"sources":[],"rationale":""},
-    "consumerism-harmful": {"value":1,"rationale":"In the film scene with Sunita Narain, who says American consumption \"is really going to put a hole in the planet,\" he replies \"there's no way I don't agree with you. Absolutely correct\" and that Americans must \"change our lifestyle\", though he doubts it will happen (EcoWatch report of the film); the harm he names is environmental, not the pursuit of possessions in general, so +1 only.","sources":["s2"]},
+    "consumerism-harmful": {"value":null,"sources":[],"rationale":""},
     "cooperative-communities": {"value":null,"sources":[],"rationale":""},
-    "corporate-influence": {"value":1,"rationale":"He told the UN in 2016 to stop \"allowing the fossil fuel companies to manipulate and dictate the science and policies\", and at the 2016 Oscars urged support for leaders \"who do not speak for the big polluters of the big corporations\"; these concern polluting and fossil-fuel industries rather than corporate lobbying in general.","sources":["s5","s6","cnn16"]},
+    "corporate-influence": {"value":null,"sources":[],"rationale":""},
     "corporatist-bargaining": {"value":null,"sources":[],"rationale":""},
     "correct-racial-injustice": {"value":null,"sources":[],"rationale":""},
     "country-wealth-only-from-land": {"value":null,"sources":[],"rationale":""},
@@ -277,7 +250,7 @@
     "freedom-is-self-government-of-desire": {"value":null,"sources":[],"rationale":""},
     "freedom-of-the-seas": {"value":null,"sources":[],"rationale":""},
     "freedom-to-discriminate": {"value":null,"sources":[],"rationale":""},
-    "future-generations": {"value":1,"rationale":"Said at his foundation gala that 'we are the last generation that has a chance to stop climate change before it is too late', framing climate action as protecting what is passed on.","sources":["s4"]},
+    "future-generations": {"value":1,"sources":["s5","s4"],"rationale":"At the Paris signing speech he says the audience will be judged by future generations and asks them to protect the Earth as the last best hope of earth; at his foundation gala he said the present is the last generation with a chance to stop climate change before it is too late."},
     "gender-equality-agencies": {"value":null,"sources":[],"rationale":""},
     "gender-identity-recognition": {"value":null,"sources":[],"rationale":""},
     "gender-parity-bodies": {"value":null,"sources":[],"rationale":""},
@@ -458,7 +431,7 @@
     "political-elite-corrupt": {"value":null,"sources":[],"rationale":""},
     "political-violence-legitimate": {"value":null,"sources":[],"rationale":""},
     "politics-spiritual-struggle": {"value":null,"sources":[],"rationale":""},
-    "pollution-taxes": {"value":1,"rationale":"Called to 'put a price tag on carbon emissions' and to end the 'free ride' for industrial polluters; on Before the Flood he described a carbon tax as a way to steer a capitalist economy toward renewables. He did not say it should replace regulation.","sources":["s1","s2"]},
+    "pollution-taxes": {"value":null,"sources":[],"rationale":""},
     "pollution-tort-liability": {"value":null,"sources":[],"rationale":""},
     "pool-sovereignty": {"value":null,"sources":[],"rationale":""},
     "population-causes-poverty": {"value":null,"sources":[],"rationale":""},
@@ -725,5 +698,15 @@
       ]
     }
   ],
-  "summary": "American actor and film producer who has become one of the best-known environmental activists in the United States. His documented positions centre on climate change: he calls human activity its main cause, urges drastic government action, backs a carbon price and an end to fossil-fuel subsidies, and opposes new fossil-fuel extraction. He has spoken less often on economic and social questions, which are mostly left unanswered."
+  "summary": "American actor and film producer who has become one of the best-known environmental activists in the United States. His documented positions centre on climate change: he calls human activity its main cause, urges drastic government action, backs a carbon price and an end to fossil-fuel subsidies, and opposes new fossil-fuel extraction. He has spoken less often on economic and social questions, which are mostly left unanswered.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 4,
+      "changed": 1,
+      "nulled": 3
+    }
+  ]
 }
