@@ -9,36 +9,12 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Rexism",
   "sources": [
     {
-      "id": "s1",
-      "kind": "reference",
-      "title": "Rexism",
-      "author": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Rexism",
-      "usedFor": "Lead only (Wikipedia). Not cited for any answer."
-    },
-    {
       "id": "s2",
       "kind": "reference",
       "title": "Leon Degrelle",
       "author": "US Holocaust Memorial Museum Holocaust Encyclopedia",
       "url": "https://encyclopedia.ushmm.org/content/en/article/leon-degrelle-1",
       "usedFor": "Rex's 1930s programme (family, Catholicism, Belgian monarchy; anti-communist; 'more radically antidemocratic'), antisemitic acts and Waffen-SS service. Reference (USHMM)."
-    },
-    {
-      "id": "s3",
-      "kind": "reference",
-      "title": "Leon Degrelle",
-      "author": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/L%C3%A9on_Degrelle",
-      "usedFor": "Lead only (Wikipedia). Not cited for any answer."
-    },
-    {
-      "id": "s5",
-      "kind": "reference",
-      "title": "Rexist Party",
-      "author": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Rexist_Party",
-      "usedFor": "Lead only (Wikipedia). Not cited for any answer."
     },
     {
       "id": "s6",
@@ -98,7 +74,7 @@
     }
   ],
   "answers": {
-    "abolish-armed-forces": {"value":-2,"rationale":"Rex became paramilitary and Degrelle later joined the Waffen-SS, and its order-minded authoritarianism would never abolish armies.","sources":["s2"]},
+    "abolish-armed-forces": {"value":-1,"sources":["s2"],"rationale":"Rex proposed creating its own military forces to fight for Nazi Germany in 1941; this is a moderate position shown in proposals, not a stated doctrine on armed forces."},
     "abolish-central-banks": {"value":null,"rationale":"","sources":[]},
     "abolish-division-of-labor": {"value":null,"rationale":"","sources":[]},
     "abolish-hereditary-privilege": {"value":null,"rationale":"","sources":[]},
@@ -120,7 +96,7 @@
     "animal-use-humane": {"value":null,"rationale":"","sources":[]},
     "annexed-territory-occupation": {"value":null,"rationale":"","sources":[]},
     "anonymous-payments": {"value":null,"rationale":"","sources":[]},
-    "antifascism-founding-value": {"value":-2,"rationale":"Rex became openly aligned with Nazi Germany and its collaboration made anti-fascism its negation.","sources":["s2"]},
+    "antifascism-founding-value": {"value":-2,"sources":["s12","s2"],"rationale":"Rex was a pro-Fascist party that came to sympathise openly with Nazi Germany and collaborated ever more closely with it."},
     "apologise-for-past-wrongs": {"value":null,"rationale":"","sources":[]},
     "apostasy-punishable": {"value":null,"rationale":"","sources":[]},
     "arbitrator-settles-disputes": {"value":null,"rationale":"","sources":[]},
@@ -204,7 +180,7 @@
     "decide-locally": {"value":null,"rationale":"","sources":[]},
     "defeat-communism": {"value":2,"rationale":"USHMM records Degrelle styling Rex as strongly anti-communist.","sources":["s2"]},
     "defeat-own-government-war": {"value":null,"rationale":"","sources":[]},
-    "defend-planned-state": {"value":-2,"rationale":"Rexism was founded on anti-communism and hostility to Marxism, so a Marxist planned state is not defended.","sources":["s2"]},
+    "defend-planned-state": {"value":-2,"sources":["s2"],"rationale":"Rex promoted itself as a strong anti-communist party, which opposes defending a communist planned state."},
     "defensive-jihad-duty": {"value":null,"rationale":"","sources":[]},
     "deference-to-leading-power": {"value":null,"rationale":"","sources":[]},
     "delink-world-market": {"value":null,"rationale":"","sources":[]},
@@ -387,7 +363,7 @@
     "military-guardian-role": {"value":null,"rationale":"","sources":[]},
     "military-organisation-revolutionary-party": {"value":null,"rationale":"","sources":[]},
     "military-superiority": {"value":null,"rationale":"","sources":[]},
-    "minority-conspiracy": {"value":2,"rationale":"Degrelle blamed Jews and Freemasons for conspiring to push Europe into war, and Rex rhetoric centred on a Judeo-Communist conspiracy.","sources":["s2"]},
+    "minority-conspiracy": {"value":2,"sources":["s2"],"rationale":"Degrelle blamed Jews and freemasons for supposedly conspiring to manipulate European countries into war, and from 1940 his speeches attacked Jews more viciously."},
     "minority-language-support": {"value":null,"rationale":"","sources":[]},
     "minority-territorial-autonomy": {"value":null,"rationale":"","sources":[]},
     "minority-veto": {"value":null,"rationale":"","sources":[]},
@@ -633,7 +609,7 @@
     "student-debt-relief": {"value":null,"rationale":"","sources":[]},
     "students-direct-own-learning": {"value":null,"rationale":"","sources":[]},
     "subordinate-church-to-state": {"value":null,"rationale":"","sources":[]},
-    "suppress-opposition": {"value":1,"rationale":"Rex became more openly antidemocratic and Degrelle backed a partyless state.","sources":["s2"]},
+    "suppress-opposition": {"value":null,"sources":[],"rationale":""},
     "surveillance-ok": {"value":null,"rationale":"","sources":[]},
     "targeted-social-spending": {"value":null,"rationale":"","sources":[]},
     "tariffs-protect-industry": {"value":null,"rationale":"","sources":[]},
@@ -648,7 +624,7 @@
     "territorial-expansion": {"value":null,"rationale":"","sources":[]},
     "torture-always-illegal": {"value":null,"rationale":"","sources":[]},
     "total-state": {"value":null,"rationale":"","sources":[]},
-    "totalitarianisms-equivalent": {"value":-2,"rationale":"Rex fought communism but allied with fascism, so it would not condemn both equally.","sources":["s2"]},
+    "totalitarianisms-equivalent": {"value":null,"sources":[],"rationale":""},
     "trade-labor-env-standards": {"value":null,"rationale":"","sources":[]},
     "trade-surplus": {"value":null,"rationale":"","sources":[]},
     "traditional-family": {"value":null,"rationale":"","sources":[]},
@@ -741,6 +717,14 @@
       "reviewer": "claude-opus-5-5",
       "reviewedAt": "2026-11-12",
       "nulled": 1
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 7,
+      "changed": 4,
+      "nulled": 2
     }
   ],
   "passes": [
