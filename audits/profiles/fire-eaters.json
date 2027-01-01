@@ -152,7 +152,7 @@
     "cut-consumption-tax": {"value":null,"sources":[],"rationale":""},
     "death-penalty": {"value":null,"sources":[],"rationale":""},
     "decent-living-guarantee": {"value":null,"sources":[],"rationale":""},
-    "decide-locally": {"value":1,"rationale":"Heidler: the fire-eaters \"considered localism as liberty\", and \"The South Carolinian Rhett was a doctrinaire Southern localist\".","sources":["s3"]},
+    "decide-locally": {"value":0,"sources":["s3"],"rationale":"Heidler says the fire-eaters tapped a tradition that treated localism as liberty's foundation, but also that their regard for federalism was capricious and opportunistic, with states' rights a means to protecting slavery, and that their Alabama Platform called for congressional protection of slavery in the territories: passages lean both ways."},
     "defeat-communism": {"value":null,"sources":[],"rationale":""},
     "defeat-own-government-war": {"value":null,"sources":[],"rationale":""},
     "defend-planned-state": {"value":null,"sources":[],"rationale":""},
@@ -367,7 +367,7 @@
     "national-mission": {"value":null,"sources":[],"rationale":""},
     "national-rebirth": {"value":null,"sources":[],"rationale":""},
     "national-resource-control": {"value":null,"sources":[],"rationale":""},
-    "national-self-determination": {"value":1,"rationale":"Stephenson says the fire-eaters \"advocated secession from the Union and the formation of an independent confederacy\"; NPS says they \"advocated for secession and the creation of a new nation out of slaveholding states\". A Southern nation seeking its own state fits the statement, though \"people\" is not limited to Southerners.","sources":["s2","s4"]},
+    "national-self-determination": {"value":null,"sources":[],"rationale":""},
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
     "natural-rulers": {"value":null,"sources":[],"rationale":""},
     "nature-as-capital": {"value":null,"sources":[],"rationale":""},
@@ -416,7 +416,7 @@
     "patriotism-virtue": {"value":null,"sources":[],"rationale":""},
     "pay-for-effort": {"value":null,"sources":[],"rationale":""},
     "pay-off-national-debt": {"value":null,"sources":[],"rationale":""},
-    "people-in-arms": {"value":1,"rationale":"The same passage in McDonnell favours armed citizen groups (\"paramilitary minutemen groups\") in place of federal power; this is only a partial match for an armed citizenry replacing a professional army.","sources":["s1"]},
+    "people-in-arms": {"value":null,"sources":[],"rationale":""},
     "person-over-state": {"value":null,"sources":[],"rationale":""},
     "personal-loyalty-rule": {"value":null,"sources":[],"rationale":""},
     "personal-possessions-private": {"value":null,"sources":[],"rationale":""},
@@ -452,7 +452,7 @@
     "promulgated-standing-laws": {"value":null,"sources":[],"rationale":""},
     "pronatalist-incentives": {"value":null,"sources":[],"rationale":""},
     "property-franchise": {"value":null,"sources":[],"rationale":""},
-    "property-fundamental": {"value":1,"rationale":"McDonnell: \"warned that slaveholders had to mobilize politically to defend their property\", with property in enslaved people central to their case.","sources":["s1"]},
+    "property-fundamental": {"value":null,"sources":[],"rationale":""},
     "property-sabotage-justified": {"value":null,"sources":[],"rationale":""},
     "property-serves-common-good": {"value":null,"sources":[],"rationale":""},
     "proportional-representation": {"value":null,"sources":[],"rationale":""},
@@ -469,7 +469,7 @@
     "race-social-construct": {"value":null,"sources":[],"rationale":""},
     "racial-community-economic-control": {"value":null,"sources":[],"rationale":""},
     "racial-franchise": {"value":null,"sources":[],"rationale":""},
-    "racial-group-interests": {"value":1,"rationale":"Heidler on the 1850s: \"unity of white Southerners became even more crucial and thus even more compulsory\", which is organising a racial group to defend its shared political interest.","sources":["s3"]},
+    "racial-group-interests": {"value":null,"sources":[],"rationale":""},
     "racial-oppression-before-sexism": {"value":null,"sources":[],"rationale":""},
     "racial-pride": {"value":null,"sources":[],"rationale":""},
     "racial-segregation-law": {"value":null,"sources":[],"rationale":""},
@@ -565,7 +565,7 @@
     "single-unit-for-people": {"value":null,"sources":[],"rationale":""},
     "slavery-not-civil-war-cause": {"value":null,"sources":[],"rationale":""},
     "slavery-reparations": {"value":null,"sources":[],"rationale":""},
-    "small-step-social-reform": {"value":1,"rationale":"Heidler: \"They were people wary of change\", and the South's defence of slavery as \"part of a supposedly changeless system\"; this respects established institutions, though the fire-eaters pushed for a radical break with the Union.","sources":["s3"]},
+    "small-step-social-reform": {"value":0,"sources":["s3","s1"],"rationale":"Heidler describes the fire-eater camp as wary of change and philosophically conservative, while McDonnell says the fire-eaters proposed measures aimed at changing, overriding or defying national law and pushed a radical break with the Union: the passages lean opposite ways."},
     "smash-state-machine": {"value":null,"sources":[],"rationale":""},
     "social-market-economy": {"value":null,"sources":[],"rationale":""},
     "socialism-needs-revolutionary-war": {"value":null,"sources":[],"rationale":""},
@@ -606,7 +606,7 @@
     "tech-with-ancestral-values": {"value":null,"sources":[],"rationale":""},
     "technology-design-reflects-political-interests": {"value":null,"sources":[],"rationale":""},
     "term-limits": {"value":null,"sources":[],"rationale":""},
-    "territorial-expansion": {"value":1,"rationale":"McDonnell, describing the fire-eaters' 1850s measures: southern filibusters aimed at \"annexing or conquering an empire for slavery in the Caribbean\". The filibusters are not named as fire-eaters, so this is a partial match.","sources":["s1"]},
+    "territorial-expansion": {"value":null,"sources":[],"rationale":""},
     "torture-always-illegal": {"value":null,"sources":[],"rationale":""},
     "total-state": {"value":null,"sources":[],"rationale":""},
     "totalitarianisms-equivalent": {"value":null,"sources":[],"rationale":""},
@@ -681,6 +681,16 @@
       "title": "Who were Fire-Eaters? (National Park Service)",
       "url": "https://www.nps.gov/fosu/learn/historyculture/confederates.htm",
       "note": "Government history page on the Fire-Eaters and their role in the secession crisis."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 18,
+      "changed": 2,
+      "nulled": 5
     }
   ]
 }
