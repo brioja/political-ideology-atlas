@@ -36,14 +36,6 @@
       "usedFor": "Overview of Quebec, Nova Scotia and Western movements"
     },
     {
-      "id": "s4",
-      "kind": "reference",
-      "title": "Reference re Secession of Quebec, The Canadian Encyclopedia (Wayback copy)",
-      "author": "Gérald A. Beaudoin, Historica Canada",
-      "url": "https://thecanadianencyclopedia.ca/en/article/quebec-secession-reference",
-      "usedFor": "The Supreme Court ruling and the Clarity Act"
-    },
-    {
       "id": "s5",
       "kind": "secondary",
       "title": "Secessionist parties in Western Canada are not likely to succeed, The Loop (ECPR)",
@@ -385,7 +377,7 @@
     "national-mission": {"value":null,"rationale":"","sources":[]},
     "national-rebirth": {"value":null,"rationale":"","sources":[]},
     "national-resource-control": {"value":null,"rationale":"","sources":[]},
-    "national-self-determination": {"value":1,"rationale":"Quebec separatism is described as the wish of some Québécois \"to have their own state\" (s2, Britannica: \"some Québécois maintained a perennial desire to have their own state\"). Western secessionists separate \"in order to establish a new state\" (s5). The sources state the movements' aim of a state for the people concerned; they do not state the general principle for every nation, so the value is 1, not 2.","sources":["s2","s5"]},
+    "national-self-determination": {"value":null,"sources":[],"rationale":""},
     "native-born-offices": {"value":null,"rationale":"","sources":[]},
     "natural-rulers": {"value":null,"rationale":"","sources":[]},
     "nature-as-capital": {"value":null,"rationale":"","sources":[]},
@@ -454,7 +446,7 @@
     "precautionary-principle": {"value":null,"rationale":"","sources":[]},
     "premarital-sex": {"value":null,"rationale":"","sources":[]},
     "preserve-contested-monuments": {"value":null,"rationale":"","sources":[]},
-    "preserve-national-culture": {"value":1,"rationale":"Quebec separatism is motivated by fear that French language and heritage are being overtaken (s3) and, by the 1990s, mainly by cultural and linguistic differences (s2); the Western strand is economic, so support is moderate.","sources":["s2","s3"]},
+    "preserve-national-culture": {"value":1,"sources":["s3","s2"],"rationale":"EBSCO reports that Québécois have expressed fears that their culture, heritage and language are being overtaken, and Britannica says cultural and linguistic differences became the primary motivation for Quebec separatism in the 1990s. Neither source speaks to the Western strand on culture, so the rationale no longer relies on it."},
     "press-owned-by-wealth": {"value":null,"rationale":"","sources":[]},
     "price-controls-essentials": {"value":null,"rationale":"","sources":[]},
     "price-controls-fight-inflation": {"value":null,"rationale":"","sources":[]},
@@ -504,7 +496,7 @@
     "region-keeps-system": {"value":null,"rationale":"","sources":[]},
     "regional-powers-revocable": {"value":null,"rationale":"","sources":[]},
     "regional-resource-ownership": {"value":null,"rationale":"","sources":[]},
-    "regional-revenue-retention": {"value":1,"rationale":"Western secessionist parties rest on the grievance that a region's prosperity is taken by the central state (s5), and the Western Canada Concept campaigned on oil pricing and tariff grievances (s1), which implies regions should keep more of what they raise.","sources":["s1","s5"]},
+    "regional-revenue-retention": {"value":1,"sources":["s5"],"rationale":"The Loop reports the Western secessionist grievance that a region's prosperity is taken by the central state and given to other regions, a complaint against moving a region's revenue elsewhere. The Canadian Encyclopedia passage on the Western Canada Concept concerns freight rates, tariffs and oil pricing, not revenue retention, so it is no longer cited."},
     "regulate-corporations": {"value":null,"rationale":"","sources":[]},
     "rehabilitation": {"value":null,"rationale":"","sources":[]},
     "reification": {"value":null,"rationale":"","sources":[]},
@@ -548,7 +540,7 @@
     "rich-countries-aid-poor": {"value":null,"rationale":"","sources":[]},
     "rich-first": {"value":null,"rationale":"","sources":[]},
     "right-to-buy-council-homes": {"value":null,"rationale":"","sources":[]},
-    "right-to-secede": {"value":2,"rationale":"The movements' defining aim is separation of a province or region from Canada (s1, s3); the Quebec government refused to recognize the Supreme Court's jurisdiction over the legality of secession (s1), while the Court held there is no unilateral right but a duty to negotiate after a clear majority on a clear question (s4).","sources":["s1","s3","s4"]},
+    "right-to-secede": {"value":1,"sources":["s1","s3"],"rationale":"The Canadian Encyclopedia reports the PQ platform pledge to declare Quebec independent after a referendum majority, and EBSCO describes regional and group efforts to gain independence. The sources state these aims for their own regions but no general right of regions to secede, and the Court's ruling in the Reference is not the movement's own position, so the value is 1 not 2."},
     "rights-where-you-live": {"value":null,"rationale":"","sources":[]},
     "rule-by-example": {"value":null,"rationale":"","sources":[]},
     "ruling-class-consent": {"value":null,"rationale":"","sources":[]},
@@ -733,6 +725,16 @@
         }
       ],
       "addedAs": "right-to-secede"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 1,
+      "changed": 3,
+      "nulled": 1
     }
   ]
 }
