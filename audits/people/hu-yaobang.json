@@ -94,7 +94,7 @@
     "annexed-territory-occupation": {"value":null,"sources":[],"rationale":""},
     "anonymous-payments": {"value":null,"sources":[],"rationale":""},
     "antifascism-founding-value": {"value":null,"sources":[],"rationale":""},
-    "apologise-for-past-wrongs": {"value":1,"rationale":"Human Rights Watch reports that Hu made \"a rare public apology\" in Lhasa in 1980 for the Party's rule in Tibet; the apology is reported secondhand, not quoted from the speech.","sources":["s7"]},
+    "apologise-for-past-wrongs": {"value":1,"sources":["s7"],"rationale":"Human Rights Watch reports, secondhand, that a rare public apology by Hu Yaobang in Lhasa in 1980 was prompted by the heavy-handed rule of Party officials such as Rong. The apology was made by the Party's general secretary, not by a government."},
     "apostasy-punishable": {"value":null,"sources":[],"rationale":""},
     "arbitrator-settles-disputes": {"value":null,"sources":[],"rationale":""},
     "arm-foreign-insurgents": {"value":null,"sources":[],"rationale":""},
@@ -145,7 +145,7 @@
     "co-ethnic-territorial-claim": {"value":null,"sources":[],"rationale":""},
     "collective-bargaining": {"value":null,"sources":[],"rationale":""},
     "collective-defense": {"value":null,"sources":[],"rationale":""},
-    "collective-farming": {"value":-2,"rationale":"In his 1982 speech to the Central Committee plenum Hu called for the economic responsibility system to be implemented vigorously and for Party organisations to mobilise peasants to expand production, with 800 million peasants becoming better off through their own labour; this endorses individually operated farming over collective farms.","sources":["s1"]},
+    "collective-farming": {"value":-1,"sources":["s1","s2"],"rationale":"The 1982 speech credits the economic responsibility system with rural growth, and the 1983 report credits a responsibility system of contracting for specialised work with payment linked to output, with giving peasants a free hand. These lean against collective farming, but neither names collective or individually operated farms, so the answer is -1, not -2."},
     "colonial-reparations": {"value":null,"sources":[],"rationale":""},
     "colonial-socialism-democratic-stage": {"value":null,"sources":[],"rationale":""},
     "colonial-treaties-void": {"value":null,"sources":[],"rationale":""},
@@ -251,7 +251,7 @@
     "force-without-un": {"value":null,"sources":[],"rationale":""},
     "foreign-land-ownership": {"value":null,"sources":[],"rationale":""},
     "foreign-partition-plot": {"value":null,"sources":[],"rationale":""},
-    "foreign-policy-non-interference": {"value":1,"rationale":"The 1981 speech says the Party will \"abide faithfully by the Five Principles of Peaceful Co-existence,\" but the passage does not spell out non-interference.","sources":["s3"]},
+    "foreign-policy-non-interference": {"value":1,"sources":["s3"],"rationale":"The 1981 speech says the Party will never interfere in the internal affairs of any foreign political party, and pledges to abide by the Five Principles of Peaceful Co-existence. It addresses interference by parties, not by states in general, so the value is 1 on that basis."},
     "foreign-residents-local-vote": {"value":null,"sources":[],"rationale":""},
     "foreign-takeover-block": {"value":null,"sources":[],"rationale":""},
     "former-empire-equal-treatment": {"value":null,"sources":[],"rationale":""},
@@ -298,7 +298,7 @@
     "immigrants-learn-language": {"value":null,"sources":[],"rationale":""},
     "immigration-favours-shared-culture": {"value":null,"sources":[],"rationale":""},
     "in-work-tax-credits": {"value":null,"sources":[],"rationale":""},
-    "income-for-work-not-ownership": {"value":1,"rationale":"The 1982 plenum speech says peasants should \"become better-off through their own labour.\"","sources":["s1"]},
+    "income-for-work-not-ownership": {"value":1,"sources":["s2"],"rationale":"The 1983 report says the Marxist principle 'to each according to his work' is being genuinely implemented in the vast rural areas, which states income by work rather than by ownership of property."},
     "independence-needs-economic-change": {"value":null,"sources":[],"rationale":""},
     "independent-nuclear-deterrent": {"value":null,"sources":[],"rationale":""},
     "independent-unions": {"value":null,"sources":[],"rationale":""},
@@ -688,5 +688,15 @@
   },
   "living": false,
   "role": "Chinese Communist Party General Secretary (1982–1987) and Party chairman (1981–1982)",
-  "summary": "Hu led the Chinese Communist Party's post-Mao reform programme under Deng Xiaoping: rehabilitating people purged in earlier campaigns, promoting rural and economic reform, and advocating political liberalisation and intellectual freedom. He was forced to resign in January 1987 after student protests, and his 1989 death led to the Tiananmen Square protests."
+  "summary": "Hu led the Chinese Communist Party's post-Mao reform programme under Deng Xiaoping: rehabilitating people purged in earlier campaigns, promoting rural and economic reform, and advocating political liberalisation and intellectual freedom. He was forced to resign in January 1987 after student protests, and his 1989 death led to the Tiananmen Square protests.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 22,
+      "changed": 4,
+      "nulled": 0
+    }
+  ]
 }
