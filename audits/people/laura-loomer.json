@@ -38,15 +38,6 @@
       "evidence": "words"
     },
     {
-      "id": "s3",
-      "kind": "primary",
-      "title": "Laura Loomer on Valuetainment (Tucker/Candace and Israel)",
-      "author": "Valuetainment (interview with captions, 2025)",
-      "url": "https://www.youtube.com/watch?v=FKQQdpx6grU",
-      "usedFor": "Her statements on Israel as a Jewish state, America First",
-      "evidence": "words"
-    },
-    {
       "id": "s4",
       "kind": "reference",
       "title": "Trumpy House Candidate Laura Loomer Said In 2017 She Was 'Pro-White Nationalism'",
@@ -217,7 +208,7 @@
     "class-struggle-history": {"value":null,"sources":[],"rationale":""},
     "class-struggle-under-socialism": {"value":null,"sources":[],"rationale":""},
     "clerical-rule": {"value":null,"sources":[],"rationale":""},
-    "close-ties-china": {"value":-2,"rationale":"In August 2025 she called Chinese students \"CCP spies\" and wrote that \"China murdered 1.2 million Americans\", opposing a deal to bring 600,000 Chinese students to the US.","sources":["s12"]},
+    "close-ties-china": {"value":-1,"sources":["s12"],"rationale":"Her X posts say 'China murdered 1.2 million Americans' and call the Chinese students 'CCP spies', opposing Trump's pledge to admit 600,000 of them. That disagrees with closer ties with China, but the posts concern student visas and China's past, so the value is -1 rather than -2."},
     "co-ethnic-territorial-claim": {"value":null,"sources":[],"rationale":""},
     "collective-bargaining": {"value":null,"sources":[],"rationale":""},
     "collective-defense": {"value":null,"sources":[],"rationale":""},
@@ -343,7 +334,7 @@
     "freedom-to-discriminate": {"value":-1,"rationale":"At a 2019 speech she called for lawmakers to include \"political ideology and affiliation as a protected class\" under civil rights law, so that businesses could not refuse service on that basis.","sources":["s9"]},
     "future-generations": {"value":null,"sources":[],"rationale":""},
     "gender-equality-agencies": {"value":null,"sources":[],"rationale":""},
-    "gender-identity-recognition": {"value":-1,"rationale":"In a 2022 interview she said \"there are two genders, right? Male and female, and that's it.\", and she called the teaching of transgenderism to children \"degeneracy\".","sources":["s13"]},
+    "gender-identity-recognition": {"value":null,"sources":[],"rationale":""},
     "gender-parity-bodies": {"value":null,"sources":[],"rationale":""},
     "gender-social-construct": {"value":null,"rationale":"","sources":[]},
     "gendered-self-government": {"value":null,"sources":[],"rationale":""},
@@ -397,7 +388,7 @@
     "intersecting-oppressions": {"value":null,"sources":[],"rationale":""},
     "intervene-in-bloc": {"value":null,"sources":[],"rationale":""},
     "islam-incompatible": {"value":2,"rationale":"In a Jerusalem Post interview she called Islam 'a very archaic, barbaric ideology' and said there is 'no moderate form of Islam'; she also warned of the 'Islamification' of America.","sources":["b1"],"auditor":"claude-sonnet-5-5"},
-    "jewish-state-israel": {"value":2,"rationale":"Calls herself pro-Israel (s4) and says 'Israel is a Jewish state' that is entitled to its own policies (s3).","sources":["s4","s3","b1"],"auditor":["claude-sonnet-5-5","claude-sonnet-5-5"]},
+    "jewish-state-israel": {"value":2,"sources":["b1"],"rationale":"In a November 2025 Jerusalem Post interview she calls herself a Zionist and says: 'You can prioritize your own country and still support the Jewish state's right to exist.'"},
     "job-guarantee": {"value":null,"sources":[],"rationale":""},
     "keep-colonial-borders": {"value":null,"sources":[],"rationale":""},
     "keep-nuclear-weapons": {"value":null,"sources":[],"rationale":""},
@@ -615,7 +606,7 @@
     "restrict-conversion": {"value":null,"sources":[],"rationale":""},
     "restrict-foreign-funding": {"value":null,"sources":[],"rationale":""},
     "restrict-freedoms-for-growth": {"value":null,"sources":[],"rationale":""},
-    "restrict-hate-speech": {"value":-2,"rationale":"In a June 2025 reply to Rep. Yassamin Ansari she wrote \"There’s no such thing as Hate Speech, Muslima\", rejecting the idea that such speech should be restricted.","sources":["s14"]},
+    "restrict-hate-speech": {"value":-1,"sources":["s14"],"rationale":"In a June 2025 X reply to a congresswoman she wrote 'There’s no such thing as Hate Speech, Muslima', rejecting the hate-speech label for her own remarks. It is a forceful rejection of the category but says nothing on legal restriction, so -1 rather than -2."},
     "restrict-indigenous-settlement": {"value":null,"sources":[],"rationale":""},
     "restrict-private-adult-pornography-access": {"value":null,"sources":[],"rationale":""},
     "restrict-strikes-picketing": {"value":null,"sources":[],"rationale":""},
@@ -653,7 +644,7 @@
     "separated-powers": {"value":null,"sources":[],"rationale":""},
     "settler-state-colonial": {"value":null,"sources":[],"rationale":""},
     "sex-ed-in-schools": {"value":-1,"rationale":"In a 2022 interview she opposed teaching kindergarteners and children about \"transgenderism, and masturbation, and LGBTQ issues\" in schools.","sources":["s13"]},
-    "sex-socially-constructed": {"value":-1,"rationale":"In a 2022 interview with The Floridian (s13) she said: “there are two genders, right? Male and female, and that's it.” Stating that sex is binary and fixed points against the claim that sex is socially constructed; the value is -1 because the statement is about gender in a school context and does not address the social-construction claim directly.","sources":["s13"]},
+    "sex-socially-constructed": {"value":null,"sources":[],"rationale":""},
     "shared-human-nature": {"value":null,"sources":[],"rationale":""},
     "shared-marital-authority": {"value":null,"sources":[],"rationale":""},
     "shared-state-rival-peoples": {"value":-1,"rationale":"In a 2017 podcast interview (quoted by TPM, s4), she said: “I’m not really a big fan of this idea that we need to coexist, because you can’t really coexist with people who want to kill you,” and called Palestinians “not legitimate people.” Rejecting coexistence points against a single shared state for peoples who claim the same land; the value is -1 because the remark is from 2017 and does not name a state arrangement.","sources":["s4"]},
@@ -797,6 +788,14 @@
       "kind": "nulling",
       "reviewer": "claude-sonnet-5-5",
       "reviewedAt": "2026-11-17",
+      "nulled": 2
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-01",
+      "kept": 25,
+      "changed": 3,
       "nulled": 2
     }
   ],
