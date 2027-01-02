@@ -239,7 +239,7 @@
     "democracy-needs-political-clash": {"value":null,"sources":[],"rationale":""},
     "democratic-peace": {"value":null,"sources":[],"rationale":""},
     "dense-cities": {"value":null,"sources":[],"rationale":""},
-    "destroy-worshipped-objects": {"value":-2,"rationale":"The Asclepius presents worship statues as \"statues ensouled and conscious, filled with spirit and doing great deeds\", and it treats the ruin of Egypt's shrines as catastrophe (\"this most holy land, seat of shrines and temples, will be filled completely with tombs and corpses\"), so destroying worshipped objects is opposed.","sources":["s5"]},
+    "destroy-worshipped-objects": {"value":-1,"sources":["s5"],"rationale":"The Asclepius calls worship statues ensouled and divine and foresees a future ban on worship; it never addresses destroying worshipped objects directly, so the lean is against destruction but not strongly."},
     "diaspora-return-right": {"value":null,"sources":[],"rationale":""},
     "dictatorship-of-proletariat": {"value":null,"sources":[],"rationale":""},
     "direct-action": {"value":null,"sources":[],"rationale":""},
@@ -345,7 +345,7 @@
     "human-caused-global-warming": {"value":null,"sources":[],"rationale":""},
     "human-decline-since-golden-age": {"value":1,"rationale":"The Asclepius recalls a reverent Egypt, \"an image of heaven\", and predicts that \"All their holy worship will be disappointed and perish without effect\" and that \"Egypt will be abandoned\". The decline is prophesied for the future rather than described as already under way, so the score is only +1.","sources":["s5"]},
     "human-enhancement": {"value":null,"sources":[],"rationale":""},
-    "humans-entitled-to-use-animals": {"value":1,"rationale":"Asclepius §8 says God made mankind to be \"tending earthly beings and governing them\". The text grants humans governance over earthly beings but does not name animals or speak of their use.","sources":["s5"]},
+    "humans-entitled-to-use-animals": {"value":null,"sources":[],"rationale":""},
     "husband-greater-divorce-right": {"value":null,"sources":[],"rationale":""},
     "immigrants-learn-language": {"value":null,"sources":[],"rationale":""},
     "immigration-favours-shared-culture": {"value":null,"sources":[],"rationale":""},
@@ -774,6 +774,16 @@
       "title": "Western Esotericism: A Guide for the Perplexed (Wouter J. Hanegraaff, 2013)",
       "url": "https://archive.org/details/western-esotericism-a-guide-for-the-perplexed_compress",
       "note": "Places Hermetism within Western esotericism and its history."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 13,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
