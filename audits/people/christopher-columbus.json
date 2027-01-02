@@ -38,15 +38,6 @@
       "url": "https://www.gutenberg.org/ebooks/54929",
       "library": "54929 Adams - Christopher Columbus His Life and His Work.txt",
       "usedFor": "Columbus's governorship record: the gold tribute imposed on the island's natives, the sending of Indigenous slaves to Spain, and his proposal to enslave Caribs"
-    },
-    {
-      "id": "s4",
-      "kind": "reference",
-      "evidence": "action",
-      "title": "Columbus and the Taíno, Exploring the Early Americas (Library of Congress), incl. Columbus's Book of Privileges, 1502",
-      "author": "Library of Congress",
-      "url": "https://loc.gov/exhibits/exploring-the-early-americas/columbus-and-the-taino.html",
-      "usedFor": "the 1502 Book of Privileges of titles, revenues and privileges granted to Columbus and his descendants"
     }
   ],
   "answers": {
@@ -323,7 +314,7 @@
     "laws-from-scripture": {"value":null,"sources":[],"rationale":""},
     "leader-cult": {"value":null,"sources":[],"rationale":""},
     "left-right-obsolete": {"value":null,"sources":[],"rationale":""},
-    "legal-duty-to-work": {"value":1,"rationale":"Adams reports that Columbus imposed a compulsory tribute of gold or cotton on the island's natives, in effect requiring them by law to produce labour for the Crown; this was applied to the native population rather than to everyone able to work.","sources":["s3"]},
+    "legal-duty-to-work": {"value":1,"sources":["s3"],"rationale":"Adams reports that all men in the colony, high and low, were obliged by strictly enforced regulation to labour with their hands."},
     "legalize-drugs": {"value":null,"sources":[],"rationale":""},
     "legalize-sex-work": {"value":null,"sources":[],"rationale":""},
     "limit-campaign-donations": {"value":null,"sources":[],"rationale":""},
@@ -388,7 +379,7 @@
     "never-kill-self-defence": {"value":null,"sources":[],"rationale":""},
     "night-watchman-state": {"value":null,"sources":[],"rationale":""},
     "no-bailouts": {"value":null,"sources":[],"rationale":""},
-    "no-business-privileges": {"value":-1,"rationale":"The Library of Congress page on Columbus's 1502 Book of Privileges records titles, revenues and privileges the Crown granted to him and his descendants, which he had authenticated to keep them in force; this is a grant of special privileges to an individual rather than a business, so the answer is mild.","sources":["s4"]},
+    "no-business-privileges": {"value":null,"sources":[],"rationale":""},
     "no-central-bank": {"value":null,"sources":[],"rationale":""},
     "no-denominational-politics": {"value":null,"sources":[],"rationale":""},
     "no-duty-to-obey": {"value":null,"sources":[],"rationale":""},
@@ -464,7 +455,7 @@
     "promulgated-standing-laws": {"value":null,"sources":[],"rationale":""},
     "pronatalist-incentives": {"value":null,"sources":[],"rationale":""},
     "property-franchise": {"value":null,"sources":[],"rationale":""},
-    "property-fundamental": {"value":1,"rationale":"After Bobadilla took his house, papers and property (c1, Bobadilla's seizure), Columbus demanded restitution: \"The restitution of my honour, the reparation of my losses\" (his letter). This is his own words only, with no record beyond that, so the value is mild.","sources":["c1"]},
+    "property-fundamental": {"value":-1,"sources":["s3"],"rationale":"Adams reports a compulsory tribute of gold imposed on every Indian above fourteen near the mines, enforced by forts. That record of taking property by compulsion outweighs the words on Columbus's own seized goods."},
     "property-sabotage-justified": {"value":null,"sources":[],"rationale":""},
     "property-serves-common-good": {"value":null,"sources":[],"rationale":""},
     "proportional-representation": {"value":null,"sources":[],"rationale":""},
@@ -514,7 +505,7 @@
     "religious-equal-recognition": {"value":null,"sources":[],"rationale":""},
     "religious-exemptions": {"value":null,"sources":[],"rationale":""},
     "religious-nation": {"value":null,"sources":[],"rationale":""},
-    "religious-offensive-war": {"value":1,"rationale":"In his letter of 1503 he looked to the gold of the Indies to rebuild 'Jerusalem and Mount Sion... by the hands of Christians' and asked 'Who will offer himself for this work?', promising to convey anyone who would go, a call for a war of Christians to retake the Holy City.","sources":["c1"],"auditor":"claude-sonnet-5-5"},
+    "religious-offensive-war": {"value":null,"sources":[],"rationale":""},
     "remove-indigenous-peoples": {"value":null,"sources":[],"rationale":""},
     "remove-other-ethnic-groups-from-country": {"value":null,"sources":[],"rationale":""},
     "rent-control": {"value":null,"sources":[],"rationale":""},
@@ -611,7 +602,7 @@
     "student-debt-relief": {"value":null,"sources":[],"rationale":""},
     "students-direct-own-learning": {"value":null,"sources":[],"rationale":""},
     "subordinate-church-to-state": {"value":null,"sources":[],"rationale":""},
-    "suppress-opposition": {"value":-1,"rationale":"Split record: when Roldán rebelled, Columbus and Bartholomew judged it imprudent to move by force against him and instead negotiated and conceded terms in 1498-1499 (Adams, the treaty of November 1498 and the settlement of November 1499); the chief mutineer Bernal Díaz was seized and sent for trial. On balance the record avoids crushing opposition by force.","sources":["s3"]},
+    "suppress-opposition": {"value":0,"sources":["s3"],"rationale":"Adams reports that Columbus put the leaders of a mutiny in irons and had the chief mutineer seized and sent for trial, yet neither he nor Bartholomew moved to crush the Roldan revolt by force and settled it by agreement. The record points both ways."},
     "surveillance-ok": {"value":null,"sources":[],"rationale":""},
     "targeted-social-spending": {"value":null,"sources":[],"rationale":""},
     "tariffs-protect-industry": {"value":null,"sources":[],"rationale":""},
@@ -702,5 +693,15 @@
       "reason": "Letters of Amerigo Vespucci and other documents on the discovery; Vespucci's own accounts and the editor's notes, not Columbus's words; the Columbus letters themselves are cited from Gutenberg 77820."
     }
   ],
-  "summary": "Genoese navigator who sailed for the Spanish Crown and governed the Indies (1492-1500). His own letters and journal describe a mission to spread Christianity, a wish to find gold and to be rewarded with hereditary titles and a share of the profits, and a view of Indigenous Caribbean people as potential servants and converts. Few of his texts address modern political questions, so most statements remain unanswered."
+  "summary": "Genoese navigator who sailed for the Spanish Crown and governed the Indies (1492-1500). His own letters and journal describe a mission to spread Christianity, a wish to find gold and to be rewarded with hereditary titles and a share of the profits, and a view of Indigenous Caribbean people as potential servants and converts. Few of his texts address modern political questions, so most statements remain unanswered.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 19,
+      "changed": 3,
+      "nulled": 2
+    }
+  ]
 }
