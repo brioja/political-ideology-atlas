@@ -364,7 +364,7 @@
     "long-naturalization-wait": {"value":null,"sources":[],"rationale":""},
     "majority-settlement": {"value":null,"sources":[],"rationale":""},
     "male-disadvantage-attention": {"value":null,"sources":[],"rationale":""},
-    "mandatory-environmental-reporting": {"value":1,"rationale":"The 2020 letter asks companies to publish SASB-aligned disclosures and to \"disclose climate-related risks in line with the TCFD's recommendations\", and says \"In the absence of robust disclosures\" investors will hold directors accountable.","sources":["s3"]},
+    "mandatory-environmental-reporting": {"value":1,"sources":["s3"],"rationale":"The 2020 letter asks companies to publish SASB-aligned disclosures and to disclose climate-related risks in line with the TCFD's recommendations. It says that without robust disclosures investors will conclude companies are not managing risk, and that directors should be held accountable."},
     "mandatory-sentences": {"value":null,"sources":[],"rationale":""},
     "market-under-party-rule": {"value":null,"sources":[],"rationale":""},
     "markets-allocate-better": {"value":1,"rationale":"Says effective capitalism is how capital is efficiently allocated and that capital markets let companies and countries flourish.","sources":["s5"]},
@@ -530,7 +530,7 @@
     "regional-powers-revocable": {"value":null,"sources":[],"rationale":""},
     "regional-resource-ownership": {"value":null,"sources":[],"rationale":""},
     "regional-revenue-retention": {"value":null,"sources":[],"rationale":""},
-    "regulate-corporations": {"value":-1,"rationale":"The 2025 letter says European policymakers \"see that the regulatory roadblocks aren't going to remove themselves. They need to be addressed,\" and names \"cumbersome regulation\" as part of the pessimism holding Europe back.","sources":["s8"]},
+    "regulate-corporations": {"value":0,"sources":["s8","s12"],"rationale":"The 2025 letter names cumbersome regulation among the reasons Europe's economy has been pessimistic, while the 2023 letter says digital-asset markets need regulation. The passages lean opposite ways, and neither states a view on strict government regulation of corporations as such."},
     "rehabilitation": {"value":null,"sources":[],"rationale":""},
     "reification": {"value":null,"sources":[],"rationale":""},
     "reinterpret-religion": {"value":null,"sources":[],"rationale":""},
@@ -641,7 +641,7 @@
     "subordinate-church-to-state": {"value":null,"sources":[],"rationale":""},
     "suppress-opposition": {"value":null,"sources":[],"rationale":""},
     "surveillance-ok": {"value":null,"sources":[],"rationale":""},
-    "targeted-social-spending": {"value":-1,"rationale":"The 2026 letter calls Social Security \"a core promise\" that \"should be honored\" and \"one of the most effective poverty-prevention programs in history\", and proposes strengthening it while keeping its core guarantees rather than limiting it to the poorest.","sources":["s9"]},
+    "targeted-social-spending": {"value":-1,"sources":["s9"],"rationale":"The 2026 letter calls Social Security a core promise that should be honored and one of history's most effective poverty-prevention programs, and proposes strengthening it while preserving its core guarantees. It does not discuss limiting programmes to the poorest."},
     "tariffs-protect-industry": {"value":null,"sources":[],"rationale":""},
     "tax-holding-cash": {"value":null,"sources":[],"rationale":""},
     "tax-inheritance": {"value":null,"sources":[],"rationale":""},
@@ -718,5 +718,15 @@
       "auditedAt": "2027-01-02"
     }
   ],
-  "summary": "Chairman and chief executive of BlackRock, the world's largest asset manager. His views come mainly from his annual letters to shareholders and CEOs (2020–2026) and published remarks: in 2020–2022 he urged companies to disclose climate risk and called for government-led action on climate change, and from 2023 he has emphasised energy pragmatism, concern about government debt, and wider private investment, including a partial investment of Social Security reserves."
+  "summary": "Chairman and chief executive of BlackRock, the world's largest asset manager. His views come mainly from his annual letters to shareholders and CEOs (2020–2026) and published remarks: in 2020–2022 he urged companies to disclose climate risk and called for government-led action on climate change, and from 2023 he has emphasised energy pragmatism, concern about government debt, and wider private investment, including a partial investment of Social Security reserves.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 17,
+      "changed": 3,
+      "nulled": 0
+    }
+  ]
 }
