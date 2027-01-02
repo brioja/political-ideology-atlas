@@ -30,7 +30,13 @@ const STOP = new Set("a an the of and or in on to for from by with its at as de 
 const words = (s) => fold(s).split(" ").filter((w) => w && !STOP.has(w));
 const decode = (s) => s.replace(/<[^>]+>/g, "").replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(+d)).replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
   .replace(/&nbsp;/g, " ").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
-const safe = (s) => s.replace(/[\/\\:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 150);
+// At most 150 characters and 240 bytes: a file name holds 255 bytes, and a Persian or Russian letter takes two (atheism,
+// 2027-01-01: one long Persian title ended the whole lookup).
+const safe = (s) => {
+  let t = s.replace(/[\/\\:*?"<>|]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 150);
+  while (Buffer.byteLength(t) > 240) t = [...t].slice(0, -1).join("");
+  return t;
+};
 
 // ---- wanted books ----
 // A Wikipedia citation: "Surname, Given (1970). Title. ..." or a chapter "...". In ... (eds.). Book Title.
