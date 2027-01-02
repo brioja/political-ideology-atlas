@@ -268,7 +268,7 @@
     "homeland-cultural-centre": {"value":null,"sources":[],"rationale":""},
     "homeland-spiritual-bond": {"value":null,"sources":[],"rationale":""},
     "homestead-ownership": {"value":null,"sources":[],"rationale":""},
-    "human-caused-global-warming": {"value":1,"rationale":"The European HPI report says \"The role of C0 2 in anthropogenic climate change is now largely undisputed\" and that human activities have increased global temperatures, without comparing human and natural causes directly.","sources":["s3"]},
+    "human-caused-global-warming": {"value":null,"sources":[],"rationale":""},
     "human-decline-since-golden-age": {"value":null,"sources":[],"rationale":""},
     "human-enhancement": {"value":null,"sources":[],"rationale":""},
     "humans-entitled-to-use-animals": {"value":null,"sources":[],"rationale":""},
@@ -568,7 +568,7 @@
     "shared-marital-authority": {"value":null,"sources":[],"rationale":""},
     "shared-state-rival-peoples": {"value":null,"sources":[],"rationale":""},
     "shut-down-tax-havens": {"value":null,"sources":[],"rationale":""},
-    "simple-living": {"value":1,"rationale":"The 2006 report says \"greater materialism, diminished community, and destruction of natural capital are probably reducing our well-being\" and that government should \"discourage the development of materialist values where possible\", though it does not address individuals' personal wants directly.","sources":["s1"]},
+    "simple-living": {"value":1,"sources":["s1"],"rationale":"The 2006 report says people who place high importance on money and possessions are typically less satisfied with their lives, and that greater materialism is probably reducing well-being; it addresses individuals' material values, not only government."},
     "single-common-good": {"value":null,"sources":[],"rationale":""},
     "single-official-language": {"value":null,"sources":[],"rationale":""},
     "single-unit-for-people": {"value":null,"sources":[],"rationale":""},
@@ -584,7 +584,7 @@
     "socialized-markets": {"value":null,"sources":[],"rationale":""},
     "soldiers-refuse-war": {"value":null,"sources":[],"rationale":""},
     "sovereign-above-law": {"value":null,"sources":[],"rationale":""},
-    "sovereign-debt-cancellation": {"value":1,"rationale":"The 2006 manifesto's third step is 'Relieve debt. Many developing countries are forced to prioritise the service' of debt over basic living standards; it calls for relief rather than full cancellation.","sources":["s1"]},
+    "sovereign-debt-cancellation": {"value":1,"sources":["s1"],"rationale":"The 2006 manifesto's step 3 is to relieve debt, because developing countries are forced to put debt service ahead of a basic standard of living; it does not mention cancellation or rule out more than relief."},
     "soviet-state-capitalist": {"value":null,"sources":[],"rationale":""},
     "space-expansion": {"value":null,"sources":[],"rationale":""},
     "spiritual-nature": {"value":null,"sources":[],"rationale":""},
@@ -597,7 +597,7 @@
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
     "state-promotes-atheism": {"value":null,"sources":[],"rationale":""},
     "state-strengthens-encirclement": {"value":null,"sources":[],"rationale":""},
-    "state-supports-good-ways-of-life": {"value":2,"rationale":"The 2006 manifesto says 'Government should provide more support for local community initiatives' and should discourage materialist values where possible, steering the state toward a way of life it judges good.","sources":["s1"]},
+    "state-supports-good-ways-of-life": {"value":1,"sources":["s1"],"rationale":"Step 4 of the 2006 manifesto says government should support local community initiatives and, where possible, discourage materialist values (for example by banning advertising directed at children); it is one hedged recommendation among ten."},
     "state-withers-away": {"value":null,"sources":[],"rationale":""},
     "stay-neutral-between-blocs": {"value":null,"sources":[],"rationale":""},
     "strong-leader": {"value":null,"sources":[],"rationale":""},
@@ -779,6 +779,16 @@
           "how": "read both saved pages for passages naming Nic Marks and the index"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 10,
+      "changed": 3,
+      "nulled": 1
     }
   ]
 }
