@@ -90,7 +90,7 @@
     "ageing-research-funding": {"value":null,"sources":[],"rationale":""},
     "algorithmic-government": {"value":null,"sources":[],"rationale":""},
     "alienated-labor": {"value":null,"sources":[],"rationale":""},
-    "all-land-state-owned": {"value":1,"rationale":"EBSCO says Marx believed an equitable society required \"centralized control of credit, transportation, education, communication, agriculture, and industry, along with eliminating the rights of individuals to inherit or to own land\"; this supports state control of land but does not name the state as sole owner.","sources":["s1"]},
+    "all-land-state-owned": {"value":null,"sources":[],"rationale":""},
     "allow-dual-citizenship": {"value":null,"sources":[],"rationale":""},
     "animal-suffering-matters": {"value":null,"sources":[],"rationale":""},
     "animal-use-humane": {"value":null,"sources":[],"rationale":""},
@@ -361,7 +361,7 @@
     "male-disadvantage-attention": {"value":null,"sources":[],"rationale":""},
     "mandatory-environmental-reporting": {"value":null,"sources":[],"rationale":""},
     "mandatory-sentences": {"value":null,"sources":[],"rationale":""},
-    "market-under-party-rule": {"value":1,"rationale":"Britannica says the remaining communist countries are \"allowing greater economic competition while holding fast to one-party rule\".","sources":["s2"]},
+    "market-under-party-rule": {"value":null,"sources":[],"rationale":""},
     "markets-allocate-better": {"value":null,"sources":[],"rationale":""},
     "martyrs-honoured": {"value":null,"sources":[],"rationale":""},
     "mass-culture-pacifies": {"value":null,"sources":[],"rationale":""},
@@ -441,8 +441,8 @@
     "parliament-supreme": {"value":null,"sources":[],"rationale":""},
     "parliamentary-road-socialism": {"value":null,"sources":[],"rationale":""},
     "participatory-democracy": {"value":null,"sources":[],"rationale":""},
-    "party-commands-army": {"value":2,"rationale":"EBSCO reports that the party's central committees appoint the heads of the military in China, Cuba and Vietnam, and Britannica's one-party entry puts real power with party leaders.","sources":["s1","s3"]},
-    "party-controls-media": {"value":2,"rationale":"EBSCO reports that communist governments use propaganda, censorship and misinformation to shape what the populace thinks of party leadership; Britannica's one-party entry lists propaganda and censorship among the ruling parties' tools.","sources":["s1","s3"]},
+    "party-commands-army": {"value":1,"sources":["s1"],"rationale":"EBSCO reports that central committees typically appoint the heads of the military in these states. It describes this as practice and states no principle that the party should command the armed forces, so the value is agreement, not strong agreement."},
+    "party-controls-media": {"value":1,"sources":["s3","s1"],"rationale":"Britannica says ruling communist parties exert a stranglehold over citizens through propaganda and censorship. EBSCO says such governments have been accused of using propaganda, censorship and misinformation. The sources describe these as practices, not as a stated aim that government should control the news media, so the value is agreement, not strong agreement."},
     "party-discipline-binding": {"value":null,"sources":[],"rationale":""},
     "party-own-road": {"value":null,"sources":[],"rationale":""},
     "patriarchy-structural": {"value":null,"sources":[],"rationale":""},
@@ -590,7 +590,7 @@
     "self-ownership": {"value":null,"sources":[],"rationale":""},
     "self-reliance-over-aid": {"value":null,"sources":[],"rationale":""},
     "separate-church-state": {"value":null,"sources":[],"rationale":""},
-    "separated-powers": {"value":-2,"rationale":"EBSCO describes the national communist party as controlling all branches of government, with legislatures and courts filled by party choice and the legislature largely ceremonial, so power is not divided among bodies that check one another.","sources":["s1"]},
+    "separated-powers": {"value":-1,"sources":["s1"],"rationale":"EBSCO describes a single party exerting significant influence over all branches of government in these states. It states no principle on how power should be divided, so the value is disagreement, not strong disagreement."},
     "settler-state-colonial": {"value":null,"sources":[],"rationale":""},
     "sex-ed-in-schools": {"value":null,"sources":[],"rationale":""},
     "sex-socially-constructed": {"value":null,"sources":[],"rationale":""},
@@ -727,6 +727,16 @@
     {
       "title": "One-party state (Encyclopaedia Britannica)",
       "url": "https://www.britannica.com/print/article/545960"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 17,
+      "changed": 3,
+      "nulled": 2
     }
   ]
 }
