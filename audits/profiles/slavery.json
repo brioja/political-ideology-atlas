@@ -166,7 +166,7 @@
     "civil-marriage": {"value":null,"sources":[],"rationale":""},
     "civilians-legitimate-targets": {"value":null,"sources":[],"rationale":""},
     "civilizational-union": {"value":null,"sources":[],"rationale":""},
-    "civilizing-tutelage": {"value":1,"rationale":"The Cambridge text describes the colonial framing of slavery as \"seeing enslavement 'outside' the metropolitan centre as a necessary evil for as yet 'uncivilised' people\" (s3). This reports the tutelage justification, so it is a modest +1.","sources":["s3"]},
+    "civilizing-tutelage": {"value":null,"sources":[],"rationale":""},
     "class-collaboration": {"value":null,"sources":[],"rationale":""},
     "class-struggle-history": {"value":null,"sources":[],"rationale":""},
     "class-struggle-under-socialism": {"value":null,"sources":[],"rationale":""},
@@ -368,7 +368,7 @@
     "land-use-tenure": {"value":null,"sources":[],"rationale":""},
     "land-value-tax": {"value":null,"sources":[],"rationale":""},
     "language-defines-nation": {"value":null,"sources":[],"rationale":""},
-    "laws-from-scripture": {"value":1,"rationale":"Fitzhugh grounds slavery in scripture: \"Two great stumbling blocks are removed from the acceptance of Scripture, when it is proved that slavery, which it recognizes, approves and enjoins, is promotive of men's happiness and well-being\" (s8). He uses scripture to justify an institution that law enforces, so the score is +1. He does not state that all laws should rest on scripture.","sources":["s8"]},
+    "laws-from-scripture": {"value":null,"sources":[],"rationale":""},
     "leader-cult": {"value":null,"sources":[],"rationale":""},
     "left-right-obsolete": {"value":null,"sources":[],"rationale":""},
     "legal-duty-to-work": {"value":null,"sources":[],"rationale":""},
@@ -595,7 +595,7 @@
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
     "right-to-secede": {"value":null,"sources":[],"rationale":""},
-    "rights-differ-by-race": {"value":1,"rationale":"The defence depends on race-based legal status: the Cambridge text describes the case as \"predicated upon White supremacy\" (s3), and Fitzhugh argues for \"the expediency of having masters and slaves of different races\" (s8).","sources":["s3","s8"]},
+    "rights-differ-by-race": {"value":2,"sources":["s8"],"rationale":"The text states that the white citizens of the South, as the master race, hold exclusive rights and privileges of citizenship and have an interest in not seeing that right extended. It argues for the expediency of masters and slaves of different races."},
     "rights-where-you-live": {"value":null,"sources":[],"rationale":""},
     "rule-by-example": {"value":null,"sources":[],"rationale":""},
     "ruling-class-consent": {"value":null,"sources":[],"rationale":""},
@@ -689,7 +689,7 @@
     "unions-run-economy": {"value":null,"sources":[],"rationale":""},
     "universal-healthcare": {"value":null,"sources":[],"rationale":""},
     "universal-morality": {"value":null,"sources":[],"rationale":""},
-    "universal-suffrage": {"value":-1,"rationale":"Fitzhugh does not defend a broad franchise. He says the South \"is governed just as those ancient republics were\", by a small group (s8), and notes \"In the county in which we live, there are eighteen thousand souls, and only twelve hundred voters.\" (s8). He does not address the vote directly, so the score is a modest -1.","sources":["s8"]},
+    "universal-suffrage": {"value":-2,"sources":["s8"],"rationale":"The text states that the white citizens of the South alone hold exclusive rights and privileges of citizenship and have an interest in not seeing that right extended. It calls the extension of the vote to women, children and free negroes, on the ground that all are equals entitled to equal rights, an absurd experiment."},
     "unjust-law-not-binding": {"value":null,"sources":[],"rationale":""},
     "unlimited-reelection": {"value":null,"sources":[],"rationale":""},
     "unpaid-domestic-work-exploitation": {"value":null,"sources":[],"rationale":""},
@@ -756,6 +756,16 @@
     {
       "title": "George Fitzhugh, Cannibals All! or, Slaves Without Masters (Project Gutenberg)",
       "url": "https://www.gutenberg.org/ebooks/35481"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 19,
+      "changed": 2,
+      "nulled": 2
     }
   ]
 }
