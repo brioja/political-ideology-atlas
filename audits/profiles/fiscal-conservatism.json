@@ -422,7 +422,7 @@
     "patriotism-serves-workers": {"value":null,"sources":[],"rationale":""},
     "patriotism-virtue": {"value":null,"sources":[],"rationale":""},
     "pay-for-effort": {"value":null,"sources":[],"rationale":""},
-    "pay-off-national-debt": {"value":1,"rationale":"Citizendium says fiscal conservatism \"calls for lower levels of public spending, lower taxes and lower government debt\" and may support \"limited periods of higher taxes in order to lower the public debt\". This leans toward reducing debt, though the source does not say full repayment.","sources":["s5"]},
+    "pay-off-national-debt": {"value":null,"sources":[],"rationale":""},
     "people-in-arms": {"value":null,"sources":[],"rationale":""},
     "person-over-state": {"value":null,"sources":[],"rationale":""},
     "personal-loyalty-rule": {"value":null,"sources":[],"rationale":""},
@@ -593,7 +593,7 @@
     "state-arms-monopoly": {"value":null,"sources":[],"rationale":""},
     "state-as-business": {"value":null,"sources":[],"rationale":""},
     "state-class-instrument": {"value":null,"sources":[],"rationale":""},
-    "state-directs-investment": {"value":-1,"rationale":"Wilson Quarterly, summarising Zelizer, lists private capital investment among fiscal conservatism's agenda, which does not support the state directing investment toward strategic industries.","sources":["s8"]},
+    "state-directs-investment": {"value":0,"sources":["s8","s14"],"rationale":"Wilson Quarterly's summary lists private capital investment in fiscal conservatism's agenda, while Bridge Legal says fiscal conservatives may support targeted state investments in infrastructure, research and education when they yield long-term benefits. The two lean opposite ways, so the answer is a documented middle."},
     "state-finances-worker-businesses": {"value":null,"sources":[],"rationale":""},
     "state-harmful": {"value":null,"sources":[],"rationale":""},
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
@@ -608,7 +608,7 @@
     "subordinate-church-to-state": {"value":null,"sources":[],"rationale":""},
     "suppress-opposition": {"value":null,"sources":[],"rationale":""},
     "surveillance-ok": {"value":null,"sources":[],"rationale":""},
-    "targeted-social-spending": {"value":1,"rationale":"Bridge Legal says \"There is often a preference for reformed, means-tested programs that preserve safety nets while reducing dependency incentives\", which leans toward programmes limited to those in need in place of universal ones.","sources":["s14"]},
+    "targeted-social-spending": {"value":1,"sources":["s14"],"rationale":"Bridge Legal says there is often a preference for reformed, means-tested programmes that preserve safety nets while reducing dependency incentives. It does not say they replace universal programmes."},
     "tariffs-protect-industry": {"value":null,"sources":[],"rationale":""},
     "tax-holding-cash": {"value":null,"sources":[],"rationale":""},
     "tax-inheritance": {"value":null,"sources":[],"rationale":""},
@@ -705,6 +705,14 @@
       "reviewer": "claude-sonnet-5-5",
       "reviewedAt": "2026-11-23",
       "nulled": 209
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 10,
+      "changed": 2,
+      "nulled": 1
     }
   ],
   "aliases": [],
