@@ -23,14 +23,6 @@
       "usedFor": "Chinese exceptionalism as a claim that China is good and different and morally superior to the West, and its stance on the international order (Introduction, pp. 15-23)."
     },
     {
-      "id": "s3",
-      "kind": "scholarly",
-      "title": "Nordic Criminal Justice in a Global Context: Practices and Promotion of Exceptionalism (2023; open-access copy on archive.org)",
-      "author": "Mikkel Jarle Christensen, Kjersti Lohne and Magnus Hörnqvist (eds.)",
-      "url": "https://archive.org/details/oapen-20.500.12657-58601",
-      "usedFor": "Penal exceptionalism as the brand given to Nordic criminal justice (front matter)."
-    },
-    {
       "id": "s4",
       "kind": "scholarly",
       "title": "Speciesism in Biology and Culture: How Human Exceptionalism is Pushing Planetary Boundaries (Springer, 2022; open-access copy on archive.org)",
@@ -292,7 +284,7 @@
     "human-caused-global-warming": {"value":null,"sources":[],"rationale":""},
     "human-decline-since-golden-age": {"value":null,"sources":[],"rationale":""},
     "human-enhancement": {"value":null,"sources":[],"rationale":""},
-    "humans-entitled-to-use-animals": {"value":1,"rationale":"Speciesism in Biology and Culture (ch. 1, the editors' introduction) asks \"Why do we assume that we have the right to modify the planet as we wish and subjugate other living things to our needs?\", describing the human-exceptionalist assumption as unquestioned; the book critiques it, so the position is stated as the subject's.","sources":["s4"]},
+    "humans-entitled-to-use-animals": {"value":1,"sources":["s4"],"rationale":"Speciesism in Biology and Culture defines human exceptionalism as the view that the entire world is for the benefit of humans, the view the book examines and critiques."},
     "husband-greater-divorce-right": {"value":null,"sources":[],"rationale":""},
     "immigrants-learn-language": {"value":null,"sources":[],"rationale":""},
     "immigration-favours-shared-culture": {"value":null,"sources":[],"rationale":""},
@@ -517,7 +509,7 @@
     "regional-resource-ownership": {"value":null,"sources":[],"rationale":""},
     "regional-revenue-retention": {"value":null,"sources":[],"rationale":""},
     "regulate-corporations": {"value":null,"sources":[],"rationale":""},
-    "rehabilitation": {"value":1,"rationale":"Nordic Criminal Justice (ch. on Nordic punishment practices) says \"The Nordic countries are typically lauded for their humane and rehabilitating practices\", and presents the brand of Nordic penal exceptionalism as a model to import; the book reports this as the exceptionalist image rather than its own view.","sources":["s3"]},
+    "rehabilitation": {"value":null,"sources":[],"rationale":""},
     "reification": {"value":null,"sources":[],"rationale":""},
     "reinterpret-religion": {"value":null,"sources":[],"rationale":""},
     "religion-from-peoples-character": {"value":null,"sources":[],"rationale":""},
@@ -654,7 +646,7 @@
     "unions-good": {"value":null,"sources":[],"rationale":""},
     "unions-run-economy": {"value":null,"sources":[],"rationale":""},
     "universal-healthcare": {"value":null,"sources":[],"rationale":""},
-    "universal-morality": {"value":-1,"rationale":"Ho (pp.17-19) describes Chinese exceptionalist discourse as a defensive strategy that lets leaders defend Chinese actions \"on their own terms, rather than being compelled to respond according to universal rules that are considered Western-centric\".","sources":["s2"]},
+    "universal-morality": {"value":1,"sources":["s2"],"rationale":"Ho reports that Yan's moral realism concepts are universally applicable, not restricted to China, and that the Tianxia framework lets Chinese particularism and claims to exceptionalism be universalized. The passage on universal rules concerns the international order, not moral truths."},
     "universal-suffrage": {"value":null,"sources":[],"rationale":""},
     "unjust-law-not-binding": {"value":null,"sources":[],"rationale":""},
     "unlimited-reelection": {"value":null,"sources":[],"rationale":""},
@@ -772,5 +764,15 @@
       ]
     }
   ],
-  "notes": "Statements were searched by topic across the six usable books and the American review (s7), not one by one; most statements concern policy areas the defining sources do not address and are left unanswered. Sources s5 and s6 gave few positions. Not written: patriotism-virtue (Nicaraguan book describes patriotism as part of the opposition's discourse, not as a stated virtue); one-party-rule (Ho says exceptionalism serves to justify party rule, a description of function rather than a stated position); divinely-chosen-superior-people (Ho pp.19-20 mention providence only as one American-style variant). The color is a guess."
+  "notes": "Statements were searched by topic across the six usable books and the American review (s7), not one by one; most statements concern policy areas the defining sources do not address and are left unanswered. Sources s5 and s6 gave few positions. Not written: patriotism-virtue (Nicaraguan book describes patriotism as part of the opposition's discourse, not as a stated virtue); one-party-rule (Ho says exceptionalism serves to justify party rule, a description of function rather than a stated position); divinely-chosen-superior-people (Ho pp.19-20 mention providence only as one American-style variant). The color is a guess.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 7,
+      "changed": 2,
+      "nulled": 1
+    }
+  ]
 }
