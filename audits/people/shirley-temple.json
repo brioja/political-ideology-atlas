@@ -424,9 +424,9 @@
     "parents-choose-intersex-surgery": {"value":null,"sources":[],"rationale":""},
     "parliament-supreme": {"value":null,"sources":[],"rationale":""},
     "parliamentary-road-socialism": {"value":null,"sources":[],"rationale":""},
-    "participatory-democracy": {"value":1,"rationale":"Smithsonian excerpt of her memoir: she urged Americans to write letters to their representatives and join conservation groups (\"Without an active public, she once said, 'all our potential will not be worth one penny'\"). Backs public involvement in decisions; weak on direct participation.","sources":["s8"]},
+    "participatory-democracy": {"value":null,"sources":[],"rationale":""},
     "party-commands-army": {"value":null,"sources":[],"rationale":""},
-    "party-controls-media": {"value":-1,"rationale":"In her 1979 Landon Lecture she criticises the Executive's \"dominant control of communication and information\" as a source of distortion and \"political manipulation\" of the public, which cuts against government control of the news media.","sources":["s5"]},
+    "party-controls-media": {"value":-1,"sources":["s5"],"rationale":"In the 1979 lecture she says the Executive's monopoly in foreign relations and its dominant control of communication and information is one of the more serious distortions on congressional inefficiency, and that institutionalised bipartisanship would reduce presidential secrecy. The rationale's 'political manipulation of the public' is not tied to executive control in the text."},
     "party-discipline-binding": {"value":null,"sources":[],"rationale":""},
     "party-own-road": {"value":null,"sources":[],"rationale":""},
     "patriarchy-structural": {"value":null,"sources":[],"rationale":""},
@@ -693,6 +693,14 @@
       "reviewer": "scripts/inference-to-null.js",
       "reviewedAt": "2026-10-30",
       "nulled": 2
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 6,
+      "changed": 1,
+      "nulled": 1
     }
   ],
   "rules": 8,
