@@ -62,7 +62,7 @@
     "abolish-division-of-labor": {"value":null,"sources":[],"rationale":""},
     "abolish-hereditary-privilege": {"value":null,"sources":[],"rationale":""},
     "abolish-income-tax": {"value":2,"rationale":"Ecological tax reform shifts the tax base \"ceasing to tax\" what we want more of, income and value added (s3), with the sequence \"Next period get rid of the second worst\" income tax in favour of resource taxes (s3).","sources":["s3"]},
-    "abolish-ip": {"value":1,"rationale":"Daly says patent monopolies should be given \"for fewer\" inventions and \"for fewer years\", and that knowledge should be freely shared (s3). He proposes reduction rather than abolition.","sources":["s3"]},
+    "abolish-ip": {"value":0,"sources":["s3"],"rationale":"Daly says knowledge should be freely shared at a zero allocative price, but also that patent monopolies should continue, for fewer inventions and fewer years; he does not call for abolishing intellectual property, so the passages lean both ways."},
     "abolish-legal-marriage": {"value":null,"sources":[],"rationale":""},
     "abolish-money-wages": {"value":null,"sources":[],"rationale":""},
     "abolish-police-prisons": {"value":null,"sources":[],"rationale":""},
@@ -93,7 +93,7 @@
     "automation-leaves-most-without-work": {"value":null,"sources":[],"rationale":""},
     "avoid-deficit-stimulus": {"value":null,"sources":[],"rationale":""},
     "ban-alcohol-sales": {"value":null,"sources":[],"rationale":""},
-    "ban-cartels": {"value":1,"rationale":"Daly's 1974 institutions aim to \"limit the monopoly power of corporations\" (s1), which a cartel ban would serve.","sources":["s1"]},
+    "ban-cartels": {"value":null,"sources":[],"rationale":""},
     "ban-cattle-slaughter": {"value":null,"sources":[],"rationale":""},
     "ban-extremist-parties": {"value":null,"sources":[],"rationale":""},
     "ban-interest": {"value":null,"sources":[],"rationale":""},
@@ -234,7 +234,7 @@
     "farm-price-support": {"value":null,"sources":[],"rationale":""},
     "femininity-compatible-with-feminism": {"value":null,"sources":[],"rationale":""},
     "filial-duty": {"value":null,"sources":[],"rationale":""},
-    "financial-transactions-tax": {"value":2,"rationale":"Daly says the IMF \"could propose a small tax on all foreign exchange transactions (Tobin tax)\" (s3), in a list of measures to limit capital flight and speculation that he endorses.","sources":["s3"]},
+    "financial-transactions-tax": {"value":1,"sources":["s3"],"rationale":"Daly names a small tax on foreign exchange transactions (Tobin tax) as one of several measures the IMF could propose to limit capital flight, not as a central demand of his own, so agreement is moderate."},
     "fiscal-rules-binding": {"value":null,"sources":[],"rationale":""},
     "flat-income-tax": {"value":null,"sources":[],"rationale":""},
     "force-to-prevent-secession": {"value":null,"sources":[],"rationale":""},
@@ -377,7 +377,7 @@
     "municipal-businesses-mixed-economy": {"value":null,"sources":[],"rationale":""},
     "municipal-property": {"value":null,"sources":[],"rationale":""},
     "mutual-intelligibility-defines-language": {"value":null,"sources":[],"rationale":""},
-    "nation-first": {"value":1,"rationale":"Daly says \"nations may begin individually to withdraw\" from the IMF, World Bank and WTO and favours a nation-based clearing union (s3), and compensating tariffs to protect national policy (s3). This leans towards national policy over global institutions.","sources":["s3"]},
+    "nation-first": {"value":0,"sources":["s3"],"rationale":"Daly allows that nations may withdraw from the IMF, World Bank and WTO if they abandon the federated internationalist Bretton Woods charter, but he praises that internationalist charter and proposes a multilateral clearing union, so the passages lean both ways."},
     "national-church-status": {"value":null,"sources":[],"rationale":""},
     "national-cultural-autonomy": {"value":null,"sources":[],"rationale":""},
     "national-law-over-international": {"value":null,"sources":[],"rationale":""},
@@ -625,7 +625,7 @@
     "tax-inheritance": {"value":null,"sources":[],"rationale":""},
     "tax-the-wealthy": {"value":null,"sources":[],"rationale":""},
     "taxation-theft": {"value":null,"sources":[],"rationale":""},
-    "tech-solves-problems": {"value":-2,"rationale":"Daly says technical progress \"is more a part of the problem than the solution\" is wrong as a hope, so it leans against the claim: \"the problem than the solution\" (s1); and \"even new technology sometimes makes it worse\" (s3).","sources":["s1","s3"]},
+    "tech-solves-problems": {"value":-2,"sources":["s1","s3"],"rationale":"Daly states that technical progress is more a part of the problem than the solution (s1), and that new technology sometimes makes things worse (s3), so both sources lean against the claim that technology will solve most problems."},
     "tech-with-ancestral-values": {"value":null,"sources":[],"rationale":""},
     "technology-design-reflects-political-interests": {"value":null,"sources":[],"rationale":""},
     "term-limits": {"value":null,"sources":[],"rationale":""},
@@ -760,5 +760,15 @@
       ]
     }
   ],
-  "notes": "Defining sources are Daly's own 1974 and 2008 texts and the scholarly accounts by Victor and Pirgmaier, plus reference and advocacy pages. No new alias was evidenced beyond those already counted. Festschrift overview (uvm-edu BUG file) was fetched but its author is not confirmed, so it is not cited."
+  "notes": "Defining sources are Daly's own 1974 and 2008 texts and the scholarly accounts by Victor and Pirgmaier, plus reference and advocacy pages. No new alias was evidenced beyond those already counted. Festschrift overview (uvm-edu BUG file) was fetched but its author is not confirmed, so it is not cited.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 36,
+      "changed": 4,
+      "nulled": 1
+    }
+  ]
 }
