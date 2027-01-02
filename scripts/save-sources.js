@@ -12,7 +12,7 @@
 const fs = require("fs"), path = require("path"), os = require("os");
 const { execFileSync } = require("child_process");
 const lib = require("./lib");
-const { sourceText } = require("./coatrack-check");
+const { sourceText, bookText } = require("./coatrack-check");
 
 const ROOT = path.join(__dirname, "..");
 const MARXISTS = path.join(os.homedir(), ".cache", "political-ideology-atlas", "corpora", "tools", "marxists.js");
@@ -91,6 +91,29 @@ function addLibrary(id, s) {
   return own ? "its library text, saved under another address, added" : "its book's text added from the book library";
 }
 
+// A book cited by its archive.org page (/details/<item>) whose only copy is that page, a description with no text, gets
+// the item's text as a further entry for the same item, which the quote check and passages read with it (john-locke,
+// marie-antoinette, 2027-01-01: 33 of Locke's 99 answers and the letters' could not be checked against five such pages;
+// 119 sources of 75 audits had only the page). A lending or dark item has no open text and is left. Returns what it did, or null.
+function addArchiveText(id, s) {
+  if (!s || s.library || !/archive\.org\/details\//i.test(s.url || "")) return null;
+  const item = lib.archiveItem(s.url), dir = path.join(ROOT, "scratchpad", "sources", id), idxFile = path.join(dir, "index.json");
+  if (!item) return null;
+  const read = () => { try { const j = JSON.parse(fs.readFileSync(idxFile, "utf8")); return Array.isArray(j) ? j : j.files || []; } catch { return []; } };
+  const size = (e) => { try { return fs.statSync(path.join(dir, e.file.replace(/\.html?\.gz$/i, ".txt"))).size; } catch { return 0; } };
+  const copies = read().filter((e) => e && e.file && lib.archiveItem(e.url) === item);
+  const has = copies.some((e) => size(e) >= 40000 || e.agent === "local-corpus"); // the page alone is 7-10 kB
+  if (has || bookText(id, s.url)) return null;
+  const name = /\/details\/([^/?#]+)/i.exec(s.url)[1]; // the id as cited: archiveItem lowercases it
+  const r = run("node", [__filename, "--archive-text", name], 180000);
+  if (!r.ok) return null;
+  let t; try { t = JSON.parse(r.out); } catch { return null; }
+  if (!t || !t.file) return null;
+  addLocal(id, t.url, t.file);
+  fs.rmSync(path.dirname(t.file), { recursive: true, force: true });
+  return "its text added from archive.org";
+}
+
 function saveOne(id, url, library) {
   const book = libraryFile(library);
   if (book) { addLocal(id, url, book); return "saved from the book library"; }
@@ -123,6 +146,8 @@ function saveSources(id, file) {
   for (const s of Array.isArray(a.sources) ? a.sources : []) {
     const added = addLibrary(id, s);
     if (added) { out.push({ source: s.id, url: s.url, result: added }); continue; }
+    const text = addArchiveText(id, s);
+    if (text) { out.push({ source: s.id, url: s.url, result: text }); continue; }
     if (!s || typeof s.url !== "string" || !/^https?:\/\//.test(s.url) || sourceText(id, s.url) != null) continue;
     const result = saveOne(id, s.url, s.library);
     if (result) out.push({ source: s.id, url: s.url, result });
@@ -130,9 +155,17 @@ function saveSources(id, file) {
   return out;
 }
 
-module.exports = { saveSources, libraryFile, addLibrary, addLocal };
+module.exports = { saveSources, libraryFile, addLibrary, addArchiveText, addLocal };
 
-if (require.main === module) {
+// --archive-text <item>: the item's text in a temporary file, as JSON (addArchiveText; the download is asynchronous).
+if (require.main === module && process.argv[2] === "--archive-text") {
+  require("./ideology-books").fullText(process.argv[3]).then((t) => {
+    if (!t || !t.text || t.text.split(/\s+/).length < 500) process.exit(1);
+    const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "archive-text-")), `${process.argv[3]}.txt`);
+    fs.writeFileSync(file, t.text);
+    console.log(JSON.stringify({ url: t.url, file }));
+  }).catch(() => process.exit(1));
+} else if (require.main === module) {
   const args = process.argv.slice(2), id = args.find((x) => !x.startsWith("--") && args[args.indexOf(x) - 1] !== "--dir");
   const dirArg = args.includes("--dir") ? args[args.indexOf("--dir") + 1] : null;
   if (!id) { console.error("usage: node scripts/save-sources.js <id> [--dir <draft folder>] [--people]"); process.exit(1); }

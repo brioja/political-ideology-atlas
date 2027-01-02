@@ -262,7 +262,7 @@ function writeWanted() {
   fs.writeFileSync(WANTED, lines.join("\n"));
 }
 
-module.exports = { run, DIR };
+module.exports = { run, DIR, fullText };
 if (require.main === module) (async () => {
   const ids = process.argv.slice(2).filter((a) => !a.startsWith("--"));
   if (!ids.length) { console.error("usage: node scripts/ideology-books.js <id> [<id> ...] [--refresh]"); process.exit(1); }
