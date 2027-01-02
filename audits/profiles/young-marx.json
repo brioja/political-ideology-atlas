@@ -27,7 +27,7 @@
     "abolish-armed-forces": {"value":null,"sources":[],"rationale":""},
     "abolish-caste": {"value":null,"sources":[],"rationale":""},
     "abolish-central-banks": {"value":null,"sources":[],"rationale":""},
-    "abolish-division-of-labor": {"value":1,"rationale":"Tucker: \"He interpreted the division of labour as the social expression of self-alienation\", and the aim of \"abolishing the division of labour\" continues the early idea: \"The terminology has changed but the idea has not.\" Tucker's continuity claim covers the 1845 text, so +1.","sources":["s1"]},
+    "abolish-division-of-labor": {"value":1,"sources":["s1"],"rationale":"Tucker quotes the 1844 manuscripts treating the division of labour as the political-economic expression of sociality and as the alienated, externalized positing of human activity, which condemns it. The explicit call to abolish it is from The German Ideology (1845), which the scope leaves out."},
     "abolish-hereditary-privilege": {"value":null,"sources":[],"rationale":""},
     "abolish-income-tax": {"value":null,"sources":[],"rationale":""},
     "abolish-ip": {"value":null,"sources":[],"rationale":""},
@@ -96,7 +96,7 @@
     "class-collaboration": {"value":null,"sources":[],"rationale":""},
     "class-struggle-history": {"value":null,"sources":[],"rationale":""},
     "class-struggle-under-socialism": {"value":null,"sources":[],"rationale":""},
-    "classless-society": {"value":1,"rationale":"Tucker: communism is \"defined by Marx as the overcoming of alienation\", and alienation includes \"a division of man against man, of class against class\". The early ideal thus aims past class division, but the sources do not state \"no classes\" directly, so +1.","sources":["s1"]},
+    "classless-society": {"value":null,"sources":[],"rationale":""},
     "clerical-rule": {"value":null,"sources":[],"rationale":""},
     "close-ties-china": {"value":null,"sources":[],"rationale":""},
     "co-ethnic-territorial-claim": {"value":null,"sources":[],"rationale":""},
@@ -116,7 +116,7 @@
     "constituent-assembly": {"value":null,"sources":[],"rationale":""},
     "constitution-recognises-indigenous-nations": {"value":null,"sources":[],"rationale":""},
     "constitutional-jury-trial": {"value":null,"sources":[],"rationale":""},
-    "consumerism-harmful": {"value":1,"rationale":"Feuer quotes Marx's 1844 Manuscripts: \"The less you are, the more you have; the less you express your own life, the greater is your alienated life\". Marx treats the pursuit of possessions as a sign of alienation rather than as a good, but he does not speak of it as harm in these words, so +1.","sources":["s4"]},
+    "consumerism-harmful": {"value":2,"sources":["s1","s4"],"rationale":"Tucker says that for Marx the enemy of human self-realization is egoistic need, the drive to own and possess things. Feuer quotes Marx that the less you are, the more you have, and the greater your alienated life."},
     "cooperative-communities": {"value":null,"sources":[],"rationale":""},
     "corporate-influence": {"value":null,"sources":[],"rationale":""},
     "corporatist-bargaining": {"value":null,"sources":[],"rationale":""},
@@ -431,7 +431,7 @@
     "priority-to-poor": {"value":null,"sources":[],"rationale":""},
     "private-courts-defense": {"value":null,"sources":[],"rationale":""},
     "production-for-use": {"value":2,"rationale":"Tucker sets the future communist order against profit-driven egoism: \"Under the future system of socialism or communism, meaning free cooperative production in the service of the species\" (the contrast is with men who do not produce for the welfare of the species). The sources speak of production for the species, not explicitly of needs, so this is +2 on the contrast.","sources":["s1"]},
-    "profit-exploitation": {"value":1,"rationale":"Tucker describes the owner's gain as \"theft\" in the sense that \"their labour contributed to his enrichment\", and says this reading anticipated Marx in treating the relation as \"an exploitation of man by\" man. Tucker does not state the profit mechanism itself in these words, so +1.","sources":["s1"]},
+    "profit-exploitation": {"value":1,"sources":["s1"],"rationale":"Tucker says Marx's 1844 view was that egoistic man exploits the labour of the working man in order to amass money, a world of theft in Proudhon's sense of the word."},
     "prohibit-child-medical-transition": {"value":null,"sources":[],"rationale":""},
     "promote-democracy-abroad": {"value":null,"sources":[],"rationale":""},
     "promote-ethnic-return-migration": {"value":null,"sources":[],"rationale":""},
@@ -516,7 +516,7 @@
     "return-to-pre-conversion-religion": {"value":null,"sources":[],"rationale":""},
     "reunify-divided-nation": {"value":null,"sources":[],"rationale":""},
     "revive-national-language": {"value":null,"sources":[],"rationale":""},
-    "revolution-legitimate": {"value":2,"rationale":"Tucker reports that in the 1844 Introduction to the Critique of Hegel's Philosophy of Right Marx held that the weapon of criticism \"would have to be supplemented with 'criticism by weapons'\", and that philosophy had found its \"material weapon\" in the proletariat. Marx endorses revolutionary force as the means of change in Germany, so +2.","sources":["s1"]},
+    "revolution-legitimate": {"value":2,"sources":["s1"],"rationale":"Tucker reports that the 1844 Introduction says the weapon of criticism must be supplemented with criticism by weapons, and describes the 1844 world revolution as the act by which estranged man changes himself by changing the world; the way to salvation is revolutionary action to overthrow existing society."},
     "rich-countries-aid-poor": {"value":null,"sources":[],"rationale":""},
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
@@ -674,6 +674,16 @@
       "title": "Robert C. Tucker, Philosophy and Myth in Karl Marx",
       "url": "https://archive.org/details/bwb_W8-BOE-531",
       "note": "Reads the 1844 Manuscripts as a first version of Marxism and argues for continuity across Marx's thought."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 8,
+      "changed": 4,
+      "nulled": 1
     }
   ]
 }
