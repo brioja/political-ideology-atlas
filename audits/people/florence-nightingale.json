@@ -198,7 +198,7 @@
     "competition-drives-progress": {"value":null,"sources":[],"rationale":""},
     "confederal-coordination": {"value":null,"sources":[],"rationale":""},
     "conscription": {"value":-1,"rationale":"Cook's account of her 1861 letter on the Volunteer Movement says she \"laid stress upon the voluntary spirit, as opposed to compulsion\" in recruiting.","sources":["s6"]},
-    "consent-of-governed": {"value":1,"rationale":"In her July 1878 leaflet on women's suffrage she wrote that \"there can be no freedom or progress without representation,\" tying legitimate government to the representation of those governed.","sources":["s6"]},
+    "consent-of-governed": {"value":1,"sources":["s6"],"rationale":"In her July 1878 leaflet on women's suffrage she wrote that there can be no freedom or progress without representation, and that every householder or taxpayer should have a voice in electing those who spend the public money."},
     "constituent-assembly": {"value":null,"sources":[],"rationale":""},
     "constitution-recognises-indigenous-nations": {"value":null,"sources":[],"rationale":""},
     "constitutional-jury-trial": {"value":null,"sources":[],"rationale":""},
@@ -241,7 +241,7 @@
     "discourage-race-mixing": {"value":null,"sources":[],"rationale":""},
     "disparate-impact-discrimination": {"value":null,"sources":[],"rationale":""},
     "disputed-territory-plebiscite": {"value":null,"sources":[],"rationale":""},
-    "distinct-gender-roles": {"value":-2,"rationale":"Wrote in Notes on Nursing that women should avoid the jargon 'which urges women to do nothing that men do, merely because they are women... because \"this is women's work,\" and \"that is men's\"... which is all assertion', and should 'bring the best she has, whatever that is, to the work of God's world'.","sources":["s1"],"auditor":"claude-sonnet-5-5"},
+    "distinct-gender-roles": {"value":null,"sources":[],"rationale":""},
     "distribute-by-need": {"value":null,"sources":[],"rationale":""},
     "distribution-by-process": {"value":null,"sources":[],"rationale":""},
     "diversity-weakens-cohesion": {"value":null,"sources":[],"rationale":""},
@@ -438,8 +438,8 @@
     "national-mission": {"value":null,"sources":[],"rationale":""},
     "national-rebirth": {"value":null,"sources":[],"rationale":""},
     "national-resource-control": {"value":null,"sources":[],"rationale":""},
-    "national-self-determination": {"value":1,"rationale":"Cook describes her support for the Italian cause as \"enthusiasm in the cause of Italian unity and liberation,\" which was \"of long standing,\" consistent with a people's claim to a state of its own.","sources":["s5"]},
-    "national-transport-funding": {"value":1,"rationale":"In a letter to Edwin Chadwick (14 Sept 1877, quoted in Cook vol. 2) she wrote that against Indian famines \"Irrigation and Water Transit must rank foremost\" and urged the country to insist on them, which favours state-funded water transit works.","sources":["s6"]},
+    "national-self-determination": {"value":null,"sources":[],"rationale":""},
+    "national-transport-funding": {"value":1,"sources":["s6"],"rationale":"In her 14 Sept 1877 letter to Chadwick she wrote that Irrigation and Water Transit must rank foremost against famine, and she held that the Government should promote irrigation by great national grants and loans."},
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
     "natural-rulers": {"value":null,"sources":[],"rationale":""},
     "nature-as-capital": {"value":null,"sources":[],"rationale":""},
@@ -714,7 +714,7 @@
     "wages-fall-to-bare-minimum": {"value":null,"sources":[],"rationale":""},
     "war-builds-character": {"value":null,"sources":[],"rationale":""},
     "war-by-public-vote": {"value":null,"sources":[],"rationale":""},
-    "war-morally-wrong": {"value":-1,"rationale":"In October 1899 she wrote, \"I cannot say that war seems to me an unmitigated evil,\" and she described the soldier in war as devoted to his duty, which does not treat all war as morally wrong.","sources":["s6"]},
+    "war-morally-wrong": {"value":null,"sources":[],"rationale":""},
     "wealth-concentration-endangers-liberty": {"value":null,"sources":[],"rationale":""},
     "welfare-for-citizens": {"value":null,"sources":[],"rationale":""},
     "widespread-small-property": {"value":2,"rationale":"Cook reports her scheme, put to the Poor Law Board and the Chancellor of the Exchequer, to extend the purchase of small freeholds, since 'nothing that the working men more coveted than the ownership of a house or a piece of land' and ownership would 'raise the social position and independence of the working classes'.","sources":["s6"],"auditor":"claude-sonnet-5-5"},
@@ -750,5 +750,15 @@
       "auditedAt": "2027-01-02"
     }
   ],
-  "summary": "Florence Nightingale (1820-1910) was an English nurse, statistician and hospital reformer whose writings and letters set out a deeply religious outlook, support for women's suffrage and for removing legal disabilities on women's property, and proposals for state-aided measures on poverty, such as small freeholds for working men. Her work also centred on public health, the army and the welfare of the people of India."
+  "summary": "Florence Nightingale (1820-1910) was an English nurse, statistician and hospital reformer whose writings and letters set out a deeply religious outlook, support for women's suffrage and for removing legal disabilities on women's property, and proposals for state-aided measures on poverty, such as small freeholds for working men. Her work also centred on public health, the army and the welfare of the people of India.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 20,
+      "changed": 2,
+      "nulled": 3
+    }
+  ]
 }
