@@ -267,7 +267,7 @@
     "government-encourage-intercultural-contact": {"value":null,"sources":[],"rationale":""},
     "government-nudges": {"value":null,"sources":[],"rationale":""},
     "government-production-fills-gaps": {"value":null,"sources":[],"rationale":""},
-    "gradual-change": {"value":2,"rationale":"Unger: \"when they change, they change piecemeal\", and change is \"gradual and fragmentary\"; he sets aside \"dogmatic institutional blueprints\" in favour of corrigible arrangements tested in experience.","sources":["s1"]},
+    "gradual-change": {"value":1,"sources":["s1"],"rationale":"Unger describes reform as steps toward a structural direction, not a blueprint, and calls change piecemeal; he treats piecemeal change that gives up fundamental transformation as a retreat. Mixed, so a hedged agreement."},
     "harassment-claims-court-access": {"value":null,"sources":[],"rationale":""},
     "harm-principle": {"value":null,"sources":[],"rationale":""},
     "head-commands-forces": {"value":null,"sources":[],"rationale":""},
@@ -345,10 +345,10 @@
     "mandatory-environmental-reporting": {"value":null,"sources":[],"rationale":""},
     "mandatory-sentences": {"value":null,"sources":[],"rationale":""},
     "market-under-party-rule": {"value":null,"sources":[],"rationale":""},
-    "markets-allocate-better": {"value":-1,"rationale":"Unger says that the existing market order \"acts as a deadweight upon practical ingenuity and economic progress\" and proposes a market economy that is \"more decentralized and more plastic than the existing market order\". He does not compare markets with state allocation directly, so this is a mild disagreement.","sources":["s1"]},
+    "markets-allocate-better": {"value":null,"sources":[],"rationale":""},
     "martyrs-honoured": {"value":null,"sources":[],"rationale":""},
     "mass-culture-pacifies": {"value":null,"sources":[],"rationale":""},
-    "material-conditions-drive-history": {"value":-2,"rationale":"Unger rejects single-cause accounts: a formative regime is \"never an indivisible system, shaped by inescapable constraints, in the manner of the materialist or cultural determinisms that have exercised so powerful an influence on the history of ideas about society\".","sources":["s1"]},
+    "material-conditions-drive-history": {"value":-2,"sources":["s1"],"rationale":"Unger lists a 'historical-laws illusion' (higher-order laws driving the succession of economic systems in history) among illusions of false necessity that left their mark on Marx's theory of history and of capitalism."},
     "material-over-identity": {"value":null,"sources":[],"rationale":""},
     "maximum-personal-income": {"value":null,"sources":[],"rationale":""},
     "means-match-ends": {"value":null,"sources":[],"rationale":""},
@@ -467,7 +467,7 @@
     "prohibit-child-medical-transition": {"value":null,"sources":[],"rationale":""},
     "promote-democracy-abroad": {"value":null,"sources":[],"rationale":""},
     "promote-ethnic-return-migration": {"value":null,"sources":[],"rationale":""},
-    "promulgated-standing-laws": {"value":-1,"rationale":"Kennedy describes \"the American critical legal studies (cls) critique of the rule of law\", and Gordon calls the rule of law \"the ideology of the\" middle-class legal order. The movement treats the rule-of-law ideal as ideology, not as a standard to be upheld.","sources":["s5","s7"]},
+    "promulgated-standing-laws": {"value":-1,"sources":["s5","s7"],"rationale":"Gordon treats the 'rule of law' as an ideology, a partial vision that appears universal, that middle-class people are more sold on; Kennedy describes the American critical legal studies critique of the rule of law. The rationale's quoted 'the ideology of the' middle-class legal order misquoted Gordon."},
     "pronatalist-incentives": {"value":null,"sources":[],"rationale":""},
     "property-franchise": {"value":null,"sources":[],"rationale":""},
     "property-fundamental": {"value":-1,"rationale":"Unger says \"our view of rights in general has been formed on the template of property\" and that \"alternative regimes of private and social property can coexist within the same market economy\", so private property is not treated as a fixed fundamental right.","sources":["s1"]},
@@ -603,7 +603,7 @@
     "spiritual-nature": {"value":null,"sources":[],"rationale":""},
     "state-arms-monopoly": {"value":null,"sources":[],"rationale":""},
     "state-as-business": {"value":null,"sources":[],"rationale":""},
-    "state-class-instrument": {"value":-1,"rationale":"Gabel and Harris \"reject both the orthodox Marxist view that the law is simply a\" tool of the ruling class, and Gordon says most CLS people are \"disenchanted with the project of trying to explain law as nothing more than the tool of the ruling class\". The statement is partly accepted (the state does serve class order) but its \"above all\" instrumental framing is rejected.","sources":["s6","s7"]},
+    "state-class-instrument": {"value":0,"sources":["s6","s7"],"rationale":"Gabel and Harris say the legal system's principal role is to legitimate an existing hierarchical order, yet reject the view that law is simply a tool of the ruling class; Gordon says most Critical Legal Studies people are disenchanted with explaining law as nothing more than that tool. Passages lean both ways, so a middle answer."},
     "state-directs-investment": {"value":null,"sources":[],"rationale":""},
     "state-finances-worker-businesses": {"value":null,"sources":[],"rationale":""},
     "state-harmful": {"value":null,"sources":[],"rationale":""},
@@ -743,6 +743,16 @@
       "title": "Guyora Binder, Critical Legal Studies (Wiley Companion to Philosophy of Law and Legal Theory), abstract",
       "url": "https://digitalcommons.law.buffalo.edu/book_sections/64",
       "note": "Short overview of the movement and its indeterminacy claim."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 9,
+      "changed": 4,
+      "nulled": 1
     }
   ]
 }
