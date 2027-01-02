@@ -111,7 +111,7 @@
     "co-ethnic-territorial-claim": {"value":null,"sources":[],"rationale":""},
     "collective-bargaining": {"value":null,"sources":[],"rationale":""},
     "collective-defense": {"value":null,"sources":[],"rationale":""},
-    "collective-farming": {"value":2,"rationale":"Zhu (2023): collectivization, with the \"private sector was counteracted and abolished\", was a core part of Sovietization's economic program, e.g. forced collectivization of agriculture in Bulgaria, Czechoslovakia, Hungary and Romania.","sources":["s2"]},
+    "collective-farming": {"value":0,"sources":["s2","s1"],"rationale":"Zhu (2023) describes forced collectivization as part of Sovietization; Weeks (2010) calls the late-1940s collectivization drive in Eastern Europe 'predictably disastrous' and records its cancellation in Poland, so the sources lean both ways."},
     "colonial-reparations": {"value":null,"sources":[],"rationale":""},
     "colonial-socialism-democratic-stage": {"value":null,"sources":[],"rationale":""},
     "colonial-treaties-void": {"value":null,"sources":[],"rationale":""},
@@ -361,7 +361,7 @@
     "national-mission": {"value":1,"rationale":"Zhu (2023), quoting Stalin: \"whoever occupies [post-war] territory also imposes their own social system, as far as his army can reach\". This is about imposing Soviet systems abroad, hence +1.","sources":["s2"]},
     "national-rebirth": {"value":null,"sources":[],"rationale":""},
     "national-resource-control": {"value":null,"sources":[],"rationale":""},
-    "national-self-determination": {"value":0,"rationale":"Borys (1980) documents both sides: the Bolshevik doctrine \"We demand the freedom of self-determination, i.e., independence, i.e., the freedom of secession of oppressed nations\" (ch. I), and the later \"abandonment of the slogan of the self-determination of nations\" (ch. XII, \"Abandonment of Self-Determination\", p. 350). Weeks (2010) describes the promise of independence that communist practice did not keep.","sources":["s5","s1"]},
+    "national-self-determination": {"value":0,"sources":["s5","s1"],"rationale":"Borys quotes the Bolshevik doctrine of secession of oppressed nations and describes the later abandonment of the slogan of self-determination; Weeks says non-Russians used the Soviet leadership's rhetoric of national self-determination in their struggles for independence."},
     "national-transport-funding": {"value":null,"sources":[],"rationale":""},
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
     "natural-rulers": {"value":null,"sources":[],"rationale":""},
@@ -381,7 +381,7 @@
     "no-land-for-peace": {"value":null,"sources":[],"rationale":""},
     "no-nuclear-weapons-on-territory": {"value":null,"sources":[],"rationale":""},
     "no-religion-state-schools": {"value":null,"sources":[],"rationale":""},
-    "no-transition-to-communism": {"value":-1,"rationale":"Zhu (2023): Eastern European communists were \"urged to build people’s democracy, as a transition from bourgeoisie to Soviet socialism\", i.e., Sovietization used a transitional stage; the source does not address communist revolution in general, so -1.","sources":["s2"]},
+    "no-transition-to-communism": {"value":null,"sources":[],"rationale":""},
     "noblesse-oblige": {"value":null,"sources":[],"rationale":""},
     "nonpartisan-head-of-state": {"value":null,"sources":[],"rationale":""},
     "occupational-licensing": {"value":null,"sources":[],"rationale":""},
@@ -734,6 +734,16 @@
           "how": "Saved the landing page; it contains no book text, so nothing from it is cited."
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 34,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
