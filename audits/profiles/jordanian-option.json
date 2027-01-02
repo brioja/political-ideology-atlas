@@ -7,27 +7,12 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Jordanian_option",
   "sources": [
     {
-      "id": "s1",
-      "kind": "scholarly",
-      "title": "Not an 'Alternative Homeland': New Models for Integrating Jordan into an Israeli-Palestinian Arrangement (INSS Insight No. 2224)",
-      "author": "Ofir Winter and Udi Dekel, Institute for National Security Studies",
-      "url": "https://www.inss.org.il/publication/jordan-israel-palestinians/",
-      "usedFor": "Defines the Jordanian option's models (functional involvement, Jordanian-Palestinian confederation, federation), the 1972 federation plan as a model, Jordan's position, and the 'alternative homeland' as a separate concept."
-    },
-    {
       "id": "s2",
       "kind": "scholarly",
       "title": "The PLO and the Jordan Option",
       "author": "Naseer Aruri, Middle East Research and Information Project (MERIP), March 1985",
       "url": "https://merip.org/1985/03/the-plo-and-the-jordan-option/",
       "usedFor": "Account of the February 1985 Jordan–PLO accord (confederation of two independent states, self-determination), of the 1983 PNC confederation terms, and of Israel's 'Jordan option' as Defense Minister Rabin described it."
-    },
-    {
-      "id": "s4",
-      "kind": "scholarly",
-      "title": "Oded Eran, \"The Idea of a Jordanian-Palestinian Confederation, Revisited\", INSS Insight No. 1092, 6 September 2018",
-      "url": "https://www.inss.org.il/publication/idea-jordanian-palestinian-confederation-revisited",
-      "usedFor": "Names the Jordanian option (the 1987 Peres–Hussein talks, 'meaning the return of Jordanian rule') and the Jordanian-Palestinian federation/confederation idea in 2018; gives Eran's view that a trilateral confederation may involve relinquishing elements of sovereignty and that trilateral solutions are preferable."
     }
   ],
   "answers": {
@@ -293,7 +278,7 @@
     "keep-colonial-borders": {"value":null,"sources":[],"rationale":""},
     "keep-nuclear-weapons": {"value":null,"sources":[],"rationale":""},
     "keep-public-institutions-small": {"value":null,"sources":[],"rationale":""},
-    "kin-peoples-union": {"value":0,"rationale":"Split within the subject's sources: INSS describes the federation model as \"A single state framework in which powers are divided between a central government and its constituent units or districts\", while MERIP reports the PNC's 1983 position that the relationship \"could only take the form of a 'confederation between two independent states'\".","sources":["s1","s2"]},
+    "kin-peoples-union": {"value":-1,"sources":["s2"],"rationale":"The 1983 PNC resolutions, as MERIP reports them, hold that the Palestinian-Jordanian relationship could only take the form of a confederation between two independent states, which rejects single-state union of the two peoples. INSS describes the federation model as a single-state framework but does not endorse it, so it gives no passage leaning the other way and the answer is not a split."},
     "labor-aristocracy": {"value":null,"sources":[],"rationale":""},
     "labour-priority-over-capital": {"value":null,"sources":[],"rationale":""},
     "labour-theory-of-value": {"value":null,"sources":[],"rationale":""},
@@ -376,7 +361,7 @@
     "no-fault-divorce": {"value":null,"sources":[],"rationale":""},
     "no-fixed-category-of-women": {"value":null,"sources":[],"rationale":""},
     "no-foreign-bases": {"value":null,"sources":[],"rationale":""},
-    "no-land-for-peace": {"value":-1,"rationale":"The 1985 accord that MERIP describes \"endorsed the principle of exchanging territory for peace\", which runs against refusing to give up land in exchange for peace; the passage does not address a claimed historic homeland directly, so the answer is held at -1.","sources":["s2"]},
+    "no-land-for-peace": {"value":null,"sources":[],"rationale":""},
     "no-nuclear-weapons-on-territory": {"value":null,"sources":[],"rationale":""},
     "no-religion-state-schools": {"value":null,"sources":[],"rationale":""},
     "no-transition-to-communism": {"value":null,"sources":[],"rationale":""},
@@ -421,7 +406,7 @@
     "politics-spiritual-struggle": {"value":null,"sources":[],"rationale":""},
     "pollution-taxes": {"value":null,"sources":[],"rationale":""},
     "pollution-tort-liability": {"value":null,"sources":[],"rationale":""},
-    "pool-sovereignty": {"value":1,"rationale":"Eran says a confederation framework \"may also facilitate solutions that include relinquishing elements of sovereignty for the sake of the confederation\" and that \"trilateral solutions in these realms are preferable\"; the 2026 INSS Insight defines a confederation as \"two political entities that retain their independence while delegating certain powers to joint institutions\".","sources":["s4","s1"]},
+    "pool-sovereignty": {"value":null,"sources":[],"rationale":""},
     "population-causes-poverty": {"value":null,"sources":[],"rationale":""},
     "population-transfer": {"value":null,"sources":[],"rationale":""},
     "positive-liberty": {"value":null,"sources":[],"rationale":""},
@@ -684,6 +669,16 @@
       "title": "Palestine and Jordan (Elliott Abrams, Council on Foreign Relations, 2024)",
       "url": "https://www.cfr.org/articles/palestine-and-jordan",
       "note": "A 2024 advocacy piece for a Palestinian entity in confederation with Jordan, with the case for it and the objections it meets."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 0,
+      "changed": 1,
+      "nulled": 2
     }
   ]
 }
