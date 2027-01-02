@@ -148,7 +148,7 @@
     "customs-union": {"value":null,"sources":[],"rationale":""},
     "cut-consumption-tax": {"value":null,"sources":[],"rationale":""},
     "death-penalty": {"value":null,"sources":[],"rationale":""},
-    "decent-living-guarantee": {"value":1,"rationale":"Kafer criticises earnings limits that keep disabled people near the poverty line, calls state cuts to disability services bad for disabled people's futures, and says \"futures in which the majority of people continue to lack access to such basic needs are not futures I want\". This favours state support for a decent standard of living, but she does not state a guarantee in those words.","sources":["s3"]},
+    "decent-living-guarantee": {"value":null,"sources":[],"rationale":""},
     "decide-locally": {"value":null,"sources":[],"rationale":""},
     "defeat-communism": {"value":null,"sources":[],"rationale":""},
     "defeat-own-government-war": {"value":null,"sources":[],"rationale":""},
@@ -467,7 +467,7 @@
     "publish-international-agreements": {"value":null,"sources":[],"rationale":""},
     "punish-blasphemy": {"value":null,"sources":[],"rationale":""},
     "purge-loanwords": {"value":null,"sources":[],"rationale":""},
-    "race-based-immigration-restrictions": {"value":-2,"rationale":"Kafer's history of eugenics lists people from \"suspect\" racial groups among those classified as defective and \"barred from entering the country\", and condemns eugenic classification as damaging; she does not defend race-based exclusion.","sources":["s3"]},
+    "race-based-immigration-restrictions": {"value":-1,"sources":["s3"],"rationale":"The source lists being barred from entering the country among the measures used against people classed as defective, including people from 'suspect' racial groups, in a history of eugenic classification; it does not address immigration policy directly, so -1 rather than -2."},
     "race-social-construct": {"value":null,"sources":[],"rationale":""},
     "races-live-apart": {"value":null,"sources":[],"rationale":""},
     "racial-community-economic-control": {"value":null,"sources":[],"rationale":""},
@@ -776,6 +776,16 @@
           "where": "Kafer, chapter 4 opening on cyborg theory and environmentalism, seminar PDF lines 766-767"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 4,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
