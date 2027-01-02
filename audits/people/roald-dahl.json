@@ -12,16 +12,6 @@
   "wikipedia": "https://en.wikipedia.org/wiki/Roald_Dahl",
   "sources": [
     {
-      "id": "s1",
-      "kind": "primary",
-      "evidence": "words",
-      "title": "Boy: Tales of Childhood (Jonathan Cape, 1984), chapter 'The Headmaster' (Repton), Open Library work OL45887W",
-      "author": "Roald Dahl",
-      "url": "https://openlibrary.org/works/OL45887W",
-      "library": "Roald Dahl - Boy - Roald Dahl.txt",
-      "usedFor": "His view of school beatings and what a few 'tickles' do"
-    },
-    {
       "id": "s2",
       "kind": "primary",
       "evidence": "words",
@@ -222,7 +212,7 @@
     "ban-interest": {"value":null,"sources":[],"rationale":""},
     "ban-interracial-marriage": {"value":null,"sources":[],"rationale":""},
     "ban-patents-on-life": {"value":null,"sources":[],"rationale":""},
-    "ban-spanking": {"value":-1,"rationale":"In Boy he wrote of a headmaster's canings: 'There is nothing wrong with a few quick sharp tickles on the rump. They probably do a naughty boy a lot of good', while objecting to severe beatings that 'literally wound' boys; he did not call for a legal ban on physical punishment.","sources":["s1"],"auditor":"claude-sonnet-5-5"},
+    "ban-spanking": {"value":null,"sources":[],"rationale":""},
     "ban-weight-discrimination": {"value":null,"sources":[],"rationale":""},
     "basic-income": {"value":null,"sources":[],"rationale":""},
     "bound-labor": {"value":null,"sources":[],"rationale":""},
@@ -819,5 +809,15 @@
       "auditedAt": "2027-01-02"
     }
   ],
-  "summary": "Roald Dahl (1916–1990) was a British novelist, short-story writer and children's author who held no political office and left no political programme. His few recorded political remarks are his own words: a 1983 Literary Review review of a book on Israel's 1982 invasion of Lebanon and the Holocaust (s2); a 1983 Spectator symposium reply opposing unilateral nuclear disarmament and praising Mrs Thatcher's ministers (s3); and a 1990 Independent interview, reprinted in The Canberra Times, in which he commented on Israel, Jews and the media and on children's books and parents (s4). Most statements therefore have no known position."
+  "summary": "Roald Dahl (1916–1990) was a British novelist, short-story writer and children's author who held no political office and left no political programme. His few recorded political remarks are his own words: a 1983 Literary Review review of a book on Israel's 1982 invasion of Lebanon and the Holocaust (s2); a 1983 Spectator symposium reply opposing unilateral nuclear disarmament and praising Mrs Thatcher's ministers (s3); and a 1990 Independent interview, reprinted in The Canberra Times, in which he commented on Israel, Jews and the media and on children's books and parents (s4). Most statements therefore have no known position.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 4,
+      "changed": 0,
+      "nulled": 1
+    }
+  ]
 }
