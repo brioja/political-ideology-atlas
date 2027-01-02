@@ -241,7 +241,7 @@
     "free-basic-services-for-all": {"value":null,"sources":[],"rationale":""},
     "free-economic-experiment": {"value":1,"rationale":"Mises Institute: \"maximum freedom to develop is most expedient\" because \"we trust the independent and competitive efforts of many to induce the emergence of what we shall want when we see it\". Experiment in procedures is endorsed; trying whole economic systems is not stated.","sources":["s5"]},
     "free-public-college": {"value":null,"sources":[],"rationale":""},
-    "free-trade": {"value":1,"rationale":"Barry, on Smith: \"restraints on international trade\" disturb \"natural economic tendencies\"; the tradition treats such restraints as a disturbance of spontaneous order.","sources":["s2"]},
+    "free-trade": {"value":0,"sources":["s2"],"rationale":"Barry calls Tucker an early advocate of free trade, but reports Tucker's argument against Hume's claim that free trade would equalize poor and rich nations, holding that natural advantages would perpetuate the hegemony of wealthy countries. The passages lean opposite ways on whether free trade benefits everyone, so the answer is 0."},
     "free-trade-promotes-peace": {"value":null,"sources":[],"rationale":""},
     "freedom-as-non-domination": {"value":1,"rationale":"Mises Institute: \"There is only one alternative to control by arbitrary rule\"; \"freedom is above all freedom under the law\". Arbitrary rule is opposed as loss of freedom, though the interference-free test is not stated.","sources":["s5"]},
     "freedom-is-self-government-of-desire": {"value":null,"sources":[],"rationale":""},
@@ -377,7 +377,7 @@
     "national-rebirth": {"value":null,"sources":[],"rationale":""},
     "national-resource-control": {"value":null,"sources":[],"rationale":""},
     "national-self-determination": {"value":null,"sources":[],"rationale":""},
-    "national-transport-funding": {"value":1,"rationale":"SEP: societies \"providing themselves with basic infrastructure need not devolve into central planning\"; Hayek accepts basic infrastructure without saying which level of government should fund it.","sources":["s1"]},
+    "national-transport-funding": {"value":null,"sources":[],"rationale":""},
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
     "natural-rulers": {"value":null,"sources":[],"rationale":""},
     "nature-as-capital": {"value":null,"sources":[],"rationale":""},
@@ -515,7 +515,7 @@
     "religious-offensive-war": {"value":null,"sources":[],"rationale":""},
     "remove-indigenous-peoples": {"value":null,"sources":[],"rationale":""},
     "remove-other-ethnic-groups-from-country": {"value":null,"sources":[],"rationale":""},
-    "rent-control": {"value":-2,"rationale":"SEP compares an authority fixing a price to an authority deciding the price of rice, and says price controls distort markets more than vouchers do (\"to the extent that price controls do\"). Applied to rent caps as a price control.","sources":["s1"]},
+    "rent-control": {"value":-2,"sources":["s1"],"rationale":"The SEP states that price controls, floors and ceilings alike, make buyers and sellers less able to respond to price signals, and that with a price ceiling rising demand results in shortages. A rent cap is a ceiling on a price, so the passage covers it."},
     "replace-appointed-officials": {"value":null,"sources":[],"rationale":""},
     "representatives-follow-instructions": {"value":null,"sources":[],"rationale":""},
     "representatives-worker-pay": {"value":null,"sources":[],"rationale":""},
@@ -598,7 +598,7 @@
     "state-class-instrument": {"value":null,"sources":[],"rationale":""},
     "state-directs-investment": {"value":-2,"rationale":"Barry: \"attempts to direct economics have repeatedly failed\"; the tradition opposes \"conscious direction towards preconceived ends\".","sources":["s2"]},
     "state-finances-worker-businesses": {"value":null,"sources":[],"rationale":""},
-    "state-harmful": {"value":-2,"rationale":"The sources do not call for abolishing the state: SEP says that in spontaneous order \"government provides a stable and known framework of rules\"; Mises Institute: \"freedom is above all freedom under the law\".","sources":["s1","s5"]},
+    "state-harmful": {"value":-2,"sources":["s1"],"rationale":"The SEP says that in spontaneous order, as Hayek describes it, government provides a stable and known framework of rules and acts as referee, so it treats a framework state as part of the order. This disagrees with abolishing the state."},
     "state-laws-apply-online": {"value":null,"sources":[],"rationale":""},
     "state-promotes-atheism": {"value":null,"sources":[],"rationale":""},
     "state-strengthens-encirclement": {"value":null,"sources":[],"rationale":""},
@@ -612,7 +612,7 @@
     "suppress-opposition": {"value":null,"sources":[],"rationale":""},
     "surveillance-ok": {"value":null,"sources":[],"rationale":""},
     "targeted-social-spending": {"value":null,"sources":[],"rationale":""},
-    "tariffs-protect-industry": {"value":-1,"rationale":"Barry, on Smith: \"restraints on international trade\" disturb \"natural economic tendencies\"; the tradition treats trade barriers as a disturbance of the market order.","sources":["s2"]},
+    "tariffs-protect-industry": {"value":0,"sources":["s2"],"rationale":"Barry's account of Smith says restraints on international trade disturb natural economic tendencies, but Barry also says Tucker was not opposed to tariff-type protection and anticipated the infant-industries argument for limited governmental protection. The two passages lean opposite ways, so the answer is 0."},
     "tax-holding-cash": {"value":null,"sources":[],"rationale":""},
     "tax-inheritance": {"value":null,"sources":[],"rationale":""},
     "tax-the-wealthy": {"value":-2,"rationale":"Mises Institute, on Hayek's Freiburger Studien: progressive taxation \"are nothing but cases of arbitrary discrimination that destroy personal freedom\".","sources":["s5"]},
@@ -742,5 +742,15 @@
       "note": "Book-length application of spontaneous order to literature and culture, with Hayek's examples."
     }
   ],
-  "notes": "Answers rest on the five saved sources: the SEP entry (s1), Barry (s2), Luban (s3), Cantor and Cox (s4) and the Mises Institute chapter (s5, author not identified). Only Law, Legislation and Liberty has two quotes that name it with spontaneous order among the key works. Searches were thematic and keyword-based across these sources; statements with no passage stay null."
+  "notes": "Answers rest on the five saved sources: the SEP entry (s1), Barry (s2), Luban (s3), Cantor and Cox (s4) and the Mises Institute chapter (s5, author not identified). Only Law, Legislation and Liberty has two quotes that name it with spontaneous order among the key works. Searches were thematic and keyword-based across these sources; statements with no passage stay null.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 35,
+      "changed": 4,
+      "nulled": 1
+    }
+  ]
 }
