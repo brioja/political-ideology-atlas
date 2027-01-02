@@ -56,7 +56,7 @@
     }
   ],
   "answers": {
-    "abolish-armed-forces": {"value":2,"rationale":"The final document's end state is general and complete disarmament, under which states keep only \"those non-nuclear forces, armaments, facilities and establishments as are agreed to be necessary to maintain internal order\" (para 111), and it calls that end \"the ultimate goal of all efforts exerted in the field of disarmament\" (para 109). The UNODA page repeats the ultimate goal of general and complete disarmament.","sources":["s1","s5"]},
+    "abolish-armed-forces": {"value":1,"sources":["s1"],"rationale":"The programme's end state lets states keep only non-nuclear forces needed to maintain internal order and to support a UN peace force, and it names general and complete disarmament as the ultimate goal. It keeps some armed forces and does not call for abolishing them outright, so agreement is weaker than strong."},
     "abolish-caste": {"value":null,"sources":[],"rationale":""},
     "abolish-central-banks": {"value":null,"sources":[],"rationale":""},
     "abolish-division-of-labor": {"value":null,"sources":[],"rationale":""},
@@ -402,7 +402,7 @@
     "no-fixed-category-of-women": {"value":null,"sources":[],"rationale":""},
     "no-foreign-bases": {"value":null,"sources":[],"rationale":""},
     "no-land-for-peace": {"value":null,"sources":[],"rationale":""},
-    "no-nuclear-weapons-on-territory": {"value":1,"rationale":"The final document treats nuclear-weapon-free zones, in which states refrain from \"permitting the stationing of nuclear weapons on their territory by any third party\", as \"an important disarmament measure\" (para 33 and para 60 on the regional zones).","sources":["s1"]},
+    "no-nuclear-weapons-on-territory": {"value":1,"sources":["s1"],"rationale":"The programme calls nuclear-weapon-free zones an important disarmament measure, and its Middle East paragraph (63(d)) asks states in the region to refrain from permitting the stationing of nuclear weapons on their territory by any third party. The rationale's paragraph references (33 and 60) are corrected accordingly."},
     "no-religion-state-schools": {"value":null,"sources":[],"rationale":""},
     "no-transition-to-communism": {"value":null,"sources":[],"rationale":""},
     "noblesse-oblige": {"value":null,"sources":[],"rationale":""},
@@ -734,5 +734,15 @@
       ]
     }
   ],
-  "keyFigures": []
+  "keyFigures": [],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 5,
+      "changed": 2,
+      "nulled": 0
+    }
+  ]
 }
