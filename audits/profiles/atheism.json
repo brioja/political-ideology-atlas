@@ -548,7 +548,7 @@
     "religion-from-peoples-character": {"value":null,"sources":[],"rationale":""},
     "religion-illusion": {"value":1,"rationale":"Smith says \"man has nothing to gain, emotionally or otherwise, by adhering to a falsehood, regardless of how comfortable or sacred that falsehood may appear\" (s9, pp.3-4). Goldman says theism is kept alive by \"poverty, misery and fear\" which \"recreated the phantoms\" (s10). The statement's 'material suffering' wording is not addressed directly.","sources":["s9","s10"]},
     "religion-oppresses-women": {"value":1,"rationale":"Overall's chapter \"Feminism and Atheism\" (Cambridge Companion, pp.240-243) states \"Women have also been denied leadership positions as priests, ministers, rabbis, and imams\" and argues that feminist atheists reject God because of \"the evil done to women in the name of religion\"; she does not establish religion as the major cause.","sources":["s6"]},
-    "religions-one-truth": {"value":-1,"rationale":"Goldman rejects every religion alike: atheism aims at \"the emancipation of the human race from all God-heads, be they Judaic, Christian, Mohammedan, Buddhistic, Brahministic, or what not\" (s10). Smith calls belief in a god \"irrational to the point of absurdity\" (s9, pp.3-4), which denies that any religion is authentic. Neither source names a shared underlying truth.","sources":["s9","s10"]},
+    "religions-one-truth": {"value":-1,"sources":["s10","s9"],"rationale":"Goldman's essay denies any metaphysical Beyond or Divine Regulator, so it leaves no spiritual reality for religions to share, and it calls the gods of the named religions God-heads to be escaped; Smith sets out to show that belief in God is irrational to the point of absurdity. Neither passage names a shared underlying truth, so the -1 rests on the denial of a spiritual beyond rather than on any claim that authentic religions are false."},
     "religious-dress-in-state": {"value":null,"sources":[],"rationale":""},
     "religious-equal-recognition": {"value":null,"sources":[],"rationale":""},
     "religious-exemptions": {"value":null,"sources":[],"rationale":""},
@@ -746,6 +746,16 @@
       "title": "Atheism (Britannica)",
       "url": "https://www.britannica.com/topic/atheism",
       "note": "Reference entry on atheism's definition, its history and how it differs from theism and agnosticism."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 17,
+      "changed": 1,
+      "nulled": 0
     }
   ]
 }
