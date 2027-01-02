@@ -174,7 +174,7 @@
     "dominated-front": {"value":null,"sources":[],"rationale":""},
     "domination-women-nature": {"value":null,"sources":[],"rationale":""},
     "drastic-climate-action": {"value":null,"sources":[],"rationale":""},
-    "duties-before-rights": {"value":1,"rationale":"Renan bases the legitimacy of a nation on individual sacrifice for the community: its legitimacy rests on \"the abdication of the individual for the benefit of the community.\" Individual rights are not discussed.","sources":["s1"]},
+    "duties-before-rights": {"value":0,"sources":["s1"],"rationale":"The lecture makes a nation's legitimacy depend on individual sacrifice for the community, but also makes the inhabitants' right to be consulted the criterion of belonging, so the two lean opposite ways and the answer is a documented middle."},
     "dynastic-succession": {"value":null,"sources":[],"rationale":""},
     "economic-freedom": {"value":null,"sources":[],"rationale":""},
     "economic-self-sufficiency": {"value":null,"sources":[],"rationale":""},
@@ -411,7 +411,7 @@
     "pay-for-effort": {"value":null,"sources":[],"rationale":""},
     "pay-off-national-debt": {"value":null,"sources":[],"rationale":""},
     "people-in-arms": {"value":null,"sources":[],"rationale":""},
-    "person-over-state": {"value":-1,"rationale":"Renan's legitimacy test asks individuals to give up their own claims for the collective: \"the abdication of the individual for the benefit of the community.\"","sources":["s1"]},
+    "person-over-state": {"value":0,"sources":["s1"],"rationale":"The lecture makes the nation's legitimacy depend on individuals' sacrifice for the community, yet it names man, his desires and his needs as the criterion left once theological abstractions are removed; the two lean opposite ways, so the answer is a documented middle."},
     "personal-loyalty-rule": {"value":null,"sources":[],"rationale":""},
     "personal-possessions-private": {"value":null,"sources":[],"rationale":""},
     "physical-labour-duty": {"value":null,"sources":[],"rationale":""},
@@ -460,10 +460,10 @@
     "punish-blasphemy": {"value":null,"sources":[],"rationale":""},
     "purge-loanwords": {"value":null,"sources":[],"rationale":""},
     "race-based-immigration-restrictions": {"value":null,"sources":[],"rationale":""},
-    "race-social-construct": {"value":1,"rationale":"Renan treats race as historically made and unmade: \"Race, as we historians understand it, is therefore something that is made and unmade.\" He does not discuss scientific basis, so the value is modest.","sources":["s1"]},
+    "race-social-construct": {"value":1,"sources":["s1"],"rationale":"Renan calls race in the historians' sense something made and unmade, and says there is no pure race and that the ancient Aryan, Semitic and Turanian groups had no physiological unity; he does not address scientific validity directly, so the value stays modest."},
     "races-live-apart": {"value":null,"sources":[],"rationale":""},
     "racial-community-economic-control": {"value":null,"sources":[],"rationale":""},
-    "racial-franchise": {"value":-1,"rationale":"Renan holds that the inhabitants, not ethnic groups, have the right to be consulted: \"if anyone has the right to be consulted in such an affair, it is the inhabitant.\"","sources":["s1"]},
+    "racial-franchise": {"value":-2,"sources":["s1"],"rationale":"The lecture says race has no applications in politics, so the ethnicity of voters gives no ground for restricting the franchise; this settles the statement more directly than the consultation passage."},
     "racial-group-interests": {"value":-2,"rationale":"Renan denies race any political role: \"In politics, it has no applications.\"","sources":["s1"]},
     "racial-oppression-before-sexism": {"value":null,"sources":[],"rationale":""},
     "racial-pride": {"value":null,"sources":[],"rationale":""},
@@ -553,7 +553,7 @@
     "settler-state-colonial": {"value":null,"sources":[],"rationale":""},
     "sex-ed-in-schools": {"value":null,"sources":[],"rationale":""},
     "sex-socially-constructed": {"value":null,"sources":[],"rationale":""},
-    "shared-human-nature": {"value":1,"rationale":"Renan places the human being first: \"Let us not abandon the fundamental principle that man is a reasonable and moral being\" before membership of a race, language or culture.","sources":["s1"]},
+    "shared-human-nature": {"value":null,"sources":[],"rationale":""},
     "shared-marital-authority": {"value":null,"sources":[],"rationale":""},
     "shared-state-rival-peoples": {"value":null,"sources":[],"rationale":""},
     "shut-down-tax-havens": {"value":null,"sources":[],"rationale":""},
@@ -605,7 +605,7 @@
     "tech-with-ancestral-values": {"value":null,"sources":[],"rationale":""},
     "technology-design-reflects-political-interests": {"value":null,"sources":[],"rationale":""},
     "term-limits": {"value":null,"sources":[],"rationale":""},
-    "territorial-expansion": {"value":-2,"rationale":"Renan rejects territorial gain by a nation against the will of the inhabitants: \"A nation never has any real interest in annexing or holding on to a country against its will.\"","sources":["s1"]},
+    "territorial-expansion": {"value":-1,"sources":["s1"],"rationale":"The lecture rejects annexing or holding a country against the inhabitants' will, and makes the nation's legitimacy rest on consent, not on strength; it does not address expansion with the inhabitants' consent, so the disagreement is moderate."},
     "torture-always-illegal": {"value":null,"sources":[],"rationale":""},
     "total-state": {"value":null,"sources":[],"rationale":""},
     "totalitarianisms-equivalent": {"value":null,"sources":[],"rationale":""},
@@ -738,6 +738,16 @@
           "where": "book p. 257, section I"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 30,
+      "changed": 5,
+      "nulled": 1
     }
   ]
 }
