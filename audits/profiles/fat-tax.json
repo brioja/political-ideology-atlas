@@ -245,7 +245,7 @@
     "government-production-fills-gaps": {"value":null,"sources":[],"rationale":""},
     "gradual-change": {"value":null,"sources":[],"rationale":""},
     "harassment-claims-court-access": {"value":null,"sources":[],"rationale":""},
-    "harm-principle": {"value":0,"rationale":"Two passages lean opposite ways. McGuinness says that \"some anti-obesity legislation can be justified by the uncontroversial Millian harm principle\", and that \"The objection generally succeeds, however, in prohibiting more intrusive measures supported only by a hard paternalism rationale\". He also says that even \"policies that are genuinely paternalistic can nonetheless be justified on soft paternalistic grounds\", which is not limited to harm to others.","sources":["s4"]},
+    "harm-principle": {"value":-1,"sources":["s4"],"rationale":"McGuinness says that even some genuinely paternalistic policies, including fat taxes, can be justified on soft paternalistic grounds, which are not harm to others, so he disagrees with the claim that adult conduct may be restricted only to prevent harm to others. He also accepts the harm principle as a ground for some legislation and holds that hard paternalism is generally unjustified, so the disagreement is qualified rather than forceful, which gives -1 rather than -2."},
     "head-commands-forces": {"value":null,"sources":[],"rationale":""},
     "head-of-state-dissolves-parliament": {"value":null,"sources":[],"rationale":""},
     "hereditarian-race": {"value":null,"sources":[],"rationale":""},
@@ -745,6 +745,16 @@
           "where": "SAGE Encyclopedia of Food Issues, 'Taxation, Fat Tax' entry, main text"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 1,
+      "changed": 1,
+      "nulled": 0
     }
   ]
 }
