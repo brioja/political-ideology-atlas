@@ -206,7 +206,7 @@
     "fiscal-rules-binding": {"value":null,"sources":[],"rationale":""},
     "flat-income-tax": {"value":null,"sources":[],"rationale":""},
     "force-to-prevent-secession": {"value":null,"sources":[],"rationale":""},
-    "force-without-un": {"value":-1,"rationale":"The report defends the UN-based framework: \"the understandings and principles of the international security system, in place for more than 50 years, are being challenged, weakening the established safeguards aimed at preventing and resolving violent conflicts\". It calls for \"New multilateral strategies are required that focus on the shared responsibility to protect people.\" Opposes optional Council approval, but not stated as central, so -1.","sources":["s2"]},
+    "force-without-un": {"value":-2,"sources":["s2"],"rationale":"The report says multilateral authority should be respected to the utmost in armed conflict, which opposes making Security Council approval optional for military action abroad."},
     "foreign-land-ownership": {"value":null,"sources":[],"rationale":""},
     "foreign-partition-plot": {"value":null,"sources":[],"rationale":""},
     "foreign-policy-non-interference": {"value":null,"sources":[],"rationale":""},
@@ -284,7 +284,7 @@
     "jewish-state-israel": {"value":null,"sources":[],"rationale":""},
     "job-guarantee": {"value":null,"sources":[],"rationale":""},
     "keep-colonial-borders": {"value":null,"sources":[],"rationale":""},
-    "keep-nuclear-weapons": {"value":-1,"rationale":"The report urges restraint on nuclear arms: \"Efforts must be redoubled to strengthen the nuclear non-proliferation regime\". It does not discuss retention by states facing rivals directly, so -1.","sources":["s2"]},
+    "keep-nuclear-weapons": {"value":null,"sources":[],"rationale":""},
     "keep-public-institutions-small": {"value":null,"sources":[],"rationale":""},
     "kin-peoples-union": {"value":null,"sources":[],"rationale":""},
     "labor-aristocracy": {"value":null,"sources":[],"rationale":""},
@@ -735,6 +735,16 @@
           "where": "CHS report, worldjpn copy, line 1108"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 19,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
