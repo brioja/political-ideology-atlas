@@ -57,7 +57,7 @@
     "alienated-labor": {"value":null,"sources":[],"rationale":""},
     "all-land-state-owned": {"value":null,"sources":[],"rationale":""},
     "allow-dual-citizenship": {"value":null,"sources":[],"rationale":""},
-    "animal-suffering-matters": {"value":-2,"rationale":"In Part V he held that animal bodies are machines made by God and that machines resembling animals would act 'not from knowledge, but solely from the disposition of their organs', in contrast with humans who have reason as a universal instrument.","sources":["dm"]},
+    "animal-suffering-matters": {"value":null,"sources":[],"rationale":""},
     "animal-use-humane": {"value":null,"sources":[],"rationale":""},
     "annexed-territory-occupation": {"value":null,"sources":[],"rationale":""},
     "anonymous-payments": {"value":null,"sources":[],"rationale":""},
@@ -141,7 +141,7 @@
     "criminalize-genocide-denial": {"value":null,"sources":[],"rationale":""},
     "criminalize-homosexuality": {"value":null,"sources":[],"rationale":""},
     "culture-before-state": {"value":null,"sources":[],"rationale":""},
-    "cultures-equal-different": {"value":0,"rationale":"Passages lean opposite ways: he says that nations judged repugnant to ours are not barbarians, and that many \"make an equally good, if not better, use of their reason than we do\" (Part I), while he calls the true religion \"incomparably superior\" to every other (Part II).","sources":["dm"]},
+    "cultures-equal-different": {"value":0,"sources":["dm"],"rationale":"The barbarians passage is in Part II, not Part I: he says nations whose opinions are repugnant to his are not barbarians and make an equally good use of reason, while in Part II he calls the true religion incomparably superior to every other."},
     "customary-chiefs-lawmaking": {"value":null,"sources":[],"rationale":""},
     "customs-union": {"value":null,"sources":[],"rationale":""},
     "cut-consumption-tax": {"value":null,"sources":[],"rationale":""},
@@ -371,7 +371,7 @@
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
     "natural-rulers": {"value":null,"sources":[],"rationale":""},
     "nature-as-capital": {"value":null,"sources":[],"rationale":""},
-    "nature-intrinsic-value": {"value":-1,"rationale":"He aims to \"render ourselves the lords and possessors of nature\" for the arts, comforts and health (Part VI), valuing nature for its use to humans; he says nothing of value in itself.","sources":["dm"]},
+    "nature-intrinsic-value": {"value":-1,"sources":["dm"],"rationale":"He presents knowing nature as valuable for its applications to arts, comforts and health, and mastery of nature as a result to be desired (Part VI). He does not discuss nature's worth apart from such use; the rationale's claim that he says nothing of value in itself is a claim about silence and is dropped."},
     "negative-income-tax": {"value":null,"sources":[],"rationale":""},
     "never-kill-self-defence": {"value":null,"sources":[],"rationale":""},
     "night-watchman-state": {"value":null,"sources":[],"rationale":""},
@@ -379,7 +379,7 @@
     "no-business-privileges": {"value":null,"sources":[],"rationale":""},
     "no-central-bank": {"value":null,"sources":[],"rationale":""},
     "no-denominational-politics": {"value":null,"sources":[],"rationale":""},
-    "no-duty-to-obey": {"value":-2,"rationale":"His first maxim of provisional morals was 'to obey the laws and customs of my country', adhering to the faith of his upbringing and the most moderate opinions generally adopted.","sources":["dm"]},
+    "no-duty-to-obey": {"value":-1,"sources":["dm"],"rationale":"His first maxim of a provisional code of morals was to obey the laws and customs of his country, held 'in the meantime' while he suspended judgement. The maxim is explicit but provisional and prudential, and it does not address moral duty, so it leans against the statement without settling it at -2."},
     "no-fault-divorce": {"value":null,"sources":[],"rationale":""},
     "no-fixed-category-of-women": {"value":null,"sources":[],"rationale":""},
     "no-foreign-bases": {"value":null,"sources":[],"rationale":""},
@@ -559,7 +559,7 @@
     "settler-state-colonial": {"value":null,"sources":[],"rationale":""},
     "sex-ed-in-schools": {"value":null,"sources":[],"rationale":""},
     "sex-socially-constructed": {"value":null,"sources":[],"rationale":""},
-    "shared-human-nature": {"value":2,"rationale":"He wrote that reason, 'that alone which constitutes us men, and distinguishes us from the brutes', is 'complete in each individual' and that differences of degree lie only among accidents, not the forms or natures of individuals of the same species.","sources":["dm"]},
+    "shared-human-nature": {"value":null,"sources":[],"rationale":""},
     "shared-marital-authority": {"value":null,"sources":[],"rationale":""},
     "shared-state-rival-peoples": {"value":null,"sources":[],"rationale":""},
     "shut-down-tax-havens": {"value":null,"sources":[],"rationale":""},
@@ -678,5 +678,15 @@
       "auditedAt": "2027-01-02"
     }
   ],
-  "summary": "René Descartes (1596–1650) was a French philosopher, mathematician and scientist. His published works say little directly about politics. The Discourse on the Method prefers gradual reform of established institutions to overturning states, and adopts as a provisional rule the obedience to the laws and customs of one's country. He regarded nonhuman animals as machines without mind, and his other statements on political and social questions are sparse."
+  "summary": "René Descartes (1596–1650) was a French philosopher, mathematician and scientist. His published works say little directly about politics. The Discourse on the Method prefers gradual reform of established institutions to overturning states, and adopts as a provisional rule the obedience to the laws and customs of one's country. He regarded nonhuman animals as machines without mind, and his other statements on political and social questions are sparse.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 10,
+      "changed": 3,
+      "nulled": 2
+    }
+  ]
 }
