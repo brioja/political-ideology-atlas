@@ -241,7 +241,7 @@
     "head-of-state-dissolves-parliament": {"value":null,"sources":[],"rationale":""},
     "hereditarian-race": {"value":null,"sources":[],"rationale":""},
     "heritable-defect-limits": {"value":null,"sources":[],"rationale":""},
-    "historical-land-claim": {"value":1,"rationale":"EVN: \"The historic Armenian lands of Nagorno Karabakh\". Minasyan: \"Azerbaijan’s ambitions towards Nagorno-Karabakh also lack historical foundations\". Both sources assert a historical basis for the Armenian claim, but it is one of several grounds, so +1.","sources":["s1","s2"]},
+    "historical-land-claim": {"value":null,"sources":[],"rationale":""},
     "history-own-civilization": {"value":null,"sources":[],"rationale":""},
     "history-predictable": {"value":null,"sources":[],"rationale":""},
     "holocaust-denial": {"value":null,"sources":[],"rationale":""},
@@ -351,7 +351,7 @@
     "national-mission": {"value":null,"sources":[],"rationale":""},
     "national-rebirth": {"value":null,"sources":[],"rationale":""},
     "national-resource-control": {"value":null,"sources":[],"rationale":""},
-    "national-self-determination": {"value":1,"rationale":"Minasyan: the 1988 decision was \"guided by the constitutional right of nations to self-determination\", and \"the self-determination of the people of Nagorno-Karabakh was carried out\" by the 1991 declaration of an independent republic. The source argues the right for this case, not as a general principle for every nation, so +1.","sources":["s2"]},
+    "national-self-determination": {"value":1,"sources":["s2"],"rationale":"The source invokes the constitutional right of nations to self-determination as the basis of the 1988 decision, and presents the 1991 declaration of an independent republic as the people's self-determination. The previous rationale said the source argues only for this case, which the quotes do not support as a reason for the value."},
     "national-transport-funding": {"value":null,"sources":[],"rationale":""},
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
     "natural-rulers": {"value":null,"sources":[],"rationale":""},
@@ -519,7 +519,7 @@
     "rich-countries-aid-poor": {"value":null,"sources":[],"rationale":""},
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
-    "right-to-secede": {"value":1,"rationale":"Minasyan: under USSR law \"the Armenians of Nagorno-Karabakh had the right to legally secede from Azerbaijan\". EVN: the NKAO legislature \"unanimously votes to secede from Azerbaijan and to rejoin Soviet Armenia\" (June 1988) and the Karabakh Armenians \"never abandoned its intent and desire to separate from Azerbaijan SSR\". The movement's central aim was transfer, so +1 for the general principle.","sources":["s1","s2"]},
+    "right-to-secede": {"value":1,"sources":["s2","s1"],"rationale":"A 1990 USSR law gave autonomous formations and majority national groups the right to decide their state-legal status, and the sources present that right as applying to Nagorno-Karabakh. The Nagorno-Karabakh legislature voted in June 1988 to secede from Azerbaijan. The previous rationale's step from the movement's aim of transfer to a general principle is not in the sources."},
     "rights-differ-by-race": {"value":null,"sources":[],"rationale":""},
     "rights-where-you-live": {"value":null,"sources":[],"rationale":""},
     "rule-by-example": {"value":null,"sources":[],"rationale":""},
@@ -666,6 +666,16 @@
       "title": "The Process of Proclamation of the Independence of the Republic of Nagorno-Karabakh (Artsakh)",
       "url": "https://arar.sci.am//Content/359519/57-84.pdf",
       "note": "Edik Minasyan, scholarly article on the movement's 1988 demands and the 1991 independence process"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 4,
+      "changed": 2,
+      "nulled": 1
     }
   ]
 }
