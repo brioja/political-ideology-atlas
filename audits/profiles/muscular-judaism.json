@@ -142,7 +142,7 @@
     "creationism-in-schools": {"value":null,"sources":[],"rationale":""},
     "criminalize-genocide-denial": {"value":null,"sources":[],"rationale":""},
     "criminalize-homosexuality": {"value":null,"sources":[],"rationale":""},
-    "culture-before-state": {"value":1,"rationale":"Presner describes Nordau's 1898 call for a new Jew \"corporeally strong and morally fit as the very presupposition of realizing the national goals of Zionism\", which puts the renewal of the people before the national project. Value +1 because the source ties the regeneration to the national goals without speaking to the state itself.","sources":["s1"]},
+    "culture-before-state": {"value":null,"sources":[],"rationale":""},
     "cultures-equal-different": {"value":null,"sources":[],"rationale":""},
     "customary-chiefs-lawmaking": {"value":null,"sources":[],"rationale":""},
     "customs-union": {"value":null,"sources":[],"rationale":""},
@@ -468,13 +468,13 @@
     "punish-blasphemy": {"value":null,"sources":[],"rationale":""},
     "purge-loanwords": {"value":null,"sources":[],"rationale":""},
     "race-based-immigration-restrictions": {"value":null,"sources":[],"rationale":""},
-    "race-social-construct": {"value":-1,"rationale":"Umland says Nordau \"viewed the world through a scientific lens using the category of race\", treating race as a real category rather than a social construct. Value -1 because the thesis does not discuss constructivism directly.","sources":["s3"]},
+    "race-social-construct": {"value":-1,"sources":["s3","s5"],"rationale":"Umland says Nordau viewed the world through a scientific lens using the category of race, and Nordau proclaims that Jews are a race, so both treat race as a real category with a scientific basis. Not stated as a direct thesis on constructivism, so -1."},
     "races-live-apart": {"value":null,"sources":[],"rationale":""},
     "racial-community-economic-control": {"value":null,"sources":[],"rationale":""},
     "racial-franchise": {"value":null,"sources":[],"rationale":""},
     "racial-group-interests": {"value":null,"sources":[],"rationale":""},
     "racial-oppression-before-sexism": {"value":null,"sources":[],"rationale":""},
-    "racial-pride": {"value":1,"rationale":"Nordau calls on Jews to declare openly and freely their stock: \"sich laut und frei zu ihrem Stamme bekennen.\" Value +1 because it is a call for open identification with one's own stock rather than a general doctrine of racial pride.","sources":["s5"]},
+    "racial-pride": {"value":1,"sources":["s5"],"rationale":"Nordau speaks of the 'noble pride' of wanting one's race restored to a respected place among the peoples, and praises the Bar Kochba club for openly acknowledging its tribe. These are passing remarks rather than a central doctrine, so +1."},
     "racial-segregation-law": {"value":null,"sources":[],"rationale":""},
     "racial-superiority": {"value":null,"sources":[],"rationale":""},
     "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
@@ -817,5 +817,15 @@
       ]
     }
   ],
-  "notes": "Statements searched: the 629-statement bank was read in full; searches of the saved texts were by theme and keyword (economy, liberty, society, world, ecology, technology, means, government, culture, globalism; keywords on war, work, heredity, physical education, assimilation, religion). Statements that the sources tie to the subject were answered (5 answers). The rest are left unanswered because the saved texts state no position on them, or the only position they state belongs to Zionism's general programme (the state, diaspora return, emigration), which the scope excludes. Not every statement was separately searched with passages. Key works are left empty: the 1898 speech and the 1900 essay 'Muskeljudentum' need two quotes each that name the work by its title, and the saved copies did not give two. The Nordau 1909 text is German OCR, so some quotes keep its OCR spellings. Zimmermann's chapter and Presner's full text were not available."
+  "notes": "Statements searched: the 629-statement bank was read in full; searches of the saved texts were by theme and keyword (economy, liberty, society, world, ecology, technology, means, government, culture, globalism; keywords on war, work, heredity, physical education, assimilation, religion). Statements that the sources tie to the subject were answered (5 answers). The rest are left unanswered because the saved texts state no position on them, or the only position they state belongs to Zionism's general programme (the state, diaspora return, emigration), which the scope excludes. Not every statement was separately searched with passages. Key works are left empty: the 1898 speech and the 1900 essay 'Muskeljudentum' need two quotes each that name the work by its title, and the saved copies did not give two. The Nordau 1909 text is German OCR, so some quotes keep its OCR spellings. Zimmermann's chapter and Presner's full text were not available.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 2,
+      "changed": 2,
+      "nulled": 1
+    }
+  ]
 }
