@@ -507,14 +507,14 @@
     "purge-loanwords": {"value":null,"sources":[],"rationale":""},
     "race-based-immigration-restrictions": {"value":null,"sources":[],"rationale":""},
     "race-social-construct": {"value":null,"sources":[],"rationale":""},
-    "races-live-apart": {"value":-1,"rationale":"The Encyclopedia of Alabama says he defended segregation in office and later \"recanted\", but the account does not speak to residential areas specifically, so the answer is weaker than -2.","sources":["s6"]},
+    "races-live-apart": {"value":null,"sources":[],"rationale":""},
     "racial-community-economic-control": {"value":null,"sources":[],"rationale":""},
     "racial-franchise": {"value":null,"sources":[],"rationale":""},
     "racial-group-interests": {"value":-1,"rationale":"In the 1992 interview he said \"We ought not to have racial politics because all the citizens of this country are citizens\", which rejects organising along racial lines for political ends.","sources":["s5"]},
     "racial-oppression-before-sexism": {"value":null,"sources":[],"rationale":""},
     "racial-pride": {"value":null,"sources":[],"rationale":""},
-    "racial-segregation-law": {"value":-1,"rationale":"His 1963 acts (the 'segregation forever' inaugural and the 11 June 1963 stand at the door of the University of Alabama) are superseded by his sustained later record: Britannica reports that 'in the 1980s Wallace renounced his segregationist ideology and sought reconciliation with civil rights leaders' and that in 1982 he won a new term as governor 'with substantial support from Black voters'. The later change is reported as conduct, not only as words, and is his mature position.","sources":["b1"],"auditor":"claude-sonnet-5-5"},
-    "racial-superiority": {"value":-1,"rationale":"In the 1992 interview he said of governors who called Black people \"inferior in mind\" that \"all those things aren't true\", which rejects the claim of racial inferiority without addressing inherent superiority in general.","sources":["s5"]},
+    "racial-segregation-law": {"value":-1,"sources":["b1"],"rationale":"Britannica reports that by the 1980s Wallace had renounced his segregationist views and sought reconciliation with civil rights leaders, and that he was elected governor in 1982 with substantial support from Black voters."},
+    "racial-superiority": {"value":-1,"sources":["s6"],"rationale":"The Encyclopedia of Alabama says Wallace renounced racism, after defending white supremacy in office; renouncing racism rejects the claim that some races are inherently superior."},
     "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
     "raise-minimum-wage": {"value":null,"sources":[],"rationale":""},
     "reason-over-faith": {"value":null,"sources":[],"rationale":""},
@@ -531,7 +531,7 @@
     "regional-resource-ownership": {"value":null,"sources":[],"rationale":""},
     "regional-revenue-retention": {"value":null,"sources":[],"rationale":""},
     "regulate-corporations": {"value":-1,"rationale":"The platform says business \"must be freed from the ever increasing intrusions of government\" while also promising to enforce laws that protect consumers and wage earners.","sources":["s3"]},
-    "rehabilitation": {"value":-1,"rationale":"The platform says the judiciary should be \"ever mindful of their primary duty and function of punishing the guilty and protecting the innocent\", and mentions rehabilitation only for juvenile offenders.","sources":["s3"]},
+    "rehabilitation": {"value":-1,"sources":["s3"],"rationale":"The platform says the judiciary's primary duty is punishing the guilty and protecting the innocent, and it mentions rehabilitation for juvenile offenders and in social welfare, not for prisons."},
     "reification": {"value":null,"sources":[],"rationale":""},
     "reinterpret-religion": {"value":null,"sources":[],"rationale":""},
     "religion-from-peoples-character": {"value":null,"sources":[],"rationale":""},
@@ -546,7 +546,7 @@
     "remove-indigenous-peoples": {"value":null,"sources":[],"rationale":""},
     "remove-other-ethnic-groups-from-country": {"value":null,"sources":[],"rationale":""},
     "rent-control": {"value":-1,"rationale":"The platform says it will \"repudiate and condemn any federal action regulating or controlling the sale or rental of private property\".","sources":["s3"]},
-    "replace-appointed-officials": {"value":2,"rationale":"The platform proposes that federal district judges \"face the electorate on his record at periodical intervals\", and that Supreme Court and appellate judges \"require re-confirmations of the office holder by the United States Senate at reasonable intervals\".","sources":["s3"]},
+    "replace-appointed-officials": {"value":1,"sources":["s3"],"rationale":"The platform proposes that federal district judges face the electorate at periodical intervals and that Supreme Court and appeals judges be reconfirmed by the Senate at intervals; it addresses judges only, not appointed officials generally."},
     "representatives-follow-instructions": {"value":null,"sources":[],"rationale":""},
     "representatives-worker-pay": {"value":null,"sources":[],"rationale":""},
     "reserved-seats-excluded-groups": {"value":null,"sources":[],"rationale":""},
@@ -653,7 +653,7 @@
     "term-limits": {"value":null,"sources":[],"rationale":""},
     "territorial-expansion": {"value":null,"sources":[],"rationale":""},
     "torture-always-illegal": {"value":null,"sources":[],"rationale":""},
-    "total-state": {"value":-1,"rationale":"The platform promises \"selective decreases in the lavish expenditures of our federal government\" and efficiency in government, which opposes a state that directs every area of life without saying so in terms.","sources":["s3"]},
+    "total-state": {"value":-2,"sources":["s3"],"rationale":"The platform says that federal control over the sale or rental of property 'will inevitably lead to a system alien to our concept of free government, where citizens are no longer able to make decisions for themselves'."},
     "totalitarianisms-equivalent": {"value":null,"sources":[],"rationale":""},
     "trade-labor-env-standards": {"value":null,"sources":[],"rationale":""},
     "trade-surplus": {"value":1,"rationale":"The platform calls for \"a vigorous export program\" and for the State and Agriculture Departments to develop new foreign markets for farm products.","sources":["s3"]},
@@ -718,5 +718,15 @@
       "auditedAt": "2027-01-02"
     }
   ],
-  "summary": "George Wallace was a Democrat who served as Governor of Alabama in three terms and ran for president in 1968 as the American Independent Party candidate. His early politics centred on defending racial segregation, including his 1963 stand at the University of Alabama, and his 1968 platform called for states' rights, local control of schools, law and order, free-enterprise economics, and a stronger military. In the 1980s and 1990s he renounced segregation and sought reconciliation with civil rights leaders."
+  "summary": "George Wallace was a Democrat who served as Governor of Alabama in three terms and ran for president in 1968 as the American Independent Party candidate. His early politics centred on defending racial segregation, including his 1963 stand at the University of Alabama, and his 1968 platform called for states' rights, local control of schools, law and order, free-enterprise economics, and a stronger military. In the 1980s and 1990s he renounced segregation and sought reconciliation with civil rights leaders.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 62,
+      "changed": 5,
+      "nulled": 1
+    }
+  ]
 }
