@@ -154,7 +154,7 @@
     "cultures-equal-different": {"value":null,"sources":[],"rationale":""},
     "customary-chiefs-lawmaking": {"value":null,"sources":[],"rationale":""},
     "customs-union": {"value":null,"sources":[],"rationale":""},
-    "cut-consumption-tax": {"value":-1,"rationale":"Molin (Skatter section, pp. 155–157, omsättningsskatten 1940s) records that Olivia Nordgren (SAP) asked exemptions for salt herring, meat, pork, work clothes, and children's clothes and shoes, and that the committee \"svarade helt kort att ytterligare undantag\" were not to be granted. The vote was \"Utskottsutlåtandet fick 153 röster och Olivia Nordgrens yrkande fick 41\"; the SAP group majority followed the committee, and Molin says the rejection was \"oförenligt med de socialpolitiska intressena\" (a minority of Social Democrats, including Nordgren, supported exemptions). Majority position against exemptions, so -1.","sources":["s2"]},
+    "cut-consumption-tax": {"value":0,"sources":["s2"],"rationale":"Split: the committee and the Social Democratic group majority voted against exemptions for salt herring, meat, pork and children's clothes (153 to 41), but the author calls that rejection incompatible with social-policy interests, and a minority of Social Democrats backed the exemptions."},
     "death-penalty": {"value":null,"sources":[],"rationale":""},
     "decent-living-guarantee": {"value":2,"rationale":"Hansson's 1928 speech names as the great task of democratic politics making the country the good citizens' home \"med tryggad existens för dem, som där bygga och bo\", a secure existence for all who live there. Quote: \"med tryggad existens för dem, som där bygga och bo\". Molin also lists a tax-free subsistence minimum among the programme aims (pp. 101-103).","sources":["s1"]},
     "decide-locally": {"value":null,"sources":[],"rationale":""},
@@ -209,7 +209,7 @@
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
     "equal-moral-worth": {"value":null,"sources":[],"rationale":""},
-    "equal-outcomes": {"value":1,"rationale":"Molin reports the folkhem aims of economic levelling ('ekonomisk utjämning') and a more even distribution of material assets (pp. 101-103), not an equality of outcomes as such. Quote: \"en ekonomisk utjämning skulle komma till stånd\".","sources":["s2"]},
+    "equal-outcomes": {"value":0,"sources":["s2","s1"],"rationale":"The sources aim at economic levelling through wages, taxation and socialisation, but the speech says it makes no demand merely to divide things equally; that is not an explicit aim of equal outcomes, so neither agree nor disagree."},
     "equal-parenting": {"value":null,"sources":[],"rationale":""},
     "ethnic-nation": {"value":null,"sources":[],"rationale":""},
     "ethnicity-statistics": {"value":null,"sources":[],"rationale":""},
@@ -714,6 +714,16 @@
       "title": "Victoria Martinez, 'Folkhemmet - how a revolutionary political idea changed Sweden for good' (The Local, 2018)",
       "url": "https://www.thelocal.se/20180705/folkhemmet-how-emigration-class-struggle-and-womens-rights-helped-create-the-peoples-home-of-sweden/",
       "note": "A general introduction to the concept and its 1928 speech."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 37,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
