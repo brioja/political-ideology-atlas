@@ -280,7 +280,7 @@
     "labor-aristocracy": {"value":null,"sources":[],"rationale":""},
     "labour-priority-over-capital": {"value":null,"sources":[],"rationale":""},
     "labour-theory-of-value": {"value":null,"sources":[],"rationale":""},
-    "land-redistribution": {"value":1,"rationale":"Kimball reports that the 1862 proclamation \"assaulted the principle of private landownership in the name of public ownership\" and demanded the peasants be freed \"with the land that they now cultivate\"; the source does not state the expropriation against owners' wishes outright, so +1.","sources":["s1"]},
+    "land-redistribution": {"value":1,"sources":["s1"],"rationale":"Kimball places the assault on private landownership in the 1861 proclamation 'To the Younger Generation', and the demand to free peasants with the land they cultivate in the July 1861 'What do the People Need?'; the plan also gives landowners yearly support from the treasury, so the transfer is compensated and the source doesn't say it is against owners' wishes. Agreement with the statement's transfer, +1."},
     "land-use-tenure": {"value":null,"sources":[],"rationale":""},
     "land-value-tax": {"value":null,"sources":[],"rationale":""},
     "language-defines-nation": {"value":null,"sources":[],"rationale":""},
@@ -554,7 +554,7 @@
     "socialized-care": {"value":null,"sources":[],"rationale":""},
     "socialized-markets": {"value":null,"sources":[],"rationale":""},
     "soldiers-refuse-war": {"value":null,"sources":[],"rationale":""},
-    "sovereign-above-law": {"value":-1,"rationale":"Kimball quotes the proclamation: \"the narod rules over the tsar,\" and the starosta \"is subordinate to the will of the people,\" which places rulers under popular authority rather than above it; the source does not address law as such, so -1.","sources":["s1"]},
+    "sovereign-above-law": {"value":-1,"sources":["s1"],"rationale":"Kimball quotes the 1861 proclamation's account of the free order, in which courts are just and treat everyone the same, and the narod rules over the tsar rather than the reverse; the ruler is placed under the people and under equal justice, against exemption from law, so -1."},
     "sovereign-debt-cancellation": {"value":null,"sources":[],"rationale":""},
     "soviet-state-capitalist": {"value":null,"sources":[],"rationale":""},
     "space-expansion": {"value":null,"sources":[],"rationale":""},
@@ -659,6 +659,16 @@
     {
       "title": "'Khomiakov, Aleksei', Encyclopedia of Religion",
       "url": "https://encyclopedia.com/environment/encyclopedias-almanacs-transcripts-and-maps/khomiakov-aleksei"
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 16,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
