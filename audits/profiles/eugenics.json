@@ -559,7 +559,7 @@
     "publish-international-agreements": {"value":null,"sources":[],"rationale":""},
     "punish-blasphemy": {"value":null,"sources":[],"rationale":""},
     "purge-loanwords": {"value":null,"sources":[],"rationale":""},
-    "race-based-immigration-restrictions": {"value":1,"rationale":"Britannica reports that eugenicists such as Laughlin used tabulations on immigrants from Italy, Greece and Eastern Europe to argue for restricting their entry, as one method of eugenic control of a country's stock.","sources":["s1"]},
+    "race-based-immigration-restrictions": {"value":2,"sources":["s12","s8"],"rationale":"The 1932 congress resolution calls for immigration laws that bar entry by race as biologically undesirable, and Kevles says the American program was enlarged to admit only pure Caucasians. Both state race-based restriction outright, so the draft's +1 on Britannica's national-origin tabulations was too weak."},
     "race-social-construct": {"value":-1,"rationale":"Eugenicists treated races and 'strains of blood' as biological stocks of differing suitability (Galton's own phrase in Britannica; Pearson on higher and lower races), which contradicts calling racial categories scientifically baseless.","sources":["s1","s3"]},
     "races-live-apart": {"value":null,"sources":[],"rationale":""},
     "racial-community-economic-control": {"value":null,"sources":[],"rationale":""},
@@ -903,6 +903,16 @@
           "where": "Kevles 1985, line 5400"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 15,
+      "changed": 1,
+      "nulled": 0
     }
   ]
 }
