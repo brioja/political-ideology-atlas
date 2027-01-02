@@ -101,7 +101,7 @@
     "ban-patents-on-life": {"value":null,"sources":[],"rationale":""},
     "ban-spanking": {"value":null,"sources":[],"rationale":""},
     "ban-weight-discrimination": {"value":null,"sources":[],"rationale":""},
-    "basic-income": {"value":1,"rationale":"Milner 1920 proposes that the payment \"would be paid to everybody, without conditions\" (s6, chapter on the Minimum Income). Pickard 1919 reports Milner's plan that every member should be \"entitled to a minimum subsistence allowance\" (s5). CREEI describes the universal allowance as \"unconditional, which means it is paid to everyone\" (s3) but only describes that form and concludes both forms would be difficult to implement in Quebec, so the modern sources take no advocacy stance. Set at +1.","sources":["s6","s5","s3"]},
+    "basic-income": {"value":0,"sources":["s6","s5","s3"],"rationale":"Milner proposes a minimum income paid to everybody without conditions, and Pickard a minimum subsistence allowance that every British subject should be entitled to. CREEI concludes that the universal allowance and negative income tax forms would be difficult to implement in Quebec, citing problems of equity and work incentives. The sources lean both ways, so 0."},
     "bound-labor": {"value":null,"sources":[],"rationale":""},
     "boycott-minority-shops": {"value":null,"sources":[],"rationale":""},
     "budget-needs-parliament": {"value":null,"sources":[],"rationale":""},
@@ -116,7 +116,7 @@
     "central-planning": {"value":null,"sources":[],"rationale":""},
     "change-traditions-that-no-longer-suit": {"value":null,"sources":[],"rationale":""},
     "character-from-environment": {"value":null,"sources":[],"rationale":""},
-    "charity-over-state-aid": {"value":-1,"rationale":"Pickard, writing for the State Bonus scheme, admits \"the hopeless failure of the Poor Law system and, indeed, of most private charities as well\" (s5, pp.18-21). He rejects both the charity and the Poor Law model, so he does not say private charity is better than state aid. Set at -1, since he calls most charity a failure.","sources":["s5"]},
+    "charity-over-state-aid": {"value":null,"sources":[],"rationale":""},
     "church-by-bishops": {"value":null,"sources":[],"rationale":""},
     "citizens-assembly": {"value":null,"sources":[],"rationale":""},
     "citizenship-by-descent": {"value":null,"sources":[],"rationale":""},
@@ -164,7 +164,7 @@
     "customs-union": {"value":null,"sources":[],"rationale":""},
     "cut-consumption-tax": {"value":null,"sources":[],"rationale":""},
     "death-penalty": {"value":null,"sources":[],"rationale":""},
-    "decent-living-guarantee": {"value":2,"rationale":"CREEI defines the subject as a state guarantee of income for all: \"A guaranteed minimum income is a system that offers a guarantee of resources for all\" (s3, section 2). The ILO scope note: \"Minimum income guaranteed by the state to all persons or families whose income falls below a certain fixed level\" (s1). The guarantee is the core of the subject, though the sources set a threshold rather than a \"decent\" standard.","sources":["s3","s1"]},
+    "decent-living-guarantee": {"value":1,"sources":["s3","s5"],"rationale":"The sources define the guarantee as an income of a certain level, which Pickard describes as sufficient for bare necessities; neither states a decent standard of living. The state guarantee agrees with the statement only in part."},
     "decide-locally": {"value":null,"sources":[],"rationale":""},
     "defeat-communism": {"value":null,"sources":[],"rationale":""},
     "defeat-own-government-war": {"value":null,"sources":[],"rationale":""},
@@ -674,7 +674,7 @@
     "women-property-inheritance": {"value":null,"sources":[],"rationale":""},
     "women-suffrage": {"value":null,"sources":[],"rationale":""},
     "work-centre-of-life": {"value":null,"sources":[],"rationale":""},
-    "work-for-welfare": {"value":-1,"rationale":"Milner's minimum income is paid \"without conditions\" (s6), and Pickard's bonus secures primal needs \"irrespective of work done\" (s5), so both oppose conditioning on work. The modern sources are mixed: the IMF notes means-tested schemes \"may be conditioned on working adults being available\" (s4) as a design option, not as advocacy. Set at -1.","sources":["s6","s5","s4"]},
+    "work-for-welfare": {"value":0,"sources":["s4","s5","s6"],"rationale":"The IMF recommends requiring beneficiaries to take part in job-search activities to strengthen work incentives, while Pickard's scheme secures primal needs irrespective of work done and Milner's amount is paid without conditions. The sources lean both ways, so 0."},
     "worker-farmer-alliance": {"value":null,"sources":[],"rationale":""},
     "worker-ownership": {"value":null,"sources":[],"rationale":""},
     "workers-anti-imperialist-capitalist-alliance": {"value":null,"sources":[],"rationale":""},
@@ -706,6 +706,16 @@
       "title": "Milner, Higher Production by a Bonus on National Output (1920)",
       "url": "https://archive.org/details/higherproduction00miln",
       "note": "A 1920 proposal for a minimum income for all, paid without conditions, as the universal early form."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 5,
+      "changed": 3,
+      "nulled": 1
     }
   ]
 }
