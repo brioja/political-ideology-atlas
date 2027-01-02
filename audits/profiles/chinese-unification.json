@@ -386,7 +386,7 @@
     "national-mission": {"value":null,"sources":[],"rationale":""},
     "national-rebirth": {"value":null,"sources":[],"rationale":""},
     "national-resource-control": {"value":null,"sources":[],"rationale":""},
-    "national-self-determination": {"value":-1,"rationale":"The 2000 white paper says of Taiwan: \"The issue of national self-determination, therefore, does not exist.\" It makes this argument about Taiwan's status, not as a general principle.","sources":["s8"]},
+    "national-self-determination": {"value":-1,"sources":["s8"],"rationale":"The 2000 white paper says the issue of national self-determination does not exist for Taiwan because it is neither a foreign colony nor under foreign occupation, tying the question to those conditions. The statement's unconditional right is disputed on that basis, so the value stays at -1."},
     "national-transport-funding": {"value":null,"sources":[],"rationale":""},
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
     "natural-rulers": {"value":null,"sources":[],"rationale":""},
@@ -718,6 +718,14 @@
       "reviewer": "claude-sonnet-5-5",
       "reviewedAt": "2026-11-23",
       "nulled": 98
+    },
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 9,
+      "changed": 1,
+      "nulled": 0
     }
   ],
   "scope": "The PRC position, and the goal of Beijing's supporters, that Taiwan and mainland China should be reunified into one Chinese state. Drawn from PRC white papers, laws and leaders' speeches since 1979 and from scholarship and analysis of that policy. Excludes Taiwanese independence and the status quo, the one-country-two-systems arrangements of Hong Kong and Macau as such, and Taiwanese parties' own reunification platforms unless a defining source ties them to this subject.",
