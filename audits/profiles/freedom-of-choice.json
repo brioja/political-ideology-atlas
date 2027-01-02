@@ -145,7 +145,7 @@
     "democracy-becomes-oligarchy": {"value":null,"sources":[],"rationale":""},
     "democracy-best": {"value":null,"sources":[],"rationale":""},
     "democracy-is-procedure": {"value":null,"sources":[],"rationale":""},
-    "democracy-needs-political-clash": {"value":1,"rationale":"Przeworski argues that democrats should value choice between distinct alternatives, and he cites Mill's view that \"free public discussion, a public confrontation of diverse views\" develops individuality. He does not make the claim about democracy in general.","sources":["s4"]},
+    "democracy-needs-political-clash": {"value":null,"sources":[],"rationale":""},
     "democratic-peace": {"value":null,"sources":[],"rationale":""},
     "dense-cities": {"value":null,"sources":[],"rationale":""},
     "destroy-worshipped-objects": {"value":null,"sources":[],"rationale":""},
@@ -362,7 +362,7 @@
     "nature-intrinsic-value": {"value":null,"sources":[],"rationale":""},
     "negative-income-tax": {"value":null,"sources":[],"rationale":""},
     "never-kill-self-defence": {"value":null,"sources":[],"rationale":""},
-    "night-watchman-state": {"value":1,"rationale":"The Sage entry backs a very minimal state whose only purposes are to protect against coercion and fraud. It names theft and fraud as well as violence, which goes beyond the statement's \"physical violence\", so the agreement is partial. Sage's text: \"whose only purposes are to protect citizens against acts of coercion\".","sources":["s1"]},
+    "night-watchman-state": {"value":-1,"sources":["s1"],"rationale":"The entry's minimal state has purposes beyond physical violence: protection against theft and fraud as well as murder and assault. The statement's limit to physical violence therefore runs against the entry, though the single-purpose minimal state is shared."},
     "no-bailouts": {"value":null,"sources":[],"rationale":""},
     "no-business-privileges": {"value":null,"sources":[],"rationale":""},
     "no-central-bank": {"value":null,"sources":[],"rationale":""},
@@ -681,6 +681,16 @@
       "title": "Stanford Encyclopedia of Philosophy, \"Positive and Negative Liberty\"",
       "url": "https://plato.stanford.edu/archives/win2023/entries/liberty-positive-negative/",
       "note": "Survey of the concept of liberty and its two main readings, useful background on the choice-based definition."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 12,
+      "changed": 1,
+      "nulled": 1
     }
   ]
 }
