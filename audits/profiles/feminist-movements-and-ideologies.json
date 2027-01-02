@@ -396,7 +396,7 @@
     "party-controls-media": {"value":null,"sources":[],"rationale":""},
     "party-discipline-binding": {"value":null,"sources":[],"rationale":""},
     "party-own-road": {"value":null,"sources":[],"rationale":""},
-    "patriarchy-structural": {"value":2,"rationale":"SAGE entry “Feminism” (s1): “Both liberal and radical feminists believe that patriarchy is the cause of inequality, but they disagree on how to deal with the problems caused by inequities.” DTIC thesis (s2, p. 13): “Radical feminists tended to focus on imbedded patriarchy and patriarchal structures as the sole force behind male domination.” Liberal feminists are said to locate the cause in “customary and legal constraints” on women’s access to the public sphere, which is also a systematic institutional account.","sources":["s1","s2"]},
+    "patriarchy-structural": {"value":2,"sources":["s1","s2"],"rationale":"Both strands hold that patriarchy causes inequality, the SAGE entry says. The thesis's radical-strand sentence on patriarchal structures as the sole force behind male domination is on p. 14 (not p. 13), and its liberal-strand sentence on customary and legal constraints is on p. 13."},
     "patriotic-education": {"value":null,"sources":[],"rationale":""},
     "patriotism-serves-workers": {"value":null,"sources":[],"rationale":""},
     "patriotism-virtue": {"value":null,"sources":[],"rationale":""},
@@ -482,7 +482,7 @@
     "reinterpret-religion": {"value":null,"sources":[],"rationale":""},
     "religion-from-peoples-character": {"value":null,"sources":[],"rationale":""},
     "religion-illusion": {"value":null,"sources":[],"rationale":""},
-    "religion-oppresses-women": {"value":0,"rationale":"DTIC thesis (s2, p. 2) leans both ways. It calls the view that “Islam is seen as one of the main factors in the subjugation of women in these countries” a “simplistic analysis” (against the claim), yet it also says that secular feminism in some instances “challenged the patriarchal structure of Islam itself” (for it). Two passages lean opposite ways, so the answer is 0.","sources":["s2"]},
+    "religion-oppresses-women": {"value":0,"sources":["s2"],"rationale":"The thesis calls the view that Islam is one of the main factors in women's subjugation a simplistic analysis (p. 1), and says secular feminists challenged the patriarchal structure of Islam itself (p. 2). The two passages lean opposite ways, so 0 stands and the page cites are corrected."},
     "religions-one-truth": {"value":null,"sources":[],"rationale":""},
     "religious-dress-in-state": {"value":-2,"rationale":"DTIC thesis (s2, p. 3): the French National Assembly’s 2004 law banning “conspicuous religious symbols” is described as decisions “eerily similar” to forced unveiling, and the thesis concludes: “In all of these cases women are not given the choice to be active participants in their fate.” The thesis opposes such state bans.","sources":["s2"]},
     "religious-equal-recognition": {"value":null,"sources":[],"rationale":""},
@@ -679,5 +679,15 @@
       "note": "Open-textbook typology of liberal, socialist and radical feminism."
     }
   ],
-  "notes": "Checked: the SEP Feminist Political Philosophy, SEP Feminist Philosophy, kpu 14.3, Britannica feminism topic, SAGE 'Feminism: Schools of Thought' and SAGE 'Feminist Movements' pages do not name the subject or an alias, so they are not defining sources and are not used for answers. The DTIC thesis is read for the statements it addresses; its normative content concerns Middle Eastern women. Sex work and other statements answered null because the sources record organisations' demands or reforms, not the subject's position."
+  "notes": "Checked: the SEP Feminist Political Philosophy, SEP Feminist Philosophy, kpu 14.3, Britannica feminism topic, SAGE 'Feminism: Schools of Thought' and SAGE 'Feminist Movements' pages do not name the subject or an alias, so they are not defining sources and are not used for answers. The DTIC thesis is read for the statements it addresses; its normative content concerns Middle Eastern women. Sex work and other statements answered null because the sources record organisations' demands or reforms, not the subject's position.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 3,
+      "changed": 2,
+      "nulled": 0
+    }
+  ]
 }
