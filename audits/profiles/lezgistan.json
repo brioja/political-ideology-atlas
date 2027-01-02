@@ -115,7 +115,7 @@
     "classless-society": {"value":null,"sources":[],"rationale":""},
     "clerical-rule": {"value":null,"sources":[],"rationale":""},
     "close-ties-china": {"value":null,"sources":[],"rationale":""},
-    "co-ethnic-territorial-claim": {"value":1,"rationale":"Sadval \"campaigned for the redrawing of the Russian-Azerbaijani border to allow for the creation of a single Lezgin state encompassing areas in Russia and Azerbaijan\" (s4) and made \"previous territorial claims on Azerbaijan\" (s6). The sources describe a movement rather than a state, so this is a partial fit: the movement claimed land across the border where its people live.","sources":["s4","s6"]},
+    "co-ethnic-territorial-claim": {"value":0,"sources":["s3","s6"],"rationale":"The movement and the 2008 conference it is linked to advocated territorial claims on Lezgin-populated areas of northern Azerbaijan (s3), but the 1998 congress did not repeat its previous territorial claims on Azerbaijan (s6). The claims are a movement's, not a state's, and the record is split, so 0 replaces agree."},
     "collective-bargaining": {"value":null,"sources":[],"rationale":""},
     "collective-defense": {"value":null,"sources":[],"rationale":""},
     "collective-farming": {"value":null,"sources":[],"rationale":""},
@@ -302,7 +302,7 @@
     "keep-colonial-borders": {"value":null,"sources":[],"rationale":""},
     "keep-nuclear-weapons": {"value":null,"sources":[],"rationale":""},
     "keep-public-institutions-small": {"value":null,"sources":[],"rationale":""},
-    "kin-peoples-union": {"value":0,"rationale":"Sadval \"seeks to create an independent Lezginistan or at least a unified Lezginistan within Daghestan\" (s2), and campaigned for a \"single Lezgin state encompassing areas in Russia and Azerbaijan\" (s4). At the 1998 congress delegates \"did not, as they have done in the past, demand the creation of a Lezginistan republic\" (s6), so the record is split.","sources":["s2","s4","s6"]},
+    "kin-peoples-union": {"value":null,"sources":[],"rationale":""},
     "labor-aristocracy": {"value":null,"sources":[],"rationale":""},
     "labour-priority-over-capital": {"value":null,"sources":[],"rationale":""},
     "labour-theory-of-value": {"value":null,"sources":[],"rationale":""},
@@ -347,7 +347,7 @@
     "minority-assimilation": {"value":null,"sources":[],"rationale":""},
     "minority-conspiracy": {"value":null,"sources":[],"rationale":""},
     "minority-language-support": {"value":null,"sources":[],"rationale":""},
-    "minority-territorial-autonomy": {"value":1,"rationale":"Lezgins \"form a local majority\" in the Kusari district of Azerbaijan (s4), where Lezgin grievances include \"the absence of internal autonomy\" (s4), and the movement's demands \"have varied from independence to autonomy to other cross-border issues\" (s4). The 1998 congress asked for national-cultural rather than territorial autonomy, so this is a mild agreement.","sources":["s4"]},
+    "minority-territorial-autonomy": {"value":0,"sources":["s2","s6"],"rationale":"Sadval's stated fallback was a unified Lezginistan within Daghestan (s2), but at the 1998 congress the movement did not demand a Lezginistan republic and called for national-cultural autonomy while remaining part of Dagestan (s6). The movement's own record leans both ways, so this is a split (0), not agreement."},
     "minority-veto": {"value":null,"sources":[],"rationale":""},
     "mixed-constitution": {"value":null,"sources":[],"rationale":""},
     "mixed-public-service-providers": {"value":null,"sources":[],"rationale":""},
@@ -691,5 +691,15 @@
     }
   ],
   "keyFigures": [],
-  "keyWorks": []
+  "keyWorks": [],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 5,
+      "changed": 2,
+      "nulled": 1
+    }
+  ]
 }
