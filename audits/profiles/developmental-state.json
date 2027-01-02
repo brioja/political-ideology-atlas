@@ -223,7 +223,7 @@
     "foreign-partition-plot": {"value":null,"sources":[],"rationale":""},
     "foreign-policy-non-interference": {"value":null,"sources":[],"rationale":""},
     "foreign-residents-local-vote": {"value":null,"sources":[],"rationale":""},
-    "foreign-takeover-block": {"value":1,"rationale":"The China study's account of the pilot agency's tools lists \"foreign investment screening, foreign technology licensing\" among the developmental states' policy instruments, which is the closest the sources come to blocking foreign purchases in strategic industries.","sources":["s3"]},
+    "foreign-takeover-block": {"value":1,"sources":["s3"],"rationale":"The China study says postwar Japan aimed to restrict foreign investment and kept foreign ownership rights apart from the foreign money and technology it needed, so the state restricted foreign ownership of domestic firms; the study does not name takeovers in strategic industries specifically."},
     "former-empire-equal-treatment": {"value":null,"sources":[],"rationale":""},
     "four-day-week": {"value":null,"sources":[],"rationale":""},
     "free-basic-services-for-all": {"value":null,"sources":[],"rationale":""},
@@ -388,7 +388,7 @@
     "noblesse-oblige": {"value":null,"sources":[],"rationale":""},
     "nonpartisan-head-of-state": {"value":null,"sources":[],"rationale":""},
     "occupational-licensing": {"value":null,"sources":[],"rationale":""},
-    "office-by-exam": {"value":1,"rationale":"The China study says bureaucratic effectiveness depends on \"through meritocratic recruitment\", and it describes Taiwan's civil service as one where \"Bureaucrats recruited according to meritocratic\" criteria, though it does not name competitive examinations.","sources":["s3"]},
+    "office-by-exam": {"value":1,"sources":["s3"],"rationale":"The China study says Taiwan's economic bureaucracy required passing a highly competitive examination for recruitment, and it describes China's civil service regulations as relying on scores in civil service examinations to recruit candidates."},
     "offices-by-lottery": {"value":null,"sources":[],"rationale":""},
     "one-party-rule": {"value":null,"sources":[],"rationale":""},
     "one-spouse-at-a-time": {"value":null,"sources":[],"rationale":""},
@@ -703,6 +703,16 @@
       "title": "Arab Development Challenges Report 2011: Towards the Developmental State in the Arab Region",
       "url": "https://archive.org/details/micro_IA40706431_0088",
       "note": "UNDP report that argues for the developmental state as a model for the Arab region."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 23,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
