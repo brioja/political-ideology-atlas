@@ -117,7 +117,7 @@
     "criminalize-genocide-denial": {"value":null,"sources":[],"rationale":""},
     "criminalize-homosexuality": {"value":null,"sources":[],"rationale":""},
     "culture-before-state": {"value":null,"sources":[],"rationale":""},
-    "cultures-equal-different": {"value":-2,"rationale":"The report, as s5 describes it, placed peoples in \"a fixed hierarchy of peoples and races\" with the Japanese as leading people, and treated minzoku as \"the broader, more culturally influenced perception of a race as a people or nationality\", which rejects equal standing among cultures.","sources":["s5"]},
+    "cultures-equal-different": {"value":-2,"sources":["s5"],"rationale":"Dower's account says the report cast the Japanese as the leading race in Asia and implicitly the world, within a premise of a fixed hierarchy of peoples and races; its minzoku is a culturally influenced notion of a people. A ranking of peoples with one leading rejects equal standing among cultures."},
     "customary-chiefs-lawmaking": {"value":null,"sources":[],"rationale":""},
     "customs-union": {"value":null,"sources":[],"rationale":""},
     "cut-consumption-tax": {"value":null,"sources":[],"rationale":""},
@@ -167,7 +167,7 @@
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
     "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
-    "end-colonial-rule": {"value":-1,"rationale":"The report, as s5 describes it, assigned the Japanese to \"preside over a fixed hierarchy of peoples and races\", which leans against peoples governing themselves; s5 does not address self-government directly, so the answer is a lean, not a strong stance.","sources":["s5"]},
+    "end-colonial-rule": {"value":null,"sources":[],"rationale":""},
     "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
     "end-racial-preferences": {"value":null,"sources":[],"rationale":""},
     "entrenched-bill-of-rights": {"value":null,"sources":[],"rationale":""},
@@ -230,7 +230,7 @@
     "harm-principle": {"value":null,"sources":[],"rationale":""},
     "head-commands-forces": {"value":null,"sources":[],"rationale":""},
     "head-of-state-dissolves-parliament": {"value":null,"sources":[],"rationale":""},
-    "hereditarian-race": {"value":0,"rationale":"Two passages in the same account lean opposite ways: Dower's text says \"Although \"blood\" was undeniably important\", while also saying \"strictly biological considerations tended to receive peripheral attention from the report's writers\"; so the source leans neither way.","sources":["s5"]},
+    "hereditarian-race": {"value":null,"sources":[],"rationale":""},
     "heritable-defect-limits": {"value":null,"sources":[],"rationale":""},
     "historical-land-claim": {"value":null,"sources":[],"rationale":""},
     "history-own-civilization": {"value":null,"sources":[],"rationale":""},
@@ -448,9 +448,9 @@
     "racial-franchise": {"value":null,"sources":[],"rationale":""},
     "racial-group-interests": {"value":null,"sources":[],"rationale":""},
     "racial-oppression-before-sexism": {"value":null,"sources":[],"rationale":""},
-    "racial-pride": {"value":1,"rationale":"Dower's account, reproduced in the Yosha Bunko review (s5), says the secret study \"expatiated upon the destiny of the Japanese as the\" leading race in Asia and implicitly the world. Read as pride in one's own race, a lean toward yes, value 1; the source does not state the position in those words.","sources":["s5"]},
+    "racial-pride": {"value":null,"sources":[],"rationale":""},
     "racial-segregation-law": {"value":null,"sources":[],"rationale":""},
-    "racial-superiority": {"value":2,"rationale":"Dower's account of the report, reproduced in the Yosha Bunko review (s5), says that \"the Japanese were destined to preside over a fixed hierarchy of peoples and races\" and that the study expatiated on the destiny of the Japanese as the \"leading race\" in Asia and implicitly the world.","sources":["s5"]},
+    "racial-superiority": {"value":2,"sources":["s5"],"rationale":"Dower's account says the secret 1942-43 study expatiated on the Japanese destiny as the leading race in Asia and implicitly the world, and that the Co-Prosperity Sphere would maintain that superiority eternally. The fixed hierarchy of peoples and races is the sphere's operative premise, which the study elaborates."},
     "racism-not-main-obstacle": {"value":null,"sources":[],"rationale":""},
     "raise-minimum-wage": {"value":null,"sources":[],"rationale":""},
     "reason-over-faith": {"value":null,"sources":[],"rationale":""},
@@ -728,6 +728,16 @@
           "how": "searched; only listings, no text of the report's content"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 0,
+      "changed": 2,
+      "nulled": 3
     }
   ]
 }
