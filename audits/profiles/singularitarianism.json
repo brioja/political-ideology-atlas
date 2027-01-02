@@ -53,7 +53,7 @@
     "abolish-rental-housing": {"value":null,"sources":[],"rationale":""},
     "abolish-wage-labour": {"value":null,"sources":[],"rationale":""},
     "abortion-legal": {"value":null,"sources":[],"rationale":""},
-    "accelerate-technology": {"value":2,"rationale":"Yudkowsky's principles say \"humanity's best chance of navigating to survival lies in creating the Singularity as fast as possible\", and they favour \"accelerating AI research to beat the 'deadline' of nanotechnology development\". They also say \"Sometimes, the dream of superintelligence can override the 'dream of humanity' - 'life as we know it', 'the way things are'\".","sources":["s1"]},
+    "accelerate-technology": {"value":0,"sources":["s1","s6"],"rationale":"Yudkowsky writes that humanity's best chance lies in creating the Singularity as fast as possible, but Wood's principles include halting development if principles are not upheld and consolidating progress via legal frameworks, so the subject's sources disagree on whether to accelerate."},
     "ageing-research-funding": {"value":null,"sources":[],"rationale":""},
     "algorithmic-government": {"value":-2,"rationale":"Wood's Singularity Principles include \"Maintain human oversight\" among the principles for responsible development of AI, and say the full solution \"needs, critically, to include aspects of organisational design, economic incentives, legal frameworks, and political oversight\". That opposes giving AI systems final authority over decisions.","sources":["s6"]},
     "alienated-labor": {"value":null,"sources":[],"rationale":""},
@@ -609,7 +609,7 @@
     "tax-inheritance": {"value":null,"sources":[],"rationale":""},
     "tax-the-wealthy": {"value":null,"sources":[],"rationale":""},
     "taxation-theft": {"value":null,"sources":[],"rationale":""},
-    "tech-solves-problems": {"value":2,"rationale":"Yudkowsky's Apotheosis principle describes the Singularity as \"solving, quite literally, all the problems of the world\". Kurzweil writes \"The Singularity will allow us to overcome age-old human problems and vastly amplify human creativity.\"","sources":["s1","s3"]},
+    "tech-solves-problems": {"value":2,"sources":["s1","s3"],"rationale":"Kurzweil states that the Singularity will allow us to overcome age-old human problems. Yudkowsky says he likes to think of himself as on track to solve, quite literally, all the problems of the world, while accepting that this future may be unattainable; the quote is his own aspiration, not a description of the Singularity."},
     "tech-with-ancestral-values": {"value":null,"sources":[],"rationale":""},
     "technology-design-reflects-political-interests": {"value":null,"sources":[],"rationale":""},
     "term-limits": {"value":null,"sources":[],"rationale":""},
@@ -712,6 +712,16 @@
       "title": "Singularitarianism (LessWrong wiki)",
       "url": "https://www.lesswrong.com/tag/singularitarianism",
       "note": "A short account of the term's history, from Mark Plus to Yudkowsky and Kurzweil."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 1,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
