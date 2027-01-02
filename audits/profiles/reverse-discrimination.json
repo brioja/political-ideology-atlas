@@ -177,12 +177,12 @@
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
     "end-colonial-rule": {"value":null,"sources":[],"rationale":""},
     "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
-    "end-racial-preferences": {"value":0,"rationale":"A split within Fullinwider and between sources: the SEP quotes Cohen that \"all racial classifications are invidious\" and the critics' principle against preferences, while Fullinwider concludes that \"the utilitarian argument does not successfully establish a principled prohibition against all racial preferences\" (s1 line 11669), yet that such practices \"may still be morally undesirable\" (preface, s1 line 61).","sources":["s1","s2"]},
+    "end-racial-preferences": {"value":0,"sources":["s2","s1"],"rationale":"The split stands at 0, but the morally undesirable passage is in the book's ABSTRACT (s1 line 61), not a preface. The SEP reports Cohen's principle that all racial classifications are invidious, while Fullinwider concludes that the utilitarian argument does not establish a principled prohibition against all racial preferences, though such practices may still be morally undesirable."},
     "entrenched-bill-of-rights": {"value":null,"sources":[],"rationale":""},
     "enumerated-powers-only": {"value":null,"sources":[],"rationale":""},
     "environment-over-liberty": {"value":null,"sources":[],"rationale":""},
     "equal-conscription": {"value":null,"sources":[],"rationale":""},
-    "equal-moral-worth": {"value":0,"rationale":"Two passages lean opposite: the SEP quotes Cohen and Sterba that \"All members of humankind are equally\" entitled to equal respect under the laws, while Fullinwider concludes that \"basic moral equality, understood comparatively, does not forbid all uses of race without qualification\" (\"Moral and Constitutional Equality\" chapter, s1 line 11268).","sources":["s1","s2"]},
+    "equal-moral-worth": {"value":1,"sources":["s1","s2"],"rationale":"Fullinwider states that all persons ought to be equal before the law, and the SEP quotes Cohen and Sterba that all are entitled to equal respect from the community and its laws. His passage that basic moral equality does not forbid all uses of race concerns moral equality and the use of race, not the equal legal rights the statement asks about, so it does not lean the other way on this question."},
     "equal-outcomes": {"value":null,"sources":[],"rationale":""},
     "equal-parenting": {"value":null,"sources":[],"rationale":""},
     "ethnic-nation": {"value":null,"sources":[],"rationale":""},
@@ -693,6 +693,16 @@
       "title": "Reverse discrimination (Wiktionary)",
       "url": "https://en.wiktionary.org/wiki/reverse_discrimination",
       "note": "Dictionary definition: discrimination against members of a historically dominant group, often arising from affirmative action or equity policies."
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 3,
+      "changed": 2,
+      "nulled": 0
     }
   ]
 }
