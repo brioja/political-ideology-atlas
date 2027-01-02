@@ -251,7 +251,7 @@
     "hereditarian-race": {"value":null,"sources":[],"rationale":""},
     "heritable-defect-limits": {"value":null,"sources":[],"rationale":""},
     "historical-land-claim": {"value":null,"sources":[],"rationale":""},
-    "history-own-civilization": {"value":-2,"rationale":"Sharma (s3) says the colonial education aimed \"to feed Indian minds with stories of England’s greatness and “mission” in\" the world, i.e. history centred on the colonising nation rather than the student's own. The defining sources put the curriculum on the coloniser's history, which is the reverse of this statement.","sources":["s3"]},
+    "history-own-civilization": {"value":-1,"sources":["s3"],"rationale":"The source states that colonial education aimed to feed Indian minds with stories of England's greatness and that the Minute was dismissive of Indian history. These passages concern English-medium education in general rather than school history lessons, so the lean is -1, not -2."},
     "history-predictable": {"value":null,"sources":[],"rationale":""},
     "holocaust-denial": {"value":null,"sources":[],"rationale":""},
     "homeland-cultural-centre": {"value":null,"sources":[],"rationale":""},
@@ -735,6 +735,16 @@
           "where": "essay text, line 116"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 6,
+      "changed": 1,
+      "nulled": 0
     }
   ]
 }
