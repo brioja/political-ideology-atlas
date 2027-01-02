@@ -134,7 +134,7 @@
     "character-from-environment": {"value":null,"sources":[],"rationale":""},
     "charity-over-state-aid": {"value":null,"sources":[],"rationale":""},
     "church-by-bishops": {"value":null,"sources":[],"rationale":""},
-    "citizens-assembly": {"value":1,"rationale":"The eprints article (s3) says: \"By involving ordinary citizens in the deliberative process, citizens' assemblies enhance democratic legitimacy and promote informed decision-making.\" The source does not address random selection or decisions on major public questions, so +1.","sources":["s3"]},
+    "citizens-assembly": {"value":null,"sources":[],"rationale":""},
     "citizenship-by-descent": {"value":null,"sources":[],"rationale":""},
     "civil-disobedience-accept-penalty": {"value":null,"sources":[],"rationale":""},
     "civil-marriage": {"value":null,"sources":[],"rationale":""},
@@ -225,7 +225,7 @@
     "emergency-suspend-protections": {"value":null,"sources":[],"rationale":""},
     "empower-international-orgs": {"value":null,"sources":[],"rationale":""},
     "encourage-eccentricity": {"value":null,"sources":[],"rationale":""},
-    "end-colonial-rule": {"value":1,"rationale":"The Nature primer's glossary (s1) defines decolonization as a call \"to re-power indigenous groups and to construct alternative relationships between peoples and knowledges that liberate knowers and doers from colonial extraction and centralization of power.\" This supports self-government for colonised peoples in spirit, but speaks of indigenous groups rather than colonised peoples generally, so +1.","sources":["s1"]},
+    "end-colonial-rule": {"value":null,"sources":[],"rationale":""},
     "end-foreign-alliances": {"value":null,"sources":[],"rationale":""},
     "end-racial-preferences": {"value":null,"sources":[],"rationale":""},
     "entrenched-bill-of-rights": {"value":null,"sources":[],"rationale":""},
@@ -244,7 +244,7 @@
     "exit-over-voice": {"value":null,"sources":[],"rationale":""},
     "expand-fossil-fuels": {"value":null,"sources":[],"rationale":""},
     "expand-nuclear": {"value":null,"sources":[],"rationale":""},
-    "experts-over-public": {"value":-1,"rationale":"The sources oppose expert-driven knowledge. s3: \"In traditional research paradigms, knowledge is often produced by experts and imposed on communities.\" s7: \"Participation has been seen as a means to overcome professional dominance.\" They address research and professional dominance rather than policy, so the value is only -1.","sources":["s3","s7"]},
+    "experts-over-public": {"value":null,"sources":[],"rationale":""},
     "extrajudicial-killing": {"value":null,"sources":[],"rationale":""},
     "family-wage": {"value":null,"sources":[],"rationale":""},
     "farm-price-support": {"value":null,"sources":[],"rationale":""},
@@ -466,7 +466,7 @@
     "population-causes-poverty": {"value":null,"sources":[],"rationale":""},
     "population-transfer": {"value":null,"sources":[],"rationale":""},
     "positive-liberty": {"value":null,"sources":[],"rationale":""},
-    "power-shapes-accepted-knowledge": {"value":1,"rationale":"Baum et al. (s7) say PAR \"reflects questioning about the nature of knowledge and the extent to which knowledge can represent the interests of the powerful and serve to reinforce their positions in society.\" The primer's glossary (s1) defines power relations as \"allowing some to advance their perspectives and interests more than others\" and epistemic injustice as concerning \"whose knowledge counts and which knowledge is deemed valid or not.\" These frame knowledge and power together, but they do not state that those in power substantially shape what society accepts, so +1.","sources":["s7","s1"]},
+    "power-shapes-accepted-knowledge": {"value":1,"sources":["s7"],"rationale":"Baum et al. say PAR questions the extent to which knowledge can represent the interests of the powerful and reinforce their positions, and that PAR challenges the knowledge control established by mainstream research. This leans toward power shaping accepted knowledge; the glossary passages cited before define terms and do not take a side."},
     "power-sharing-divided-societies": {"value":null,"sources":[],"rationale":""},
     "precautionary-principle": {"value":null,"sources":[],"rationale":""},
     "premarital-sex": {"value":null,"sources":[],"rationale":""},
@@ -578,7 +578,7 @@
     "sacred-ruler": {"value":null,"sources":[],"rationale":""},
     "sacrifice-heritage": {"value":null,"sources":[],"rationale":""},
     "same-sex-marriage": {"value":null,"sources":[],"rationale":""},
-    "say-in-proportion-to-effect": {"value":1,"rationale":"The eprints article (s3) says PAR \"can help address social inequalities and injustices by ensuring that marginalised groups have a say in decisions that impact them.\" This supports a say for those affected; it does not address proportionality, so +1.","sources":["s3"]},
+    "say-in-proportion-to-effect": {"value":null,"sources":[],"rationale":""},
     "school-vouchers": {"value":null,"sources":[],"rationale":""},
     "scripture-inerrant": {"value":null,"sources":[],"rationale":""},
     "scripture-judged-by-women": {"value":null,"sources":[],"rationale":""},
@@ -819,5 +819,15 @@
       ]
     }
   ],
-  "notes": "Searched by topic clusters, not statement by statement: PAR definitions, democracy, power and knowledge, expertise and technocracy, citizens' assemblies, affected people, equality, race, colonialism, decentralisation, governance (assemblies, consensus, representation), economic and property themes, violence, religion, technology, aid and debt, freedom, ecology. Answered only where a defining source states a position (seven statements). The defining sources are silent on most other statements, and those are left unanswered. The Fagor book is a single cooperative case, used only for its PAR method, not for workplace governance statements. The eprints article's Frankfurt School passages were checked for the hegemony statement and do not endorse it. Action and Knowledge is named in sources only by its title; no copy was found, so it is not a key work here."
+  "notes": "Searched by topic clusters, not statement by statement: PAR definitions, democracy, power and knowledge, expertise and technocracy, citizens' assemblies, affected people, equality, race, colonialism, decentralisation, governance (assemblies, consensus, representation), economic and property themes, violence, religion, technology, aid and debt, freedom, ecology. Answered only where a defining source states a position (seven statements). The defining sources are silent on most other statements, and those are left unanswered. The Fagor book is a single cooperative case, used only for its PAR method, not for workplace governance statements. The eprints article's Frankfurt School passages were checked for the hegemony statement and do not endorse it. Action and Knowledge is named in sources only by its title; no copy was found, so it is not a key work here.",
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 2,
+      "changed": 1,
+      "nulled": 4
+    }
+  ]
 }
