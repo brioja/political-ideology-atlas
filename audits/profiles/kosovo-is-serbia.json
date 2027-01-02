@@ -245,7 +245,7 @@
     "financial-transactions-tax": {"value":null,"sources":[],"rationale":""},
     "fiscal-rules-binding": {"value":null,"sources":[],"rationale":""},
     "flat-income-tax": {"value":null,"sources":[],"rationale":""},
-    "force-to-prevent-secession": {"value":-1,"rationale":"Čolović writes that the Kosovo myth can manifest itself as \"political and diplomatic struggle to keep Kosovo as part of Serbia, instead of waging a new war\", and the Serbian government's campaign describes its policy as \"the policy of a peaceful means to reaching a compromise agreement concerning the future status of Kosovo-Metohija\".","sources":["s1","s3"]},
+    "force-to-prevent-secession": {"value":0,"sources":["s8","s1"],"rationale":"Two passages lean opposite ways. One describes the Kosovo pledge as rearticulated in current political practice as a vow to fight for Kosovo with whatever means necessary; the other describes the Kosovo-is-Serbia struggle as diplomatic and political rather than waging a new war. A documented split, so 0."},
     "force-without-un": {"value":null,"sources":[],"rationale":""},
     "foreign-land-ownership": {"value":null,"sources":[],"rationale":""},
     "foreign-partition-plot": {"value":null,"sources":[],"rationale":""},
@@ -282,7 +282,7 @@
     "head-of-state-dissolves-parliament": {"value":null,"sources":[],"rationale":""},
     "hereditarian-race": {"value":null,"sources":[],"rationale":""},
     "heritable-defect-limits": {"value":null,"sources":[],"rationale":""},
-    "historical-land-claim": {"value":1,"rationale":"Vulović describes Kosovo as \"considered to be the origin of the medieval Serbian state\" on which the claim rests; Čolović says the Kosovo Covenant is used \"to accommodate various political ideas and actions\" as the \"spiritual and historical path of the Serbian people\"; Klaić describes \"the proclamation of Kosovo as eternal Serbian land\"; Malcolm reports the slogan's claim that Kosovo was the Serbs' \"cradle\", which he calls untrue.","sources":["s8","s1","s6","s2"]},
+    "historical-land-claim": {"value":1,"sources":["s8","s6"],"rationale":"The Kosovo discourse in Serbian politics is described as including a historic right to the territory, with the territory constituted as eternally Serbian even without direct sovereign control. An eyewitness report also describes the proclamation of Kosovo as eternal Serbian land. The earlier passages cited (on accommodating political ideas and on the cradle claim being untrue) do not address whether historical ties give a stronger claim."},
     "history-own-civilization": {"value":null,"sources":[],"rationale":""},
     "history-predictable": {"value":null,"sources":[],"rationale":""},
     "holocaust-denial": {"value":null,"sources":[],"rationale":""},
@@ -392,7 +392,7 @@
     "national-mission": {"value":null,"sources":[],"rationale":""},
     "national-rebirth": {"value":null,"sources":[],"rationale":""},
     "national-resource-control": {"value":null,"sources":[],"rationale":""},
-    "national-self-determination": {"value":-1,"rationale":"The Serbian government's campaign opposes the recognition of \"so-called independent Kosovo\" as a violation of international law, so it rejects a state for the Kosovo Albanians, without stating a general view of the principle.","sources":["s3"]},
+    "national-self-determination": {"value":-1,"sources":["s3"],"rationale":"The Serbian government's 2008 campaign statement describes a principled policy of preserving state sovereignty and territorial integrity, and opposes recognition of Kosovo's independence. Read as a general principle, this leans against a people's right to a state of its own, though the source does not discuss self-determination as such."},
     "national-transport-funding": {"value":null,"sources":[],"rationale":""},
     "native-born-offices": {"value":null,"sources":[],"rationale":""},
     "natural-rulers": {"value":null,"sources":[],"rationale":""},
@@ -560,7 +560,7 @@
     "rich-countries-aid-poor": {"value":null,"sources":[],"rationale":""},
     "rich-first": {"value":null,"sources":[],"rationale":""},
     "right-to-buy-council-homes": {"value":null,"sources":[],"rationale":""},
-    "right-to-secede": {"value":-1,"rationale":"The Serbian government's campaign states its opposition to \"the recognition of so-called independent Kosovo\" and its \"principled policy of preserving state sovereignty and territorial integrity\"; the sources oppose Kosovo's secession but do not state a general view on regions' right to secede.","sources":["s3"]},
+    "right-to-secede": {"value":-1,"sources":["s3"],"rationale":"The Serbian government's 2008 campaign statement describes a principled policy of preserving state sovereignty and territorial integrity, and opposes recognition of Kosovo's independence as a violation of international law. That general principle leans against a region's right to secede; it is not limited to a statement about Kosovo alone."},
     "rights-differ-by-race": {"value":null,"sources":[],"rationale":""},
     "rights-where-you-live": {"value":null,"sources":[],"rationale":""},
     "rule-by-example": {"value":null,"sources":[],"rationale":""},
@@ -730,6 +730,16 @@
           "how": "searched for 'Kosovo is Serbia|Kosovo je Srbija|cradle|myth': 0 matching passages"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 4,
+      "changed": 4,
+      "nulled": 0
     }
   ]
 }
