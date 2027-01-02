@@ -55,7 +55,7 @@
     "abolish-police-prisons": {"value":null,"sources":[],"rationale":""},
     "abolish-rental-housing": {"value":null,"sources":[],"rationale":""},
     "abolish-wage-labour": {"value":null,"sources":[],"rationale":""},
-    "abortion-legal": {"value":1,"rationale":"Female Dating Strategy, a femosphere community, states in its forum rules: \"We are staunchly pro-choice.\" Kay calls this FDS-specific, so the answer is +1 and limited to that community.","sources":["s1"]},
+    "abortion-legal": {"value":1,"sources":["s1"],"rationale":"Female Dating Strategy's forum rules state 'We are staunchly pro-choice', and Kay presents this as a firm FDS position that differs from post-liberal feminism. The position is one community's, so +1."},
     "accelerate-technology": {"value":null,"sources":[],"rationale":""},
     "ageing-research-funding": {"value":null,"sources":[],"rationale":""},
     "algorithmic-government": {"value":null,"sources":[],"rationale":""},
@@ -102,7 +102,7 @@
     "central-bank-independence": {"value":null,"sources":[],"rationale":""},
     "central-planning": {"value":null,"sources":[],"rationale":""},
     "change-traditions-that-no-longer-suit": {"value":null,"sources":[],"rationale":""},
-    "character-from-environment": {"value":-1,"rationale":"Johanssen and Kay describe the pink-pill outlook as a \"fatalistic view of human nature which incites its adherents to\" wake up to \"brutal truths\" and \"immutable unfairness\"; on this view innate traits, not environment, shape people, so the answer is -1 (femosphere-wide reading, pink-pill based).","sources":["s2"]},
+    "character-from-environment": {"value":-1,"sources":["s2"],"rationale":"Johanssen and Kay describe femosphere communities as treating the sexes' emotional and behavioural characteristics as hardwired, innate. The 'fatalistic view of human nature' phrase they quote belongs to the manosphere's red pill, not the pink pill."},
     "charity-over-state-aid": {"value":null,"sources":[],"rationale":""},
     "church-by-bishops": {"value":null,"sources":[],"rationale":""},
     "citizens-assembly": {"value":null,"sources":[],"rationale":""},
@@ -406,7 +406,7 @@
     "open-lgbt-military-service": {"value":null,"sources":[],"rationale":""},
     "opposition-only-legal-channels": {"value":null,"sources":[],"rationale":""},
     "organic-representation": {"value":null,"sources":[],"rationale":""},
-    "paid-care-work": {"value":1,"rationale":"Kay ties the FDS-linked idea that women alone deserve basic income to \"compensating women for their labour\", which she calls a reinvention of wages for housework (FDS-specific).","sources":["s1"]},
+    "paid-care-work": {"value":1,"sources":["s1"],"rationale":"Kay reads the FDS-linked idea that women alone deserve basic income as based on compensating women for their labour, which she says might be seen as a reinvention of wages for housework; FDS wants women's labour valued within an unchanged capitalist system. FDS-specific."},
     "parents-choose-intersex-surgery": {"value":null,"sources":[],"rationale":""},
     "parliament-supreme": {"value":null,"sources":[],"rationale":""},
     "parliamentary-road-socialism": {"value":null,"sources":[],"rationale":""},
@@ -415,7 +415,7 @@
     "party-controls-media": {"value":null,"sources":[],"rationale":""},
     "party-discipline-binding": {"value":null,"sources":[],"rationale":""},
     "party-own-road": {"value":null,"sources":[],"rationale":""},
-    "patriarchy-structural": {"value":1,"rationale":"Kay quotes a Female Dating Strategy essay describing patriarchy as a system in which \"men as a class dominate women as a class\" (s1), and also says femosphere-type communities treat men's advantage in pay as \"an immutable fact\" (s1), so +1 rather than +2.","sources":["s1"]},
+    "patriarchy-structural": {"value":1,"sources":["s1"],"rationale":"Kay quotes an FDS essay describing patriarchy as a system in which men as a class dominate women as a class, and an FDS-linked creator's video treating men's wage advantage as an immutable fact. Both are from Female Dating Strategy, so +1."},
     "patriotic-education": {"value":null,"sources":[],"rationale":""},
     "patriotism-serves-workers": {"value":null,"sources":[],"rationale":""},
     "patriotism-virtue": {"value":null,"sources":[],"rationale":""},
@@ -657,7 +657,7 @@
     "women-equality-needs-economic-change": {"value":-2,"rationale":"Kay says reactionary feminism, the femosphere included, is fatalistic so that \"any structural change in the gender order is rendered unthinkable\" (s1), and that Female Dating Strategy is \"deeply hostile to any feminist project of structural transformation\" (s1).","sources":["s1"]},
     "women-in-religious-leadership": {"value":null,"sources":[],"rationale":""},
     "women-must-cover": {"value":null,"sources":[],"rationale":""},
-    "women-organise-apart-from-men": {"value":1,"rationale":"Melton's abstract says Female Dating Strategy \"presents itself as a female-only space\", and the community's title is \"By women for women\"; FDS-specific.","sources":["s4"]},
+    "women-organise-apart-from-men": {"value":1,"sources":["s4"],"rationale":"Melton's abstract says Female Dating Strategy presents itself as a female-only space; the source describes that community, not women generally, so the answer is limited to FDS."},
     "women-property-inheritance": {"value":null,"sources":[],"rationale":""},
     "women-suffrage": {"value":null,"sources":[],"rationale":""},
     "work-centre-of-life": {"value":null,"sources":[],"rationale":""},
@@ -721,6 +721,16 @@
           "where": "research-stmarys-ac-uk-id-eprint-6550-3-johanssen-kay-2024-from-femcel.txt, p.2 line 49"
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 12,
+      "changed": 5,
+      "nulled": 0
     }
   ]
 }
