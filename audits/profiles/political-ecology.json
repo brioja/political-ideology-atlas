@@ -40,7 +40,7 @@
     "accelerate-technology": {"value":null,"sources":[],"rationale":""},
     "ageing-research-funding": {"value":null,"sources":[],"rationale":""},
     "algorithmic-government": {"value":null,"sources":[],"rationale":""},
-    "alienated-labor": {"value":1,"rationale":"Roberts (s1) quotes Wolf (1972): \"Capitalism progresses through the employment of jural rules of ownership to strip the laborer of his means of production and to deny him access to the product of his labor.\" This describes separation from the means and product of labour, not from creative activity.","sources":["s1"]},
+    "alienated-labor": {"value":null,"sources":[],"rationale":""},
     "all-land-state-owned": {"value":null,"sources":[],"rationale":""},
     "allow-dual-citizenship": {"value":null,"sources":[],"rationale":""},
     "animal-suffering-matters": {"value":null,"sources":[],"rationale":""},
@@ -78,7 +78,7 @@
     "capital-controls": {"value":null,"sources":[],"rationale":""},
     "capitalism-adapts": {"value":null,"sources":[],"rationale":""},
     "capitalism-causes-war": {"value":null,"sources":[],"rationale":""},
-    "capitalism-progressive": {"value":-1,"rationale":"Malik et al. (s2) treat capitalism as a source of harm: today's crises \"unfold through histories of colonialism, capitalism, and structural inequality\", and \"Political ecology examines accumulation by dispossession by analysing how capitalist practices such as land grabbing and privatisation dispossess Indigenous and marginalised communities\". The review does not address capitalism's progressive role directly.","sources":["s2"]},
+    "capitalism-progressive": {"value":-1,"sources":["s1","s2"],"rationale":"The sources present capitalism as the structure that produces dispossession, underdevelopment and ecological exploitation, and describe its history as exploitative, so they lean against it being a progressive force. They do not assess any material gains it produced."},
     "censor-art-for-virtue": {"value":null,"sources":[],"rationale":""},
     "central-bank-independence": {"value":null,"sources":[],"rationale":""},
     "central-planning": {"value":null,"sources":[],"rationale":""},
@@ -249,7 +249,7 @@
     "homeland-cultural-centre": {"value":null,"sources":[],"rationale":""},
     "homeland-spiritual-bond": {"value":null,"sources":[],"rationale":""},
     "homestead-ownership": {"value":null,"sources":[],"rationale":""},
-    "human-caused-global-warming": {"value":1,"rationale":"Roberts (s1): \"Generations of increasing fossil fuel use, industrial development, population growth, and related processes of pollution and resource degradation have led to broad scale ecological and climatic\"; Malik et al. (s2): \"This has resulted from generations of fossil fuel use, industrial development, pollution, and resource degradation\". Neither compares human causes with natural factors.","sources":["s1","s2"]},
+    "human-caused-global-warming": {"value":null,"sources":[],"rationale":""},
     "human-decline-since-golden-age": {"value":null,"sources":[],"rationale":""},
     "human-enhancement": {"value":null,"sources":[],"rationale":""},
     "humans-entitled-to-use-animals": {"value":null,"sources":[],"rationale":""},
@@ -726,6 +726,16 @@
           "quote": "Wolf, E. 1972. Ownership and political ecology."
         }
       ]
+    }
+  ],
+  "reviews": [
+    {
+      "kind": "check-answers",
+      "reviewer": "scripts/check-answers.js (claude-haiku-5-5)",
+      "reviewedAt": "2027-01-02",
+      "kept": 16,
+      "changed": 1,
+      "nulled": 2
     }
   ]
 }
